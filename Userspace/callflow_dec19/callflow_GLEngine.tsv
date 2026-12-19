@@ -460,18 +460,10 @@ GLEngine	_glMap1VertexAttrib1ARB_ListExec	SAME-FLOW
 GLEngine	_glMap1VertexAttrib2ARB_ListExec	SAME-FLOW				
 GLEngine	_glMap1VertexAttrib3ARB_ListExec	SAME-FLOW				
 GLEngine	_glMap1VertexAttrib4ARB_ListExec	SAME-FLOW				
-GLEngine	_glMap1d_CompExec	DIFFERENT-EXTRA	6e9a8/7b740 (fn glMap1d_Exec)	EXTRA:r5	undef	(arg 2)
-GLEngine	_glMap1d_CompExec	DIFFERENT-EXTRA	6e9a8/7b740 (fn glMap1d_Exec)	EXTRA:r6	undef	(arg 3)
-GLEngine	_glMap1d_CompExec	DIFFERENT-EXTRA	6e9a8/7b740 (fn glMap1d_Exec)	EXTRA:r7	undef	(arg 4)
-GLEngine	_glMap1d_CompExec	DIFFERENT-EXTRA	6e9a8/7b740 (fn glMap1d_Exec)	EXTRA:r8	undef	(arg 5)
-GLEngine	_glMap1f_CompExec	DIFFERENT-EXTRA	6f198/7c05c (fn glMap1f_Exec)	EXTRA:r5	undef	(arg 2)
-GLEngine	_glMap1f_CompExec	DIFFERENT-EXTRA	6f198/7c05c (fn glMap1f_Exec)	EXTRA:r6	undef	(arg 3)
-GLEngine	_glMapVertexAttrib1fARB_CompExec	DIFFERENT-EXTRA	6f57c/7c4d4 (fn glMapVertexAttrib1fARB_Exec)	EXTRA:r6	undef	(arg 3)
-GLEngine	_glMapVertexAttrib1fARB_CompExec	DIFFERENT-EXTRA	6f57c/7c4d4 (fn glMapVertexAttrib1fARB_Exec)	EXTRA:r7	undef	(arg 4)
-GLEngine	_glMapVertexAttrib1dARB_CompExec	DIFFERENT-EXTRA	6f988/7c9ec (fn glMapVertexAttrib1dARB_Exec)	EXTRA:r6	undef	(arg 3)
-GLEngine	_glMapVertexAttrib1dARB_CompExec	DIFFERENT-EXTRA	6f988/7c9ec (fn glMapVertexAttrib1dARB_Exec)	EXTRA:r7	undef	(arg 4)
-GLEngine	_glMapVertexAttrib1dARB_CompExec	DIFFERENT-EXTRA	6f988/7c9ec (fn glMapVertexAttrib1dARB_Exec)	EXTRA:r8	undef	(arg 5)
-GLEngine	_glMapVertexAttrib1dARB_CompExec	DIFFERENT-EXTRA	6f988/7c9ec (fn glMapVertexAttrib1dARB_Exec)	EXTRA:r9	undef	(arg 6)
+GLEngine	_glMap1d_CompExec	SAME-FLOW				
+GLEngine	_glMap1f_CompExec	SAME-FLOW				
+GLEngine	_glMapVertexAttrib1fARB_CompExec	SAME-FLOW				
+GLEngine	_glMapVertexAttrib1dARB_CompExec	SAME-FLOW				
 GLEngine	_glMap2Vertex3_ListExec	SAME-FLOW				
 GLEngine	_glMap2Vertex4_ListExec	SAME-FLOW				
 GLEngine	_glMap2Color_ListExec	SAME-FLOW				
@@ -674,7 +666,7 @@ GLEngine	_glSampleCoverage_Comp	SAME-FLOW
 GLEngine	_glSamplePass_Comp	SAME-FLOW				
 GLEngine	_glSampleCoverage_Exec	SAME-FLOW				
 GLEngine	_glSamplePass_Exec	SAME-FLOW				
-GLEngine	_glSampleCoverage_CompExec	DIFFERENT	85f58/97208 (fn glSampleCoverage_Exec)	VALUE:r4	(res (fn glSampleCoverage_Comp) 166946823 1)	(arg 0)
+GLEngine	_glSampleCoverage_CompExec	SAME-FLOW				
 GLEngine	_glSamplePass_CompExec	SAME-FLOW				
 GLEngine	_glScaled_Comp	SAME-FLOW				
 GLEngine	_glScaled_CompExec	SAME-FLOW				
@@ -1145,23 +1137,14 @@ GLEngine	_glVertexAttrib4fvARB_CompExec	SAME-FLOW
 GLEngine	_glVertexAttrib4fvARB_ListExec	SAME-FLOW				
 GLEngine	_glVertexAttrib4dvARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib4dvARB_CompExec	SAME-FLOW				
-GLEngine	_glVertexAttrib4NbvARB_Exec	DIFFERENT	af6ec/c8568 indirect	FPCLASS:f1	(s (op fmadd (s (i2f (op extsb (ld (arg 2) 0 1)))) (fc 0x1.0101020000000p-7) (fc 0x1.0101000000000p-8)))	(s (op fmadd (fc 0x1.0101020000000p-7) (s (i2f (op extsb (ld (arg 2) 0 1)))) (fc 0x1.0101000000000p-8)))
-GLEngine	_glVertexAttrib4NbvARB_Exec	DIFFERENT	af6ec/c8568 indirect	FPCLASS:f2	(s (op fmadd (s (i2f (op extsb (ld (lin 1 (((arg 2) 1))) 0 1)))) (fc 0x1.0101020000000p-7) (fc 0x1.0101000000000p-8)))	(s (op fmadd (fc 0x1.0101020000000p-7) (s (i2f (op extsb (ld (lin 1 (((arg 2) 1))) 0 1)))) (fc 0x1.0101000000000p-8)))
-GLEngine	_glVertexAttrib4NbvARB_Exec	DIFFERENT	af6ec/c8568 indirect	FPCLASS:f3	(s (op fmadd (s (i2f (op extsb (ld (lin 2 (((arg 2) 1))) 0 1)))) (fc 0x1.0101020000000p-7) (fc 0x1.0101000000000p-8)))	(s (op fmadd (fc 0x1.0101020000000p-7) (s (i2f (op extsb (ld (lin 2 (((arg 2) 1))) 0 1)))) (fc 0x1.0101000000000p-8)))
-GLEngine	_glVertexAttrib4NbvARB_Exec	DIFFERENT	af6ec/c8568 indirect	FPCLASS:f4	(s (op fmadd (s (i2f (op extsb (ld (lin 3 (((arg 2) 1))) 0 1)))) (fc 0x1.0101020000000p-7) (fc 0x1.0101000000000p-8)))	(s (op fmadd (fc 0x1.0101020000000p-7) (s (i2f (op extsb (ld (lin 3 (((arg 2) 1))) 0 1)))) (fc 0x1.0101000000000p-8)))
+GLEngine	_glVertexAttrib4NbvARB_Exec	SAME-FLOW				
 GLEngine	_glVertexAttrib4NbvARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib4NbvARB_ListExec	SAME-FLOW				
-GLEngine	_glVertexAttrib4NsvARB_Exec	DIFFERENT	af994/c8874 indirect	FPCLASS:f1	(s (op fmadd (s (i2f (op exts16 (ld (arg 2) 0 2)))) (fc 0x1.0001000000000p-15) (fc 0x1.0001000000000p-16)))	(s (op fmadd (fc 0x1.0001000000000p-15) (s (i2f (op exts16 (ld (arg 2) 0 2)))) (fc 0x1.0001000000000p-16)))
-GLEngine	_glVertexAttrib4NsvARB_Exec	DIFFERENT	af994/c8874 indirect	FPCLASS:f2	(s (op fmadd (s (i2f (op exts16 (ld (lin 2 (((arg 2) 1))) 0 2)))) (fc 0x1.0001000000000p-15) (fc 0x1.0001000000000p-16)))	(s (op fmadd (fc 0x1.0001000000000p-15) (s (i2f (op exts16 (ld (lin 2 (((arg 2) 1))) 0 2)))) (fc 0x1.0001000000000p-16)))
-GLEngine	_glVertexAttrib4NsvARB_Exec	DIFFERENT	af994/c8874 indirect	FPCLASS:f3	(s (op fmadd (s (i2f (op exts16 (ld (lin 4 (((arg 2) 1))) 0 2)))) (fc 0x1.0001000000000p-15) (fc 0x1.0001000000000p-16)))	(s (op fmadd (fc 0x1.0001000000000p-15) (s (i2f (op exts16 (ld (lin 4 (((arg 2) 1))) 0 2)))) (fc 0x1.0001000000000p-16)))
-GLEngine	_glVertexAttrib4NsvARB_Exec	DIFFERENT	af994/c8874 indirect	FPCLASS:f4	(s (op fmadd (s (i2f (op exts16 (ld (lin 6 (((arg 2) 1))) 0 2)))) (fc 0x1.0001000000000p-15) (fc 0x1.0001000000000p-16)))	(s (op fmadd (fc 0x1.0001000000000p-15) (s (i2f (op exts16 (ld (lin 6 (((arg 2) 1))) 0 2)))) (fc 0x1.0001000000000p-16)))
+GLEngine	_glVertexAttrib4NsvARB_Exec	SAME-FLOW				
 GLEngine	_glVertexAttrib4NsvARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib4NsvARB_CompExec	SAME-FLOW				
 GLEngine	_glVertexAttrib4NsvARB_ListExec	SAME-FLOW				
-GLEngine	_glVertexAttrib4NivARB_Exec	DIFFERENT	afc3c/c8b68 indirect	FPCLASS:f1	(s (op fmadd (s (i2f (ld (arg 2) 0 4))) (fc 0x1.0000000000000p-31) (fc 0x1.0000000000000p-32)))	(s (op fmadd (fc 0x1.0000000000000p-31) (s (i2f (ld (arg 2) 0 4))) (fc 0x1.0000000000000p-32)))
-GLEngine	_glVertexAttrib4NivARB_Exec	DIFFERENT	afc3c/c8b68 indirect	FPCLASS:f2	(s (op fmadd (s (i2f (ld (lin 4 (((arg 2) 1))) 0 4))) (fc 0x1.0000000000000p-31) (fc 0x1.0000000000000p-32)))	(s (op fmadd (fc 0x1.0000000000000p-31) (s (i2f (ld (lin 4 (((arg 2) 1))) 0 4))) (fc 0x1.0000000000000p-32)))
-GLEngine	_glVertexAttrib4NivARB_Exec	DIFFERENT	afc3c/c8b68 indirect	FPCLASS:f3	(s (op fmadd (s (i2f (ld (lin 8 (((arg 2) 1))) 0 4))) (fc 0x1.0000000000000p-31) (fc 0x1.0000000000000p-32)))	(s (op fmadd (fc 0x1.0000000000000p-31) (s (i2f (ld (lin 8 (((arg 2) 1))) 0 4))) (fc 0x1.0000000000000p-32)))
-GLEngine	_glVertexAttrib4NivARB_Exec	DIFFERENT	afc3c/c8b68 indirect	FPCLASS:f4	(s (op fmadd (s (i2f (ld (lin 12 (((arg 2) 1))) 0 4))) (fc 0x1.0000000000000p-31) (fc 0x1.0000000000000p-32)))	(s (op fmadd (fc 0x1.0000000000000p-31) (s (i2f (ld (lin 12 (((arg 2) 1))) 0 4))) (fc 0x1.0000000000000p-32)))
+GLEngine	_glVertexAttrib4NivARB_Exec	SAME-FLOW				
 GLEngine	_glVertexAttrib4NivARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib4NivARB_CompExec	SAME-FLOW				
 GLEngine	_glVertexAttrib4NivARB_ListExec	SAME-FLOW				
@@ -1239,7 +1222,7 @@ GLEngine	_gleTransformModelviewBlend	SAME-FLOW
 GLEngine	_gleCreateBufferObject	SAME-FLOW				
 GLEngine	_gleOffsetLimitImage3D	SAME-FLOW				
 GLEngine	_gleOffsetLimitImage	SAME-FLOW				
-GLEngine	_gleGetMapData	DIFFERENT	c8858/e1eec (fn malloc)	VALUE:r3	0x9dcc	(op or 0x9dcc (ld (lin 29776 (((arg 0) 1))) 0 4))
+GLEngine	_gleGetMapData	SAME-FLOW				
 GLEngine	_gleReclaimDisplayListResources	SAME-FLOW				
 GLEngine	_gleDrawPixelsFastPickTextureType	SAME-FLOW				
 GLEngine	_gleSetEnable_TEXTURE_1D	SAME-FLOW				

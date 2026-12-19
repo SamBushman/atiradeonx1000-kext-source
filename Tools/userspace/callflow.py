@@ -189,6 +189,9 @@ def mkop(name, *a):
             c_ = y_[3] if isc(y_[3]) else y_[2] if isc(y_[2]) else None
             if c_ is not None: return mkop('and', y_[2] if c_ is y_[3] else y_[3], C(m_ & c_[1]))
         if possible_bits(y_) & ~m_ & M32 == 0: return y_
+        if isinstance(y_, tuple) and len(y_) == 4 and y_[0] == 'op' and y_[1] == 'lshr' and isc(y_[3]):
+            n_ = y_[3][1]; mm_ = m_ & (M32 >> n_)
+            return mkop('lshr', mkop('and', y_[2], C((mm_ << n_) & M32)), y_[3])
         if m_ == M32: return y_
     if a and all(isinstance(x, tuple) and x and x[0] == 'c' for x in a):
         v = [x[1] for x in a]
@@ -260,10 +263,10 @@ def add_f(a, b):
     return lin_combine(a, b)
 
 class State:
-    __slots__ = ('r', 'mem', 'fresh')
-    def __init__(self): self.r = {}; self.mem = {}; self.fresh = set()
+    __slots__ = ('r', 'mem', 'fresh', 'cmp')
+    def __init__(self): self.r = {}; self.mem = {}; self.fresh = set(); self.cmp = None
     def copy(self):
-        s = State(); s.r = dict(self.r); s.mem = dict(self.mem); s.fresh = set(self.fresh); return s
+        s = State(); s.r = dict(self.r); s.mem = dict(self.mem); s.fresh = set(self.fresh); s.cmp = self.cmp; return s
 TOPWHY = {}
 def merge(a, b, blk=None):
     if a is None: return b.copy(), True
@@ -357,6 +360,7 @@ class Analyzer:
         if {2, 3, 4, 5, 6, 7} <= SPL: self.varargs = True   # r5..r10 all spilled = va_start register save area
         else: P |= SPL
         self.nparams_f = (max(PF) + 1) if PF else 0
+        self.pset = ({ARGR[i] for i in P} | {ARGF[i] for i in PF}); self.leafy = not any(ins[a].m in ('bl', 'bla', 'bctrl', 'blrl') for a in addrs)
         return (max(P) + 1) if P else 0
     def is_millicode(self, t):
         """register save/restore millicode: only stfd/lfd of f14..f31 (and lwz r0 / mtlr) ending in blr within 12 instructions"""
@@ -443,6 +447,14 @@ class Analyzer:
                 if size in (1, 2) and cell[0] == 'h' and cell[1] == size: return cell[2]
                 if size == 4 and cell[0] in ('f32bits', 'hi', 'lo'): return cell
                 if cell == TOP: return TOP
+            if size in (1, 2):
+                for k in range(0, 4):
+                    c_ = st.mem.get(d - k)
+                    if c_ is not None and c_[0] == 'w' and k + size <= 4 and c_[1] not in (TOP, UNDEF):
+                        sh_ = 8 * (4 - size - k); v_ = c_[1]
+                        if isc(v_): return C((v_[1] >> sh_) & ((1 << 8 * size) - 1))
+                        if sh_: v_ = mkop('lshr', v_, C(sh_))
+                        return mkop('and', v_, C((1 << 8 * size) - 1))
             return ('fldunk', size)
         if isc(addr):
             a = addr[1]
@@ -593,6 +605,11 @@ class Analyzer:
         # compares: no flow
         if m.startswith(('cmp', 'fcmp', 'cr', 'mcrf', 'mtcrf', 'mfcr', 'mtfsf', 'mtfsb', 'mffs', 'mtfsfi', 'sync', 'isync', 'eieio', 'dcb', 'icb', 'tw', 'lwsync', 'mtmsr')):
             if m in ('mfcr',): setr(st, o[0], UNDEF)
+            if m in ('cmpwi', 'cmplwi') and len(o) >= 2:
+                cr_ = o[0] if len(o) == 3 else 'cr0'; rr_, im_ = o[-2], o[-1]
+                try: st.cmp = (cr_, rr_, num(im_) & M32, st.r.get(rr_))
+                except Exception: st.cmp = None
+            elif m.startswith(('cmp', 'cr', 'mcrf', 'mtcrf')): st.cmp = None
             return
         # ----- loads
         if m in ('lwz', 'lbz', 'lhz', 'lha', 'lwzu', 'lbzu', 'lhzu', 'lhau', 'lfs', 'lfd', 'lfsu', 'lfdu'):
@@ -658,7 +675,9 @@ class Analyzer:
             r = mkop(nm, x, y)
             setr(st, o[0], ('s', r) if single and r not in (TOP, UNDEF) else r); return
         if m in ('fmadd', 'fmadds', 'fmsub', 'fmsubs', 'fnmadd', 'fnmadds', 'fnmsub', 'fnmsubs'):
-            r = mkop(m.rstrip('s'), *[g(st, x) for x in o[1:]])
+            ops_ = [g(st, x) for x in o[1:]]
+            if len(ops_) == 3 and repr(ops_[0]) > repr(ops_[1]): ops_[0], ops_[1] = ops_[1], ops_[0]
+            r = mkop(m.rstrip('s'), *ops_)
             setr(st, o[0], ('s', r) if m.endswith('s') and r not in (TOP, UNDEF) else r); return
         if m in ('fneg', 'fabs', 'fnabs', 'fsqrt', 'fsqrts', 'fres', 'frsqrte', 'fsel'):
             setr(st, o[0], mkop(m, *[g(st, x) for x in o[1:]])); return
@@ -693,6 +712,17 @@ class Analyzer:
             t = self.btarget(i)
             if m.endswith('lr') or m in ('bnelr', 'beqlr', 'bltlr', 'bgtlr', 'blelr', 'bgelr') or 'lr' in m: return
             if m.endswith('ctr') or 'ctr' in m: return
+            cm_ = getattr(st, 'cmp', None)
+            if m in ('beq', 'bne', 'beq+', 'bne+', 'beq-', 'bne-') and cm_ and len(o) <= 2 and (o[0] if len(o) == 2 else 'cr0') == cm_[0]:
+                eq_ = m.startswith('beq')
+                def refine(s2):
+                    if s2.r.get(cm_[1]) == cm_[3] and cm_[3] not in (TOP, UNDEF) and not isc(cm_[3]): s2.r[cm_[1]] = C(cm_[2])
+                if t is not None and self.lo <= t < self.hi:
+                    s2 = st.copy()
+                    if eq_: refine(s2)
+                    out.append((t, s2))
+                if not eq_: refine(st)
+                return
             if t is not None and self.lo <= t < self.hi: out.append((t, st.copy()))
             elif t is not None: pass
             return
@@ -738,6 +768,7 @@ class Analyzer:
                             raw = img.read(a, 8 if sec['name'].endswith('8') else 4)
                             if raw: return ('lit', raw.hex())
                         if sec['name'] in ('__const', '__data', '__bss', '__common', '__nl_symbol_ptr', '__la_symbol_ptr', '__const_coal', '__data_coal'): return ('gaddr', a)
+            if a >= 0x10000000 and any(g_['name'] == '__TEXT' and g_['vmaddr'] == a for g_ in img.m.segs): return ('gaddr', a)   # the image's own mach header
             return v
         return tuple(self.canon_form(x) if isinstance(x, tuple) else x for x in v)
     def add_site(self, a, kind, t, st, tail):
@@ -823,7 +854,20 @@ def compare_sites(S, Hs):
     ar = callee_arity(S.callee) or callee_arity(Hs.callee)
     if ar is not None:
         regs = set(ARGR[:min(ar[0], 8)]) | set(ARGF[:min(ar[1], 13)]) | set(ar[2] if len(ar) > 2 else [])
+        if len(ar) > 3 and ar[3] is not None: regs = set(ar[3])
         if ar[0] > 8: regs |= set('s%02x' % o for o in STACK_ARGS)
+    elif S.callee[0] == 'fn' and Hs.callee[0] == 'fn' and (S.callee[1] in VARARGS or Hs.callee[1] in VARARGS or re.match(r'^_*ZN\d.*(?:PKc|S\d_|[ilcdfj])z$', S.callee[1])):
+        regs = set(); fi = None
+        for k_, r_ in enumerate(ARGR[:6]):
+            for Sx in (S, Hs):
+                v_ = Sx.regs.get(r_)
+                if isinstance(v_, tuple) and v_ and v_[0] == 'str': fi = k_
+            if fi is not None: break
+        if fi is None: regs = set(ARGR[:6])
+        else:
+            fs_ = [Sx.regs[ARGR[fi]][1] for Sx in (S, Hs) if isinstance(Sx.regs.get(ARGR[fi]), tuple) and Sx.regs[ARGR[fi]][0] == 'str']
+            nconv = max(len(re.findall(rb'%(?!%)[-+ #0-9.*lhqLzjt]*[diouxXeEfFgGcspn]', f_)) for f_ in fs_)
+            regs = set(ARGR[:min(fi + 1 + nconv, 8)])
     elif S.callee[0] == 'indirect' or Hs.callee[0] == 'indirect':
         regs = set()   # dispatch pointer: the contiguous run from r3 / f1 written for the call on BOTH sides (an isolated r10/f11 write is shadow/scratch)
         for names in (ARGR, ARGF):
@@ -839,6 +883,7 @@ def compare_sites(S, Hs):
         if tops(sa, sb): diffs.append(('UNRESOLVED', r, sa, sb)); continue
         if sa == UNDEF and sb == UNDEF: continue
         if veq(sa, sb): continue
+        if (sa == UNDEF and (sb == ('arg', ARGR.index(r)) if r in ARGR else sb == ('farg', ARGF.index(r)) if r in ARGF else False)) or (sb == UNDEF and (sa == ('arg', ARGR.index(r)) if r in ARGR else sa == ('farg', ARGF.index(r)) if r in ARGF else False)): continue
         if sa == UNDEF or sb == UNDEF: diffs.append(('EXTRA', r, sa, sb)); continue
         cls = 'FPCLASS' if (r.startswith('f') or fp_flavour(sa) != fp_flavour(sb)) else 'VALUE'
         diffs.append((cls, r, sa, sb))
@@ -850,6 +895,7 @@ def fp_flavour(v):
     return 'x'
 
 ARITY = {}
+VARARGS = set()
 LIBC = {'malloc': 1, 'free': 1, 'calloc': 2, 'realloc': 2, 'memcpy': 3, 'memmove': 3, 'memset': 3, 'memcmp': 3, 'strlen': 1, 'strcpy': 2, 'strncpy': 3, 'strcmp': 2, 'strncmp': 3,
         'strcat': 2, 'strchr': 2, 'strstr': 2, 'strdup': 1, 'bzero': 2, 'bcopy': 3, 'abort': 0, 'exit': 1, 'atoi': 1, 'fflush': 1, 'fclose': 1, 'fopen': 2, 'fputs': 2, 'puts': 1,
         'floor': 0, 'ceil': 0, 'pow': 0, 'sqrt': 0, 'getenv': 1, 'atexit': 1, 'strtol': 3, 'strtod': 2, 'qsort': 4, 'free_internal': 1}
@@ -988,7 +1034,10 @@ def main():
                 sk_, jt_ = find_tables(ins_, ha_, end_, H)
                 ad_ = [x for x in sorted(ins_) if x not in sk_]
                 an_.varargs = False; ng_ = an_.scan_params(ins_, ad_)
-                if not an_.varargs: ARITY[nm_] = (ng_, an_.nparams_f)
+                if not an_.varargs:
+                    leaf_ = an_.leafy and not any(ins_[a].m in ('b', 'ba', 'bctr') and not (ha_ <= (an_.btarget(ins_[a]) or 0) < end_) for a in ad_ if ins_[a].m in ('b', 'ba', 'bctr'))
+                    ARITY[nm_] = (ng_, an_.nparams_f, [], an_.pset if leaf_ else None)
+                else: VARARGS.add(nm_)
             except Exception: pass
         def sres(t, S=S):
             if t is None: return ('unknown', 'none')

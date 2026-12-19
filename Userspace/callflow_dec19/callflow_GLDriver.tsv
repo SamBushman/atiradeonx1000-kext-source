@@ -173,97 +173,18 @@ GLDriver	noop_cdc20	SAME-FLOW
 GLDriver	scShaderStateFlag	SAME-FLOW				
 GLDriver	vsdisClearSinkRecord	SAME-FLOW				
 GLDriver	vsdisClearSinkRecord2	SAME-FLOW				
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce8cc/d91a4 (fn scDisasmPrintf)	EXTRA:r5	undef	(arg 2)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce8cc/d91a4 (fn scDisasmPrintf)	EXTRA:r6	undef	(arg 3)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce8cc/d91a4 (fn scDisasmPrintf)	EXTRA:r7	undef	(arg 4)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce8cc/d91a4 (fn scDisasmPrintf)	EXTRA:r8	undef	(arg 5)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce8dc/d91cc (fn scDisasmPrintf)	EXTRA:r5	undef	(arg 2)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce8dc/d91cc (fn scDisasmPrintf)	EXTRA:r6	undef	(arg 3)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce8dc/d91cc (fn scDisasmPrintf)	EXTRA:r7	undef	(arg 4)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce8dc/d91cc (fn scDisasmPrintf)	EXTRA:r8	undef	(arg 5)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce8e8/d91f0 (fn scDisasmPrintf)	EXTRA:r5	undef	(arg 2)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce8e8/d91f0 (fn scDisasmPrintf)	EXTRA:r6	undef	(arg 3)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce8e8/d91f0 (fn scDisasmPrintf)	EXTRA:r7	undef	(arg 4)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce8e8/d91f0 (fn scDisasmPrintf)	EXTRA:r8	undef	(arg 5)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce8f8/d9218 (fn scDisasmPrintf)	EXTRA:r5	undef	(arg 2)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce8f8/d9218 (fn scDisasmPrintf)	EXTRA:r6	undef	(arg 3)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce8f8/d9218 (fn scDisasmPrintf)	EXTRA:r7	undef	(arg 4)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce8f8/d9218 (fn scDisasmPrintf)	EXTRA:r8	undef	(arg 5)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce914/d924c (fn scDisasmPrintf)	EXTRA:r5	undef	(arg 2)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce914/d924c (fn scDisasmPrintf)	EXTRA:r6	undef	(arg 3)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce914/d924c (fn scDisasmPrintf)	EXTRA:r7	undef	(arg 4)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce914/d924c (fn scDisasmPrintf)	EXTRA:r8	undef	(arg 5)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce94c/d92b4 (fn scDisasmPrintf)	UNRESOLVED:r5	undef	TOP
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce94c/d92b4 (fn scDisasmPrintf)	EXTRA:r6	undef	(arg 3)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce94c/d92b4 (fn scDisasmPrintf)	EXTRA:r7	undef	(arg 4)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce94c/d92b4 (fn scDisasmPrintf)	EXTRA:r8	undef	(arg 5)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce95c/d92dc (fn scDisasmPrintf)	UNRESOLVED:r5	undef	TOP
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce95c/d92dc (fn scDisasmPrintf)	EXTRA:r6	undef	(arg 3)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce95c/d92dc (fn scDisasmPrintf)	EXTRA:r7	undef	(arg 4)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce95c/d92dc (fn scDisasmPrintf)	EXTRA:r8	undef	(arg 5)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce978/d9310 (fn scDisasmPrintf)	UNRESOLVED:r5	undef	TOP
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce978/d9310 (fn scDisasmPrintf)	EXTRA:r6	undef	(arg 3)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce978/d9310 (fn scDisasmPrintf)	EXTRA:r7	undef	(arg 4)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce978/d9310 (fn scDisasmPrintf)	EXTRA:r8	undef	(arg 5)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce9b0/d9388 (fn scDisasmPrintf)	UNRESOLVED:r5	undef	TOP
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce9b0/d9388 (fn scDisasmPrintf)	EXTRA:r6	undef	(arg 3)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce9b0/d9388 (fn scDisasmPrintf)	EXTRA:r7	undef	(arg 4)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce9b0/d9388 (fn scDisasmPrintf)	EXTRA:r8	undef	(arg 5)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce9c4/d93b0 (fn scDisasmPrintf)	EXTRA:r6	undef	(arg 3)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce9c4/d93b0 (fn scDisasmPrintf)	EXTRA:r7	undef	(arg 4)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce9c4/d93b0 (fn scDisasmPrintf)	EXTRA:r8	undef	(arg 5)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce9dc/d93dc (fn scDisasmPrintf)	EXTRA:r6	undef	(arg 3)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce9dc/d93dc (fn scDisasmPrintf)	EXTRA:r7	undef	(arg 4)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce9dc/d93dc (fn scDisasmPrintf)	EXTRA:r8	undef	(arg 5)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce9f4/d9408 (fn scDisasmPrintf)	EXTRA:r6	undef	(arg 3)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce9f4/d9408 (fn scDisasmPrintf)	EXTRA:r7	undef	(arg 4)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce9f4/d9408 (fn scDisasmPrintf)	EXTRA:r8	undef	(arg 5)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	cea0c/d9434 (fn scDisasmPrintf)	EXTRA:r6	undef	(arg 3)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	cea0c/d9434 (fn scDisasmPrintf)	EXTRA:r7	undef	(arg 4)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	cea0c/d9434 (fn scDisasmPrintf)	EXTRA:r8	undef	(arg 5)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	cea20/d945c (fn scDisasmPrintf)	EXTRA:r6	undef	(arg 3)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	cea20/d945c (fn scDisasmPrintf)	EXTRA:r7	undef	(arg 4)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	cea20/d945c (fn scDisasmPrintf)	EXTRA:r8	undef	(arg 5)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	cea34/d9488 (fn scDisasmPrintf)	EXTRA:r6	undef	(arg 3)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	cea34/d9488 (fn scDisasmPrintf)	EXTRA:r7	undef	(arg 4)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	cea34/d9488 (fn scDisasmPrintf)	EXTRA:r8	undef	(arg 5)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	cea50/d94bc (fn scDisasmPrintf)	EXTRA:r5	undef	(ld (lin 1644 (((arg 1) 1))) 0 4)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	cea50/d94bc (fn scDisasmPrintf)	EXTRA:r6	undef	(arg 3)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	cea50/d94bc (fn scDisasmPrintf)	EXTRA:r7	undef	(arg 4)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	cea50/d94bc (fn scDisasmPrintf)	EXTRA:r8	undef	(arg 5)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce934/d9284 (fn vsdisPrintInputDx)	UNRESOLVED:r4	TOP	TOP
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce998/d9358 (fn vsdisPrintOutputMapping)	UNRESOLVED:r4	TOP	TOP
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce998/d9358 (fn vsdisPrintOutputMapping)	UNRESOLVED:r5	TOP	TOP
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce998/d9358 (fn vsdisPrintOutputMapping)	EXTRA:r6	undef	(arg 3)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce998/d9358 (fn vsdisPrintOutputMapping)	EXTRA:r7	undef	(arg 4)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce998/d9358 (fn vsdisPrintOutputMapping)	EXTRA:r8	undef	(arg 5)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce998/d9358 (fn vsdisPrintOutputMapping)	EXTRA:r9	undef	(arg 6)
-GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce998/d9358 (fn vsdisPrintOutputMapping)	EXTRA:r10	undef	(arg 7)
+GLDriver	vsdisPrintShaderData	UNRESOLVED	ce934/d9284 (fn vsdisPrintInputDx)	UNRESOLVED:r4	TOP	TOP
+GLDriver	vsdisPrintShaderData	UNRESOLVED	ce998/d9358 (fn vsdisPrintOutputMapping)	UNRESOLVED:r4	TOP	TOP
+GLDriver	vsdisPrintShaderData	UNRESOLVED	ce998/d9358 (fn vsdisPrintOutputMapping)	UNRESOLVED:r5	TOP	TOP
 GLDriver	vsDisassemble	DIFFERENT	d02e0	(fn scDisasmPrintf)	stock-only site	
-GLDriver	vsDisassemble	DIFFERENT	d0070/daacc (fn scDisasmPrintf)	EXTRA:r5	undef	(arg 2)
-GLDriver	vsDisassemble	DIFFERENT	d0070/daacc (fn scDisasmPrintf)	EXTRA:r6	undef	(arg 3)
-GLDriver	vsDisassemble	DIFFERENT	d0070/daacc (fn scDisasmPrintf)	EXTRA:r7	undef	(arg 4)
-GLDriver	vsDisassemble	DIFFERENT	d0070/daacc (fn scDisasmPrintf)	EXTRA:r8	undef	(arg 5)
-GLDriver	vsDisassemble	DIFFERENT	d007c/daaf0 (fn scDisasmPrintf)	EXTRA:r5	undef	(arg 2)
-GLDriver	vsDisassemble	DIFFERENT	d007c/daaf0 (fn scDisasmPrintf)	EXTRA:r6	undef	(arg 3)
-GLDriver	vsDisassemble	DIFFERENT	d007c/daaf0 (fn scDisasmPrintf)	EXTRA:r7	undef	(arg 4)
-GLDriver	vsDisassemble	DIFFERENT	d007c/daaf0 (fn scDisasmPrintf)	EXTRA:r8	undef	(arg 5)
-GLDriver	vsDisassemble	DIFFERENT	d01a8/dac20 (fn scDisasmPrintf)	EXTRA:r7	undef	(sp -292)
-GLDriver	vsDisassemble	DIFFERENT	d01a8/dac20 (fn scDisasmPrintf)	UNRESOLVED:r8	undef	TOP
-GLDriver	vsDisassemble	DIFFERENT	d01d0/dadd4 (fn scDisasmPrintf)	UNRESOLVED:r8	undef	TOP
 GLDriver	vsDisassemble	DIFFERENT	d02a8/dae0c (fn scDisasmPrintf)	VALUE:r4	(str b'%s %-10s%-15s')	(str b'%s')
-GLDriver	vsDisassemble	DIFFERENT	d02a8/dae0c (fn scDisasmPrintf)	UNRESOLVED:r8	undef	TOP
 GLDriver	vsDisassemble	DIFFERENT	d02c4/dae50 (fn scDisasmPrintf)	VALUE:r4	(str b'%s')	(str b'')
 GLDriver	vsDisassemble	DIFFERENT	d02c4/dae50 (fn scDisasmPrintf)	UNRESOLVED:r5	(sp -186)	TOP
-GLDriver	vsDisassemble	DIFFERENT	d02c4/dae50 (fn scDisasmPrintf)	UNRESOLVED:r6	undef	TOP
-GLDriver	vsDisassemble	DIFFERENT	d02c4/dae50 (fn scDisasmPrintf)	UNRESOLVED:r7	undef	TOP
-GLDriver	vsDisassemble	DIFFERENT	d02c4/dae50 (fn scDisasmPrintf)	UNRESOLVED:r8	undef	TOP
 GLDriver	vsDisassemble	DIFFERENT	d00f4/dab80 (fn vsDisasmDestOperand)	UNRESOLVED:r4	TOP	TOP
 GLDriver	vsDisassemble	DIFFERENT	d021c/dad2c (fn vsDisasmDestOperand)	UNRESOLVED:r4	TOP	TOP
 GLDriver	vsDisassemble	DIFFERENT	d00d0/dab40 (fn vsDisassembleLine)	UNRESOLVED:r4	TOP	TOP
 GLDriver	vsDisassemble	DIFFERENT	d00d0/dab40 (fn vsDisassembleLine)	UNRESOLVED:r8	undef	TOP
 GLDriver	vsDisassemble	DIFFERENT	d00d0/dab40 (fn vsDisassembleLine)	UNRESOLVED:r9	undef	TOP
-GLDriver	vsDisassemble	DIFFERENT	d00d0/dab40 (fn vsDisassembleLine)	EXTRA:r10	undef	(arg 7)
 GLDriver	psnSwizzleIsAlphaSourceForm	SAME-FLOW				
 GLDriver	psnClearSinkRecord	SAME-FLOW				
 GLDriver	psnClearSinkRecord2	SAME-FLOW				
@@ -285,41 +206,19 @@ GLDriver	ildisSkipToken	SAME-FLOW
 GLDriver	ildisSetIndent	SAME-FLOW				
 GLDriver	returnZero_da8f4	SAME-FLOW				
 GLDriver	returnZero_da8fc	SAME-FLOW				
-GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcb84/eb6cc (fn ildisPrintFilterModes)	EXTRA:r5	undef	(arg 2)
-GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcb84/eb6cc (fn ildisPrintFilterModes)	EXTRA:r6	undef	(arg 3)
-GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcb84/eb6cc (fn ildisPrintFilterModes)	EXTRA:r7	undef	(arg 4)
-GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcb84/eb6cc (fn ildisPrintFilterModes)	EXTRA:r8	undef	(arg 5)
-GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcb84/eb6cc (fn ildisPrintFilterModes)	EXTRA:r9	undef	(arg 6)
-GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcb84/eb6cc (fn ildisPrintFilterModes)	EXTRA:r10	undef	(arg 7)
-GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcb64/eb694 (fn ildisPrintShadowMode)	EXTRA:r5	undef	(arg 2)
-GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcb64/eb694 (fn ildisPrintShadowMode)	EXTRA:r6	undef	(arg 3)
-GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcb64/eb694 (fn ildisPrintShadowMode)	EXTRA:r7	undef	(arg 4)
-GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcb64/eb694 (fn ildisPrintShadowMode)	EXTRA:r8	undef	(arg 5)
-GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcb64/eb694 (fn ildisPrintShadowMode)	EXTRA:r9	undef	(arg 6)
-GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcb64/eb694 (fn ildisPrintShadowMode)	EXTRA:r10	undef	(arg 7)
-GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcbb4/eb714 (fn ildisPrintTexelOffsets)	EXTRA:r5	undef	(arg 2)
-GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcbb4/eb714 (fn ildisPrintTexelOffsets)	EXTRA:r6	undef	(arg 3)
-GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcbb4/eb714 (fn ildisPrintTexelOffsets)	EXTRA:r7	undef	(arg 4)
-GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcbb4/eb714 (fn ildisPrintTexelOffsets)	EXTRA:r8	undef	(arg 5)
-GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcbb4/eb714 (fn ildisPrintTexelOffsets)	EXTRA:r9	undef	(arg 6)
-GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcbb4/eb714 (fn ildisPrintTexelOffsets)	EXTRA:r10	undef	(arg 7)
-GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	VALUE:r4	(res (fn ildisSkipToken) 258390802 1)	(arg 0)
-GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	EXTRA:r5	undef	(arg 2)
+GLDriver	ildisPrintLoadModifiers	SAME-FLOW				
+GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	VALUE:r4	(res (fn ildisSkipToken) 20507966 1)	(arg 0)
 GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	EXTRA:r6	undef	(arg 0)
 GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	EXTRA:r7	undef	(arg 0)
 GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	EXTRA:r8	undef	(arg 0)
 GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	EXTRA:r9	undef	(arg 0)
 GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	EXTRA:r10	undef	(arg 0)
-GLDriver	ildisPrintProgram	DIFFERENT	e06d4/f3044 (fn ildisRun)	VALUE:r4	(res (fn ildisPrintHeader) 217754128 1)	(arg 0)
-GLDriver	ildisPrintProgram	DIFFERENT	e06d4/f3044 (fn ildisRun)	EXTRA:r5	undef	(arg 2)
+GLDriver	ildisPrintProgram	DIFFERENT	e06d4/f3044 (fn ildisRun)	VALUE:r4	(res (fn ildisPrintHeader) 43382653 1)	(arg 0)
 GLDriver	ildisPrintProgram	DIFFERENT	e06d4/f3044 (fn ildisRun)	EXTRA:r6	undef	(arg 0)
 GLDriver	ildisPrintProgram	DIFFERENT	e06d4/f3044 (fn ildisRun)	EXTRA:r7	undef	(arg 0)
 GLDriver	ildisPrintProgram	DIFFERENT	e06d4/f3044 (fn ildisRun)	EXTRA:r8	undef	(arg 0)
-GLDriver	ildisDisassembleBody	DIFFERENT	e078c/f313c (fn ildisRun)	VALUE:r4	(res (fn memset) 168404954 1)	(arg 0)
+GLDriver	ildisDisassembleBody	DIFFERENT	e078c/f313c (fn ildisRun)	VALUE:r4	(res (fn memset) 170001242 1)	(arg 0)
 GLDriver	ildisDisassembleBody	DIFFERENT	e078c/f313c (fn ildisRun)	EXTRA:r5	undef	0x200
-GLDriver	ildisDisassembleBody	DIFFERENT	e078c/f313c (fn ildisRun)	EXTRA:r6	undef	(arg 3)
-GLDriver	ildisDisassembleBody	DIFFERENT	e078c/f313c (fn ildisRun)	EXTRA:r7	undef	(arg 4)
-GLDriver	ildisDisassembleBody	DIFFERENT	e078c/f313c (fn ildisRun)	EXTRA:r8	undef	(arg 5)
 GLDriver	Compiler__setOptionBit	SAME-FLOW				
 GLDriver	Compiler__clearOptionBit	SAME-FLOW				
 GLDriver	Compiler__isCurrentHandle	SAME-FLOW				
