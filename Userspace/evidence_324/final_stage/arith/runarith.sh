@@ -1,5 +1,4 @@
 #!/bin/sh
-# arith runner body: SET passed in $1
 cd $HOME/rung3/glslcc || exit 1; S=$1; mkdir -p out/ar_$S; O=out/arith_$S.txt; : > $O
 export GLSLEXEC_TEX=$HOME/rung3/glslcc/arith/tex_4x4.txt
 echo '## a_sin.frag' >> $O; GLSLEXEC_UNI='u=0.3,0.7,1.5,2;w=0.6,0.25,0.8,0.1' ./glslexec4 out/ar_$S arith/a_sin.frag 2>&1 | grep -a '^render\|^skip\|nonfinite\|rror' | head -3 >> $O
@@ -45,4 +44,15 @@ echo '## a_tex_scale_bias.frag' >> $O; GLSLEXEC_UNI='tex=0;u=0.5,0.25,0,0' ./gls
 echo '## a_tex_lod_bias.frag' >> $O; GLSLEXEC_UNI='tex=0' ./glslexec4 out/ar_$S arith/a_tex_lod_bias.frag 2>&1 | grep -a '^render\|^skip\|nonfinite\|rror' | head -3 >> $O
 echo '## a_big_alu_chain.frag' >> $O; GLSLEXEC_UNI='u=0.3,0.7,1.5,2;w=0.6,0.25,0.8,0.1' ./glslexec4 out/ar_$S arith/a_big_alu_chain.frag 2>&1 | grep -a '^render\|^skip\|nonfinite\|rror' | head -3 >> $O
 echo '## a_texture_chain_deps.frag' >> $O; GLSLEXEC_UNI='tex=0;u=0.3,0.3,0,0' ./glslexec4 out/ar_$S arith/a_texture_chain_deps.frag 2>&1 | grep -a '^render\|^skip\|nonfinite\|rror' | head -3 >> $O
+echo '## a_lp_trip1.frag' >> $O; GLSLEXEC_UNI='u=8,0.1,0,0;w=0,0,0,0' ./glslexec4 out/ar_$S arith/a_lp_trip1.frag 2>&1 | grep -a '^render\|^skip\|nonfinite\|rror' | head -3 >> $O
+echo '## a_lp_trip2.frag' >> $O; GLSLEXEC_UNI='u=8,0.1,0,0;w=0,0,0,0' ./glslexec4 out/ar_$S arith/a_lp_trip2.frag 2>&1 | grep -a '^render\|^skip\|nonfinite\|rror' | head -3 >> $O
+echo '## a_lp_trip4.frag' >> $O; GLSLEXEC_UNI='u=8,0.1,0,0;w=0,0,0,0' ./glslexec4 out/ar_$S arith/a_lp_trip4.frag 2>&1 | grep -a '^render\|^skip\|nonfinite\|rror' | head -3 >> $O
+echo '## a_lp_trip8_counter_only.frag' >> $O; GLSLEXEC_UNI='u=8,0.1,0,0;w=0,0,0,0' ./glslexec4 out/ar_$S arith/a_lp_trip8_counter_only.frag 2>&1 | grep -a '^render\|^skip\|nonfinite\|rror' | head -3 >> $O
+echo '## a_lp_trip8_counter_int.frag' >> $O; GLSLEXEC_UNI='u=8,0.1,0,0;w=0,0,0,0' ./glslexec4 out/ar_$S arith/a_lp_trip8_counter_int.frag 2>&1 | grep -a '^render\|^skip\|nonfinite\|rror' | head -3 >> $O
+echo '## a_lp_trip8_float_counter.frag' >> $O; GLSLEXEC_UNI='u=8,0.1,0,0;w=0,0,0,0' ./glslexec4 out/ar_$S arith/a_lp_trip8_float_counter.frag 2>&1 | grep -a '^render\|^skip\|nonfinite\|rror' | head -3 >> $O
+echo '## a_lp_trip8_down.frag' >> $O; GLSLEXEC_UNI='u=8,0.1,0,0;w=0,0,0,0' ./glslexec4 out/ar_$S arith/a_lp_trip8_down.frag 2>&1 | grep -a '^render\|^skip\|nonfinite\|rror' | head -3 >> $O
+echo '## a_lp_trip8_step2.frag' >> $O; GLSLEXEC_UNI='u=8,0.1,0,0;w=0,0,0,0' ./glslexec4 out/ar_$S arith/a_lp_trip8_step2.frag 2>&1 | grep -a '^render\|^skip\|nonfinite\|rror' | head -3 >> $O
+echo '## a_lp_trip16.frag' >> $O; GLSLEXEC_UNI='u=8,0.1,0,0;w=0,0,0,0' ./glslexec4 out/ar_$S arith/a_lp_trip16.frag 2>&1 | grep -a '^render\|^skip\|nonfinite\|rror' | head -3 >> $O
+echo '## a_lp_uniform_bound.frag' >> $O; GLSLEXEC_UNI='u=8,0.1,0,0;w=0,0,0,0' ./glslexec4 out/ar_$S arith/a_lp_uniform_bound.frag 2>&1 | grep -a '^render\|^skip\|nonfinite\|rror' | head -3 >> $O
+echo '## a_lp_two_counters.frag' >> $O; GLSLEXEC_UNI='u=8,0.1,0,0;w=0,0,0,0' ./glslexec4 out/ar_$S arith/a_lp_two_counters.frag 2>&1 | grep -a '^render\|^skip\|nonfinite\|rror' | head -3 >> $O
 echo '## a_branch_nested.frag' >> $O; GLSLEXEC_UNI='u=0.3,0.7,1.5,2;w=0.6,0.25,0.8,0.1' ./glslexec4 out/ar_$S arith/a_branch_nested.frag 2>&1 | grep -a '^render\|^skip\|nonfinite\|rror' | head -3 >> $O

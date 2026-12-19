@@ -1,0 +1,3 @@
+# image_function_diff headt13 (us_5d71681c glprog f711d882) -> headf360 (us_e0512f27 glprog 27b6c3ee): 1931 functions, 5 differ
+CODE (the #360 fix):  _RepifyConstantLoopSimple  (part_019.c: constantX passed as raw bits GH_F2U(constantX) to the unprototyped _AddConstantParam; frame also 0x10 smaller)
+DATA-DISPLACEMENT ONLY: _eval, __ZN13TParseContext18addConstMatrixNodeEiP12TIntermTypedi, __Z18yy_get_next_bufferv, __ZN17TPPStreamCompiler8newParamEP5TTypePKci

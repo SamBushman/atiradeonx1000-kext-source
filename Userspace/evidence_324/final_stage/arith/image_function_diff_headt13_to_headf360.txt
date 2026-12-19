@@ -1,0 +1,43 @@
+functions: old 1931, new 1931, only in old 1, only in new 1, instruction sequence differs in 5
+  _eval
+      addis r19,r31,0xe   ->   addis r19,r31,0xd
+  __ZN13TParseContext18addConstMatrixNodeEiP12TIntermTypedi
+      lwz r2,0x10c(r21)   ->   lwz r2,0xfc(r21)
+      lwz r9,0x10c(r21)   ->   lwz r9,0xfc(r21)
+      lwz r29,0x10c(r21)   ->   lwz r29,0xfc(r21)
+      lwz r0,0x10c(r21)   ->   lwz r0,0xfc(r21)
+  __Z18yy_get_next_bufferv
+      addis r24,r31,0xc   ->   addis r24,r31,0xb
+  __ZN17TPPStreamCompiler8newParamEP5TTypePKci
+      lwz r2,0xcc(r2)   ->   lwz r2,0xbc(r2)
+      lwz r2,0xc0(r2)   ->   lwz r2,0xb0(r2)
+  _RepifyConstantLoopSimple
+      addi r4,r1,0x50   ->   addi r4,r1,0x40
+      stw r0,0x54(r1)   ->   stw r0,0x44(r1)
+      stw r2,0x50(r1)   ->   stw r2,0x40(r1)
+      addis r9,r25,0x8000   ->   addis r11,r25,0x8000
+      li r11,__mh_dylib_header   ->   li r9,__mh_dylib_header
+      stw r2,0x48(r1)   ->   stw r2,0x38(r1)
+      stw r9,0x4c(r1)   ->   stw r11,0x3c(r1)
+      li r10,__mh_dylib_header   ->   li r8,__mh_dylib_header
+      lfd f13,__mh_dylib_header(r2)   ->   li r10,__mh_dylib_header
+      stw r9,0x94(r1)   ->   lfd f13,__mh_dylib_header(r2)
+      li r9,__mh_dylib_header   ->   stw r0,0x80(r1)
+      stw r0,0x90(r1)   ->   stw r9,0x78(r1)
+      stw r11,0x8c(r1)   ->   stw r11,0x84(r1)
+      stw r11,0x84(r1)   ->   stw r9,0x7c(r1)
+      stw r11,0x88(r1)   ->   stw r9,0x74(r1)
+      lfd f0,0x48(r1)   ->   lfd f0,0x38(r1)
+      stfs f0,0x80(r1)   ->   stfs f0,0x70(r1)
+      stw r11,0x38(r1)   ->   lwz r7,0x70(r1)
+      lfs f0,0x80(r1)   ->   bl _AddConstantParam
+      stfd f0,0xe0(r1)   ->   sth r3,0x22(r26)
+      fmr f1,f0   ->   addi r1,r1,0xf0
+      lwz r7,0xe0(r1)   ->   or r3,r30,r30
+      lwz r8,0xe4(r1)   ->   lwz r0,0x8(r1)
+      bl _AddConstantParam   ->   lmw r25,0xffe4(r1)
+      sth r3,0x22(r26)   ->   mtspr lr,r0
+      addi r1,r1,0x110   ->   blr 
+      or r3,r30,r30   ->   nop 
+  only in old: us_5d71681c/glprog/libGLProgrammability.dylib
+  only in new: us_e0512f27/glprog/libGLProgrammability.dylib

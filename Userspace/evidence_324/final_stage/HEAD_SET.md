@@ -79,3 +79,11 @@ Head set = head358 with libGLProgrammability replaced (#359: GLSL 1.20 implicit 
 | libGLProgrammability sbs image (FUZZ) | 778fba0b7a12c5748b502ca161d0124d | G5 ~/rung3/us_5d71681c/sbs/ ; built from the same commit; replaces sbs 610e3a50 |
 | GLDriver / GLEngine / GA / VA / libGL | 7b1e5f11... / 3b8fd502... / 82bb0231... / 76ef8913... / 6b3df3d6... | unchanged vs head358 |
 Source: branch t13-ternary-head = 81e1eebe + 5d71681c (part_005.c executeInitializer, part_006.c yyparse). Swap set ~/rung3/swap_head/headt13. Changed functions: Userspace/evidence_324/final_stage/t13/changed_names.txt (2 code, 4 data-displacement-only).
+
+## HEAD SET = head358 + glprog 27b6c3ee (headf360, Dec 19, fork G; NOT installed, NOT merged): #360 loop count fix on top of headt13
+| file | md5 | notes |
+|---|---|---|
+| libGLProgrammability.dylib (install-name) | 27b6c3ee9ba82223c561c412b927297c | G5 ~/rung3/us_e0512f27/glprog/ ; replaces f711d882 (headt13) |
+| libGLProgrammability sbs image (FUZZ) | 5710ea15eb8df5cc1235a45971a3c75e | G5 ~/rung3/us_e0512f27/sbs/ ; replaces 778fba0b |
+| GLDriver / GLEngine / GA / VA / libGL | unchanged vs head358 / headt13 | |
+Source: branch fix-360-repify-float-arg = t13-ternary-head + e0512f27 (part_019.c _RepifyConstantLoopSimple). Swap set ~/rung3/swap_head/headf360. Changed functions (headt13 -> headf360): arith/changed_names_360.txt (1 code: _RepifyConstantLoopSimple; 4 data-displacement-only). Supersedes the headt13 entry above.

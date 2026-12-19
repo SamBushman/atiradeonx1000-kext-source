@@ -1,0 +1,17 @@
+## c0_vertex_color.frag
+render fnv 57912ec5 min 66 66 102 230 max 189 189 102 230 center 817e66e6 glerror 0000
+## c1_continue.frag
+render fnv 57912ec5 min 66 66 102 230 max 189 189 102 230 center 817e66e6 glerror 0000
+## c2_noncontinue.frag
+## c3_continue_intcmp.frag
+render fnv 57912ec5 min 66 66 102 230 max 189 189 102 230 center 817e66e6 glerror 0000
+## p1_pow_half.frag
+render fnv 06d825c5 min 255 0 0 255 max 255 0 0 255 center ff0000ff glerror 0000
+## p2_sqrt.frag
+render fnv 1a4f1dc5 min 97 0 0 255 max 97 0 0 255 center 610000ff glerror 0000
+## p3_diff.frag
+render fnv ec863dc5 min 0 0 0 255 max 0 0 0 255 center 000000ff glerror 0000
+## p4_alpha_only.frag
+render fnv 76efddc5 min 0 0 0 0 max 0 0 0 0 center 00000000 glerror 0000
+## p5_diff_scaled.frag
+render fnv a5b8bdc5 min 0 255 0 255 max 0 255 0 255 center 00ff00ff glerror 0000
