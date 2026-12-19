@@ -30,7 +30,7 @@ func _RepifyConstantLoopSimple
   gptr @CB RPLB 100
   gptr @LS RPLS 100
   gwatchp @CL 0 0xc 4
-  gwatchp @CB 0 0xc 4
+  gwatchp @CB 0 0xc 3
   gwatchp @LS - 0x1c 1
   gwatchp @LS - 0x20 1
   arg 0 ptr RPCC

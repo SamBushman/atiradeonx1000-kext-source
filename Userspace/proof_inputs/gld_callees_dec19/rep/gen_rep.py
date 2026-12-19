@@ -33,7 +33,7 @@ func _RepifyConstantLoopSimple
   gptr @CB RPLB 100
   gptr @LS RPLS 100
   gwatchp @CL 0 0xc 4
-  gwatchp @CB 0 0xc 4
+  gwatchp @CB 0 0xc 3
   gwatchp @LS - 0x1c 1
   gwatchp @LS - 0x20 1
   arg 0 ptr RPCC
@@ -69,7 +69,7 @@ for code in (0x57, 0x48):
 # second constant / binding chunk (appended when the constant differs) for the c *r variants
 for k in list(specs):
     if k.startswith('c_') and k.endswith('r'):
-        n, t = specs[k]; specs[k] = (n, t.replace('  gwatchp @CB 0 0xc 4\n', '  gwatchp @CB 0 0xc 4\n  gwatchp @CL 0,8 0xc 4\n  gwatchp @CB 0,8 0xc 4\n'))
+        n, t = specs[k]; specs[k] = (n, t.replace('  gwatchp @CB 0 0xc 3\n', '  gwatchp @CB 0 0xc 3\n  gwatchp @CL 0,8 0xc 4\n  gwatchp @CB 0,8 0xc 3\n'))
 import os
 for k, (note, txt) in specs.items():
     open('fr_rep_%s.spec' % k, 'w').write('# _RepifyConstantLoopSimple (stock 0x97c10548) %s (fork F, Dec 19): %s\n%s' % (k, note, txt))
