@@ -1,1 +1,1 @@
-#corpus	function	run_id	stock_pc	head_pc	fault_addr	regs	dist_identical	samecopy_zero	unvisited_stock_leaders	why_normal_path_impossible	head_lo	head_hi
+#corpus	function	run_id	stock_pc	head_pc	fault_addr	stock_insn	head_insn	stock_base_value	head_base_value	args_same	samecopy_zero	unvisited_stock_leaders	why_normal_path_impossible	head_lo	head_hi	other_regs_note

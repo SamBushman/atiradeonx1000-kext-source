@@ -259,7 +259,8 @@ def main():
             if len(q) >= 3 and not q[0].startswith('#'): DDU[(q[0], q[1])] = q[2]
     FPT = {}
     _fq = os.path.join(PI, 'fault_path_tested.tsv')   # coordinator Dec 19: FAULT-PATH-TESTED, inclusive line only, never strict (blocks after the fault are unvisited).
-    # Columns: corpus function run_id stock_pc head_pc fault_addr regs dist_identical(yes) samecopy_zero(yes) unvisited_stock_leaders(hex,comma) why_normal_path_impossible head_lo head_hi
+    # Columns (coordinator ruling Dec 19, relaxed): corpus function run_id stock_pc head_pc fault_addr stock_insn head_insn stock_base_value head_base_value args_same(yes) samecopy_zero(yes) unvisited_stock_leaders(hex,comma) why_normal_path_impossible head_lo head_hi other_regs_note
+    # Required equal: fault ADDRESS, decoded faulting instruction (opcode, base reg, displacement) and the VALUE of its base register, same args/spec inputs; other registers are only listed in the note.
     # Checks (coordinator Dec 19): stock_pc inside the row's OWN stock extent (ledger size if extent class OK, else gap_to_next from extent_all.tsv); head_lo == head_pairing address and head_pc in [head_lo, head_hi);
     # unvisited list non-empty and a subset of the stock block leaders inside the row's extent (evidence/cu354/blocks_*.tsv; glprog only), and not ALL leaders visited-equivalent (a row with none unvisited is a normal closure).
     if os.path.exists(_fq):
@@ -282,21 +283,25 @@ def main():
         for l in open(_fq):
             q = l.rstrip('\n').split('\t')
             if l.startswith('#') or len(q) < 2: continue
-            if len(q) < 13 or any(not x.strip() for x in q[:13]) or q[7].strip().lower() != 'yes' or q[8].strip().lower() != 'yes':
+            if len(q) < 17 or any(not x.strip() for x in q[:17]) or q[10].strip().lower() != 'yes' or q[11].strip().lower() != 'yes':
                 _bad(q, 'missing field (stock_pc, head_pc, address, registers, identical distribution=yes, same-copy 0 differ=yes, unvisited blocks, reason, head_lo, head_hi)')
             e = _ext.get((q[0], q[1]))
             if e is None: _bad(q, 'no extent_all.tsv row for the function')
             lo = e[0]; hi = lo + (e[1] if e[3] == 'OK' else e[2])
-            spc = int(q[3], 16); hpc = int(q[4], 16); hl = int(q[11], 16); hh = int(q[12], 16)
+            spc = int(q[3], 16); hpc = int(q[4], 16); hl = int(q[14], 16); hh = int(q[15], 16)
             if not (lo <= spc < hi): _bad(q, 'stock fault pc %#x outside the function extent [%#x,%#x): a fault in a callee is another row\'s evidence' % (spc, lo, hi))
             if _hpa.get((q[0], q[1])) != hl: _bad(q, 'head_lo %#x differs from head_pairing address' % hl)
             if not (hl <= hpc < hh): _bad(q, 'head fault pc %#x outside the head function range [%#x,%#x)' % (hpc, hl, hh))
-            unv = {int(x, 16) for x in q[9].split(',') if x.strip()}
+            _im = [re.match(r'\s*(\w+)\s+\w+\s*,\s*(-?(?:0x)?[0-9a-fA-F]+)\(\s*(r\d+)\s*\)', q[i]) for i in (6, 7)]
+            if not all(_im): _bad(q, 'faulting instruction must be a load/store of the form op rD,disp(rA)')
+            if (_im[0].group(1), int(_im[0].group(2), 0), _im[0].group(3)) != (_im[1].group(1), int(_im[1].group(2), 0), _im[1].group(3)): _bad(q, 'decoded faulting instruction differs (opcode, displacement, base register): stock %s vs head %s' % (q[6], q[7]))
+            if int(q[8], 0) != int(q[9], 0): _bad(q, 'base register value differs: stock %s vs head %s' % (q[8], q[9]))
+            unv = {int(x, 16) for x in q[12].split(',') if x.strip()}
             row_leads = {x for x in _lead if lo <= x < hi}
             if not unv: _bad(q, 'unvisited block list is empty: that is a normal closure, not fault-path')
             if not row_leads: _bad(q, 'no block-leader list available for this function (glprog evidence/cu354 only)')
             if not unv <= row_leads: _bad(q, 'unvisited blocks not in the row block list: %s' % ','.join('%x' % x for x in sorted(unv - row_leads)))
-            FPT[(q[0], q[1])] = 'FAULT-PATH-TESTED: both images fault identically: stock pc %s / head pc %s, address %s, registers %s (run %s); %d unvisited stock blocks of %d: %s; normal path impossible because: %s' % (q[3], q[4], q[5], q[6], q[2], len(unv), len(row_leads), q[9], q[10])
+            FPT[(q[0], q[1])] = 'FAULT-PATH-TESTED: both images fault identically: stock pc %s / head pc %s, address %s, registers %s (run %s); %d unvisited stock blocks of %d: %s; normal path impossible because: %s' % (q[3], q[4], q[5], '%s | %s base %s; other regs: %s' % (q[6], q[7], q[8], q[16]), q[2], len(unv), len(row_leads), q[12], q[13])
     FOA = {}
     _fp = os.path.join(PI, 'fault_order_only_accepted.tsv')   # coordinator Dec 18: fault-order-only DIFF accepted case by case (corpus, function, run_id, proof)
     if os.path.exists(_fp):
@@ -640,7 +645,7 @@ def main():
         sys.exit('proof_ledger: %d row(s) moved to a lower state without an entry in state_moves.tsv; list them with a reason or restore the evidence' % len(bad))
     print('  current head, per-trial block credit verified: %d ; current head, raw coverage only (GLEngine g11_* runs): %d' % (sum(1 for f in fn.values() if f['state'] in CLOSED and not f.get('nohead')) - sum(1 for f in fn.values() if f['state'] in CLOSED and f['corpus'] == 'GLEngine' and f.get('hstat') == 'current' and (f['corpus'], f['name']) not in PTC), sum(1 for f in fn.values() if f['state'] in CLOSED and f['corpus'] == 'GLEngine' and f.get('hstat') == 'current' and (f['corpus'], f['name']) not in PTC)))
     print('  closed with evidence on the CURRENT head (GLEngine rows proved only on the old head excluded): %d of %d closed (%d GLEngine rows pending rerun on 11fe9981)' % (sum(1 for f in fn.values() if f['state'] in CLOSED and not f.get('nohead')), sum(1 for f in fn.values() if f['state'] in CLOSED), sum(1 for f in fn.values() if f['state'] in CLOSED and f.get('nohead'))))
-    print('  FAULT-PATH-TESTED (same-pc fault, inclusive line only, not strict): %d ; strict + DEVIATION-TESTED + FAULT-PATH-TESTED = %d' % (nc.get('FAULT-PATH-TESTED', 0), sum(1 for f in fn.values() if f['state'] in CLOSED) + nc.get('DEVIATION-TESTED', 0) + nc.get('FAULT-PATH-TESTED', 0)))
+    print('  FAULT-PATH-TESTED (same-address fault, inclusive line only, not strict): %d ; strict + DEVIATION-TESTED + FAULT-PATH-TESTED = %d' % (nc.get('FAULT-PATH-TESTED', 0), sum(1 for f in fn.values() if f['state'] in CLOSED) + nc.get('DEVIATION-TESTED', 0) + nc.get('FAULT-PATH-TESTED', 0)))
     print('  strict %d + DEVIATION-TESTED %d = %d' % (sum(1 for f in fn.values() if f['state'] in CLOSED), nc.get('DEVIATION-TESTED', 0), sum(1 for f in fn.values() if f['state'] in CLOSED) + nc.get('DEVIATION-TESTED', 0)))
 
     # ---- write ledger
