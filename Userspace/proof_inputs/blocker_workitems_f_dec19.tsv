@@ -1,0 +1,10 @@
+#set	spec	row	blocker	work_item_for_F
+d_m2	fr_m2_chunk_c2_k1	chunk spec c2_k1	stock-normal 0/100 (stock never returns normally before a null read); rot both-normal 0	spec/inputs that make stock reach a normal return (fix the null: build the object graph the callee expects). If impossible, report the stock fault pc and address so both-image same-pc crash comparison can be evaluated.
+d_m2	fr_m2_chunk_c3_k12	chunk spec c3_k12	stock-normal 0/100; rot both-normal 0	same as c2_k1
+d_valid	fr_valid_AddSymbol_1	_AddSymbol	rot partner never completes on both sides (both-normal DT 0)	ROTNAME partner by signature (same arg count/types as _AddSymbol: inii) that returns normally in stock and head under the AddSymbol_1 graph
+d_valid	fr_valid_PPParserGetInteger_0	_PPParserGetInteger	same	partner list by signature of _PPParserGetInteger (graph arg shape p..)
+d_valid	fr_valid_PPParserGetInteger_1	_PPParserGetInteger	same	same
+d_valid	fr_valid_PPParserGetInteger_2	_PPParserGetInteger	same	same
+d_valid	fr_valid_PPParserGetInteger_3	_PPParserGetInteger	same	same
+d_valid	fr_valid_PPParserGetInteger_4	_PPParserGetInteger	same	same
+d_valid	fr_valid_PPParserGetInteger_5	_PPParserGetInteger	same	same
