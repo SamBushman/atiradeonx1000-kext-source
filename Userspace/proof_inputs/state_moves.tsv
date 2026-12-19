@@ -96,3 +96,8 @@ libGLProgrammability	TIntermAggregate__compileNode	NOT-ESTABLISHED	DEVIATION-TES
 GLEngine	_glTexEnvf_Exec	NOT-ESTABLISHED	NO-EVIDENCE	stream differs ea5fcb98->3b8fd502 under the SKIPDATA-fixed image_stream_diff (jump-table decode); old-head evidence discarded; row was never closed
 GLEngine	_glGetMapiv_Exec	NOT-ESTABLISHED	NO-EVIDENCE	stream differs ea5fcb98->3b8fd502 under the SKIPDATA-fixed image_stream_diff (jump-table decode); old-head evidence discarded; row was never closed
 GLEngine	_glTexEnviv_Exec	NOT-ESTABLISHED	NO-EVIDENCE	stream differs ea5fcb98->3b8fd502 under the SKIPDATA-fixed image_stream_diff (jump-table decode); old-head evidence discarded; row was never closed
+GLEngine	_glTexEnvfv_Exec	NOT-ESTABLISHED	NO-EVIDENCE	function changed on the new head 3e00644a (b12a5097) under the fixed tool; row was never closed
+GLEngine	_glePPParse	NOT-ESTABLISHED	NO-EVIDENCE	function changed on the new head 3e00644a (b12a5097) under the fixed tool; row was never closed
+GLEngine	_LFSParserParseOperation	NOT-ESTABLISHED	NO-EVIDENCE	function changed on the new head 3e00644a (b12a5097) under the fixed tool; row was never closed
+libGLProgrammability	_glpWriteSourceOperandSwizzle	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	cc02624b: the ori that loads the string pointer has the same immediate in both images but the content at 0xd8000 differs (not displacement-only); rerun on cc02624b required
+libGLProgrammability	getQualifierString	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	coordinator Dec 19: 20-case jump-table function whose verdict changed under the SKIPDATA-fixed tool; rerun on cc02624b required

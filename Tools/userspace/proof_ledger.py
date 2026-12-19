@@ -96,6 +96,7 @@ SPECCL = {}
 DIRN = {}
 STALE = {}
 RMU = {}
+CHG2 = set()      # GLEngine functions changed between 3b8fd502 (g11_ runs) and the current head 3e00644a (b12a5097)
 CHG = set()      # GLEngine functions whose instruction stream differs between the old head and 11fe9981 (G, image_stream_diff): nothing proved on the old head counts for them
 IMG2 = {}
 EXCT = {}
@@ -138,6 +139,8 @@ def main():
     _load_explained(R); _load_two(R, 'simulated_tier.tsv', SIMTIER); _load_two(R, 'control_trial_excluded.tsv', EXCT); _load_two(R, 'spec_closures.tsv', SPECCL); _load_dir(R); _load_two(R, 'image_stale.tsv', STALE); _load_two(R, 'run_mode_unverified.tsv', RMU); _load_two(R, 'image_d230.tsv', IMG2)
     _cp = os.path.join(R, 'Userspace', 'proof_inputs', 'gleng_changed_11fe9981.txt')
     if os.path.exists(_cp): CHG.update(x.strip() for x in open(_cp) if x.strip())
+    _cp2 = os.path.join(R, 'Userspace', 'proof_inputs', 'gleng_changed_3b8fd502_to_3e00644a.txt')
+    if os.path.exists(_cp2): CHG2.update(x.strip() for x in open(_cp2) if x.strip())
     U = os.path.join(R, 'Userspace')
     PI = os.path.join(U, 'proof_inputs')
     MISPAIR = {}
@@ -385,7 +388,7 @@ def main():
                 if on_head != 'yes':
                     f['notes'].append('run %s on a different image: not counted' % run_id)
                     continue
-                if corpus == 'GLEngine' and CHG and not run_id.startswith('g11_') and nm in CHG:
+                if corpus == 'GLEngine' and CHG and ((not run_id.startswith('g11_') and nm in CHG) or (run_id.startswith('g11_') and nm in CHG2)):
                     f['notes'].append('run %s was on the old GLEngine head; function CHANGED on 11fe9981: not counted' % run_id)
                     continue
                 if run_id.startswith('g11_'): f['g11'] = True
@@ -561,7 +564,7 @@ def main():
         if kk in CFU and st not in CLOSED + ('DEVIATION-TESTED',): f['notes'].append(CFU[kk]); st = 'CONSTANT-FOLDED-UNREACHABLE'
         if kk in DDU and st in CLOSED + ('COVERED-SHORT-EXTENT',): f['notes'].append(DDU[kk]); f['ddu'] = True; st = 'DEVIATION-TESTED'
         if f['corpus'] == 'GLEngine' and CHG:
-            if st in CLOSED and f['name'] in CHG and not f.get('g11'):
+            if st in CLOSED and ((f['name'] in CHG and not f.get('g11')) or (f.get('g11') and f['name'] in CHG2)):
                 f['notes'].append('closure was on the old GLEngine head; function CHANGED on 11fe9981 and not re-established there: demoted'); st = 'NOT-ESTABLISHED'
             elif st in CLOSED and not f.get('g11'):
                 f['notes'].append('proved on ea5fcb98; stream-identical on 11fe9981; rerun pending (not counted as evidence on the current head)'); f['nohead'] = True
@@ -595,7 +598,7 @@ def main():
             _cr = f['covruns']; _n = max(x[2] for x in _cr); _cur = CURHEAD[f['corpus']]
             def _stat(x):
                 if x[1] == _cur: return 'M'
-                if f['corpus'] == 'GLEngine' and CHG: return '1' if f['name'] in CHG else '0'
+                if f['corpus'] == 'GLEngine' and CHG: return '1' if f['name'] in (CHG2 if x[1].startswith('3b8fd502') else CHG) else '0'
                 return SDIFF.get((f['corpus'], x[1], _cur, f['name'])) or SDIFF.get((f['corpus'], x[1], _cur, '*')) or 'undiffed'
             _all = [x for x in _cr if x[2] == _n]
             _good = [x for x in _all if _stat(x) in ('M', '0')]

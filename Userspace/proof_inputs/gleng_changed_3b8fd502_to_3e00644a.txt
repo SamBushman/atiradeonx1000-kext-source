@@ -1,0 +1,6 @@
+_LFSParserParseOperation
+_glTexEnvf_CompExec
+_glTexEnvf_Exec
+_glTexEnvf_ListExec
+_glTexEnvfv_Exec
+dyld_stub_binding_helper

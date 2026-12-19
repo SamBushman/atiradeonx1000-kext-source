@@ -1,3 +1,4 @@
+_LFSParserParseOperation
 _glAccum_Exec
 _glArrayElement_Exec
 _glArrayElement_NoopExec
@@ -56,6 +57,7 @@ _glFlush_Exec
 _glFlush_RevertExec
 _glFrustum_CompExec
 _glGetConvolutionParameteriv_Exec
+_glGetMapiv_Exec
 _glGetTexLevelParameterfv_Exec_body
 _glGetTexLevelParameteriv_Exec_body
 _glGetTexParameterfv_Exec
@@ -135,8 +137,9 @@ _glScissor_ListExec
 _glSetFenceAPPLE_Exec
 _glSwap_Exec
 _glSwap_RevertExec
-_glTexEnvf_CompExec
-_glTexEnvf_ListExec
+_glTexEnvf_Exec
+_glTexEnvfv_Exec
+_glTexEnviv_Exec
 _glVertex2d_Exec
 _glVertex2dv_Exec
 _glVertex2f_Exec
@@ -188,6 +191,7 @@ _gleFeedbackTrianglesFunc_body
 _gleForceToSoftwareTCL
 _gleGenerateMipmapData
 _gleInitDrawPixelsShareObject
+_glePPParse
 _gleRenderFlatLineLoopFunc_body
 _gleRenderFlatLineStripFunc_body
 _gleRenderFlatLinesFunc_body
@@ -242,6 +246,3 @@ _gliSwitchPlugin
 _gliUpdatePluginConfig
 _updateShaderState
 dyld_stub_binding_helper
-_glGetMapiv_Exec
-_glTexEnvf_Exec
-_glTexEnviv_Exec
