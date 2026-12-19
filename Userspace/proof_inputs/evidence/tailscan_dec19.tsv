@@ -1,0 +1,809 @@
+corpus	row	addr	size	kind	target	class	owner
+GLEngine	_gleCreateEnableHashTable	0x33d8	2092	b	0x3c04	OWNED-open	_gleAddEnableHashFunc NOT-ESTABLISHED
+GLEngine	_gleVecAlloc	0x62ac	12	b	0x107e98	UNOWNED	
+GLEngine	_gleUpdateLightModel	0x7d50	72	b	0x7824	OWNED-open	_gleUpdateLightModelFunc NOT-ESTABLISHED
+GLEngine	_gleApplyViewScissorTransform	0x8674	296	b	0x8b68	OWNED-open	fprRestoreMillicodeFromF28 NO-EVIDENCE
+GLEngine	_gleSetEnable_CULL_FACE	0x165e8	84	b	0x66d8	OWNED-open	_gleUpdatePrimitiveData NOT-ESTABLISHED
+GLEngine	_gleDCBFree	0x2fcb8	12	b	0x107e58	UNOWNED	
+GLEngine	_gleFreeFunctions	0x2ffc8	116	b	0x2ff84	OWNED-open	_gleFreeFuncCache NOT-ESTABLISHED
+GLEngine	_glePPEmulatorTerminate	0x30340	8	b	0x1088d8	UNOWNED	
+GLEngine	_gleFreeMapData	0x3084c	16	b	0x107e58	UNOWNED	
+GLEngine	_glCullFace_CompExec	0x39268	56	b	0x39410	OWNED-open	_glCullFace_Exec NOT-ESTABLISHED
+GLEngine	_glEnable_CompExec	0x394ac	56	b	0x163f8	OWNED-open	_glEnable_Exec NOT-ESTABLISHED
+GLEngine	_glLoadName_CompExec	0x39530	56	b	0x395b4	OWNED-closed	_glLoadName_Exec PROVEN-SEMANTIC
+GLEngine	_glDisable_CompExec	0x39768	56	b	0x164fc	OWNED-open	_glDisable_Exec NOT-ESTABLISHED
+GLEngine	_glColor4f_Comp	0x39890	92	b	0x8b68	OWNED-open	fprRestoreMillicodeFromF28 NO-EVIDENCE
+GLEngine	_glBegin_CompExec	0x39900	112	b	0x1cacc	OWNED-open	_glBegin_Exec NOT-ESTABLISHED
+GLEngine	_glEnd_Comp	0x3a0e0	32	b	0x392ec	OWNED-open	_gleAddListItem NOT-ESTABLISHED
+GLEngine	_glLineWidth_CompExec	0x3a248	64	b	0x3a2dc	OWNED-open	_glLineWidth_Exec NOT-ESTABLISHED
+GLEngine	_glClear_CompExec	0x3a34c	56	b	0x31dcc	OWNED-open	_glClear_Exec NOT-ESTABLISHED
+GLEngine	_glStencilFunc_CompExec	0x3a408	72	b	0x3a4ac	OWNED-open	_glStencilFunc_Exec NOT-ESTABLISHED
+GLEngine	_glStencilOp_CompExec	0x3a550	72	b	0x3a5f4	OWNED-open	_glStencilOp_Exec NOT-ESTABLISHED
+GLEngine	_glColorMask_CompExec	0x3a700	80	b	0x1b6a4	OWNED-closed	_glColorMask_Exec PROVEN-SEMANTIC
+GLEngine	_glDepthMask_CompExec	0x3a7b4	56	b	0x165a8	OWNED-closed	_glDepthMask_Exec PROVEN-SEMANTIC
+GLEngine	_glNormal3f_CompExec	0x3a86c	96	b	0x3a940	OWNED-closed	_glNormal3f_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glPushMatrix_CompExec	0x3aa74	48	b	0x3337c	OWNED-open	_glPushMatrix_Exec NOT-ESTABLISHED
+GLEngine	_glPushMatrix_Comp	0x3aaa4	32	b	0x392ec	OWNED-open	_gleAddListItem NOT-ESTABLISHED
+GLEngine	_glScalef_CompExec	0x3aac4	96	b	0x327b0	OWNED-open	_glScale_Exec NOT-ESTABLISHED
+GLEngine	_glPopMatrix_CompExec	0x3ab98	48	b	0x33830	OWNED-open	_glPopMatrix_Exec NOT-ESTABLISHED
+GLEngine	_glPopMatrix_Comp	0x3abc8	32	b	0x392ec	OWNED-open	_gleAddListItem NOT-ESTABLISHED
+GLEngine	_glTranslatef_CompExec	0x3abe8	96	b	0x32098	OWNED-open	_glTranslate_Exec NOT-ESTABLISHED
+GLEngine	_glEndList_Exec	0x3adac	40	b	0x3add4	OWNED-open	_gleEndList NOT-ESTABLISHED
+GLEngine	_glTranslated_CompExec	0x43770	96	b	0x32098	OWNED-open	_glTranslate_Exec NOT-ESTABLISHED
+GLEngine	_gleOptimizedListFreeFunc	0x459cc	108	b	0x108358	UNOWNED	
+GLEngine	_gleSetEnable_TEXTURE_2D	0x48818	80	b	0x9190	OWNED-open	_gleUpdateTextureParams NOT-ESTABLISHED
+GLEngine	_gleRemoveAttribElem	0x4ad00	56	b	0x107e58	UNOWNED	
+GLEngine	_glEnableClientState_Exec	0x4c730	44	b	0x44b18	OWNED-open	_gleSetClientEnableFlag NOT-ESTABLISHED
+GLEngine	_glDisableClientState_Exec	0x4f20c	44	b	0x44b18	OWNED-open	_gleSetClientEnableFlag NOT-ESTABLISHED
+GLEngine	_gleSetEnable_TEXTURE_3D	0x4f25c	80	b	0x9190	OWNED-open	_gleUpdateTextureParams NOT-ESTABLISHED
+GLEngine	_gleFreeFenceObject	0x50530	52	b	0x107e58	UNOWNED	
+GLEngine	_glFrontFace_Exec	0x558a8	76	b	0x9404	OWNED-open	_gleUpdatePolyMode NOT-ESTABLISHED
+GLEngine	_glAccum_CompExec	0x56c44	72	b	0x56958	OWNED-open	_glAccum_Exec NOT-ESTABLISHED
+GLEngine	_glActiveTexture_CompExec	0x56d00	56	b	0x1663c	OWNED-open	_glActiveTexture_Exec NOT-ESTABLISHED
+GLEngine	_glAlphaFunc_CompExec	0x56dc0	72	b	0x16484	OWNED-open	_glAlphaFunc_Exec NOT-ESTABLISHED
+GLEngine	_glVertexArrayParameteriEXT_CompExec	0x56fe0	64	b	0x56e88	OWNED-open	_glVertexArrayParameteriEXT_Exec NOT-ESTABLISHED
+GLEngine	_glPushAttrib_CompExec	0x57094	56	b	0x48f14	OWNED-open	_glPushAttrib_Exec NOT-ESTABLISHED
+GLEngine	_glPopAttrib_Comp	0x570f0	32	b	0x392ec	OWNED-open	_gleAddListItem NOT-ESTABLISHED
+GLEngine	_glPopAttrib_CompExec	0x57110	48	b	0x4ac44	OWNED-open	_glPopAttrib_Exec NOT-ESTABLISHED
+GLEngine	_glBlendFunc_CompExec	0x57e8c	64	b	0x1b5fc	OWNED-open	_glBlendFunc_Exec NOT-ESTABLISHED
+GLEngine	_glBlendColor_Comp	0x57f00	92	b	0x8b68	OWNED-open	fprRestoreMillicodeFromF28 NO-EVIDENCE
+GLEngine	_glBlendEquation_CompExec	0x58194	56	b	0x58114	OWNED-open	_glBlendEquation_Exec NOT-ESTABLISHED
+GLEngine	_glBlendFuncSeparate_CompExec	0x58360	80	b	0x58268	OWNED-open	_glBlendFuncSeparate_Exec NOT-ESTABLISHED
+GLEngine	_glBlendEquationSeparateEXT_CompExec	0x584e0	64	b	0x58430	OWNED-open	_glBlendEquationSeparateEXT_Exec NOT-ESTABLISHED
+GLEngine	_glClearAccum_Comp	0x59a98	92	b	0x8b68	OWNED-open	fprRestoreMillicodeFromF28 NO-EVIDENCE
+GLEngine	_glClearColor_Comp	0x59ca0	92	b	0x8b68	OWNED-open	fprRestoreMillicodeFromF28 NO-EVIDENCE
+GLEngine	_glClearDepth_CompExec	0x59dd8	64	b	0x31554	OWNED-open	_glClearDepth_Exec NOT-ESTABLISHED
+GLEngine	_glClearIndex_CompExec	0x59ee8	64	b	0x59e94	OWNED-closed	_glClearIndex_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glClearStencil_CompExec	0x59fd8	56	b	0x59f9c	OWNED-closed	_glClearStencil_Exec PROVEN-SEMANTIC
+GLEngine	_glClipPlane_CompExec	0x5a28c	64	b	0x5a0ac	OWNED-open	_glClipPlane_Exec NOT-ESTABLISHED
+GLEngine	_glColor3b_CompExec	0x5a52c	72	b	0x5a468	OWNED-open	_glColor3b_Exec COVERED-CONTROLS-PENDING
+GLEngine	_glColor3bv_CompExec	0x5a72c	56	b	0x5a650	OWNED-open	_glColor3bv_Exec COVERED-CONTROLS-PENDING
+GLEngine	_glColor3dv_CompExec	0x5a934	56	b	0x5a8ec	OWNED-open	_glColor3dv_Exec NOT-ESTABLISHED
+GLEngine	_glColor3i_CompExec	0x5ad5c	72	b	0x5ac98	OWNED-open	_glColor3i_Exec COVERED-CONTROLS-PENDING
+GLEngine	_glColor3iv_CompExec	0x5af44	56	b	0x5ae74	OWNED-open	_glColor3iv_Exec COVERED-CONTROLS-PENDING
+GLEngine	_glColor3s_CompExec	0x5b10c	72	b	0x5b048	OWNED-open	_glColor3s_Exec COVERED-CONTROLS-PENDING
+GLEngine	_glColor3sv_CompExec	0x5b2f4	56	b	0x5b224	OWNED-open	_glColor3sv_Exec COVERED-CONTROLS-PENDING
+GLEngine	_glColor3ui_CompExec	0x5b6ac	72	b	0x5b5fc	OWNED-open	_glColor3ui_Exec COVERED-CONTROLS-PENDING
+GLEngine	_glColor3uiv_CompExec	0x5b86c	56	b	0x5b7b0	OWNED-open	_glColor3uiv_Exec COVERED-CONTROLS-PENDING
+GLEngine	_glColor3us_CompExec	0x5ba1c	72	b	0x5b964	OWNED-open	_glColor3us_Exec COVERED-CONTROLS-PENDING
+GLEngine	_glColor3usv_CompExec	0x5bbec	56	b	0x5bb28	OWNED-open	_glColor3usv_Exec COVERED-CONTROLS-PENDING
+GLEngine	_glColor4b_CompExec	0x5bdec	80	b	0x5bd14	OWNED-open	_glColor4b_Exec COVERED-CONTROLS-PENDING
+GLEngine	_glColor4bv_CompExec	0x5c038	56	b	0x5bf40	OWNED-open	_glColor4bv_Exec COVERED-CONTROLS-PENDING
+GLEngine	_glColor4d_Comp	0x5c070	108	b	0x8b68	OWNED-open	fprRestoreMillicodeFromF28 NO-EVIDENCE
+GLEngine	_glColor4dv_CompExec	0x5c200	56	b	0x5c1b4	OWNED-open	_glColor4dv_Exec NOT-ESTABLISHED
+GLEngine	_glColor4i_CompExec	0x5c518	80	b	0x5c440	OWNED-open	_glColor4i_Exec COVERED-CONTROLS-PENDING
+GLEngine	_glColor4iv_CompExec	0x5c744	56	b	0x5c65c	OWNED-open	_glColor4iv_Exec COVERED-CONTROLS-PENDING
+GLEngine	_glColor4s_CompExec	0x5c944	80	b	0x5c86c	OWNED-open	_glColor4s_Exec COVERED-CONTROLS-PENDING
+GLEngine	_glColor4sv_CompExec	0x5cb70	56	b	0x5ca88	OWNED-open	_glColor4sv_Exec COVERED-CONTROLS-PENDING
+GLEngine	_glColor4ui_CompExec	0x5cf3c	80	b	0x5ce7c	OWNED-open	_glColor4ui_Exec COVERED-CONTROLS-PENDING
+GLEngine	_glColor4uiv_CompExec	0x5d138	56	b	0x5d068	OWNED-open	_glColor4uiv_Exec COVERED-CONTROLS-PENDING
+GLEngine	_glColor4us_CompExec	0x5d320	80	b	0x5d254	OWNED-open	_glColor4us_Exec COVERED-CONTROLS-PENDING
+GLEngine	_glColor4usv_CompExec	0x5d534	56	b	0x5d458	OWNED-open	_glColor4usv_Exec COVERED-CONTROLS-PENDING
+GLEngine	_glIndexd_CompExec	0x5d60c	64	b	0x5d5e4	OWNED-closed	_glIndexd_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glIndexdv_CompExec	0x5d6d8	56	b	0x5d6ac	OWNED-closed	_glIndexdv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glIndexf_CompExec	0x5d794	64	b	0x5d770	OWNED-closed	_glIndexf_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glIndexi_CompExec	0x5d94c	56	b	0x5d908	OWNED-closed	_glIndexi_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glIndexs_CompExec	0x5db3c	56	b	0x5daf8	OWNED-closed	_glIndexs_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glIndexub_CompExec	0x5dd2c	56	b	0x5dce8	OWNED-closed	_glIndexub_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glIndexubv_CompExec	0x5de28	56	b	0x5dde0	OWNED-closed	_glIndexubv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glColorMaterial_CompExec	0x5df9c	64	b	0x5dee0	OWNED-open	_glColorMaterial_Exec NOT-ESTABLISHED
+GLEngine	_glSecondaryColor3b_CompExec	0x5e150	72	b	0x5dffc	OWNED-closed	_glSecondaryColor3b_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glSecondaryColor3bv_CompExec	0x5e314	56	b	0x5e198	OWNED-closed	_glSecondaryColor3bv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glSecondaryColor3s_CompExec	0x5e4a0	72	b	0x5e34c	OWNED-closed	_glSecondaryColor3s_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glSecondaryColor3sv_CompExec	0x5e64c	56	b	0x5e4e8	OWNED-closed	_glSecondaryColor3sv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glSecondaryColor3i_CompExec	0x5e7d8	72	b	0x5e684	OWNED-closed	_glSecondaryColor3i_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glSecondaryColor3iv_CompExec	0x5e984	56	b	0x5e820	OWNED-closed	_glSecondaryColor3iv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glSecondaryColor3f_CompExec	0x5ea40	96	b	0x5e9bc	OWNED-closed	_glSecondaryColor3f_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glSecondaryColor3fv_CompExec	0x5eb1c	56	b	0x5eaa0	OWNED-closed	_glSecondaryColor3fv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glSecondaryColor3d_CompExec	0x5ebf0	96	b	0x5eb54	OWNED-closed	_glSecondaryColor3d_Exec PROVEN-STATIC
+GLEngine	_glSecondaryColor3dv_CompExec	0x5ece4	56	b	0x5ec50	OWNED-closed	_glSecondaryColor3dv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glSecondaryColor3ub_CompExec	0x5ee54	72	b	0x5ed1c	OWNED-closed	_glSecondaryColor3ub_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glSecondaryColor3ubv_CompExec	0x5efe4	56	b	0x5ee9c	OWNED-closed	_glSecondaryColor3ubv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glSecondaryColor3us_CompExec	0x5f154	72	b	0x5f01c	OWNED-closed	_glSecondaryColor3us_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glSecondaryColor3usv_CompExec	0x5f2e4	56	b	0x5f19c	OWNED-closed	_glSecondaryColor3usv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glSecondaryColor3ui_CompExec	0x5f448	72	b	0x5f31c	OWNED-closed	_glSecondaryColor3ui_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glSecondaryColor3uiv_CompExec	0x5f5cc	56	b	0x5f490	OWNED-closed	_glSecondaryColor3uiv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glColorTable_CompExec	0x5ff2c	96	b	0x5fbd0	OWNED-open	_glColorTable_Exec NOT-ESTABLISHED
+GLEngine	_glColorSubTable_CompExec	0x606a0	96	b	0x60414	OWNED-open	_glColorSubTable_Exec NOT-ESTABLISHED
+GLEngine	_glCopyColorTable_CompExec	0x60c78	88	b	0x607a8	OWNED-open	_glCopyColorTable_Exec NOT-ESTABLISHED
+GLEngine	_glCopyColorSubTable_CompExec	0x6118c	88	b	0x60d78	OWNED-open	_glCopyColorSubTable_Exec NOT-ESTABLISHED
+GLEngine	_glColorTableParameterfv_CompExec	0x61710	72	b	0x615f4	OWNED-open	_glColorTableParameterfv_Exec NOT-ESTABLISHED
+GLEngine	_glColorTableParameteriv_CompExec	0x61a08	72	b	0x61814	OWNED-open	_glColorTableParameteriv_Exec NOT-ESTABLISHED
+GLEngine	_glCopyPixels_CompExec	0x62224	88	b	0x55204	OWNED-open	_glCopyPixels_Exec NOT-ESTABLISHED
+GLEngine	_glDepthFunc_CompExec	0x62590	56	b	0x315e0	OWNED-closed	_glDepthFunc_Exec PROVEN-SEMANTIC
+GLEngine	_glDepthRange_CompExec	0x62798	80	b	0x62658	OWNED-open	_glDepthRange_Exec NOT-ESTABLISHED
+GLEngine	_glDepthBoundsEXT_CompExec	0x6294c	80	b	0x62878	OWNED-open	_glDepthBoundsEXT_Exec NOT-ESTABLISHED
+GLEngine	_glCallLists_Comp	0x62a88	164	b	0x483a4	OWNED-open	_gleCopy NOT-ESTABLISHED
+GLEngine	_glCallLists_CompExec	0x62e50	72	b	0x62b2c	OWNED-open	_glCallLists_Exec NOT-ESTABLISHED
+GLEngine	_glListBase_CompExec	0x62f88	56	b	0x62f5c	OWNED-closed	_glListBase_Exec PROVEN-SEMANTIC
+GLEngine	_glDrawBuffer_CompExec	0x6320c	56	b	0x63034	OWNED-open	_glDrawBuffer_Exec NOT-ESTABLISHED
+GLEngine	_glDrawBuffersARB_CompExec	0x635cc	64	b	0x6330c	OWNED-open	_glDrawBuffersARB_Exec DEVIATION-TESTED
+GLEngine	_glDrawPixels_CompExec	0x6437c	88	b	0x63d8c	OWNED-open	_glDrawPixels_Exec NOT-ESTABLISHED
+GLEngine	_glEdgeFlag_CompExec	0x646f8	56	b	0x646e8	OWNED-closed	_glEdgeFlag_Exec PROVEN-STATIC
+GLEngine	_glEdgeFlagv_CompExec	0x64794	56	b	0x64780	OWNED-closed	_glEdgeFlagv_Exec PROVEN-STATIC
+GLEngine	_glEvalCoord1dv_Exec	0x648e4	12	b	0xdf0f4	OWNED-open	_gleEvalMap1 NOT-ESTABLISHED
+GLEngine	_glEvalCoord1fv_Exec	0x64a38	8	b	0xdf0f4	OWNED-open	_gleEvalMap1 NOT-ESTABLISHED
+GLEngine	_glEvalCoord2dv_Exec	0x64bcc	20	b	0xe0df0	OWNED-open	_gleEvalMap2 NOT-ESTABLISHED
+GLEngine	_glEvalCoord2fv_Exec	0x64d5c	12	b	0xe0df0	OWNED-open	_gleEvalMap2 NOT-ESTABLISHED
+GLEngine	_glEvalMesh1_CompExec	0x64f58	72	b	0x64e30	OWNED-open	_glEvalMesh1_Exec NOT-ESTABLISHED
+GLEngine	_glEvalMesh2_CompExec	0x65528	88	b	0x65048	OWNED-open	_glEvalMesh2_Exec NOT-ESTABLISHED
+GLEngine	_glPassThrough_CompExec	0x658c4	64	b	0x502c0	OWNED-open	_glPassThrough_Exec NOT-ESTABLISHED
+GLEngine	_glFinishFenceAPPLE_Exec	0x659ec	48	b	0xcd410	OWNED-open	_gleFinishFence NOT-ESTABLISHED
+GLEngine	_glFinishFenceAPPLE_CompExec	0x65b8c	56	b	0x659ec	OWNED-closed	_glFinishFenceAPPLE_Exec PROVEN-SEMANTIC
+GLEngine	_glFinishObjectAPPLE_CompExec	0x65bc4	64	b	0x52afc	OWNED-open	_glFinishObjectAPPLE_Exec NOT-ESTABLISHED
+GLEngine	_glFogf_CompExec	0x675f4	72	b	0x53634	OWNED-open	_glFogf_Exec NOT-ESTABLISHED
+GLEngine	_glFogfv_CompExec	0x676dc	64	b	0x531ec	OWNED-open	_glFogfv_Exec NOT-ESTABLISHED
+GLEngine	_glFogi_CompExec	0x6779c	64	b	0x67748	OWNED-closed	_glFogi_Comp VERIFIED-DIFFERENTIAL
+GLEngine	_glFogiv_CompExec	0x67cc4	64	b	0x6787c	OWNED-open	_glFogiv_Exec NOT-ESTABLISHED
+GLEngine	_glFogCoordf_CompExec	0x67e94	64	b	0x67e64	OWNED-closed	_glFogCoordf_Exec PROVEN-STATIC
+GLEngine	_glFogCoordfv_CompExec	0x67ed4	56	b	0x67e6c	OWNED-open	_glFogCoordfv_Exec NO-EVIDENCE
+GLEngine	_glFogCoordd_CompExec	0x67f0c	64	b	0x67e78	OWNED-closed	_glFogCoordd_Exec PROVEN-STATIC
+GLEngine	_glFogCoorddv_CompExec	0x67f4c	56	b	0x67e84	OWNED-closed	_glFogCoorddv_Exec PROVEN-STATIC
+GLEngine	_glFrontFace_CompExec	0x67ff8	56	b	0x558a8	OWNED-closed	_glFrontFace_Exec PROVEN-SEMANTIC
+GLEngine	_glFrustum_Comp	0x68198	408	b	0x8b54	OWNED-open	restFP NO-EVIDENCE
+GLEngine	_glHint_CompExec	0x68428	64	b	0x17384	OWNED-open	_glHint_Exec NOT-ESTABLISHED
+GLEngine	_glConvolutionFilter1D_CompExec	0x6aff4	96	b	0x69188	OWNED-open	_glConvolutionFilter1D_Exec NOT-ESTABLISHED
+GLEngine	_glConvolutionFilter2D_CompExec	0x6b054	104	b	0x69300	OWNED-open	_glConvolutionFilter2D_Exec NOT-ESTABLISHED
+GLEngine	_glConvolutionParameteriv_CompExec	0x6b19c	72	b	0x69548	OWNED-open	_glConvolutionParameteriv_Exec NOT-ESTABLISHED
+GLEngine	_glCopyConvolutionFilter1D_CompExec	0x6b1e4	88	b	0x6996c	OWNED-open	_glCopyConvolutionFilter1D_Exec NOT-ESTABLISHED
+GLEngine	_glCopyConvolutionFilter2D_CompExec	0x6b23c	96	b	0x69ca4	OWNED-open	_glCopyConvolutionFilter2D_Exec NOT-ESTABLISHED
+GLEngine	_glSeparableFilter2D_CompExec	0x6b29c	116	b	0x6a6ac	OWNED-open	_glSeparableFilter2D_Exec NOT-ESTABLISHED
+GLEngine	_glHistogram_CompExec	0x6b310	80	b	0x6ad0c	OWNED-open	_glHistogram_Exec NOT-ESTABLISHED
+GLEngine	_glMinmax_CompExec	0x6b360	72	b	0x6ae24	OWNED-open	_glMinmax_Exec NOT-ESTABLISHED
+GLEngine	_glResetHistogram_CompExec	0x6b3a8	56	b	0x6ae9c	OWNED-open	_glResetHistogram_Exec NOT-ESTABLISHED
+GLEngine	_glResetMinmax_CompExec	0x6b3e0	56	b	0x6af48	OWNED-open	_glResetMinmax_Exec NOT-ESTABLISHED
+GLEngine	_glLightf_CompExec	0x6b798	80	b	0x6b4b0	OWNED-open	_glLightf_Exec NOT-ESTABLISHED
+GLEngine	_glLightfv_CompExec	0x6b90c	72	b	0x31658	OWNED-open	_glLightfv_Exec NOT-ESTABLISHED
+GLEngine	_glLighti_CompExec	0x6bcec	72	b	0x6b9e4	OWNED-open	_glLighti_Exec NOT-ESTABLISHED
+GLEngine	_glLightiv_CompExec	0x6c75c	72	b	0x6be58	OWNED-open	_glLightiv_Exec NOT-ESTABLISHED
+GLEngine	_glLightModelf_CompExec	0x6ce68	72	b	0x6cc74	OWNED-open	_glLightModelf_Exec NOT-ESTABLISHED
+GLEngine	_glLightModelfv_CompExec	0x6d254	64	b	0x6cf9c	OWNED-open	_glLightModelfv_Exec NOT-ESTABLISHED
+GLEngine	_glLightModeli_CompExec	0x6d314	64	b	0x48868	OWNED-open	_glLightModeli_Exec NOT-ESTABLISHED
+GLEngine	_glLightModeliv_CompExec	0x6d6d0	64	b	0x6d440	OWNED-open	_glLightModeliv_Exec NOT-ESTABLISHED
+GLEngine	_glLogicOp_CompExec	0x6d97c	56	b	0x6d924	OWNED-open	_glLogicOp_Exec NOT-ESTABLISHED
+GLEngine	_glMap1d_CompExec	0x6e938	116	b	0x6e5d0	OWNED-open	_glMap1d_Exec NOT-ESTABLISHED
+GLEngine	_glMap1f_CompExec	0x6f12c	112	b	0x6ede4	OWNED-open	_glMap1f_Exec NOT-ESTABLISHED
+GLEngine	_glMapVertexAttrib1fARB_CompExec	0x6f508	120	b	0x6f34c	OWNED-open	_glMapVertexAttrib1fARB_Exec NOT-ESTABLISHED
+GLEngine	_glMapVertexAttrib1dARB_CompExec	0x6f90c	128	b	0x6f740	OWNED-open	_glMapVertexAttrib1dARB_Exec NOT-ESTABLISHED
+GLEngine	_glMapGrid1d_CompExec	0x759b8	88	b	0x75920	OWNED-open	_glMapGrid1d_Exec NOT-ESTABLISHED
+GLEngine	_glIndexMask_CompExec	0x75f98	56	b	0x75f60	OWNED-closed	_glIndexMask_Exec PROVEN-SEMANTIC
+GLEngine	_glStencilMask_CompExec	0x7607c	56	b	0x2244c	OWNED-closed	_glStencilMask_Exec PROVEN-SEMANTIC
+GLEngine	_glStencilMaskSeparate_CompExec	0x761b8	64	b	0x76134	OWNED-open	_glStencilMaskSeparate_Exec NOT-ESTABLISHED
+GLEngine	_glMaterialf_CompExec	0x76290	80	b	0x4aa58	OWNED-open	_glMaterialf_Exec NOT-ESTABLISHED
+GLEngine	_glMateriali_CompExec	0x764d4	72	b	0x76370	OWNED-open	_glMateriali_Exec NOT-ESTABLISHED
+GLEngine	_glMaterialiv_CompExec	0x76e1c	72	b	0x7666c	OWNED-open	_glMaterialiv_Exec NOT-ESTABLISHED
+GLEngine	_glLoadIdentity_Comp	0x77410	32	b	0x392ec	OWNED-open	_gleAddListItem NOT-ESTABLISHED
+GLEngine	_glLoadIdentity_CompExec	0x77430	48	b	0x160e0	OWNED-open	_glLoadIdentity_Exec NOT-ESTABLISHED
+GLEngine	_glLoadMatrixd_CompExec	0x774e8	56	b	0x52224	OWNED-open	_glLoadMatrixd_Exec NOT-ESTABLISHED
+GLEngine	_glLoadMatrixf_CompExec	0x775a8	56	b	0x4f108	OWNED-open	_glLoadMatrixf_Exec NOT-ESTABLISHED
+GLEngine	_glLoadTransposeMatrixd_CompExec	0x776e8	56	b	0x77668	OWNED-open	_glLoadTransposeMatrixd_Exec NOT-ESTABLISHED
+GLEngine	_glLoadTransposeMatrixf_CompExec	0x77828	56	b	0x777a8	OWNED-open	_glLoadTransposeMatrixf_Exec NOT-ESTABLISHED
+GLEngine	_glMatrixMode_CompExec	0x77860	56	b	0x15ff4	OWNED-open	_glMatrixMode_Exec NOT-ESTABLISHED
+GLEngine	_glMultMatrixd_CompExec	0x77920	56	b	0x48a58	OWNED-open	_glMultMatrixd_Exec NOT-ESTABLISHED
+GLEngine	_glMultMatrixf_CompExec	0x779e0	56	b	0x564e0	OWNED-open	_glMultMatrixf_Exec NOT-ESTABLISHED
+GLEngine	_glMultTransposeMatrixd_CompExec	0x77b2c	56	b	0x77aa0	OWNED-open	_glMultTransposeMatrixd_Exec NOT-ESTABLISHED
+GLEngine	_glMultTransposeMatrixf_CompExec	0x77c78	56	b	0x77bec	OWNED-open	_glMultTransposeMatrixf_Exec NOT-ESTABLISHED
+GLEngine	_glNormal3b_CompExec	0x77df4	72	b	0x77d74	OWNED-closed	_glNormal3b_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glNormal3bv_CompExec	0x77fa8	56	b	0x77f10	OWNED-closed	_glNormal3bv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glNormal3dv_CompExec	0x78170	56	b	0x78148	OWNED-closed	_glNormal3dv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glNormal3fv_CompExec	0x78224	56	b	0x78208	OWNED-closed	_glNormal3fv_Exec PROVEN-STATIC
+GLEngine	_glNormal3i_CompExec	0x783bc	72	b	0x7825c	OWNED-closed	_glNormal3i_Comp VERIFIED-DIFFERENTIAL
+GLEngine	_glNormal3iv_CompExec	0x78574	56	b	0x784d8	OWNED-closed	_glNormal3iv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glNormal3s_CompExec	0x786f0	72	b	0x78670	OWNED-closed	_glNormal3s_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glNormal3sv_CompExec	0x7888c	56	b	0x78800	OWNED-closed	_glNormal3sv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glBeginQuery_CompExec	0x790f4	64	b	0x78a18	OWNED-open	_glBeginQuery_Exec NOT-ESTABLISHED
+GLEngine	_glEndQuery_CompExec	0x79134	56	b	0x78d30	OWNED-open	_glEndQuery_Exec NOT-ESTABLISHED
+GLEngine	_glOrtho_Comp	0x79558	364	b	0x8b54	OWNED-open	restFP NO-EVIDENCE
+GLEngine	_glBindProgramARB_CompExec	0x79790	64	b	0x2270c	OWNED-open	_glBindProgramARB_Exec NOT-ESTABLISHED
+GLEngine	_glProgramEnvParameter4dARB_Comp	0x79c70	124	b	0x8b68	OWNED-open	fprRestoreMillicodeFromF28 NO-EVIDENCE
+GLEngine	_glProgramEnvParameter4fARB_Comp	0x79d74	108	b	0x8b68	OWNED-open	fprRestoreMillicodeFromF28 NO-EVIDENCE
+GLEngine	_glProgramEnvParameter4fvARB_CompExec	0x79f80	72	b	0x4f2ac	OWNED-open	_glProgramEnvParameter4fvARB_Exec NOT-ESTABLISHED
+GLEngine	_glProgramLocalParameter4dARB_Comp	0x7a2bc	124	b	0x8b68	OWNED-open	fprRestoreMillicodeFromF28 NO-EVIDENCE
+GLEngine	_glProgramLocalParameter4fARB_Comp	0x7a3c0	108	b	0x8b68	OWNED-open	fprRestoreMillicodeFromF28 NO-EVIDENCE
+GLEngine	_glProgramLocalParameter4fvARB_CompExec	0x7a5cc	72	b	0x260fc	OWNED-open	_glProgramLocalParameter4fvARB_Exec NOT-ESTABLISHED
+GLEngine	_glProgramStringARB_CompExec	0x7a730	80	b	0x22aa4	OWNED-open	_glProgramStringARB_Exec NOT-ESTABLISHED
+GLEngine	_glPixelMapfv_CompExec	0x7b3d4	72	b	0x7accc	OWNED-open	_glPixelMapfv_Exec NOT-ESTABLISHED
+GLEngine	_glPixelMapuiv_CompExec	0x7bbdc	72	b	0x7b54c	OWNED-open	_glPixelMapuiv_Exec NOT-ESTABLISHED
+GLEngine	_glPixelMapusv_CompExec	0x7c420	72	b	0x7bd60	OWNED-open	_glPixelMapusv_Exec NOT-ESTABLISHED
+GLEngine	_glPixelTransferf_CompExec	0x7dee0	72	b	0x7d814	OWNED-open	_glPixelTransferf_Exec NOT-ESTABLISHED
+GLEngine	_glPixelTransferi_CompExec	0x7dfa8	64	b	0x26358	OWNED-open	_glPixelTransferi_Exec NOT-ESTABLISHED
+GLEngine	_glPixelZoom_CompExec	0x7e114	80	b	0x7e078	OWNED-open	_glPixelZoom_Exec NOT-ESTABLISHED
+GLEngine	_glPNTrianglesiATIX_CompExec	0x7e2ac	64	b	0x7e1e4	OWNED-open	_glPNTrianglesiATIX_Exec NOT-ESTABLISHED
+GLEngine	_glPointParameterf_CompExec	0x7e66c	72	b	0x7e42c	OWNED-open	_glPointParameterf_Exec NOT-ESTABLISHED
+GLEngine	_glPointParameterfv_CompExec	0x7e9dc	64	b	0x7e6e0	OWNED-open	_glPointParameterfv_Exec NOT-ESTABLISHED
+GLEngine	_glPointParameteriARB_CompExec	0x7eca8	64	b	0x7ea74	OWNED-open	_glPointParameteriARB_Exec NOT-ESTABLISHED
+GLEngine	_glPointParameterivARB_CompExec	0x7f058	64	b	0x7ed14	OWNED-open	_glPointParameterivARB_Exec NOT-ESTABLISHED
+GLEngine	_glPointSize_CompExec	0x7f16c	64	b	0x4ff44	OWNED-open	_glPointSize_Exec NOT-ESTABLISHED
+GLEngine	_glPolygonMode_CompExec	0x7f22c	64	b	0x32258	OWNED-open	_glPolygonMode_Exec NOT-ESTABLISHED
+GLEngine	_glPolygonOffset_CompExec	0x7f338	80	b	0x7f2fc	OWNED-closed	_glPolygonOffset_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glSetRasterPos_Comp	0x7f3e0	92	b	0x8b68	OWNED-open	fprRestoreMillicodeFromF28 NO-EVIDENCE
+GLEngine	_glRasterPos2d_Comp	0x7f43c	44	b	0x7f3e0	OWNED-closed	_glSetRasterPos_Comp VERIFIED-DIFFERENTIAL
+GLEngine	_glRasterPos2d_CompExec	0x7f744	80	b	0x7f468	OWNED-open	_glRasterPos2d_Exec NOT-ESTABLISHED
+GLEngine	_glRasterPos2dv_Comp	0x7f794	52	b	0x7f3e0	OWNED-closed	_glSetRasterPos_Comp VERIFIED-DIFFERENTIAL
+GLEngine	_glRasterPos2dv_CompExec	0x7fa90	56	b	0x7f7c8	OWNED-open	_glRasterPos2dv_Exec NOT-ESTABLISHED
+GLEngine	_glRasterPos2f_Comp	0x7fac8	36	b	0x7f3e0	OWNED-closed	_glSetRasterPos_Comp VERIFIED-DIFFERENTIAL
+GLEngine	_glRasterPos2f_CompExec	0x7fdc8	80	b	0x7faec	OWNED-open	_glRasterPos2f_Exec NOT-ESTABLISHED
+GLEngine	_glRasterPos2fv_Comp	0x7fe18	44	b	0x7f3e0	OWNED-closed	_glSetRasterPos_Comp VERIFIED-DIFFERENTIAL
+GLEngine	_glRasterPos2fv_CompExec	0x80104	56	b	0x7fe44	OWNED-open	_glRasterPos2fv_Exec NOT-ESTABLISHED
+GLEngine	_glRasterPos2i_CompExec	0x801b4	64	b	0x54550	OWNED-open	_glRasterPos2i_Exec NOT-ESTABLISHED
+GLEngine	_glRasterPos2iv_CompExec	0x8055c	56	b	0x80274	OWNED-open	_glRasterPos2iv_Exec NOT-ESTABLISHED
+GLEngine	_glRasterPos2s_CompExec	0x808f0	64	b	0x8060c	OWNED-open	_glRasterPos2s_Exec NOT-ESTABLISHED
+GLEngine	_glRasterPos2sv_CompExec	0x80c98	56	b	0x809b0	OWNED-open	_glRasterPos2sv_Exec NOT-ESTABLISHED
+GLEngine	_glRasterPos3d_Comp	0x80cd0	40	b	0x7f3e0	OWNED-closed	_glSetRasterPos_Comp VERIFIED-DIFFERENTIAL
+GLEngine	_glRasterPos3d_CompExec	0x80fe0	96	b	0x80cf8	OWNED-open	_glRasterPos3d_Exec NOT-ESTABLISHED
+GLEngine	_glRasterPos3dv_Comp	0x81040	52	b	0x7f3e0	OWNED-closed	_glSetRasterPos_Comp VERIFIED-DIFFERENTIAL
+GLEngine	_glRasterPos3dv_CompExec	0x8133c	56	b	0x81074	OWNED-open	_glRasterPos3dv_Exec NOT-ESTABLISHED
+GLEngine	_glRasterPos3f_Comp	0x81374	28	b	0x7f3e0	OWNED-closed	_glSetRasterPos_Comp VERIFIED-DIFFERENTIAL
+GLEngine	_glRasterPos3f_CompExec	0x81678	96	b	0x81390	OWNED-open	_glRasterPos3f_Exec NOT-ESTABLISHED
+GLEngine	_glRasterPos3fv_Comp	0x816d8	40	b	0x7f3e0	OWNED-closed	_glSetRasterPos_Comp VERIFIED-DIFFERENTIAL
+GLEngine	_glRasterPos3fv_CompExec	0x819bc	56	b	0x81700	OWNED-open	_glRasterPos3fv_Exec NOT-ESTABLISHED
+GLEngine	_glRasterPos3i_CompExec	0x81d6c	72	b	0x81a78	OWNED-open	_glRasterPos3i_Exec NOT-ESTABLISHED
+GLEngine	_glRasterPos3iv_CompExec	0x8213c	56	b	0x81e44	OWNED-open	_glRasterPos3iv_Exec NOT-ESTABLISHED
+GLEngine	_glRasterPos3s_CompExec	0x824ec	72	b	0x821f8	OWNED-open	_glRasterPos3s_Exec NOT-ESTABLISHED
+GLEngine	_glRasterPos3sv_CompExec	0x828bc	56	b	0x825c4	OWNED-open	_glRasterPos3sv_Exec NOT-ESTABLISHED
+GLEngine	_glRasterPos4d_Comp	0x828f4	20	b	0x7f3e0	OWNED-closed	_glSetRasterPos_Comp VERIFIED-DIFFERENTIAL
+GLEngine	_glRasterPos4dv_Comp	0x82c2c	36	b	0x7f3e0	OWNED-closed	_glSetRasterPos_Comp VERIFIED-DIFFERENTIAL
+GLEngine	_glRasterPos4dv_CompExec	0x82f10	56	b	0x82c50	OWNED-open	_glRasterPos4dv_Exec NOT-ESTABLISHED
+GLEngine	_glRasterPos4fv_Comp	0x83270	20	b	0x7f3e0	OWNED-closed	_glSetRasterPos_Comp VERIFIED-DIFFERENTIAL
+GLEngine	_glRasterPos4fv_CompExec	0x83534	56	b	0x83284	OWNED-open	_glRasterPos4fv_Exec NOT-ESTABLISHED
+GLEngine	_glRasterPos4i_CompExec	0x83900	80	b	0x835fc	OWNED-open	_glRasterPos4i_Exec NOT-ESTABLISHED
+GLEngine	_glRasterPos4iv_CompExec	0x83cf8	56	b	0x839f0	OWNED-open	_glRasterPos4iv_Exec NOT-ESTABLISHED
+GLEngine	_glRasterPos4s_CompExec	0x840c4	80	b	0x83dc0	OWNED-open	_glRasterPos4s_Exec NOT-ESTABLISHED
+GLEngine	_glRasterPos4sv_CompExec	0x844bc	56	b	0x841b4	OWNED-open	_glRasterPos4sv_Exec NOT-ESTABLISHED
+GLEngine	_glReadBuffer_CompExec	0x84568	56	b	0x45a38	OWNED-open	_glReadBuffer_Exec NOT-ESTABLISHED
+GLEngine	_glRecti_Comp	0x8484c	132	b	0x3a0e0	OWNED-closed	_glEnd_Comp VERIFIED-DIFFERENTIAL
+GLEngine	_glRecti_CompExec	0x8498c	80	b	0x848d0	OWNED-open	_glRecti_Exec NOT-ESTABLISHED
+GLEngine	_glRects_Comp	0x849dc	132	b	0x3a0e0	OWNED-closed	_glEnd_Comp VERIFIED-DIFFERENTIAL
+GLEngine	_glRects_CompExec	0x84b1c	80	b	0x84a60	OWNED-open	_glRects_Exec NOT-ESTABLISHED
+GLEngine	_glRectdv_Comp	0x84b6c	124	b	0x3a0e0	OWNED-closed	_glEnd_Comp VERIFIED-DIFFERENTIAL
+GLEngine	_glRectfv_Comp	0x84cdc	124	b	0x3a0e0	OWNED-closed	_glEnd_Comp VERIFIED-DIFFERENTIAL
+GLEngine	_glRectiv_Comp	0x84e4c	124	b	0x3a0e0	OWNED-closed	_glEnd_Comp VERIFIED-DIFFERENTIAL
+GLEngine	_glRectiv_CompExec	0x84f7c	64	b	0x84ec8	OWNED-open	_glRectiv_Exec NOT-ESTABLISHED
+GLEngine	_glRectsv_Comp	0x84fbc	124	b	0x3a0e0	OWNED-closed	_glEnd_Comp VERIFIED-DIFFERENTIAL
+GLEngine	_glRotateXYZ_Comp	0x85440	292	b	0x8b60	OWNED-open	restFP NO-EVIDENCE
+GLEngine	_glSampleCoverage_CompExec	0x85f14	72	b	0x85ef0	OWNED-closed	_glSampleCoverage_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glSamplePass_CompExec	0x85f5c	56	b	0x85f10	OWNED-closed	_glSamplePass_Exec PROVEN-STATIC
+GLEngine	_glScaled_CompExec	0x86014	96	b	0x327b0	OWNED-open	_glScale_Exec NOT-ESTABLISHED
+GLEngine	_glScissor_CompExec	0x86110	80	b	0x20560	OWNED-open	_glScissor_Exec NOT-ESTABLISHED
+GLEngine	_glInitNames_Comp	0x861e8	32	b	0x392ec	OWNED-open	_gleAddListItem NOT-ESTABLISHED
+GLEngine	_glInitNames_CompExec	0x8624c	48	b	0x86208	OWNED-closed	_glInitNames_Exec PROVEN-SEMANTIC
+GLEngine	_glPushName_CompExec	0x8635c	56	b	0x862f0	OWNED-open	_glPushName_Exec NOT-ESTABLISHED
+GLEngine	_glPopName_Comp	0x863b8	32	b	0x392ec	OWNED-open	_gleAddListItem NOT-ESTABLISHED
+GLEngine	_glPopName_CompExec	0x86440	48	b	0x863d8	OWNED-open	_glPopName_Exec NOT-ESTABLISHED
+GLEngine	_glShadeModel_CompExec	0x864e4	56	b	0x314b4	OWNED-open	_glShadeModel_Exec NOT-ESTABLISHED
+GLEngine	_glUseProgramObjectARB_CompExec	0x86db4	56	b	0x8683c	OWNED-open	_glUseProgramObjectARB_Exec NOT-ESTABLISHED
+GLEngine	_glUniform4fARB_Comp	0x8be44	100	b	0x8b68	OWNED-open	fprRestoreMillicodeFromF28 NO-EVIDENCE
+GLEngine	_glUniform3fARB_CompExec	0x8c674	104	b	0x89098	OWNED-open	_glUniform3fARB_Exec NOT-ESTABLISHED
+GLEngine	_glUniform2fARB_CompExec	0x8c6dc	88	b	0x89360	OWNED-open	_glUniform2fARB_Exec NOT-ESTABLISHED
+GLEngine	_glUniform1fARB_CompExec	0x8c734	72	b	0x895fc	OWNED-open	_glUniform1fARB_Exec NOT-ESTABLISHED
+GLEngine	_glUniform4fvARB_CompExec	0x8c77c	72	b	0x89854	OWNED-open	_glUniform4fvARB_Exec NOT-ESTABLISHED
+GLEngine	_glUniform3fvARB_CompExec	0x8c7c4	72	b	0x89bf0	OWNED-open	_glUniform3fvARB_Exec NOT-ESTABLISHED
+GLEngine	_glUniform2fvARB_CompExec	0x8c80c	72	b	0x89f6c	OWNED-open	_glUniform2fvARB_Exec NOT-ESTABLISHED
+GLEngine	_glUniform1fvARB_CompExec	0x8c854	72	b	0x8a2c8	OWNED-open	_glUniform1fvARB_Exec NOT-ESTABLISHED
+GLEngine	_glUniform4iARB_CompExec	0x8c89c	88	b	0x8a5f4	OWNED-open	_glUniform4iARB_Exec NOT-ESTABLISHED
+GLEngine	_glUniform3iARB_CompExec	0x8c8f4	80	b	0x8a8a0	OWNED-open	_glUniform3iARB_Exec NOT-ESTABLISHED
+GLEngine	_glUniform2iARB_CompExec	0x8c944	72	b	0x8ab2c	OWNED-open	_glUniform2iARB_Exec NOT-ESTABLISHED
+GLEngine	_glUniform1iARB_CompExec	0x8c98c	64	b	0x8ad94	OWNED-open	_glUniform1iARB_Exec NOT-ESTABLISHED
+GLEngine	_glUniform3ivARB_CompExec	0x8ca14	72	b	0x8b404	OWNED-open	_glUniform3ivARB_Exec NOT-ESTABLISHED
+GLEngine	_glUniform2ivARB_CompExec	0x8ca5c	72	b	0x8b760	OWNED-open	_glUniform2ivARB_Exec NOT-ESTABLISHED
+GLEngine	_glUniform1ivARB_CompExec	0x8caa4	72	b	0x8ba9c	OWNED-open	_glUniform1ivARB_Exec NOT-ESTABLISHED
+GLEngine	_glUniformMatrix2fvARB_CompExec	0x8dd10	80	b	0x8ceb4	OWNED-open	_glUniformMatrix2fvARB_Exec NOT-ESTABLISHED
+GLEngine	_glActiveStencilFace_CompExec	0x903e8	56	b	0x9039c	OWNED-open	_glActiveStencilFace_Exec NOT-ESTABLISHED
+GLEngine	_glStencilFuncSeparateATI_CompExec	0x9056c	80	b	0x904bc	OWNED-open	_glStencilFuncSeparateATI_Exec NOT-ESTABLISHED
+GLEngine	_glStencilOpSeparateATI_CompExec	0x907a8	80	b	0x90658	OWNED-open	_glStencilOpSeparateATI_Exec NOT-ESTABLISHED
+GLEngine	_glStencilFuncSeparate_CompExec	0x90968	80	b	0x90894	OWNED-open	_glStencilFuncSeparate_Exec NOT-ESTABLISHED
+GLEngine	_glLineStipple_CompExec	0x90a90	64	b	0x90a38	OWNED-open	_glLineStipple_Exec NOT-ESTABLISHED
+GLEngine	_glPolygonStipple_CompExec	0x90d48	56	b	0x90c28	OWNED-open	_glPolygonStipple_Exec NOT-ESTABLISHED
+GLEngine	_glBindTexture_CompExec	0x91244	64	b	0x178b4	OWNED-open	_glBindTexture_Exec NOT-ESTABLISHED
+GLEngine	_glPrioritizeTextures_CompExec	0x9135c	72	b	0x50164	OWNED-open	_glPrioritizeTextures_Exec NOT-ESTABLISHED
+GLEngine	_glCompressedTexSubImage1D_CompExec	0x932a0	104	b	0x92d4c	OWNED-open	_glCompressedTexSubImage1D_Exec NOT-ESTABLISHED
+GLEngine	_glTexCoord1d_CompExec	0x9340c	64	b	0x93394	OWNED-closed	_glTexCoord1d_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glTexCoord1dv_CompExec	0x934c4	56	b	0x9344c	OWNED-closed	_glTexCoord1dv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glTexCoord2d_CompExec	0x9358c	80	b	0x934fc	OWNED-closed	_glTexCoord2d_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glTexCoord2dv_CompExec	0x93668	56	b	0x935dc	OWNED-closed	_glTexCoord2dv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glTexCoord3d_CompExec	0x93750	96	b	0x936a0	OWNED-closed	_glTexCoord3d_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glTexCoord3dv_CompExec	0x93858	56	b	0x937b0	OWNED-closed	_glTexCoord3dv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glTexCoord4d_Comp	0x938c0	108	b	0x8b68	OWNED-open	fprRestoreMillicodeFromF28 NO-EVIDENCE
+GLEngine	_glTexCoord4dv_CompExec	0x93a44	56	b	0x9398c	OWNED-closed	_glTexCoord4dv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glTexCoord1f_CompExec	0x93aec	64	b	0x93a7c	OWNED-closed	_glTexCoord1f_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glTexCoord2f_CompExec	0x93bd4	80	b	0x1d1c8	OWNED-open	_glTexCoord2f_Exec NOT-ESTABLISHED
+GLEngine	_glTexCoord2fv_CompExec	0x93c7c	56	b	0x30c08	OWNED-closed	_glTexCoord2fv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glTexCoord3f_CompExec	0x93d28	96	b	0x55adc	OWNED-closed	_glTexCoord3f_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glTexCoord3fv_CompExec	0x93e18	56	b	0x93d88	OWNED-closed	_glTexCoord3fv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glTexCoord4f_Comp	0x93e70	92	b	0x8b68	OWNED-open	fprRestoreMillicodeFromF28 NO-EVIDENCE
+GLEngine	_glTexCoord4fv_CompExec	0x93fc4	56	b	0x93f2c	OWNED-closed	_glTexCoord4fv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glTexCoord1i_CompExec	0x940bc	56	b	0x93ffc	OWNED-closed	_glTexCoord1i_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glTexCoord1iv_CompExec	0x941bc	56	b	0x940f4	OWNED-closed	_glTexCoord1iv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glTexCoord2i_CompExec	0x942e8	64	b	0x941f4	OWNED-closed	_glTexCoord2i_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glTexCoord2iv_CompExec	0x94428	56	b	0x94328	OWNED-closed	_glTexCoord2iv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glTexCoord3i_CompExec	0x94590	72	b	0x94460	OWNED-closed	_glTexCoord3i_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glTexCoord3iv_CompExec	0x94718	56	b	0x945d8	OWNED-closed	_glTexCoord3iv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glTexCoord4i_CompExec	0x948b0	80	b	0x94750	OWNED-closed	_glTexCoord4i_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glTexCoord1s_CompExec	0x94b6c	56	b	0x94aac	OWNED-closed	_glTexCoord1s_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glTexCoord1sv_CompExec	0x94c6c	56	b	0x94ba4	OWNED-closed	_glTexCoord1sv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glTexCoord2s_CompExec	0x94d98	64	b	0x94ca4	OWNED-closed	_glTexCoord2s_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glTexCoord2sv_CompExec	0x94ed8	56	b	0x94dd8	OWNED-closed	_glTexCoord2sv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glTexCoord3s_CompExec	0x95040	72	b	0x94f10	OWNED-closed	_glTexCoord3s_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glTexCoord3sv_CompExec	0x951c8	56	b	0x95088	OWNED-closed	_glTexCoord3sv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glTexCoord4s_CompExec	0x95360	80	b	0x95200	OWNED-closed	_glTexCoord4s_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glTexCoord4sv_CompExec	0x95524	56	b	0x953b0	OWNED-closed	_glTexCoord4sv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glMultiTexCoord1d_CompExec	0x956e8	72	b	0x95658	OWNED-closed	_glMultiTexCoord1d_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glMultiTexCoord1dv_CompExec	0x957c0	64	b	0x95730	OWNED-closed	_glMultiTexCoord1dv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glMultiTexCoord2d_CompExec	0x958a8	88	b	0x95800	OWNED-closed	_glMultiTexCoord2d_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glMultiTexCoord2dv_CompExec	0x959a4	64	b	0x95900	OWNED-closed	_glMultiTexCoord2dv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glMultiTexCoord3d_CompExec	0x95aac	104	b	0x959e4	OWNED-closed	_glMultiTexCoord3d_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glMultiTexCoord3dv_CompExec	0x95bd4	64	b	0x95b14	OWNED-closed	_glMultiTexCoord3dv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glMultiTexCoord4d_Comp	0x95c50	120	b	0x8b68	OWNED-open	fprRestoreMillicodeFromF28 NO-EVIDENCE
+GLEngine	_glMultiTexCoord4dv_CompExec	0x95e00	64	b	0x95d30	OWNED-closed	_glMultiTexCoord4dv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glMultiTexCoord1f_CompExec	0x95ec8	72	b	0x95e40	OWNED-closed	_glMultiTexCoord1f_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glMultiTexCoord1fv_CompExec	0x95f98	64	b	0x95f10	OWNED-closed	_glMultiTexCoord1fv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glMultiTexCoord2f_CompExec	0x96048	88	b	0x1d1e4	OWNED-closed	_glMultiTexCoord2f_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glMultiTexCoord2fv_CompExec	0x96134	64	b	0x960a0	OWNED-closed	_glMultiTexCoord2fv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glMultiTexCoord3f_CompExec	0x96224	104	b	0x96174	OWNED-closed	_glMultiTexCoord3f_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glMultiTexCoord3fv_CompExec	0x96334	64	b	0x9628c	OWNED-closed	_glMultiTexCoord3fv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glMultiTexCoord4f_Comp	0x963a0	104	b	0x8b68	OWNED-open	fprRestoreMillicodeFromF28 NO-EVIDENCE
+GLEngine	_glMultiTexCoord4fv_CompExec	0x964e4	64	b	0x225b4	OWNED-closed	_glMultiTexCoord4fv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glMultiTexCoord1i_CompExec	0x965fc	64	b	0x96524	OWNED-closed	_glMultiTexCoord1i_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glMultiTexCoord1iv_CompExec	0x9671c	64	b	0x9663c	OWNED-closed	_glMultiTexCoord1iv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glMultiTexCoord2i_CompExec	0x96868	72	b	0x9675c	OWNED-closed	_glMultiTexCoord2i_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glMultiTexCoord2iv_CompExec	0x969c8	64	b	0x968b0	OWNED-closed	_glMultiTexCoord2iv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glMultiTexCoord3i_CompExec	0x96b50	80	b	0x96a08	OWNED-closed	_glMultiTexCoord3i_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glMultiTexCoord3iv_CompExec	0x96cf8	64	b	0x96ba0	OWNED-closed	_glMultiTexCoord3iv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glMultiTexCoord4i_CompExec	0x96eb0	88	b	0x96d38	OWNED-closed	_glMultiTexCoord4i_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glMultiTexCoord4iv_CompExec	0x97094	64	b	0x96f08	OWNED-closed	_glMultiTexCoord4iv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glMultiTexCoord1s_CompExec	0x971ac	64	b	0x970d4	OWNED-closed	_glMultiTexCoord1s_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glMultiTexCoord1sv_CompExec	0x972cc	64	b	0x971ec	OWNED-closed	_glMultiTexCoord1sv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glMultiTexCoord2s_CompExec	0x97418	72	b	0x9730c	OWNED-closed	_glMultiTexCoord2s_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glMultiTexCoord2sv_CompExec	0x97578	64	b	0x97460	OWNED-closed	_glMultiTexCoord2sv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glMultiTexCoord3s_CompExec	0x97700	80	b	0x975b8	OWNED-closed	_glMultiTexCoord3s_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glMultiTexCoord3sv_CompExec	0x978a8	64	b	0x97750	OWNED-closed	_glMultiTexCoord3sv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glMultiTexCoord4s_CompExec	0x97a60	88	b	0x978e8	OWNED-closed	_glMultiTexCoord4s_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glMultiTexCoord4sv_CompExec	0x97c44	64	b	0x97ab8	OWNED-closed	_glMultiTexCoord4sv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glCopyTexSubImage1D_CompExec	0x982cc	96	b	0x97d38	OWNED-open	_glCopyTexSubImage1D_Exec NOT-ESTABLISHED
+GLEngine	_glCopyTexSubImage2D_CompExec	0x98c88	116	b	0x986a4	OWNED-open	_glCopyTexSubImage2D_Exec NOT-ESTABLISHED
+GLEngine	_glCopyTexSubImage3D_CompExec	0x99644	128	b	0x9908c	OWNED-open	_glCopyTexSubImage3D_Exec NOT-ESTABLISHED
+GLEngine	_glTexEnvf_CompExec	0x99ba0	80	b	0x1b758	OWNED-open	_glTexEnvf_Exec NO-EVIDENCE
+GLEngine	_glTexEnvfv_CompExec	0x99d48	72	b	0x166c0	OWNED-open	_glTexEnvfv_Exec NO-EVIDENCE
+GLEngine	_glTexEnvi_CompExec	0x99e20	72	b	0x1c164	OWNED-open	_glTexEnvi_Exec NOT-ESTABLISHED
+GLEngine	_glTexEnviv_CompExec	0x9acd4	72	b	0x99fc0	OWNED-open	_glTexEnviv_Exec NO-EVIDENCE
+GLEngine	_glTexGend_Comp	0x9c150	40	b	0x9b774	OWNED-open	_glTexGen_Comp NOT-ESTABLISHED
+GLEngine	_glTexGend_Exec	0x9c178	40	b	0x9b804	OWNED-open	_glTexGen_Exec NOT-ESTABLISHED
+GLEngine	_glTexGend_CompExec	0x9c1a0	80	b	0x9c178	OWNED-closed	_glTexGend_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glTexGendv_Comp	0x9c1f0	36	b	0x9b774	OWNED-open	_glTexGen_Comp NOT-ESTABLISHED
+GLEngine	_glTexGenf_Comp	0x9c280	36	b	0x9b774	OWNED-open	_glTexGen_Comp NOT-ESTABLISHED
+GLEngine	_glTexGenf_Exec	0x9c2a4	36	b	0x9b804	OWNED-open	_glTexGen_Exec NOT-ESTABLISHED
+GLEngine	_glTexGenf_CompExec	0x9c2c8	80	b	0x9c2a4	OWNED-closed	_glTexGenf_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glTexGenfv_Comp	0x9c318	20	b	0x9b774	OWNED-open	_glTexGen_Comp NOT-ESTABLISHED
+GLEngine	_glTexGeni_CompExec	0x9c450	72	b	0x9c3ec	OWNED-closed	_glTexGeni_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glTexGeniv_CompExec	0x9c5d8	72	b	0x9c538	OWNED-closed	_glTexGeniv_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glCopyTexImage1D_CompExec	0x9d4e4	104	b	0x9ceac	OWNED-open	_glCopyTexImage1D_Exec NOT-ESTABLISHED
+GLEngine	_glCopyTexImage2D_CompExec	0x9d8cc	116	b	0x53a48	OWNED-open	_glCopyTexImage2D_Exec NOT-ESTABLISHED
+GLEngine	_glTexParameterfv_CompExec	0x9e25c	72	b	0x26f90	UNOWNED	
+GLEngine	_glTexParameteriv_CompExec	0x9e4d4	72	b	0x9e4d0	UNOWNED	
+GLEngine	_glTexImage1D_CompExec	0x9edc8	116	b	0x9ea9c	OWNED-open	_glTexImage1D_Exec NOT-ESTABLISHED
+GLEngine	_glTexImage2D_FlushExec	0x9f3e4	64	b	0x1ee38	OWNED-open	_glFlush_Exec NOT-ESTABLISHED
+GLEngine	_glTexImage2D_CompExec	0x9f424	128	b	0x18928	OWNED-open	_glTexImage2D_Exec NOT-ESTABLISHED
+GLEngine	_glTexImage3D_CompExec	0x9f99c	140	b	0x26f94	OWNED-open	_glTexImage3D_Exec NOT-ESTABLISHED
+GLEngine	_glTexSubImage1D_CompExec	0xa067c	104	b	0xa003c	OWNED-open	_glTexSubImage1D_Exec NOT-ESTABLISHED
+GLEngine	_glTexSubImage2D_FlushExec	0xa0d84	64	b	0x1ee38	OWNED-open	_glFlush_Exec NOT-ESTABLISHED
+GLEngine	_glTexSubImage2D_CompExec	0xa0dc4	128	b	0x1f0c4	OWNED-open	_glTexSubImage2D_Exec NOT-ESTABLISHED
+GLEngine	_glTexSubImage3D_CompExec	0xa1b34	152	b	0xa14c8	OWNED-open	_glTexSubImage3D_Exec NOT-ESTABLISHED
+GLEngine	_glVertex4d_Comp	0xa1f14	108	b	0x8b68	OWNED-open	fprRestoreMillicodeFromF28 NO-EVIDENCE
+GLEngine	_glVertex4f_Comp	0xa2314	92	b	0x8b68	OWNED-open	fprRestoreMillicodeFromF28 NO-EVIDENCE
+GLEngine	_glDrawArrays_STD_Exec	0xa85ec	56	b	0xa6f48	OWNED-open	_gleDrawArraysOrElements_Exec NOT-ESTABLISHED
+GLEngine	_glDrawElements_CompExec	0xa8ccc	80	b	0xa8c44	OWNED-open	_glDrawElements_Exec NOT-ESTABLISHED
+GLEngine	_glDrawRangeElements_Comp	0xa8fd0	48	b	0xa8918	OWNED-open	_glDrawElements_Comp NOT-ESTABLISHED
+GLEngine	_glDrawRangeElements_CompExec	0xa9348	96	b	0xa92a0	OWNED-open	_glDrawRangeElements_Exec NOT-ESTABLISHED
+GLEngine	_glDrawRangeElementArrayAPPLE_Comp	0xa966c	44	b	0xa9d5c	OWNED-open	_glDrawElementArrayAPPLE_Comp NOT-ESTABLISHED
+GLEngine	_glDrawRangeElementArrayAPPLE_Exec	0xa9698	44	b	0xa9db0	OWNED-open	_glDrawElementArrayAPPLE_Exec NOT-ESTABLISHED
+GLEngine	_glMultiDrawRangeElementArrayAPPLE_Comp	0xa99d8	48	b	0xaa0f8	OWNED-open	_glMultiDrawElementArrayAPPLE_Comp NOT-ESTABLISHED
+GLEngine	_glMultiDrawRangeElementArrayAPPLE_Exec	0xa9a08	48	b	0xaa1c8	OWNED-open	_glMultiDrawElementArrayAPPLE_Exec NOT-ESTABLISHED
+GLEngine	_glMultiDrawRangeElementArrayAPPLE_CompExec	0xa9a38	96	b	0xa9a08	OWNED-closed	_glMultiDrawRangeElementArrayAPPLE_Exec PROVEN-SEMANTIC
+GLEngine	_glMultiDrawArrays_CompExec	0xaa6f0	80	b	0xaa66c	OWNED-open	_glMultiDrawArrays_Exec NOT-ESTABLISHED
+GLEngine	_glMultiDrawElements_CompExec	0xaab08	88	b	0xaaa80	OWNED-closed	_glMultiDrawElements_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glWeightbvARB_CompExec	0xab014	64	b	0xaae80	OWNED-open	_glWeightbvARB_Exec NOT-ESTABLISHED
+GLEngine	_glWeightsvARB_CompExec	0xab1ec	64	b	0xab054	OWNED-closed	_glWeightsvARB_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glWeightivARB_CompExec	0xab3bc	64	b	0xab22c	OWNED-open	_glWeightivARB_Exec NOT-ESTABLISHED
+GLEngine	_glWeightfvARB_CompExec	0xab50c	64	b	0xab3fc	OWNED-closed	_glWeightfvARB_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glWeightdvARB_CompExec	0xab664	64	b	0xab54c	OWNED-closed	_glWeightdvARB_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glWeightubvARB_CompExec	0xab818	64	b	0xab6a4	OWNED-closed	_glWeightubvARB_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glWeightusvARB_CompExec	0xab9d0	64	b	0xab858	OWNED-closed	_glWeightusvARB_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glWeightuivARB_CompExec	0xabb88	64	b	0xaba10	OWNED-closed	_glWeightuivARB_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glVertexBlendARB_CompExec	0xabc7c	56	b	0xabbc8	OWNED-open	_glVertexBlendARB_Exec NOT-ESTABLISHED
+GLEngine	_glBindVertexArrayEXT_CompExec	0xabdd0	56	b	0xabcdc	OWNED-open	_glBindVertexArrayEXT_Exec NOT-ESTABLISHED
+GLEngine	_glVertexAttrib1sARB_CompExec	0xac214	64	b	0xac0d4	OWNED-closed	_glVertexAttrib1sARB_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glVertexAttrib1fARB_CompExec	0xac338	72	b	0xac254	OWNED-open	_glVertexAttrib1fARB_Exec NOT-ESTABLISHED
+GLEngine	_glVertexAttrib1dARB_CompExec	0xac46c	72	b	0xac380	OWNED-open	_glVertexAttrib1dARB_Exec NOT-ESTABLISHED
+GLEngine	_glVertexAttrib2sARB_CompExec	0xac624	72	b	0xac4b4	OWNED-closed	_glVertexAttrib2sARB_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glVertexAttrib2fARB_CompExec	0xac75c	88	b	0xac66c	OWNED-closed	_glVertexAttrib2fARB_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glVertexAttrib2dARB_CompExec	0xac8b4	88	b	0xac7b4	OWNED-open	_glVertexAttrib2dARB_Exec NOT-ESTABLISHED
+GLEngine	_glVertexAttrib3sARB_CompExec	0xacab0	80	b	0xac90c	OWNED-closed	_glVertexAttrib3sARB_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glVertexAttrib3fARB_CompExec	0xacc00	104	b	0xacb00	OWNED-closed	_glVertexAttrib3fARB_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glVertexAttrib3dARB_CompExec	0xacd80	104	b	0xacc68	OWNED-open	_glVertexAttrib3dARB_Exec NOT-ESTABLISHED
+GLEngine	_glVertexAttrib4sARB_CompExec	0xacfc0	88	b	0xacde8	OWNED-closed	_glVertexAttrib4sARB_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glVertexAttrib4fARB_Comp	0xad094	104	b	0x8b68	OWNED-open	fprRestoreMillicodeFromF28 NO-EVIDENCE
+GLEngine	_glVertexAttrib4dARB_Comp	0xad200	104	b	0x8b68	OWNED-open	fprRestoreMillicodeFromF28 NO-EVIDENCE
+GLEngine	_glVertexAttrib4NubARB_CompExec	0xad4d0	88	b	0xad2d0	OWNED-closed	_glVertexAttrib4NubARB_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glVertexAttrib1svARB_CompExec	0xad674	64	b	0xad528	OWNED-closed	_glVertexAttrib1svARB_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glVertexAttrib1dvARB_CompExec	0xad92c	64	b	0xad83c	OWNED-open	_glVertexAttrib1dvARB_Exec NOT-ESTABLISHED
+GLEngine	_glVertexAttrib2fvARB_CompExec	0xadc84	64	b	0xadb90	OWNED-open	_glVertexAttrib2fvARB_Exec NOT-ESTABLISHED
+GLEngine	_glVertexAttrib2dvARB_CompExec	0xaddf8	64	b	0xadcf4	OWNED-open	_glVertexAttrib2dvARB_Exec NOT-ESTABLISHED
+GLEngine	_glVertexAttrib3svARB_CompExec	0xae028	64	b	0xade68	OWNED-closed	_glVertexAttrib3svARB_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glVertexAttrib3fvARB_CompExec	0xae19c	64	b	0xae098	OWNED-open	_glVertexAttrib3fvARB_Exec NOT-ESTABLISHED
+GLEngine	_glVertexAttrib3dvARB_CompExec	0xae328	64	b	0xae20c	OWNED-open	_glVertexAttrib3dvARB_Exec NOT-ESTABLISHED
+GLEngine	_glVertexAttrib4bvARB_CompExec	0xae5b0	64	b	0xae398	OWNED-closed	_glVertexAttrib4bvARB_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glVertexAttrib4svARB_CompExec	0xae818	64	b	0xae620	OWNED-closed	_glVertexAttrib4svARB_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glVertexAttrib4ivARB_CompExec	0xaea80	64	b	0xae888	OWNED-closed	_glVertexAttrib4ivARB_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glVertexAttrib4ubvARB_CompExec	0xaece4	64	b	0xaeaf0	OWNED-open	_glVertexAttrib4ubvARB_Exec NOT-ESTABLISHED
+GLEngine	_glVertexAttrib4usvARB_CompExec	0xaef48	64	b	0xaed54	OWNED-open	_glVertexAttrib4usvARB_Exec NOT-ESTABLISHED
+GLEngine	_glVertexAttrib4fvARB_CompExec	0xaf310	64	b	0xaf200	OWNED-open	_glVertexAttrib4fvARB_Exec NOT-ESTABLISHED
+GLEngine	_glVertexAttrib4dvARB_CompExec	0xaf4b0	64	b	0xaf380	OWNED-open	_glVertexAttrib4dvARB_Exec NOT-ESTABLISHED
+GLEngine	_glVertexAttrib4NsvARB_CompExec	0xafa20	64	b	0xaf7e8	OWNED-closed	_glVertexAttrib4NsvARB_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glVertexAttrib4NivARB_CompExec	0xafcc8	64	b	0xafa90	OWNED-closed	_glVertexAttrib4NivARB_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glVertexAttrib4NubvARB_CompExec	0xaff5c	64	b	0xafd38	OWNED-closed	_glVertexAttrib4NubvARB_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glVertexAttrib4NusvARB_CompExec	0xb01f0	64	b	0xaffcc	OWNED-closed	_glVertexAttrib4NusvARB_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glVertexAttrib4NuivARB_CompExec	0xb0468	64	b	0xb0260	OWNED-closed	_glVertexAttrib4NuivARB_Exec VERIFIED-DIFFERENTIAL
+GLEngine	_glEnableVertexAttribARB_CompExec	0xb0814	64	b	0xb06b8	OWNED-open	_glEnableVertexAttribARB_Exec NOT-ESTABLISHED
+GLEngine	_glDisableVertexAttribARB_CompExec	0xb0994	64	b	0xb0880	OWNED-open	_glDisableVertexAttribARB_Exec NOT-ESTABLISHED
+GLEngine	_glWindowPos2d_CompExec	0xb19cc	80	b	0xb1918	OWNED-open	_glWindowPos2d_Exec COVERED-CONTROLS-PENDING
+GLEngine	_glWindowPos3d_CompExec	0xb1bb8	96	b	0xb1b04	OWNED-open	_glWindowPos3d_Exec COVERED-CONTROLS-PENDING
+GLEngine	_glWindowPos3dv_CompExec	0xb1cc4	56	b	0xb1c18	OWNED-open	_glWindowPos3dv_Exec COVERED-CONTROLS-PENDING
+GLEngine	_glWindowPos2f_CompExec	0xb1da0	80	b	0xb1cfc	OWNED-open	_glWindowPos2f_Exec COVERED-CONTROLS-PENDING
+GLEngine	_glWindowPos2fv_CompExec	0xb1e90	56	b	0xb1df0	OWNED-open	_glWindowPos2fv_Exec COVERED-CONTROLS-PENDING
+GLEngine	_glWindowPos3f_Exec	0xb1ec8	40	b	0x107590	OWNED-open	_gleSetWindowPos NOT-ESTABLISHED
+GLEngine	_glWindowPos3f_CompExec	0xb1f64	96	b	0xb1ec8	OWNED-closed	_glWindowPos3f_Exec PROVEN-SEMANTIC
+GLEngine	_glWindowPos3fv_CompExec	0xb2058	56	b	0xb1fc4	OWNED-open	_glWindowPos3fv_Exec COVERED-CONTROLS-PENDING
+GLEngine	_glWindowPos2i_CompExec	0xb21b4	64	b	0xb2090	OWNED-open	_glWindowPos2i_Exec COVERED-CONTROLS-PENDING
+GLEngine	_glWindowPos3i_CompExec	0xb24ac	72	b	0xb235c	OWNED-open	_glWindowPos3i_Exec COVERED-CONTROLS-PENDING
+GLEngine	_glWindowPos3iv_CompExec	0xb2654	56	b	0xb24f4	OWNED-open	_glWindowPos3iv_Exec COVERED-CONTROLS-PENDING
+GLEngine	_glWindowPos2s_CompExec	0xb27b0	64	b	0xb268c	OWNED-open	_glWindowPos2s_Exec COVERED-CONTROLS-PENDING
+GLEngine	_glWindowPos3s_CompExec	0xb2aa8	72	b	0xb2958	OWNED-open	_glWindowPos3s_Exec COVERED-CONTROLS-PENDING
+GLEngine	_glWindowPos3sv_CompExec	0xb2c50	56	b	0xb2af0	OWNED-open	_glWindowPos3sv_Exec COVERED-CONTROLS-PENDING
+GLEngine	_glCombinerParameterfvNV_CompExec	0xb42a0	64	b	0xb2c88	OWNED-open	_glCombinerParameterfvNV_Exec NOT-ESTABLISHED
+GLEngine	_glCombinerStageParameterfvNV_CompExec	0xb42e0	72	b	0xb2ec0	OWNED-open	_glCombinerStageParameterfvNV_Exec NOT-ESTABLISHED
+GLEngine	_glCombinerParameterfNV_CompExec	0xb4328	72	b	0xb3054	OWNED-open	_glCombinerParameterfNV_Exec NOT-ESTABLISHED
+GLEngine	_glCombinerParameterivNV_CompExec	0xb4370	64	b	0xb30a4	OWNED-open	_glCombinerParameterivNV_Exec NOT-ESTABLISHED
+GLEngine	_glCombinerParameteriNV_CompExec	0xb43b0	64	b	0xb32f4	OWNED-open	_glCombinerParameteriNV_Exec NOT-ESTABLISHED
+GLEngine	_glCombinerInputNV_CompExec	0xb43f0	96	b	0xb3344	OWNED-open	_glCombinerInputNV_Exec NOT-ESTABLISHED
+GLEngine	_glCombinerOutputNV_CompExec	0xb4450	140	b	0xb3494	OWNED-open	_glCombinerOutputNV_Exec NOT-ESTABLISHED
+GLEngine	_glFinalCombinerInputNV_CompExec	0xb44dc	80	b	0xb368c	OWNED-open	_glFinalCombinerInputNV_Exec NOT-ESTABLISHED
+GLEngine	_gleDeleteFuncCacheElem	0xc2098	24	b	0x2fcb8	OWNED-closed	_gleDCBFree PROVEN-STATIC
+GLEngine	_gleOffsetLimitImage3D	0xc7e10	8	b	0xc7c78	OWNED-open	_OffsetLimitImage3D NOT-ESTABLISHED
+GLEngine	_gleOffsetLimitImage	0xc7e18	28	b	0xc7c78	OWNED-open	_OffsetLimitImage3D NOT-ESTABLISHED
+GLEngine	_gleSetEnable_TEXTURE_1D	0xcb104	80	b	0x9190	OWNED-open	_gleUpdateTextureParams NOT-ESTABLISHED
+GLEngine	_gleSetEnable_TEXTURE_CUBE_MAP	0xcb154	76	b	0x9190	OWNED-open	_gleUpdateTextureParams NOT-ESTABLISHED
+GLEngine	_gleFeedbackBitmap	0xcc0d0	72	b	0x51f9c	OWNED-open	_gleFeedbackHitRecord NOT-ESTABLISHED
+GLEngine	_LFSParserInit	0xcf088	12	b	0x108298	UNOWNED	
+GLEngine	_LFSParserShutdown	0xcf094	12	b	0xcf3a8	OWNED-open	_LFSParserAttachString NOT-ESTABLISHED
+GLEngine	_LFSParserFree	0xcf0a0	48	b	0x107e58	UNOWNED	
+GLEngine	_LFSStreamChunkCreate	0xd1344	12	b	0x107e38	UNOWNED	
+GLEngine	_LFSStreamChunkListCreate	0xd1854	12	b	0x107e38	UNOWNED	
+GLEngine	_gleConvolutionFilter1D	0xd3be8	224	b	0xd2998	OWNED-open	_gleImagingScaleAndBias NOT-ESTABLISHED
+GLEngine	_gleConvolutionFilter2D	0xd3cc8	240	b	0xd2998	OWNED-open	_gleImagingScaleAndBias NOT-ESTABLISHED
+GLEngine	_gleSeparableFilter2D	0xd3e1c	340	b	0xd2998	OWNED-open	_gleImagingScaleAndBias NOT-ESTABLISHED
+GLEngine	_gleCompileVertexArray	0xdad24	20	b	0xda498	OWNED-open	_gleCompileTCLVertexArray NOT-ESTABLISHED
+GLEngine	_gleCompileVertexArray	0xdad24	20	b	0xda8b4	OWNED-open	_gleCompileClippedVertexArray NOT-ESTABLISHED
+GLEngine	_gleExecuteVertexArray	0xdc08c	20	b	0xdad38	OWNED-open	_gleExecuteTCLVertexArray NOT-ESTABLISHED
+GLEngine	_gleExecuteVertexArray	0xdc08c	20	b	0xdae98	OWNED-open	_gleExecuteClippedVertexArray NOT-ESTABLISHED
+GLEngine	_gleSelectHit	0xf3984	8	b	0xf398c	OWNED-open	_gleSelectHitRecord NOT-ESTABLISHED
+GLEngine	_gliGetAttribute	0x1077e4	12	b	0x491b0	OWNED-open	_gleGetAttrib NOT-ESTABLISHED
+GLEngine	_gliAttachDrawable	0x107ad8	8	b	0x1250c	OWNED-open	_gliAttachDrawableWithOptions NOT-ESTABLISHED
+GLDriver	_gldFinishObject	0x7b30	320	fallthrough:.byte	0x7c70	OWNED	_gldCreateFramebuffer NO-EVIDENCE
+GLDriver	gldEmitCurrentAttributeRegistersMasked	0x23870	436	fallthrough:mfcr	0x23a24	OWNED	gld_emitPrimitiveVertices NO-EVIDENCE
+GLDriver	gld_forwardToStream	0x2be90	12	b	0xa3be0	OWNED-open	gld_setPrimitiveInputRegisters DEVIATION-TESTED
+GLDriver	gld_deleteTextureForStream	0x30a50	8	b	0x9420	OWNED-closed	_gldDeleteTexture PROVEN-STATIC
+GLDriver	gldDeleteFragmentShaderObject	0x3e4c0	8	b	0xa1570	OWNED-open	glDeleteFragmentShaderATI_impl NOT-ESTABLISHED
+GLDriver	freeIfNonNull	0x3f5d0	12	b	0x1a36a0	UNOWNED	
+GLDriver	fragmentTranslateFfw	0x43df0	368	fallthrough:nop	0x43f60	OWNED	fragmentTranslateDst NOT-ESTABLISHED
+GLDriver	gldCopyProgramStreamState	0x4c100	352	fallthrough:nop	0x4c260	OWNED	gldEmitProgramStatePacket VERIFIED-DIFFERENTIAL
+GLDriver	glDeleteVertexShaderEXT_impl	0x53ef0	12	b	0x53de0	OWNED-open	extvsDeleteShaderObject NOT-ESTABLISHED
+GLDriver	glGenSymbolsEXT_impl5	0x54460	8	b	0x53340	OWNED-open	glGenSymbolsEXT_impl NOT-ESTABLISHED
+GLDriver	extvsBindCurrentVertexParameter	0x54940	56	b	0x53220	OWNED-open	extvsGetOrCreateStateSymbol NOT-ESTABLISHED
+GLDriver	evsFindFreeOutputRegister	0x70c70	96	fallthrough:nop	0x70cd0	OWNED	evsAllocTempSlot NOT-ESTABLISHED
+GLDriver	ffvpValidateProgramForced	0x83c80	12	b	0x83870	OWNED-open	ffvpValidateProgram NO-EVIDENCE
+GLDriver	arbExpectToken	0x89160	44	b	0x88920	OWNED-open	arbNextToken NOT-ESTABLISHED
+GLDriver	arbExpectToken	0x89160	44	b	0x88e70	OWNED-open	arbSetError NO-EVIDENCE
+GLDriver	gldClearHwTclFlag	0x90960	48	b	0x90840	OWNED-open	gldEmitTclModeRegs NOT-ESTABLISHED
+GLDriver	ffvpPrepareNormalizedNormal	0x93a20	24	b	0x91b90	OWNED-open	ffvpEmitNormalizedNormal NOT-ESTABLISHED
+GLDriver	ffvpPrepareBlendWeights	0x955e0	40	b	0x91eb0	OWNED-open	ffvpEmitBlendWeights NOT-ESTABLISHED
+GLDriver	arbProgramFindIndex	0xa0290	112	fallthrough:nop	0xa0300	OWNED	glProgramStringARB_impl PROVEN-STATIC
+GLDriver	glProgramStringARB_impl	0xa0300	80	b	0x8df50	OWNED-open	arbfpProgramString NO-EVIDENCE
+GLDriver	glGenFragmentShadersATI_impl	0xa12b0	64	fallthrough:nop	0xa12f0	OWNED	glBindFragmentShaderATI_impl NOT-ESTABLISHED
+GLDriver	gld_callocBytes	0xa6f70	8	b	0x1a3700	UNOWNED	
+GLDriver	scCallbackFwrite	0xc6f90	40	b	0x1a3ee0	UNOWNED	
+GLDriver	scCallbackFread	0xc6fc0	40	b	0x1a3ec0	UNOWNED	
+GLDriver	scSetCallbackTablesChecked	0xcd1b0	20	b	0xda394	OWNED-closed	scSetCallbackTables PROVEN-SEMANTIC
+GLDriver	scDisassembleILImpl	0xcd388	28	b	0xe06d8	OWNED-open	ildisDisassembleTokens NO-EVIDENCE
+GLDriver	scDumpShaderImpl	0xcdba4	64	b	0xd035c	OWNED-open	vsDisassembleVertexProgram NO-EVIDENCE
+GLDriver	scDumpShaderImpl	0xcdba4	64	b	0xd4e8c	OWNED-open	scDumpPixelProgram NO-EVIDENCE
+GLDriver	scDumpShaderToStringImpl	0xcdbe4	60	b	0xd0304	OWNED-open	vsDisassembleToString NO-EVIDENCE
+GLDriver	scDumpShaderToStringImpl	0xcdbe4	60	b	0xd4e64	OWNED-open	scDumpPixelProgramToStringStub NO-EVIDENCE
+GLDriver	scSetCallbackTables	0xda394	68	b	0xe2524	OWNED-open	Compiler__compileWithRetry NOT-ESTABLISHED
+GLDriver	ildisInitContext	0xda8a8	40	b	0x1a3760	UNOWNED	
+GLDriver	ildisPrintLoadModifiers	0xdcb34	152	b	0xdb6d4	OWNED-open	ildisPrintTexelOffsets NO-EVIDENCE
+GLDriver	ildisPrintProgram	0xe0694	68	b	0xe0640	OWNED-open	ildisRun NOT-ESTABLISHED
+GLDriver	ildisDisassembleBody	0xe0740	84	b	0xe0640	OWNED-open	ildisRun NOT-ESTABLISHED
+GLDriver	Block__detach	0xe7658	48	b	0x193f20	OWNED-closed	DListNode__unlinkAndDelete PROVEN-STATIC
+GLDriver	Program__ensureVRegType13	0xec1d0	28	b	0x127608	OWNED-open	VRegPool__findOrCreate NO-EVIDENCE
+GLDriver	Program__insertBlockBefore	0xec370	60	b	0xec2e8	OWNED-open	Program__freeWorkArrays NOT-ESTABLISHED
+GLDriver	Program__insertBlockAfter	0xec3ac	60	b	0xec2e8	OWNED-open	Program__freeWorkArrays NOT-ESTABLISHED
+GLDriver	Program__prependBlock	0xec3e8	68	b	0xec2e8	OWNED-open	Program__freeWorkArrays NOT-ESTABLISHED
+GLDriver	Program__appendBlock	0xec42c	60	b	0xec2e8	OWNED-open	Program__freeWorkArrays NOT-ESTABLISHED
+GLDriver	IRInst__isSourceSelectIdentity	0xf31e8	16	b	0xf3190	OWNED-closed	SelectWord__isIdentity PROVEN-STATIC
+GLDriver	IRInst__destIsSingleComponent	0xf3884	8	b	0xf3824	OWNED-open	SelectWord__isSingleComponentConstant NO-EVIDENCE
+GLDriver	IRInst__setHardwareRegisterAndAdd	0x10469c	44	b	0xee9ac	OWNED-open	Program__addInst NOT-ESTABLISHED
+GLDriver	IRInst__initOperandRecord	0x104be8	16	b	0x104bbc	OWNED-closed	IROperand__init PROVEN-SEMANTIC
+GLDriver	IRInst__dropCounterAndDeleteIfUnused	0x105894	20	b	0x10564c	OWNED-open	IRInst__deleteIfUnused NOT-ESTABLISHED
+GLDriver	IRInst__detachWhenTracking	0x105b24	88	b	0x1058a8	OWNED-open	IRInst__decrementSourceUseCounts NOT-ESTABLISHED
+GLDriver	HwLimits__vslot24_resetBindingTables	0x10da84	84	b	0x1a3760	UNOWNED	
+GLDriver	VReg__popDefinition	0x122ebc	28	b	0x194208	OWNED-closed	Vector__removeAt PROVEN-SEMANTIC
+GLDriver	FudoPs__flattenIfs	0x12dcf0	104	b	0x12d2f0	OWNED-open	pass_flatten_ifs NOT-ESTABLISHED
+GLDriver	InterferenceGraph__resolveNode	0x134bf0	40	b	0x1952d8	OWNED-closed	disjointSetFindRoot VERIFIED-DIFFERENTIAL
+GLDriver	InterferenceGraph__storeAliasEntry	0x134cd4	20	b	0x195330	OWNED-closed	storeIndexedWord PROVEN-STATIC
+GLDriver	IRInst__getOperandSourceOrDefault	0x146610	20	b	0x105594	OWNED-closed	IRInst__getOperandSource VERIFIED-DIFFERENTIAL
+GLDriver	ResourceModel__vslot29	0x1723d8	80	b	0x193f64	OWNED-open	DList__pushBack NO-EVIDENCE
+GLDriver	ValueKey__swapSources12	0x172a90	32	b	0x10ac38	OWNED-open	IRInst__swapOperands NO-EVIDENCE
+GLDriver	ValueKey__valueNumbersRelated	0x176ec0	20	b	0x176e20	OWNED-open	Compiler__valueNumbersRelatedByFields28 NO-EVIDENCE
+GLDriver	ValueKey__foldMaxOfNegatedPair	0x17f594	8	b	0x17f3f8	OWNED-open	ValueKey__foldMinMaxOfNegatedPair NOT-ESTABLISHED
+GLDriver	ValueKey__foldMinOfNegatedPair	0x17f59c	8	b	0x17f3f8	OWNED-open	ValueKey__foldMinMaxOfNegatedPair NOT-ESTABLISHED
+GLDriver	R520SchedModel__vslot2_reset	0x189604	40	b	0x189560	OWNED-open	PackState__reset NO-EVIDENCE
+GLDriver	ArenaObject__freeBuffer	0x193be8	24	b	0x193cc0	OWNED-closed	Arena__free VERIFIED-DIFFERENTIAL
+GLDriver	DListNode__clear	0x193fb4	104	b	0x193fa4	OWNED-closed	DList__initSentinel PROVEN-STATIC
+GLDriver	Vector__removeAt	0x194208	52	b	0x1a37e0	UNOWNED	
+GLDriver	HashTableIterator__begin	0x194a94	20	b	0x194938	OWNED-open	HashTableIterator__advance NO-EVIDENCE
+GLDriver	R300MachineAssembler__declareNodeRegistersThunk	0x1955d0	12	b	0xe2c78	OWNED-open	ConstRecord__emitStores NOT-ESTABLISHED
+GLDriver	R520MachineAssembler__clearCurrentRecord	0x19f110	40	b	0x1a3760	UNOWNED	
+GLDriver	LoopHeader__dtor	0x1cdfb4	36	b	0xea270	OWNED-open	Block__dtor_ea270 DEVIATION-TESTED
+GLDriver	LoopHeader__deleting_dtor	0x1cdfd8	104	b	0x193cc0	OWNED-closed	Arena__free VERIFIED-DIFFERENTIAL
+GLDriver	LoopFooter__dtor	0x1ce040	36	b	0xea270	OWNED-open	Block__dtor_ea270 DEVIATION-TESTED
+GLDriver	LoopFooter__deleting_dtor	0x1ce064	104	b	0x193cc0	OWNED-closed	Arena__free VERIFIED-DIFFERENTIAL
+GLDriver	LoopRegister__deleting_dtor	0x1d7c18	72	b	0x193cc0	OWNED-closed	Arena__free VERIFIED-DIFFERENTIAL
+GLDriver	LoopIndexedSet__deleting_dtor	0x1d7c94	72	b	0x193cc0	OWNED-closed	Arena__free VERIFIED-DIFFERENTIAL
+GLDriver	LoopIndexedConstSet__deleting_dtor	0x1d8134	88	b	0x193cc0	OWNED-closed	Arena__free VERIFIED-DIFFERENTIAL
+GLDriver	LoopIndexedInputSet__deleting_dtor	0x1d81d0	88	b	0x193cc0	OWNED-closed	Arena__free VERIFIED-DIFFERENTIAL
+GLDriver	LoopIndexedOutputSet__deleting_dtor	0x1d826c	172	b	0x193cc0	OWNED-closed	Arena__free VERIFIED-DIFFERENTIAL
+libGLProgrammability	_PPEmulatorInit	0x97b7bcc4	96	b	0x97c22c00	UNOWNED	
+libGLProgrammability	_PPParserMacroCreate	0x97b7bf1c	12	b	0x97c21ce0	UNOWNED	
+libGLProgrammability	_PPStreamChunkListCreate	0x97b7d000	12	b	0x97c21ce0	UNOWNED	
+libGLProgrammability	_PPStreamAddOption	0x97b7d8d4	80	b	0x97b7d924	OWNED-closed	_PPStreamChunkListAddChunk PROVEN-SEMANTIC
+libGLProgrammability	_PPStreamAddAttribBinding	0x97b7d96c	92	b	0x97b7d924	OWNED-closed	_PPStreamChunkListAddChunk PROVEN-SEMANTIC
+libGLProgrammability	_PPStreamAddParamBinding	0x97b8043c	108	b	0x97b7d924	OWNED-closed	_PPStreamChunkListAddChunk PROVEN-SEMANTIC
+libGLProgrammability	_PPStreamAddOutputBinding	0x97b8136c	92	b	0x97b7d924	OWNED-closed	_PPStreamChunkListAddChunk PROVEN-SEMANTIC
+libGLProgrammability	_PPStreamAddOperation_97b82078	0x97b82078	216	b	0x97b7d924	OWNED-closed	_PPStreamChunkListAddChunk PROVEN-SEMANTIC
+libGLProgrammability	_PPStreamChunkListFree	0x97b8273c	84	b	0x97c1e0a0	UNOWNED	
+libGLProgrammability	_PPStreamAddTempUsage	0x97b82d10	108	b	0x97b7d924	OWNED-closed	_PPStreamChunkListAddChunk PROVEN-SEMANTIC
+libGLProgrammability	_PPParserFree	0x97b83ea4	48	b	0x97c1e0a0	UNOWNED	
+libGLProgrammability	_PPParserShutdown	0x97b83ed4	88	b	0x97b7ce84	OWNED-open	_PPParserAttachString NOT-ESTABLISHED
+libGLProgrammability	_PPParserRemoveScope	0x97b83f2c	68	b	0x97b83f70	OWNED-closed	_PPParserScopeFree VERIFIED-DIFFERENTIAL
+libGLProgrammability	_PPParserScopeFree	0x97b83f70	116	b	0x97c1e0a0	UNOWNED	
+libGLProgrammability	_PPParserScopeRemoveIdentifier	0x97b83fe4	68	b	0x97b84028	OWNED-closed	_PPParserIdentifierFree VERIFIED-DIFFERENTIAL
+libGLProgrammability	_PPParserIdentifierFree	0x97b84028	52	b	0x97c1e0a0	UNOWNED	
+libGLProgrammability	_PPParserScopeRemoveMacro	0x97b8405c	68	b	0x97b840a0	OWNED-closed	_PPParserMacroFree VERIFIED-DIFFERENTIAL
+libGLProgrammability	_PPParserMacroFree	0x97b840a0	144	b	0x97c1e0a0	UNOWNED	
+libGLProgrammability	_PPStreamAddConstant	0x97b841f8	108	b	0x97b7d924	OWNED-closed	_PPStreamChunkListAddChunk PROVEN-SEMANTIC
+libGLProgrammability	_PPEmulatorFree	0x97b84bec	60	b	0x97c1e0a0	UNOWNED	
+libGLProgrammability	_PPStreamFree	0x97b84c28	140	b	0x97c1e0a0	UNOWNED	
+libGLProgrammability	_PPEmulatorProgramFree	0x97b84cb4	180	b	0x97c1e0a0	UNOWNED	
+libGLProgrammability	_FreeMacro	0x97b87ccc	8	b	0x97c1e160	UNOWNED	
+libGLProgrammability	_PopEofSrc	0x97b87d58	64	b	0x97c1e0a0	UNOWNED	
+libGLProgrammability	_DeleteTokenStream	0x97b8a5e0	116	b	0x97c1e0a0	UNOWNED	
+libGLProgrammability	__ZN13TInfoSinkBase6appendEPKc	0x97b8c834	196	b	0x97c1e9a0	UNOWNED	
+libGLProgrammability	__ZN13TInfoSinkBase6appendEic	0x97b8c8f8	180	b	0x97c1e9a0	UNOWNED	
+libGLProgrammability	__ZN13TInfoSinkBase6appendERKSs	0x97b8c9ac	204	b	0x97c1e9a0	UNOWNED	
+libGLProgrammability	__ZN13TIntermediate9addBranchE9TOperatori	0x97b90350	12	b	0x97b9035c	OWNED-open	__ZN13TIntermediate9addBranchE9TOperatorP12TIntermTypedi NOT-ESTABLISHED
+libGLProgrammability	TParseContext__assignError	0x97b9a9b4	96	b	0x97b9a7c4	OWNED-open	TParseContext__error CONSTANT-FOLDED-UNREACHABLE
+libGLProgrammability	TParseContext__unaryOpError	0x97b9aa14	84	b	0x97b9a7c4	OWNED-open	TParseContext__error CONSTANT-FOLDED-UNREACHABLE
+libGLProgrammability	TParseContext__binaryOpError	0x97b9aa68	104	b	0x97b9a7c4	OWNED-open	TParseContext__error CONSTANT-FOLDED-UNREACHABLE
+libGLProgrammability	__ZN14TPoolAllocatorD2Ev	0x97ba0054	8	b	0x97ba0064	OWNED-closed	__ZN14TPoolAllocatorD4Ev VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZN14TPoolAllocatorD1Ev	0x97ba005c	8	b	0x97ba0064	OWNED-closed	__ZN14TPoolAllocatorD4Ev VERIFIED-DIFFERENTIAL
+libGLProgrammability	_ShAttributeBindingRequest	0x97ba1e78	104	b	0x97c1f640	UNOWNED	
+libGLProgrammability	__ZN17TSymbolTableLevelD2Ev	0x97ba2d90	8	b	0x97ba2da0	OWNED-open	__ZN17TSymbolTableLevelD4Ev NOT-ESTABLISHED
+libGLProgrammability	__ZN17TSymbolTableLevelD1Ev	0x97ba2d98	8	b	0x97ba2da0	OWNED-open	__ZN17TSymbolTableLevelD4Ev NOT-ESTABLISHED
+libGLProgrammability	yyrestart	0x97bad900	104	b	0x97bad9fc	OWNED-closed	yy_load_buffer_state VERIFIED-DIFFERENTIAL
+libGLProgrammability	yy_scan_string	0x97badcb8	44	b	0x97badce4	OWNED-open	yy_scan_bytes NOT-ESTABLISHED
+libGLProgrammability	yy_fatal_error	0x97badd94	60	fallthrough:bl	0x97baddd0	OWNED	yy_flex_alloc NO-EVIDENCE
+libGLProgrammability	_CPPDebugLogMsg	0x97bae28c	92	b	0x97c1ec40	UNOWNED	
+libGLProgrammability	_CPPShInfoLogMsg	0x97bae468	100	b	0x97c201a0	UNOWNED	
+libGLProgrammability	_CPPErrorToInfoLog	0x97bae4cc	104	b	0x97c201a0	UNOWNED	
+libGLProgrammability	PrintAttribute	0x97baf480	524	b	0x97c1e020	UNOWNED	
+libGLProgrammability	PrintOutput	0x97bafbf4	464	b	0x97c1e020	UNOWNED	
+libGLProgrammability	__ZN7BindingD2Ev	0x97bafeac	8	b	0x97bafebc	OWNED-open	__ZN7BindingD4Ev NO-EVIDENCE
+libGLProgrammability	__ZN7BindingD1Ev	0x97bafeb4	8	b	0x97bafebc	OWNED-open	__ZN7BindingD4Ev NO-EVIDENCE
+libGLProgrammability	__ZN12BindingTableC1Ej	0x97bb05e4	4	b	0x97bb05e8	OWNED-closed	__ZN12BindingTableC4Ej VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZN12BindingTableD4Ev	0x97bb0718	148	b	0x97c1ed80	UNOWNED	
+libGLProgrammability	BindingTable__FindAttribRequestBindingLocationByName	0x97bb0a7c	228	b	0x97bb0460	OWNED-open	Binding__GetLocation NO-EVIDENCE
+libGLProgrammability	TGenericLinker__InsertClientAttribBinding	0x97bb4ab0	92	b	0x97c20ca0	UNOWNED	
+libGLProgrammability	__ZN14TGenericLinkerD2Ev	0x97bb8230	8	b	0x97bb8248	OWNED-open	__ZN14TGenericLinkerD4Ev NO-EVIDENCE
+libGLProgrammability	__ZN14TGenericLinkerD1Ev	0x97bb8238	8	b	0x97bb8248	OWNED-open	__ZN14TGenericLinkerD4Ev NO-EVIDENCE
+libGLProgrammability	__ZN14TGenericLinkerD0Ev	0x97bb8240	8	b	0x97bb8248	OWNED-open	__ZN14TGenericLinkerD4Ev NO-EVIDENCE
+libGLProgrammability	TGenericLinker__attributeBindingRequest	0x97bb838c	196	b	0x97c1ed80	UNOWNED	
+libGLProgrammability	__ZN20AddressTempAllocatorC1Ev	0x97bb9d08	4	b	0x97bb9d0c	OWNED-closed	__ZN20AddressTempAllocatorC4Ev PROVEN-SEMANTIC
+libGLProgrammability	__ZN20AddressTempAllocatorD2Ev	0x97bb9d1c	8	b	0x97bb9d2c	OWNED-closed	__ZN20AddressTempAllocatorD4Ev PROVEN-SEMANTIC
+libGLProgrammability	__ZN20AddressTempAllocatorD1Ev	0x97bb9d24	8	b	0x97bb9d2c	OWNED-closed	__ZN20AddressTempAllocatorD4Ev PROVEN-SEMANTIC
+libGLProgrammability	__ZN20AddressTempAllocatorD4Ev	0x97bb9d2c	16	b	0x97c1e0a0	UNOWNED	
+libGLProgrammability	__ZN18TemporaryAllocatorC1Ev	0x97bb9e90	4	b	0x97bb9e94	OWNED-closed	__ZN18TemporaryAllocatorC4Ev VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZN18TemporaryAllocatorD2Ev	0x97bb9eb4	8	b	0x97bb9ec4	OWNED-closed	__ZN18TemporaryAllocatorD4Ev VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZN18TemporaryAllocatorD1Ev	0x97bb9ebc	8	b	0x97bb9ec4	OWNED-closed	__ZN18TemporaryAllocatorD4Ev VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZN11ParseSymbolD2Ev	0x97bba218	8	b	0x97bba228	OWNED-closed	__ZN11ParseSymbolD4Ev VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZN11ParseSymbolD1Ev	0x97bba220	8	b	0x97bba228	OWNED-closed	__ZN11ParseSymbolD4Ev VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZN11ParseSymbolD4Ev	0x97bba228	116	b	0x97c1e0a0	UNOWNED	
+libGLProgrammability	ParseSymbol__SetParseTreeType	0x97bba850	120	b	0x97bba5a8	OWNED-closed	ParseSymbol__ResolveOpenGLType VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZN12ParseOperandC1ERKS_	0x97bbb22c	4	b	0x97bbb230	OWNED-closed	__ZN12ParseOperandC4ERKS_ VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZN12ParseOperandD1Ev	0x97bbb320	8	b	0x97bbb328	OWNED-open	__ZN12ParseOperandD4Ev NOT-ESTABLISHED
+libGLProgrammability	__ZN16ParseSymbolTableD2Ev	0x97bbc318	8	b	0x97bbc328	OWNED-closed	__ZN16ParseSymbolTableD4Ev VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZN16ParseSymbolTableD1Ev	0x97bbc320	8	b	0x97bbc328	OWNED-closed	__ZN16ParseSymbolTableD4Ev VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZN16ParseSymbolTableD4Ev	0x97bbc328	92	b	0x97c1ed80	UNOWNED	
+libGLProgrammability	__ZN22ConstantAllocationListD2Ev	0x97bc3714	8	b	0x97bc3724	OWNED-closed	__ZN22ConstantAllocationListD4Ev PROVEN-SEMANTIC
+libGLProgrammability	__ZN22ConstantAllocationListD1Ev	0x97bc371c	8	b	0x97bc3724	OWNED-closed	__ZN22ConstantAllocationListD4Ev PROVEN-SEMANTIC
+libGLProgrammability	__ZN22ConstantAllocationListD4Ev	0x97bc3724	16	b	0x97c1e0a0	UNOWNED	
+libGLProgrammability	TPPStreamCompiler__AddOperation	0x97bc7cf8	100	b	0x97bc7b04	OWNED-open	TPPStreamCompiler__FinishScalerSelect NOT-ESTABLISHED
+libGLProgrammability	__ZN17TPPStreamCompilerD2Ev	0x97bc97d4	8	b	0x97bc97ec	OWNED-open	__ZN17TPPStreamCompilerD4Ev NOT-ESTABLISHED
+libGLProgrammability	__ZN17TPPStreamCompilerD1Ev	0x97bc97dc	8	b	0x97bc97ec	OWNED-open	__ZN17TPPStreamCompilerD4Ev NOT-ESTABLISHED
+libGLProgrammability	__ZN17TPPStreamCompilerD0Ev	0x97bc97e4	8	b	0x97bc97ec	OWNED-open	__ZN17TPPStreamCompilerD4Ev NOT-ESTABLISHED
+libGLProgrammability	__ZN13FunctionTableC1Ev	0x97bcc940	4	b	0x97bcc944	OWNED-closed	__ZN13FunctionTableC4Ev PROVEN-SEMANTIC
+libGLProgrammability	__ZN13FunctionTableD2Ev	0x97bcc954	8	b	0x97bcc964	OWNED-open	__ZN13FunctionTableD4Ev NO-EVIDENCE
+libGLProgrammability	__ZN13FunctionTableD1Ev	0x97bcc95c	8	b	0x97bcc964	OWNED-open	__ZN13FunctionTableD4Ev NO-EVIDENCE
+libGLProgrammability	_InterpreterFree	0x97bccde8	48	b	0x97c1e0a0	UNOWNED	
+libGLProgrammability	_InterpreterInit	0x97bcce18	72	b	0x97c22260	UNOWNED	
+libGLProgrammability	_InterpreterShutdown	0x97bcce60	8	b	0x97c22240	UNOWNED	
+libGLProgrammability	_InterpreterAttachEmulatorContext	0x97bcce68	12	b	0x97c22220	UNOWNED	
+libGLProgrammability	_InterpreterTextureSamplerCreate	0x97bd35dc	12	b	0x97c21ce0	UNOWNED	
+libGLProgrammability	_InterpreterTextureSamplerCalculateLambda3D	0x97bd40a8	360	b	0x97c1a2ac	OWNED-open	_restf20 NO-EVIDENCE
+libGLProgrammability	_PPCRuntimeCompilerInitialise	0x97bd7d44	76	b	0x97bd7e2c	OWNED-closed	_PPCRuntimeCompilerInitialiseVariableInfo VERIFIED-DIFFERENTIAL
+libGLProgrammability	_PPCRuntimeCompilerFree	0x97bd7f0c	80	b	0x97c1e0a0	UNOWNED	
+libGLProgrammability	_PPCRuntimeCompilerAttachEmulatorContext	0x97bd7f60	12	b	0x97c22860	UNOWNED	
+libGLProgrammability	_PPCRuntimeCompilerLoadSourceAV	0x97bdac7c	268	b	0x97bd9964	OWNED-closed	_PPCRuntimeCompilerDirtyRegister PROVEN-SEMANTIC
+libGLProgrammability	_PPCTextureSamplerCreate	0x97be1be8	12	b	0x97c21ce0	UNOWNED	
+libGLProgrammability	_PPEmulatorEmulateSingleOp	0x97be5be4	8	b	0x97c22bc0	UNOWNED	
+libGLProgrammability	_PPStreamChunkListInsertChunkBeforeChunk	0x97bf0f14	84	b	0x97b7d924	OWNED-closed	_PPStreamChunkListAddChunk PROVEN-SEMANTIC
+libGLProgrammability	_PPStreamAddTempUsageArray	0x97bf1334	92	b	0x97b7d924	OWNED-closed	_PPStreamChunkListAddChunk PROVEN-SEMANTIC
+libGLProgrammability	_PPStreamAddAddressUsage	0x97bf1390	84	b	0x97b7d924	OWNED-closed	_PPStreamChunkListAddChunk PROVEN-SEMANTIC
+libGLProgrammability	_PPStreamAddParamBindingArray	0x97bf13e4	92	b	0x97b7d924	OWNED-closed	_PPStreamChunkListAddChunk PROVEN-SEMANTIC
+libGLProgrammability	_PPStreamAddLabel	0x97bf164c	128	b	0x97b7d924	OWNED-closed	_PPStreamChunkListAddChunk PROVEN-SEMANTIC
+libGLProgrammability	_PPStreamAddRasterOp	0x97bf172c	92	b	0x97b7d924	OWNED-closed	_PPStreamChunkListAddChunk PROVEN-SEMANTIC
+libGLProgrammability	_PPStreamChangeBranchTargets	0x97bf20a8	84	b	0x97bf1f90	OWNED-open	_renumberTargets NOT-ESTABLISHED
+libGLProgrammability	_glpWriteSourceOperand_97bf30b8	0x97bf30b8	128	b	0x97bf2dcc	OWNED-closed	_glpSourceComponents VERIFIED-DIFFERENTIAL
+libGLProgrammability	_glpFreePPShaderToProgram	0x97c0597c	12	b	0x97c1e0a0	UNOWNED	
+libGLProgrammability	_CopyPropagateOperation	0x97c0750c	80	b	0x97c06960	OWNED-open	_AddToAvailableCopyTable NOT-ESTABLISHED
+libGLProgrammability	_glpFreePPShaderLinearize	0x97c07ccc	12	b	0x97c1e0a0	UNOWNED	
+libGLProgrammability	_BitSetFree	0x97c07d80	52	b	0x97c1e0a0	UNOWNED	
+libGLProgrammability	_HashSetFree	0x97c086ac	132	b	0x97c1e0a0	UNOWNED	
+libGLProgrammability	_HashTableFree	0x97c08ab4	160	b	0x97c1e0a0	UNOWNED	
+libGLProgrammability	_RegisterFree	0x97c0a094	16	b	0x97c232a0	UNOWNED	
+libGLProgrammability	_InstructionFree	0x97c0a65c	88	b	0x97c1e0a0	UNOWNED	
+libGLProgrammability	_BlockFree	0x97c0a754	236	b	0x97c232a0	UNOWNED	
+libGLProgrammability	_RegistersFree	0x97c0aa50	124	b	0x97c1e0a0	UNOWNED	
+libGLProgrammability	_BlockAddPredecessor	0x97c0b0e4	16	b	0x97c0b054	OWNED-closed	_BlockAddSuccessor VERIFIED-DIFFERENTIAL
+libGLProgrammability	_BlocksFree	0x97c0b0f4	124	b	0x97c1e0a0	UNOWNED	
+libGLProgrammability	_ProgramFree	0x97c0b208	76	b	0x97c1e0a0	UNOWNED	
+libGLProgrammability	_GetOpRegs	0x97c0f094	240	b	0x97c0b704	OWNED-open	_GetRegisterTypeInfo NOT-ESTABLISHED
+libGLProgrammability	_glpDCBFree	0x97c10a24	12	b	0x97c1e0a0	UNOWNED	
+libGLProgrammability	_PPParserInitFromParent	0x97c10c08	16	b	0x97c1e060	UNOWNED	
+libGLProgrammability	_PPParserDeclareNVAddressRegisters	0x97c10c44	92	b	0x97b7eacc	OWNED-closed	_PPParserScopeAddIdentifier VERIFIED-DIFFERENTIAL
+libGLProgrammability	_glp_dtostr	0x97c12838	1096	b	0x97c1a2a8	OWNED-open	_restf20 NO-EVIDENCE
+libGLProgrammability	__ZNSs7_M_leakEv	0x97c132b0	20	b	0x97c135e8	OWNED-closed	std__string___M_leak_hard VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSsC2Ev	0x97c13658	4	b	0x97c1368c	OWNED-open	__ZNSsC4Ev NO-EVIDENCE
+libGLProgrammability	__ZNSsC1Ev	0x97c1365c	4	b	0x97c1368c	OWNED-open	__ZNSsC4Ev NO-EVIDENCE
+libGLProgrammability	__ZNSs12_Alloc_hiderC2EPcRKSaIcE	0x97c13660	4	b	0x97c13668	OWNED-closed	__ZNSs12_Alloc_hiderC4EPcRKSaIcE PROVEN-STATIC
+libGLProgrammability	__ZNSs12_Alloc_hiderC1EPcRKSaIcE	0x97c13664	4	b	0x97c13668	OWNED-closed	__ZNSs12_Alloc_hiderC4EPcRKSaIcE PROVEN-STATIC
+libGLProgrammability	__ZNSsC2ERKSaIcE	0x97c136e0	4	b	0x97c136e8	OWNED-closed	__ZNSsC4ERKSaIcE VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSsC1ERKSaIcE	0x97c136e4	4	b	0x97c136e8	OWNED-closed	__ZNSsC4ERKSaIcE VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSsC4ERKSsmm	0x97c13810	124	fallthrough:bl	0x97c1388c	OWNED	__ZNSsC2ERKSsmmRKSaIcE PROVEN-STATIC
+libGLProgrammability	__ZNSsC2ERKSsmmRKSaIcE	0x97c1388c	4	b	0x97c13894	OWNED-closed	__ZNSsC4ERKSsmmRKSaIcE VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSsC1ERKSsmmRKSaIcE	0x97c13890	4	b	0x97c13894	OWNED-closed	__ZNSsC4ERKSsmmRKSaIcE VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSsC2EPKcmRKSaIcE	0x97c13910	4	b	0x97c13918	OWNED-closed	__ZNSsC4EPKcmRKSaIcE VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSsC1EPKcmRKSaIcE	0x97c13914	4	b	0x97c13918	OWNED-closed	__ZNSsC4EPKcmRKSaIcE VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSsC2EmcRKSaIcE	0x97c139d8	4	b	0x97c139e0	OWNED-closed	__ZNSsC4EmcRKSaIcE VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSsC1EmcRKSaIcE	0x97c139dc	4	b	0x97c139e0	OWNED-closed	__ZNSsC4EmcRKSaIcE VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSsD2Ev	0x97c13a2c	8	b	0x97c13a3c	OWNED-closed	__ZNSsD4Ev VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSsD1Ev	0x97c13a34	8	b	0x97c13a3c	OWNED-closed	__ZNSsD4Ev VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSs6resizeEm	0x97c145e0	8	b	0x97c14420	OWNED-open	__ZNSs6resizeEmc NOT-ESTABLISHED
+libGLProgrammability	__ZNSs5clearEv	0x97c146cc	20	b	0x97c13484	OWNED-open	__ZNSs9_M_mutateEmmm NO-EVIDENCE
+libGLProgrammability	__ZNSspLERKSs	0x97c147f0	4	b	0x97c14880	OWNED-open	__ZNSs6appendERKSs NOT-ESTABLISHED
+libGLProgrammability	__ZNSs6appendEPKc	0x97c147f4	64	b	0x97c149fc	OWNED-closed	__ZNSs6appendEPKcm VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSspLEPKc	0x97c14834	64	b	0x97c149fc	OWNED-closed	__ZNSs6appendEPKcm VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSspLEc	0x97c14874	12	b	0x97c14a80	OWNED-closed	__ZNSs6appendEmc VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSs6insertEN9__gnu_cxx17__normal_iteratorIPcSsEEmc	0x97c14c90	16	b	0x97c15564	OWNED-closed	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_mc VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSs6insertEmPKc	0x97c150bc	72	b	0x97c14ca0	OWNED-open	__ZNSs6insertEmPKcm NOT-ESTABLISHED
+libGLProgrammability	__ZNSs7replaceEmmRKSs	0x97c152f8	12	b	0x97c14014	OWNED-closed	__ZNSs7replaceEmmPKcm VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSs7replaceEmmPKc	0x97c1538c	80	b	0x97c14014	OWNED-closed	__ZNSs7replaceEmmPKcm VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKc	0x97c15514	80	b	0x97c15454	OWNED-closed	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcm VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNKSs4findERKSsm	0x97c1598c	12	b	0x97c1590c	OWNED-closed	__ZNKSs4findEPKcmm VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNKSs4findEPKcm	0x97c15998	72	b	0x97c1590c	OWNED-closed	__ZNKSs4findEPKcmm VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNKSs5rfindERKSsm	0x97c15a40	12	b	0x97c15a4c	OWNED-closed	__ZNKSs5rfindEPKcmm VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNKSs5rfindEPKcm	0x97c15ae0	72	b	0x97c15a4c	OWNED-closed	__ZNKSs5rfindEPKcmm VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNKSs13find_first_ofERKSsm	0x97c15b84	12	b	0x97c15b90	OWNED-closed	__ZNKSs13find_first_ofEPKcmm VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNKSs13find_first_ofEPKcm	0x97c15c28	72	b	0x97c15b90	OWNED-closed	__ZNKSs13find_first_ofEPKcmm VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNKSs13find_first_ofEcm	0x97c15c70	4	b	0x97c159e0	OWNED-closed	__ZNKSs4findEcm VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNKSs12find_last_ofERKSsm	0x97c15c74	12	b	0x97c15c80	OWNED-closed	__ZNKSs12find_last_ofEPKcmm VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNKSs12find_last_ofEPKcm	0x97c15d10	72	b	0x97c15c80	OWNED-closed	__ZNKSs12find_last_ofEPKcmm VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNKSs12find_last_ofEcm	0x97c15d58	4	b	0x97c15b28	OWNED-closed	__ZNKSs5rfindEcm VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNKSs17find_first_not_ofERKSsm	0x97c15d5c	12	b	0x97c15d68	OWNED-closed	__ZNKSs17find_first_not_ofEPKcmm VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNKSs17find_first_not_ofEPKcm	0x97c15de4	72	b	0x97c15d68	OWNED-closed	__ZNKSs17find_first_not_ofEPKcmm VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNKSs16find_last_not_ofERKSsm	0x97c15e70	12	b	0x97c15e7c	OWNED-closed	__ZNKSs16find_last_not_ofEPKcmm VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNKSs16find_last_not_ofEPKcm	0x97c15f04	72	b	0x97c15e7c	OWNED-closed	__ZNKSs16find_last_not_ofEPKcmm VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSsC2IPcEET_S1_RKSaIcE	0x97c168d4	4	b	0x97c168dc	OWNED-closed	__ZNSsC4IPcEET_S1_RKSaIcE VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSsC2IPKcEET_S2_RKSaIcE	0x97c1692c	4	b	0x97c16934	OWNED-closed	__ZNSsC4IPKcEET_S2_RKSaIcE VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSsC1IPKcEET_S2_RKSaIcE	0x97c16930	4	b	0x97c16934	OWNED-closed	__ZNSsC4IPKcEET_S2_RKSaIcE VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSsC2IN9__gnu_cxx17__normal_iteratorIPcSsEEEET_S4_RKSaIcE	0x97c16984	4	b	0x97c1698c	OWNED-closed	__ZNSsC4IN9__gnu_cxx17__normal_iteratorIPcSsEEEET_S4_RKSaIcE VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSsC2IN9__gnu_cxx17__normal_iteratorIPKcSsEEEET_S5_RKSaIcE	0x97c169dc	4	b	0x97c169e4	OWNED-closed	__ZNSsC4IN9__gnu_cxx17__normal_iteratorIPKcSsEEEET_S5_RKSaIcE VERIFIED-DIFFERENTIAL
+libGLProgrammability	___cxa_pure_virtual	0x97c1731c	48	fallthrough:bl	0x97c1734c	OWNED	__ZdlPv VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSaIcED2Ev	0x97c1738c	8	b	0x97c1739c	OWNED-closed	__ZNSaIcED4Ev PROVEN-STATIC
+libGLProgrammability	__ZNSaIcED1Ev	0x97c17394	8	b	0x97c1739c	OWNED-closed	__ZNSaIcED4Ev PROVEN-STATIC
+libGLProgrammability	__ZNSt24__default_alloc_templateILb1ELi0EE5_LockC2Ev	0x97c173c8	4	b	0x97c173d0	OWNED-closed	__ZNSt24__default_alloc_templateILb1ELi0EE5_LockC4Ev VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSt24__default_alloc_templateILb1ELi0EE5_LockC1Ev	0x97c173cc	4	b	0x97c173d0	OWNED-closed	__ZNSt24__default_alloc_templateILb1ELi0EE5_LockC4Ev VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSt24__default_alloc_templateILb1ELi0EE5_LockC4Ev	0x97c173d0	28	b	0x97c1f260	UNOWNED	
+libGLProgrammability	__ZNSt24__default_alloc_templateILb1ELi0EE5_LockD4Ev	0x97c173fc	28	b	0x97c1f200	UNOWNED	
+libGLProgrammability	__ZNSaIwED2Ev	0x97c177b0	8	b	0x97c177c0	OWNED-closed	__ZNSaIwED4Ev PROVEN-STATIC
+libGLProgrammability	__ZNSaIwED1Ev	0x97c177b8	8	b	0x97c177c0	OWNED-closed	__ZNSaIwED4Ev PROVEN-STATIC
+libGLProgrammability	__ZNSt11logic_errorD2Ev	0x97c17bcc	8	b	0x97c17be4	OWNED-open	__ZNSt11logic_errorD4Ev NO-EVIDENCE
+libGLProgrammability	__ZNSt11logic_errorD1Ev	0x97c17bd4	8	b	0x97c17be4	OWNED-open	__ZNSt11logic_errorD4Ev NO-EVIDENCE
+libGLProgrammability	__ZNSt11logic_errorD0Ev	0x97c17bdc	8	b	0x97c17be4	OWNED-open	__ZNSt11logic_errorD4Ev NO-EVIDENCE
+libGLProgrammability	__ZNSt12domain_errorC2ERKSs	0x97c17c9c	4	b	0x97c17ca4	OWNED-closed	__ZNSt12domain_errorC4ERKSs VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSt12domain_errorC1ERKSs	0x97c17ca0	4	b	0x97c17ca4	OWNED-closed	__ZNSt12domain_errorC4ERKSs VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSt16invalid_argumentC2ERKSs	0x97c17ce8	4	b	0x97c17cf0	OWNED-closed	__ZNSt16invalid_argumentC4ERKSs VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSt16invalid_argumentC1ERKSs	0x97c17cec	4	b	0x97c17cf0	OWNED-closed	__ZNSt16invalid_argumentC4ERKSs VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSt12length_errorC2ERKSs	0x97c17d34	4	b	0x97c17d3c	OWNED-closed	__ZNSt12length_errorC4ERKSs VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSt12length_errorC1ERKSs	0x97c17d38	4	b	0x97c17d3c	OWNED-closed	__ZNSt12length_errorC4ERKSs VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSt12out_of_rangeC2ERKSs	0x97c17d80	4	b	0x97c17d88	OWNED-closed	__ZNSt12out_of_rangeC4ERKSs VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSt12out_of_rangeC1ERKSs	0x97c17d84	4	b	0x97c17d88	OWNED-closed	__ZNSt12out_of_rangeC4ERKSs VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSt13runtime_errorD2Ev	0x97c17e34	8	b	0x97c17e4c	OWNED-open	__ZNSt13runtime_errorD4Ev NO-EVIDENCE
+libGLProgrammability	__ZNSt13runtime_errorD1Ev	0x97c17e3c	8	b	0x97c17e4c	OWNED-open	__ZNSt13runtime_errorD4Ev NO-EVIDENCE
+libGLProgrammability	__ZNSt13runtime_errorD0Ev	0x97c17e44	8	b	0x97c17e4c	OWNED-open	__ZNSt13runtime_errorD4Ev NO-EVIDENCE
+libGLProgrammability	__ZNSt11range_errorC2ERKSs	0x97c17f04	4	b	0x97c17f0c	OWNED-closed	__ZNSt11range_errorC4ERKSs VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSt11range_errorC1ERKSs	0x97c17f08	4	b	0x97c17f0c	OWNED-closed	__ZNSt11range_errorC4ERKSs VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSt14overflow_errorC2ERKSs	0x97c17f50	4	b	0x97c17f58	OWNED-closed	__ZNSt14overflow_errorC4ERKSs VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSt14overflow_errorC1ERKSs	0x97c17f54	4	b	0x97c17f58	OWNED-closed	__ZNSt14overflow_errorC4ERKSs VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSt15underflow_errorC2ERKSs	0x97c17f9c	4	b	0x97c17fa4	OWNED-closed	__ZNSt15underflow_errorC4ERKSs VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSt15underflow_errorC1ERKSs	0x97c17fa0	4	b	0x97c17fa4	OWNED-closed	__ZNSt15underflow_errorC4ERKSs VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSt9type_infoD2Ev	0x97c17fe8	8	b	0x97c18000	OWNED-closed	__ZNSt9type_infoD4Ev VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSt9type_infoD1Ev	0x97c17ff0	8	b	0x97c18000	OWNED-closed	__ZNSt9type_infoD4Ev VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSt9type_infoD0Ev	0x97c17ff8	8	b	0x97c18000	OWNED-closed	__ZNSt9type_infoD4Ev VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSt9type_infoD4Ev	0x97c18000	44	b	0x97c1ed80	UNOWNED	
+libGLProgrammability	__ZNSt8bad_castD2Ev	0x97c1802c	8	b	0x97c18044	OWNED-closed	__ZNSt8bad_castD4Ev VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSt8bad_castD1Ev	0x97c18034	8	b	0x97c18044	OWNED-closed	__ZNSt8bad_castD4Ev VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSt8bad_castD0Ev	0x97c1803c	8	b	0x97c18044	OWNED-closed	__ZNSt8bad_castD4Ev VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSt10bad_typeidD2Ev	0x97c1809c	8	b	0x97c180b4	OWNED-closed	__ZNSt10bad_typeidD4Ev VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSt10bad_typeidD1Ev	0x97c180a4	8	b	0x97c180b4	OWNED-closed	__ZNSt10bad_typeidD4Ev VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSt10bad_typeidD0Ev	0x97c180ac	8	b	0x97c180b4	OWNED-closed	__ZNSt10bad_typeidD4Ev VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNKSt9type_info10__do_catchEPKS_PPvj	0x97c18168	4	b	0x97c1810c	OWNED-closed	__ZNKSt9type_infoeqERKS_ VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZN10__cxxabiv117__class_type_infoD2Ev	0x97c18174	8	b	0x97c1818c	OWNED-closed	__ZN10__cxxabiv117__class_type_infoD4Ev VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZN10__cxxabiv117__class_type_infoD1Ev	0x97c1817c	8	b	0x97c1818c	OWNED-closed	__ZN10__cxxabiv117__class_type_infoD4Ev VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZN10__cxxabiv117__class_type_infoD0Ev	0x97c18184	8	b	0x97c1818c	OWNED-closed	__ZN10__cxxabiv117__class_type_infoD4Ev VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZN10__cxxabiv117__class_type_infoD4Ev	0x97c1818c	104	b	0x97c1ed80	UNOWNED	
+libGLProgrammability	__ZN10__cxxabiv120__si_class_type_infoD2Ev	0x97c181f4	8	b	0x97c1820c	OWNED-closed	__ZN10__cxxabiv120__si_class_type_infoD4Ev VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZN10__cxxabiv120__si_class_type_infoD1Ev	0x97c181fc	8	b	0x97c1820c	OWNED-closed	__ZN10__cxxabiv120__si_class_type_infoD4Ev VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZN10__cxxabiv120__si_class_type_infoD0Ev	0x97c18204	8	b	0x97c1820c	OWNED-closed	__ZN10__cxxabiv120__si_class_type_infoD4Ev VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZN10__cxxabiv120__si_class_type_infoD4Ev	0x97c1820c	104	b	0x97c1ed80	UNOWNED	
+libGLProgrammability	__ZN10__cxxabiv121__vmi_class_type_infoD2Ev	0x97c18274	8	b	0x97c1828c	OWNED-closed	__ZN10__cxxabiv121__vmi_class_type_infoD4Ev VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZN10__cxxabiv121__vmi_class_type_infoD1Ev	0x97c1827c	8	b	0x97c1828c	OWNED-closed	__ZN10__cxxabiv121__vmi_class_type_infoD4Ev VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZN10__cxxabiv121__vmi_class_type_infoD0Ev	0x97c18284	8	b	0x97c1828c	OWNED-closed	__ZN10__cxxabiv121__vmi_class_type_infoD4Ev VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZN10__cxxabiv121__vmi_class_type_infoD4Ev	0x97c1828c	104	b	0x97c1ed80	UNOWNED	
+libGLProgrammability	__ZNSt9exceptionD2Ev	0x97c18f70	8	b	0x97c18f88	OWNED-closed	__ZNSt9exceptionD4Ev VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSt9exceptionD1Ev	0x97c18f78	8	b	0x97c18f88	OWNED-closed	__ZNSt9exceptionD4Ev VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSt9exceptionD0Ev	0x97c18f80	8	b	0x97c18f88	OWNED-closed	__ZNSt9exceptionD4Ev VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSt13bad_exceptionD2Ev	0x97c18fd0	8	b	0x97c18fe8	OWNED-closed	__ZNSt13bad_exceptionD4Ev VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSt13bad_exceptionD1Ev	0x97c18fd8	8	b	0x97c18fe8	OWNED-closed	__ZNSt13bad_exceptionD4Ev VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSt13bad_exceptionD0Ev	0x97c18fe0	8	b	0x97c18fe8	OWNED-closed	__ZNSt13bad_exceptionD4Ev VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSt9bad_allocD2Ev	0x97c190c4	8	b	0x97c190dc	OWNED-closed	__ZNSt9bad_allocD4Ev VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSt9bad_allocD1Ev	0x97c190cc	8	b	0x97c190dc	OWNED-closed	__ZNSt9bad_allocD4Ev VERIFIED-DIFFERENTIAL
+libGLProgrammability	__ZNSt9bad_allocD0Ev	0x97c190d4	8	b	0x97c190dc	OWNED-closed	__ZNSt9bad_allocD4Ev VERIFIED-DIFFERENTIAL
+libGLProgrammability	__gxx_exception_cleanup	0x97c192b0	88	b	0x97c23aa0	UNOWNED	
+libGLProgrammability	___eprintf	0x97c1a1d8	76	fallthrough:bl	0x97c1a224	UNOWNED	
+libGLProgrammability	___register_frame_info	0x97c1c65c	12	b	0x97c1c604	OWNED-closed	___register_frame_info_bases VERIFIED-DIFFERENTIAL
+libGLProgrammability	___register_frame	0x97c1c668	88	b	0x97c1c65c	OWNED-closed	___register_frame_info PROVEN-STATIC
+libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1EPKcRKS2_	0x97c30ae0	4	b	0x97c1e860	UNOWNED	
+libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_	0x97c30b48	4	b	0x97c1e820	UNOWNED	
+libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_mm	0x97c32a60	4	b	0x97c1ef80	UNOWNED	
+libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1IPKcEET_S7_RKS2_	0x97c3384c	4	b	0x97c1ee20	UNOWNED	
+libGLProgrammability	__ZN13TShHandleBaseD0Ev	0x97c34afc	36	b	0x97c1ed80	UNOWNED	
+libGLProgrammability	__ZN9TCompilerD0Ev	0x97c34b8c	92	b	0x97c1ed80	UNOWNED	
+GA	__SetDestination	0x1750	8	b	0x1690	OWNED-open	__SetSurface NOT-ESTABLISHED
+GA	__UnlockSurface	0x1820	160	fallthrough:nop	0x18c0	OWNED	__SwapSurface VERIFIED-DIFFERENTIAL
+GA	__SwapSurface	0x18c0	144	fallthrough:nop	0x1950	OWNED	__Probe VERIFIED-DIFFERENTIAL
+GA	__WaitSurface	0x2270	96	b	0xcdc0	UNOWNED	
+GA	__WaitSurface	0x2270	96	fallthrough:nop	0x22d0	OWNED	_ATIRadeonX1000GAFactory VERIFIED-DIFFERENTIAL
+GA	__Reset	0x2490	384	fallthrough:nop	0x2610	OWNED	__Start TRACE-EQUIVALENT
+VA	ava_push_reservation_word	0x7760	240	fallthrough:nop	0x7850	OWNED	ava_emit_picture_setup_packet NOT-ESTABLISHED
+VA	ava_emit_shader_stage_setup	0x9700	560	fallthrough:nop	0x9930	OWNED	ava_emit_register_data VERIFIED-DIFFERENTIAL
+VA	ava_emit_us_vector_data	0x9980	48	b	0x9930	OWNED-closed	ava_emit_register_data VERIFIED-DIFFERENTIAL

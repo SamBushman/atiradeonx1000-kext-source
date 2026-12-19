@@ -1229,10 +1229,8 @@ GLEngine	_glTexImage2D_FlushExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b
 GLEngine	_glTexImage3D_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
 GLEngine	_glTexParameterf_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
 GLEngine	_glTexParameterf_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
-GLEngine	_glTexParameterfv_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
 GLEngine	_glTexParameteri_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
 GLEngine	_glTexParameteri_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
-GLEngine	_glTexParameteriv_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
 GLEngine	_glTexSubImage1D_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
 GLEngine	_glTexSubImage2D_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
 GLEngine	_glTexSubImage2D_FlushExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
