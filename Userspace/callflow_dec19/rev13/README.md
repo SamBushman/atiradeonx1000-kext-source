@@ -1,0 +1,3 @@
+rev13 (fork F, Dec 19): callflow with the PHIU fix only (leaf_effects no longer clears the caller's loop-phi update table). callflow_ALL.tsv / deccount / trueextent as rev12 format. CHANGED_rev12_to_rev13.tsv = every row whose verdict changed (223 of 9416; all among SAME-LOOP / SAME-LOOP-INIT / UNRESOLVED / DIFFERENT, none among SAME-FLOW rows):
+SAME-LOOP->UNRESOLVED 64, SAME-LOOP-INIT->UNRESOLVED 61, UNRESOLVED->SAME-LOOP 39, SAME-LOOP-INIT->SAME-LOOP 38, SAME-LOOP-INIT->DIFFERENT 18, UNRESOLVED->SAME-FLOW 1, SAME-LOOP-INIT->DIFFERENT-EXTRA 1, UNRESOLVED->SAME-LOOP-INIT 1.
+CLASSIFY_closed75_loopphi.tsv = loopcf.py output for H's 98 loop/phi lines (run on the rev13 tool).
