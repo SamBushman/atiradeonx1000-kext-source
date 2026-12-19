@@ -1,0 +1,3 @@
+DIFF _gleSeparableFilter2D                    d3e1c (niinniiii->v, 100 trials: 71 differ, 29 agree) trial 1 mode 0: stock st=0 r3=00000000 f1=0000000000000000 dg=0034e250 | rebuilt st=10 r3=00000000 f1=0000000000000000 dg=0eee13c8 | args 8 0 5 0 ffffffff | dargs 40998b6db6db6db7 c0c2c11249249249 3fe0000000000000 3fe0000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+fnfuzz: 1 functions, 100 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL

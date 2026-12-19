@@ -1,0 +1,5 @@
+# imp3 rows 5 and 8 with block coverage (fork G, Dec 19)
+Rows `_gleOptimizeDisplayListCreateHashTable` (ledger id 5) and `_gliDestroyRendererInfo` (id 8), GLEngine 11fe9981, 100 trials, imp3 env (graph spec, import nargs, INTERPOSE, ADDRDEP for row 5, data_addrs_11fe9981), cov binary proof_h/cov/fnfuzz_cov (md5 2c4b2106c50718079fe2c91e2dec3631) with FNFUZZ_COVBLOCKS=blocks.tsv, LISTDIFFS=2; F344b (md5 1d1160c37beaefadfd963dc206694cbb) same env without coverage.
+* head: 2 functions, 200 trials, 0 differ (PASS); F344b head: PASS, and the sorted AT lines of the two runs are identical (200 lines). same-copy (stock vs byte copy): PASS; rot (offsets rotated): 2 differ (FAIL, as it must).
+* Blocks (stock leaders, self-derived, 13 for row 5, 4 for row 8; covout `ID seed mode hexaddr`, one record per stock-side entry, each trial runs the stock twice): row 5 all 13 blocks entered 200 times (100 trials x 2); row 8 blocks 2bcc and 2bec 200 times, 2be4 and 2be8 134 times (67 trials x 2). No block of either row is unentered.
+Files: head.covout, head.out, head_f344b.out, same.out, rot.out, blocks.tsv, real.tsv, run.sh.
