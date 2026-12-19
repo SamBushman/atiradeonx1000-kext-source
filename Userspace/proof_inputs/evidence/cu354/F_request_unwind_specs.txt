@@ -1,0 +1,8 @@
+H to F, Dec 19 (coordinator): unwind specs for the 8 rows demoted for uncredited EH landing pads. Each needs a trial where a callee (stubbed to throw / FNFUZZ_FAULT force) reaches the pad, covout hit on the pad entry, stock-vs-rebuilt equal, usual controls. Group by shared callee.
+Row (stock addr) -> pad entry; call preceding the pad's try region:
+ _ZStpl...EPKS3_RKS6_ pad 97c16794 (call 97c14880) ; ...ES3_RKS6_ pad 97c16818 (call 97c14880) ; ...ERKS6_S8_ pad 97c16874 (call 97c14880)  [shared callee 97c14880]
+ __ZNSs10_M_replaceIPKc.. pad 97c16cb4 (call 97c16cf4) ; also pad-tail 97c16cc4/cc8
+ __ZNSs4_Rep10_M_destroy.. 97c16650 (selector -1 test, rethrow/terminate; call 97c1f200)
+ __ZNSsC4ERKSsmm 97c13810: pad 97c13888 (candidate throwing calls 97c132c4/13334/16f8c/13668)
+ __ZNSt11logic_errorC4ERKSs 97c17b6c pad 97c17ba4 (call 97c23a00) ; __ZNSt13runtime_errorC4ERKSs 97c17dd4 pad 97c17e0c (call 97c23a00)  [shared callee 97c23a00]
+Please confirm the throwing callee from the exception table (LSDA call-site) if possible, and send commands queued as cmds with ids.

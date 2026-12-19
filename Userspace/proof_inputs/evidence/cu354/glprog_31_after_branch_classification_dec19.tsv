@@ -1,0 +1,32 @@
+class	row	n	addrs
+jump-table data (after bctr)	_GetChunkAllocationSize	1	0x97b825f8
+jump-table data (after bctr)	_PPStreamChunkListGetMaxIndex	1	0x97b82c88
+separate function fragment (mflr;bdnzl) - needs ruling	___initialize_Cplusplus	1	0x97b85470
+jump-table data (after bctr)	PrintAttribute	2	0x97baf4e4,0x97baf5f4
+jump-table data (after bctr)	PrintOutput	1	0x97bafc58
+jump-table data (after bctr)	ParseSymbol__ResolveOpenGLType	1	0x97bba644
+jump-table data (after bctr)	ParseOperand__isWriteable	1	0x97bbbe84
+jump-table data (after bctr)	_InterpreterRasterOpMachine_DepthTest	1	0x97bd6470
+jump-table data (after bctr)	_InterpreterRasterOpMachineCalculateBlendingFactors	1	0x97bd7928
+jump-table data (after bctr)	_InterpreterRasterOpMachineUpdateStencilBuffer	1	0x97bd7bfc
+jump-table data (after bctr)	_PPCRasterOpMachine_DepthTestRTCAV	1	0x97be4468
+jump-table data (after bctr)	_PPCRasterOpMachine_BlendingRTCAV	2	0x97be4e60,0x97be4f3c
+jump-table data (after bctr)	_PPCRasterOpMachine_LogicOpRTCAV	1	0x97be5108
+jump-table data (after bctr)	_PPCRasterOpMachineCalculateBlendingFactorsRTCAV	1	0x97be5338
+jump-table data (after bctr)	_PPCRasterOpMachineUpdateStencilBufferRTCAV	1	0x97be550c
+jump-table data (after bctr)	_glpWriteSizeTypePrecision	1	0x97be60cc
+jump-table data (after bctr)	_glpWriteSizeType	1	0x97be654c
+jump-table data (after bctr)	_glpWriteTextureOperand_97be8478	1	0x97be8580
+jump-table data (after bctr)	_GetRegister	1	0x97c08fcc
+jump-table data (after bctr)	_UpdateScope	1	0x97c0f018
+real-pad(demoted now)	__ZNSsC4ERKSsmm	1	0x97c13888
+real-pad(already demoted)	__ZNSs4_Rep10_M_destroyERKSaIcE	1	0x97c16650
+real-pad(already demoted)	__ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_EPKS3_RKS6_	1	0x97c16794
+real-pad(already demoted)	__ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ES3_RKS6_	1	0x97c16818
+real-pad(already demoted)	__ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ERKS6_S8_	1	0x97c16874
+real-pad(already demoted)	__ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag	2	0x97c16c78,0x97c16cb4
+real-pad(demoted now)	__ZNSt11logic_errorC4ERKSs	1	0x97c17ba4
+real-pad(demoted now)	__ZNSt13runtime_errorC4ERKSs	1	0x97c17e0c
+jump-table data (after bctr)	_read_encoded_value_with_base_97c1c498	1	0x97c1c504
+jump-table data (after bctr)	getQualifierString	1	0x97c32138
+padding/data(zero word after blr)	__ZNSt15underflow_errorD0Ev	1	0x97c35054
