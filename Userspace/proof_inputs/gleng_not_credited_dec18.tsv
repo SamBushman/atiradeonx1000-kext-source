@@ -1,0 +1,66 @@
+#function	reasons	unhit_blocks_plain27(stock addr offsets)	note
+_LFSStreamChunkListAddChunk	plain27: coverage 4/5; ctx30: not in controlled rows	d1930	plain27 id 2117
+_glBegin_CompExec	plain27: coverage 4/6; ctx30: not in controlled rows	3993c,39940	plain27 id 207
+_glClearIndex_Exec	plain27: coverage 4/5; ctx30: not in controlled rows	59ec8	plain27 id 422
+_glClearStencil_Exec	plain27: coverage 3/4; ctx30: not in controlled rows	59fc0	plain27 id 426
+_glDepthFunc_Exec	plain27: coverage 3/7; ctx30: not in controlled rows	31604,31610,3161c,31624	plain27 id 172
+_glDepthMask_Exec	plain27: coverage 3/4; ctx30: not in controlled rows	165cc	plain27 id 70
+_glDisableClientState_Exec	plain27: coverage 3/4; ctx30: not in controlled rows	4f230	plain27 id 327
+_glEndList_Exec	plain27: coverage 3/4; ctx30: not in controlled rows	3add0	plain27 id 250
+_glFrontFace_Exec	plain27: coverage 3/7; ctx30: not in controlled rows	558cc,558d8,558e4,558ec	plain27 id 359
+_glGetHandleARB_Exec	plain27: coverage 5/10; ctx30: not in controlled rows	8770c,8771c,87728,87730,8773c	plain27 id 1176
+_glIndexMask_Exec	plain27: coverage 3/4; ctx30: not in controlled rows	75f84	plain27 id 889
+_glInitNames_Exec	plain27: coverage 3/5; ctx30: not in controlled rows	8622c,86238	plain27 id 1158
+_glIsFenceAPPLE_Exec	plain27: coverage 5/6; ctx30: not in controlled rows	65a50	plain27 id 692
+_glIsQuery_Exec	plain27: coverage 5/6; ctx30: not in controlled rows	7903c	plain27 id 970
+_glIsVertexAttribEnabledARB_Exec	plain27: coverage 5/16; ctx30: not in controlled rows	b0a20,b0a28,b0a34,b0a3c,b0a4c,b0a5c,b0a60,b0a68,b0a6c,b0a84,b0a90	plain27 id 1807
+_glListBase_Exec	plain27: coverage 3/4; ctx30: not in controlled rows	62f80	plain27 id 631
+_glLoadName_Exec	plain27: coverage 3/6; ctx30: not in controlled rows	395c0,395cc,395f4	plain27 id 200
+_glPolygonOffset_Exec	plain27: coverage 3/4; ctx30: not in controlled rows	7f320	plain27 id 1066
+_glUnlockArraysEXT_Exec	plain27: coverage 3/5; ctx30: not in controlled rows	6d87c,6d8a0	plain27 id 827
+_glWeightubvARB_Exec	plain27: coverage 9/10; ctx30: not in controlled rows	ab724	plain27 id 1672
+_glWindowPos3f_Exec	plain27: coverage 3/4; ctx30: not in controlled rows	b1eec	plain27 id 1835
+_gleBeginLineLoopSelectFeedback	plain27: coverage 4/5; ctx30: not in controlled rows	d7b70	plain27 id 2164
+_gleBeginPointsSelectFeedback	plain27: coverage 4/5; ctx30: not in controlled rows	ea9c0	plain27 id 2496
+_gleBeginPolygonSelectFeedback	plain27: coverage 4/5; ctx30: not in controlled rows	eb8f8	plain27 id 2527
+_gleBeginQuadsSelectFeedback	plain27: coverage 4/5; ctx30: not in controlled rows	508d8	plain27 id 341
+_gleCheckCompressedTexSubImageRange	plain27: coverage 6/8; ctx30: not in controlled rows	f513c,f5144	plain27 id 2557
+_gleCompileVertexArray	plain27: coverage 2/3; ctx30: not in controlled rows	dad30	plain27 id 2166
+_gleDrawPixelsFastPickTextureType	plain27: coverage 6/8; ctx30: not in controlled rows	c9678,c96a4	plain27 id 2003
+_gleExecuteVertexArray	plain27: coverage 2/3; ctx30: not in controlled rows	dc098	plain27 id 2167
+_gleFreeMapData	plain27: coverage 1/2; ctx30: not in controlled rows	30858	plain27 id 163
+_gleOptimizedListFreeFunc	plain27: coverage 4/5; ctx30: not in controlled rows	45a04	plain27 id 281
+_glePipelineProgramTargetExtactor	plain27: coverage 2/5; ctx30: not in controlled rows	e1d44,e1d4c,e1d5c	plain27 id 2237
+_gleSetEnable_SHARED_TEXTURE_PALETTE_EXT	plain27: coverage 3/5; ctx30: not in controlled rows	cb1ac,cb1b8	plain27 id 2012
+_gleSetEnable_TEXTURE_1D	plain27: coverage 3/5; ctx30: not in controlled rows	cb110,cb11c	plain27 id 2010
+_gleSetEnable_TEXTURE_2D	plain27: coverage 3/5; ctx30: not in controlled rows	48824,48830	plain27 id 292
+_gleSetEnable_TEXTURE_3D	plain27: coverage 3/5; ctx30: not in controlled rows	4f268,4f274	plain27 id 329
+_gleSetEnable_TEXTURE_CUBE_MAP	plain27: coverage 3/5; ctx30: not in controlled rows	cb160,cb16c	plain27 id 2011
+_gleUpdateMatrixMode	plain27: coverage 3/4; ctx30: not in controlled rows	7e3c	plain27 id 43
+_gleUpdateScissorData	plain27: coverage 2/4; ctx30: not in controlled rows	f3964,f3978	plain27 id 2534
+_gleVtxTextureCoordGenNormalST	plain27: coverage 3/4; ctx30: not in controlled rows	f6760	plain27 id 2571
+_glBegin_ListExec	plain27: rot does not discriminate; ctx30: not in controlled rows		plain27 id 265
+_glColorMask_Exec	plain27: rot does not discriminate; ctx30: not in controlled rows		plain27 id 100
+_glDrawRangeElementArrayAPPLE_Comp	plain27: rot does not discriminate; ctx30: not in controlled rows		plain27 id 1638
+_glDrawRangeElementArrayAPPLE_Exec	plain27: rot does not discriminate; ctx30: not in controlled rows		plain27 id 1639
+_glEnableClientState_Exec	plain27: rot does not discriminate; ctx30: not in controlled rows		plain27 id 309
+_glEvalCoord2dv_Exec	plain27: not in controlled rows; ctx30: not in controlled rows		plain27 id -
+_glFinishFenceAPPLE_Exec	plain27: rot does not discriminate; ctx30: not in controlled rows		plain27 id 691
+_glMap1VertexAttrib1ARB_ListExec	plain27: rot does not discriminate; ctx30: rot does not discriminate		plain27 id 841
+_glMap1VertexAttrib2ARB_ListExec	plain27: rot does not discriminate; ctx30: rot does not discriminate		plain27 id 842
+_glMap1VertexAttrib3ARB_ListExec	plain27: rot does not discriminate; ctx30: rot does not discriminate		plain27 id 843
+_glMap2Texture2_ListExec	plain27: rot does not discriminate; ctx30: rot does not discriminate		plain27 id 863
+_glMap2Vertex4_ListExec	plain27: rot does not discriminate; ctx30: rot does not discriminate		plain27 id 858
+_glMultiDrawRangeElementArrayAPPLE_Comp	plain27: rot does not discriminate; ctx30: not in controlled rows		plain27 id 1641
+_glMultiDrawRangeElementArrayAPPLE_Exec	plain27: rot does not discriminate; ctx30: not in controlled rows		plain27 id 1642
+_glStencilMask_Exec	plain27: rot does not discriminate; ctx30: not in controlled rows		plain27 id 132
+_gleCreateBufferObject	plain27: rot does not discriminate; ctx30: not in controlled rows		plain27 id 1995
+_gleDeleteFuncCacheElem	plain27: not in controlled rows; ctx30: not in controlled rows		plain27 id -
+_gleExtractPixel_Index_Int	plain27: rot does not discriminate; ctx30: not in controlled rows		plain27 id 2338
+_gleFloatFilter3	plain27: not in controlled rows; ctx30: not in controlled rows		plain27 id -
+_gleInitDrawPixelsObject	plain27: rot does not discriminate; ctx30: not in controlled rows		plain27 id 31
+_gleInitShaderState	plain27: rot does not discriminate; ctx30: not in controlled rows		plain27 id 25
+_gleMoveFuncCacheElem	plain27: not in controlled rows; ctx30: not in controlled rows		plain27 id -
+_gleOffsetLimitImage	plain27: rot does not discriminate; ctx30: not in controlled rows		plain27 id 1999
+_gleOptimizeDisplayListCreateHashTable	plain27: not in controlled rows; ctx30: rot does not discriminate		plain27 id -
+_gliDestroyRendererInfo	plain27: not in controlled rows; ctx30: rot does not discriminate		plain27 id -
