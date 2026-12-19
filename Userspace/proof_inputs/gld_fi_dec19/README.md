@@ -1,3 +1,8 @@
 # fragmentInstructionToIL (GLDriver stock 0x46e90, head f358 0x4ab60) — fork F, Dec 19
 True extent 0x46e90..0x48da0 (7952 B), 330 callsplit leaders (LEADERS_true_extent.tsv col 5). SELECTED.txt = greedy covering set of specs (fr_fi_*.spec), emulator-PREDICTED union 279/330; UNHIT_emulator.txt = leaders no candidate reached. Emulator results are predictions only; real-run coverage is the claim.
 Spec: arg0 = translator (0x38 B, fpilCreateTranslator layout; token buffer +0x28 pre-sized FITOK 0x200 B, cap +0x30) with program record array (count +0x50, offset +0x54 in 8-B units). Observable: add `gwatchp` on the translator token buffer/count/status (+0x28/+0x2c/+0x24). gen_fi.py rand SEED N DIR regenerates candidates.
+
+## Update (coordinator order, Dec 19 late)
+- SELECTED.txt now 3 candidate pools (seeds 4/5/6, seed 5 = opcode-0x22 array-source mode, seed 6 adds opcodes 0x68..0x70, constant-register entry at program+0x180, count-0 and class-0 specs): emulator-PREDICTED union 318/330. Still unhit in the emulator (UNHIT_emulator.txt, 12): 46f24 (needs fragmentOpcodeInfoFlagMask_001db344 nonzero in bit 3 -> forced-arm via gset only), 46fa8, 470f0, 47228, 47234, 48098, 480ac, 48124, 4818c, 482b4, 4868c, 48908. Real runs decide.
+- Siblings: fpilTranslateSource (fi02, stock 3f1c0, 29 leaders) and fpilTranslateSourceWithSwizzle (fi03, 3f4e0, 5 leaders) specs fr_fpilsrc_*.spec / fr_fpilsw_*.spec (19), emulator 29/29 and 5/5. Ledgers fi_sib_ledger_{f358,sc,rot}.tsv (heads 43470 / 437c0 from nm of the f358 image; rot swaps them), rows fisib_cmds_*.tsv, blocks_gld_fisib.tsv.
+- Observability: gwatchp @TR chain on token buffer (+0x28), words +0x20/+0x24/+0x2c, as before.

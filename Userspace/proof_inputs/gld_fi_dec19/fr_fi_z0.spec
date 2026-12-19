@@ -1,0 +1,26 @@
+# fragmentInstructionToIL (stock GLDriver 0x46e90) z0 (fork F, Dec 19): instruction count 0: loop skipped (46ed4)
+type FIAUX 0x24
+type FITOK 0x200
+type FICONST 0x100
+type FIMAL 0x400
+type FIPROG 0x400
+  set 0x50 0x0
+  set 0x54 0x14
+  set 0x180 0xc010000
+  set 0x184 0
+type FITR 0x40 share
+  ptr 0x0 FIPROG
+  set 0x4 0xffffffff
+  set 0x8 0xffffffff
+  set 0x14 0x0
+  set 0x20 0x10
+  ptr 0x34 FIAUX
+  ptr 0xc FICONST
+  ptr 0x28 FITOK
+  set 0x30 0x80
+func fragmentInstructionToIL
+  gptr @TR FITR 100
+  gwatchp @TR 0x28 0 32
+  gwatchp @TR - 0x20 2
+  gwatchp @TR - 0x2c 2
+  arg 0 ptr FITR
