@@ -156,11 +156,12 @@ int Inst__distributeResultScale(rootInst, program)
    * Ghidra split it into 3 separate scalar locals, which -O0 does NOT lay out contiguously (confirmed
    * live: real stack deltas were 0x44/0x4 bytes, not 4/4) - forced into one array so the compiler
    * can't reorder/pad between them. */
-  undefined4 worklistVector[3];
+  /* frame-address audit (Dec 19): the vector is FOUR words, {capacity, count, data, arena}; stock keeps the arena in the 4th word (Vector__elementRefGrow/Vector__removeAt read vector[3]); as a separate local the arena was not at &vector+12 in the rebuilt frame. */
+  undefined4 worklistVector[4];
 #define worklistCapacity worklistVector[0]
 #define worklistCount worklistVector[1]
 #define worklistData worklistVector[2]
-  undefined4 worklistArena;
+#define worklistArena worklistVector[3]
   undefined4 src1ReadMask;
   undefined4 src2ReadMask;
   undefined4 src3ReadMask [6];
@@ -12021,11 +12022,12 @@ int Scheduler__buildCoScheduleGroups(scheduler)
    * Ghidra split it into 3 separate scalar locals, which -O0 does NOT lay out contiguously (confirmed
    * live: real stack deltas were 0x44/0x4 bytes, not 4/4) - forced into one array so the compiler
    * can't reorder/pad between them. */
-  undefined4 groupWalkStackHeader[3];
+  /* frame-address audit (Dec 19): FOUR words {capacity, count, data, arena}; the callees read vector[3] as the arena (stock: the arena word is the 4th word of the object). */
+  undefined4 groupWalkStackHeader[4];
 #define groupWalkStackCapacity groupWalkStackHeader[0]
 #define groupWalkStackCount groupWalkStackHeader[1]
 #define groupWalkStackData groupWalkStackHeader[2]
-  undefined4 compilerArena;
+#define compilerArena groupWalkStackHeader[3]
   
   compilerArena = *(undefined4 *)(*scheduler + 0x378);
   nodeCount = *(uint *)(scheduler[6] + 4);
