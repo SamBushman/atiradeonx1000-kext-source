@@ -410,6 +410,7 @@ def main():
                     q = covd[nm]
                     nc = (int(q[2]), int(q[3]), q[4], q[5]); oc = f.get('cov')
                     nc = _bcl_credit(corpus, q[0], nc)
+                    f.setdefault('covruns', []).append((run_id, RUNHEAD.get(run_id, LEGACY.get(corpus, '?')), nc[0], frozenset(x for x in nc[2].split(',') if x and x != '-')))   # per-run coverage kept for the md5-matched audit (coordinator Dec 19)
                     if oc and oc[0] == nc[0]:           # same block map: a block counts as hit when ANY run hit it
                         uo = set(oc[2].split(',')) - {'-'}; un = set(nc[2].split(',')) - {'-'}; u = uo & un
                         nc = (nc[0], nc[0] - len(u), ','.join(sorted(u)) or '-', nc[3])
@@ -579,7 +580,36 @@ def main():
         _un = _unreached_note((f['corpus'], f['name']))
         if _un and st not in CLOSED: f['notes'].append(_un)      # a closed row was proved/run over the whole function: the old unreached claim is superseded
         f['state'] = st
+        # md5-matched audit (coordinator Dec 19): a block counts only if its run is md5-matched to the corpus current head, or the function is stream-identical between the run's image and the current head
+        f['lean'] = None
+        if st in CLOSED and f.get('covruns') and CURHEAD.get(f['corpus']):
+            _cr = f['covruns']; _n = max(x[2] for x in _cr); _cur = CURHEAD[f['corpus']]
+            def _stat(x):
+                if x[1] == _cur: return 'M'
+                if f['corpus'] == 'GLEngine' and CHG: return '1' if f['name'] in CHG else '0'
+                return SDIFF.get((f['corpus'], x[1], _cur, f['name'])) or SDIFF.get((f['corpus'], x[1], _cur, '*')) or 'undiffed'
+            _all = [x for x in _cr if x[2] == _n]
+            _good = [x for x in _all if _stat(x) in ('M', '0')]
+            _gu = frozenset.intersection(*[x[3] for x in _good]) if _good else None
+            _mm = [x for x in _all if _stat(x) == 'M']; _mu = frozenset.intersection(*[x[3] for x in _mm]) if _mm else None
+            _lean = _mu is None or bool(_mu)   # matched runs alone leave a gap: some block rests on a non-matched run
+            _bad = _gu is None or bool(_gu)               # blocks left uncovered by matched + stream-identical runs
+            if _bad or _lean:
+                _hs = sorted({x[1][:8] + ':' + _stat(x) for x in _all if _stat(x) != 'M'})
+                f['lean'] = ('INSUFFICIENT' if _bad else 'tier2-stream-identical', ','.join(_hs), ','.join(sorted({_stat(x) for x in _all})))
+                f['lean_demote'] = _bad
+                if st == 'VERIFIED-DIFFERENTIAL' and _bad and any(_stat(x) != 'M' for x in _all):
+                    f['notes'].append('md5 audit: blocks left uncovered by md5-matched + stream-identical runs while non-matched runs exist (%s): demoted' % f['lean'][1]); st = 'NOT-ESTABLISHED'; f['state'] = st
+                elif st == 'VERIFIED-DIFFERENTIAL' and not _bad:
+                    f['notes'].append('md5 audit: some block credit rests on run(s) on older head image(s) %s whose function is stream-identical to the current head (head_stream_diff / CHG): tier-2 label' % f['lean'][1])
+                _mm = [x for x in _all if _stat(x) == 'M']
+                if _bad and _mm:   # matched runs alone also leave gaps? only then is it a no-credit demotion candidate
+                    pass
 
+    if True:
+        with open(os.environ.get('LEDGER_AUDIT') or os.path.join(PI, 'audit_cross_run_md5.tsv'), 'w') as _o:
+            _o.write('#corpus\tfunction\tstate\tkind\tnon_matched_run_heads:stream_status\tstatuses\n')
+            for f in sorted([x for x in fn.values() if x.get('lean')], key=lambda x: (x['corpus'], x['name'])): _o.write('\t'.join([f['corpus'], f['name'], f['state']] + list(f['lean'])) + '\n')
     # SMT DIFFERENT counterexamples later contradicted/explained by real runs (calibration of how far to trust a DIFFERENT): smt_comp/diff_explained.tsv corpus function reason evidence
     _dx = os.path.join(PI, 'smt_comp', 'diff_explained.tsv')
     if os.path.exists(_dx):
