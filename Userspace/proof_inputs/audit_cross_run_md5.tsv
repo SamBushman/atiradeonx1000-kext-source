@@ -561,8 +561,6 @@ libGLProgrammability	TPPStreamCompiler__newTemporary	VERIFIED-DIFFERENTIAL	tier2
 libGLProgrammability	TPPStreamCompiler__reset	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
 libGLProgrammability	TParseContext__assignError	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
 libGLProgrammability	TParseContext__binaryOpError	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
-libGLProgrammability	TParseContext__constErrorCheck	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
-libGLProgrammability	TParseContext__error	VERIFIED-DIFFERENTIAL	tier2-stream-identical	e548fc14:0	0
 libGLProgrammability	TParseContext__globalErrorCheck	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
 libGLProgrammability	TParseContext__recover	VERIFIED-DIFFERENTIAL	tier2-stream-identical	e548fc14:0	0
 libGLProgrammability	TParseContext__structQualifierErrorCheck	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
