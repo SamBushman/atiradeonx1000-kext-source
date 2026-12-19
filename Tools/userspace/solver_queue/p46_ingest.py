@@ -20,6 +20,7 @@ if os.path.exists('wt/Userspace/proof_inputs/long_name_alias.map'):
         if len(q)==2: ALIAS[q[1]]=q[0]   # LNnnn alias -> real (>=96 chars) function name (harness cannot take long names)
 fn=collections.defaultdict(lambda:{'hit':set(),'ids':None,'typ':None,'ev':[],'rows':set()})
 qual=0
+nofault=[]
 for sub in ('out4','out6','out7','out8','out13','out_pc'):
     cv=sub.replace('out','cov')
     for idf in sorted(glob.glob(f'{D}{sub}/*.id')):
@@ -39,6 +40,8 @@ for sub in ('out4','out6','out7','out8','out13','out_pc'):
             if not rotx:
                 r=cnt(P+'.rotP.out')   # strengthened partner rule (chain26): partner with differing stores/branches via ROTNAME
                 if r and r[1]>=100 and r[0]>0: rotx=('P',r)
+        okn=sum(1 for l in open(P+'.real.out',errors='replace') if l.startswith(('AT','DT')) and re.search(r'stock st=0 ',l))   # closure rule: fault-vs-fault identical is not a close; a row needs >=1 normal-completion trial on both sides to count (Dec 18, fork H)
+        if okn==0: nofault.append((sub,base)); continue
         cf=f'{D}{cv}/{base}.confirm.covout'
         if not os.path.exists(cf): continue
         hits=set(); ids=set()
@@ -61,7 +64,7 @@ for (row,typ),f in sorted(fn.items()):
     print(row,typ,len(f['hit']&b),'/',len(b),'missing',miss[:4],'rows',len(f['rows']))
     if not miss and row in CRED: held_dev.append(row)
     elif not miss: full.append((row,typ,f))
-print('qualified rows',qual,'functions full',len(full),'held for credited deviation',held_dev)
+print('rows excluded: fault-only real run',len(nofault),'qualified rows',qual,'functions full',len(full),'held for credited deviation',held_dev)
 R='glprog_solver_p46'
 base='wt/Userspace/proof_inputs/runs/solver_p46/'
 os.makedirs(base,exist_ok=True)
