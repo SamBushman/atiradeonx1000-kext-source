@@ -1,0 +1,7 @@
+#name	type	stock_addr	size	shape	ret	true_blocks	stock_normal_frac	unhit_leaders (stock addr, head f360 auto1 real run)
+__ZN13TInfoSinkBase6appendERKSbIcSt11char_traitsIcE14pool_allocatorIcEE	imp	97b8ca78	244	pp	v	11	0.53	97b8cb14
+TIntermSymbol__traverse	rz	97b97d40	20	pp	v	2	0.36	97b97d4c
+BindingTable__NextAttribRequestBinding	rz	97bb09f0	24	pp	v	3	1.00	97bb0a00
+BindingTable__NextUniformBinding	rz	97bb171c	24	pp	v	3	1.00	97bb172c
+___cxa_get_globals_fast	rz	97c1a0c8	52	-	i	4	1.00	97c1a0f0
+_IsParamSampler	imp	97c06614	84	nip	i	5	0.99	97c06630,97c06638,97c06648
