@@ -31,6 +31,9 @@ for sub in ('out4','out6','out7','out8','out13'):
             for K in (3,7,13):
                 r=cnt(P+f'.rot{K}.out')
                 if r and r[1]>=100 and r[0]>0: rotx=(K,r); break
+            if not rotx:
+                r=cnt(P+'.rotP.out')   # strengthened partner rule (chain26): partner with differing stores/branches via ROTNAME
+                if r and r[1]>=100 and r[0]>0: rotx=('P',r)
         cf=f'{D}{cv}/{base}.confirm.covout'
         if not os.path.exists(cf): continue
         hits=set(); ids=set()
