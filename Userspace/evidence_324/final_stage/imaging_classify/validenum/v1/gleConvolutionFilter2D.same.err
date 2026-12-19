@@ -1,0 +1,30 @@
+fnfuzz_G_argset(28300) malloc: *** vm_allocate(size=3523215360) failed (error code=3)
+fnfuzz_G_argset(28300) malloc: *** error: can't allocate region
+fnfuzz_G_argset(28300) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_G_argset(28301) malloc: *** vm_allocate(size=3523215360) failed (error code=3)
+fnfuzz_G_argset(28301) malloc: *** error: can't allocate region
+fnfuzz_G_argset(28301) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_G_argset(28329) malloc: *** vm_allocate(size=3779985408) failed (error code=3)
+fnfuzz_G_argset(28329) malloc: *** error: can't allocate region
+fnfuzz_G_argset(28329) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_G_argset(28331) malloc: *** vm_allocate(size=3779985408) failed (error code=3)
+fnfuzz_G_argset(28331) malloc: *** error: can't allocate region
+fnfuzz_G_argset(28331) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_G_argset(28369) malloc: *** vm_allocate(size=4289728512) failed (error code=3)
+fnfuzz_G_argset(28369) malloc: *** error: can't allocate region
+fnfuzz_G_argset(28369) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_G_argset(28372) malloc: *** vm_allocate(size=4289728512) failed (error code=3)
+fnfuzz_G_argset(28372) malloc: *** error: can't allocate region
+fnfuzz_G_argset(28372) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_G_argset(28997) malloc: *** vm_allocate(size=4294799360) failed (error code=3)
+fnfuzz_G_argset(28997) malloc: *** error: can't allocate region
+fnfuzz_G_argset(28997) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_G_argset(28999) malloc: *** vm_allocate(size=4294799360) failed (error code=3)
+fnfuzz_G_argset(28999) malloc: *** error: can't allocate region
+fnfuzz_G_argset(28999) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_G_argset(29010) malloc: *** vm_allocate(size=2742321152) failed (error code=3)
+fnfuzz_G_argset(29010) malloc: *** error: can't allocate region
+fnfuzz_G_argset(29010) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_G_argset(29012) malloc: *** vm_allocate(size=2742321152) failed (error code=3)
+fnfuzz_G_argset(29012) malloc: *** error: can't allocate region
+fnfuzz_G_argset(29012) malloc: *** set a breakpoint in szone_error to debug

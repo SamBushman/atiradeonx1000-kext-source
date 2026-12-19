@@ -1,0 +1,43 @@
+AT _gleSeparableFilter2D                    trial 0 mode 0: stock st=11 r3=00000000 dg=c4597133 | rebuilt st=10 r3=00000000 dg=8ea4e554 | args bb552c9d fffffff4 0 3e564b18 9
+DT _gleSeparableFilter2D                    trial 1 mode 0: stock st=0 r3=00000000 dg=0034e250 | rebuilt st=10 r3=00000000 dg=0eee13c8 | args 8 0 5 0 ffffffff
+DT _gleSeparableFilter2D                    trial 2 mode 0: stock st=0 r3=00000000 dg=33b65768 | rebuilt st=10 r3=00000000 dg=e5d29d68 | args f3936237 0 0 1 0
+AT _gleSeparableFilter2D                    trial 3 mode 0: stock st=10 r3=00000000 dg=ce29910f | rebuilt st=11 r3=00000000 dg=8f2178ce | args fa9b4b90 dcf308dc fffffff8 f 20000000
+AT _gleSeparableFilter2D                    trial 4 mode 0: stock st=10 r3=00000000 dg=f2d4a224 | rebuilt st=11 r3=00000000 dg=401d3d30 | args fffffff6 fffffffe 5fbc3086 ffffffff 3555effb
+AT _gleSeparableFilter2D                    trial 5 mode 0: stock st=11 r3=00000000 dg=b4d13c1d | rebuilt st=10 r3=00000000 dg=4afd4870 | args fffffffd a 0 78e0e73 fffffff8
+DT _gleSeparableFilter2D                    trial 6 mode 0: stock st=0 r3=00000000 dg=fb49fe9d | rebuilt st=10 r3=00000000 dg=e9cad81e | args 86a 0 200 fffffff5 0
+DT _gleSeparableFilter2D                    trial 7 mode 0: stock st=0 r3=00000000 dg=99b7c42e | rebuilt st=31 r3=419cff6c dg=87bbac80 | args 0 8000 50017ecc 0 1
+AT _gleSeparableFilter2D                    trial 8 mode 0: stock st=11 r3=00000000 dg=a47fce20 | rebuilt st=31 r3=419cff6c dg=d37a3c71 | args c0502edb 3 50003cbc 8 c
+DT _gleSeparableFilter2D                    trial 9 mode 0: stock st=0 r3=0000347e dg=34fbbe36 | rebuilt st=11 r3=00000000 dg=fe994879 | args 3 5001aa1c 3b8e4d84 a 322
+AT _gleSeparableFilter2D                    trial 10 mode 0: stock st=10 r3=00000000 dg=1f7fedc6 | rebuilt st=10 r3=00000000 dg=fa113dbe | args 800000 500182d8 0 80000000 1
+AT _gleSeparableFilter2D                    trial 11 mode 0: stock st=11 r3=00000000 dg=b9892ce7 | rebuilt st=10 r3=00000000 dg=e8124b7f | args 0 fffffff3 d 200000 df47328f
+AT _gleSeparableFilter2D                    trial 12 mode 0: stock st=10 r3=00000000 dg=da6399f5 | rebuilt st=11 r3=00000000 dg=fd8fbe7b | args 20000000 f fffffff6 9 1da
+AT _gleSeparableFilter2D                    trial 13 mode 0: stock st=10 r3=00000000 dg=a6937a5c | rebuilt st=11 r3=00000000 dg=df5df6e0 | args fffffff7 0 ffffffff 41aac63b 9
+DT _gleSeparableFilter2D                    trial 14 mode 0: stock st=0 r3=ffffe6fa dg=ea03e6c4 | rebuilt st=10 r3=00000000 dg=6f908e0f | args 10 4 0 80000000 1ffff
+AT _gleSeparableFilter2D                    trial 15 mode 0: stock st=10 r3=00000000 dg=a0b9fc0e | rebuilt st=10 r3=00000000 dg=3194e0b9 | args 0 ff 200 1fffff fffffff1
+DT _gleSeparableFilter2D                    trial 16 mode 0: stock st=0 r3=ffffe70a dg=d3006faa | rebuilt st=10 r3=00000000 dg=82853f6d | args 7 800 10 fffffff4 3fffffff
+DT _gleSeparableFilter2D                    trial 17 mode 0: stock st=0 r3=00000000 dg=90617b26 | rebuilt st=10 r3=00000000 dg=ab0f0509 | args 0 6b0 1 0 10000000
+DT _gleSeparableFilter2D                    trial 18 mode 0: stock st=0 r3=00000000 dg=4b055ec0 | rebuilt st=11 r3=00000000 dg=f86501cd | args 1000 20000 fffffff6 0 e
+DT _gleSeparableFilter2D                    trial 19 mode 0: stock st=0 r3=00000000 dg=a3b2f7d7 | rebuilt st=31 r3=419cff6c dg=e9640235 | args 40b 50010d24 50002ff4 0 f67dd24a
+DT _gleSeparableFilter2D                    trial 20 mode 0: stock st=0 r3=00000000 dg=d45c7a3f | rebuilt st=10 r3=00000000 dg=8c7c4677 | args 0 b 0 0 3
+DT _gleSeparableFilter2D                    trial 21 mode 0: stock st=0 r3=00000000 dg=40ec18c5 | rebuilt st=10 r3=00000000 dg=34c839e3 | args 40000000 0 8 0 e
+DT _gleSeparableFilter2D                    trial 22 mode 0: stock st=0 r3=00000000 dg=6bb80706 | rebuilt st=10 r3=00000000 dg=9830f66b | args fffffff1 a 0 a fffffffb
+DT _gleSeparableFilter2D                    trial 23 mode 0: stock st=0 r3=00000000 dg=a516ee8c | rebuilt st=10 r3=00000000 dg=2458c53d | args 3 fffffff4 a 2 0
+AT _gleSeparableFilter2D                    trial 24 mode 0: stock st=10 r3=00000000 dg=816eec98 | rebuilt st=10 r3=00000000 dg=bf244e9b | args aec fffffff 40 fffffff9 e
+AT _gleSeparableFilter2D                    trial 25 mode 0: stock st=10 r3=00000000 dg=55404df6 | rebuilt st=10 r3=00000000 dg=bf452528 | args 3 5a96e4f3 b 945 4000000
+DT _gleSeparableFilter2D                    trial 26 mode 0: stock st=0 r3=00000000 dg=e6273f2c | rebuilt st=10 r3=00000000 dg=ef9e22e6 | args 8d057db6 0 1 f 0
+DT _gleSeparableFilter2D                    trial 27 mode 0: stock st=0 r3=00000000 dg=51bcc2e2 | rebuilt st=10 r3=00000000 dg=02abfdc9 | args 0 4000000 c 4 0
+DT _gleSeparableFilter2D                    trial 28 mode 0: stock st=0 r3=00000000 dg=4721289d | rebuilt st=11 r3=00000000 dg=2f0ac166 | args 6 b 3ffffff 0 191eebb3
+DT _gleSeparableFilter2D                    trial 29 mode 0: stock st=0 r3=00000000 dg=8e66858c | rebuilt st=10 r3=00000000 dg=7ea058fb | args 800000 0 7ca 0 ff7f59e6
+DT _gleSeparableFilter2D                    trial 30 mode 0: stock st=0 r3=00000000 dg=506bd65a | rebuilt st=10 r3=00000000 dg=9f9fd9d7 | args 8 9743dd23 0 0 1fffff
+DT _gleSeparableFilter2D                    trial 31 mode 0: stock st=0 r3=00000000 dg=4aea893b | rebuilt st=10 r3=00000000 dg=fc1358df | args d8897c92 9d2 2 7ffffff 0
+DT _gleSeparableFilter2D                    trial 32 mode 0: stock st=0 r3=00000000 dg=639f1a34 | rebuilt st=11 r3=00000000 dg=f1935c73 | args a4f061bb fff fffffff5 3 0
+DT _gleSeparableFilter2D                    trial 33 mode 0: stock st=0 r3=ffffe8fa dg=aa5c37e6 | rebuilt st=10 r3=00000000 dg=381104ae | args 4000000 0 200 1 40
+AT _gleSeparableFilter2D                    trial 34 mode 0: stock st=10 r3=00000000 dg=ca3874b1 | rebuilt st=10 r3=00000000 dg=cbde287a | args 7fffffff cba 0 400f43af 8985e47d
+DT _gleSeparableFilter2D                    trial 35 mode 0: stock st=0 r3=00000000 dg=27762cca | rebuilt st=31 r3=419cff6c dg=b3937387 | args 4b2baa48 20000 5000d230 11bf93f 0
+DT _gleSeparableFilter2D                    trial 36 mode 0: stock st=0 r3=00000000 dg=3a95116c | rebuilt st=10 r3=00000000 dg=8df64e4e | args fd57ce96 1000 5 fffffff5 0
+AT _gleSeparableFilter2D                    trial 37 mode 0: stock st=10 r3=00000000 dg=4c4e9936 | rebuilt st=10 r3=00000000 dg=5ae4adc8 | args 8 6 3 10000000 b48b6f37
+DT _gleSeparableFilter2D                    trial 38 mode 0: stock st=0 r3=00000000 dg=3d78517e | rebuilt st=31 r3=419cff6c dg=7edd6664 | args 1000000 fffffff2 50013014 0 0
+AT _gleSeparableFilter2D                    trial 39 mode 0: stock st=11 r3=00000000 dg=33e69066 | rebuilt st=31 r3=419cff6c dg=9cf02901 | args 3 3 40000 fafa0feb 1ffffff
+DIFF _gleSeparableFilter2D                    d3e1c (niinniiii->v, 40 trials: 25 differ, 15 agree) trial 1 mode 0: stock st=0 r3=00000000 f1=0000000000000000 dg=0034e250 | rebuilt st=10 r3=00000000 f1=0000000000000000 dg=0eee13c8 | args 8 0 5 0 ffffffff | dargs c0c2c11249249249 3fe0000000000000 3fe0000000000000 3fe0000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+fnfuzz: 1 functions, 40 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL

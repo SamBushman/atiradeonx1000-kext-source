@@ -1,0 +1,12 @@
+01:38:43 gleConvolutionFilter1D head fill0 cov
+01:38:51 gleConvolutionFilter1D head fill01010101
+01:38:55 gleConvolutionFilter1D head fillffffffff
+01:38:58 gleConvolutionFilter1D rot
+01:39:02 gleConvolutionFilter2D head fill0 cov
+01:39:08 gleConvolutionFilter2D head fill01010101
+01:39:12 gleConvolutionFilter2D head fillffffffff
+01:39:16 gleConvolutionFilter2D rot
+01:39:20 gleSeparableFilter2D head fill0 cov
+01:39:24 gleSeparableFilter2D head fill01010101
+01:39:28 gleSeparableFilter2D head fillffffffff
+01:39:32 gleSeparableFilter2D rot

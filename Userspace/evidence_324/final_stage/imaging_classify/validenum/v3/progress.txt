@@ -1,0 +1,20 @@
+01:31:19 gleConvolutionFilter1D head fill0 cov
+01:31:24 gleConvolutionFilter1D head fill01010101
+01:31:28 gleConvolutionFilter1D head fillffffffff
+01:31:32 gleConvolutionFilter1D rot
+01:31:36 gleConvolutionFilter2D head fill0 cov
+01:31:41 gleConvolutionFilter2D head fill01010101
+01:31:44 gleConvolutionFilter2D head fillffffffff
+01:31:48 gleConvolutionFilter2D rot
+01:31:52 gleSeparableFilter2D head fill0 cov
+01:31:59 gleSeparableFilter2D head fill01010101
+01:32:03 gleSeparableFilter2D head fillffffffff
+01:32:07 gleSeparableFilter2D rot
+01:32:11 gleImagingUnpackData head fill0 cov
+01:33:07 gleImagingUnpackData head fill01010101
+01:34:01 gleImagingUnpackData head fillffffffff
+01:34:56 gleImagingUnpackData rot
+01:35:51 gleImagingPackData head fill0 cov
+01:36:50 gleImagingPackData head fill01010101
+01:37:44 gleImagingPackData head fillffffffff
+01:38:38 gleImagingPackData rot

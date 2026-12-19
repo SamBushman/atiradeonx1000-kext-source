@@ -1,0 +1,43 @@
+DT _gleConvolutionFilter1D                  trial 0 mode 0: stock st=10 r3=00000000 dg=3cb304c0 | rebuilt st=0 r3=00000000 dg=3cb304c0 | args 331 0 fffffffe e84d9d21 1903
+AT _gleConvolutionFilter1D                  trial 1 mode 0: stock st=10 r3=00000000 dg=6a1df5ae | rebuilt st=10 r3=00000000 dg=6a1df5ae | args 0 fffffff5 b23 e 1905
+AT _gleConvolutionFilter1D                  trial 2 mode 0: stock st=0 r3=00000000 dg=3c4abe44 | rebuilt st=0 r3=00000000 dg=3c4abe44 | args fffffff2 50017428 50016f94 0 80e0
+AT _gleConvolutionFilter1D                  trial 3 mode 0: stock st=10 r3=00000000 dg=736f9ef0 | rebuilt st=10 r3=00000000 dg=736f9ef0 | args 0 10 50011b94 5e850fa9 1903
+AT _gleConvolutionFilter1D                  trial 4 mode 0: stock st=10 r3=00000000 dg=705a8fea | rebuilt st=10 r3=00000000 dg=705a8fea | args 20000 0 7 b5666139 1904
+AT _gleConvolutionFilter1D                  trial 5 mode 0: stock st=11 r3=00000000 dg=f402b415 | rebuilt st=11 r3=00000000 dg=f402b415 | args b 1ffffff 24509e6a 6 1904
+DT _gleConvolutionFilter1D                  trial 6 mode 0: stock st=10 r3=00000000 dg=26a9995c | rebuilt st=0 r3=00000000 dg=26a9995c | args 0 0 7fffffff fffffff1 1904
+DT _gleConvolutionFilter1D                  trial 7 mode 0: stock st=11 r3=00000000 dg=eb4becba | rebuilt st=0 r3=01b00f70 dg=eb4becba | args 0 fffffff1 200 e 1908
+AT _gleConvolutionFilter1D                  trial 8 mode 0: stock st=10 r3=00000000 dg=c7d85e66 | rebuilt st=10 r3=00000000 dg=c7d85e66 | args ffff 48910d46 b 8c3b8392 1906
+DT _gleConvolutionFilter1D                  trial 9 mode 0: stock st=11 r3=00000000 dg=ff79e20e | rebuilt st=0 r3=00000000 dg=ff79e20e | args a5f533a3 0 5000c564 4d669c03 1907
+AT _gleConvolutionFilter1D                  trial 10 mode 0: stock st=0 r3=ffffe6fa dg=39f29b12 | rebuilt st=0 r3=01b00f70 dg=39f29b12 | args c 0 0 e 1909
+AT _gleConvolutionFilter1D                  trial 11 mode 0: stock st=0 r3=ffffe6fa dg=a99eecd8 | rebuilt st=0 r3=02002400 dg=a99eecd8 | args 0 0 0 15a 1909
+AT _gleConvolutionFilter1D                  trial 12 mode 0: stock st=10 r3=00000000 dg=78275e61 | rebuilt st=10 r3=00000000 dg=78275e61 | args c 0 4 6cee4fba 1908
+AT _gleConvolutionFilter1D                  trial 13 mode 0: stock st=0 r3=00000000 dg=9bd99ea8 | rebuilt st=0 r3=00000000 dg=9bd99ea8 | args 0 3078762d 2000000 0 1908
+AT _gleConvolutionFilter1D                  trial 14 mode 0: stock st=0 r3=00000000 dg=1089441c | rebuilt st=0 r3=00000000 dg=1089441c | args fffffffb 5000fb50 4000 0 190a
+AT _gleConvolutionFilter1D                  trial 15 mode 0: stock st=0 r3=00000000 dg=23b59dfe | rebuilt st=0 r3=00000000 dg=23b59dfe | args 1f 5001dd10 5 0 80e0
+AT _gleConvolutionFilter1D                  trial 16 mode 0: stock st=0 r3=0000e6f9 dg=888fade1 | rebuilt st=0 r3=01b00f70 dg=888fade1 | args 0 5 7fffff 1 190a
+AT _gleConvolutionFilter1D                  trial 17 mode 0: stock st=0 r3=fffff10a dg=d7953326 | rebuilt st=0 r3=01b00f70 dg=d7953326 | args 5a2 3 a10 f 1903
+AT _gleConvolutionFilter1D                  trial 18 mode 0: stock st=0 r3=00000000 dg=e623d30c | rebuilt st=0 r3=00000000 dg=e623d30c | args 233 d 100000 0 80e0
+DT _gleConvolutionFilter1D                  trial 19 mode 0: stock st=10 r3=00000000 dg=046d6bb8 | rebuilt st=0 r3=00efb000 dg=046d6bb8 | args b 1fff 5000658c 7ff 1909
+AT _gleConvolutionFilter1D                  trial 20 mode 0: stock st=10 r3=00000000 dg=c6b4281f | rebuilt st=10 r3=00000000 dg=c6b4281f | args c5c 5001ea9c 10000 6 1904
+AT _gleConvolutionFilter1D                  trial 21 mode 0: stock st=10 r3=00000000 dg=19e34feb | rebuilt st=10 r3=00000000 dg=19e34feb | args fffffff8 4276310b 500122bc 83fdba56 1905
+DT _gleConvolutionFilter1D                  trial 22 mode 0: stock st=10 r3=00000000 dg=cc4ccf6d | rebuilt st=0 r3=00000000 dg=cc4ccf6d | args 96beadcf 20000000 d 83511ce 80e0
+DT _gleConvolutionFilter1D                  trial 23 mode 0: stock st=10 r3=00000000 dg=43a856b6 | rebuilt st=0 r3=00000000 dg=43a856b6 | args 0 0 3 e93b55ca 1904
+DT _gleConvolutionFilter1D                  trial 24 mode 0: stock st=11 r3=00000000 dg=b8451d5e | rebuilt st=0 r3=00efb000 dg=b8451d5e | args d 9 3 483 1906
+AT _gleConvolutionFilter1D                  trial 25 mode 0: stock st=0 r3=00000000 dg=a8e6b089 | rebuilt st=0 r3=00000000 dg=a8e6b089 | args 0 0 4 0 1905
+AT _gleConvolutionFilter1D                  trial 26 mode 0: stock st=14 r3=00000000 dg=4e8e5737 | rebuilt st=14 r3=00000000 dg=4e8e5737 | args 8 fffffff8 1f 5232b311 1908
+DT _gleConvolutionFilter1D                  trial 27 mode 0: stock st=10 r3=00000000 dg=fcbbfec5 | rebuilt st=0 r3=00000000 dg=fcbbfec5 | args fffffff7 400000 0 fffffff1 80e1
+AT _gleConvolutionFilter1D                  trial 28 mode 0: stock st=10 r3=00000000 dg=3c5f448f | rebuilt st=10 r3=00000000 dg=3c5f448f | args 0 40000 8bfd0ad8 1ffffff 1908
+AT _gleConvolutionFilter1D                  trial 29 mode 0: stock st=0 r3=00000000 dg=4c9ec36f | rebuilt st=0 r3=00000000 dg=4c9ec36f | args 0 1000000 3ffffff 0 1909
+DT _gleConvolutionFilter1D                  trial 30 mode 0: stock st=10 r3=00000000 dg=301640dc | rebuilt st=0 r3=00000000 dg=301640dc | args 4 0 fffffff2 fffffffb 1904
+DT _gleConvolutionFilter1D                  trial 31 mode 0: stock st=10 r3=00000000 dg=b7970a65 | rebuilt st=0 r3=02e26000 dg=b7970a65 | args ff fffffff0 0 7fffff 190a
+DT _gleConvolutionFilter1D                  trial 32 mode 0: stock st=11 r3=00000000 dg=b3cea561 | rebuilt st=0 r3=01b00f70 dg=b3cea561 | args 3 b1429826 ad645a67 3 190a
+AT _gleConvolutionFilter1D                  trial 33 mode 0: stock st=0 r3=00000000 dg=e1500d8b | rebuilt st=0 r3=00000000 dg=e1500d8b | args 1000000 0 0 0 1909
+AT _gleConvolutionFilter1D                  trial 34 mode 0: stock st=10 r3=00000000 dg=1219fba8 | rebuilt st=10 r3=00000000 dg=1219fba8 | args 200000 fffffff0 0 8000000 80e1
+DT _gleConvolutionFilter1D                  trial 35 mode 0: stock st=10 r3=00000000 dg=453c8b86 | rebuilt st=0 r3=01b00f70 dg=453c8b86 | args 4 5000a980 0 1 1903
+DT _gleConvolutionFilter1D                  trial 36 mode 0: stock st=11 r3=00000000 dg=d33f4512 | rebuilt st=0 r3=02e26000 dg=d33f4512 | args d fffffffb 9 40000 80e1
+AT _gleConvolutionFilter1D                  trial 37 mode 0: stock st=0 r3=0000e6ed dg=28e4ce5b | rebuilt st=0 r3=01b00f70 dg=28e4ce5b | args 3 fffffff9 fffffff3 2 80e0
+AT _gleConvolutionFilter1D                  trial 38 mode 0: stock st=10 r3=00000000 dg=0952a9b9 | rebuilt st=10 r3=00000000 dg=0952a9b9 | args e c 0 713777f7 1909
+AT _gleConvolutionFilter1D                  trial 39 mode 0: stock st=0 r3=00000000 dg=f8d9302e | rebuilt st=0 r3=00000000 dg=f8d9302e | args fffffff0 50008140 0 0 80e0
+DIFF _gleConvolutionFilter1D                  d3be8 (niiniii->v, 40 trials: 14 differ, 26 agree) trial 0 mode 0: stock st=10 r3=00000000 f1=0000000000000000 dg=3cb304c0 | rebuilt st=0 r3=00000000 f1=0000000000000000 dg=3cb304c0 | args 331 0 fffffffe e84d9d21 1903 | dargs 0000000000000000 3fe0000000000000 c025300000000000 3fe0000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+fnfuzz: 1 functions, 40 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
