@@ -1,0 +1,6 @@
+initializeSymbolTable	97ba0b4c	ctx	initializeSymbolTable	variant p (normal path): PaParseStrings stubbed 0, ctx map counts=1, empty-rep refcount=-3 (forced-arm)	variant c
+initializeSymbolTable	97ba0b4c	ctx	initializeSymbolTable	variant p (normal path): PaParseStrings stubbed 0, ctx map counts=1, empty-rep refcount=-3 (forced-arm)	variant c
+initializeSymbolTable	97ba0b4c	ctx	initializeSymbolTable	variant p (normal path): PaParseStrings stubbed 0, ctx map counts=1, empty-rep refcount=-3 (forced-arm)	variant c
+initializeSymbolTable	97ba0b4c	ctx	initializeSymbolTable	variant p (second error arm): PaParseStrings stubbed 1, ctx map counts=1, empty-rep refcount=-3 (forced-arm)	variant c
+initializeSymbolTable	97ba0b4c	ctx	initializeSymbolTable	variant p (second error arm): PaParseStrings stubbed 1, ctx map counts=1, empty-rep refcount=-3 (forced-arm)	variant c
+initializeSymbolTable	97ba0b4c	ctx	initializeSymbolTable	variant p (second error arm): PaParseStrings stubbed 1, ctx map counts=1, empty-rep refcount=-3 (forced-arm)	variant c
