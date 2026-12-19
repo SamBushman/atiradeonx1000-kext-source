@@ -352,19 +352,19 @@ GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcbb4/eb714 (fn ildisPrintTexel
 GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcbb4/eb714 (fn ildisPrintTexelOffsets)	EXTRA:r8	undef	(arg 5)
 GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcbb4/eb714 (fn ildisPrintTexelOffsets)	EXTRA:r9	undef	(arg 6)
 GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcbb4/eb714 (fn ildisPrintTexelOffsets)	EXTRA:r10	undef	(arg 7)
-GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	VALUE:r4	(res (fn ildisSkipToken) 128190486 1)	(arg 0)
+GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	VALUE:r4	(res (fn ildisSkipToken) 260531110 1)	(arg 0)
 GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	EXTRA:r5	undef	(arg 2)
 GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	EXTRA:r6	undef	(arg 0)
 GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	EXTRA:r7	undef	(arg 0)
 GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	EXTRA:r8	undef	(arg 0)
 GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	EXTRA:r9	undef	(arg 0)
 GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	EXTRA:r10	undef	(arg 0)
-GLDriver	ildisPrintProgram	DIFFERENT	e06d4/f3044 (fn ildisRun)	VALUE:r4	(res (fn ildisPrintHeader) 53535865 1)	(arg 0)
+GLDriver	ildisPrintProgram	DIFFERENT	e06d4/f3044 (fn ildisRun)	VALUE:r4	(res (fn ildisPrintHeader) 217370757 1)	(arg 0)
 GLDriver	ildisPrintProgram	DIFFERENT	e06d4/f3044 (fn ildisRun)	EXTRA:r5	undef	(arg 2)
 GLDriver	ildisPrintProgram	DIFFERENT	e06d4/f3044 (fn ildisRun)	EXTRA:r6	undef	(arg 0)
 GLDriver	ildisPrintProgram	DIFFERENT	e06d4/f3044 (fn ildisRun)	EXTRA:r7	undef	(arg 0)
 GLDriver	ildisPrintProgram	DIFFERENT	e06d4/f3044 (fn ildisRun)	EXTRA:r8	undef	(arg 0)
-GLDriver	ildisDisassembleBody	DIFFERENT	e078c/f313c (fn ildisRun)	VALUE:r4	(res (fn memset) 210199948 1)	(arg 0)
+GLDriver	ildisDisassembleBody	DIFFERENT	e078c/f313c (fn ildisRun)	VALUE:r4	(res (fn memset) 65915482 1)	(arg 0)
 GLDriver	ildisDisassembleBody	DIFFERENT	e078c/f313c (fn ildisRun)	EXTRA:r5	undef	0x200
 GLDriver	ildisDisassembleBody	DIFFERENT	e078c/f313c (fn ildisRun)	EXTRA:r6	undef	(arg 3)
 GLDriver	ildisDisassembleBody	DIFFERENT	e078c/f313c (fn ildisRun)	EXTRA:r7	undef	(arg 4)
@@ -415,7 +415,6 @@ GLDriver	Block__vectorD4NonEmpty	SAME-FLOW
 GLDriver	Block__hasDominatedChildren	SAME-FLOW				
 GLDriver	Program__ensureVRegType13	DIFFERENT	ff2a0	(fn VRegPool__create)		head-only site
 GLDriver	Program__ensureVRegType13	DIFFERENT	ff274	(fn VRegPool__find)		head-only site
-GLDriver	Program__ensureVRegType13	DIFFERENT	ec1e0	(fn VRegPool__findOrCreate)	stock-only site	
 GLDriver	callTargetSlot25	SAME-FLOW				
 GLDriver	Program__insertBlockBefore	SAME-FLOW				
 GLDriver	Program__insertBlockAfter	SAME-FLOW				
@@ -601,7 +600,7 @@ GLDriver	IRInst__isOpcode8bOr8c	SAME-FLOW
 GLDriver	ValueKey__foldMaxOfNegatedPair	SAME-FLOW				
 GLDriver	ValueKey__foldMinOfNegatedPair	SAME-FLOW				
 GLDriver	compareIntsAscending	SAME-FLOW				
-GLDriver	R520SchedModel__vslot2_reset	DIFFERENT	189628	(fn PackState__reset)	stock-only site	
+GLDriver	R520SchedModel__vslot2_reset	SAME-FLOW				
 GLDriver	R300SchedModel__vslot15	SAME-FLOW				
 GLDriver	R300VSchedModel__vslot2_reset	SAME-FLOW				
 GLDriver	FudoChip__vslot2	SAME-FLOW				

@@ -250,7 +250,7 @@ class Site:
 class Analyzer:
     def __init__(self, img, resolver):
         self.img = img; self.res = resolver
-    def run(self, lo, hi):
+    def run(self, lo, hi, init_from=None):
         img = self.img
         ins = decode(img, lo, hi)
         if not ins: raise RuntimeError('decode')
@@ -281,6 +281,10 @@ class Analyzer:
         init.r['r1'] = ('sp', 0); init.r['lr'] = ('lr0',); init.r['ctr'] = UNDEF
         self.sites = {}; self.unres = set(); self.indcalls = 0; TOPWHY.clear(); self.stores = {}; self.inlined = False; self.last_site = None
         self.nparams = self.scan_params(ins, addrs)
+        if init_from is not None:
+            for r_ in ARGR + ARGF + ['r%d' % i for i in range(0, 32) if i != 1] + ['f%d' % i for i in range(0, 32)]:
+                if r_ in init_from.r: init.r[r_] = init_from.r[r_]
+            init.fresh = set(init_from.fresh)
         entry = {lo: init}; work = [lo]; visits = collections.Counter()
         while work:
             b = work.pop(0); visits[b] += 1
@@ -353,23 +357,29 @@ class Analyzer:
             if isinstance(v, tuple) and v and v[0] == 'ld' and len(v) == 5 and v[4] == 'fp' and v[3] == 4: return v[:4]   # lfs/stfs copy == lwz/stw copy
             if isinstance(v, tuple) and v and v[0] == 'bits2f': return v[1]
         return v if kind != 'fd' else ('f64', v)
+    def thunk(self, t):
+        """follow single-instruction `b X` thunks (depth<=3)"""
+        for _ in range(3):
+            if t is None or not self.img.in_text(t): break
+            raw = self.img.read(t, 4); i_ = next(md.disasm(raw, t), None) if raw else None
+            if i_ is None or i_.mnemonic != 'b': break
+            nt = num(i_.op_str)
+            if nt is None: break
+            t = nt
+        return t
     def leaf_effects(self, t, st):
-        """if t is a small leaf, record its store effects (executed on a copy of the state) on the last site"""
+        """callee is a small in-image function: analyse it on a copy of the caller state; record its stores and its own sites on the last site"""
         site = self.last_site
-        if site is None or site.callee[0] != 'fn' or self.small_leaf(t) is None: return
-        saved = self.stores; self.stores = {}
-        try: self.inline_leaf(t, st.copy())
-        except Exception: pass
-        site.leaf = list(self.stores.values()); self.stores = saved; self.inlined = False
-    def inline_leaf(self, t, st):
-        lst = self.small_leaf(t)
-        if lst is None or not lst: return False
-        st2 = st
-        for x in lst:
-            try: self.step(x.a, x, x.m, x.ops, st2, [])
-            except IndexError: pass
-        self.inlined = True
-        return True
+        if site is None or site.callee[0] != 'fn' or getattr(self, 'depth', 0) >= 2 or t is None or not self.img.in_text(t): return
+        ext = self.img.fn_extent(t, 0x100)
+        if not (0 < ext - t <= 256): return
+        sub = Analyzer(self.img, self.res); sub.depth = getattr(self, 'depth', 0) + 1
+        saved_tw = dict(TOPWHY)
+        try: subsites = sub.run(t, ext, init_from=st)
+        except Exception: subsites = None
+        TOPWHY.clear(); TOPWHY.update(saved_tw)
+        if subsites is None: return
+        site.leaf = (list(sub.stores.values()), subsites)
     def btarget(self, i):
         if not i.ops: return None
         t = num(i.ops[-1])
@@ -689,6 +699,10 @@ class Analyzer:
         callee = self.callee_of('direct' if kind == 'direct' else 'ctr', t, st) if kind != 'lr' else ('indirect', 'lr')
         sp = st.r.get('r1', UNDEF)
         site = Site(a, callee, tail); site.leaf = None; self.last_site = site
+        site.names = {fmt(callee)}
+        if kind == 'direct' and t is not None:
+            tt = self.thunk(t)
+            if tt != t: site.names.add(fmt(self.res(tt)))
         for r in ARGR + ARGF: site.regs[r] = self.canon_form(st.r.get(r, UNDEF))
         sd = sp[1] if sp[0] == 'sp' else None
         for off in STACK_ARGS:
@@ -813,16 +827,29 @@ def why(site, r, v):
     if not contains_top(v): return ''
     bl = site.topwhy.get(r) if hasattr(site, 'topwhy') else None
     return ' [TOP at join %s]' % ','.join('%x' % b for b in (bl or [])[:3]) if bl else ' [TOP: joined values differ]'
-def leaf_absorbed(site, other_stores):
-    """unmatched call to a small leaf whose store effects all appear in the other side's own stores (inlined there)"""
-    if other_stores is None or not getattr(site, 'leaf', None): return False
+def nn_n(n): return re.sub(r'([CD])[124](E|I)', r'\1X\2', re.sub(r'_(?:[0-9a-f]{8}|[0-9a-f]{5,6})\)?$', '', n))
+ABSORBED = []
+SKIPIDS = set()
+LEAFLOG = []
+def leaf_absorbed(site, other_stores, other_sites):
+    """unmatched call to a small in-image function whose store effects and own calls all appear on the other side (inlined there)"""
+    lf = getattr(site, 'leaf', None)
+    if other_stores is None or lf is None: return False
+    stores, subs = lf
     pool = list(other_stores.values())
-    for x in site.leaf:
+    for x in stores:
         for k_, y in enumerate(pool):
             if x[1] == y[1] and veq(x[0], y[0]) and veq(x[2], y[2]): pool.pop(k_); break
         else: return False
+    for sb in subs:
+        ok = False
+        for o in other_sites:
+            if callee_key(o.callee) == callee_key(sb.callee) and not any(d[0] in ('VALUE', 'FPCLASS') for d in compare_sites(sb, o)): ok = True; SKIPIDS.add(id(o)); break
+        if not ok: return False
+    ABSORBED.append((fmt(site.callee), len(stores), len(subs)))
     return True
 def pair_function(Sa, Ha, Sst=None, Hst=None):
+    del ABSORBED[:]; SKIPIDS.clear()
     """Sa/Ha: list of Site. returns verdict, detail list"""
     det = []
     bycal_s = collections.defaultdict(list); bycal_h = collections.defaultdict(list)
@@ -839,15 +866,15 @@ def pair_function(Sa, Ha, Sst=None, Hst=None):
         for s in a:
             best = None
             for j, h in enumerate(b):
-                if j in used: continue
+                if j in used or id(h) in SKIPIDS: continue
                 d = compare_sites(s, h); sc = (sum(1 for x in d if x[0] in ('VALUE', 'FPCLASS')), len(d))
                 if best is None or sc < best[0]: best = (sc, j, d)
             if best is not None: used.add(best[1]); pairs.append((s, b[best[1]], best[2]))
-            elif leaf_absorbed(s, Hst): pass
+            elif leaf_absorbed(s, Hst, Ha): pass
             else: det.append(('COUNT', '%x' % s.addr, k, 'stock-only site', '')); verdict = 'DIFFERENT'
         for j, h in enumerate(b):
             if j in used: continue
-            if leaf_absorbed(h, Sst): continue
+            if leaf_absorbed(h, Sst, Sa): continue
             det.append(('COUNT', '%x' % h.addr, k, '', 'head-only site')); verdict = 'DIFFERENT'
         for s, h, d in pairs:
             for kind, r, x, y in d:
@@ -935,14 +962,20 @@ def main():
             for site in Sa + Ha:
                 c = site.callee
                 if c[0] == 'fn': site.callee = ('fn', re.sub(r'_(?:[0-9a-f]{8}|[0-9a-f]{5,6})$', '', c[1]))
-            chk_ = AS_.inlined or AH_.inlined
+            for h_ in Ha:
+                if h_.callee[0] != 'fn': continue
+                for s_ in Sa:
+                    if s_.callee[0] == 'fn' and s_.callee != h_.callee and {nn_n(x) for x in s_.names} & {nn_n(x) for x in h_.names}: h_.callee = s_.callee; break
             v, det = pair_function(Sa, Ha, AS_.stores, AH_.stores)
+            for ab in ABSORBED: LEAFLOG.append((corp, name, v) + ab)
             tally[(corp, v)] += 1
             if not det: out.append((corp, name, v, '', '', '', ''))
             for d in det: out.append((corp, name, v, d[1], d[2], d[3], d[4]))
             if verbose: print(corp, name, v, len(Sa), len(Ha))
     txt = 'corpus\trow\tverdict\tsite\treg\tstock_form\thead_form\n' + '\n'.join('\t'.join(map(str, x)) for x in out) + '\n'
-    if outp: open(outp, 'w').write(txt)
+    if outp:
+        open(outp, 'w').write(txt)
+        open(outp.replace('callflow_', 'leaf_absorbed_'), 'w').write('corpus\trow\tverdict\tcallee\tstores_matched\tsubcalls_matched\n' + ''.join('\t'.join(map(str, x)) + '\n' for x in LEAFLOG))
     for k, v in sorted(tally.items()): print('%-22s %-18s %d' % (k[0], k[1], v))
     if one:
         for x in out: print('\t'.join(map(str, x)))

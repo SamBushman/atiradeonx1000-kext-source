@@ -1,7 +1,7 @@
-COUNT rows=22
+COUNT rows=15
    GLEngine _gleCreateFuncCacheElem
    GLEngine _glColor3d_CompExec
-   GLEngine _glIndexiv_CompExec
+   GLEngine _glPNTrianglesfATIX_CompExec
 VALUE rows=14
    GLEngine _glSampleCoverage_CompExec
    GLEngine _gleGetMapData

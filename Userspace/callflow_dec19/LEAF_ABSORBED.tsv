@@ -1,0 +1,17 @@
+corpus	row	verdict	callee	stores_matched	subcalls_matched
+GLEngine	_glColor3d_CompExec	DIFFERENT	(fn glColor3d_Exec)	4	1
+GLEngine	_glIndexiv_CompExec	SAME-FLOW	(fn glIndexiv_Exec)	1	0
+GLEngine	_glIndexsv_CompExec	SAME-FLOW	(fn glIndexsv_Exec)	1	0
+GLEngine	_glNormal3d_CompExec	SAME-FLOW	(fn glNormal3d_Exec)	3	0
+GLEngine	_glSamplePass_ListExec	SAME-FLOW	(fn glSamplePass_Exec)	0	0
+GLEngine	_glSamplePass_CompExec	SAME-FLOW	(fn glSamplePass_Exec)	0	0
+GLEngine	_glTexGendv_CompExec	DIFFERENT	(fn glTexGendv_Exec)	0	1
+GLEngine	_glTexGenfv_CompExec	DIFFERENT	(fn glTexGenfv_Exec)	0	1
+GLDriver	Program__ensureVRegType13	DIFFERENT	(fn VRegPool__findOrCreate)	0	2
+GLDriver	R520SchedModel__vslot2_reset	SAME-FLOW	(fn PackState__reset)	9	0
+GLDriver	DListNode__clear	UNRESOLVED	(fn DList__initSentinel)	2	0
+libGLProgrammability	_PPParserGetPart	DIFFERENT	(fn free)	0	1
+libGLProgrammability	TAllocation__checkAllocList	SAME-FLOW	(fn ZNK11TAllocation15checkGuardBlockEPhhPc)	0	0
+libGLProgrammability	__ZNSsD4Ev	SAME-FLOW	(fn ZNKSs13get_allocatorEv)	0	0
+libGLProgrammability	__ZNSsC1IPKcEET_S2_RKSaIcE	DIFFERENT	(fn ZNSsC4IPKcEET_S2_RKSaIcE)	0	2
+libGLProgrammability	___register_frame_table	DIFFERENT	(fn register_frame_info_table)	0	1
