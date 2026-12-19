@@ -1,0 +1,7 @@
+TParseContext__error	97b9a7c4	rz	TParseContext__error	FNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn_cov8 sh ~/rung3/fnf_F/solver_run.sh TParseContext__error rz cu_error_a.spec - 20	callee-unlock
+TParseContext__error	97b9a7c4	rz	TParseContext__error	FNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn_cov8 sh ~/rung3/fnf_F/solver_run.sh TParseContext__error rz cu_error_b.spec - 20	callee-unlock
+__ZNSsC1IPKcEET_S2_RKSaIcE	97c16930	rz	__ZNSsC1IPKcEET_S2_RKSaIcE	FNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn_cov8 sh ~/rung3/fnf_F/solver_run.sh __ZNSsC1IPKcEET_S2_RKSaIcE rz cu_strctor.spec - 20	callee-unlock
+__ZNSsD4Ev	97c13a3c	imp	__ZNSsD4Ev	FNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn_cov8 sh ~/rung3/fnf_F/solver_run.sh __ZNSsD4Ev imp cu_strdtor.spec - 20	callee-unlock-imp
+__ZSt20__throw_out_of_rangePKc	97c12fb0	imp	__ZSt20__throw_out_of_rangePKc	FNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn_cov11 FNFUZZ_ENDAT=97c19308=bd9d0 FNFUZZ_FAULT='malloc:1:*CUTSREP,malloc:2:*CUEXC' sh ~/rung3/fnf_F/solver_run.sh __ZSt20__throw_out_of_rangePKc imp cu_throw_oor.spec - 20	callee-unlock-imp-endon
+TParseContext__recover	97b9a7b8	rz	TParseContext__recover	FNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn_cov8 sh ~/rung3/fnf_F/solver_run.sh TParseContext__recover rz cu_recover.spec - 20	callee-unlock
+__ZN12ParseOperandD1Ev	97bbb320	rz	__ZN12ParseOperandD1Ev	FNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn_cov8 sh ~/rung3/fnf_F/solver_run.sh __ZN12ParseOperandD1Ev rz cu_pod1.spec - 20	callee-unlock

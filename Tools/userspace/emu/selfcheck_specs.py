@@ -36,6 +36,8 @@ def run(spec, cmd, img, entry, target, datafile):
         try: uc.mem_map(lo, hi - lo)
         except Exception: pass
         uc.mem_write(vm, img.d[fo:fo+min(fs, vs)])
+    endat = set(int(x.split('=')[0], 16) for x in (re.search(r'FNFUZZ_ENDAT=(\S+)', cmd).group(1).split(',') if re.search(r'FNFUZZ_ENDAT=(\S+)', cmd) else []))
+    heap = [ARENA + 0x80000]; native_heap = not re.search(r'solver_run\.sh \S+ imp ', cmd)
     uc.mem_map(ARENA, 0x100000); uc.mem_map(sr.STACK_TOP - 0x10000, 0x20000); uc.mem_map(0xe0000000, 0x1000)
     uc.mem_write(sr.STACK_TOP - 0x10000, (os.urandom(0x10000) if os.environ.get('SC_FILL') == 'rand' else bytes([int(os.environ.get('SC_FILL', '5a'), 16)]) * 0x10000))
     nxt = [ARENA]; fnq = {}                                     # idx -> value list
@@ -64,6 +66,8 @@ def run(spec, cmd, img, entry, target, datafile):
             if k >= 8: uc.mem_write(sr.STACK_TOP + 0x38 + 4 * (k - 8), int(a[1], 0).to_bytes(4, 'big')); continue
             if a[0] == 'ptr': regs[3 + k] = build(a[1]) + (int(a[3], 0) if len(a) > 3 else 0)
             elif a[0] == 'pick': regs[3 + k] = int(a[1], 0)
+            elif a[0] == 'str':
+                txt = ' '.join(a[1:]).strip('"').encode().decode('unicode_escape').encode() + b'\0'; sa = alloc(len(txt) + 1); uc.mem_write(sa, txt); regs[3 + k] = sa
             elif a[0] == 'fnq': fnq[int(a[1])] = [int(x, 0) for x in a[2:]]; regs[3 + k] = 0xe0000000 + 0x10 * int(a[1])
             else: return 'SELF-UNSUPPORTED(arg %s)' % a[0]
     except ValueError as e: return 'SELF-UNSUPPORTED(%s)' % e
@@ -108,7 +112,8 @@ def run(spec, cmd, img, entry, target, datafile):
             if not os.environ.get('SC_FULL'): u.emu_stop(); return
         if os.environ.get('SC_COVER'): st.setdefault('seen', set()).add(addr)
         if addr == 0xdead0000: st['returned'] = True; u.emu_stop(); return
-        if st['n'] > 300000: st['why'] = 'instruction budget'; u.emu_stop(); return
+        if st['n'] > int(os.environ.get('SC_MAXINS', '300000')): st['why'] = 'instruction budget'; u.emu_stop(); return
+        if addr in endat: st['returned'] = True; u.emu_stop(); return          # FNFUZZ_ENDAT: entering this function (stock address) is the terminal event: the call is recorded and the trial ends as a normal return (fnfuzz cov11)
         val = None
         if addr in stub:
             cnt[addr] = cnt.get(addr, 0) + 1; sch = stub[addr]; val = sch[-1][1]
@@ -125,6 +130,14 @@ def run(spec, cmd, img, entry, target, datafile):
             else: u.reg_write(pc_.UC_PPC_REG_PC, da_); return
         elif addr in imps:
             nm = imps[addr]; cnt[addr] = cnt.get(addr, 0) + 1; val = 0
+            if native_heap and nm.lstrip('_') in ('malloc', 'calloc', 'realloc', 'free') and not faults.get(nm, faults.get('_' + nm.lstrip('_'))):      # ctx/rz rows: libc malloc is the real one (imp rows interpose it and return 0 unless FNFUZZ_FAULT forces a value)
+                b_ = nm.lstrip('_'); rr = [u.reg_read(getattr(pc_, 'UC_PPC_REG_%d' % k)) for k in (3, 4)]
+                if b_ == 'free': val = 0
+                else:
+                    n_ = rr[0] * rr[1] if b_ == 'calloc' else (rr[1] if b_ == 'realloc' else rr[0])
+                    p_ = heap[0]; heap[0] = (p_ + max(n_, 16) + 15) & ~15
+                    if b_ == 'realloc' and rr[0] and n_: u.mem_write(p_, bytes(u.mem_read(rr[0], min(n_, 0x2000))))
+                    val = p_
             if nm.lstrip('_') in ('memset', 'bzero', 'memcpy', 'memmove'):       # libc runs natively in the harness (only malloc & co. are interposed)
                 try:
                     r3_, r4_, r5_ = (u.reg_read(getattr(pc_, 'UC_PPC_REG_%d' % k)) for k in (3, 4, 5))
@@ -163,7 +176,9 @@ def run(spec, cmd, img, entry, target, datafile):
     try: uc.reg_write(pc_.UC_PPC_REG_MSR, uc.reg_read(pc_.UC_PPC_REG_MSR) | 0x2000)      # FP available (lfs/stfs would raise an exception in the emulator otherwise)
     except Exception: pass
     uc.reg_write(pc_.UC_PPC_REG_1, sr.STACK_TOP); uc.reg_write(pc_.UC_PPC_REG_LR, 0xdead0000)
-    try: uc.emu_start(entry, 0xdead0000, count=400000)
+    try:
+        uc.emu_start(entry, 0xdead0000, count=int(os.environ.get('SC_MAXINS', '300000')) + 100000)
+        if uc.reg_read(pc_.UC_PPC_REG_PC) == 0xdead0000: st['returned'] = True
     except Exception as e:
         if not st['hit']: st['why'] = 'FAULT %s at %x' % (str(e)[:30], uc.reg_read(pc_.UC_PPC_REG_PC))
     if st.get('allread') is not None: sys.stderr.write('UNWRITTEN-READS %s %s\n' % (spec.split('/')[-1], ' '.join('%x' % o if o >= 0 else '-%x' % -o for o in sorted(st['allread']))))
