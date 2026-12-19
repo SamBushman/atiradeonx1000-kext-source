@@ -18,3 +18,12 @@ Seeds 7-9 (400 candidates each): emulator-predicted hits of 47228/47234 (r7_135)
 - fr_fi_k3_0: opcode 0x6c, dst +6 index 0x30 -> record word 0x180 (0xc010000, >>26&7=3) -> _fpil classifier 0x3ed50 returns 1 -> 48098.
 - fr_fi_k4_0: same with index 0x38 and `set 0x1c0 0x10000000` (>>26&7=4) -> returns 2 -> 480ac and 48124.
 Remaining unreached (6): 46f24 (flag-mask bit3: forced arm), 46fa8 (needs opcode 0x47 which has opcode class 0 so the class-2 gate at 46f44 excludes it: dead on stock), 4818c and 482b4 (`bne` after _fpilReserveTokens 0x3fbf0 returns nonzero = allocation failure arm), 48908 (nop pad, fallthrough only if r25!=0x4d at the dispatch tail, not reachable for the table's opcodes). 4818c/482b4 need a failing realloc (token cap 0x30 field small + allocator failure) = forced-arm/solver job.
+
+## Forced-arm specs for the 5 leftover leaders (Dec 19, H's coordinator rule)
+Each spec header states the patch/fault. Rows appended to fi_cmds_{f358,rot,sc}.tsv; patched rows carry `FNFUZZ_DATA=fi_gld_f358.data` (stock/f358 addresses; rot uses it too) or `fi_gld_sc.data` (sc: both columns stock). The patch is applied identically to BOTH images by `gset`.
+- f46f24: gset FIFLAG=1 (fragmentOpcodeInfoFlagMask 0x1db344 / head 0x1e9e34, normally 8) + opcode 0x24 (table flags 1): (flags & mask) != 0 -> 46f24 skip arm.
+- f46fa8: gset FIOP47=0x40000 (opcode 0x47 table word0, class 0 -> 2; stock 0x1db0a4 / head 0x1e9b94) -> passes class gate, reaches 46fa8.
+- f48908: gset FIOP7E=0xe0000 (unused opcode 0x7e word0, class 0 -> 7; stock 0x1db414 / head 0x1e9f04) -> class-7 chain falls through to 48908.
+- f4818c: NO patch; token cap (+0x30)=4 with real buffer, opcode 0x6c (dst index 0x38, word 0x1c0=0x10000000 -> classifier 2) -> reserve must grow; realloc import returns 0 in imp rows. Emulator predicts 4818c (caps 1..6).
+- f482b4: NO patch; token ptr NULL, cap 0, opcode 0x0a with 1 temp src -> malloc returns 0 -> 482b4. Emulator predicts 482b4.
+Head table address of word0 = 2004772(0x1e9b94-based) computed from head_gld dsyms (fragmentOpcodeInfoTable_001dac34 = 0x1e9b24+...; see fi_gld_f358.data). Needed still per rule: a same-copy control (sc rows, 0 differ) and rot control (rot rows) — all three row sets are queued. Emulator cannot model gset, so 46f24/46fa8/48908 are real-run only; if a patched run does not hit the leader, report which guard differs.
