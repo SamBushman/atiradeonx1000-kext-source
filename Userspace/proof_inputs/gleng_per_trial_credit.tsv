@@ -1,0 +1,3 @@
+#corpus	function	note
+GLEngine	_gleOptimizeDisplayListCreateHashTable	per-trial block credit verified (g11_imp3_cov2): stock st=0 in 200/200 trials, 13/13 blocks entered
+GLEngine	_gliDestroyRendererInfo	per-trial block credit verified (g11_imp3_cov2): stock st=0 in 200/200 trials, 4/4 blocks entered
