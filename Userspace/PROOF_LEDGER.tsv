@@ -3781,7 +3781,7 @@ GLDriver	fragmentTranslateSel	0x457f0	2412	loops+calls	NO-EVIDENCE				NONE	DIFF-
 GLDriver	fragmentTranslateAll	0x46180	1528	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x4a650	-	-		-
 GLDriver	fragmentTranslateAny	0x467a0	632	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x4abe0	-	-		-
 GLDriver	fragmentTranslateArithmetic	0x46a30	1080	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x4adf0	-	pre-head		-
-GLDriver	fragmentInstructionToIL	0x46e90	7800	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x4b240	-	pre-head		-
+GLDriver	fragmentInstructionToIL	0x46e90	7800	loops+calls	NO-EVIDENCE			NO fuzz evidence exists (never closed; true extent 7952 B vs listed 7800, 36 insns beyond 0x48d08). G found defect #358 (rebuilt opcode 0x40 smoothstep block emits zero IL tokens for scratch temps 4..6; tempWord/ilInstB_blk written through &dstToken + frame offsets), fix on fix-358-fpil-tempword. Not demoted: nothing to demote. Static scan: 16 closed GLDriver rows take a frame-local address (evidence/frame_scan_dec19/frame_scan_gld.tsv)	NONE	DIFF-LEN	0x4b240	-	pre-head		-
 GLDriver	fragmentProgramToIL	0x48da0	6552	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x4ec00	-	pre-head		-
 GLDriver	floatToFp24	0x4a7d0	80	leaf	NO-EVIDENCE				NONE	DIFF-LEN	0x4e6a0	-	pre-head		-
 GLDriver	fp24ToFloat	0x4a830	40	leaf	NO-EVIDENCE				NONE	DIFF-LEN	0x4d0c0	-	pre-head		-
