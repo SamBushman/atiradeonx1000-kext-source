@@ -5013,6 +5013,19 @@ setTypeTmp1VtableCopy:
        ) {
       foundMatch = true;
     }
+    /* OpenGL 2.x backport (tiger-opengl2-backport #20, GLSL 1.20 spec 4.1.10): the ?: operands may differ by an implicit
+     * int -> float conversion. addSelection above already converted one operand to the other's type (addConversion gate for
+     * #version 120); this equality test compares the ORIGINAL operand nodes, so accept an int/float pair with equal
+     * size/matrix/array/structure under 120 when addSelection produced a node. */
+    if (!foundMatch && yyvalFrame.node != (unsigned char *)0x0 && *(int *)(*(int *)PTR__cpp_a7b7c0a4 + 0x158) == 120) {
+      uint basicA = ((uint)typeTmp1BitsOrPubQualifier >> 0x13) & 0x3f;
+      uint basicB = ((uint)typeTmp2BitsOrPub3Qualifier >> 0x13) & 0x3f;
+      if ((((uint)typeTmp1BitsOrPubQualifier ^ (uint)typeTmp2BitsOrPub3Qualifier) & 0x7fe00) == 0 &&
+          typeTmp1StructureOrPubSize == typeTmp2StructureOrPubLine &&
+          ((basicA == 1 && basicB == 2) || (basicA == 2 && basicB == 1))) {
+        foundMatch = true;
+      }
+    }
     picBase2 = (unsigned char *)0xa7b8374c;
     typeTmp1VtableOrStr1Alloc = (unsigned char *)&PTR___ZN5TTypeD1Ev_a7b7d640;
     typeTmp2VtableOrPubArray = (unsigned char *)&PTR___ZN5TTypeD1Ev_a7b7d640;

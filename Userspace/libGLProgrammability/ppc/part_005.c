@@ -2232,6 +2232,15 @@ loopCallNewNodeVirtual28:
     }
   }
   stackTypeTypeName = structTypeName;
+  /* OpenGL 2.x backport (tiger-opengl2-backport #20, GLSL 1.20 spec 4.1.10): `const float k = 1;` - a constant int initializer
+   * converts implicitly to the declared float type. Convert the initializer first so the type test below sees float.
+   * addConversion returns the node unchanged for an equal basic type and 0 for anything it cannot convert (left to the error below). */
+  if (*(int *)(*(int *)PTR__cpp_a7b7c0a4 + 0x158) == 120 && ((uint)stackTypeBits >> 0x13 & 0x3f) == 1) {
+    int convertedInit = ((int (*)())TIntermediate__addConversion)(*(unsigned char **)this,0x76,(unsigned char *)&stackType,initializer);
+    if (convertedInit != 0) {
+      initializer = (unsigned char *)convertedInit;
+    }
+  }
   (**(code **)(*(int *)initializer + 0x38))(&ptCopyType,initializer);
   typesMatch = 0;
   if ((((uint)stackTypeBits & 0x1fffe00) == (pt2CopyQualifier & 0x1fffe00)) && (stackTypeStructure == ptCopySize)) {
