@@ -1,0 +1,4 @@
+stock /Users/bushmas/rung3/proof_h/stockcopy_gld base 0x405000 text 1937408 bytes; memory words != file: 0 (+0 low-16-bit relocations)
+rebuilt /Users/bushmas/rung3/swap_head/head/gld_ATIRadeonX1000GLDriver base 0x1431000 text 1937408 bytes; memory words != file: 9 (+16342 low-16-bit relocations)
+words differing between the two files' text: 482161 (+ size diff 0); rebuilt memory equals its own file in 484343 words (high 16 bits), the stock file in 4432
+IDENTITY OK
