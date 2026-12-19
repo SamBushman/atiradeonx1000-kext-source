@@ -95,6 +95,7 @@ SIMTIER = {}
 SPECCL = {}
 DIRN = {}
 STALE = {}
+RMU = {}
 CHG = set()      # GLEngine functions whose instruction stream differs between the old head and 11fe9981 (G, image_stream_diff): nothing proved on the old head counts for them
 IMG2 = {}
 EXCT = {}
@@ -134,7 +135,7 @@ def main():
     _load_excl(R); _load_ctlpend(R)
     _load_noctl(R)
     _load_notes(R); _load_unreached(R)
-    _load_explained(R); _load_two(R, 'simulated_tier.tsv', SIMTIER); _load_two(R, 'control_trial_excluded.tsv', EXCT); _load_two(R, 'spec_closures.tsv', SPECCL); _load_dir(R); _load_two(R, 'image_stale.tsv', STALE); _load_two(R, 'image_d230.tsv', IMG2)
+    _load_explained(R); _load_two(R, 'simulated_tier.tsv', SIMTIER); _load_two(R, 'control_trial_excluded.tsv', EXCT); _load_two(R, 'spec_closures.tsv', SPECCL); _load_dir(R); _load_two(R, 'image_stale.tsv', STALE); _load_two(R, 'run_mode_unverified.tsv', RMU); _load_two(R, 'image_d230.tsv', IMG2)
     _cp = os.path.join(R, 'Userspace', 'proof_inputs', 'gleng_changed_11fe9981.txt')
     if os.path.exists(_cp): CHG.update(x.strip() for x in open(_cp) if x.strip())
     U = os.path.join(R, 'Userspace')
@@ -472,6 +473,7 @@ def main():
         if (f['corpus'], f['name']) in SIMTIER: f['notes'].append(SIMTIER[(f['corpus'], f['name'])]); f['sim'] = True
         if (f['corpus'], f['name']) in EXCT and st in ('NOT-ESTABLISHED', 'NO-EVIDENCE', 'UNCOVERED'): f['notes'].append(EXCT[(f['corpus'], f['name'])]); st = 'COVERED-CONTROL-TRIAL-EXCLUDED'
         kk = (f['corpus'], f['name'])
+        if kk in RMU and st in CLOSED: f['notes'].append(RMU[kk])
         if kk in STALE and (st in CLOSED or st == 'DEVIATION-TESTED'): f['notes'].append(STALE[kk]); st = 'NOT-ESTABLISHED'
         if kk in FAS and st in CLOSED: f['notes'].append(FAS[kk][1]); f['fas'] = FAS[kk][0]
         if kk in DDU and st in CLOSED + ('COVERED-SHORT-EXTENT',): f['notes'].append(DDU[kk]); f['ddu'] = True; st = 'DEVIATION-TESTED'
@@ -623,6 +625,7 @@ def main():
     nspec = {}
     for f in fn.values():
         if f['state'] in CLOSED and f.get('spec'): nspec[f['spec']] = nspec.get(f['spec'], 0) + 1
+    L.append('**Counted in the strict count but run mode unverified (plain rerun pending, coordinator Dec 19; demoted if the rerun differs): %d (%s).**\n' % (sum(1 for f in fn.values() if (f['corpus'], f['name']) in RMU and f['state'] in CLOSED), ', '.join(sorted(k[1] for k in RMU if fn.get(k) is not None and fn[k]['state'] in CLOSED))))
     L.append('**Of which DEVIATION-TESTED as documented-deviation, unobservable (EH pads absent from the rebuilt GLDriver, #356; counted in the inclusive line only): %d.**\n' % sum(1 for f in fn.values() if f.get('ddu') and f['state'] == 'DEVIATION-TESTED'))
     L.append('**Of which closed with a fault-order-only accepted DIFF (fault_order_only_accepted.tsv; included in VERIFIED-DIFFERENTIAL, listed separately per coordinator Dec 18): %d.**\n' % sum(1 for f in fn.values() if f['state'] in CLOSED and f.get('foa')))
     _nad = {k: v for k, v in nspec.items() if k.startswith('gleng_')}; nspec = {k: v for k, v in nspec.items() if not k.startswith('gleng_')}
