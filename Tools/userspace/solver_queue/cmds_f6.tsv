@@ -1,0 +1,3 @@
+_eval	97b86cb4	ctx	_eval	FNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn_cov8 sh ~/rung3/fnf_F/solver_run_h354.sh _eval ctx fr_eval_e.spec fr_eval_e.data 100	f-request-dec18	fr6.fr_eval_e
+_eval	97b86cb4	ctx	_eval	FNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn_cov8 sh ~/rung3/fnf_F/solver_run_h354.sh _eval ctx fr_eval_f.spec fr_eval_f.data 100	f-request-dec18	fr6.fr_eval_f
+_eval	97b86cb4	ctx	_eval	FNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn_cov8 sh ~/rung3/fnf_F/solver_run_h354.sh _eval ctx fr_eval_g.spec fr_eval_g.data 100	f-request-dec18	fr6.fr_eval_g

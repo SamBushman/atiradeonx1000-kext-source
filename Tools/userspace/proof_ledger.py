@@ -229,6 +229,11 @@ def main():
                 fn[k]['notes'].append('SMT strict EQUIVALENT (+ unicorn oracle 300 trials)')
 
     # ---- run ingestion (manifest = Userspace/proof_inputs/runs.tsv)
+    FOA = {}
+    _fp = os.path.join(PI, 'fault_order_only_accepted.tsv')   # coordinator Dec 18: fault-order-only DIFF accepted case by case (corpus, function, run_id, proof)
+    if os.path.exists(_fp):
+        for q in read_tsv(_fp):
+            if len(q) >= 4 and not q[0].startswith('#'): FOA[(q[0], q[1], q[2])] = q[3]
     runs_path = os.path.join(PI, 'runs.tsv')
     if os.path.exists(runs_path):
         rows = [ln.rstrip('\n').split('\t') for ln in open(runs_path) if ln.strip() and not ln.startswith('#')]
@@ -285,7 +290,10 @@ def main():
                     f['tags'].add('UNCOVERED')
                     f['notes'].append('run %s: stock differs from its own byte copy on this row (control-limited): the test cannot see a rebuilt defect here' % run_id)
                     f['evid'].append(ref)
-                if nm in diffs:
+                if nm in diffs and (corpus, nm, run_id) in FOA:
+                    f['runs'].append((run_id, 'AGREE-CTL')); f['foa'] = True
+                    f['notes'].append('run %s: DIFF accepted as FAULT-ORDER-ONLY (fault_order_only_accepted.tsv): %s' % (run_id, FOA[(corpus, nm, run_id)]))
+                elif nm in diffs:
                     f['runs'].append((run_id, 'DIFF'))
                 elif nm in uninf:
                     f['runs'].append((run_id, 'UNINF'))
@@ -583,6 +591,7 @@ def main():
     nspec = {}
     for f in fn.values():
         if f['state'] in CLOSED and f.get('spec'): nspec[f['spec']] = nspec.get(f['spec'], 0) + 1
+    L.append('**Of which closed with a fault-order-only accepted DIFF (fault_order_only_accepted.tsv; included in VERIFIED-DIFFERENTIAL, listed separately per coordinator Dec 18): %d.**\n' % sum(1 for f in fn.values() if f['state'] in CLOSED and f.get('foa')))
     L.append('**Of which closed under a graph spec (included in the strict count; closure holds only under that spec): %d (%s).**\n' % (sum(nspec.values()), ', '.join('%s %d' % kv for kv in sorted(nspec.items())) or 'none'))
     L.append('**Shown separately, NOT in the strict count: %d function(s) at COVERED-CONTROL-TRIAL-EXCLUDED (control trial 117 exclusion pending a user decision); %d function(s) in the simulated tier (trace_diff, 14 fnfuzz alarm-stub/status14 rows, partial body coverage).**\n' % (nexct, nsim))
     L.append('**Closed under the rule (>= %d trials/row for VERIFIED-DIFFERENTIAL): %d of %d (%.1f%%). Including COVERED-LOW-TRIALS (%d rows, trials too few, rerun pending): %d (%.1f%%). Demoted for short ledger extent (COVERED-SHORT-EXTENT): %d rows.**\n\n**DEVIATION-TESTED (deviation test passes, rest of the function not established; not closed): %d rows. Including them: %d (%.1f%%).**\n' % (MINTRIALS, closed, total, 100.0 * closed / total, nlow, closed + nlow, 100.0 * (closed + nlow) / total, nshort, ndt, closed + ndt, 100.0 * (closed + ndt) / total))

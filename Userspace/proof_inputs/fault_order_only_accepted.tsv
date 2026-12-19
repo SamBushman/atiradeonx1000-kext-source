@@ -1,0 +1,2 @@
+#corpus	function	run_id	proof
+libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendERKS3_	glprogb7_inproc_rz	disassembly (stock 97c33034 vs head354 cbad0): the only difference is the order of two independent loads before any store or call: stock lwz r11,4(r3) then lwz r6,4(r4); rebuilt lwz r6,4(r4) then lwz r11,4(r3) (a store happens only after the reserve call); d300 real run: all 60 differing trials are both-sides-fault SIGBUS/SEGV flips (29 stock11/reb10, 31 stock10/reb11) with equal r3 and equal arena digest, 0 non-fault differences, 0 DT

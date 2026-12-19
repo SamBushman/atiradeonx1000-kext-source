@@ -1,1 +1,2 @@
 #corpus	addr	(rows with code beyond the ledger size still awaiting a true-extent coverage rerun; GLDriver ctx rows listed once chain8 is ingested)
+GLEngine	0x4eb5c	H Dec 19 audit: credited 4/4 blocks (ledger size 224) but true extent 284 B has 8 blocks (proof_extent_audit.py); coverage not taken over the true-extent map
