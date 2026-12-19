@@ -1,0 +1,165 @@
+## a_sin.frag
+selftest clear read 8040bfff glerror 0000
+render fnv c12875c5 min 165 210 255 255 max 165 210 255 255 center a5d2ffff glerror 0000
+## a_cos.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 4876fdc5 min 249 225 137 255 max 249 225 137 255 center f9e189ff glerror 0000
+## a_sin_large.frag
+selftest clear read 8040bfff glerror 0000
+render fnv dd7c1dc5 min 58 255 255 255 max 58 255 255 255 center 3affffff glerror 0000
+## a_tan.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 88899dc5 min 40 54 87 255 max 40 54 87 255 center 283657ff glerror 0000
+## a_asin_acos_atan.frag
+selftest clear read 8040bfff glerror 0000
+render fnv d8b73dc5 min 53 107 80 95 max 53 107 80 95 center 356b505f glerror 0000
+## a_pow.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 73efadc5 min 23 224 131 157 max 23 224 131 157 center 17e0839d glerror 0000
+## a_exp_log.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 712dfdc5 min 189 168 52 128 max 189 168 52 128 center bda83480 glerror 0000
+## a_sqrt_inversesqrt.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 8460fdc5 min 197 156 90 117 max 197 156 90 117 center c59c5a75 glerror 0000
+## a_mod_floor_fract.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 77427dc5 min 153 191 230 51 max 153 191 230 51 center 99bfe633 glerror 0000
+## a_mod_negative.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 29c185c5 min 153 77 204 128 max 153 77 204 128 center 994dcc80 glerror 0000
+## a_abs_sign.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 54b5fdc5 min 77 128 255 128 max 77 128 255 128 center 4d80ff80 glerror 0000
+## a_min_max_clamp.frag
+selftest clear read 8040bfff glerror 0000
+render fnv b025f5c5 min 77 77 230 179 max 77 77 230 179 center 4d4de6b3 glerror 0000
+## a_mix_step_smoothstep.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 87c2cdc5 min 138 255 215 51 max 138 255 215 51 center 8affd733 glerror 0000
+## a_smoothstep_edges.frag
+selftest clear read 8040bfff glerror 0000
+render fnv f9b3c5c5 min 0 128 255 255 max 0 128 255 255 center 0080ffff glerror 0000
+## a_vec_dot_cross.frag
+selftest clear read 8040bfff glerror 0000
+render fnv d14515c5 min 96 111 15 88 max 96 111 15 88 center 606f0f58 glerror 0000
+## a_normalize_length_distance.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 9a2d05c5 min 84 196 131 158 max 84 196 131 158 center 54c4839e glerror 0000
+## a_reflect_refract_faceforward.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 3570adc5 min 153 204 115 228 max 153 204 115 228 center 99cc73e4 glerror 0000
+## a_mix_vec.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 8e4315c5 min 48 75 169 194 max 48 75 169 194 center 304ba9c2 glerror 0000
+## a_trig_identity.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 1c6a9dc5 min 255 128 204 0 max 255 128 204 0 center ff80cc00 glerror 0000
+## a_loop_sum.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 5903fdc5 min 92 0 0 255 max 92 0 0 255 center 5c0000ff glerror 0000
+## a_loop_nested.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 52d0fdc5 min 184 0 0 255 max 184 0 0 255 center b80000ff glerror 0000
+## a_loop_break.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 5bd025c5 min 159 0 0 255 max 159 0 0 255 center 9f0000ff glerror 0000
+## a_while_newton.frag
+selftest clear read 8040bfff glerror 0000
+render fnv e0a07dc5 min 180 0 0 255 max 180 0 0 255 center b40000ff glerror 0000
+## a_loop_continue_mix.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 57912ec5 min 66 66 102 230 max 189 189 102 230 center 817e66e6 glerror 0000
+## a_dfdx_fragcoord.frag
+selftest clear read 8040bfff glerror 0000
+render fnv d8863dc5 min 128 128 128 255 max 128 128 128 255 center 808080ff glerror 0000
+## a_dfdx_constant.frag
+selftest clear read 8040bfff glerror 0000
+render fnv f2b3c5c5 min 64 128 191 255 max 64 128 191 255 center 4080bfff glerror 0000
+## a_mat2_mul.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 3369a5c5 min 61 198 0 255 max 61 198 0 255 center 3dc600ff glerror 0000
+## a_mat3_mul_transpose.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 040eadc5 min 30 42 18 85 max 30 42 18 85 center 1e2a1255 glerror 0000
+## a_mat4_mul.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 5dcb6dc5 min 47 59 71 83 max 47 59 71 83 center 2f3b4753 glerror 0000
+## a_mat4_mat4.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 954a2dc5 min 51 47 35 36 max 51 47 35 36 center 332f2324 glerror 0000
+## a_matrixCompMult_outer.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 34e76dc5 min 255 255 255 255 max 255 255 255 255 center ffffffff glerror 0000
+## a_noise1.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 57912ec5 min 66 66 102 230 max 189 189 102 230 center 817e66e6 glerror 0000
+## a_horner_poly.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 9b049dc5 min 45 0 0 255 max 45 0 0 255 center 2d0000ff glerror 0000
+## a_long_chain_mul.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 7ef825c5 min 127 0 0 255 max 127 0 0 255 center 7f0000ff glerror 0000
+## a_cancellation.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 516a95c5 min 26 0 0 255 max 26 0 0 255 center 1a0000ff glerror 0000
+## a_div_rcp.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 8b24bdc5 min 85 109 85 26 max 85 109 85 26 center 556d551a glerror 0000
+## a_int_ops.frag
+selftest clear read 8040bfff glerror 0000
+render fnv bd63bdc5 min 191 64 179 230 max 191 64 179 230 center bf40b3e6 glerror 0000
+## a_tex_texel.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 18263dc5 min 0 7 5 255 max 0 7 5 255 center 000705ff glerror 0000
+## a_tex_texel_far.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 0c01bdc5 min 240 247 122 255 max 240 247 122 255 center f0f77aff glerror 0000
+## a_tex_scale_bias.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 14266dc5 min 72 99 66 191 max 72 99 66 191 center 486342bf glerror 0000
+## a_tex_lod_bias.frag
+selftest clear read 8040bfff glerror 0000
+render fnv f8563dc5 min 128 39 5 255 max 128 39 5 255 center 802705ff glerror 0000
+## a_big_alu_chain.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 5d2b15c5 min 192 255 255 192 max 192 255 255 192 center c0ffffc0 glerror 0000
+## a_texture_chain_deps.frag
+selftest clear read 8040bfff glerror 0000
+render fnv a8539dc5 min 80 87 0 255 max 80 87 0 255 center 505700ff glerror 0000
+## a_lp_trip1.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 26a925c5 min 51 0 0 255 max 51 0 0 255 center 330000ff glerror 0000
+## a_lp_trip2.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 667f5dc5 min 153 0 0 255 max 153 0 0 255 center 990000ff glerror 0000
+## a_lp_trip4.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 68863dc5 min 128 0 0 255 max 128 0 0 255 center 800000ff glerror 0000
+## a_lp_trip8_counter_only.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 1bcb95c5 min 102 0 0 255 max 102 0 0 255 center 660000ff glerror 0000
+## a_lp_trip8_counter_int.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 27ce25c5 min 71 0 0 255 max 71 0 0 255 center 470000ff glerror 0000
+## a_lp_trip8_float_counter.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 4eeb95c5 min 230 0 0 255 max 230 0 0 255 center e60000ff glerror 0000
+## a_lp_trip8_down.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 4eeb95c5 min 230 0 0 255 max 230 0 0 255 center e60000ff glerror 0000
+## a_lp_trip8_step2.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 2dabfdc5 min 204 0 0 255 max 204 0 0 255 center cc0000ff glerror 0000
+## a_lp_trip16.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 061d95c5 min 174 0 0 255 max 174 0 0 255 center ae0000ff glerror 0000
+## a_lp_uniform_bound.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 4eeb95c5 min 230 0 0 255 max 230 0 0 255 center e60000ff glerror 0000
+## a_lp_two_counters.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 2dabfdc5 min 204 0 0 255 max 204 0 0 255 center cc0000ff glerror 0000
+## a_branch_nested.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 484995c5 min 153 204 255 255 max 153 204 255 255 center 99ccffff glerror 0000

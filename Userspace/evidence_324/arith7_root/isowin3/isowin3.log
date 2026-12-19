@@ -1,0 +1,8 @@
+11:25:29 swap -> stock
+11:27:01 stock ctx rc=0 stab END it 9922 cases 0 mism 0 rss_kb 152940
+11:28:31 stock draw rc=5 stab END it 1620 cases 187380 mism 268 rss_kb 5868
+11:28:31 swap -> head3xx4
+11:30:02 head3xx4 ctx rc=0 stab END it 9704 cases 0 mism 0 rss_kb 123660
+11:31:32 head3xx4 draw rc=5 stab END it 1647 cases 190516 mism 272 rss_kb 8912
+11:31:32 RESTORE VERIFIED (gl2)
+ISODONE

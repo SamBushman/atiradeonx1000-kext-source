@@ -1,0 +1,20 @@
+stab start pid 3665 secs 90 slice 120 rss 972
+iso mode ctx t 5 it 528 rss_kb 14928
+iso mode ctx t 10 it 1081 rss_kb 23240
+iso mode ctx t 15 it 1631 rss_kb 31628
+iso mode ctx t 20 it 2172 rss_kb 23228
+iso mode ctx t 25 it 2711 rss_kb 19568
+iso mode ctx t 30 it 3251 rss_kb 26036
+iso mode ctx t 35 it 3789 rss_kb 34216
+iso mode ctx t 40 it 4329 rss_kb 42440
+iso mode ctx t 45 it 4866 rss_kb 50632
+iso mode ctx t 50 it 5408 rss_kb 58760
+iso mode ctx t 55 it 5947 rss_kb 66868
+iso mode ctx t 60 it 6487 rss_kb 75072
+iso mode ctx t 65 it 7028 rss_kb 83260
+iso mode ctx t 70 it 7564 rss_kb 91316
+iso mode ctx t 75 it 8098 rss_kb 99404
+iso mode ctx t 80 it 8633 rss_kb 107580
+iso mode ctx t 85 it 9167 rss_kb 115600
+iso mode ctx t 90 it 9704 rss_kb 123660
+stab END it 9704 cases 0 mism 0 rss_kb 123660
