@@ -43,6 +43,24 @@ def sigs(code,base):
             hi=max([int(r[1:]) for r in gw],default=0)
             out.append((kind,min(len(fw),3),len(gw),hi))
     return out
+def hsym_by_name(H,name,aliases):
+    idx=H.__dict__.setdefault('_byname',None)
+    if idx is None:
+        idx={}
+        for s in H.syms:
+            if s['sect']>0 and (s['type']&0xe)==0xe: idx.setdefault(s['name'],s['value'])
+        import subprocess,re
+        ms=[n for n in idx if n.startswith(('_Z','__Z'))]
+        if ms:
+            out=subprocess.run(['c++filt'],input='\n'.join(n[1:] if n.startswith('__Z') else n for n in ms),capture_output=True,text=True).stdout.split('\n')
+            for n,d in zip(ms,out):
+                q=re.sub(r'\(.*$','',d); q=re.sub(r'<.*>','',q) if False else q
+                key=q.replace('::','__')
+                idx.setdefault(key,idx[n]); idx.setdefault('_'+key,idx[n])
+        H._byname=idx
+    for n in (name,'_'+name,'__'+name,aliases.get(name,'')):
+        if n and n in idx: return idx[n]
+    return None
 def load(p):
     return machoutil.load(p)
 def fn_starts(m):
@@ -52,6 +70,12 @@ if __name__=='__main__':
     rows=[l.rstrip('\n').split('\t') for l in open(led)][1:]
     res=[]; stat=collections.Counter()
     cache={}
+    aliases={}
+    try:
+        for l in open(os.path.expanduser('~/g5logs/proof_ledger/wt/Userspace/proof_inputs/long_name_alias.map')):
+            p=l.rstrip('\n').split('\t')
+            if len(p)>=2: aliases[p[0]]=p[1]; aliases[p[1]]=p[0]
+    except Exception: pass
     for corp,(sf,hf) in CORP.items():
         if not os.path.exists(IMG+hf): print('missing head',corp); continue
         S=load(IMG+sf); H=load(IMG+hf); hs=fn_starts(H)
@@ -59,7 +83,8 @@ if __name__=='__main__':
         for r in rows:
             if r[0]!=corp or r[5] not in CLOSED: continue
             try:
-                sa=int(r[2],16); size=int(r[3]); ha=int(r[11],16)
+                sa=int(r[2],16); size=int(r[3]); ha=hsym_by_name(H,r[1],aliases)
+                if ha is None: stat[corp+' UNPAIRED']+=1; continue
             except Exception: stat[corp+' no-addr']+=1; continue
             try: sc=S.read(sa,size)
             except Exception: stat[corp+' stock-unreadable']+=1; continue
