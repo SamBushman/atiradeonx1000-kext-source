@@ -4,3 +4,6 @@ f3	TPoolAllocator__push	97ba0120	278c0	136	p	v	-
 f4	SetGlobalPoolAllocatorPtr	97b9ff74	275e0	32	p	v	-
 f5	InitProcess	97b85490	d370	36	-	i	-
 f6	initializeSymbolTable	97ba0b4c	2c450	548	pnpii	v	-
+f7	_ShInitialize	97ba0818	2c9f0	360	-	i	-
+f8	_ShConstructCompiler	97ba0980	2c2d0	32	ii	v	-
+f9	_ShCompile	97ba10c8	2cb80	1016	ppnnn	v	-
