@@ -1,0 +1,101 @@
+ALL	dyld_stub_binding_helper	1070	1464	stock_direct=-	stock_with_calls=-	rebuilt_direct=-	rebuilt_with_calls=-
+ALL	__dyld_func_lookup	10a0	1494	stock_direct=-	stock_with_calls=-	rebuilt_direct=-	rebuilt_with_calls=-
+ALL	_AVACreateRenderer	2100	14b4	stock_direct=r3,r4,r5	stock_with_calls=r3,r4,r5,r6,r7,r8,r9,r10	rebuilt_direct=r3,r4,r5	rebuilt_with_calls=r3,r4,r5,r6,r7,r8,r9,r10
+ALL	ava_destroy_renderer	2340	1940	stock_direct=r3	stock_with_calls=r3,r4,r5,r6,r7,r8,r9,r10	rebuilt_direct=r3	rebuilt_with_calls=r3,r4,r5,r6,r7,r8,r9,r10
+ALL	_AVACreateRendererDisplayExt	23b0	19f0	stock_direct=r3	stock_with_calls=r3,r5,r6,r7,r8,r9,r10	rebuilt_direct=r3	rebuilt_with_calls=r3,r5,r6,r7,r8,r9,r10
+ALL	_AVACreateRendererDVDExt	2450	1b20	stock_direct=r3	stock_with_calls=r3,r5,r6,r7,r8,r9,r10	rebuilt_direct=r3	rebuilt_with_calls=r3,r5,r6,r7,r8,r9,r10
+ALL	_AVAGetRendererInfo	2500	1c4c	stock_direct=r3	stock_with_calls=r3,r6,r7,r8,r10	rebuilt_direct=r3	rebuilt_with_calls=r3,r6,r7,r8,r10
+ALL	ava_create_context	2570	1cfc	stock_direct=r3,r4,r5	stock_with_calls=r3,r4,r5,r6,r7,r8,r9,r10	rebuilt_direct=r3,r4,r5	rebuilt_with_calls=r3,r4,r5,r6,r7,r8,r9,r10
+ALL	ava_delete_image	2930	2560	stock_direct=r3,r4,r5	stock_with_calls=r3,r4,r5,r6,r7,r8,r9,r10	rebuilt_direct=r3,r4,r5	rebuilt_with_calls=r3,r4,r5,r6,r7,r8,r9,r10
+ALL	ava_release_image	29c0	2638	stock_direct=r3,r4	stock_with_calls=r3,r4	rebuilt_direct=r3,r4	rebuilt_with_calls=r3,r4
+ALL	ava_destroy_context	2b70	2a18	stock_direct=r3	stock_with_calls=r3,r4,r5,r6,r7,r8,r9,r10	rebuilt_direct=r3	rebuilt_with_calls=r3,r4,r5,r6,r7,r8,r9,r10
+ALL	ava_check_stamps	2c70	2bd8	stock_direct=r3,r5	stock_with_calls=r3,r5,r10	rebuilt_direct=r3,r4,r5	rebuilt_with_calls=r3,r4,r5,r10
+ava_check_stamps	2c70	2bd8	REBUILTONLY	r4	first-read r4@2bf0
+ALL	ava_wait_for_stamps	2d00	2ce8	stock_direct=r3,r5	stock_with_calls=r3,r5,r9,r10	rebuilt_direct=r3,r4,r5	rebuilt_with_calls=r3,r4,r5,r10
+ava_wait_for_stamps	2d00	2ce8	REBUILTONLY	r4	first-read r4@2d00
+ALL	ava_get_property	2d80	2dd8	stock_direct=r3,r4,r5	stock_with_calls=r3,r4,r5	rebuilt_direct=r3,r4,r5	rebuilt_with_calls=r3,r4,r5
+ALL	ava_set_property	2dc0	2e6c	stock_direct=r3,r4,r5	stock_with_calls=r3,r4,r5,r10	rebuilt_direct=r3,r4,r5	rebuilt_with_calls=r3,r4,r5
+ALL	ava_get_attribute	2e10	2ef4	stock_direct=r3,r4,r5	stock_with_calls=r3,r4,r5	rebuilt_direct=r3,r4,r5	rebuilt_with_calls=r3,r4,r5
+ALL	ava_set_attribute	2e50	2f88	stock_direct=r3,r4,r5	stock_with_calls=r3,r4,r5,r6,r7,r8,r10	rebuilt_direct=r3,r4,r5	rebuilt_with_calls=r3,r4,r5,r8,r10
+ALL	ava_declare_image	3350	3cb4	stock_direct=r3,r4,r6,r7,r8,r9	stock_with_calls=r3,r4,r5,r6,r7,r8,r9,r10	rebuilt_direct=r3,r4,r5,r6,r7,r8,r9	rebuilt_with_calls=r3,r4,r5,r6,r7,r8,r9,r10
+ALL	ava_declare_surface_images	3630	42e0	stock_direct=r3,r4,r5	stock_with_calls=r3,r4,r5,r10	rebuilt_direct=r3,r4,r5	rebuilt_with_calls=r3,r4,r5
+ALL	ava_get_surface_descs	37b0	45f8	stock_direct=r3,r4	stock_with_calls=r3,r4	rebuilt_direct=r3,r4	rebuilt_with_calls=r3,r4
+ALL	ava_get_image_descs	3830	4768	stock_direct=r3,r4	stock_with_calls=r3,r4	rebuilt_direct=r3,r4	rebuilt_with_calls=r3,r4
+ALL	ava_new_handle	38c0	4904	stock_direct=r3,r6	stock_with_calls=r3,r6	rebuilt_direct=r3,r4,r5,r6	rebuilt_with_calls=r3,r4,r5,r6
+ava_new_handle	38c0	4904	REBUILTONLY	r4,r5	first-read r4@4914 r5@4918
+ALL	ava_decode_picture	3930	4a0c	stock_direct=r3,r4,r5	stock_with_calls=r3,r4,r5,r6	rebuilt_direct=r3,r4,r5	rebuilt_with_calls=r3,r4,r5,r6,r7,r8,r10
+ALL	ava_acquire_image	3cd0	5138	stock_direct=r3,r4	stock_with_calls=r3,r4,r10	rebuilt_direct=r3,r4	rebuilt_with_calls=r3,r4
+ALL	ava_get_frame	3fc0	573c	stock_direct=r3,r4,r5,r6	stock_with_calls=r3,r4,r5,r6,r10	rebuilt_direct=r3,r4,r5,r6,r7,r8,r9,r10	rebuilt_with_calls=r3,r4,r5,r6,r7,r8,r9,r10
+ava_get_frame	3fc0	573c	REBUILTONLY	r7,r8,r9	first-read r7@5760 r8@5764 r9@5768
+ALL	ava_slot20_enqueue	4280	5c48	stock_direct=r3,r4,r5,r6	stock_with_calls=r3,r4,r5,r6,r10	rebuilt_direct=r3,r4,r5,r6	rebuilt_with_calls=r3,r4,r5,r6
+ALL	ava_setup_decode	4340	5d98	stock_direct=r3,r4,r5	stock_with_calls=r3,r4,r5,r6,r7,r8,r9,r10	rebuilt_direct=r3,r4,r5	rebuilt_with_calls=r3,r4,r5,r6,r7,r8,r10
+ALL	ava_render_slot	4740	6858	stock_direct=r3,r4,r5,r6,r7	stock_with_calls=r3,r4,r5,r6,r7,r10	rebuilt_direct=r3,r4,r5,r6,r7	rebuilt_with_calls=r3,r4,r5,r6,r7,r8
+ALL	ava_noop_49f0	49f0	6e18	stock_direct=-	stock_with_calls=-	rebuilt_direct=r3	rebuilt_with_calls=r3
+ava_noop_49f0	49f0	6e18	REBUILTONLY	r3	first-read r3@6e24
+ALL	ava_noop_4a00	4a00	6e3c	stock_direct=-	stock_with_calls=-	rebuilt_direct=r3	rebuilt_with_calls=r3
+ava_noop_4a00	4a00	6e3c	REBUILTONLY	r3	first-read r3@6e48
+ALL	ava_queue_display	4a10	6e60	stock_direct=r3,r4,r5,r6	stock_with_calls=r3,r4,r5,r6	rebuilt_direct=r3,r4,r5,r6	rebuilt_with_calls=r3,r4,r5,r6
+ALL	ava_display_refresh	4b40	7174	stock_direct=r3	stock_with_calls=r3,r10	rebuilt_direct=r3	rebuilt_with_calls=r3,r10
+ALL	ava_setup_subpicture	4fa0	7c34	stock_direct=r3,r4	stock_with_calls=r3,r4,r5,r6,r7,r8,r9,r10	rebuilt_direct=r3,r4	rebuilt_with_calls=r3,r4,r5,r6,r7,r8,r9,r10
+ALL	ava_release_subpicture	51f0	8124	stock_direct=r3	stock_with_calls=r3	rebuilt_direct=r3	rebuilt_with_calls=r3
+ALL	ava_set_macrovision	5280	81ec	stock_direct=r3,r4	stock_with_calls=r3,r4,r9,r10	rebuilt_direct=r3,r4	rebuilt_with_calls=r3,r4,r10
+ALL	ava_display_subpicture	52f0	82d0	stock_direct=r3,r4	stock_with_calls=r3,r4	rebuilt_direct=r3,r4,r5,r6,r7	rebuilt_with_calls=r3,r4,r5,r6,r7
+ava_display_subpicture	52f0	82d0	REBUILTONLY	r5,r6,r7	first-read r5@82f4 r6@82f8 r7@82fc
+ALL	ava_dvd_ext_emit_packet_0d	56a0	8c10	stock_direct=r3,r4	stock_with_calls=r3,r4,r6,r7,r8,r10	rebuilt_direct=r3,r4	rebuilt_with_calls=r3,r4,r6,r7,r8
+ALL	ava_init_context_state	58b0	90e4	stock_direct=r3	stock_with_calls=r3	rebuilt_direct=r3	rebuilt_with_calls=r3
+ALL	ava_noop_5d60	5d60	9a0c	stock_direct=-	stock_with_calls=-	rebuilt_direct=r3	rebuilt_with_calls=r3
+ava_noop_5d60	5d60	9a0c	REBUILTONLY	r3	first-read r3@9a18
+ALL	ava_build_block_grid	5d70	9a30	stock_direct=r3	stock_with_calls=r3	rebuilt_direct=r3,r4,r5,r6,r7,r8,r9,r10	rebuilt_with_calls=r3,r4,r5,r6,r7,r8,r9,r10
+ava_build_block_grid	5d70	9a30	REBUILTONLY	r4,r5,r6,r7,r8,r9,r10	first-read r4@9a48 r5@9a4c r6@9a50 r7@9a54 r8@9a58 r9@9a5c r10@9a60
+ALL	ava_submit_idct_list	5fd0	a018	stock_direct=r3,r4	stock_with_calls=r3,r4	rebuilt_direct=r3,r4	rebuilt_with_calls=r3,r4,r10
+ALL	ava_submit_idct_list_and_remap	6120	a364	stock_direct=r3,r4	stock_with_calls=r3,r4	rebuilt_direct=r3,r4	rebuilt_with_calls=r3,r4,r10
+ALL	ava_build_stage_program	6230	a5c8	stock_direct=r3,r4,r5,r6	stock_with_calls=r3,r4,r5,r6	rebuilt_direct=r3,r4,r5,r6	rebuilt_with_calls=r3,r4,r5,r6
+ALL	ava_build_stage_programs	6d90	b71c	stock_direct=r3	stock_with_calls=r3	rebuilt_direct=r3,f1,f2,f3,f4,f5,f6,f7,f8,f9,f10	rebuilt_with_calls=r3,f1,f2,f3,f4,f5,f6,f7,f8,f9,f10
+ava_build_stage_programs	6d90	b71c	REBUILTONLY	f1,f2,f3,f4,f5,f6,f7,f8,f9,f10	first-read f1@b73c f2@b740 f3@b744 f4@b748 f5@b74c f6@b750 f7@b754 f8@b758 f9@b75c f10@b760
+ALL	ava_emit_stage_programs	7020	c094	stock_direct=r3,r4,r5	stock_with_calls=r3,r4,r5,r6,r7,r8,r9,r10	rebuilt_direct=r3,r4,r5	rebuilt_with_calls=r3,r4,r5,r6,r7,r8,r10
+ALL	ava_emit_block_table_entries	7270	c524	stock_direct=r3,r4,r5	stock_with_calls=r3,r4,r5,r6,r7,r8,r9,r10	rebuilt_direct=r3,r4,r5	rebuilt_with_calls=r3,r4,r5,r6,r7,r8,r10
+ALL	ava_emit_block_packet	7490	cb14	stock_direct=r3,r4,r5,r6,r7,r8	stock_with_calls=r3,r4,r5,r6,r7,r8,r10	rebuilt_direct=r3,r4,r5,r6,r7,r8	rebuilt_with_calls=r3,r4,r5,r6,r7,r8,r10
+ALL	ava_push_reservation_word	7760	cfac	stock_direct=r3,r4,r5	stock_with_calls=r3,r4,r5	rebuilt_direct=r3,r4,r5	rebuilt_with_calls=r3,r4,r5
+ALL	ava_emit_picture_setup_packet	7850	d160	stock_direct=r3,r4	stock_with_calls=r3,r4,r6	rebuilt_direct=r3,r4	rebuilt_with_calls=r3,r4,r6,r7,r8,r10
+ALL	ava_pad_command_lists	7de0	df24	stock_direct=r3	stock_with_calls=r3	rebuilt_direct=r3	rebuilt_with_calls=r3
+ALL	ava_end_picture	7f80	e21c	stock_direct=r3	stock_with_calls=r3	rebuilt_direct=r3	rebuilt_with_calls=r3,r10
+ALL	ava_reserve_list_words	83e0	ebe4	stock_direct=r3,r4,r5	stock_with_calls=r3,r4,r5,r6	rebuilt_direct=r3,r4,r5	rebuilt_with_calls=r3,r4,r5,r6,r7,r8,r10
+ALL	ava_emit_macroblock	8510	ee54	stock_direct=r3,r4,r5,r6,r7	stock_with_calls=r3,r4,r5,r6,r7	rebuilt_direct=r3,r4,r5,r6,r7	rebuilt_with_calls=r3,r4,r5,r6,r7compared 81 functions
+
+ALL	ava_begin_reservation	8690	f140	stock_direct=r4,r5,r6,r7	stock_with_calls=r3,r4,r5,r6,r7	rebuilt_direct=r3,r4,r5,r6,r7	rebuilt_with_calls=r3,r4,r5,r6,r7,r10
+ALL	ava_clear_list_marker	8800	f498	stock_direct=r3	stock_with_calls=r3	rebuilt_direct=r3	rebuilt_with_calls=r3
+ALL	ava_emit_mb_motion_vectors	8820	f4d8	stock_direct=r3,r4,r5	stock_with_calls=r3,r4,r5,r6	rebuilt_direct=r3,r4,r5	rebuilt_with_calls=r3,r4,r5
+ALL	ava_get_driver_name	9670	11e5c	stock_direct=-	stock_with_calls=-	rebuilt_direct=-	rebuilt_with_calls=-
+ALL	ava_noop_9690	9690	11e90	stock_direct=-	stock_with_calls=-	rebuilt_direct=r3	rebuilt_with_calls=r3
+ava_noop_9690	9690	11e90	REBUILTONLY	r3	first-read r3@11e9c
+ALL	ava_emit_state_preamble	96a0	11eb4	stock_direct=r3	stock_with_calls=r3	rebuilt_direct=r3	rebuilt_with_calls=r3
+ALL	ava_emit_shader_stage_setup	9700	11f58	stock_direct=r3,r4	stock_with_calls=r3,r4	rebuilt_direct=r3,r4	rebuilt_with_calls=r3,r4
+ALL	ava_emit_register_data	9930	12358	stock_direct=r3,r4,r5,r6	stock_with_calls=r3,r4,r5,r6	rebuilt_direct=r3,r4,r5,r6	rebuilt_with_calls=r3,r4,r5,r6
+ALL	ava_emit_us_vector_data	9980	123f8	stock_direct=r3,r4,r5,r6	stock_with_calls=r3,r4,r5,r6	rebuilt_direct=r3,r4,r5,r6	rebuilt_with_calls=r3,r4,r5,r6
+ALL	ava_emit_shader_constants	99b0	12478	stock_direct=r3,r4,r5,r6,r7,r8	stock_with_calls=r3,r4,r5,r6,r7,r8	rebuilt_direct=r3,r4,r5,r6,r7,r8	rebuilt_with_calls=r3,r4,r5,r6,r7,r8
+ALL	ava_emit_textured_quad	9ac0	12620	stock_direct=r3,r4,r5,r6,r7	stock_with_calls=r3,r4,r5,r6,r7	rebuilt_direct=r3,r4,r5,r6,r7,f1	rebuilt_with_calls=r3,r4,r5,r6,r7,f1
+ava_emit_textured_quad	9ac0	12620	REBUILTONLY	f1	first-read f1@12714
+ALL	ava_render_hue_saturation_pass	9c80	12a58	stock_direct=r3,r4,r5	stock_with_calls=r3,r4,r5	rebuilt_direct=r3,r4,r5	rebuilt_with_calls=r3,r4,r5,r6,r7,r8
+ALL	ava_render_brightness_contrast_pass	a110	1357c	stock_direct=r3,r4,r5	stock_with_calls=r3,r4,r5	rebuilt_direct=r3,r4,r5	rebuilt_with_calls=r3,r4,r5
+ALL	ava_render_convert_frame	a4e0	13dc8	stock_direct=r3,r4,r5	stock_with_calls=r3,r4,r5,r10	rebuilt_direct=r3,r4,r5	rebuilt_with_calls=r3,r4,r5
+ALL	ava_render_convert_frame_yuv2	aa00	147b8	stock_direct=r3,r4,r5	stock_with_calls=r3,r4,r5,r10	rebuilt_direct=r3,r4,r5	rebuilt_with_calls=r3,r4,r5
+ALL	ava_render_scale_pass	ae80	1510c	stock_direct=r3	stock_with_calls=r3	rebuilt_direct=r3,f1,f2,f3,f4	rebuilt_with_calls=r3,f1,f2,f3,f4
+ava_render_scale_pass	ae80	1510c	REBUILTONLY	f1,f2,f3,f4	first-read f1@15130 f2@15134 f3@15138 f4@1513c
+ALL	ava_render_source_rect_pass	b7f0	16e40	stock_direct=r3,r4,r5	stock_with_calls=r3,r4,r5	rebuilt_direct=r3,r4,r5	rebuilt_with_calls=r3,r4,r5
+ALL	ava_render_pass_47	bbc0	176e0	stock_direct=r3,r4,r5,r6,r7,r8	stock_with_calls=r3,r4,r5,r6,r7,r8,r10	rebuilt_direct=r3,r4,r5,r6,r7,r8	rebuilt_with_calls=r3,r4,r5,r6,r7,r8
+ALL	ava_dcache_flush_range	bf20	17e18	stock_direct=r3,r4,r5	stock_with_calls=r3,r4,r5	rebuilt_direct=r3,r4,r5,r6,r7,r8,r9,r10	rebuilt_with_calls=r3,r4,r5,r6,r7,r8,r9,r10
+ava_dcache_flush_range	bf20	17e18	REBUILTONLY	r6,r7,r8,r9,r10	first-read r6@17e30 r7@17e34 r8@17e38 r9@17e3c r10@17e40
+ALL	ava_dcache_flush_range_sync	bf70	17efc	stock_direct=r3,r4,r5	stock_with_calls=r3,r4,r5	rebuilt_direct=r3,r4,r5,r6,r7,r8,r9,r10	rebuilt_with_calls=r3,r4,r5,r6,r7,r8,r9,r10
+ava_dcache_flush_range_sync	bf70	17efc	REBUILTONLY	r6,r7,r8,r9,r10	first-read r6@17f14 r7@17f18 r8@17f1c r9@17f20 r10@17f24
+ALL	ava_emit_deint_enable_packet	bfc0	17fe8	stock_direct=r3	stock_with_calls=r3,r10	rebuilt_direct=r3	rebuilt_with_calls=r3
+ALL	ava_emit_deint_field_quad	c160	18398	stock_direct=r3,r4,r5,r6,r7	stock_with_calls=r3,r4,r5,r6,r7	rebuilt_direct=r3,r4,r5,r6,r7,f1	rebuilt_with_calls=r3,r4,r5,r6,r7,f1
+ava_emit_deint_field_quad	c160	18398	REBUILTONLY	f1	first-read f1@186cc
+ALL	ava_render_deinterlace_pass	c4b0	18984	stock_direct=r3,r4,r6	stock_with_calls=r3,r4,r6,r10	rebuilt_direct=r3,r4,r5,r6	rebuilt_with_calls=r3,r4,r5,r6
+ava_render_deinterlace_pass	c4b0	18984	REBUILTONLY	r5	first-read r5@189a8
+ALL	ava_deinterlace_frame	caa0	19594	stock_direct=r3	stock_with_calls=r3,r4,r6,r10	rebuilt_direct=r3,r4,r5,r6	rebuilt_with_calls=r3,r4,r5,r6
+ava_deinterlace_frame	caa0	19594	REBUILTONLY	r5	first-read r5@195b0
+ALL	ava_render_subpicture_pass	cb00	1963c	stock_direct=r3,r4,r5,r6,r7	stock_with_calls=r3,r4,r5,r6,r7	rebuilt_direct=r3,r4,r5,r6,r7,f1	rebuilt_with_calls=r3,r4,r5,r6,r7,f1
+ava_render_subpicture_pass	cb00	1963c	REBUILTONLY	f1	first-read f1@19884
+ALL	_savef24	cf98	1a128	stock_direct=-	stock_with_calls=-	rebuilt_direct=-	rebuilt_with_calls=-
+ALL	_savef27	cfa4	1a140	stock_direct=-	stock_with_calls=-	rebuilt_direct=-	rebuilt_with_calls=-
+ALL	_savef28	cfa8	1a158	stock_direct=-	stock_with_calls=-	rebuilt_direct=-	rebuilt_with_calls=-
