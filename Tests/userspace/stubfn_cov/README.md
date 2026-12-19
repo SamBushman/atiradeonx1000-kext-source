@@ -8,3 +8,8 @@ cov12 (Dec 18): adds FNFUZZ_ENDATMASK=rK[,rK..] (leave registers out of the ENDA
 
 cov13 (Dec 18): `arg N cell @CELL [DELTA]` = value a gcall stored. md5 f77e03c2f2ab2a388840fd51c37686da.
 cov14 (Dec 19): `fnaddr OFF NAME [DELTA]` graph field = address of ledger row NAME in the image under test. md5 a64a8160014b5fc0191d7a46469506c2. Neither was run on a spec by me; first uses are F's.
+
+## cov15 / cov16 (Dec 19)
+- cov15 = cov14 + `FNFUZZ_COVBLOCKS_SIDE=R`: block addresses are REBUILT image offsets (ledger column 4) and the one-shot traps are patched into the rebuilt image, in the rebuilt child only. Tested 20 trials on row 148 (7 blocks, 40 records each). md5 of the G5 binary 5d5bb54387257538bca8d7b150df9b51.
+- cov16 = cov15 + `FNFUZZ_ENDON=name[,..]` (end the trial when the named import stub is called) + `FNFUZZ_LAND=SSITE:RSITE:SPAD:RPAD[:SEL]` (forced landing at a call site: one-shot trap on the call instruction, then r3 = exception node, r4 = SEL, PC = pad). md5 161a86b02000bf740e41578dcd524995. Landing is not yet validated on a real graph-spec run.
+- Build: `PATH=$HOME/rung3/ld64bin:/usr/local/bin:$PATH gcc-7 -std=gnu99 -O1 -w X.c -o X -ldl`.
