@@ -18,8 +18,8 @@ __ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEES2_.97c152d4	EXC_BAD_ACCESS,	E
 std__vector_TIntermNode__pool_allocator_TIntermNode_____insert.97c31818	NORMAL	NORMAL	None	None	both-normal-in-process(trial0)
 std__vector_TIntermNode__pool_allocator_TIntermNode_____insert.97c31820	NORMAL	NORMAL	None	None	both-normal-in-process(trial0)
 std__vector_TIntermNode__pool_allocator_TIntermNode_____insert.97c31830	EXC_BAD_ACCESS,	EXC_BAD_ACCESS,	lvx     v1,r9,r4	lvx     v1,r9,r4	same-instruction
-std__vector_TIntermNode__pool_allocator_TIntermNode_____insert.97c3183c	EXC_BAD_ACCESS,	EXC_BAD_ACCESS,	lwz     r11,20(r3)	lwz     r2,44(r3)	DIFFERENT-instruction
-std__vector_TIntermNode__pool_allocator_TIntermNode_____insert.97c31844	EXC_BAD_ACCESS,	EXC_BAD_ACCESS,	stw     r0,0(r28)	stw     r0,0(r28)	same-instruction
+std__vector_TIntermNode__pool_allocator_TIntermNode_____insert.97c3183c	EXC_BAD_ACCESS,	EXC_BAD_ACCESS,	lwz     r11,20(r3)	lwz     r2,44(r3)	same-fault-different-first-touch: TPoolAllocator::allocate is reached with a garbage this on both sides; stock loads +0x14 first, rebuilt loads +0x2c first (instruction scheduling); both offsets are fields read by both images (static comparison alloc/stock.dis vs head.dis, Dec 18)
+std__vector_TIntermNode__pool_allocator_TIntermNode_____insert.97c31844	EXC_BAD_ACCESS,	EXC_BAD_ACCESS,	stw     r0,0(r28)	stw     r0,0(r28)	same-instruction (stw r0,0(r28), r28=0); backtrace differs only because rebuilt pops the frame (addi r1,r1,80) before the faulting store, so gdb skips the harness child frame; child is NOT inlined; r29 holds the index in stock and the pre-scaled byte offset (<<2) in rebuilt
 yy_delete_buffer.97badb00	EXC_BAD_ACCESS,	EXC_BAD_ACCESS,	lwz     r0,20(r30)	lwz     r0,20(r30)	same-instruction
 yy_delete_buffer.97badb14	EXC_BAD_ACCESS,	EXC_BAD_ACCESS,	lwz     r0,20(r30)	lwz     r0,20(r30)	same-instruction
 yy_delete_buffer.97badb1c	EXC_BAD_ACCESS,	EXC_BAD_ACCESS,	lwz     r0,20(r30)	lwz     r0,20(r30)	same-instruction
