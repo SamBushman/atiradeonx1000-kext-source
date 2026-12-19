@@ -98,6 +98,65 @@ M34 = tuple(0.05*(i+1) for i in range(12))   # mat3x4: 3 columns, 4 rows
 case('uni_mat3x4_120', dict(m=M34, u=(1.0, 0.5, 0.25, 0)), 'uniform mat3x4 m; uniform vec4 u;', 'gl_FragColor = m*u.xyz;', lambda: mulv(M34, 3, 4, [1.0, .5, .25]), 3, '#version 120 mat3x4 * vec3 -> vec4', ver='120')
 case('uni_vec2_array_swizzle', dict(v=(0.1, 0.2, 0.3, 0.4, 0.5, 0.6)), 'uniform vec2 v[3];', 'gl_FragColor = vec4(v[2].yx, v[0].y, v[1].x);', lambda: [.6, .5, .2, .3], 1, 'uniform vec2[3] constant index + swizzle')
 # ---- emit ----
+# ======== arith3b: depth / frag builtins, built-in state, sequences, DXT (fork F, Dec 19) ========
+SEQ = {}      # case name -> sequence column (semicolon separated steps: prog:NAME | fixed | draw | read)
+DEPTH = {}    # case name -> expected depth at the pixel (also written to the note; colour column carries the colour)
+def case_b(name, decl, body, ref, tol, note, seq=None, **kw):
+    case(name, dict(), decl, body, ref, tol, note, **kw)
+    if seq: SEQ[name] = seq
+# gl_FragCoord / FrontFacing / FragDepth / PointCoord.  Quad is z=0 in the default ortho => window z 0.5, FragCoord.w = 1.
+case_b('fragcoord_xy', '', 'gl_FragColor = vec4(gl_FragCoord.xy/32.0, 0.0, 1.0);', lambda: [16.5/32, 16.5/32, 0, 1], 2, 'gl_FragCoord.xy at pixel (16,16) = (16.5,16.5)')
+case_b('fragcoord_zw', '', 'gl_FragColor = vec4(gl_FragCoord.z, gl_FragCoord.w, 0.0, 1.0);', lambda: [0.5, 1.0, 0, 1], 3, 'gl_FragCoord.z = 0.5 (quad at z=0, default depth range), .w = 1/w = 1 (orthographic)')
+case_b('fragcoord_pixel_edges', '', 'gl_FragColor = vec4(fract(gl_FragCoord.x), fract(gl_FragCoord.y), 0.0, 1.0);', lambda: [0.5, 0.5, 0, 1], 1, 'pixel centres are at .5')
+for px_ in ((0, 0), (31, 31)):
+    case_b('fragcoord_corner_%d_%d' % px_, '', 'gl_FragColor = vec4(gl_FragCoord.xy/32.0, 0.0, 1.0);', (lambda p=px_: [(p[0]+.5)/32, (p[1]+.5)/32, 0, 1]), 2, 'gl_FragCoord.xy at corner pixel %s' % (px_,), pixel='%d,%d' % px_)
+case_b('frontfacing_front', '', 'gl_FragColor = gl_FrontFacing ? vec4(1.0, 0.0, 0.0, 1.0) : vec4(0.0, 1.0, 0.0, 1.0);', lambda: [1, 0, 0, 1], 1, 'default winding: front facing')
+case_b('frontfacing_back', '', 'gl_FragColor = gl_FrontFacing ? vec4(1.0, 0.0, 0.0, 1.0) : vec4(0.0, 1.0, 0.0, 1.0);', lambda: [0, 1, 0, 1], 1, 'quad drawn with reversed winding (kind=backface): not front facing', kind='backface')
+case_b('fragdepth_const', '', 'gl_FragColor = vec4(0.0, 0.0, 1.0, 1.0); gl_FragDepth = 0.25;', lambda: [0, 0, 1, 1], 1, 'gl_FragDepth = 0.25 -> expected depth readback 0.25 (16-bit 16384) at (16,16)')
+DEPTH['fragdepth_const'] = 0.25
+case_b('fragdepth_fragcoord_x', '', 'gl_FragColor = vec4(0.0, 0.0, 1.0, 1.0); gl_FragDepth = gl_FragCoord.x/32.0;', lambda: [0, 0, 1, 1], 1, 'gl_FragDepth = x/32 -> expected depth (16.5/32)=0.515625 at (16,16)')
+DEPTH['fragdepth_fragcoord_x'] = 16.5/32
+case_b('fragdepth_not_written_branch', '', 'gl_FragColor = vec4(0.0, 1.0, 1.0, 1.0); if (gl_FragCoord.x < 8.0) gl_FragDepth = 0.1;', lambda: [0, 1, 1, 1], 1, 'gl_FragDepth written only in a branch not taken at (16,16): depth = interpolated 0.5', ver=None)
+DEPTH['fragdepth_not_written_branch'] = 0.5
+case_b('pointcoord_120', '', 'gl_FragColor = vec4(gl_PointCoord, 0.0, 1.0);', lambda: [0.53125, 0.53125, 0, 1], 6, 'gl_PointCoord (#version 120) in a 16-pixel point centred on (16,16): (16.5-8)/16 = 0.53125; kind=point,size=16', ver='120', kind='point,size=16')
+# built-in state read from the fragment shader (state= keys in the vertex field; values are comma lists)
+def st(**k): return ';'.join('%s=%s' % (n, ','.join(x if isinstance(x, str) else repr(float(x)) for x in v)) for n, v in k.items())
+FOG = ('linear', 0.35, 2.0, 6.0, 0.1, 0.2, 0.3, 0.4)   # mode(GL_LINEAR=1.0 enum is harness-defined), density, start, end, rgba
+case_b('state_fog_params', '', 'gl_FragColor = vec4(gl_Fog.density, gl_Fog.start*0.1, gl_Fog.end*0.1, gl_Fog.scale);', lambda: [0.35, 0.2, 0.6, 1/(6.0-2.0)], 2, 'gl_Fog.density/start/end/scale from state fog= (linear: scale = 1/(end-start) = 0.25)', vtx=st(fog=FOG))
+case_b('state_fog_color', '', 'gl_FragColor = gl_Fog.color;', lambda: [0.1, 0.2, 0.3, 0.4], 1, 'gl_Fog.color from state fog=', vtx=st(fog=FOG))
+LIGHT = (0.0, 0.0, 1.0, 0.0,  0.1, 0.2, 0.3, 1.0,  0.5, 0.6, 0.7, 1.0,  0.9, 0.8, 0.7, 1.0)   # pos, amb, dif, spc
+for nm_, sl, lab in (('ambient', slice(4, 8), 'ambient'), ('diffuse', slice(8, 12), 'diffuse'), ('specular', slice(12, 16), 'specular'), ('position', slice(0, 4), 'position')):
+    case_b('state_light0_' + nm_, '', 'gl_FragColor = gl_LightSource[0].%s;' % lab, (lambda sl=sl: list(LIGHT[sl])), 1, 'gl_LightSource[0].%s from state light0= (identity modelview, so eye-space position = given)' % lab, vtx=st(light0=LIGHT))
+MAT = (0.2, 0.3, 0.4, 1.0,  0.6, 0.5, 0.4, 1.0,  0.9, 0.9, 0.1, 1.0,  32.0)   # amb dif spc shininess
+case_b('state_material_diffuse', '', 'gl_FragColor = gl_FrontMaterial.diffuse;', lambda: list(MAT[4:8]), 1, 'gl_FrontMaterial.diffuse from state mat=', vtx=st(mat=MAT))
+case_b('state_material_shininess', '', 'gl_FragColor = vec4(gl_FrontMaterial.shininess/64.0, gl_FrontMaterial.ambient.xy, 1.0);', lambda: [0.5, 0.2, 0.3, 1], 2, 'gl_FrontMaterial.shininess = 32 and ambient from state mat=', vtx=st(mat=MAT))
+case_b('state_clipplane0', '', 'gl_FragColor = gl_ClipPlane[0]*0.5 + 0.5;', lambda: [0.9, 0.5, 0.25, 0.65], 2, 'gl_ClipPlane[0] = (0.8, 0.0, -0.5, 0.3) from state clip0= (identity modelview): *0.5+0.5', vtx=st(clip0=(0.8, 0.0, -0.5, 0.3)))
+# shader / fixed-function sequences (sequence column; steps run in order, last draw is read back)
+case_b('seq_red', '', 'gl_FragColor = vec4(1.0, 0.0, 0.0, 1.0);', lambda: [1, 0, 0, 1], 1, 'program red alone (building block for sequences)')
+case_b('seq_green', '', 'gl_FragColor = vec4(0.0, 1.0, 0.0, 1.0);', lambda: [0, 1, 0, 1], 1, 'program green (building block)')
+case_b('seq_two_programs', '', 'gl_FragColor = vec4(1.0, 0.0, 0.0, 1.0);', lambda: [0, 1, 0, 1], 1, 'red program draw, then green program draw: read back = green', seq='prog:c_seq_red;draw;prog:c_seq_green;draw')
+case_b('seq_program_then_fixed', '', 'gl_FragColor = vec4(1.0, 0.0, 0.0, 1.0);', lambda: [1, 1, 1, 1], 1, 'program draw, then fixed function (current colour default white, no texture, no lighting): read back = white (assumes harness default colour 1,1,1,1)', seq='prog:c_seq_red;draw;fixed;draw')
+case_b('seq_fixed_then_program', '', 'gl_FragColor = vec4(0.0, 1.0, 0.0, 1.0);', lambda: [0, 1, 0, 1], 1, 'fixed function draw, then program green: read back = green', seq='fixed;draw;prog:c_seq_green;draw')
+case_b('seq_program_rebind', '', 'gl_FragColor = vec4(1.0, 0.0, 0.0, 1.0);', lambda: [1, 0, 0, 1], 1, 'red, green, red again: read back = red (re-binding a used program)', seq='prog:c_seq_red;draw;prog:c_seq_green;draw;prog:c_seq_red;draw')
+case_b('seq_fixed_read_between', '', 'gl_FragColor = vec4(0.0, 1.0, 0.0, 1.0);', lambda: [0, 1, 0, 1], 1, 'program green drawn after a read of the previous fixed draw: read back after the last draw = green', seq='fixed;draw;read;prog:c_seq_green;draw')
+# DXT (the driver compresses on upload: solid 565-exact colours so DXT1/DXT5 encode exactly; field 6 is the internal format)
+for fmt_, nm_, data in (('COMPRESSED_RGB_S3TC_DXT1_EXT', 'dxt1', 'tex_solid_red.txt'), ('COMPRESSED_RGBA_S3TC_DXT5_EXT', 'dxt5', 'tex_solid_grn_a128.txt')):
+    col = (1.0, 0.0, 0.0, 1.0) if nm_ == 'dxt1' else (0.0, 1.0, 0.0, 128/255)
+    for filt in ('NEAREST', 'LINEAR'):
+        case_b('fmt_%s_%s' % (nm_, filt.lower()), 'uniform sampler2D tex;', 'gl_FragColor = texture2D(tex, gl_TexCoord[0].st);', (lambda col=col: list(col)), 2, '%s solid colour texture (%s), %s: exact colours expected (uploaded as RGBA8 data, compressed by the driver)' % (fmt_, data, filt), tex='unit0=2d:%s:%s:CLAMP_TO_EDGE:0:%s' % (data, filt, fmt_))
 for c_ in C:
     if c_['name'] == 'uni_struct': c_['kind'] = 'stock_limitation'; c_['note'] += ' [stock bug #370: stock returns (255,255,255,0); head correct]'
 exec(src[src.index("# ---------- emit ----------"):].replace("'arith2/%s","'arith3/%s").replace("fn = 'b_%s.frag'","fn = 'c_%s.frag'"))
+
+# ---- arith3b extras: depth column, sequence column, extra texture files ----
+def _w(fn, hdr, lines): open(fn, 'w').write('# ' + hdr + '\n' + '\n'.join(lines) + '\n')
+_w('tex_4x4a.txt', '4x4 RGBA8 with varying alpha (format tests)', [' '.join('%d,%d,%d,%d' % p for p in row) for row in TEXA])
+_w('tex_solid_red.txt', '4x4 solid (255,0,0,255): DXT1 exact', [' '.join(['255,0,0,255'] * 4)] * 4)
+_w('tex_solid_grn_a128.txt', '4x4 solid (0,255,0,128): DXT5 exact', [' '.join(['0,255,0,128'] * 4)] * 4)
+L = open('manifest.tsv').read().splitlines()
+out = [L[0] + '\tsequence\texpected_depth']
+for l in L[1:]:
+    nm = l.split('\t')[0].split('/')[-1][2:-5]
+    out.append(l + '\t%s\t%s' % (SEQ.get(nm, '-'), ('%.6f' % DEPTH[nm]) if nm in DEPTH else '-'))
+open('manifest.tsv', 'w').write('\n'.join(out) + '\n')
+print('manifest: %d rows incl. sequence/depth columns' % (len(out) - 1))
