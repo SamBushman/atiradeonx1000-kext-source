@@ -1,0 +1,14 @@
+gld_decodeProgramInterface ghidra_frame off=56 size=8328  other-stack-locals=1  OK
+_DetectConstantLoopsSimple ghidra_frame off=160 size=1144  other-stack-locals=9  OK
+g358/stabs/s012.s:TPPStreamCompiler__newIndirectOperandFromConstant:456 NO ghidra_frame stab (locals: 0)
+arbfpFetchParameterValue ghidra_frame off=56 size=256  other-stack-locals=3  OK
+_glArrayElement_Comp ghidra_frame off=56 size=192  other-stack-locals=4  OK
+gld_emitFormatConvertTokens ghidra_frame off=56 size=120  other-stack-locals=4  OK
+gld_gatherProgramConstants ghidra_frame off=64 size=120  other-stack-locals=8  OK
+___frame_state_for ghidra_frame off=56 size=1480  other-stack-locals=2  OK
+vsdisPrintOutputMapping ghidra_frame off=56 size=560  other-stack-locals=1  OK
+_gleBuildVertexFuncNO ghidra_frame off=56 size=200  other-stack-locals=2  OK
+dxtCompressImage ghidra_frame off=64 size=1528  other-stack-locals=6  OK
+ilAssembleProgram ghidra_frame off=56 size=11424  other-stack-locals=9  OK
+ilRewriteForTextureState ghidra_frame off=56 size=49616  other-stack-locals=17  OK
+__ZN17TPPStreamCompiler30newIndirectOperandFromConstantEP12ParseOperandP5TType ghidra_frame off=64 size=456  other-stack-locals=14  OK

@@ -1,0 +1,7 @@
+OUT part_047.c:2328 ValueKey__foldCompareOfFloatConstants 312 4 120 loopPtr5[0x4d]
+OUT part_047.c:2331 ValueKey__foldCompareOfFloatConstants 316 4 120 loopPtr5[0x4e]
+OUT part_047.c:2334 ValueKey__foldCompareOfFloatConstants 320 4 120 loopPtr5[0x4f]
+OUT part_047.c:2341 ValueKey__foldCompareOfFloatConstants 336 4 120 loopPtr5[0x53]
+TREE ../ev_gld_f358/gld_link functions 3995 checked-accesses 8165 outliers 4 bare-pointer-uses 0
+TREE ../ev_ge_352/gleng_link functions 3377 checked-accesses 4048 outliers 0 bare-pointer-uses 0
+TREE ../ev_all17_glprog/glprog_link functions 1742 checked-accesses 6655 outliers 0 bare-pointer-uses 0

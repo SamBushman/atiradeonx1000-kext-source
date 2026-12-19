@@ -1,0 +1,13 @@
+g358/stabs/s016.s:gld_decodeProgramInterface:8328
+g358/stabs/s019.s:_DetectConstantLoopsSimple:1144
+g358/stabs/s012.s:TPPStreamCompiler__newIndirectOperandFromConstant:456
+g358/stabs/s013.s:arbfpFetchParameterValue:256
+g358/stabs/s033.s:_glArrayElement_Comp:192
+g358/stabs/s016.s:gld_emitFormatConvertTokens:120
+g358/stabs/s004.s:gld_gatherProgramConstants:120
+g358/stabs/s026.s:___frame_state_for:1480
+g358/stabs/s018.s:vsdisPrintOutputMapping:560
+g358/stabs/s002.s:_gleBuildVertexFuncNO:200
+g358/stabs/s003.s:dxtCompressImage:1528
+g358/stabs/s018.s:ilAssembleProgram:11424
+g358/stabs/s018.s:ilRewriteForTextureState:49616
