@@ -1,0 +1,54 @@
+## head358 cf1_const_array.frag
+selftest clear read 8040bfff glerror 0000
+render fnv d8afedc5 min 26 51 77 255 max 26 51 77 255 center 1a334dff glerror 0000
+## head358 cf2_const_struct.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 4ed3c5c5 min 128 64 191 255 max 128 64 191 255 center 8040bfff glerror 0000
+## head358 cf3_const_vec_mat.frag
+selftest clear read 8040bfff glerror 0000
+render fnv bb1825c5 min 255 128 0 255 max 255 128 0 255 center ff8000ff glerror 0000
+## head358 cf4_const_int_to_float.frag
+selftest clear read 8040bfff glerror 0000
+skip compile-error
+## head358 cf5_110_must_fail.frag
+selftest clear read 8040bfff glerror 0000
+skip compile-error
+## head358 cf6_const_ivec_to_vec.frag
+selftest clear read 8040bfff glerror 0000
+skip compile-error
+## head358 cf7_bool_to_float_must_fail.frag
+selftest clear read 8040bfff glerror 0000
+skip compile-error
+## head358 cf8_ternary_runtime.frag
+selftest clear read 8040bfff glerror 0000
+skip compile-error
+## head358 cf9_ternary_vec_vs_scalar_must_fail.frag
+selftest clear read 8040bfff glerror 0000
+skip compile-error
+## headt13 cf1_const_array.frag
+selftest clear read 8040bfff glerror 0000
+render fnv d8afedc5 min 26 51 77 255 max 26 51 77 255 center 1a334dff glerror 0000
+## headt13 cf2_const_struct.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 4ed3c5c5 min 128 64 191 255 max 128 64 191 255 center 8040bfff glerror 0000
+## headt13 cf3_const_vec_mat.frag
+selftest clear read 8040bfff glerror 0000
+render fnv bb1825c5 min 255 128 0 255 max 255 128 0 255 center ff8000ff glerror 0000
+## headt13 cf4_const_int_to_float.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 25863dc5 min 64 128 128 255 max 64 128 128 255 center 408080ff glerror 0000
+## headt13 cf5_110_must_fail.frag
+selftest clear read 8040bfff glerror 0000
+skip compile-error
+## headt13 cf6_const_ivec_to_vec.frag
+selftest clear read 8040bfff glerror 0000
+render fnv dfc63dc5 min 64 128 0 255 max 64 128 0 255 center 408000ff glerror 0000
+## headt13 cf7_bool_to_float_must_fail.frag
+selftest clear read 8040bfff glerror 0000
+skip compile-error
+## headt13 cf8_ternary_runtime.frag
+selftest clear read 8040bfff glerror 0000
+render fnv 8c263dc5 min 64 64 64 255 max 64 64 64 255 center 404040ff glerror 0000
+## headt13 cf9_ternary_vec_vs_scalar_must_fail.frag
+selftest clear read 8040bfff glerror 0000
+skip compile-error

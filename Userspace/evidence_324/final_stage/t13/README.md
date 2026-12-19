@@ -1,3 +1,8 @@
 # t13_ternary_mixed + 026_init_const_type_mismatch_v120 (GLSL 1.20 implicit int->float)
 Fix: branch t13-ternary-head (base 81e1eebe = head355b glprog) commit 5d71681c. Image: G5 ~/rung3/us_5d71681c/glprog/libGLProgrammability.dylib md5 f711d8823e5db82e793c3c9ed48da5ed; set ~/rung3/swap_head/headt13 = head358 + this glprog.
 Window swapwin11.sh (userspace only, gl2 restored, md5 verified): spec_headt13.txt vs spec_head355b.txt differ ONLY in the two rows: t13 now renders 128,0,0,255 (x=1.0*0.5), 026_v120 renders white (k=1.0); exec corpus (172 files, incl. the 1.10 026 variant that must still fail) identical to exec_head358.txt (same single pre-existing CRASH rc=127).
+
+## Added checks (coordinator, Dec 19)
+- changed_names.txt: image_function_diff head355b->t13 = 2 code functions (yyparse, executeInitializer) + 4 data-displacement-only (_CPPpragma, _eval, yy_get_next_buffer, addConstMatrixNode).
+- 1.10/exec corpus: exec_headt13.txt vs exec_head355b.txt: 172 files, one differing line = 108_bi_common (the #358 fix, now renders; identical to head358). All other results identical, incl. the 1.10 026 variant (still compile-error).
+- const folding (swapwin12.sh, cf_results.txt, head358 vs headt13): cf1 const float array, cf2 const struct, cf3 const vec/mat: identical fnv on both (26,51,77 / 128,64,191 / 255,128,0, correct). New under t13 only: cf4 (const float k=1, array of k, const float g=intconst) renders 64,128,128; cf6 (const vec2 fv=ivec2) 64,128,0; cf8 runtime ?: with int/float and vec2 branches 64,64,64. Still failing (must): cf5 (#version 110), cf7 (const float=bool), cf9 (?: vec3 vs scalar int).
