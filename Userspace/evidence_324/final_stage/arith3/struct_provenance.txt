@@ -1,0 +1,57 @@
+== stock
+## c_uni_struct
+selftest clear read 8040bfff glerror 0000
+active uniforms 0
+render fnv 20fce792 min 0 0 0 0 max 255 255 255 0 center ffffff00 glerror 0000
+== mixA
+## c_uni_struct
+selftest clear read 8040bfff glerror 0000
+active uniforms 2
+au 0 s.a type 1406 size 1 loc 0
+au 1 s.b type 8b51 size 1 loc 1
+render fnv 910b7dc5 min 64 128 191 128 max 64 128 191 128 center 4080bf80 glerror 0000
+== mixB
+## c_uni_struct
+selftest clear read 8040bfff glerror 0000
+active uniforms 0
+render fnv bdcfc108 min 0 0 0 0 max 255 255 255 0 center ffffff00 glerror 0000
+== mixC
+## c_uni_struct
+selftest clear read 8040bfff glerror 0000
+active uniforms 0
+render fnv a0784f80 min 0 0 0 0 max 255 255 255 0 center ffffff00 glerror 0000
+== mixD
+## c_uni_struct
+selftest clear read 8040bfff glerror 0000
+active uniforms 2
+au 0 s.a type 1406 size 1 loc 0
+au 1 s.b type 8b51 size 1 loc 1
+render fnv 910b7dc5 min 64 128 191 128 max 64 128 191 128 center 4080bf80 glerror 0000
+== head355b
+## c_uni_struct
+selftest clear read 8040bfff glerror 0000
+active uniforms 2
+au 0 s.a type 1406 size 1 loc 0
+au 1 s.b type 8b51 size 1 loc 1
+render fnv 910b7dc5 min 64 128 191 128 max 64 128 191 128 center 4080bf80 glerror 0000
+== head358
+## c_uni_struct
+selftest clear read 8040bfff glerror 0000
+active uniforms 2
+au 0 s.a type 1406 size 1 loc 0
+au 1 s.b type 8b51 size 1 loc 1
+render fnv 910b7dc5 min 64 128 191 128 max 64 128 191 128 center 4080bf80 glerror 0000
+== headt13
+## c_uni_struct
+selftest clear read 8040bfff glerror 0000
+active uniforms 2
+au 0 s.a type 1406 size 1 loc 0
+au 1 s.b type 8b51 size 1 loc 1
+render fnv 910b7dc5 min 64 128 191 128 max 64 128 191 128 center 4080bf80 glerror 0000
+== headf360
+## c_uni_struct
+selftest clear read 8040bfff glerror 0000
+active uniforms 2
+au 0 s.a type 1406 size 1 loc 0
+au 1 s.b type 8b51 size 1 loc 1
+render fnv 910b7dc5 min 64 128 191 128 max 64 128 191 128 center 4080bf80 glerror 0000
