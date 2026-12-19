@@ -1,0 +1,3 @@
+# H f_request_list specs (fork F, Dec 18), head354 cov8
+* _InitCPP (fr_initcpp.spec, fr_initcpp_b.spec): the global atom table (PTR__atable slot a7b7c0ac) built as _InitAtomTable leaves it (pool, 0x400 zeroed buckets, atom arrays +0x28/+0x2c, count 0 / capacity 0x400) and the _cpp global (slot a7b7c0a4) -> struct with a name string at +4 ("main"; variant b: "m" + a non-ASCII byte -> the __maskrune branch 97b8633c). Emulator (SC_BINDCTYPE=1: models the dyld-bound ctype slot a7b7c0a8): returns normally, a covers 9/10 leaders, b covers 10/10 (all 10). Real-run unverified; data cells: SRD_a7b7c0ac/ec138, SRD_a7b7c0a4/ec130 (head354 symbols PTR__atable_/PTR__cpp_).
+* Rows: f_requests_cmds_head354.tsv (rz and ctx).

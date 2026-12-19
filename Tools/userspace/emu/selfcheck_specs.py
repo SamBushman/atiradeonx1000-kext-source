@@ -83,6 +83,13 @@ def run(spec, cmd, img, entry, target, datafile):
                 if len(q) == 3: dm[q[0]] = int(q[1], 16)
         for nme, v in gsets:
             if nme in dm: w32(dm[nme], (build(v[1]) + v[2]) if isinstance(v, tuple) else v)
+    if os.environ.get('SC_BINDCTYPE'):      # emulator only: the dyld-bound external ctype/rune table slot (a7b7c0a8) -> a table whose isalpha/isalnum flags (0x500 at +0x34+4c) are set for letters, digits, '_'
+        try:
+            tb_ = 0x3ff00000; uc.mem_map(tb_, 0x2000)
+            for c_ in range(128):
+                if chr(c_).isalnum() or chr(c_) == '_': uc.mem_write(tb_ + 0x34 + 4 * c_, (0x500).to_bytes(4, 'big'))
+            w32(0xa7b7c0a8, tb_)
+        except Exception as e_: sys.stderr.write('BINDCTYPE %s\n' % e_)
     stubout = {}
     stub = {}                                                   # entry address -> schedule [(n,val)]
     m = re.search(r'FNFUZZ_STUBFN=(\S+)', cmd)
