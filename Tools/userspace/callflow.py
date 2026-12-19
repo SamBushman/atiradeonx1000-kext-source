@@ -1100,6 +1100,7 @@ def pair_function(Sa, Ha, Sst=None, Hst=None):
     return verdict, det
 
 # --------------------------------------------------------------------------------------------- driver
+TRUEEXT_LOG = []
 def main():
     a = sys.argv[1:]
     head_override = a[a.index('--head-glprog') + 1] if '--head-glprog' in a else None
@@ -1108,6 +1109,15 @@ def main():
     outp = a[a.index('--out') + 1] if '--out' in a else None
     verbose = '--verbose' in a
     allrows = '--all' in a
+    TRUEEXT = {}                      # --true-extent extent_all.tsv: TRUNCATED/OVERLAP rows are analysed over the code actually reachable from the entry (branches + jump-table arms), not the ledger size
+    if '--true-extent' in a:
+        sys.path.insert(0, os.path.expanduser('~/g5logs/proof_ledger/wt/Tools/userspace'))
+        import proof_cov
+        for l_ in open(a[a.index('--true-extent') + 1]):
+            q_ = l_.rstrip('\n').split('\t')
+            if len(q_) >= 6 and not q_[0].startswith('#') and q_[5] in ('TRUNCATED', 'OVERLAP'):
+                try: TRUEEXT[(q_[0], int(q_[1], 16))] = (q_[5], int(q_[3]), int(q_[4]))
+                except ValueError: pass
     pairmap = {}
     if '--pairmap' in a:
         for l_ in open(a[a.index('--pairmap') + 1]):
@@ -1167,9 +1177,18 @@ def main():
             if ha is None:
                 tally[(corp, 'UNPAIRED')] += 1; out.append((corp, name, 'UNPAIRED', '', '', '', '', r[5])); continue
             try:
-                AS_ = Analyzer(S, sres); Sa = AS_.run(sa, sa + size)
-                hend = H.fn_extent(ha, size * 3);
-                AH_ = Analyzer(H, hres); Ha = AH_.run(ha, min(hend, ha + max(size * 6, 0x200)))
+                tsize = size
+                if (corp, sa) in TRUEEXT:
+                    cls_, lsz_, gap_ = TRUEEXT[(corp, sa)]; win_ = max(lsz_, gap_) // 4 * 4
+                    raw_ = S.read(sa, win_)
+                    if raw_:
+                        words_ = list(struct.unpack('>%dI' % (len(raw_) // 4), raw_[:len(raw_) // 4 * 4]))
+                        seen_ = proof_cov.cfg(words_, sa, want_seen=True)[2]
+                        if seen_: tsize = max(seen_) + 4 - sa if cls_ == 'OVERLAP' else max(size, max(seen_) + 4 - sa)
+                        if tsize != size: TRUEEXT_LOG.append((corp, name, cls_, size, tsize))
+                AS_ = Analyzer(S, sres); Sa = AS_.run(sa, sa + tsize)
+                hend = H.fn_extent(ha, tsize * 3);
+                AH_ = Analyzer(H, hres); Ha = AH_.run(ha, min(hend, ha + max(tsize * 6, 0x200)))
             except Exception as e:
                 tally[(corp, 'ERROR')] += 1; out.append((corp, name, 'ERROR', repr(e)[:80], '', '', '', r[5])); continue
             # canonical callee names: map aliases both ways
@@ -1194,6 +1213,7 @@ def main():
     if outp:
         open(outp, 'w').write(txt)
         open(outp.replace('callflow_', 'leaf_absorbed_'), 'w').write('corpus\trow\tverdict\tcallee\tstores_matched\tsubcalls_matched\n' + ''.join('\t'.join(map(str, x)) + '\n' for x in LEAFLOG))
+    if outp and TRUEEXT_LOG: open(outp.replace('callflow_', 'trueextent_'), 'w').write('corpus\trow\tclass\tledger_size\ttrue_size\n' + ''.join('\t'.join(map(str, x)) + '\n' for x in TRUEEXT_LOG))
     for k, v in sorted(tally.items()): print('%-22s %-18s %d' % (k[0], k[1], v))
     if one:
         for x in out: print('\t'.join(map(str, x)))
