@@ -1,0 +1,3 @@
+# fragmentInstructionToIL (GLDriver stock 0x46e90, head f358 0x4ab60) — fork F, Dec 19
+True extent 0x46e90..0x48da0 (7952 B), 330 callsplit leaders (LEADERS_true_extent.tsv col 5). SELECTED.txt = greedy covering set of specs (fr_fi_*.spec), emulator-PREDICTED union 279/330; UNHIT_emulator.txt = leaders no candidate reached. Emulator results are predictions only; real-run coverage is the claim.
+Spec: arg0 = translator (0x38 B, fpilCreateTranslator layout; token buffer +0x28 pre-sized FITOK 0x200 B, cap +0x30) with program record array (count +0x50, offset +0x54 in 8-B units). Observable: add `gwatchp` on the translator token buffer/count/status (+0x28/+0x2c/+0x24). gen_fi.py rand SEED N DIR regenerates candidates.
