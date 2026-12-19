@@ -1,0 +1,20 @@
+renderer ATI Radeon X1900 OpenGL Engine
+list 0 compile err=0000
+list 0 replay px=4c5071c5 err=0000
+list 0 replay2 px=4c5071c5 err=0000
+list 1 compile err=0000
+list 1 replay px=9200a221 err=0000
+list 1 replay2 px=9200a221 err=0000
+list 2 compile err=0000
+list 2 replay px=df576f81 err=0000
+list 2 replay2 px=df576f81 err=0000
+list 3 compile err=0000
+list 3 replay px=df576f81 err=0000
+list 3 replay2 px=df576f81 err=0000
+list 4 compile err=0000
+list 4 replay px=b4c180f1 err=0000
+list 4 replay2 px=0031328d err=0000
+list 5 compile err=0000
+list 5 replay px=3fe16311 err=0000
+list 5 replay2 px=3fe16311 err=0000
+done
