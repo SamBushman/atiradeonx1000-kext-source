@@ -1,1 +1,4 @@
+p1a	_glBegin_ListExec	5	4	1
+p1a	_glClearIndex_Exec	5	4	1
+p1a	_glPolygonOffset_Exec	4	3	1
 p1c	_glTexEnvfv_Exec	182	4	178
