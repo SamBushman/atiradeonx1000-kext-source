@@ -1,0 +1,4 @@
+/Library/ATIRadeonX1000-Rebuilt/stock/ga_ATIRadeonX1000GA:
+Mach header
+      magic cputype cpusubtype   filetype ncmds sizeofcmds      flags
+   MH_MAGIC     PPC        ALL     BUNDLE    10       1364   NOUNDEFS DYLDLINK TWOLEVEL

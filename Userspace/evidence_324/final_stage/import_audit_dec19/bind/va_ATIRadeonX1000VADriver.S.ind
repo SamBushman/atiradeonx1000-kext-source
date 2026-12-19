@@ -1,0 +1,85 @@
+/Library/ATIRadeonX1000-Rebuilt/stock/va_ATIRadeonX1000VADriver:
+Indirect symbols for (__TEXT,__picsymbol_stub) 0 entries
+address    index name
+Indirect symbols for (__TEXT,__picsymbolstub1) 22 entries
+address    index name
+0x0000d020    14 _dlopen
+0x0000d040    22 _malloc
+0x0000d060    10 __keymgr_get_and_lock_processwide_ptr
+0x0000d080    16 _free
+0x0000d0a0    11 __keymgr_set_and_unlock_processwide_ptr
+0x0000d0c0    15 _dlsym
+0x0000d0e0    12 _calloc
+0x0000d100    27 _strcmp
+0x0000d120    28 _strlcpy
+0x0000d140    17 _io_connect_method_scalarI_scalarO
+0x0000d160    19 _io_connect_method_scalarI_structureO
+0x0000d180     5 _IOConnectMapMemory
+0x0000d1a0    24 _memset
+0x0000d1c0     7 _IOServiceOpen
+0x0000d1e0     4 _CGDisplayIDToOpenGLDisplayMask
+0x0000d200     6 _IOServiceClose
+0x0000d220    18 _io_connect_method_scalarI_structureI
+0x0000d240    25 _puts
+0x0000d260    23 _memcpy
+0x0000d280    20 _io_connect_method_structureI_structureO
+0x0000d2a0    13 _cos
+0x0000d2c0    26 _sin
+Indirect symbols for (__DATA,__la_symbol_ptr) 22 entries
+address    index name
+0x0000f0cc    14 _dlopen
+0x0000f0d0    22 _malloc
+0x0000f0d4    10 __keymgr_get_and_lock_processwide_ptr
+0x0000f0d8    16 _free
+0x0000f0dc    11 __keymgr_set_and_unlock_processwide_ptr
+0x0000f0e0    15 _dlsym
+0x0000f0e4    12 _calloc
+0x0000f0e8    27 _strcmp
+0x0000f0ec    28 _strlcpy
+0x0000f0f0    17 _io_connect_method_scalarI_scalarO
+0x0000f0f4    19 _io_connect_method_scalarI_structureO
+0x0000f0f8     5 _IOConnectMapMemory
+0x0000f0fc    24 _memset
+0x0000f100     7 _IOServiceOpen
+0x0000f104     4 _CGDisplayIDToOpenGLDisplayMask
+0x0000f108     6 _IOServiceClose
+0x0000f10c    18 _io_connect_method_scalarI_structureI
+0x0000f110    25 _puts
+0x0000f114    23 _memcpy
+0x0000f118    20 _io_connect_method_structureI_structureO
+0x0000f11c    13 _cos
+0x0000f120    26 _sin
+Indirect symbols for (__DATA,__nl_symbol_ptr) 32 entries
+address    index name
+0x0000f124     8 ___keymgr_global
+0x0000f128 LOCAL
+0x0000f12c LOCAL
+0x0000f130 LOCAL
+0x0000f134 LOCAL
+0x0000f138 LOCAL
+0x0000f13c LOCAL
+0x0000f140 LOCAL
+0x0000f144 LOCAL
+0x0000f148 LOCAL
+0x0000f14c LOCAL
+0x0000f150 LOCAL
+0x0000f154 LOCAL
+0x0000f158 LOCAL
+0x0000f15c LOCAL
+0x0000f160 LOCAL
+0x0000f164 LOCAL
+0x0000f168 LOCAL
+0x0000f16c LOCAL
+0x0000f170 LOCAL
+0x0000f174 LOCAL
+0x0000f178 LOCAL
+0x0000f17c LOCAL
+0x0000f180 LOCAL
+0x0000f184 LOCAL
+0x0000f188 LOCAL
+0x0000f18c LOCAL
+0x0000f190 LOCAL
+0x0000f194 LOCAL
+0x0000f198 LOCAL
+0x0000f19c     9 __cpu_capabilities
+0x0000f1a0    21 _mach_task_self_

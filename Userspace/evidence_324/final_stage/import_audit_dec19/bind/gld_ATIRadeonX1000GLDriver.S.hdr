@@ -1,0 +1,4 @@
+/Library/ATIRadeonX1000-Rebuilt/stock/gld_ATIRadeonX1000GLDriver:
+Mach header
+      magic cputype cpusubtype   filetype ncmds sizeofcmds      flags
+   MH_MAGIC     PPC        ALL     BUNDLE    12       2268   NOUNDEFS DYLDLINK TWOLEVEL BINDS_TO_WEAK

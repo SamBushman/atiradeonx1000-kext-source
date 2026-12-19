@@ -1,0 +1,16 @@
+/Library/ATIRadeonX1000-Rebuilt/stock/libGL.dylib:
+Indirect symbols for (__TEXT,__picsymbol_stub) 0 entries
+address    index name
+Indirect symbols for (__TEXT,__picsymbolstub1) 2 entries
+address    index name
+0x92f45f60   903 _pthread_getspecific
+0x92f45f80   904 _pthread_setspecific
+Indirect symbols for (__DATA,__nl_symbol_ptr) 3 entries
+address    index name
+0xa2f27018 LOCAL
+0xa2f2701c   899 _gll_pkey
+0xa2f27020   898 _gll_cc
+Indirect symbols for (__DATA,__la_symbol_ptr) 2 entries
+address    index name
+0xa2f27024   903 _pthread_getspecific
+0xa2f27028   904 _pthread_setspecific

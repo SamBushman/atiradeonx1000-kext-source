@@ -1,0 +1,106 @@
+000022d0 (__TEXT,__text) external _ATIRadeonX1000GAFactory
+         (undefined [lazy bound]) external _CFEqual (from CoreFoundation)
+         (undefined [lazy bound]) external _CFPlugInAddInstanceForFactory (from CoreFoundation)
+         (undefined [lazy bound]) external _CFPlugInRemoveInstanceForFactory (from CoreFoundation)
+         (undefined [lazy bound]) external _CFRelease (from CoreFoundation)
+         (undefined [lazy bound]) external _CFRetain (from CoreFoundation)
+         (undefined [lazy bound]) external _CFUUIDCreateFromUUIDBytes (from CoreFoundation)
+         (undefined [lazy bound]) external _CFUUIDGetConstantUUIDWithBytes (from CoreFoundation)
+         (undefined [lazy bound]) external _IOAccelFindAccelerator (from IOKit)
+         (undefined [lazy bound]) external _IOConnectMapMemory (from IOKit)
+         (undefined [lazy bound]) external _IOObjectConformsTo (from IOKit)
+         (undefined [lazy bound]) external _IOObjectGetClass (from IOKit)
+         (undefined [lazy bound]) external _IOObjectRelease (from IOKit)
+         (undefined [lazy bound]) external _IOServiceClose (from IOKit)
+         (undefined [lazy bound]) external _IOServiceOpen (from IOKit)
+         (undefined [lazy bound]) external _NSAddressOfSymbol (from libSystem)
+         (undefined [lazy bound]) external _NSIsSymbolNameDefinedWithHint (from libSystem)
+         (undefined [lazy bound]) external _NSLookupAndBindSymbolWithHint (from libSystem)
+00001b80 (__TEXT,__text) non-external __AddRef
+00002750 (__TEXT,__text) non-external __AllocateSurface
+00001ba0 (__TEXT,__text) non-external __DecodePixelFormat
+00003d30 (__TEXT,__text) non-external __Flush
+00003f30 (__TEXT,__text) non-external __FreeSurface
+00002200 (__TEXT,__text) non-external __GetBeamPosition
+000020e0 (__TEXT,__text) non-external __GetBlitter
+00002030 (__TEXT,__text) non-external __GetCapabilities
+00001760 (__TEXT,__text) external __LockSurface
+00001950 (__TEXT,__text) external __Probe
+00001a20 (__TEXT,__text) non-external __QueryInterface
+00002420 (__TEXT,__text) non-external __Release
+00002490 (__TEXT,__text) non-external __Reset
+00001750 (__TEXT,__text) external __SetDestination
+00001690 (__TEXT,__text) external __SetSurface
+00002610 (__TEXT,__text) non-external __Start
+00004500 (__TEXT,__text) non-external __Stop
+000018c0 (__TEXT,__text) external __SwapSurface
+000021f0 (__TEXT,__text) non-external __Synchronize
+00001820 (__TEXT,__text) external __UnlockSurface
+00003ea0 (__TEXT,__text) non-external __WaitComplete
+00002270 (__TEXT,__text) non-external __WaitSurface
+00001588 (__TEXT,__text) non-external (was a private external) ___cxa_atexit
+00000000 (__TEXT,__text) non-external (was a private external) ___dso_handle
+         (undefined) external ___keymgr_global (from libSystem)
+0000c9ec (__TEXT,__text) non-external (was a private external) ___stub_getrealaddr
+00000630 (__TEXT,__text) non-external (was a private external) __dyld_func_lookup
+         (undefined [lazy bound]) external __keymgr_get_and_lock_processwide_ptr (from libSystem)
+         (undefined [lazy bound]) external __keymgr_set_and_unlock_processwide_ptr (from libSystem)
+00000000 (__TEXT,__text) non-external (was a private external) __mh_bundle_header
+00000ce4 (__TEXT,__text) non-external _add_routine
+00001608 (__TEXT,__text) non-external (was a private external) _atexit
+00001268 (__TEXT,__text) non-external _atexit_common
+0000e004 (__DATA,__data) external _ati_format_info_table
+         (undefined [lazy bound]) external _bcopy (from libSystem)
+         (undefined [lazy bound]) external _calloc (from libSystem)
+000006f0 (__TEXT,__text) non-external _check_cxa_atexit
+00004290 (__TEXT,__text) non-external _createOffscreenBuffer
+00004020 (__TEXT,__text) non-external _createTextureBuffer
+00000678 (__TEXT,__text) non-external _cxa_atexit_check_1
+00000650 (__TEXT,__text) non-external _cxa_atexit_check_2
+00000fb4 (__TEXT,__text) non-external _cxa_atexit_wrapper
+         (undefined [lazy bound]) external _dlopen (from libSystem)
+         (undefined [lazy bound]) external _dlsym (from libSystem)
+00001d90 (__TEXT,__text) non-external _fillTextureWithPattern
+000007bc (__TEXT,__text) non-external _find_atexit_10_3
+         (undefined [lazy bound]) external _free (from libSystem)
+0000e784 (__DATA,__bss) non-external _funcptr
+000009f4 (__TEXT,__text) non-external _get_globals
+         (undefined [lazy bound]) external _io_connect_method_scalarI_scalarO (from IOKit)
+         (undefined [lazy bound]) external _io_connect_method_scalarI_structureI (from IOKit)
+         (undefined [lazy bound]) external _io_connect_method_scalarI_structureO (from IOKit)
+         (undefined [lazy bound]) external _io_connect_method_structureI_structureO (from IOKit)
+         (undefined) external _kCFBooleanTrue (from CoreFoundation)
+         (undefined) external _mach_task_self_ (from libSystem)
+         (undefined [lazy bound]) external _malloc (from libSystem)
+         (undefined [lazy bound]) external _memcpy (from libSystem)
+0000e6bc (__DATA,__bss) non-external _offscreenBuffer
+0000e6b8 (__DATA,__bss) non-external _offscreenBufferBytes
+0000e6b0 (__DATA,__bss) non-external _offscreenBufferHeight
+0000e6ac (__DATA,__bss) non-external _offscreenBufferSize
+0000e6b4 (__DATA,__bss) non-external _offscreenBufferWidth
+0000114c (__TEXT,__text) non-external _our_atexit
+0000c89c (__TEXT,__text) non-external (was a private external) _printf$LDBLStub
+00002d10 (__TEXT,__text) non-external _radeon3DCopySetup
+00003540 (__TEXT,__text) non-external _radeon3DFillSetup
+00004600 (__TEXT,__text) non-external _radeonCopy
+000055a0 (__TEXT,__text) non-external _radeonCopyRegion
+00008260 (__TEXT,__text) non-external _radeonFill
+0000e544 (__DATA,__data) non-external _radeonGAInterface
+0000a5a0 (__TEXT,__text) non-external _radeonHighlight
+0000ba90 (__TEXT,__text) non-external _radeonSolidScanlines
+00000e30 (__TEXT,__text) non-external _run_routines
+         (undefined [lazy bound]) external _strcmp (from libSystem)
+         (undefined [lazy bound]) external _strcpy (from libSystem)
+         (undefined [lazy bound]) external _strlen (from libSystem)
+0000e720 (__DATA,__bss) non-external _textureBuffer
+0000e6a8 (__DATA,__bss) non-external _textureBufferBytes
+0000e6a0 (__DATA,__bss) non-external _textureBufferHeight
+0000e69c (__DATA,__bss) non-external _textureBufferSize
+0000e6a4 (__DATA,__bss) non-external _textureBufferWidth
+00001960 (__TEXT,__text) external _window_mode_to_ati_format
+0000e000 (__DATA,__data) non-external dyld__mh_bundle_header
+0000e604 (__DATA,__dyld) non-external dyld_func_lookup_pointer
+0000e600 (__DATA,__dyld) non-external dyld_lazy_symbol_binding_entry_point
+00000600 (__TEXT,__text) non-external (was a private external) dyld_stub_binding_helper
+0000c998 (__TEXT,__text) non-external (was a private external) restFP
+0000c948 (__TEXT,__text) non-external (was a private external) saveFP

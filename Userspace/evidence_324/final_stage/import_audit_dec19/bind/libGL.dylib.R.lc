@@ -1,0 +1,21 @@
+  segname __TEXT
+  sectname __text
+   segname __TEXT
+  sectname __picsymbolstub1
+   segname __TEXT
+  sectname __cstring
+   segname __TEXT
+  segname __DATA
+  sectname __dyld
+   segname __DATA
+  sectname __nl_symbol_ptr
+   segname __DATA
+  sectname __la_symbol_ptr
+   segname __DATA
+  sectname __data
+   segname __DATA
+  segname __LINKEDIT
+          cmd LC_ID_DYLIB
+         name /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGL.dylib (offset 24)
+          cmd LC_LOAD_DYLIB
+         name /usr/lib/libSystem.B.dylib (offset 24)

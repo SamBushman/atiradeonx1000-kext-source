@@ -1,0 +1,4 @@
+/Library/ATIRadeonX1000-Rebuilt/stock/va_ATIRadeonX1000VADriver:
+Mach header
+      magic cputype cpusubtype   filetype ncmds sizeofcmds      flags
+   MH_MAGIC     PPC        ALL     BUNDLE    11       1612   NOUNDEFS DYLDLINK TWOLEVEL

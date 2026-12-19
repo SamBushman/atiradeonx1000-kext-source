@@ -1,0 +1,88 @@
+/Users/bushmas/rung3/swap_head/head354/ga_ATIRadeonX1000GA:
+Indirect symbols for (__TEXT,__picsymbolstub1) 24 entries
+address    index name
+0x0001cc80   105 _free
+0x0001cca0    90 _CFUUIDGetConstantUUIDWithBytes
+0x0001ccc0    97 _IOServiceOpen
+0x0001cce0    95 _IOObjectRelease
+0x0001cd00   106 _io_connect_method_scalarI_scalarO
+0x0001cd20   113 _memcpy
+0x0001cd40    88 _CFRetain
+0x0001cd60    89 _CFUUIDCreateFromUUIDBytes
+0x0001cd80    91 _IOAccelFindAccelerator
+0x0001cda0   102 _calloc
+0x0001cdc0    85 _CFPlugInAddInstanceForFactory
+0x0001cde0   109 _io_connect_method_structureI_structureO
+0x0001ce00    93 _IOObjectConformsTo
+0x0001ce20    86 _CFPlugInRemoveInstanceForFactory
+0x0001ce40    94 _IOObjectGetClass
+0x0001ce60    92 _IOConnectMapMemory
+0x0001ce80    96 _IOServiceClose
+0x0001cea0   108 _io_connect_method_scalarI_structureO
+0x0001cec0   107 _io_connect_method_scalarI_structureI
+0x0001cee0    84 _CFEqual
+0x0001cf00   114 _printf
+0x0001cf20    87 _CFRelease
+0x0001cf40   112 _malloc
+0x0001cf60   101 _bcopy
+Indirect symbols for (__DATA,__la_symbol_ptr) 24 entries
+address    index name
+0x0001d634   105 _free
+0x0001d638    90 _CFUUIDGetConstantUUIDWithBytes
+0x0001d63c    97 _IOServiceOpen
+0x0001d640    95 _IOObjectRelease
+0x0001d644   106 _io_connect_method_scalarI_scalarO
+0x0001d648   113 _memcpy
+0x0001d64c    88 _CFRetain
+0x0001d650    89 _CFUUIDCreateFromUUIDBytes
+0x0001d654    91 _IOAccelFindAccelerator
+0x0001d658   102 _calloc
+0x0001d65c    85 _CFPlugInAddInstanceForFactory
+0x0001d660   109 _io_connect_method_structureI_structureO
+0x0001d664    93 _IOObjectConformsTo
+0x0001d668    86 _CFPlugInRemoveInstanceForFactory
+0x0001d66c    94 _IOObjectGetClass
+0x0001d670    92 _IOConnectMapMemory
+0x0001d674    96 _IOServiceClose
+0x0001d678   108 _io_connect_method_scalarI_structureO
+0x0001d67c   107 _io_connect_method_scalarI_structureI
+0x0001d680    84 _CFEqual
+0x0001d684   114 _printf
+0x0001d688    87 _CFRelease
+0x0001d68c   112 _malloc
+0x0001d690   101 _bcopy
+Indirect symbols for (__DATA,__nl_symbol_ptr) 33 entries
+address    index name
+0x0001d694 LOCAL
+0x0001d698 LOCAL
+0x0001d69c LOCAL
+0x0001d6a0 LOCAL
+0x0001d6a4 LOCAL
+0x0001d6a8 LOCAL
+0x0001d6ac LOCAL
+0x0001d6b0 LOCAL
+0x0001d6b4 LOCAL
+0x0001d6b8 LOCAL
+0x0001d6bc LOCAL
+0x0001d6c0 LOCAL
+0x0001d6c4 LOCAL
+0x0001d6c8 LOCAL
+0x0001d6cc LOCAL
+0x0001d6d0 LOCAL
+0x0001d6d4 LOCAL
+0x0001d6d8 LOCAL
+0x0001d6dc LOCAL
+0x0001d6e0 LOCAL
+0x0001d6e4 LOCAL
+0x0001d6e8 LOCAL
+0x0001d6ec LOCAL
+0x0001d6f0 LOCAL
+0x0001d6f4 LOCAL
+0x0001d6f8 LOCAL
+0x0001d6fc LOCAL
+0x0001d700 LOCAL
+0x0001d704 LOCAL
+0x0001d708 LOCAL
+0x0001d70c LOCAL
+0x0001d710 LOCAL
+0x0001d714 LOCAL

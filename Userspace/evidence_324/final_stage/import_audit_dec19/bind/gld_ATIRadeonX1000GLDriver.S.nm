@@ -1,0 +1,160 @@
+         (undefined [lazy bound]) external _CFDictionaryCreate (from CoreFoundation)
+         (undefined [lazy bound]) external _CFDictionaryGetValue (from CoreFoundation)
+         (undefined [lazy bound]) external _CFNotificationCenterAddObserver (from CoreFoundation)
+         (undefined [lazy bound]) external _CFNotificationCenterGetDistributedCenter (from CoreFoundation)
+         (undefined [lazy bound]) external _CFNotificationCenterPostNotification (from CoreFoundation)
+         (undefined [lazy bound]) external _CFNotificationCenterRemoveObserver (from CoreFoundation)
+         (undefined [lazy bound]) external _CFNumberCreate (from CoreFoundation)
+         (undefined [lazy bound]) external _CFNumberGetValue (from CoreFoundation)
+         (undefined [lazy bound]) external _CFRelease (from CoreFoundation)
+         (undefined [lazy bound]) external _CFStringCreateWithCString (from CoreFoundation)
+         (undefined [lazy bound]) external _IOConnectAddClient (from IOKit)
+         (undefined [lazy bound]) external _IOConnectMapMemory (from IOKit)
+         (undefined [lazy bound]) external _IOServiceClose (from IOKit)
+         (undefined [lazy bound]) external _IOServiceOpen (from IOKit)
+         (undefined [lazy bound]) external _NSAddressOfSymbol (from libSystem)
+         (undefined [lazy bound]) external _NSIsSymbolNameDefinedWithHint (from libSystem)
+         (undefined [lazy bound]) external _NSLookupAndBindSymbolWithHint (from libSystem)
+         (undefined [lazy bound]) external __Unwind_Resume (from libgcc)
+         (undefined) external __ZTVN10__cxxabiv117__class_type_infoE (from libstdc++)
+         (undefined) external __ZTVN10__cxxabiv120__si_class_type_infoE (from libstdc++)
+         (undefined [lazy bound]) weak external __ZdlPv (from libstdc++)
+         (undefined [lazy bound]) external ___cxa_guard_acquire (from libstdc++)
+         (undefined [lazy bound]) external ___cxa_guard_release (from libstdc++)
+         (undefined) external ___cxa_pure_virtual (from libstdc++)
+         (undefined) external ___gxx_personality_v0 (from libstdc++)
+         (undefined) external ___keymgr_global (from libSystem)
+         (undefined) external __cpu_capabilities (from libSystem)
+         (undefined [lazy bound]) external __keymgr_get_and_lock_processwide_ptr (from libSystem)
+         (undefined [lazy bound]) external __keymgr_set_and_unlock_processwide_ptr (from libSystem)
+         (undefined) external _calloc (from libSystem)
+         (undefined [lazy bound]) external _ceil (from libSystem)
+         (undefined [lazy bound]) external _cos (from libSystem)
+         (undefined [lazy bound]) external _dlopen (from libSystem)
+         (undefined [lazy bound]) external _dlsym (from libSystem)
+         (undefined [lazy bound]) external _ecvt (from libSystem)
+         (undefined [lazy bound]) external _exit (from libSystem)
+         (undefined [lazy bound]) external _fclose (from libSystem)
+         (undefined [lazy bound]) external _fgets (from libSystem)
+         (undefined [lazy bound]) external _floor (from libSystem)
+         (undefined [lazy bound]) external _fopen (from libSystem)
+         (undefined [lazy bound]) external _fread (from libSystem)
+         (undefined) external _free (from libSystem)
+         (undefined [lazy bound]) external _frexp (from libSystem)
+         (undefined [lazy bound]) external _fwrite (from libSystem)
+         (undefined [lazy bound]) external _getenv (from libSystem)
+         (undefined [lazy bound]) external _getpid (from libSystem)
+0001b1e0 (__TEXT,__text) external _gldAllocVertexBuffer
+000070d0 (__TEXT,__text) external _gldAttachDrawable
+000080b0 (__TEXT,__text) external _gldChoosePixelFormat
+0001b1d0 (__TEXT,__text) external _gldCompleteVertexBuffer
+00005d50 (__TEXT,__text) external _gldCreateBuffer
+00006700 (__TEXT,__text) external _gldCreateContext
+00007850 (__TEXT,__text) external _gldCreateFence
+00007c70 (__TEXT,__text) external _gldCreateFramebuffer
+00009460 (__TEXT,__text) external _gldCreatePipelineProgram
+00009e70 (__TEXT,__text) external _gldCreateQuery
+00006ec0 (__TEXT,__text) external _gldCreateShared
+00008d60 (__TEXT,__text) external _gldCreateTexture
+00008e10 (__TEXT,__text) external _gldCreateTextureLevel
+0000b6c0 (__TEXT,__text) external _gldCreateVertexArray
+00009420 (__TEXT,__text) external _gldDeleteTexture
+00009180 (__TEXT,__text) external _gldDeleteTextureLevel
+00006430 (__TEXT,__text) external _gldDestroyBuffer
+00006dd0 (__TEXT,__text) external _gldDestroyContext
+000079f0 (__TEXT,__text) external _gldDestroyFence
+00007cf0 (__TEXT,__text) external _gldDestroyFramebuffer
+00006260 (__TEXT,__text) external _gldDestroyMemoryPluginData
+00009570 (__TEXT,__text) external _gldDestroyPipelineProgram
+00008a10 (__TEXT,__text) external _gldDestroyPixelFormat
+00009c80 (__TEXT,__text) external _gldDestroyQuery
+00006f40 (__TEXT,__text) external _gldDestroyShared
+0000bc20 (__TEXT,__text) external _gldDestroyVertexArray
+0001a5e0 (__TEXT,__text) external _gldFinish
+000060d0 (__TEXT,__text) external _gldFinishMemoryPluginData
+00007b30 (__TEXT,__text) external _gldFinishObject
+0001a5c0 (__TEXT,__text) external _gldFlush
+00005f70 (__TEXT,__text) external _gldFlushBuffer
+0000b710 (__TEXT,__text) external _gldFlushVertexArray
+0001b1b0 (__TEXT,__text) external _gldFreeVertexBuffer
+00007830 (__TEXT,__text) external _gldGetError
+00005aa0 (__TEXT,__text) external _gldGetInteger
+00006020 (__TEXT,__text) external _gldGetMemoryPluginData
+00009540 (__TEXT,__text) external _gldGetPipelineProgramInfo
+0002b5a0 (__TEXT,__text) external _gldGetQueryInfo
+00008a50 (__TEXT,__text) external _gldGetRendererInfo
+00039250 (__TEXT,__text) external _gldGetString
+00031890 (__TEXT,__text) external _gldGetTextureLevel
+00008f60 (__TEXT,__text) external _gldGetTextureLevelInfo
+000391f0 (__TEXT,__text) external _gldGetVersion
+00022ce0 (__TEXT,__text) external _gldInitDispatch
+00008c60 (__TEXT,__text) external _gldInitializeLibrary
+00008d50 (__TEXT,__text) external _gldIsTextureResident
+000094b0 (__TEXT,__text) external _gldModifyPipelineProgram
+00008e60 (__TEXT,__text) external _gldModifyTexture
+00008e80 (__TEXT,__text) external _gldModifyTextureLevel
+0000ba40 (__TEXT,__text) external _gldModifyVertexArray
+0001e080 (__TEXT,__text) external _gldPageoffBuffer
+00006340 (__TEXT,__text) external _gldReclaimBuffer
+00006f90 (__TEXT,__text) external _gldReclaimContext
+00007ce0 (__TEXT,__text) external _gldReclaimFramebuffer
+00009290 (__TEXT,__text) external _gldReclaimTexture
+0000bb40 (__TEXT,__text) external _gldReclaimVertexArray
+000094e0 (__TEXT,__text) external _gldRelatePipelineProgram
+00005630 (__TEXT,__text) external _gldSetInteger
+00006060 (__TEXT,__text) external _gldSetMemoryPluginData
+00008d10 (__TEXT,__text) external _gldTerminateLibrary
+000061b0 (__TEXT,__text) external _gldTestMemoryPluginData
+00007a40 (__TEXT,__text) external _gldTestObject
+00022290 (__TEXT,__text) external _gldUpdateDispatch
+         (undefined [lazy bound]) external _glgConvertType (from libGLImage)
+         (undefined [lazy bound]) external _glgPixelCenters (from libGLImage)
+         (undefined [lazy bound]) external _glgProcessPixels (from libGLImage)
+         (undefined [lazy bound]) external _glpFreePPShaderLinearize (from libGLProgrammability)
+         (undefined [lazy bound]) external _glpFreePPShaderToProgram (from libGLProgrammability)
+         (undefined [lazy bound]) external _glpPPShaderLinearize (from libGLProgrammability)
+         (undefined [lazy bound]) external _glpPPShaderToProgram (from libGLProgrammability)
+         (undefined [lazy bound]) external _glpUniformToFloat (from libGLProgrammability)
+         (undefined [lazy bound]) external _index (from libSystem)
+         (undefined [lazy bound]) external _io_connect_method_scalarI_scalarO (from IOKit)
+         (undefined [lazy bound]) external _io_connect_method_scalarI_structureI (from IOKit)
+         (undefined [lazy bound]) external _io_connect_method_structureI_structureO (from IOKit)
+         (undefined) external _kCFAllocatorDefault (from CoreFoundation)
+         (undefined) external _kCFCopyStringDictionaryKeyCallBacks (from CoreFoundation)
+         (undefined) external _kCFTypeDictionaryValueCallBacks (from CoreFoundation)
+         (undefined [lazy bound]) external _log (from libSystem)
+         (undefined [lazy bound]) external _logf (from libSystem)
+         (undefined [lazy bound]) external _longjmp (from libSystem)
+         (undefined) external _mach_task_self_ (from libSystem)
+         (undefined [lazy bound]) external _malloc (from libSystem)
+         (undefined [lazy bound]) external _memcmp (from libSystem)
+         (undefined) external _memcpy (from libSystem)
+         (undefined [lazy bound]) external _memmove (from libSystem)
+         (undefined [lazy bound]) external _memset (from libSystem)
+         (undefined [lazy bound]) external _pclose (from libSystem)
+         (undefined [lazy bound]) external _popen (from libSystem)
+         (undefined [lazy bound]) external _pow (from libSystem)
+         (undefined [lazy bound]) external _pthread_mutex_destroy (from libSystem)
+         (undefined [lazy bound]) external _pthread_mutex_init (from libSystem)
+         (undefined [lazy bound]) external _pthread_mutex_lock (from libSystem)
+         (undefined [lazy bound]) external _pthread_mutex_unlock (from libSystem)
+         (undefined [lazy bound]) external _pthread_mutexattr_init (from libSystem)
+         (undefined [lazy bound]) external _pthread_mutexattr_settype (from libSystem)
+         (undefined [lazy bound]) external _puts (from libSystem)
+         (undefined) external _realloc (from libSystem)
+         (undefined [lazy bound]) external _rindex (from libSystem)
+         (undefined [lazy bound]) external _round (from libSystem)
+         (undefined [lazy bound]) external _setjmp (from libSystem)
+         (undefined [lazy bound]) external _sin (from libSystem)
+         (undefined [lazy bound]) external _sqrt (from libSystem)
+         (undefined [lazy bound]) external _sqrtf (from libSystem)
+         (undefined [lazy bound]) external _strcat (from libSystem)
+         (undefined [lazy bound]) external _strchr (from libSystem)
+         (undefined [lazy bound]) external _strcmp (from libSystem)
+         (undefined [lazy bound]) external _strcpy (from libSystem)
+         (undefined [lazy bound]) external _strlcpy (from libSystem)
+         (undefined [lazy bound]) external _strlen (from libSystem)
+         (undefined [lazy bound]) external _strncmp (from libSystem)
+         (undefined [lazy bound]) external _usleep (from libSystem)
+         (undefined [lazy bound]) external _valloc (from libSystem)
+         (undefined [lazy bound]) external _vfree (from libSystem)

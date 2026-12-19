@@ -1,0 +1,4 @@
+/Library/ATIRadeonX1000-Rebuilt/stock/libGLProgrammability.dylib:
+Mach header
+      magic cputype cpusubtype   filetype ncmds sizeofcmds      flags
+   MH_MAGIC     PPC        ALL      DYLIB     9       1760   NOUNDEFS DYLDLINK PREBOUND SPLIT_SEGS TWOLEVEL

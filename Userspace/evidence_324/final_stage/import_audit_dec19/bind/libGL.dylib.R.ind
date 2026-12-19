@@ -1,0 +1,15 @@
+/Users/bushmas/rung3/swap_head/head354/libGL.dylib:
+Indirect symbols for (__TEXT,__picsymbolstub1) 2 entries
+address    index name
+0x0001ff94   915 _pthread_getspecific
+0x0001ffb4   916 _pthread_setspecific
+Indirect symbols for (__DATA,__nl_symbol_ptr) 4 entries
+address    index name
+0x00020008 LOCAL
+0x0002000c LOCAL
+0x00020010 LOCAL
+0x00020014 LOCAL
+Indirect symbols for (__DATA,__la_symbol_ptr) 2 entries
+address    index name
+0x00020018   916 _pthread_setspecific
+0x0002001c   915 _pthread_getspecific

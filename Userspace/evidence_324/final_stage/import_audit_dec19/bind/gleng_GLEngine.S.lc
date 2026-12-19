@@ -1,0 +1,41 @@
+  segname __TEXT
+  sectname __text
+   segname __TEXT
+  sectname __picsymbol_stub
+   segname __TEXT
+  sectname __picsymbolstub1
+   segname __TEXT
+  sectname __literal8
+   segname __TEXT
+  sectname __literal4
+   segname __TEXT
+  sectname __cstring
+   segname __TEXT
+  sectname __const
+   segname __TEXT
+  segname __DATA
+  sectname __data
+   segname __DATA
+  sectname __dyld
+   segname __DATA
+  sectname __la_symbol_ptr
+   segname __DATA
+  sectname __nl_symbol_ptr
+   segname __DATA
+  sectname __const
+   segname __DATA
+  sectname __bss
+   segname __DATA
+  sectname __common
+   segname __DATA
+  segname __LINKEDIT
+          cmd LC_LOAD_DYLIB
+         name /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (offset 24)
+          cmd LC_LOAD_DYLIB
+         name /System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (offset 24)
+          cmd LC_LOAD_DYLIB
+         name /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGLImage.dylib (offset 24)
+          cmd LC_LOAD_DYLIB
+         name /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGLProgrammability.dylib (offset 24)
+          cmd LC_LOAD_DYLIB
+         name /usr/lib/libSystem.B.dylib (offset 24)

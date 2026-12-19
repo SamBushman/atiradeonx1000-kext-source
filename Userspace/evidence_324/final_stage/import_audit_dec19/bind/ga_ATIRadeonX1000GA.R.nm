@@ -1,0 +1,115 @@
+0001cfa8 (__TEXT,__literal8) non-external (was a private external) DOUBLE_0000cfd8
+0001cfc8 (__TEXT,__literal4) non-external (was a private external) FLOAT_0000cff8
+0001cfcc (__TEXT,__literal4) non-external (was a private external) FLOAT_0000cffc
+00002a28 (__TEXT,__text) external _ATIRadeonX1000GAFactory
+         (undefined [lazy bound]) external _CFEqual (from CoreFoundation)
+         (undefined [lazy bound]) external _CFPlugInAddInstanceForFactory (from CoreFoundation)
+         (undefined [lazy bound]) external _CFPlugInRemoveInstanceForFactory (from CoreFoundation)
+         (undefined [lazy bound]) external _CFRelease (from CoreFoundation)
+         (undefined [lazy bound]) external _CFRetain (from CoreFoundation)
+         (undefined [lazy bound]) external _CFUUIDCreateFromUUIDBytes (from CoreFoundation)
+         (undefined [lazy bound]) external _CFUUIDGetConstantUUIDWithBytes (from CoreFoundation)
+00005fb4 (__TEXT,__text) non-external _GH_BITS_D
+00009984 (__TEXT,__text) non-external _GH_F2U
+         (undefined [lazy bound]) external _IOAccelFindAccelerator (from IOKit)
+         (undefined [lazy bound]) external _IOConnectMapMemory (from IOKit)
+         (undefined [lazy bound]) external _IOObjectConformsTo (from IOKit)
+         (undefined [lazy bound]) external _IOObjectGetClass (from IOKit)
+         (undefined [lazy bound]) external _IOObjectRelease (from IOKit)
+         (undefined [lazy bound]) external _IOServiceClose (from IOKit)
+         (undefined [lazy bound]) external _IOServiceOpen (from IOKit)
+00001b1c (__TEXT,__text) non-external (was a private external) __AddRef
+00003268 (__TEXT,__text) non-external (was a private external) __AllocateSurface
+00001b6c (__TEXT,__text) non-external (was a private external) __DecodePixelFormat
+00006004 (__TEXT,__text) non-external (was a private external) __Flush
+0000648c (__TEXT,__text) non-external (was a private external) __FreeSurface
+0000288c (__TEXT,__text) non-external (was a private external) __GetBeamPosition
+000026f4 (__TEXT,__text) non-external (was a private external) __GetBlitter
+000025bc (__TEXT,__text) non-external (was a private external) __GetCapabilities
+00001434 (__TEXT,__text) external __LockSurface
+000017ac (__TEXT,__text) external __Probe
+00001910 (__TEXT,__text) non-external (was a private external) __QueryInterface
+00002be0 (__TEXT,__text) non-external (was a private external) __Release
+00002c84 (__TEXT,__text) non-external (was a private external) __Reset
+000013d4 (__TEXT,__text) external __SetDestination
+0000121c (__TEXT,__text) external __SetSurface
+00002fcc (__TEXT,__text) non-external (was a private external) __Start
+00006e04 (__TEXT,__text) non-external (was a private external) __Stop
+000016b4 (__TEXT,__text) external __SwapSurface
+0000286c (__TEXT,__text) non-external (was a private external) __Synchronize
+00001590 (__TEXT,__text) external __UnlockSurface
+00006350 (__TEXT,__text) non-external (was a private external) __WaitComplete
+00002950 (__TEXT,__text) non-external (was a private external) __WaitSurface
+         (undefined) external ___keymgr_global (from libSystem)
+000011fc (__TEXT,__text) non-external (was a private external) __dyld_func_lookup
+         (undefined) external __keymgr_get_and_lock_processwide_ptr (from libSystem)
+         (undefined) external __keymgr_set_and_unlock_processwide_ptr (from libSystem)
+00000000 (__TEXT,__text) non-external (was a private external) __mh_bundle_header
+0001d004 (__DATA,__data) external _ati_format_info_table
+         (undefined [lazy bound]) external _bcopy (from libSystem)
+         (undefined) external _calloc (from libSystem)
+00006a04 (__TEXT,__text) non-external (was a private external) _createOffscreenBuffer
+00006644 (__TEXT,__text) non-external (was a private external) _createTextureBuffer
+         (undefined) external _dlopen (from libSystem)
+         (undefined) external _dlsym (from libSystem)
+00001ed0 (__TEXT,__text) non-external (was a private external) _fillTextureWithPattern
+         (undefined) external _free (from libSystem)
+0001d800 (__DATA,__bss) non-external (was a private external) _funcptr
+         (undefined [lazy bound]) external _io_connect_method_scalarI_scalarO (from IOKit)
+         (undefined [lazy bound]) external _io_connect_method_scalarI_structureI (from IOKit)
+         (undefined [lazy bound]) external _io_connect_method_scalarI_structureO (from IOKit)
+         (undefined [lazy bound]) external _io_connect_method_structureI_structureO (from IOKit)
+         (undefined) external _kCFBooleanTrue (from CoreFoundation)
+         (undefined) external _mach_task_self_ (from libSystem)
+         (undefined) external _malloc (from libSystem)
+         (undefined [lazy bound]) external _memcpy (from libSystem)
+0001d738 (__DATA,__bss) non-external (was a private external) _offscreenBuffer
+0001d734 (__DATA,__bss) non-external (was a private external) _offscreenBufferBytes
+0001d72c (__DATA,__bss) non-external (was a private external) _offscreenBufferHeight
+0001d728 (__DATA,__bss) non-external (was a private external) _offscreenBufferSize
+0001d730 (__DATA,__bss) non-external (was a private external) _offscreenBufferWidth
+         (undefined [lazy bound]) external _printf (from libSystem)
+00003f6c (__TEXT,__text) non-external (was a private external) _radeon3DCopySetup
+00004ff0 (__TEXT,__text) non-external (was a private external) _radeon3DFillSetup
+00006fc0 (__TEXT,__text) non-external (was a private external) _radeonCopy
+0001cc5c (__TEXT,__text) non-external (was a private external) _radeonCopyRegion
+000099b0 (__TEXT,__text) non-external (was a private external) _radeonCopyRegionBody
+00011a90 (__TEXT,__text) non-external (was a private external) _radeonFill
+0001d544 (__DATA,__data) non-external (was a private external) _radeonGAInterface
+00017728 (__TEXT,__text) non-external (was a private external) _radeonHighlight
+0001a670 (__TEXT,__text) non-external (was a private external) _radeonSolidScanlines
+0001cbfc (__TEXT,__text) non-external (was a private external) _savef17
+0001cc14 (__TEXT,__text) non-external (was a private external) _savef20
+0001cc2c (__TEXT,__text) non-external (was a private external) _savef22
+0001cc44 (__TEXT,__text) non-external (was a private external) _savef25
+0001d79c (__DATA,__bss) non-external (was a private external) _textureBuffer
+0001d724 (__DATA,__bss) non-external (was a private external) _textureBufferBytes
+0001d71c (__DATA,__bss) non-external (was a private external) _textureBufferHeight
+0001d718 (__DATA,__bss) non-external (was a private external) _textureBufferSize
+0001d720 (__DATA,__bss) non-external (was a private external) _textureBufferWidth
+000017e8 (__TEXT,__text) external _window_mode_to_ati_format
+0001d620 (__DATA,__data) non-external (was a private external) atexitDsoHandle_0000e690
+0001d000 (__DATA,__data) non-external dyld__mach_header
+000011cc (__TEXT,__text) non-external (was a private external) dyld_stub_binding_helper
+0001d618 (__DATA,__data) non-external (was a private external) lazyPtrTo_calloc_0000e620
+0001d600 (__DATA,__data) non-external (was a private external) lazyPtrTo_dlopen_0000e608
+0001d614 (__DATA,__data) non-external (was a private external) lazyPtrTo_dlsym_0000e61c
+0001d60c (__DATA,__data) non-external (was a private external) lazyPtrTo_free_0000e614
+0001d608 (__DATA,__data) non-external (was a private external) lazyPtrTo_keymgrGetAndLockProcesswidePtr_0000e610
+0001d610 (__DATA,__data) non-external (was a private external) lazyPtrTo_keymgrSetAndUnlockProcesswidePtr_0000e618
+0001d604 (__DATA,__data) non-external (was a private external) lazyPtrTo_malloc_0000e60c
+0001cf80 (__TEXT,__cstring) non-external lbl_LD_ced4
+0001d74c (__DATA,__bss) non-external (was a private external) offscreenBufferAlignedHeight_0000e6d0
+0001d748 (__DATA,__bss) non-external (was a private external) offscreenBufferAlignedWidth_0000e6cc
+0001d73c (__DATA,__bss) non-external (was a private external) offscreenBufferPixelFormat_0000e6c0
+0001d750 (__DATA,__bss) non-external (was a private external) offscreenBufferRowBytes_0000e6d4
+0001d760 (__DATA,__bss) non-external (was a private external) offscreenBufferSurfaceInfo_0000e6e4
+0001d628 (__DATA,__data) non-external (was a private external) ptrTo_kCFBooleanTrue_0000e698
+0001d61c (__DATA,__data) non-external (was a private external) ptrTo_keymgrGlobal_0000e68c
+0001d624 (__DATA,__data) non-external (was a private external) ptrTo_machTaskSelf_0000e694
+0001d018 (__DATA,__data) non-external (was a private external) surfaceFormatInfoTable_0000e018
+0001d7b0 (__DATA,__bss) non-external (was a private external) textureBufferAlignedHeight_0000e734
+0001d7ac (__DATA,__bss) non-external (was a private external) textureBufferAlignedWidth_0000e730
+0001d7a0 (__DATA,__bss) non-external (was a private external) textureBufferPixelFormat_0000e724
+0001d7b4 (__DATA,__bss) non-external (was a private external) textureBufferRowBytes_0000e738
+0001d7c4 (__DATA,__bss) non-external (was a private external) textureBufferSurfaceInfo_0000e748
