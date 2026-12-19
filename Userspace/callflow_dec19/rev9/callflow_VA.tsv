@@ -1,0 +1,26 @@
+corpus	row	verdict	site	reg	stock_form	head_form
+VA	ava_destroy_renderer	SAME-FLOW				
+VA	_AVACreateRendererDVDExt	SAME-FLOW				
+VA	_AVAGetRendererInfo	SAME-FLOW				
+VA	ava_delete_image	SAME-FLOW				
+VA	ava_wait_for_stamps	SAME-FLOW				
+VA	ava_get_property	SAME-FLOW				
+VA	ava_get_image_descs	SAME-FLOW				
+VA	ava_new_handle	SAME-FLOW				
+VA	ava_slot20_enqueue	SAME-FLOW				
+VA	ava_noop_49f0	SAME-FLOW				
+VA	ava_noop_4a00	SAME-FLOW				
+VA	ava_queue_display	SAME-FLOW				
+VA	ava_set_macrovision	SAME-FLOW				
+VA	ava_noop_5d60	SAME-FLOW				
+VA	ava_build_stage_program	UNRESOLVED	6d70/b6e8 (fn ava_emit_us_vector_data)	UNRESOLVED:r3	(sel frozenset({('lin', 624, ((('res', ('fn', 'ava_emit_state_preamble'), 44363549, 0), 1),)), ('lin', 272, ((('arg', 1), 1),))}))	(fldunk 4)
+VA	ava_build_stage_program	UNRESOLVED	6d70/b6e8 (fn ava_emit_us_vector_data)	UNRESOLVED:r6	(sel frozenset({('lin', 86820, ((('arg', 0), 1),)), ('lin', 86708, ((('arg', 0), 1),))}))	(fldunk 4)
+VA	ava_push_reservation_word	SAME-FLOW				
+VA	ava_clear_list_marker	SAME-FLOW				
+VA	ava_get_driver_name	SAME-FLOW				
+VA	ava_noop_9690	SAME-FLOW				
+VA	ava_emit_state_preamble	SAME-FLOW				
+VA	ava_emit_shader_stage_setup	SAME-FLOW				
+VA	ava_emit_register_data	SAME-FLOW				
+VA	ava_emit_us_vector_data	SAME-FLOW				
+VA	ava_emit_shader_constants	UNRESOLVED	9a04/12508 (fn ava_emit_us_vector_data)	UNRESOLVED:r3	(sel frozenset({('arg', 0), ('res', ('fn', 'ava_emit_us_vector_data'), 156138549, 0)}))	(fldunk 4)

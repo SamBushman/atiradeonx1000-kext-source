@@ -1,0 +1,4 @@
+corpus	row	verdict	callee	stores_matched	subcalls_matched
+GLDriver	Program__ensureVRegType13	SAME-FLOW	(fn VRegPool__findOrCreate)	0	2
+GLDriver	R520SchedModel__vslot2_reset	SAME-FLOW	(fn PackState__reset)	9	0
+GLDriver	DListNode__clear	SAME-LOOP-INIT	(fn DList__initSentinel)	2	0

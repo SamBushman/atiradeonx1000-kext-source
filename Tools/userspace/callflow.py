@@ -268,17 +268,60 @@ class State:
     def copy(self):
         s = State(); s.r = dict(self.r); s.mem = dict(self.mem); s.fresh = set(self.fresh); s.cmp = self.cmp; return s
 TOPWHY = {}
-def merge(a, b, blk=None):
+PHIU = {}
+def subst(v, old, new):
+    if v == old: return new
+    if isinstance(v, tuple):
+        t = tuple(subst(x, old, new) for x in v)
+        return t[1] if len(t) == 2 and t[0] == 'phi' and isinstance(t[1], tuple) and t[1] and t[1][0] == 'phi' else t
+    if isinstance(v, frozenset): return frozenset(subst(x, old, new) for x in v)
+    return v
+def mkphi(x):
+    """('phi', init): the loop-carried value; phi(phi(x)) = phi(x); phi of a selection keeps the (normalised) selection."""
+    if isinstance(x, tuple) and x and x[0] == 'phi': return x
+    return ('phi', x)
+def occurs(e, v):
+    if v == e: return True
+    if isinstance(v, (tuple, frozenset)): return any(occurs(e, x) for x in v)
+    return False
+def mksel(u):
+    """selection of alternatives: flatten, drop an alternative x when phi(x) is also present (the loop value subsumes its init), singleton -> element."""
+    flat = set()
+    for e in u:
+        if isinstance(e, tuple) and e and e[0] == 'sel': flat |= e[1]
+        else: flat.add(e)
+    for p_ in [e for e in flat if isinstance(e, tuple) and e and e[0] == 'phi']:
+        for e in [e for e in flat if not (isinstance(e, tuple) and e and e[0] == 'phi')]:
+            if p_[1] != e and occurs(e, p_[1]) and p_ in flat: flat.discard(p_); flat.add(('phi', e))      # sel{x, phi(g(x))}: the walk from x (list/pointer chase) = phi(x)
+    flat = {e for e in flat if not (isinstance(e, tuple) and e and e[0] != 'phi' and ('phi', e) in flat)}
+    ph_ = [e[1] for e in flat if isinstance(e, tuple) and e and e[0] == 'phi']
+    flat = {e for e in flat if (isinstance(e, tuple) and e and e[0] == 'phi') or not any(i_ != e and occurs(i_, e) for i_ in ph_)}   # a value derived from a loop phi's init is subsumed by that phi (the walk)
+    if len(flat) == 1: return next(iter(flat))
+    if len(flat) > 4: return TOP
+    return ('sel', frozenset(flat))
+def _join(k, x, y, back):
+    """rev 9 value join.  x = value already at the block entry, y = incoming.  Different values: TOP only when one side is TOP/undefined; a BACK edge builds the loop phi
+    ('phi', init) (init = the forward-arrival value, register-agnostic; the update forms are collected in PHIU[init] and compared between the images afterwards); a forward join builds
+    the symmetric selection ('sel', frozenset of alternatives) (at most 4)."""
+    if x == y: return x
+    if x == TOP or y == TOP or x == UNDEF or y == UNDEF: return TOP
+    if back:
+        if isinstance(x, tuple) and x and x[0] == 'phi': PHIU.setdefault(x[1], set()).add(subst(y, x[1], x) if y != x[1] else x); return x
+        PHIU.setdefault(x, set()).add(subst(y, x, ('phi', x)) if y != x else ('phi', x)); return mkphi(x)
+    xs = x[1] if isinstance(x, tuple) and x and x[0] == 'sel' else frozenset([x])
+    ys = y[1] if isinstance(y, tuple) and y and y[0] == 'sel' else frozenset([y])
+    return mksel(xs | ys)
+def merge(a, b, blk=None, back=False):
     if a is None: return b.copy(), True
     n = State(); ch = False
     for k in set(a.r) | set(b.r):
         x = a.r.get(k, UNDEF); y = b.r.get(k, UNDEF)
-        n.r[k] = x if x == y else TOP
+        n.r[k] = _join(k, x, y, back)
         if n.r[k] == TOP and x != TOP: TOPWHY.setdefault(k, set()).add(blk)
         if n.r[k] != x: ch = True
     for k in set(a.mem) | set(b.mem):
         x = a.mem.get(k, UNDEF); y = b.mem.get(k, UNDEF)
-        n.mem[k] = x if x == y else TOP
+        n.mem[k] = _join(('m', k), x, y, back)
         if n.mem[k] == TOP and x != TOP: TOPWHY.setdefault('m%d' % k, set()).add(blk)
         if n.mem[k] != x: ch = True
     n.fresh = a.fresh | b.fresh
@@ -321,7 +364,7 @@ class Analyzer:
         for i in range(0, 32): init.r['f%d' % i] = ('init', 'f%d' % i)
         for k, r in enumerate(ARGF): init.r[r] = ('farg', k)
         init.r['r1'] = ('sp', 0); init.r['lr'] = ('lr0',); init.r['ctr'] = UNDEF
-        self.sites = {}; self.unres = set(); self.indcalls = 0; TOPWHY.clear(); self.stores = {}; self.inlined = False; self.last_site = None
+        self.sites = {}; self.unres = set(); self.indcalls = 0; TOPWHY.clear(); PHIU.clear(); self.stores = {}; self.inlined = False; self.last_site = None
         self.nparams = self.scan_params(ins, addrs)
         if init_from is not None:
             for r_ in ARGR + ARGF + ['r%d' % i for i in range(0, 32) if i != 1] + ['f%d' % i for i in range(0, 32)]:
@@ -334,8 +377,9 @@ class Analyzer:
             st = entry[b].copy(); succ = self.exec_block(b, st)
             for s_, sst in succ:
                 if s_ not in self.blocks: continue
-                nst, ch = merge(entry.get(s_), sst, s_)
+                nst, ch = merge(entry.get(s_), sst, s_, s_ <= b)
                 if s_ not in entry or ch: entry[s_] = nst; work.append(s_) if s_ not in work else None
+        self.phiu = {k: frozenset(v) for k, v in PHIU.items()}
         self.topwhy = {k: sorted(v) for k, v in TOPWHY.items()}
         for si in self.sites.values(): si.topwhy = self.topwhy
         return list(self.sites.values())
@@ -824,6 +868,14 @@ def veq(a, b):
             return all(x[1] == y[1] and veq(x[0], y[0]) for x, y in zip(a[2], b[2]))
         sa, sb = strip_ext(a), strip_ext(b)
         if (sa is not a or sb is not b) and veq(sa, sb): return True
+    if isinstance(a, tuple) and isinstance(b, tuple) and a and b and a[0] == b[0] == 'phi': return veq(a[1], b[1])
+    if isinstance(a, tuple) and isinstance(b, tuple) and a and b and a[0] == b[0] == 'sel' and len(a[1]) == len(b[1]):
+        left = list(b[1])
+        for x in a[1]:
+            for j, y in enumerate(left):
+                if veq(x, y): left.pop(j); break
+            else: return False
+        return True
     if isinstance(a, tuple) and isinstance(b, tuple) and a and b and a[0] == b[0] == 'sp': return True
     if isinstance(a, tuple) and isinstance(b, tuple) and a and b and a[0] == b[0] == 'gld': return True
     if isinstance(a, tuple) and isinstance(b, tuple):
@@ -837,7 +889,40 @@ def veq(a, b):
             if a[0] in ('ld', 'op', 'i2f', 's', 'dblw', 'hi', 'lo', 'f32bits', 'w', 'bits2f', 'h'): return all(veq(x, y) for x, y in zip(a, b))
             if a[0] == 'imp': return a[1] == b[1]
     return False
+PHIUSED = (set(), set())
+PHIWEAK = []
+def phis_in(v, acc):
+    if isinstance(v, tuple) and v:
+        if v[0] == 'phi': acc.add(v[1])
+        for x in v:
+            if isinstance(x, tuple): phis_in(x, acc)
+        for x in (v[1] if v[0] == 'sel' else ()): phis_in(x, acc)
+        if v[0] == 'lin':
+            for t in v[2]: phis_in(t[0], acc)
+def phi_update_check(Sa, Ha, ps, ph):
+    """rev 9: for every loop phi used in a compared argument form of either image, the (init-matched) update forms must match as sets under veq.  Returns (n_phi, list of mismatches)."""
+    used_s, used_h = PHIUSED
+    bad = []; n = 0; weak = PHIWEAK; del weak[:]
+    for side, used, mine, other in (('stock', used_s, ps, ph), ('head', used_h, ph, ps)):
+        for init in used:
+            n += 1; mine_u = frozenset().union(*[u for i2, u in mine.items() if veq(init, i2)]); cand = [frozenset().union(*[u for i2, u in other.items() if veq(init, i2)])]
+            ok = False
+            for u in cand:
+                left = list(u); fine = True
+                for x in mine_u:
+                    for j, y in enumerate(left):
+                        if veq(x, y): left.pop(j); break
+                    else: fine = False; break
+                if fine and not left: ok = True; break
+            if not ok and (not mine_u or not cand[0]): weak.append((side, fmt(init))); continue      # one side never recorded a back-edge update for this phi (the head peeled/rotated the loop): init matches, updates NOT verified
+            if not ok: bad.append((side, fmt(init), '{' + ' ; '.join(sorted(fmt(x) for x in mine_u)) + '}'))
+    return n, bad
 def tops(*vs): return any(contains_top(v) for v in vs)
+def approx(v):
+    if isinstance(v, tuple) and v:
+        if v[0] in ('phi', 'sel'): return True
+        return any(approx(x) for x in v if isinstance(x, tuple))
+    return False
 
 def compare_sites(S, Hs):
     """returns list of (kind, reg, stock_form, head_form)"""
@@ -882,9 +967,11 @@ def compare_sites(S, Hs):
         sa, sb = S.regs.get(r, UNDEF), Hs.regs.get(r, UNDEF)
         if tops(sa, sb): diffs.append(('UNRESOLVED', r, sa, sb)); continue
         if sa == UNDEF and sb == UNDEF: continue
+        phis_in(sa, PHIUSED[0]); phis_in(sb, PHIUSED[1])
         if veq(sa, sb): continue
         if (sa == UNDEF and (sb == ('arg', ARGR.index(r)) if r in ARGR else sb == ('farg', ARGF.index(r)) if r in ARGF else False)) or (sb == UNDEF and (sa == ('arg', ARGR.index(r)) if r in ARGR else sa == ('farg', ARGF.index(r)) if r in ARGF else False)): continue
         if sa == UNDEF or sb == UNDEF: diffs.append(('EXTRA', r, sa, sb)); continue
+        if approx(sa) or approx(sb): diffs.append(('UNRESOLVED', r, sa, sb)); continue      # rev 9: a merge-derived (phi/sel) form that does not match is not a proven difference
         cls = 'FPCLASS' if (r.startswith('f') or fp_flavour(sa) != fp_flavour(sb)) else 'VALUE'
         diffs.append((cls, r, sa, sb))
     return diffs
@@ -954,7 +1041,7 @@ def leaf_absorbed(site, other_stores, other_sites):
     ABSORBED.append((fmt(site.callee), len(stores), len(subs)))
     return True
 def pair_function(Sa, Ha, Sst=None, Hst=None):
-    del ABSORBED[:]; SKIPIDS.clear(); ABSDONE.clear()
+    del ABSORBED[:]; SKIPIDS.clear(); ABSDONE.clear(); PHIUSED[0].clear(); PHIUSED[1].clear()
     """Sa/Ha: list of Site. returns verdict, detail list"""
     det = []
     bycal_s = collections.defaultdict(list); bycal_h = collections.defaultdict(list)
@@ -1078,6 +1165,10 @@ def main():
                 for s_ in Sa:
                     if s_.callee[0] == 'fn' and s_.callee != h_.callee and {nn_n(x) for x in s_.names} & {nn_n(x) for x in h_.names}: h_.callee = s_.callee; break
             v, det = pair_function(Sa, Ha, AS_.stores, AH_.stores)
+            nphi, badphi = phi_update_check(Sa, Ha, AS_.phiu, AH_.phiu) if v in ('SAME-FLOW',) else (0, [])
+            if badphi: v = 'UNRESOLVED'; det = det + [('UNRESOLVED', 'phi', 'UNRESOLVED:phi-update', 'loop %s %s %s' % x, '') for x in badphi[:3]]
+            elif PHIWEAK: v = 'SAME-LOOP-INIT'; det = det + [('NOTE', 'phi', 'LOOP-UPDATE-UNVERIFIED', 'loop %s %s' % x, '') for x in PHIWEAK[:3]]
+            elif nphi: v = 'SAME-LOOP'
             for ab in ABSORBED: LEAFLOG.append((corp, name, v) + ab)
             tally[(corp, v)] += 1
             if not det: out.append((corp, name, v, '', '', '', ''))

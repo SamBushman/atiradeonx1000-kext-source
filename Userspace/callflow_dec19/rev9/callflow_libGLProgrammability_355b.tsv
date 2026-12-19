@@ -1,0 +1,1082 @@
+corpus	row	verdict	site	reg	stock_form	head_form
+libGLProgrammability	_PPEmulatorCreate	SAME-FLOW				
+libGLProgrammability	_PPEmulatorInit	SAME-FLOW				
+libGLProgrammability	_PPParserCreate	SAME-FLOW				
+libGLProgrammability	_PPParserScopeCreate	SAME-FLOW				
+libGLProgrammability	_PPParserMacroCreate	SAME-FLOW				
+libGLProgrammability	_PPParserMacroSetSearchString	SAME-FLOW				
+libGLProgrammability	_PPParserMacroSetParamStringsCount	SAME-FLOW				
+libGLProgrammability	_PPParserMacroSetParamString	SAME-FLOW				
+libGLProgrammability	_PPParserScopeAddMacro	SAME-FLOW				
+libGLProgrammability	_PPParserAddScope	SAME-FLOW				
+libGLProgrammability	_PPParserInit	SAME-FLOW				
+libGLProgrammability	_PPStreamCreate	SAME-FLOW				
+libGLProgrammability	_PPStreamChunkListCreate	SAME-FLOW				
+libGLProgrammability	_PPParserAttachStream	SAME-LOOP				
+libGLProgrammability	_PPParserScopeAttachStream	SAME-FLOW				
+libGLProgrammability	_PPParserGetPart	DIFFERENT	4a08	(fn PPParserMacroGetReplaceString)		head-only site
+libGLProgrammability	_PPParserGetPart	DIFFERENT	97b7d340/4a54 (fn PPParserMacroGetReplaceString)	UNRESOLVED:r6	(sp -288)	(sel frozenset({('sp', -408), ('res', ('fn', 'malloc'), 66003471, 0)}))
+libGLProgrammability	_PPParserGetPart	DIFFERENT	4abc	(fn free)		head-only site
+libGLProgrammability	_PPParserGetPart	DIFFERENT	4a18	(fn malloc)		head-only site
+libGLProgrammability	_PPParserGetPart	DIFFERENT	97b7d384/4a94 (fn memmove)	UNRESOLVED:r4	(sp -288)	(sel frozenset({('sp', -408), ('res', ('fn', 'malloc'), 66003471, 0)}))
+libGLProgrammability	_PPStreamAddOption	SAME-FLOW				
+libGLProgrammability	_PPStreamChunkListAddChunk	SAME-FLOW				
+libGLProgrammability	_PPStreamAddAttribBinding	SAME-FLOW				
+libGLProgrammability	_PPParserReturnPart	SAME-FLOW				
+libGLProgrammability	_PPParserIdentifierCreate	SAME-FLOW				
+libGLProgrammability	_PPParserIdentifierSetName	SAME-FLOW				
+libGLProgrammability	_PPParserScopeAddIdentifier	SAME-FLOW				
+libGLProgrammability	_PPParserScopeFindIdentifier	SAME-LOOP				
+libGLProgrammability	_PPParserScopeFindMacro	SAME-LOOP				
+libGLProgrammability	_PPStreamAddParamBinding	SAME-FLOW				
+libGLProgrammability	_PPStreamAddOutputBinding	SAME-FLOW				
+libGLProgrammability	_PPStreamAddOperation_97b82078	UNRESOLVED	97b8214c/9c20 (fn PPStreamChunkListAddChunk)	UNRESOLVED:r4	(sel frozenset({('res', ('fn', 'calloc'), 9226613, 0), ('res', ('fn', 'calloc'), 93902090, 0)}))	(res (fn calloc) 20469947 0)
+libGLProgrammability	_PPStreamAddOperation_97b82078	UNRESOLVED	97b820b8/9b68 (fn calloc)	UNRESOLVED:r3	(lin 12 (((sel frozenset({('lin', 57, ((('ld', ('lin', 52, ((('arg', 1), 1),)), 0, 4), 1),)), ('c', 56)})) 1)))	(sel frozenset({('lin', 69, ((('ld', ('lin', 52, ((('arg', 1), 1),)), 0, 4), 1),)), ('c', 68)}))
+libGLProgrammability	_PPStreamAddOperation_97b82078	UNRESOLVED	97b820f0/9ba4 (fn memmove)	UNRESOLVED:r3	(lin 68 (((sel frozenset({('res', ('fn', 'calloc'), 9226613, 0), ('res', ('fn', 'calloc'), 93902090, 0)})) 1)))	(lin 68 (((res (fn calloc) 20469947 0) 1)))
+libGLProgrammability	_PPStreamAttribBindingIsEqual	SAME-FLOW				
+libGLProgrammability	_PPStreamOutputBindingIsEqual	SAME-FLOW				
+libGLProgrammability	_PPStreamParamBindingIsEqual	SAME-FLOW				
+libGLProgrammability	_PPStreamChunkListCreateFromChunkList	SAME-LOOP				
+libGLProgrammability	_PPStreamChunkCreateFromChunk	SAME-FLOW				
+libGLProgrammability	_GetChunkAllocationSize	SAME-FLOW				
+libGLProgrammability	_PPStreamChunkListSort	SAME-FLOW				
+libGLProgrammability	_PPStreamAttachOperationsChunkList	SAME-FLOW				
+libGLProgrammability	_PPStreamChunkListFree	SAME-LOOP-INIT	phi	LOOP-UPDATE-UNVERIFIED	loop stock (ld (arg 0) 0 4)	
+libGLProgrammability	_PPStreamChunkListFree	SAME-LOOP-INIT	phi	LOOP-UPDATE-UNVERIFIED	loop head (ld (arg 0) 0 4)	
+libGLProgrammability	_PPStreamChunkListRemoveChunk	SAME-FLOW				
+libGLProgrammability	_PPStreamAttachParamBindingsChunkList	SAME-FLOW				
+libGLProgrammability	_PPStreamAttachParamBindingArraysChunkList	SAME-FLOW				
+libGLProgrammability	_PPStreamChunkListGetMaxIndex	SAME-FLOW				
+libGLProgrammability	_PPStreamAddTempUsage	SAME-FLOW				
+libGLProgrammability	_PPEmulatorProgramCreate	SAME-FLOW				
+libGLProgrammability	_PPParserFree	SAME-FLOW				
+libGLProgrammability	_PPParserShutdown	SAME-FLOW				
+libGLProgrammability	_PPParserRemoveScope	SAME-FLOW				
+libGLProgrammability	_PPParserScopeFree	SAME-FLOW				
+libGLProgrammability	_PPParserScopeRemoveIdentifier	SAME-FLOW				
+libGLProgrammability	_PPParserIdentifierFree	SAME-FLOW				
+libGLProgrammability	_PPParserScopeRemoveMacro	SAME-FLOW				
+libGLProgrammability	_PPParserMacroFree	SAME-LOOP-INIT	phi	LOOP-UPDATE-UNVERIFIED	loop stock 0	
+libGLProgrammability	_PPParserMacroFree	SAME-LOOP-INIT	phi	LOOP-UPDATE-UNVERIFIED	loop head 0	
+libGLProgrammability	_PPStreamAddConstant	SAME-FLOW				
+libGLProgrammability	___lshrdi3	SAME-FLOW				
+libGLProgrammability	___ashldi3	SAME-FLOW				
+libGLProgrammability	_PPStreamGetTexOperationCount	SAME-FLOW				
+libGLProgrammability	_PPEmulatorFree	SAME-FLOW				
+libGLProgrammability	_PPEmulatorProgramFree	SAME-FLOW				
+libGLProgrammability	_PPParserMacroSetReplaceString	SAME-FLOW				
+libGLProgrammability	__dyld_func_lookup	SAME-FLOW				
+libGLProgrammability	___initialize_Cplusplus	SAME-FLOW				
+libGLProgrammability	InitProcess	SAME-FLOW				
+libGLProgrammability	DetachProcess	SAME-FLOW				
+libGLProgrammability	_InitStringTable	SAME-FLOW				
+libGLProgrammability	_FreeStringTable	SAME-FLOW				
+libGLProgrammability	_HashString	SAME-FLOW				
+libGLProgrammability	_HashString2	SAME-FLOW				
+libGLProgrammability	_AddString	SAME-FLOW				
+libGLProgrammability	_InitHashTable	SAME-FLOW				
+libGLProgrammability	_FreeHashTable	SAME-FLOW				
+libGLProgrammability	_GrowAtomTable	SAME-FLOW				
+libGLProgrammability	_lReverse	SAME-FLOW				
+libGLProgrammability	_AllocateAtom	SAME-FLOW				
+libGLProgrammability	_SetAtomValue	SAME-FLOW				
+libGLProgrammability	_FindHashLoc	UNRESOLVED	phi	UNRESOLVED:phi-update	loop stock (lin 0 (((op mullw (ld (lin 16 (((arg 0) 1))) 0 4) (op divw (res (fn HashString) 18414355 0) (ld (lin 16 (((arg 0) 1))) 0 4))) 4294967295) ((res (fn HashString) 18414355 0) 1))) {(lin 0 (((op and 0x7fffffff (lin 0 (((op mullw (ld (lin 16 (((arg 0) 1))) 0 4) (op divw (res (fn HashString) 18414355 0) (ld (lin 16 (((arg 0) 1))) 0 4))) 4294967295) ((res (fn HashString) 18414355 0) 1) ((res (fn HashString2) 202570166 0) 1)))) 1) ((op mullw (ld (lin 16 (((arg 0) 1))) 0 4) (op divw (op and 0x7fffffff (lin 0 (((op mullw (ld (lin 16 (((arg 0) 1))) 0 4) (op divw (res (fn HashString) 18414355 0) (ld (lin 16 (((arg 0) 1))) 0 4))) 4294967295) ((res (fn HashString) 18414355 0) 1) ((res (fn HashString2) 202570166 0) 1)))) (ld (lin 16 (((arg 0) 1))) 0 4))) 4294967295))) ; (sel frozenset({('lin', 0, ((('op', 'and', ('c', 2147483647), ('lin', 0, ((('op', 'mullw', ('ld', ('lin', 16, ((('arg', 0), 1),)), 0, 4), ('op', 'divw', ('res', ('fn', 'HashString'), 18414355, 0), ('ld', ('lin', 16, ((('arg', 0), 1),)), 0, 4))), 4294967295), (('res', ('fn', 'HashString'), 18414355, 0), 1), (('res', ('fn', 'HashString2'), 202570166, 0), 1)))), 1), (('op', 'mullw', ('ld', ('lin', 16, ((('arg', 0), 1),)), 0, 4), ('op', 'divw', ('op', 'and', ('c', 2147483647), ('lin', 0, ((('op', 'mullw', ('ld', ('lin', 16, ((('arg', 0), 1),)), 0, 4), ('op', 'divw', ('res', ('fn', 'HashString'), 18414355, 0), ('ld', ('lin', 16, ((('arg', 0), 1),)), 0, 4))), 4294967295), (('res', ('fn', 'HashString'), 18414355, 0), 1), (('res', ('fn', 'HashString2'), 202570166, 0), 1)))), ('ld', ('lin', 16, ((('arg', 0), 1),)), 0, 4))), 4294967295))), ('lin', 0, ((('op', 'and', ('c', 2147483647), ('lin', 0, ((('phi', ('lin', 0, ((('op', 'mullw', ('ld', ('lin', 16, ((('arg', 0), 1),)), 0, 4), ('op', 'divw', ('res', ('fn', 'HashString'), 18414355, 0), ('ld', ('lin', 16, ((('arg', 0), 1),)), 0, 4))), 4294967295), (('res', ('fn', 'HashString'), 18414355, 0), 1)))), 1), (('res', ('fn', 'HashString2'), 202570166, 0), 1)))), 1), (('op', 'mullw', ('ld', ('lin', 16, ((('arg', 0), 1),)), 0, 4), ('op', 'divw', ('op', 'and', ('c', 2147483647), ('lin', 0, ((('phi', ('lin', 0, ((('op', 'mullw', ('ld', ('lin', 16, ((('arg', 0), 1),)), 0, 4), ('op', 'divw', ('res', ('fn', 'HashString'), 18414355, 0), ('ld', ('lin', 16, ((('arg', 0), 1),)), 0, 4))), 4294967295), (('res', ('fn', 'HashString'), 18414355, 0), 1)))), 1), (('res', ('fn', 'HashString2'), 202570166, 0), 1)))), ('ld', ('lin', 16, ((('arg', 0), 1),)), 0, 4))), 4294967295)))}))}	
+libGLProgrammability	_FindHashLoc	UNRESOLVED	phi	UNRESOLVED:phi-update	loop head (lin 0 (((op mullw (ld (lin 16 (((arg 0) 1))) 0 4) (op divw (res (fn HashString) 18414355 0) (ld (lin 16 (((arg 0) 1))) 0 4))) 4294967295) ((res (fn HashString) 18414355 0) 1))) {(sel frozenset({('lin', 0, ((('op', 'and', ('c', 2147483647), ('lin', 0, ((('op', 'mullw', ('ld', ('lin', 16, ((('arg', 0), 1),)), 0, 4), ('op', 'divw', ('res', ('fn', 'HashString'), 18414355, 0), ('ld', ('lin', 16, ((('arg', 0), 1),)), 0, 4))), 4294967295), (('res', ('fn', 'HashString'), 18414355, 0), 1), (('res', ('fn', 'HashString2'), 202570166, 0), 1)))), 1), (('op', 'mullw', ('ld', ('lin', 16, ((('arg', 0), 1),)), 0, 4), ('op', 'divw', ('op', 'and', ('c', 2147483647), ('lin', 0, ((('op', 'mullw', ('ld', ('lin', 16, ((('arg', 0), 1),)), 0, 4), ('op', 'divw', ('res', ('fn', 'HashString'), 18414355, 0), ('ld', ('lin', 16, ((('arg', 0), 1),)), 0, 4))), 4294967295), (('res', ('fn', 'HashString'), 18414355, 0), 1), (('res', ('fn', 'HashString2'), 202570166, 0), 1)))), ('ld', ('lin', 16, ((('arg', 0), 1),)), 0, 4))), 4294967295))), ('lin', 0, ((('op', 'and', ('c', 2147483647), ('lin', 0, ((('phi', ('lin', 0, ((('op', 'mullw', ('ld', ('lin', 16, ((('arg', 0), 1),)), 0, 4), ('op', 'divw', ('res', ('fn', 'HashString'), 18414355, 0), ('ld', ('lin', 16, ((('arg', 0), 1),)), 0, 4))), 4294967295), (('res', ('fn', 'HashString'), 18414355, 0), 1)))), 1), (('res', ('fn', 'HashString2'), 202570166, 0), 1)))), 1), (('op', 'mullw', ('ld', ('lin', 16, ((('arg', 0), 1),)), 0, 4), ('op', 'divw', ('op', 'and', ('c', 2147483647), ('lin', 0, ((('phi', ('lin', 0, ((('op', 'mullw', ('ld', ('lin', 16, ((('arg', 0), 1),)), 0, 4), ('op', 'divw', ('res', ('fn', 'HashString'), 18414355, 0), ('ld', ('lin', 16, ((('arg', 0), 1),)), 0, 4))), 4294967295), (('res', ('fn', 'HashString'), 18414355, 0), 1)))), 1), (('res', ('fn', 'HashString2'), 202570166, 0), 1)))), ('ld', ('lin', 16, ((('arg', 0), 1),)), 0, 4))), 4294967295)))}))}	
+libGLProgrammability	_LookUpAddString	SAME-FLOW				
+libGLProgrammability	_GetAtomString	SAME-FLOW				
+libGLProgrammability	_GetReversedAtom	SAME-FLOW				
+libGLProgrammability	_AddAtomFixed	SAME-LOOP				
+libGLProgrammability	_GetStringOfAtom	SAME-FLOW				
+libGLProgrammability	_FreeAtomTable	SAME-FLOW				
+libGLProgrammability	_InitCPP	DIFFERENT	97b86340/f194 (fn maskrune)	UNRESOLVED:r3	(sel frozenset({('op', 'extsb', ('ld', ('sel', frozenset({('ld', ('lin', 4, ((('gld', 4), 1),)), 0, 4), ('lin', 1, ((('ld', ('lin', 4, ((('gld', 4), 1),)), 0, 4), 1),))})), 0, 1)), ('op', 'extsb', ('ld', ('sel', frozenset({('ld', ('lin', 4, ((('gld', 4), 1),)), 0, 4), ('lin', 1, ((('phi', ('ld', ('lin', 4, ((('gld', 4), 1),)), 0, 4)), 1),)), ('lin', 1, ((('ld', ('lin', 4, ((('gld', 4), 1),)), 0, 4), 1),))})), 0, 1)), ('op', 'extsb', ('ld', ('ld', ('lin', 4, ((('gld', 4), 1),)), 0, 4), 0, 1))}))	(sel frozenset({('op', 'extsb', ('ld', ('phi', ('ld', ('lin', 4, ((('gld', 4), 1),)), 0, 4)), 0, 1)), ('op', 'extsb', ('ld', ('ld', ('lin', 4, ((('gld', 4), 1),)), 0, 4), 0, 1))}))
+libGLProgrammability	_InitCPP	DIFFERENT	f130	(fn strncpy)		head-only site
+libGLProgrammability	_FreeCPP	SAME-FLOW				
+libGLProgrammability	_FinalCPP	SAME-FLOW				
+libGLProgrammability	_op_logor	SAME-FLOW				
+libGLProgrammability	_op_logand	SAME-FLOW				
+libGLProgrammability	_op_or	SAME-FLOW				
+libGLProgrammability	_op_xor	SAME-FLOW				
+libGLProgrammability	_op_and	SAME-FLOW				
+libGLProgrammability	_op_eq	SAME-FLOW				
+libGLProgrammability	_op_ne	SAME-FLOW				
+libGLProgrammability	_op_ge	SAME-FLOW				
+libGLProgrammability	_op_le	SAME-FLOW				
+libGLProgrammability	_op_gt	SAME-FLOW				
+libGLProgrammability	_op_lt	SAME-FLOW				
+libGLProgrammability	_op_div	SAME-FLOW				
+libGLProgrammability	_op_mod	SAME-FLOW				
+libGLProgrammability	_op_pos	SAME-FLOW				
+libGLProgrammability	_op_cmpl	SAME-FLOW				
+libGLProgrammability	_op_not	SAME-FLOW				
+libGLProgrammability	_FreeMacro	SAME-FLOW				
+libGLProgrammability	_eof_scan_97b87cd4	SAME-FLOW				
+libGLProgrammability	_PushEofSrc	SAME-FLOW				
+libGLProgrammability	_PopEofSrc	SAME-FLOW				
+libGLProgrammability	_ChkCorrectElseNesting	SAME-FLOW				
+libGLProgrammability	_FreeCPPStruct	SAME-FLOW				
+libGLProgrammability	_FinalizePreprocessor	SAME-FLOW				
+libGLProgrammability	_mem_CreatePool	SAME-FLOW				
+libGLProgrammability	_mem_FreePool	UNRESOLVED	phi	UNRESOLVED:phi-update	loop stock (arg 0) {(ld (phi (arg 0)) 0 4) ; (res (indirect (ld (lin 4 (((ld (lin 20 (((phi (arg 0)) 1))) 0 4) 1))) 0 4)) 263953757 0) ; (res (indirect (ld (lin 4 (((phi (ld (lin 20 (((phi (arg 0)) 1))) 0 4)) 1))) 0 4)) 35305071 0)}	
+libGLProgrammability	_mem_FreePool	UNRESOLVED	phi	UNRESOLVED:phi-update	loop head (arg 0) {(sel frozenset({('phi', ('arg', 0)), ('ld', ('phi', ('arg', 0)), 0, 4)}))}	
+libGLProgrammability	_mem_Alloc	SAME-FLOW				
+libGLProgrammability	_mem_AddCleanup	SAME-FLOW				
+libGLProgrammability	_eof_scan_97b88924	SAME-FLOW				
+libGLProgrammability	_InitScanner	SAME-FLOW				
+libGLProgrammability	_ScanFromString	SAME-FLOW				
+libGLProgrammability	_lBuildFloatValue	SAME-FLOW				
+libGLProgrammability	_check_EOF	SAME-FLOW				
+libGLProgrammability	_PopScope	SAME-FLOW				
+libGLProgrammability	_NewSymbol	SAME-FLOW				
+libGLProgrammability	_LookUpSymbol	UNRESOLVED	97b8a300/13738 (fn LookUpLocalSymbol)	UNRESOLVED:r3	(phi (sel frozenset({('arg', 0), ('gld', 4)})))	(sel frozenset({('arg', 0), ('phi', ('gld', 4))}))
+libGLProgrammability	_idstr	UNRESOLVED	phi	UNRESOLVED:phi-update	loop stock (ld (arg 0) 0 1) {(ld (lin 1 (((arg 0) 1))) 0 1) ; (ld (lin 1 (((phi (arg 0)) 1))) 0 1)}	
+libGLProgrammability	_idstr	UNRESOLVED	phi	UNRESOLVED:phi-update	loop head (op and 0xff (ld (arg 0) 0 1)) {(ld (lin 1 (((phi (arg 0)) 1))) 0 1) ; (op and 0xff (ld (lin 1 (((phi (arg 0)) 1))) 0 1))}	
+libGLProgrammability	_lNewBlock	SAME-FLOW				
+libGLProgrammability	_lAddByte	SAME-FLOW				
+libGLProgrammability	_lReadByte	SAME-FLOW				
+libGLProgrammability	_NewTokenStream	SAME-FLOW				
+libGLProgrammability	_DeleteTokenStream	SAME-LOOP-INIT	phi	LOOP-UPDATE-UNVERIFIED	loop stock (ld (lin 8 (((arg 0) 1))) 0 4)	
+libGLProgrammability	_DeleteTokenStream	SAME-LOOP-INIT	phi	LOOP-UPDATE-UNVERIFIED	loop head (ld (lin 8 (((arg 0) 1))) 0 4)	
+libGLProgrammability	_RewindTokenStream	SAME-FLOW				
+libGLProgrammability	_ReadFromTokenStream	SAME-FLOW				
+libGLProgrammability	_UngetToken	SAME-FLOW				
+libGLProgrammability	TBuiltIns__getNumStringArrays	SAME-FLOW				
+libGLProgrammability	TBuiltIns__getStringArray	SAME-FLOW				
+libGLProgrammability	__ZN9TBuiltIns10initializeEv	SAME-FLOW				
+libGLProgrammability	__ZN9TBuiltIns10initializeERK16TBuiltInResource	SAME-FLOW				
+libGLProgrammability	GetPreprocessorBuiltinString	SAME-FLOW				
+libGLProgrammability	__ZN13TInfoSinkBase6appendEPKc	SAME-FLOW				
+libGLProgrammability	__ZN13TInfoSinkBase6appendEic	SAME-FLOW				
+libGLProgrammability	__ZN13TInfoSinkBase6appendERKSs	SAME-FLOW				
+libGLProgrammability	TIntermediate__addSymbol	SAME-FLOW				
+libGLProgrammability	TIntermediate__addConstantUnion	SAME-FLOW				
+libGLProgrammability	TIntermediate__addSwizzle	SAME-FLOW				
+libGLProgrammability	TIntermediate__addLoop	SAME-FLOW				
+libGLProgrammability	__ZN13TIntermediate9addBranchE9TOperatori	SAME-FLOW				
+libGLProgrammability	TIntermediate__postProcess	SAME-FLOW				
+libGLProgrammability	TIntermOperator__modifiesState	SAME-FLOW				
+libGLProgrammability	TIntermOperator__isConstructor	SAME-FLOW				
+libGLProgrammability	TIntermAggregate__traverse	UNRESOLVED	phi	UNRESOLVED:phi-update	loop stock (ld (lin 60 (((arg 0) 1))) 0 4) {(sel frozenset({('lin', 4294967292, ((('phi', ('ld', ('lin', 60, ((('arg', 0), 1),)), 0, 4)), 1),)), ('phi', ('ld', ('lin', 60, ((('arg', 0), 1),)), 0, 4))}))}	
+libGLProgrammability	TIntermAggregate__traverse	UNRESOLVED	phi	UNRESOLVED:phi-update	loop stock (ld (lin 56 (((arg 0) 1))) 0 4) {(sel frozenset({('phi', ('ld', ('lin', 56, ((('arg', 0), 1),)), 0, 4)), ('lin', 4, ((('phi', ('ld', ('lin', 56, ((('arg', 0), 1),)), 0, 4)), 1),))}))}	
+libGLProgrammability	TIntermAggregate__traverse	UNRESOLVED	phi	UNRESOLVED:phi-update	loop head (ld (lin 60 (((arg 0) 1))) 0 4) {(lin 4294967292 (((phi (ld (lin 60 (((arg 0) 1))) 0 4)) 1)))}	
+libGLProgrammability	TParseContext__recover	SAME-FLOW				
+libGLProgrammability	TParseContext__error	DIFFERENT	1fbc0	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	TParseContext__error	DIFFERENT	1fc3c	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	TParseContext__error	DIFFERENT	1fc7c	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	TParseContext__error	DIFFERENT	1fc90	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	TParseContext__error	DIFFERENT	1fc9c	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	TParseContext__error	DIFFERENT	1fcac	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	TParseContext__error	DIFFERENT	1fcb8	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	TParseContext__error	DIFFERENT	1fcc8	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	TParseContext__error	DIFFERENT	1fcd4	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	TParseContext__error	DIFFERENT	1fce4	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	TParseContext__error	DIFFERENT	1fc6c	(fn ZNSs4_Rep10_M_destroyERKSaIcE)		head-only site
+libGLProgrammability	TParseContext__error	DIFFERENT	1fc14	(fn ZNSsC1EPKcRKSaIcE)		head-only site
+libGLProgrammability	TParseContext__error	DIFFERENT	1fbe4	(fn sprintf)		head-only site
+libGLProgrammability	TParseContext__error	DIFFERENT	1fc04	(fn sprintf)		head-only site
+libGLProgrammability	TParseContext__error	DIFFERENT	97b9a828	indirect	stock-only site	
+libGLProgrammability	TParseContext__assignError	SAME-FLOW				
+libGLProgrammability	TParseContext__unaryOpError	SAME-FLOW				
+libGLProgrammability	TParseContext__binaryOpError	SAME-FLOW				
+libGLProgrammability	TParseContext__constErrorCheck	DIFFERENT-EXTRA	97b9af38/20a04 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r8	undef	(arg 1)
+libGLProgrammability	TParseContext__constErrorCheck	DIFFERENT-EXTRA	97b9af38/20a04 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r9	undef	(arg 1)
+libGLProgrammability	TParseContext__constErrorCheck	DIFFERENT-EXTRA	97b9af38/20a04 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r10	undef	(arg 1)
+libGLProgrammability	TParseContext__globalErrorCheck	SAME-FLOW				
+libGLProgrammability	TParseContext__voidErrorCheck	SAME-FLOW				
+libGLProgrammability	__ZN13TParseContext14boolErrorCheckEiRK11TPublicType	SAME-FLOW				
+libGLProgrammability	TParseContext__samplerErrorCheck	DIFFERENT-EXTRA	97b9bc68/25f68 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	UNRESOLVED:r7	(sel frozenset({('c', 2546112060), ('c', 2546089324)}))	(sel frozenset({('c', 890076), ('c', 892208)}))
+libGLProgrammability	TParseContext__samplerErrorCheck	DIFFERENT-EXTRA	97b9bc68/25f68 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r8	undef	(arg 2)
+libGLProgrammability	TParseContext__samplerErrorCheck	DIFFERENT-EXTRA	97b9bc68/25f68 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r9	undef	(arg 2)
+libGLProgrammability	TParseContext__samplerErrorCheck	DIFFERENT-EXTRA	97b9bc68/25f68 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r10	undef	(arg 2)
+libGLProgrammability	TParseContext__structQualifierErrorCheck	DIFFERENT-EXTRA	97b9bce4/26018 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r10	undef	(arg 0)
+libGLProgrammability	FreeGlobalPools	SAME-FLOW				
+libGLProgrammability	GetGlobalPoolAllocator	SAME-FLOW				
+libGLProgrammability	SetGlobalPoolAllocatorPtr	SAME-FLOW				
+libGLProgrammability	GetCompilerPoolAllocator	SAME-FLOW				
+libGLProgrammability	__ZN14TPoolAllocatorC4Ebii	SAME-FLOW				
+libGLProgrammability	__ZN14TPoolAllocatorD2Ev	SAME-FLOW				
+libGLProgrammability	__ZN14TPoolAllocatorD1Ev	SAME-FLOW				
+libGLProgrammability	__ZN14TPoolAllocatorD4Ev	SAME-FLOW				
+libGLProgrammability	TPoolAllocator__push	SAME-FLOW				
+libGLProgrammability	TPoolAllocator__pop	SAME-FLOW				
+libGLProgrammability	TPoolAllocator__popAll	SAME-FLOW				
+libGLProgrammability	TPoolAllocator__allocate	SAME-FLOW				
+libGLProgrammability	TAllocation__checkAllocList	DIFFERENT	97ba0454	(fn ZNK11TAllocation15checkGuardBlockEPhhPc)	stock-only site	
+libGLProgrammability	AliveSymbol	SAME-FLOW				
+libGLProgrammability	AliveSelection	SAME-FLOW				
+libGLProgrammability	RemoveSymbol	SAME-FLOW				
+libGLProgrammability	RemoveBinary	SAME-FLOW				
+libGLProgrammability	RemoveUnary	SAME-FLOW				
+libGLProgrammability	RemoveAggregate	SAME-FLOW				
+libGLProgrammability	RemoveSelection	SAME-FLOW				
+libGLProgrammability	RemoveConstantUnion	SAME-FLOW				
+libGLProgrammability	RemoveAllTreeNodes	SAME-FLOW				
+libGLProgrammability	GetResources	SAME-FLOW				
+libGLProgrammability	_ShConstructCompiler	SAME-FLOW				
+libGLProgrammability	_ShFinalize	SAME-FLOW				
+libGLProgrammability	_ShGetShaderLocalParamRemapTable	SAME-FLOW				
+libGLProgrammability	_ShGetNumShaderLocalParams	SAME-FLOW				
+libGLProgrammability	_ShAttributeBindingRequest	SAME-FLOW				
+libGLProgrammability	_ShGetActiveUserUniformsSize	SAME-FLOW				
+libGLProgrammability	_ShGetMaxAttributeLength	SAME-FLOW				
+libGLProgrammability	_ShGetMaxUniformLength	SAME-FLOW				
+libGLProgrammability	_ShGetActiveUniform	SAME-FLOW				
+libGLProgrammability	_ShGetUniformTypeInfo	SAME-FLOW				
+libGLProgrammability	_ShGetActiveAttrib	SAME-FLOW				
+libGLProgrammability	_ShGetPPStreamManager	SAME-FLOW				
+libGLProgrammability	_ShGetLinkerStats	SAME-FLOW				
+libGLProgrammability	_ShGetLinkerBindingTable	SAME-FLOW				
+libGLProgrammability	TVariable__dump	SAME-FLOW				
+libGLProgrammability	__ZN17TSymbolTableLevelD2Ev	SAME-FLOW				
+libGLProgrammability	__ZN17TSymbolTableLevelD1Ev	SAME-FLOW				
+libGLProgrammability	__ZN7TSymbolC4ERKS_	SAME-FLOW				
+libGLProgrammability	TVariable__clone	SAME-FLOW				
+libGLProgrammability	TFunction__clone	SAME-FLOW				
+libGLProgrammability	yy_try_NUL_trans	SAME-FLOW				
+libGLProgrammability	yyrestart	SAME-FLOW				
+libGLProgrammability	yy_load_buffer_state	SAME-FLOW				
+libGLProgrammability	yy_delete_buffer	SAME-FLOW				
+libGLProgrammability	yy_init_buffer	SAME-FLOW				
+libGLProgrammability	yy_scan_string	SAME-LOOP				
+libGLProgrammability	yy_fatal_error	SAME-FLOW				
+libGLProgrammability	_CPPDebugLogMsg	SAME-FLOW				
+libGLProgrammability	_CPPShInfoLogMsg	SAME-FLOW				
+libGLProgrammability	_CPPErrorToInfoLog	SAME-FLOW				
+libGLProgrammability	_SetLineNumber	SAME-FLOW				
+libGLProgrammability	_SetStringNumber	SAME-FLOW				
+libGLProgrammability	_GetStringNumber	SAME-FLOW				
+libGLProgrammability	_GetLineNumber	SAME-FLOW				
+libGLProgrammability	_IncLineNumber	SAME-FLOW				
+libGLProgrammability	_DecLineNumber	SAME-FLOW				
+libGLProgrammability	_GetStrfromTStr	SAME-FLOW				
+libGLProgrammability	setInitialState	SAME-FLOW				
+libGLProgrammability	scpy	SAME-FLOW				
+libGLProgrammability	handleDigit	SAME-FLOW				
+libGLProgrammability	ncpy	SAME-FLOW				
+libGLProgrammability	PrintAttribute	SAME-FLOW				
+libGLProgrammability	PrintOutput	SAME-FLOW				
+libGLProgrammability	PrintTemp	SAME-FLOW				
+libGLProgrammability	Binding__ClearName	SAME-FLOW				
+libGLProgrammability	__ZN7BindingC4Ev	SAME-FLOW				
+libGLProgrammability	__ZN7BindingD2Ev	SAME-FLOW				
+libGLProgrammability	__ZN7BindingD1Ev	SAME-FLOW				
+libGLProgrammability	__ZN7BindingC4ERKS_	SAME-FLOW				
+libGLProgrammability	Binding__operator_	UNPAIRED				
+libGLProgrammability	__ZeqRK7BindingS1_	SAME-FLOW				
+libGLProgrammability	Binding__CatName	SAME-FLOW				
+libGLProgrammability	Binding__SetName	SAME-FLOW				
+libGLProgrammability	Binding__RemoveNameBackToChar	SAME-FLOW				
+libGLProgrammability	Binding__GetHash	SAME-FLOW				
+libGLProgrammability	__ZN12BindingTableC1Ej	SAME-FLOW				
+libGLProgrammability	__ZN12BindingTableC4Ej	SAME-FLOW				
+libGLProgrammability	__ZN12BindingTableD4Ev	SAME-LOOP				
+libGLProgrammability	BindingTable__ClearInternalBindings	SAME-LOOP-INIT	phi	LOOP-UPDATE-UNVERIFIED	loop stock (res (fn ZNK7Binding14GetNextBindingEv) 161144936 0)	
+libGLProgrammability	BindingTable__ClearInternalBindings	SAME-LOOP-INIT	phi	LOOP-UPDATE-UNVERIFIED	loop stock (res (fn ZNK7Binding14GetNextBindingEv) 32950911 0)	
+libGLProgrammability	BindingTable__ClearInternalBindings	SAME-LOOP-INIT	phi	LOOP-UPDATE-UNVERIFIED	loop head (res (fn ZNK7Binding14GetNextBindingEv) 154856073 0)	
+libGLProgrammability	BindingTable__InsertAttribRequestBinding	SAME-LOOP-INIT	phi	LOOP-UPDATE-UNVERIFIED	loop stock (ld (lin 0 (((ld (lin 8 (((arg 0) 1))) 0 4) 1) ((res (fn ZNK7Binding7GetHashEj) 55109724 0) 4))) 0 4)	
+libGLProgrammability	BindingTable__InsertAttribRequestBinding	SAME-LOOP-INIT	phi	LOOP-UPDATE-UNVERIFIED	loop head (ld (lin 0 (((ld (lin 8 (((arg 0) 1))) 0 4) 1) ((res (fn ZNK7Binding7GetHashEj) 55109724 0) 4))) 0 4)	
+libGLProgrammability	BindingTable__FindAttribRequestBinding	SAME-LOOP				
+libGLProgrammability	BindingTable__FindAttribRequestBindingLocationByName	SAME-LOOP				
+libGLProgrammability	BindingTable__InsertClientAttribBinding	UNRESOLVED	97bb0bf8/41414 (fn ZN7Binding14SetNextBindingEPS_)	UNRESOLVED:r4	(sel frozenset({('phi', ('ld', ('lin', 12, ((('arg', 0), 1),)), 0, 4)), ('res', ('fn', 'ZNK7Binding14GetNextBindingEv'), 35268526, 0), ('c', 0), ('res', ('fn', 'ZNK7Binding14GetNextBindingEv'), 233568788, 0)}))	(sel frozenset({('phi', ('res', ('fn', 'ZNK7Binding14GetNextBindingEv'), 233568788, 0)), ('c', 0), ('phi', ('ld', ('lin', 12, ((('arg', 0), 1),)), 0, 4))}))
+libGLProgrammability	BindingTable__FindAttribBinding	SAME-LOOP				
+libGLProgrammability	BindingTable__GetAttribBindingNameByLocation	UNRESOLVED	97bb1074/41ae4 (fn ZNK7Binding11GetLocationEv)	UNRESOLVED:r3	(sel frozenset({('res', ('fn', 'ZNK7Binding14GetNextBindingEv'), 35268526, 0), ('ld', ('lin', 12, ((('arg', 0), 1),)), 0, 4), ('res', ('fn', 'ZNK7Binding14GetNextBindingEv'), 233568788, 0)}))	(phi (ld (lin 12 (((arg 0) 1))) 0 4))
+libGLProgrammability	BindingTable__GetAttribBindingByIndex	SAME-LOOP				
+libGLProgrammability	BindingTable__FindUniformBinding	SAME-LOOP				
+libGLProgrammability	BindingTable__FindUniformBindingByName	SAME-FLOW				
+libGLProgrammability	BindingTable__FindUniformBindingByLocation	SAME-LOOP				
+libGLProgrammability	BindingTable__FindUniformBindingByIndex	SAME-LOOP				
+libGLProgrammability	BindingTable__GetSizeActiveUserUniforms	SAME-FLOW				
+libGLProgrammability	BindingTable__GetMaxAttributeLength	SAME-FLOW				
+libGLProgrammability	BindingTable__GetMaxUniformLength	SAME-FLOW				
+libGLProgrammability	ConstructLinker	SAME-FLOW				
+libGLProgrammability	DeleteLinker	SAME-FLOW				
+libGLProgrammability	TGenericLinker__RenumberLabels	SAME-FLOW				
+libGLProgrammability	TGenericLinker__GetRemapTableString	UNRESOLVED	97bb47b8/45758 (fn malloc)	UNRESOLVED:r3	TOP	TOP
+libGLProgrammability	TGenericLinker__InsertClientAttribBinding	SAME-FLOW				
+libGLProgrammability	__ZN14TGenericLinkerC4Ei	SAME-FLOW				
+libGLProgrammability	__ZN14TGenericLinkerD2Ev	SAME-FLOW				
+libGLProgrammability	__ZN14TGenericLinkerD1Ev	SAME-FLOW				
+libGLProgrammability	__ZN14TGenericLinkerD0Ev	SAME-FLOW				
+libGLProgrammability	TGenericLinker__getShaderLocalParamRemapTable	SAME-FLOW				
+libGLProgrammability	TGenericLinker__getNumShaderLocalParams	SAME-FLOW				
+libGLProgrammability	TGenericLinker__attributeBindingRequest	SAME-FLOW				
+libGLProgrammability	TGenericLinker__getUniformTypeInfo	SAME-FLOW				
+libGLProgrammability	TGenericLinker__getPPStreamManager	SAME-FLOW				
+libGLProgrammability	TGenericLinker__getStatsString	SAME-FLOW				
+libGLProgrammability	TGenericLinker__getTableString	SAME-FLOW				
+libGLProgrammability	GetVec4sForType	SAME-FLOW				
+libGLProgrammability	__ZN20AddressTempAllocatorC1Ev	SAME-FLOW				
+libGLProgrammability	__ZN20AddressTempAllocatorC4Ev	SAME-FLOW				
+libGLProgrammability	__ZN20AddressTempAllocatorD2Ev	SAME-FLOW				
+libGLProgrammability	__ZN20AddressTempAllocatorD1Ev	SAME-FLOW				
+libGLProgrammability	__ZN20AddressTempAllocatorD4Ev	SAME-FLOW				
+libGLProgrammability	AddressTempAllocator__releaseTemporary	SAME-FLOW				
+libGLProgrammability	__ZN18TemporaryAllocatorC1Ev	SAME-FLOW				
+libGLProgrammability	__ZN18TemporaryAllocatorC4Ev	SAME-FLOW				
+libGLProgrammability	__ZN18TemporaryAllocatorD2Ev	SAME-FLOW				
+libGLProgrammability	__ZN18TemporaryAllocatorD1Ev	SAME-FLOW				
+libGLProgrammability	__ZN18TemporaryAllocatorD4Ev	UNRESOLVED	phi	UNRESOLVED:phi-update	loop stock (arg 0) {(lin 4 (((phi (arg 0)) 1))) ; (sel frozenset({('lin', 4, ((('phi', ('arg', 0)), 1),))})) ; (sel frozenset({('res', ('fn', 'free'), 72964525, 0), ('c', 0), ('res', ('fn', 'free'), 263641059, 0)})) ; (sel frozenset({('res', ('fn', 'free'), 72964525, 0), ('c', 0)})) ; (sel frozenset({('res', ('fn', 'free'), 72964525, 0), ('res', ('fn', 'free'), 121866672, 0), ('res', ('fn', 'free'), 263641059, 0), ('c', 0)})) ; 0}	
+libGLProgrammability	__ZN18TemporaryAllocatorD4Ev	UNRESOLVED	phi	UNRESOLVED:phi-update	loop head (arg 0) {(sel frozenset({('lin', 4, ((('phi', ('arg', 0)), 1),))})) ; (sel frozenset({('res', ('fn', 'free'), 72964525, 0), ('res', ('fn', 'free'), 121866672, 0), ('res', ('fn', 'free'), 263641059, 0), ('c', 0)}))}	
+libGLProgrammability	TemporaryAllocator__releaseTemporary	SAME-FLOW				
+libGLProgrammability	ParseSymbol__ClearName	SAME-FLOW				
+libGLProgrammability	ParseSymbol__ClearDirectIndex	SAME-FLOW				
+libGLProgrammability	__ZN11ParseSymbolC4Ev	SAME-FLOW				
+libGLProgrammability	__ZN11ParseSymbolD2Ev	SAME-FLOW				
+libGLProgrammability	__ZN11ParseSymbolD1Ev	SAME-FLOW				
+libGLProgrammability	__ZN11ParseSymbolD4Ev	SAME-FLOW				
+libGLProgrammability	__ZN11ParseSymbolC4ERKS_	UNRESOLVED	phi	UNRESOLVED:phi-update	loop stock 0 {(lin 1 (((phi 0) 1))) ; 1}	
+libGLProgrammability	__ZN11ParseSymbolC4ERKS_	UNRESOLVED	phi	UNRESOLVED:phi-update	loop head 0 {(lin 1 (((phi 0) 1)))}	
+libGLProgrammability	ParseSymbol__operator_	UNPAIRED				
+libGLProgrammability	__ZeqRK11ParseSymbolS1_	SAME-FLOW				
+libGLProgrammability	ParseSymbol__ResolveOpenGLType	SAME-FLOW				
+libGLProgrammability	ParseSymbol__SetParseTreeType	SAME-FLOW				
+libGLProgrammability	ParseSymbol__SetChunk	SAME-FLOW				
+libGLProgrammability	ParseSymbol__SetArrayPositionFromLastIndex	SAME-FLOW				
+libGLProgrammability	ParseSymbol__CatName	SAME-FLOW				
+libGLProgrammability	ParseSymbol__SetName	SAME-FLOW				
+libGLProgrammability	ParseSymbol__RemoveNameBackToChar	SAME-FLOW				
+libGLProgrammability	ParseSymbol__TrimNameToBase	SAME-FLOW				
+libGLProgrammability	ParseSymbol__AddDirectIndex	SAME-FLOW				
+libGLProgrammability	ParseSymbol__PopDirectIndex	SAME-FLOW				
+libGLProgrammability	ParseSymbol__RemoveDirectIndex	SAME-FLOW				
+libGLProgrammability	ParseSymbol__GetDirectIndex	SAME-FLOW				
+libGLProgrammability	ParseOperand__ClearDirectIndex	SAME-FLOW				
+libGLProgrammability	__ZN12ParseOperandC4Ev	SAME-FLOW				
+libGLProgrammability	__ZN12ParseOperandC1ERKS_	SAME-FLOW				
+libGLProgrammability	__ZN12ParseOperandC4ERKS_	UNRESOLVED	phi	UNRESOLVED:phi-update	loop stock 0 {(lin 1 (((phi 0) 1))) ; (op and 0xff (lin 1 (((phi 0) 1)))) ; 1}	
+libGLProgrammability	__ZN12ParseOperandC4ERKS_	UNRESOLVED	phi	UNRESOLVED:phi-update	loop head 0 {(lin 1 (((phi 0) 1)))}	
+libGLProgrammability	__ZN12ParseOperandD1Ev	SAME-FLOW				
+libGLProgrammability	ParseOperand__operator_	UNPAIRED				
+libGLProgrammability	ParseOperand__Clear	SAME-FLOW				
+libGLProgrammability	ParseOperand__AddDirectIndex	SAME-FLOW				
+libGLProgrammability	ParseOperand__PopDirectIndex	SAME-FLOW				
+libGLProgrammability	ParseOperand__RemoveDirectIndex	SAME-FLOW				
+libGLProgrammability	ParseOperand__GetDirectIndex	SAME-FLOW				
+libGLProgrammability	ParseOperand__IsMatrix	SAME-FLOW				
+libGLProgrammability	ParseOperand__GetBaseSize	SAME-FLOW				
+libGLProgrammability	ParseOperand__GetLogicalSize	DIFFERENT	97bbbe04	(fn ZNK12ParseOperand11GetBaseSizeEv)	stock-only site	
+libGLProgrammability	ParseOperand__isWriteable	SAME-FLOW				
+libGLProgrammability	ParseOperand__AddSwizzle	SAME-FLOW				
+libGLProgrammability	ParseOperand__RemoveSwizzle	SAME-FLOW				
+libGLProgrammability	ParseOperand__ClearSwizzles	SAME-FLOW				
+libGLProgrammability	__ZN16ParseSymbolTableC4Ej	SAME-FLOW				
+libGLProgrammability	__ZN16ParseSymbolTableD2Ev	SAME-FLOW				
+libGLProgrammability	__ZN16ParseSymbolTableD1Ev	SAME-FLOW				
+libGLProgrammability	__ZN16ParseSymbolTableD4Ev	SAME-LOOP				
+libGLProgrammability	ParseSymbolTable__AddSymbol	SAME-FLOW				
+libGLProgrammability	ParseSymbolTable__FindSymbol	SAME-LOOP				
+libGLProgrammability	ParseSymbolTable__NextSymbolInHash	SAME-FLOW				
+libGLProgrammability	ParseSymbolTable__FirstSymbolInHash	SAME-FLOW				
+libGLProgrammability	ParseSymbolTable__FindGlobalSymbolByName	SAME-LOOP				
+libGLProgrammability	ParseSymbolTable__FindSymbolByName	SAME-LOOP				
+libGLProgrammability	ParseSymbolTable__CopySymbolTable	SAME-LOOP				
+libGLProgrammability	ParseSymbolTable__ChangeChunk	SAME-LOOP				
+libGLProgrammability	ParseSymbolTable__ClearCompilerTempData	SAME-FLOW				
+libGLProgrammability	ParseSymbolTable__Dump	SAME-FLOW				
+libGLProgrammability	TIntermUnary__indirectNode	SAME-FLOW				
+libGLProgrammability	TIntermSelection__indirectNode	UNRESOLVED	97bc358c/57204 (fn ZdlPv)	UNRESOLVED:r3	(sel frozenset({('res', ('indirect', ('ld', ('lin', 16, ((('ld', ('sel', frozenset({('ld', ('lin', 52, ((('arg', 0), 1),)), 0, 4), ('c', 0)})), 0, 4), 1),)), 0, 4)), 196618558, 0), ('res', ('indirect', ('ld', ('lin', 16, ((('gld', 4), 1),)), 0, 4)), 52057737, 0)}))	(res (indirect (ld (lin 16 (((ld (ld (lin 52 (((arg 0) 1))) 0 4) 0 4) 1))) 0 4)) 78642937 0)
+libGLProgrammability	TIntermSelection__indirectNode	UNRESOLVED	97bc3578/571f0 indirect	UNRESOLVED:r3	(sel frozenset({('ld', ('lin', 52, ((('arg', 0), 1),)), 0, 4), ('c', 0)}))	(ld (lin 52 (((arg 0) 1))) 0 4)
+libGLProgrammability	TIntermLoop__indirectNode	SAME-FLOW				
+libGLProgrammability	TIntermBranch__indirectNode	SAME-FLOW				
+libGLProgrammability	__ZN22ConstantAllocationListC4Ev	SAME-FLOW				
+libGLProgrammability	__ZN22ConstantAllocationListD2Ev	SAME-FLOW				
+libGLProgrammability	__ZN22ConstantAllocationListD1Ev	SAME-FLOW				
+libGLProgrammability	__ZN22ConstantAllocationListD4Ev	SAME-FLOW				
+libGLProgrammability	ConstantAllocationList__clear	SAME-FLOW				
+libGLProgrammability	ConstantAllocationList__addConstant	SAME-FLOW				
+libGLProgrammability	ConstantAllocationList__updateConstant	SAME-FLOW				
+libGLProgrammability	ConstantAllocationList__getConstantUsage	SAME-FLOW				
+libGLProgrammability	newQueue	SAME-FLOW				
+libGLProgrammability	store	SAME-FLOW				
+libGLProgrammability	fetch	SAME-FLOW				
+libGLProgrammability	__ZN19ParseWhileLoopStackC4Ev	SAME-FLOW				
+libGLProgrammability	ParseWhileLoopStack__empty	SAME-FLOW				
+libGLProgrammability	ParseWhileLoopStack__push	SAME-FLOW				
+libGLProgrammability	ParseWhileLoopStack__pop	SAME-FLOW				
+libGLProgrammability	ParseWhileLoopStack__continueLabel	SAME-FLOW				
+libGLProgrammability	ParseWhileLoopStack__breakLabel	SAME-FLOW				
+libGLProgrammability	__ZN18ParseFunctionStackC4Ev	SAME-FLOW				
+libGLProgrammability	ParseFunctionStack__empty	SAME-FLOW				
+libGLProgrammability	ParseFunctionStack__push	SAME-FLOW				
+libGLProgrammability	ParseFunctionStack__pop	SAME-FLOW				
+libGLProgrammability	ParseFunctionStack__current	SAME-FLOW				
+libGLProgrammability	ParseFunctionStack__getCurrentNumParams	SAME-FLOW				
+libGLProgrammability	ParseFunctionStack__setCurrentNumParams	SAME-FLOW				
+libGLProgrammability	ParseFunctionStack__getLastParamOpIndex	SAME-FLOW				
+libGLProgrammability	ParseFunctionStack__setLastParamOpIndex	SAME-FLOW				
+libGLProgrammability	ParseFunctionStack__getCurrentParamList	SAME-FLOW				
+libGLProgrammability	ParseFunctionStack__setCurrentParamList	SAME-FLOW				
+libGLProgrammability	TPPStreamCompiler__getVertex	SAME-FLOW				
+libGLProgrammability	TPPStreamCompiler__getPosition	SAME-FLOW				
+libGLProgrammability	TPPStreamCompiler__getMVP	SAME-FLOW				
+libGLProgrammability	TPPStreamCompiler__newTemporary	SAME-FLOW				
+libGLProgrammability	TPPStreamCompiler__newAddressTemp	SAME-FLOW				
+libGLProgrammability	TPPStreamCompiler__newReturnValue	SAME-FLOW				
+libGLProgrammability	TPPStreamCompiler__LastOperationIndex	SAME-FLOW				
+libGLProgrammability	TPPStreamCompiler__AddOperation	SAME-FLOW				
+libGLProgrammability	__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_	SAME-FLOW				
+libGLProgrammability	__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_S2_S2_	SAME-FLOW				
+libGLProgrammability	__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_i	DIFFERENT	97bc82cc/5ae98 (fn ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandi)	VALUE:r4	(sp -32)	(lin 64 (((op and 0xfffffff0 (lin 34 (((arg 3) 4)))) 4294967295) ((sp -184) 1)))
+libGLProgrammability	TPPStreamCompiler__getOperandAsDestVar	SAME-FLOW				
+libGLProgrammability	__ZN17TPPStreamCompilerC4E11EShLanguagei	SAME-FLOW				
+libGLProgrammability	__ZN17TPPStreamCompilerD2Ev	SAME-FLOW				
+libGLProgrammability	__ZN17TPPStreamCompilerD1Ev	SAME-FLOW				
+libGLProgrammability	__ZN17TPPStreamCompilerD0Ev	SAME-FLOW				
+libGLProgrammability	TPPStreamCompiler__getSymbolTableString	SAME-FLOW				
+libGLProgrammability	TPPStreamCompiler__reset	SAME-FLOW				
+libGLProgrammability	TPPStreamCompiler__getStatsString	SAME-FLOW				
+libGLProgrammability	TPPStreamCompiler__getPPStreamString	SAME-FLOW				
+libGLProgrammability	TPPStreamCompiler__getShaderToProgramString	SAME-FLOW				
+libGLProgrammability	TPPStreamCompiler__getTableString	SAME-FLOW				
+libGLProgrammability	ConstructCompiler	SAME-FLOW				
+libGLProgrammability	DeleteCompiler	SAME-FLOW				
+libGLProgrammability	__ZN13FunctionTableC1Ev	SAME-FLOW				
+libGLProgrammability	__ZN13FunctionTableC4Ev	SAME-FLOW				
+libGLProgrammability	__ZN13FunctionTableD2Ev	SAME-FLOW				
+libGLProgrammability	__ZN13FunctionTableD1Ev	SAME-FLOW				
+libGLProgrammability	FunctionTable__clear	SAME-LOOP-INIT	phi	LOOP-UPDATE-UNVERIFIED	loop stock 0	
+libGLProgrammability	FunctionTable__clear	SAME-LOOP-INIT	phi	LOOP-UPDATE-UNVERIFIED	loop head 0	
+libGLProgrammability	FunctionTable__addFunction	SAME-FLOW				
+libGLProgrammability	FunctionTable__removeFunction	SAME-FLOW				
+libGLProgrammability	FunctionTable__setReturnVal	SAME-FLOW				
+libGLProgrammability	FunctionTable__setEmpty	SAME-FLOW				
+libGLProgrammability	FunctionTable__setNumParams	SAME-FLOW				
+libGLProgrammability	FunctionTable__setFirstOp	SAME-FLOW				
+libGLProgrammability	FunctionTable__setLastOp	SAME-FLOW				
+libGLProgrammability	FunctionTable__updateForRemovingChunk	SAME-FLOW				
+libGLProgrammability	FunctionTable__findFunction	UNRESOLVED	phi	UNRESOLVED:phi-update	loop stock 0 {(lin 1 (((phi 0) 1))) ; (lin 24 (((phi 0) 1))) ; 0x18 ; 1}	
+libGLProgrammability	FunctionTable__findFunction	UNRESOLVED	phi	UNRESOLVED:phi-update	loop head 0 {(lin 1 (((phi 0) 1))) ; (lin 24 (((phi 0) 1)))}	
+libGLProgrammability	FunctionTable__getFunctionName	SAME-FLOW				
+libGLProgrammability	FunctionTable__getReturnVal	SAME-FLOW				
+libGLProgrammability	FunctionTable__getEmpty	SAME-FLOW				
+libGLProgrammability	FunctionTable__getNumParams	SAME-FLOW				
+libGLProgrammability	FunctionTable__getFirstOp	SAME-FLOW				
+libGLProgrammability	FunctionTable__getLastOp	SAME-FLOW				
+libGLProgrammability	_InterpreterCreate	SAME-FLOW				
+libGLProgrammability	_InterpreterFree	SAME-FLOW				
+libGLProgrammability	_InterpreterInit	SAME-FLOW				
+libGLProgrammability	_InterpreterShutdown	SAME-FLOW				
+libGLProgrammability	_InterpreterAttachEmulatorContext	SAME-FLOW				
+libGLProgrammability	_InterpreterUnpackPixel	SAME-FLOW				
+libGLProgrammability	_InterpreterTextureSamplerCreate	SAME-FLOW				
+libGLProgrammability	_InterpreterTextureSamplerInitialise	SAME-FLOW				
+libGLProgrammability	_InterpreterTextureSamplerAttachGLDContext	SAME-FLOW				
+libGLProgrammability	_InterpreterTextureSamplerSetProjectionEnabled	SAME-FLOW				
+libGLProgrammability	_InterpreterTextureSamplerSetLodBiasEnabled	SAME-FLOW				
+libGLProgrammability	_InterpreterTextureSamplerCalculateLambda1D	UNRESOLVED	97bd3f28/6f004 (fn log2)	UNRESOLVED:f1	(s (op fmul (ld (lin 16 (((arg 0) 1))) 0 4 fp) (sel frozenset({('s', ('fres', ('fn', 'sqrt'), 231570205)), ('s', ('fres', ('fn', 'sqrt'), 127969584))}))))	(s (op fmul (ld (lin 16 (((arg 0) 1))) 0 4 fp) (op fsel (op fneg (s (op fsub (s (fres (fn sqrt) 112138568)) (s (fres (fn sqrt) 166468082))))) (op fsel (s (op fsub (s (fres (fn sqrt) 112138568)) (s (fres (fn sqrt) 166468082)))) (s (fres (fn sqrt) 112138568)) (s (fres (fn sqrt) 166468082))) (s (fres (fn sqrt) 112138568)))))
+libGLProgrammability	_InterpreterTextureSamplerCalculateLambda2D	UNRESOLVED	97bd4080/6f1a8 (fn log2)	UNRESOLVED:f1	(s (op fmul (ld (lin 16 (((arg 0) 1))) 0 4 fp) (sel frozenset({('s', ('fres', ('fn', 'sqrt'), 237919537)), ('s', ('fres', ('fn', 'sqrt'), 73537667))}))))	(s (op fmul (ld (lin 16 (((arg 0) 1))) 0 4 fp) (op fsel (op fneg (s (op fsub (s (fres (fn sqrt) 240953817)) (s (fres (fn sqrt) 199639762))))) (op fsel (s (op fsub (s (fres (fn sqrt) 240953817)) (s (fres (fn sqrt) 199639762)))) (s (fres (fn sqrt) 240953817)) (s (fres (fn sqrt) 199639762))) (s (fres (fn sqrt) 240953817)))))
+libGLProgrammability	_InterpreterTextureSamplerCalculateLambda3D	UNRESOLVED	97bd41fc/6f360 (fn log2)	UNRESOLVED:f1	(s (op fmul (ld (lin 16 (((arg 0) 1))) 0 4 fp) (sel frozenset({('s', ('fres', ('fn', 'sqrt'), 244654343)), ('s', ('fres', ('fn', 'sqrt'), 142881048))}))))	(s (op fmul (ld (lin 16 (((arg 0) 1))) 0 4 fp) (op fsel (op fneg (s (op fsub (s (fres (fn sqrt) 19591990)) (s (fres (fn sqrt) 10275101))))) (op fsel (s (op fsub (s (fres (fn sqrt) 19591990)) (s (fres (fn sqrt) 10275101)))) (s (fres (fn sqrt) 19591990)) (s (fres (fn sqrt) 10275101))) (s (fres (fn sqrt) 19591990)))))
+libGLProgrammability	_InterpreterNoiseGeneratorCreate	SAME-FLOW				
+libGLProgrammability	_InterpreterNoiseGeneratorInitialise	UNRESOLVED	97bd5844/71174 (fn random)	UNRESOLVED:r3	(phi (sel frozenset({('lin', 2147483392, ((('op', 'addze', ('op', 'srawi', ('res', ('fn', 'random'), 249899592, 0), ('c', 9))), 4294966784), (('res', ('fn', 'random'), 249899592, 0), 1))), ('lin', 2147483392, ((('op', 'addze', ('op', 'srawi', ('res', ('fn', 'random'), 150592339, 0), ('c', 9))), 4294966784), (('res', ('fn', 'random'), 150592339, 0), 1)))})))	(phi (sel frozenset({('lin', 2147483392, ((('sel', frozenset({('c', 0), ('c', 1)})), 4294966784), (('sel', frozenset({('op', 'srawi', ('res', ('fn', 'random'), 219874112, 0), ('c', 9)), ('op', 'srawi', ('res', ('fn', 'random'), 249899592, 0), ('c', 9))})), 4294966784), (('sel', frozenset({('res', ('fn', 'random'), 249899592, 0), ('res', ('fn', 'random'), 219874112, 0)})), 1))), ('lin', 2147483392, ((('op', 'srawi', ('res', ('fn', 'random'), 219874112, 0), ('c', 9)), 4294966784), (('res', ('fn', 'random'), 219874112, 0), 1), (('sel', frozenset({('c', 0), ('c', 1)})), 4294966784)))})))
+libGLProgrammability	_InterpreterNoiseGeneratorSmoothHermiteCurve	SAME-FLOW				
+libGLProgrammability	_InterpreterNoiseGeneratorInterpolate	SAME-FLOW				
+libGLProgrammability	_InterpreterNoiseGeneratorInterpolatedNoise1D	SAME-FLOW				
+libGLProgrammability	_InterpreterNoiseGeneratorInterpolatedNoise2D	SAME-FLOW				
+libGLProgrammability	_InterpreterNoiseGeneratorInterpolatedNoise3D	SAME-FLOW				
+libGLProgrammability	_InterpreterNoiseGeneratorCalculate1D	UNRESOLVED	97bd6130/7233c (fn exp2)	UNRESOLVED:f1	(s (op fsub (dblw 0x43300000 (phi 0)) (fc 0x1.0000000000000p+52)))	(s (op fsub (dblw 0x43300000 (fldunk 4)) (fc 0x1.0000000000000p+52)))
+libGLProgrammability	_InterpreterNoiseGeneratorCalculate1D	UNRESOLVED	97bd6150/72390 (fn pow)	UNRESOLVED:f2	(op fsub (dblw 0x43300000 (lin 1 (((phi 0) 1)))) (fc 0x1.0000000000000p+52))	(op fsub (dblw 0x43300000 (lin 1 (((fldunk 4) 1)))) (fc 0x1.0000000000000p+52))
+libGLProgrammability	_InterpreterNoiseGeneratorCalculate2D	UNRESOLVED	97bd6220/724ac (fn exp2)	UNRESOLVED:f1	(s (op fsub (dblw 0x43300000 (phi 0)) (fc 0x1.0000000000000p+52)))	(s (op fsub (dblw 0x43300000 (fldunk 4)) (fc 0x1.0000000000000p+52)))
+libGLProgrammability	_InterpreterNoiseGeneratorCalculate2D	UNRESOLVED	97bd6240/72500 (fn pow)	UNRESOLVED:f2	(op fsub (dblw 0x43300000 (lin 1 (((phi 0) 1)))) (fc 0x1.0000000000000p+52))	(op fsub (dblw 0x43300000 (lin 1 (((fldunk 4) 1)))) (fc 0x1.0000000000000p+52))
+libGLProgrammability	_InterpreterNoiseGeneratorCalculate3D	UNRESOLVED	97bd6318/71aec (fn exp2)	UNRESOLVED:f1	(s (op fsub (dblw 0x43300000 (phi 0)) (fc 0x1.0000000000000p+52)))	(s (op fsub (dblw 0x43300000 (fldunk 4)) (fc 0x1.0000000000000p+52)))
+libGLProgrammability	_InterpreterNoiseGeneratorCalculate3D	UNRESOLVED	97bd6338/71b40 (fn pow)	UNRESOLVED:f2	(op fsub (dblw 0x43300000 (lin 1 (((phi 0) 1)))) (fc 0x1.0000000000000p+52))	(op fsub (dblw 0x43300000 (lin 1 (((fldunk 4) 1)))) (fc 0x1.0000000000000p+52))
+libGLProgrammability	_InterpreterRasterOpMachineCreate	SAME-FLOW				
+libGLProgrammability	_InterpreterRasterOpMachineInitialise	SAME-FLOW				
+libGLProgrammability	_InterpreterRasterOpMachineAttachEmulatorContext	SAME-FLOW				
+libGLProgrammability	_InterpreterRasterOpMachineAttachRuntimeCompiler	SAME-FLOW				
+libGLProgrammability	_InterpreterRasterOpMachine_DepthTest	SAME-FLOW				
+libGLProgrammability	_InterpreterRasterOpMachine_BufferMask	SAME-FLOW				
+libGLProgrammability	_InterpreterRasterOpMachineCalculateBlendingFactors	SAME-FLOW				
+libGLProgrammability	_InterpreterRasterOpMachineUpdateStencilBuffer	SAME-FLOW				
+libGLProgrammability	_glpRTCAddAChunk_97bd7cbc	SAME-FLOW				
+libGLProgrammability	_PPCRuntimeCompilerCreate	SAME-FLOW				
+libGLProgrammability	_PPCRuntimeCompilerInitialise	SAME-FLOW				
+libGLProgrammability	_PPCRuntimeCompilerInitialiseRegisterAllocator	SAME-LOOP				
+libGLProgrammability	_PPCRuntimeCompilerInitialiseVariableInfo	UNRESOLVED	97bd7e98/6cb7c (fn calloc)	UNRESOLVED:r3	(sel frozenset({('lin', 0, ((('ld', ('lin', 132, ((('ld', ('lin', 3620, ((('arg', 0), 1),)), 0, 4), 1),)), 0, 4), 1), (('ld', ('lin', 3588, ((('arg', 0), 1),)), 0, 4), 1))), ('lin', 0, ((('ld', ('lin', 3588, ((('arg', 0), 1),)), 0, 4), 1), (('ld', ('phi', ('lin', 132, ((('ld', ('lin', 3620, ((('arg', 0), 1),)), 0, 4), 1),))), 0, 4), 1)))}))	(sel frozenset({('ld', ('lin', 132, ((('ld', ('lin', 3620, ((('arg', 0), 1),)), 0, 4), 1),)), 0, 4), ('lin', 0, ((('ld', ('phi', ('lin', 132, ((('ld', ('lin', 3620, ((('arg', 0), 1),)), 0, 4), 1),))), 0, 4), 1), (('phi', ('c', 0)), 1)))}))
+libGLProgrammability	_PPCRuntimeCompilerFree	DIFFERENT	97bd7f40	(fn PPCTextureSamplerFree)	stock-only site	
+libGLProgrammability	_PPCRuntimeCompilerFree	DIFFERENT	6cc8c	(fn free)		head-only site
+libGLProgrammability	_PPCRuntimeCompilerOutputAllRegisters	SAME-FLOW				
+libGLProgrammability	_PPCRuntimeCompilerAttachEmulatorContext	SAME-FLOW				
+libGLProgrammability	_PPCRuntimeCompilerAttachEmulatorProgram	SAME-FLOW				
+libGLProgrammability	_PPCRuntimeCompilerSetOptionFlags	SAME-FLOW				
+libGLProgrammability	_PPCRuntimeCompilerCalculateIndirectAddress	SAME-FLOW				
+libGLProgrammability	_PPCRuntimeCompilerSaveAllTemporariesToMemory	SAME-LOOP				
+libGLProgrammability	_PPCRuntimeCompilerDirtyRegister	SAME-FLOW				
+libGLProgrammability	_PPCRuntimeCompilerDirtyRegistersWithIndirectData	UNRESOLVED	phi	UNRESOLVED:phi-update	loop stock 0 {(lin 1 (((phi 0) 1)))}	
+libGLProgrammability	_PPCRuntimeCompilerDirtyRegistersWithIndirectData	UNRESOLVED	phi	UNRESOLVED:phi-update	loop head 0 {(lin 1 (((phi 0) 1))) ; (lin 56 (((phi 0) 1)))}	
+libGLProgrammability	_PPCRuntimeCompilerDirtyRegistersContainingAttributes	UNRESOLVED	phi	UNRESOLVED:phi-update	loop stock 0 {(lin 1 (((phi 0) 1)))}	
+libGLProgrammability	_PPCRuntimeCompilerDirtyRegistersContainingAttributes	UNRESOLVED	phi	UNRESOLVED:phi-update	loop head 0 {(lin 1 (((phi 0) 1))) ; (lin 56 (((phi 0) 1)))}	
+libGLProgrammability	_PPCRuntimeCompilerDirtyRegistersContainingTemps	UNRESOLVED	phi	UNRESOLVED:phi-update	loop stock 0 {(lin 1 (((phi 0) 1)))}	
+libGLProgrammability	_PPCRuntimeCompilerDirtyRegistersContainingTemps	UNRESOLVED	phi	UNRESOLVED:phi-update	loop head 0 {(lin 1 (((phi 0) 1))) ; (lin 56 (((phi 0) 1)))}	
+libGLProgrammability	_PPCRuntimeCompilerDirtyRegistersContainingParams	SAME-LOOP				
+libGLProgrammability	_PPCRuntimeCompilerSetRegister	SAME-FLOW				
+libGLProgrammability	_PPCRuntimeCompilerGetBaseIndexInRegister	SAME-FLOW				
+libGLProgrammability	_PPCRuntimeCompilerBuildTransferSwizzle	SAME-FLOW				
+libGLProgrammability	_PPCRuntimeCompilerFindVariableInfo	SAME-FLOW				
+libGLProgrammability	_PPCRuntimeCompilerLoadSourceAV	SAME-FLOW				
+libGLProgrammability	_PPCRuntimeCompilerWriteEpilogNO	SAME-FLOW				
+libGLProgrammability	_PPCRuntimeCompilerWriteEpilogAV	SAME-FLOW				
+libGLProgrammability	_PPCRuntimeCompilerLoop	SAME-FLOW				
+libGLProgrammability	_PPCRuntimeCompilerGetCompiledResult	SAME-FLOW				
+libGLProgrammability	_PPCTextureSamplerCreate	SAME-FLOW				
+libGLProgrammability	_PPCTextureSamplerInitialise	SAME-FLOW				
+libGLProgrammability	_PPCTextureSamplerAttachGLDContext	SAME-FLOW				
+libGLProgrammability	_PPCTextureSamplerSetProjectionEnabled	SAME-FLOW				
+libGLProgrammability	_PPCTextureSamplerSetLodBiasEnabled	SAME-FLOW				
+libGLProgrammability	_glpRTCAddAChunk_97be1c2c	SAME-FLOW				
+libGLProgrammability	_PPCTextureSamplerSampleTexel1DRTCNO	SAME-FLOW				
+libGLProgrammability	_PPCTextureSamplerSampleTexel3DRTCNO	SAME-FLOW				
+libGLProgrammability	_PPCTextureSamplerWrapCoordinates2DRTCAV	UNRESOLVED	97be21c4/76e1c (fn glpRTCAddAChunk)	UNRESOLVED:r3	(sel frozenset({('c', 2546181948), ('c', 2546181836), ('c', 2546181900), ('c', 2546181800)}))	(sel frozenset({('c', 937764), ('c', 937812), ('c', 937664), ('c', 937700)}))
+libGLProgrammability	_PPCNoiseGeneratorCreate	SAME-FLOW				
+libGLProgrammability	_PPCNoiseGeneratorInitialise	UNRESOLVED	97be4010/78e84 (fn random)	UNRESOLVED:r3	(phi (sel frozenset({('lin', 2147483392, ((('op', 'addze', ('op', 'srawi', ('res', ('fn', 'random'), 249899592, 0), ('c', 9))), 4294966784), (('res', ('fn', 'random'), 249899592, 0), 1))), ('lin', 2147483392, ((('op', 'addze', ('op', 'srawi', ('res', ('fn', 'random'), 150592339, 0), ('c', 9))), 4294966784), (('res', ('fn', 'random'), 150592339, 0), 1)))})))	(phi (sel frozenset({('lin', 2147483392, ((('sel', frozenset({('c', 0), ('c', 1)})), 4294966784), (('sel', frozenset({('op', 'srawi', ('res', ('fn', 'random'), 248190772, 0), ('c', 9)), ('op', 'srawi', ('res', ('fn', 'random'), 249899592, 0), ('c', 9))})), 4294966784), (('sel', frozenset({('res', ('fn', 'random'), 248190772, 0), ('res', ('fn', 'random'), 249899592, 0)})), 1))), ('lin', 2147483392, ((('op', 'srawi', ('res', ('fn', 'random'), 248190772, 0), ('c', 9)), 4294966784), (('res', ('fn', 'random'), 248190772, 0), 1), (('sel', frozenset({('c', 0), ('c', 1)})), 4294966784)))})))
+libGLProgrammability	_glpRTCAddAChunk_97be4088	SAME-FLOW				
+libGLProgrammability	_PPCNoiseGeneratorCalculate1DAVRTC	UNRESOLVED	phi	UNRESOLVED:phi-update	loop stock (lin 8 (((arg 1) 1))) {(lin 12 (((phi (lin 8 (((arg 1) 1)))) 1) ((res (fn glpRTCAddAChunk_97be4088) 208320483 0) 4)))}	
+libGLProgrammability	_PPCNoiseGeneratorCalculate1DAVRTC	UNRESOLVED	phi	UNRESOLVED:phi-update	loop head (lin 8 (((arg 1) 1))) {(lin 12 (((phi (lin 8 (((arg 1) 1)))) 1) ((res (fn glpRTCAddAChunk_97be4088) 65302340 0) 4) ((res (fn glpRTCAddAChunk_97be4088) 79878730 0) 4)))}	
+libGLProgrammability	_PPCNoiseGeneratorCalculate2DAVRTC	UNRESOLVED	phi	UNRESOLVED:phi-update	loop stock (lin 8 (((arg 1) 1))) {(lin 12 (((phi (lin 8 (((arg 1) 1)))) 1) ((res (fn glpRTCAddAChunk_97be4088) 208320483 0) 4)))}	
+libGLProgrammability	_PPCNoiseGeneratorCalculate2DAVRTC	UNRESOLVED	phi	UNRESOLVED:phi-update	loop head (lin 8 (((arg 1) 1))) {(lin 12 (((phi (lin 8 (((arg 1) 1)))) 1) ((res (fn glpRTCAddAChunk_97be4088) 79878730 0) 4) ((res (fn glpRTCAddAChunk_97be4088) 94224857 0) 4)))}	
+libGLProgrammability	_PPCNoiseGeneratorCalculate3DAVRTC	UNRESOLVED	phi	UNRESOLVED:phi-update	loop stock (lin 8 (((arg 1) 1))) {(lin 12 (((phi (lin 8 (((arg 1) 1)))) 1) ((res (fn glpRTCAddAChunk_97be4088) 208320483 0) 4)))}	
+libGLProgrammability	_PPCNoiseGeneratorCalculate3DAVRTC	UNRESOLVED	phi	UNRESOLVED:phi-update	loop head (lin 8 (((arg 1) 1))) {(lin 12 (((phi (lin 8 (((arg 1) 1)))) 1) ((res (fn glpRTCAddAChunk_97be4088) 263470151 0) 4) ((res (fn glpRTCAddAChunk_97be4088) 79878730 0) 4)))}	
+libGLProgrammability	_PPCNoiseGeneratorCalculate4DAVRTC	SAME-FLOW				
+libGLProgrammability	_PPCRasterOpMachineCreate	SAME-FLOW				
+libGLProgrammability	_PPCRasterOpMachineInitialise	SAME-FLOW				
+libGLProgrammability	_PPCRasterOpMachineAttachEmulatorContext	SAME-FLOW				
+libGLProgrammability	_PPCRasterOpMachineAttachRuntimeCompiler	SAME-FLOW				
+libGLProgrammability	_PPCRasterOpMachine_DepthTestRTCAV	SAME-FLOW				
+libGLProgrammability	_PPCRasterOpMachine_BlendingRTCAV	UNRESOLVED	97be4de8/79a14 (fn PPCRasterOpMachineCalculateBlendingFactorsRTCAV)	UNRESOLVED:r3	TOP	TOP
+libGLProgrammability	_PPCRasterOpMachine_LogicOpRTCAV	SAME-FLOW				
+libGLProgrammability	_PPCRasterOpMachine_BufferMaskRTCAV	SAME-FLOW				
+libGLProgrammability	_PPCRasterOpMachineCalculateBlendingFactorsRTCAV	SAME-FLOW				
+libGLProgrammability	_PPCRasterOpMachineUpdateStencilBufferRTCAV	SAME-FLOW				
+libGLProgrammability	_PPCConstantsAndScratchCreate	SAME-FLOW				
+libGLProgrammability	_PPCConstantsAndScratchInitialise	SAME-FLOW				
+libGLProgrammability	_PPEmulatorAttachProgram	SAME-FLOW				
+libGLProgrammability	_PPEmulatorGetEmulationLevel	SAME-FLOW				
+libGLProgrammability	_PPEmulatorFramebufferFormat	SAME-FLOW				
+libGLProgrammability	_PPEmulatorEmulateSingleOp	SAME-FLOW				
+libGLProgrammability	_PPEmulatorRunNoop	SAME-FLOW				
+libGLProgrammability	_PPEmulatorVariableSwizzleFromMask	SAME-FLOW				
+libGLProgrammability	_PPEmulatorVariableMaskFromSwizzle	SAME-FLOW				
+libGLProgrammability	_ncpy_97be5f58	SAME-FLOW				
+libGLProgrammability	_glpWriteSizeTypePrecision	UNRESOLVED	97be60a0/7ef50 (fn ncpy)	UNRESOLVED:r3	(lin 0 (((sel frozenset({('lin', 0, ((('arg', 0), 1), (('res', ('fn', 'ncpy'), 204489090, 0), 1))), ('lin', 0, ((('arg', 0), 1), (('res', ('fn', 'ncpy'), 13575660, 0), 1), (('sel', frozenset({('lin', 1, ((('phi', ('c', 0)), 1),)), ('c', 0), ('c', 1)})), 1)))})) 1) ((sel frozenset({('lin', 1, ((('phi', ('c', 0)), 1),)), ('c', 0), ('c', 1)})) 1)))	(lin 0 (((sel frozenset({('lin', 0, ((('arg', 0), 1), (('res', ('fn', 'ncpy_97be5f58'), 81585551, 0), 1))), ('lin', 0, ((('arg', 0), 1), (('res', ('fn', 'ncpy_97be5f58'), 59328224, 0), 1), (('sel', frozenset({('lin', 1, ((('phi', ('c', 0)), 1),)), ('c', 0), ('c', 1)})), 1)))})) 1) ((sel frozenset({('lin', 1, ((('phi', ('c', 0)), 1),)), ('c', 0), ('c', 1)})) 1)))
+libGLProgrammability	_glpWritePrecision	SAME-FLOW				
+libGLProgrammability	_glpWriteOperandSize	UNRESOLVED	97be6444/7f480 (fn ncpy)	UNRESOLVED:r3	(lin 0 (((sel frozenset({('lin', 0, ((('arg', 0), 1), (('res', ('fn', 'ncpy'), 204489090, 0), 1))), ('lin', 0, ((('arg', 0), 1), (('res', ('fn', 'ncpy'), 120273061, 0), 1), (('sel', frozenset({('lin', 1, ((('phi', ('c', 0)), 1),)), ('c', 0), ('c', 1)})), 1)))})) 1) ((sel frozenset({('lin', 1, ((('phi', ('c', 0)), 1),)), ('c', 0), ('c', 1)})) 1)))	(lin 0 (((sel frozenset({('lin', 0, ((('arg', 0), 1), (('res', ('fn', 'ncpy_97be5f58'), 245081986, 0), 1), (('sel', frozenset({('lin', 1, ((('phi', ('c', 0)), 1),)), ('c', 0), ('c', 1)})), 1))), ('lin', 0, ((('arg', 0), 1), (('res', ('fn', 'ncpy_97be5f58'), 73844107, 0), 1), (('sel', frozenset({('c', 0), ('c', 1)})), 1))), ('lin', 0, ((('arg', 0), 1), (('res', ('fn', 'ncpy_97be5f58'), 81585551, 0), 1)))})) 1) ((sel frozenset({('lin', 1, ((('phi', ('c', 0)), 1),)), ('c', 0), ('c', 1)})) 1)))
+libGLProgrammability	_glpWriteSizeType	UNRESOLVED	97be6520/7f5a0 (fn ncpy)	UNRESOLVED:r3	(lin 0 (((sel frozenset({('lin', 0, ((('arg', 0), 1), (('res', ('fn', 'ncpy'), 204489090, 0), 1))), ('lin', 0, ((('arg', 0), 1), (('res', ('fn', 'ncpy'), 13575660, 0), 1), (('sel', frozenset({('lin', 1, ((('phi', ('c', 0)), 1),)), ('c', 0), ('c', 1)})), 1)))})) 1) ((sel frozenset({('lin', 1, ((('phi', ('c', 0)), 1),)), ('c', 0), ('c', 1)})) 1)))	(lin 0 (((sel frozenset({('lin', 0, ((('arg', 0), 1), (('res', ('fn', 'ncpy_97be5f58'), 81585551, 0), 1))), ('lin', 0, ((('arg', 0), 1), (('res', ('fn', 'ncpy_97be5f58'), 59328224, 0), 1), (('sel', frozenset({('lin', 1, ((('phi', ('c', 0)), 1),)), ('c', 0), ('c', 1)})), 1)))})) 1) ((sel frozenset({('lin', 1, ((('phi', ('c', 0)), 1),)), ('c', 0), ('c', 1)})) 1)))
+libGLProgrammability	_glpWriteClampSat	SAME-FLOW				
+libGLProgrammability	_glpWriteAddressOperand	SAME-LOOP				
+libGLProgrammability	_glpWriteSourceOperandSwizzle	SAME-FLOW				
+libGLProgrammability	_glpWriteSourceOperand_97be7fc0	UNRESOLVED	97be80e0/81a6c (fn glpWriteOperandSize)	UNRESOLVED:r3	TOP	TOP
+libGLProgrammability	_glpWriteTextureOperand_97be8478	UNRESOLVED	97be84f4/81fb4 (fn glpWriteSourceOperand)	UNRESOLVED:r4	(sel frozenset({('arg', 1), ('lin', 0, ((('arg', 1), 1), (('sel', frozenset({('lin', 1, ((('phi', ('c', 0)), 1),)), ('c', 0), ('c', 1)})), 1)))}))	(sel frozenset({('lin', 1, ((('arg', 1), 1),)), ('lin', 0, ((('arg', 1), 1), (('sel', frozenset({('lin', 1, ((('sel', frozenset({('phi', ('c', 1)), ('c', 0)})), 1),)), ('lin', 1, ((('sel', frozenset({('c', 0), ('c', 1)})), 1),)), ('c', 1)})), 1))), ('lin', 0, ((('arg', 1), 1), (('sel', frozenset({('c', 1), ('lin', 1, ((('sel', frozenset({('c', 0), ('c', 1)})), 1),))})), 1)))}))
+libGLProgrammability	_glpWriteTextureOperand_97be8478	UNRESOLVED	97be8514/81f94 (fn ncpy)	UNRESOLVED:r3	(sel frozenset({('arg', 1), ('lin', 0, ((('arg', 1), 1), (('sel', frozenset({('lin', 1, ((('phi', ('c', 0)), 1),)), ('c', 0), ('c', 1)})), 1)))}))	(sel frozenset({('lin', 1, ((('arg', 1), 1),)), ('lin', 0, ((('arg', 1), 1), (('sel', frozenset({('lin', 1, ((('sel', frozenset({('phi', ('c', 1)), ('c', 0)})), 1),)), ('lin', 1, ((('sel', frozenset({('c', 0), ('c', 1)})), 1),)), ('c', 1)})), 1))), ('lin', 0, ((('arg', 1), 1), (('sel', frozenset({('c', 1), ('lin', 1, ((('sel', frozenset({('c', 0), ('c', 1)})), 1),))})), 1)))}))
+libGLProgrammability	_isTempArrayStart	SAME-FLOW				
+libGLProgrammability	_isParamArrayStart_97be9b80	SAME-FLOW				
+libGLProgrammability	_InsertLabel	SAME-FLOW				
+libGLProgrammability	_adjustAllocation_97be9cb4	SAME-FLOW				
+libGLProgrammability	_handleDigit_97bf0d2c	SAME-FLOW				
+libGLProgrammability	_PPStreamChunkCreateWithType	SAME-FLOW				
+libGLProgrammability	_PPStreamChunkListInsertChunkBeforeChunk	SAME-FLOW				
+libGLProgrammability	_PPStreamChunkListInsertChunkAfterChunk	SAME-FLOW				
+libGLProgrammability	_PPStreamChunkListRemoveChunkNoFree	SAME-FLOW				
+libGLProgrammability	_PPStreamAddTempUsageArray	SAME-FLOW				
+libGLProgrammability	_PPStreamAddAddressUsage	SAME-FLOW				
+libGLProgrammability	_PPStreamAddParamBindingArray	SAME-FLOW				
+libGLProgrammability	_PPStreamInsertOperationBeforeChunk	UNRESOLVED	97bf153c/8c3c8 (fn PPStreamChunkListInsertChunkBeforeChunk)	UNRESOLVED:r4	(sel frozenset({('res', ('fn', 'calloc'), 9226613, 0), ('res', ('fn', 'calloc'), 93902090, 0)}))	(res (fn calloc) 20469947 0)
+libGLProgrammability	_PPStreamInsertOperationBeforeChunk	UNRESOLVED	97bf1488/8c2e8 (fn calloc)	UNRESOLVED:r3	(lin 12 (((sel frozenset({('lin', 57, ((('ld', ('lin', 52, ((('arg', 1), 1),)), 0, 4), 1),)), ('c', 56)})) 1)))	(sel frozenset({('lin', 69, ((('ld', ('lin', 52, ((('arg', 1), 1),)), 0, 4), 1),)), ('c', 68)}))
+libGLProgrammability	_PPStreamInsertOperationBeforeChunk	UNRESOLVED	97bf14c0/8c324 (fn memmove)	UNRESOLVED:r3	(lin 68 (((sel frozenset({('res', ('fn', 'calloc'), 9226613, 0), ('res', ('fn', 'calloc'), 93902090, 0)})) 1)))	(lin 68 (((res (fn calloc) 20469947 0) 1)))
+libGLProgrammability	_PPStreamInsertOperationAfterChunk	UNRESOLVED	97bf1628/8c4ec (fn PPStreamChunkListInsertChunkAfterChunk)	UNRESOLVED:r4	(sel frozenset({('res', ('fn', 'calloc'), 9226613, 0), ('res', ('fn', 'calloc'), 93902090, 0)}))	(res (fn calloc) 20469947 0)
+libGLProgrammability	_PPStreamInsertOperationAfterChunk	UNRESOLVED	97bf15a8/8c448 (fn calloc)	UNRESOLVED:r3	(lin 12 (((sel frozenset({('lin', 57, ((('ld', ('lin', 52, ((('arg', 1), 1),)), 0, 4), 1),)), ('c', 56)})) 1)))	(sel frozenset({('lin', 69, ((('ld', ('lin', 52, ((('arg', 1), 1),)), 0, 4), 1),)), ('c', 68)}))
+libGLProgrammability	_PPStreamInsertOperationAfterChunk	UNRESOLVED	97bf15e0/8c484 (fn memmove)	UNRESOLVED:r3	(lin 68 (((sel frozenset({('res', ('fn', 'calloc'), 9226613, 0), ('res', ('fn', 'calloc'), 93902090, 0)})) 1)))	(lin 68 (((res (fn calloc) 20469947 0) 1)))
+libGLProgrammability	_PPStreamAddLabel	SAME-FLOW				
+libGLProgrammability	_PPStreamRemoveLabelsAtOperationIndex	SAME-LOOP				
+libGLProgrammability	_PPStreamAddRasterOp	SAME-FLOW				
+libGLProgrammability	_PPStreamRenumberOperandIndices	SAME-FLOW				
+libGLProgrammability	_renumberTempArrayIndices	SAME-FLOW				
+libGLProgrammability	_renumberParamArrayIndices	SAME-FLOW				
+libGLProgrammability	_renumberLabels	SAME-FLOW				
+libGLProgrammability	_PPStreamChangeBranchTargets	SAME-FLOW				
+libGLProgrammability	_PPStreamGetArray	SAME-FLOW				
+libGLProgrammability	_PPStreamRemoveOperation	UNRESOLVED	97bf2794/8dedc (fn renumberLabels)	UNRESOLVED:r5	(sel frozenset({('op', 'and', ('c', 262143), ('op', 'rlwimi', ('ld', ('lin', 12, ((('ld', ('lin', 8, ((('arg', 1), 1),)), 0, 4), 1),)), 0, 4), ('op', 'lshr', ('op', 'and', ('c', 469762048), ('ld', ('lin', 12, ((('arg', 1), 1),)), 0, 4)), ('c', 26)), ('c', 26), ('c', 3), ('c', 5))), ('c', 0)}))	(sel frozenset({('op', 'and', ('c', 262143), ('ld', ('lin', 12, ((('ld', ('lin', 8, ((('arg', 1), 1),)), 0, 4), 1),)), 0, 4)), ('c', 0)}))
+libGLProgrammability	_adjustAllocation_97bf27d4	SAME-FLOW				
+libGLProgrammability	_ncpy_97bf2850	SAME-FLOW				
+libGLProgrammability	_glpSourceSign	SAME-FLOW				
+libGLProgrammability	_glpSourceComponents	SAME-FLOW				
+libGLProgrammability	_glpWriteComponentsWithDestinationSwizzle	SAME-FLOW				
+libGLProgrammability	_glpWriteSourceOperand_97bf30b8	SAME-FLOW				
+libGLProgrammability	_glpWriteDestinationOperand_97bf3658	UNRESOLVED	97bf3784/8f544 (fn glpSourceComponents)	UNRESOLVED:r4	(sel frozenset({('lin', 0, ((('res', ('fn', 'ncpy_97bf2850'), 60126995, 0), 1), (('sel', frozenset({('arg', 1), ('lin', 0, ((('arg', 1), 1), (('sel', frozenset({('c', 1), ('c', 0), ('lin', 1, ((('phi', ('c', 0)), 1),))})), 1)))})), 1))), ('lin', 0, ((('arg', 1), 1), (('res', ('fn', 'ncpy_97bf2850'), 35962080, 0), 1)))}))	(lin 0 (((sel frozenset({('arg', 1), ('lin', 0, ((('arg', 1), 1), (('sel', frozenset({('c', 1), ('c', 0), ('lin', 1, ((('phi', ('c', 0)), 1),))})), 1)))})) 1) ((sel frozenset({('res', ('fn', 'ncpy_97bf2850'), 32302555, 0), ('res', ('fn', 'ncpy_97bf2850'), 35962080, 0), ('res', ('fn', 'ncpy_97bf2850'), 151370913, 0)})) 1)))
+libGLProgrammability	_glpWriteDestinationOperand_97bf3658	UNRESOLVED	97bf379c/8f510 (fn glpWriteDestinationMask)	UNRESOLVED:r4	(sel frozenset({('lin', 0, ((('res', ('fn', 'ncpy_97bf2850'), 60126995, 0), 1), (('sel', frozenset({('arg', 1), ('lin', 0, ((('arg', 1), 1), (('sel', frozenset({('c', 1), ('c', 0), ('lin', 1, ((('phi', ('c', 0)), 1),))})), 1)))})), 1))), ('lin', 0, ((('arg', 1), 1), (('res', ('fn', 'ncpy_97bf2850'), 35962080, 0), 1)))}))	(lin 0 (((sel frozenset({('arg', 1), ('lin', 0, ((('arg', 1), 1), (('sel', frozenset({('c', 1), ('c', 0), ('lin', 1, ((('phi', ('c', 0)), 1),))})), 1)))})) 1) ((sel frozenset({('res', ('fn', 'ncpy_97bf2850'), 32302555, 0), ('res', ('fn', 'ncpy_97bf2850'), 35962080, 0), ('res', ('fn', 'ncpy_97bf2850'), 151370913, 0)})) 1)))
+libGLProgrammability	_isParamArrayStart_97c017c0	SAME-FLOW				
+libGLProgrammability	_glpFreePPShaderToProgram	SAME-FLOW				
+libGLProgrammability	_handleDigit_97c05b70	SAME-FLOW				
+libGLProgrammability	_clearFuncInfoList	SAME-FLOW				
+libGLProgrammability	_UpdateFunctionIndex	SAME-FLOW				
+libGLProgrammability	_RecordFunctionCall	UNRESOLVED	97c05ccc/a7510 (fn clearFuncInfoList)	UNRESOLVED:r4	(lin 128 (((arg 2) 1)))	(lin 128 (((sel frozenset({('arg', 2), ('c', 0)})) 1)))
+libGLProgrammability	_RecordFunctionCall	UNRESOLVED	97c05cc0/a7504 (fn malloc)	UNRESOLVED:r3	(lin 4096 (((arg 2) 32)))	(lin 4096 (((sel frozenset({('lin', 0, ((('arg', 2), 32),)), ('c', 0)})) 1)))
+libGLProgrammability	_RecordFunctionCall	UNRESOLVED	97c05cdc/a7520 (fn memcpy)	UNRESOLVED:r5	(lin 0 (((arg 2) 32)))	(sel frozenset({('lin', 0, ((('arg', 2), 32),)), ('c', 0)}))
+libGLProgrammability	_RecordFunctionEdge	SAME-FLOW				
+libGLProgrammability	_ClearJumpTable	SAME-FLOW				
+libGLProgrammability	_UpdateFunctionTable	SAME-FLOW				
+libGLProgrammability	_FindFunctionIndex	SAME-FLOW				
+libGLProgrammability	_GetStreamArray_97c06668	SAME-FLOW				
+libGLProgrammability	_FindMatchingAvailableCopy	SAME-FLOW				
+libGLProgrammability	_UpdateACUsingAvailableCopyTable	UNRESOLVED	97c06924/a8380 (fn GetStreamArray)	UNRESOLVED:r6	(phi 0)	(ld (arg 1) 0 4)
+libGLProgrammability	_UpdateACUsingAvailableCopyTable	UNRESOLVED	97c06924/a8380 (fn GetStreamArray)	UNRESOLVED:r7	(ld (arg 1) 0 4)	(sel frozenset({('phi', ('c', 0)), ('phi', ('c', 1))}))
+libGLProgrammability	_UpdateACUsingAvailableCopyTable	UNRESOLVED	97c06924/a8380 (fn GetStreamArray)	UNRESOLVED:r8	(sel frozenset({('lin', 1, ((('phi', ('c', 0)), 1),)), ('c', 1)}))	(sel frozenset({('phi', ('c', 0)), ('phi', ('c', 1))}))
+libGLProgrammability	_RemoveFromAvailableCopyTable	SAME-LOOP				
+libGLProgrammability	_CopyPropagateOperation	SAME-FLOW				
+libGLProgrammability	_EndLocalAvailableCopyList	SAME-FLOW				
+libGLProgrammability	_glpPPShaderLinearize	SAME-FLOW				
+libGLProgrammability	_glpFreePPShaderLinearize	SAME-FLOW				
+libGLProgrammability	_BitSetNew	SAME-FLOW				
+libGLProgrammability	_BitSetClone	SAME-FLOW				
+libGLProgrammability	_BitSetFree	SAME-FLOW				
+libGLProgrammability	_BitSetGetSizeInBits	SAME-FLOW				
+libGLProgrammability	_BitSetGetEquals	SAME-FLOW				
+libGLProgrammability	_BitSetSetEquals	SAME-FLOW				
+libGLProgrammability	_BitSetClearEquals	SAME-FLOW				
+libGLProgrammability	_BitSetSetRangeEquals	SAME-FLOW				
+libGLProgrammability	_BitSetSetRangeEqualsInternal	SAME-FLOW				
+libGLProgrammability	_BitSetExpandEquals	SAME-FLOW				
+libGLProgrammability	_BitSetSetSizeEquals	SAME-FLOW				
+libGLProgrammability	_BitSetNextSetBit	SAME-FLOW				
+libGLProgrammability	_BitSetAndEquals	SAME-FLOW				
+libGLProgrammability	_BitSetAndNotEquals	SAME-FLOW				
+libGLProgrammability	_BitSetOrEquals	SAME-FLOW				
+libGLProgrammability	_BitSetXorEquals	SAME-FLOW				
+libGLProgrammability	_BitSetCopyEquals	SAME-FLOW				
+libGLProgrammability	_BitSetEqualsTest	SAME-LOOP				
+libGLProgrammability	_BitSetAndTest	UNRESOLVED	phi	UNRESOLVED:phi-update	loop stock 0 {(lin 1 (((phi 0) 1))) ; (op or (op and (res (fn BitSetGetEquals) 160956912 0) (res (fn BitSetGetEquals) 209771829 0)) (phi 0))}	
+libGLProgrammability	_BitSetAndTest	UNRESOLVED	phi	UNRESOLVED:phi-update	loop head 0 {(lin 1 (((phi 0) 1))) ; (op or (op and (res (fn BitSetGetEquals) 160956912 0) (res (fn BitSetGetEquals) 209771829 0)) (phi 0)) ; (res (fn BitSetGetEquals) 160956912 0)}	
+libGLProgrammability	_BitSetAndNotTest	UNRESOLVED	phi	UNRESOLVED:phi-update	loop stock 0 {(lin 1 (((phi 0) 1))) ; (op or (op andc (res (fn BitSetGetEquals) 209771829 0) (res (fn BitSetGetEquals) 160956912 0)) (phi 0))}	
+libGLProgrammability	_BitSetAndNotTest	UNRESOLVED	phi	UNRESOLVED:phi-update	loop head 0 {(lin 1 (((phi 0) 1))) ; (op andc (res (fn BitSetGetEquals) 209771829 0) (res (fn BitSetGetEquals) 160956912 0)) ; (op or (op andc (res (fn BitSetGetEquals) 209771829 0) (res (fn BitSetGetEquals) 160956912 0)) (phi 0))}	
+libGLProgrammability	_BitSetOrTest	UNRESOLVED	phi	UNRESOLVED:phi-update	loop stock 0 {(lin 1 (((phi 0) 1))) ; (op or (op or (res (fn BitSetGetEquals) 160956912 0) (res (fn BitSetGetEquals) 209771829 0)) (phi 0))}	
+libGLProgrammability	_BitSetOrTest	UNRESOLVED	phi	UNRESOLVED:phi-update	loop head 0 {(lin 1 (((phi 0) 1))) ; (op or (op or (phi 0) (res (fn BitSetGetEquals) 209771829 0)) (res (fn BitSetGetEquals) 160956912 0)) ; (res (fn BitSetGetEquals) 160956912 0)}	
+libGLProgrammability	_BitSetXorTest	UNRESOLVED	phi	UNRESOLVED:phi-update	loop stock 0 {(lin 1 (((phi 0) 1))) ; (op or (op xor (res (fn BitSetGetEquals) 160956912 0) (res (fn BitSetGetEquals) 209771829 0)) (phi 0))}	
+libGLProgrammability	_BitSetXorTest	UNRESOLVED	phi	UNRESOLVED:phi-update	loop head 0 {(lin 1 (((phi 0) 1))) ; (op or (op xor (res (fn BitSetGetEquals) 160956912 0) (res (fn BitSetGetEquals) 209771829 0)) (phi 0)) ; (res (fn BitSetGetEquals) 160956912 0)}	
+libGLProgrammability	_defaultHashFunction	SAME-FLOW				
+libGLProgrammability	_defaultEqualsFunction	SAME-FLOW				
+libGLProgrammability	_HashSetNew	SAME-FLOW				
+libGLProgrammability	_HashSetFree	SAME-LOOP-INIT	phi	LOOP-UPDATE-UNVERIFIED	loop stock 0	
+libGLProgrammability	_HashSetFree	SAME-LOOP-INIT	phi	LOOP-UPDATE-UNVERIFIED	loop head 0	
+libGLProgrammability	_HashSetIteratorSetup	SAME-FLOW				
+libGLProgrammability	_HashSetIteratorNext	SAME-FLOW				
+libGLProgrammability	_HashTableNew	SAME-FLOW				
+libGLProgrammability	_HashTableFree	UNRESOLVED	97c08b10/aac44 (fn free)	UNRESOLVED:r3	(sel frozenset({('ld', ('ld', ('lin', 4, ((('ld', ('lin', 4, ((('ld', ('arg', 0), 0, 4), 1),)), 0, 4), 1),)), 0, 4), 0, 4), ('ld', ('lin', 0, ((('ld', ('lin', 4, ((('phi', ('sel', frozenset({('lin', 0, ((('ld', ('lin', 4, ((('ld', ('arg', 0), 0, 4), 1),)), 0, 4), 1), (('phi', ('c', 0)), 8))), ('ld', ('lin', 4, ((('ld', ('arg', 0), 0, 4), 1),)), 0, 4)}))), 1),)), 0, 4), 1), (('phi', ('c', 0)), 4))), 0, 4), ('ld', ('lin', 0, ((('ld', ('lin', 4, ((('phi', ('lin', 0, ((('ld', ('lin', 4, ((('ld', ('arg', 0), 0, 4), 1),)), 0, 4), 1), (('phi', ('c', 0)), 8)))), 1),)), 0, 4), 1), (('phi', ('c', 0)), 4))), 0, 4)}))	(sel frozenset({('ld', ('lin', 0, ((('ld', ('lin', 4, ((('phi', ('ld', ('lin', 4, ((('ld', ('arg', 0), 0, 4), 1),)), 0, 4)), 1),)), 0, 4), 1), (('phi', ('c', 0)), 4))), 0, 4), ('ld', ('ld', ('lin', 4, ((('ld', ('lin', 4, ((('ld', ('arg', 0), 0, 4), 1),)), 0, 4), 1),)), 0, 4), 0, 4), ('ld', ('lin', 0, ((('ld', ('lin', 4, ((('phi', ('sel', frozenset({('lin', 0, ((('ld', ('lin', 4, ((('ld', ('arg', 0), 0, 4), 1),)), 0, 4), 1), (('phi', ('c', 0)), 8))), ('ld', ('lin', 4, ((('ld', ('arg', 0), 0, 4), 1),)), 0, 4)}))), 1),)), 0, 4), 1), (('phi', ('c', 0)), 4))), 0, 4), ('ld', ('lin', 0, ((('ld', ('lin', 4, ((('phi', ('sel', frozenset({('phi', ('lin', 0, ((('ld', ('lin', 4, ((('ld', ('arg', 0), 0, 4), 1),)), 0, 4), 1), (('phi', ('c', 0)), 8)))), ('ld', ('lin', 4, ((('ld', ('arg', 0), 0, 4), 1),)), 0, 4)}))), 1),)), 0, 4), 1), (('phi', ('c', 0)), 4))), 0, 4)}))
+libGLProgrammability	_GetValidArgs	SAME-FLOW				
+libGLProgrammability	_GetStreamArray_97c08e40	SAME-FLOW				
+libGLProgrammability	_GetRegisterIndicies	SAME-FLOW				
+libGLProgrammability	_GetRegister	SAME-FLOW				
+libGLProgrammability	_BuildGenKill	UNRESOLVED	97c090ec/ab380 (fn BitSetGetEquals)	UNRESOLVED:r3	(ld TOP 0 4)	(ld TOP 0 4)
+libGLProgrammability	_BuildGenKill	UNRESOLVED	97c090ec/ab380 (fn BitSetGetEquals)	UNRESOLVED:r4	(ld TOP 0 4)	(ld TOP 0 4)
+libGLProgrammability	_BuildGenKill	UNRESOLVED	97c09100/ab394 (fn BitSetSetEquals)	UNRESOLVED:r3	(ld TOP 0 4)	(ld TOP 0 4)
+libGLProgrammability	_BuildGenKill	UNRESOLVED	97c09100/ab394 (fn BitSetSetEquals)	UNRESOLVED:r4	(ld TOP 0 4)	(ld TOP 0 4)
+libGLProgrammability	_BuildGenKill	UNRESOLVED	97c09150/ab400 (fn BitSetSetEquals)	UNRESOLVED:r3	(ld TOP 0 4)	(ld TOP 0 4)
+libGLProgrammability	_BuildGenKill	UNRESOLVED	97c09150/ab400 (fn BitSetSetEquals)	UNRESOLVED:r4	(ld TOP 0 4)	(ld TOP 0 4)
+libGLProgrammability	_RegistersReInterfere	UNRESOLVED	phi	UNRESOLVED:phi-update	loop stock (res (fn BitSetFirstSetBit) 8227488 0) {(res (fn BitSetNextSetBit) 219281028 0) ; (res (fn BitSetNextSetBit) 55382113 0)}	
+libGLProgrammability	_RegistersReInterfere	UNRESOLVED	phi	UNRESOLVED:phi-update	loop head (res (fn BitSetFirstSetBit) 8227488 0) {(res (fn BitSetNextSetBit) 219281028 0)}	
+libGLProgrammability	_RegisterIsMergeable	SAME-FLOW				
+libGLProgrammability	_RegisterIsFixed	SAME-FLOW				
+libGLProgrammability	_RegisterVectorIsFixed	SAME-FLOW				
+libGLProgrammability	_RegisterAdd	SAME-FLOW				
+libGLProgrammability	_RegisterFree	SAME-FLOW				
+libGLProgrammability	_InstructionFree	SAME-FLOW				
+libGLProgrammability	_BlockAdd	SAME-FLOW				
+libGLProgrammability	_BlockFree	SAME-LOOP-INIT	phi	LOOP-UPDATE-UNVERIFIED	loop stock 0	
+libGLProgrammability	_BlockFree	SAME-LOOP-INIT	phi	LOOP-UPDATE-UNVERIFIED	loop head 0	
+libGLProgrammability	_RegistersInitialize	UNRESOLVED	phi	UNRESOLVED:phi-update	loop stock 0 {(lin 1 (((phi 0) 1))) ; (lin 44 (((phi 0) 1))) ; 0x2c ; 1}	
+libGLProgrammability	_RegistersInitialize	UNRESOLVED	phi	UNRESOLVED:phi-update	loop head 0 {(lin 1 (((phi 0) 1))) ; (lin 44 (((phi 0) 1)))}	
+libGLProgrammability	_RegistersFree	SAME-LOOP-INIT	phi	LOOP-UPDATE-UNVERIFIED	loop stock 0	
+libGLProgrammability	_RegistersFree	SAME-LOOP-INIT	phi	LOOP-UPDATE-UNVERIFIED	loop head 0	
+libGLProgrammability	_GetOrAddBlock	SAME-FLOW				
+libGLProgrammability	_GetBlockFrom	SAME-FLOW				
+libGLProgrammability	_GetBlock	SAME-FLOW				
+libGLProgrammability	_BlockAddSuccessor	SAME-FLOW				
+libGLProgrammability	_BlockAddPredecessor	SAME-FLOW				
+libGLProgrammability	_BlocksFree	SAME-LOOP-INIT	phi	LOOP-UPDATE-UNVERIFIED	loop stock 0	
+libGLProgrammability	_BlocksFree	SAME-LOOP-INIT	phi	LOOP-UPDATE-UNVERIFIED	loop head 0	
+libGLProgrammability	_ProgramNew	SAME-FLOW				
+libGLProgrammability	_ProgramFree	SAME-FLOW				
+libGLProgrammability	_regEqualsFunction	SAME-FLOW				
+libGLProgrammability	_AddTempRegister	SAME-FLOW				
+libGLProgrammability	_IsBadUsage	SAME-FLOW				
+libGLProgrammability	_ClearDestedRegisters	UNRESOLVED	phi	UNRESOLVED:phi-update	loop stock (arg 2) {(ld (lin 8 (((phi (arg 2)) 1))) 0 4) ; (res (fn HashSetGet) 162310377 0)}	
+libGLProgrammability	_ClearDestedRegisters	UNRESOLVED	phi	UNRESOLVED:phi-update	loop head (arg 2) {(ld (lin 8 (((phi (arg 2)) 1))) 0 4)}	
+libGLProgrammability	_UpdateScope	SAME-FLOW				
+libGLProgrammability	_GetOpRegs	SAME-LOOP				
+libGLProgrammability	_instructionIndexHashFunction	SAME-FLOW				
+libGLProgrammability	_UnrollConstantLoopSimple	UNRESOLVED	97c103c4/ae33c (fn HashTableAdd)	UNRESOLVED:r4	(lin 1 (((op and 0x3ffff (ld (lin 12 (((phi (ld (lin 8 (((arg 1) 1))) 0 4)) 1))) 0 4)) 1)))	(lin 1 (((op and 0x3ffff (ld (sel frozenset({('lin', 12, ((('phi', ('ld', ('lin', 8, ((('arg', 1), 1),)), 0, 4)), 1),)), ('lin', 12, ((('ld', ('lin', 8, ((('arg', 1), 1),)), 0, 4), 1),))})) 0 4)) 1)))
+libGLProgrammability	_UnrollConstantLoopSimple	UNRESOLVED	97c103c4/ae33c (fn HashTableAdd)	UNRESOLVED:r5	(lin 1 (((op and 0x3ffff (ld (lin 12 (((sel frozenset({('res', ('fn', 'PPStreamInsertOperationAfterChunk'), 257814918, 0), ('res', ('fn', 'PPStreamInsertOperationAfterChunk'), 215520638, 0), ('res', ('fn', 'PPStreamInsertOperationAfterChunk'), 131011672, 0)})) 1))) 0 4)) 1)))	(lin 1 (((op and 0x3ffff (ld (lin 12 (((sel frozenset({('res', ('fn', 'PPStreamInsertOperationAfterChunk'), 257814918, 0), ('res', ('fn', 'PPStreamInsertOperationAfterChunk'), 131011672, 0)})) 1))) 0 4)) 1)))
+libGLProgrammability	_UnrollConstantLoopSimple	UNRESOLVED	97c1048c/ae418 (fn HashTableGet)	UNRESOLVED:r4	(lin 1 (((op and 0x3ffff (ld TOP 0 4)) 1)))	(lin 1 (((op and 0x3ffff (ld (lin 16 (((sel frozenset({('phi', ('c', 0)), ('res', ('fn', 'PPStreamInsertOperationAfterChunk'), 257814918, 0), ('res', ('fn', 'PPStreamInsertOperationAfterChunk'), 131011672, 0)})) 1))) 0 4)) 1)))
+libGLProgrammability	_UnrollConstantLoopSimple	UNRESOLVED	97c10394/ae2e8 (fn PPStreamInsertOperationAfterChunk)	UNRESOLVED:r7	TOP	(phi (arg 2))
+libGLProgrammability	_UnrollConstantLoopSimple	UNRESOLVED	97c10434/ae3bc (fn PPStreamInsertOperationAfterChunk)	UNRESOLVED:r7	TOP	(sel frozenset({('phi', ('arg', 2)), ('res', ('fn', 'PPStreamInsertOperationAfterChunk'), 131011672, 0), ('res', ('fn', 'PPStreamInsertOperationAfterChunk'), 257814918, 0)}))
+libGLProgrammability	_glpDCBAlloc	SAME-FLOW				
+libGLProgrammability	_glpDCBFree	SAME-FLOW				
+libGLProgrammability	_PPParserMacroCreateFromMacro	SAME-LOOP				
+libGLProgrammability	_PPParserIdentifierCreateFromIdentifier	SAME-FLOW				
+libGLProgrammability	_PPParserScopeCreateFromScope	SAME-LOOP				
+libGLProgrammability	_PPParserInitFromParent	SAME-FLOW				
+libGLProgrammability	_PPParserInherit	SAME-FLOW				
+libGLProgrammability	_PPParserDeclareNVAddressRegisters	SAME-FLOW				
+libGLProgrammability	_PPParserParseBranchLabel	SAME-FLOW				
+libGLProgrammability	_pow_10	SAME-FLOW				
+libGLProgrammability	_glp_dtostr	UNRESOLVED	97c12a3c/b0600 (fn floor)	UNRESOLVED:f1	TOP	TOP
+libGLProgrammability	_glp_dtostr	UNRESOLVED	97c12a70/b0644 (fn floor)	UNRESOLVED:f1	TOP	TOP
+libGLProgrammability	_glp_dtostr	UNRESOLVED	97c12af0/b0680 (fn floor)	UNRESOLVED:f1	TOP	TOP
+libGLProgrammability	_glp_dtostr	UNRESOLVED	97c12b38/b0798 (fn floor)	UNRESOLVED:f1	TOP	TOP
+libGLProgrammability	__ZNKSs7_M_dataEv	SAME-FLOW				
+libGLProgrammability	__ZNSs7_M_dataEPc	SAME-FLOW				
+libGLProgrammability	__ZNKSs6_M_repEv	SAME-FLOW				
+libGLProgrammability	__ZNKSs9_M_ibeginEv	SAME-FLOW				
+libGLProgrammability	__ZNKSs4sizeEv	SAME-FLOW				
+libGLProgrammability	__ZNKSs7_M_iendEv	SAME-FLOW				
+libGLProgrammability	__ZNKSs4_Rep12_M_is_leakedEv	SAME-FLOW				
+libGLProgrammability	__ZNSs7_M_leakEv	SAME-FLOW				
+libGLProgrammability	std__string___M_check	UNPAIRED				
+libGLProgrammability	__ZNKSs7_M_foldEmm	SAME-FLOW				
+libGLProgrammability	__ZNSs13_S_copy_charsEPcS_S_	SAME-FLOW				
+libGLProgrammability	__ZNSs13_S_copy_charsEPcN9__gnu_cxx17__normal_iteratorIS_SsEES2_	SAME-FLOW				
+libGLProgrammability	__ZNSs13_S_copy_charsEPcPKcS1_	SAME-FLOW				
+libGLProgrammability	__ZNKSs4_Rep12_M_is_sharedEv	SAME-FLOW				
+libGLProgrammability	__ZNKSs8capacityEv	SAME-FLOW				
+libGLProgrammability	__ZNKSs13get_allocatorEv	SAME-FLOW				
+libGLProgrammability	__ZNSs4_Rep10_M_refdataEv	SAME-FLOW				
+libGLProgrammability	__ZNSs4_Rep15_M_set_sharableEv	SAME-FLOW				
+libGLProgrammability	__ZNSs4_Rep13_M_set_leakedEv	SAME-FLOW				
+libGLProgrammability	std__string___M_leak_hard	UNPAIRED				
+libGLProgrammability	__ZNSs12_S_empty_repEv	SAME-FLOW				
+libGLProgrammability	__ZNSsC2Ev	SAME-FLOW				
+libGLProgrammability	__ZNSsC1Ev	SAME-FLOW				
+libGLProgrammability	__ZNSs12_Alloc_hiderC2EPcRKSaIcE	SAME-FLOW				
+libGLProgrammability	__ZNSs12_Alloc_hiderC1EPcRKSaIcE	SAME-FLOW				
+libGLProgrammability	__ZNSs12_Alloc_hiderC4EPcRKSaIcE	SAME-FLOW				
+libGLProgrammability	__ZNSsC2ERKSaIcE	SAME-FLOW				
+libGLProgrammability	__ZNSsC1ERKSaIcE	SAME-FLOW				
+libGLProgrammability	__ZNSsC4ERKSaIcE	SAME-FLOW				
+libGLProgrammability	__ZNSsC4ERKSsmm	SAME-FLOW				
+libGLProgrammability	__ZNSsC2ERKSsmmRKSaIcE	SAME-FLOW				
+libGLProgrammability	__ZNSsC1ERKSsmmRKSaIcE	SAME-FLOW				
+libGLProgrammability	__ZNSsC4ERKSsmmRKSaIcE	SAME-FLOW				
+libGLProgrammability	__ZNSsC2EPKcmRKSaIcE	SAME-FLOW				
+libGLProgrammability	__ZNSsC1EPKcmRKSaIcE	SAME-FLOW				
+libGLProgrammability	__ZNSsC4EPKcmRKSaIcE	SAME-FLOW				
+libGLProgrammability	__ZNSsC2EmcRKSaIcE	SAME-FLOW				
+libGLProgrammability	__ZNSsC1EmcRKSaIcE	SAME-FLOW				
+libGLProgrammability	__ZNSsC4EmcRKSaIcE	SAME-FLOW				
+libGLProgrammability	__ZNSsD2Ev	SAME-FLOW				
+libGLProgrammability	__ZNSsD1Ev	SAME-FLOW				
+libGLProgrammability	__ZNSsD4Ev	SAME-FLOW				
+libGLProgrammability	__ZNSs6assignEmc	SAME-FLOW				
+libGLProgrammability	__ZNSsaSEc	SAME-FLOW				
+libGLProgrammability	__ZNSs5beginEv	SAME-FLOW				
+libGLProgrammability	__ZNKSs5beginEv	SAME-FLOW				
+libGLProgrammability	__ZNSs3endEv	SAME-FLOW				
+libGLProgrammability	__ZNKSs3endEv	SAME-FLOW				
+libGLProgrammability	__ZNSs6rbeginEv	SAME-FLOW				
+libGLProgrammability	__ZNKSs6rbeginEv	SAME-FLOW				
+libGLProgrammability	__ZNSs4rendEv	SAME-FLOW				
+libGLProgrammability	__ZNKSs4rendEv	SAME-FLOW				
+libGLProgrammability	__ZNKSs6lengthEv	SAME-FLOW				
+libGLProgrammability	__ZNSs7replaceEmmPKcm	UNRESOLVED	97c14138/b77b0 (fn ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag)	UNRESOLVED:r5	(lin 0 (((arg 1) 1) ((out ZNKSs9_M_ibeginEv 0 0) 1) ((sel frozenset({('arg', 2), ('lin', 0, ((('arg', 1), 4294967295), (('ld', ('lin', 4294967284, ((('ld', ('arg', 0), 0, 4), 1),)), 0, 4), 1)))})) 1)))	(lin 0 (((arg 1) 1) ((out ZNKSs9_M_ibeginEv 0 4) 1) ((sel frozenset({('arg', 2), ('lin', 0, ((('arg', 1), 4294967295), (('ld', ('lin', 4294967284, ((('ld', ('arg', 0), 0, 4), 1),)), 0, 4), 1)))})) 1)))
+libGLProgrammability	__ZNSs6resizeEm	SAME-FLOW				
+libGLProgrammability	__ZNSs5clearEv	SAME-FLOW				
+libGLProgrammability	__ZNKSs5emptyEv	SAME-FLOW				
+libGLProgrammability	__ZNKSsixEm	SAME-FLOW				
+libGLProgrammability	__ZNSsixEm	SAME-FLOW				
+libGLProgrammability	__ZNSs2atEm	SAME-FLOW				
+libGLProgrammability	__ZNSspLERKSs	SAME-FLOW				
+libGLProgrammability	__ZNSs6appendEPKc	SAME-FLOW				
+libGLProgrammability	__ZNSspLEPKc	SAME-FLOW				
+libGLProgrammability	__ZNSspLEc	SAME-FLOW				
+libGLProgrammability	__ZNSs6appendERKSsmm	SAME-FLOW				
+libGLProgrammability	__ZNSs6appendEPKcm	SAME-FLOW				
+libGLProgrammability	__ZNSs6appendEmc	SAME-FLOW				
+libGLProgrammability	std__string__push_back	UNPAIRED				
+libGLProgrammability	__ZNSs6insertEN9__gnu_cxx17__normal_iteratorIPcSsEEmc	SAME-FLOW				
+libGLProgrammability	__ZNSs6insertEmPKc	SAME-FLOW				
+libGLProgrammability	__ZNSs6insertEmmc	SAME-FLOW				
+libGLProgrammability	__ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEE	SAME-FLOW				
+libGLProgrammability	__ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEES2_	SAME-FLOW				
+libGLProgrammability	__ZNSs7replaceEmmRKSs	SAME-FLOW				
+libGLProgrammability	__ZNSs7replaceEmmPKc	SAME-FLOW				
+libGLProgrammability	__ZNSs7replaceEmmmc	SAME-FLOW				
+libGLProgrammability	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcm	SAME-FLOW				
+libGLProgrammability	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_RKSs	SAME-FLOW				
+libGLProgrammability	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKc	SAME-FLOW				
+libGLProgrammability	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_mc	SAME-FLOW				
+libGLProgrammability	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcS4_	SAME-FLOW				
+libGLProgrammability	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S2_S2_	SAME-FLOW				
+libGLProgrammability	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_NS0_IPKcSsEES5_	SAME-FLOW				
+libGLProgrammability	__ZNSs4swapERSs	SAME-FLOW				
+libGLProgrammability	__ZNKSs5c_strEv	SAME-FLOW				
+libGLProgrammability	__ZNKSs4dataEv	SAME-FLOW				
+libGLProgrammability	__ZNKSs4findEPKcmm	UNRESOLVED	phi	UNRESOLVED:phi-update	loop stock (lin 0 (((arg 2) 1) ((ld (arg 0) 0 4) 1))) {(lin 1 (((arg 2) 1) ((ld (arg 0) 0 4) 1))) ; (lin 1 (((phi (lin 0 (((arg 2) 1) ((ld (arg 0) 0 4) 1)))) 1)))}	
+libGLProgrammability	__ZNKSs4findEPKcmm	UNRESOLVED	phi	UNRESOLVED:phi-update	loop head (lin 0 (((arg 2) 1) ((ld (arg 0) 0 4) 1))) {(lin 1 (((phi (lin 0 (((arg 2) 1) ((ld (arg 0) 0 4) 1)))) 1)))}	
+libGLProgrammability	__ZNKSs4findERKSsm	SAME-FLOW				
+libGLProgrammability	__ZNKSs4findEPKcm	SAME-FLOW				
+libGLProgrammability	__ZNKSs4findEcm	SAME-FLOW				
+libGLProgrammability	__ZNKSs5rfindERKSsm	SAME-FLOW				
+libGLProgrammability	__ZNKSs5rfindEPKcmm	SAME-FLOW				
+libGLProgrammability	__ZNKSs5rfindEPKcm	SAME-FLOW				
+libGLProgrammability	__ZNKSs5rfindEcm	SAME-FLOW				
+libGLProgrammability	__ZNKSs13find_first_ofERKSsm	SAME-FLOW				
+libGLProgrammability	__ZNKSs13find_first_ofEPKcmm	UNRESOLVED	phi	UNRESOLVED:phi-update	loop stock (arg 2) {(lin 1 (((phi (arg 2)) 1))) ; (sel frozenset({('lin', 1, ((('phi', ('arg', 2)), 1),))}))}	
+libGLProgrammability	__ZNKSs13find_first_ofEPKcmm	UNRESOLVED	phi	UNRESOLVED:phi-update	loop head (arg 2) {(lin 1 (((phi (arg 2)) 1)))}	
+libGLProgrammability	__ZNKSs13find_first_ofEPKcm	SAME-FLOW				
+libGLProgrammability	__ZNKSs13find_first_ofEcm	SAME-FLOW				
+libGLProgrammability	__ZNKSs12find_last_ofERKSsm	SAME-FLOW				
+libGLProgrammability	__ZNKSs12find_last_ofEPKcmm	UNRESOLVED	97c15cdc/b94e4 (fn memchr)	UNRESOLVED:r4	(op extsb (ld (lin 0 (((ld (arg 0) 0 4) 1) ((sel frozenset({('lin', 4294967295, ((('ld', ('lin', 4294967284, ((('ld', ('arg', 0), 0, 4), 1),)), 0, 4), 1),)), ('phi', ('lin', 4294967294, ((('ld', ('lin', 4294967284, ((('ld', ('arg', 0), 0, 4), 1),)), 0, 4), 1),))), ('arg', 2)})) 1))) 0 1))	(op extsb (ld (lin 0 (((ld (arg 0) 0 4) 1) ((sel frozenset({('arg', 2), ('phi', ('lin', 4294967295, ((('ld', ('lin', 4294967284, ((('ld', ('arg', 0), 0, 4), 1),)), 0, 4), 1),)))})) 1) ((sel frozenset({('lin', 1, ((('phi', ('c', 0)), 1),)), ('c', 0), ('c', 1)})) 4294967295))) 0 1))
+libGLProgrammability	__ZNKSs12find_last_ofEPKcm	SAME-FLOW				
+libGLProgrammability	__ZNKSs12find_last_ofEcm	SAME-FLOW				
+libGLProgrammability	__ZNKSs17find_first_not_ofERKSsm	SAME-FLOW				
+libGLProgrammability	__ZNKSs17find_first_not_ofEPKcmm	SAME-LOOP				
+libGLProgrammability	__ZNKSs17find_first_not_ofEPKcm	SAME-FLOW				
+libGLProgrammability	__ZNKSs17find_first_not_ofEcm	SAME-FLOW				
+libGLProgrammability	__ZNKSs16find_last_not_ofERKSsm	SAME-FLOW				
+libGLProgrammability	__ZNKSs16find_last_not_ofEPKcmm	UNRESOLVED	97c15ed0/b9784 (fn memchr)	UNRESOLVED:r4	(op extsb (ld (lin 0 (((ld (arg 0) 0 4) 1) ((sel frozenset({('lin', 4294967295, ((('ld', ('lin', 4294967284, ((('ld', ('arg', 0), 0, 4), 1),)), 0, 4), 1),)), ('phi', ('lin', 4294967294, ((('ld', ('lin', 4294967284, ((('ld', ('arg', 0), 0, 4), 1),)), 0, 4), 1),))), ('arg', 2)})) 1))) 0 1))	(op extsb (ld (lin 0 (((ld (arg 0) 0 4) 1) ((sel frozenset({('arg', 2), ('phi', ('lin', 4294967295, ((('ld', ('lin', 4294967284, ((('ld', ('arg', 0), 0, 4), 1),)), 0, 4), 1),)))})) 1) ((sel frozenset({('lin', 1, ((('phi', ('c', 0)), 1),)), ('c', 0), ('c', 1)})) 4294967295))) 0 1))
+libGLProgrammability	__ZNKSs16find_last_not_ofEPKcm	SAME-FLOW				
+libGLProgrammability	__ZNKSs16find_last_not_ofEcm	SAME-FLOW				
+libGLProgrammability	__ZNKSs7compareERKSs	SAME-FLOW				
+libGLProgrammability	__ZNKSs7compareEPKc	SAME-FLOW				
+libGLProgrammability	__ZNSs4_Rep8_M_cloneERKSaIcEm	UNRESOLVED	97c166e4/b9e7c (fn memcpy)	UNRESOLVED:r3	(sel frozenset({('lin', 12, ((('res', ('fn', 'ZNSs4_Rep9_S_createEmRKSaIcE'), 165164468, 0), 1),)), ('lin', 12, ((('res', ('fn', 'ZNSs4_Rep9_S_createEmRKSaIcE'), 112698715, 0), 1),))}))	(lin 12 (((sel frozenset({('res', ('fn', 'ZNSs4_Rep9_S_createEmRKSaIcE'), 260960398, 0), ('res', ('fn', 'ZNSs4_Rep9_S_createEmRKSaIcE'), 101707862, 0)})) 1)))
+libGLProgrammability	__ZN9__gnu_cxxeqIPcSsEEbRKNS_17__normal_iteratorIT_T0_EES7_	SAME-FLOW				
+libGLProgrammability	__ZN9__gnu_cxxeqIPKcSsEEbRKNS_17__normal_iteratorIT_T0_EES8_	SAME-FLOW				
+libGLProgrammability	__ZNSsC2IPcEET_S1_RKSaIcE	SAME-FLOW				
+libGLProgrammability	__ZNSsC4IPcEET_S1_RKSaIcE	SAME-FLOW				
+libGLProgrammability	__ZNSsC2IPKcEET_S2_RKSaIcE	SAME-FLOW				
+libGLProgrammability	__ZNSsC1IPKcEET_S2_RKSaIcE	SAME-FLOW				
+libGLProgrammability	__ZNSsC4IPKcEET_S2_RKSaIcE	SAME-FLOW				
+libGLProgrammability	__ZNSsC2IN9__gnu_cxx17__normal_iteratorIPcSsEEEET_S4_RKSaIcE	SAME-FLOW				
+libGLProgrammability	__ZNSsC4IN9__gnu_cxx17__normal_iteratorIPcSsEEEET_S4_RKSaIcE	SAME-FLOW				
+libGLProgrammability	__ZNSsC2IN9__gnu_cxx17__normal_iteratorIPKcSsEEEET_S5_RKSaIcE	SAME-FLOW				
+libGLProgrammability	__ZNSsC4IN9__gnu_cxx17__normal_iteratorIPKcSsEEEET_S5_RKSaIcE	SAME-FLOW				
+libGLProgrammability	__ZNSs15_M_replace_safeIN9__gnu_cxx17__normal_iteratorIPcSsEEEERSsS3_S3_T_S5_	SAME-FLOW				
+libGLProgrammability	std__string___M_replace_safe___gnu_cxx____normal_iterator_char_const__std__string__	UNPAIRED				
+libGLProgrammability	___cxa_pure_virtual	SAME-FLOW				
+libGLProgrammability	__ZdlPv	SAME-FLOW				
+libGLProgrammability	__ZNSaIcEC4Ev	SAME-FLOW				
+libGLProgrammability	__ZNSaIcEC4ERKS_	SAME-FLOW				
+libGLProgrammability	__ZNSaIcED2Ev	SAME-FLOW				
+libGLProgrammability	__ZNSaIcED1Ev	SAME-FLOW				
+libGLProgrammability	__ZNSaIcED4Ev	SAME-FLOW				
+libGLProgrammability	__ZNKSaIcE7addressERc	SAME-FLOW				
+libGLProgrammability	__ZNKSaIcE7addressERKc	SAME-FLOW				
+libGLProgrammability	__ZNKSaIcE8max_sizeEv	SAME-FLOW				
+libGLProgrammability	__ZNSt24__default_alloc_templateILb1ELi0EE17_S_freelist_indexEm	SAME-FLOW				
+libGLProgrammability	__ZNSt24__default_alloc_templateILb1ELi0EE5_LockC2Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt24__default_alloc_templateILb1ELi0EE5_LockC1Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt24__default_alloc_templateILb1ELi0EE5_LockC4Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt24__default_alloc_templateILb1ELi0EE5_LockD4Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt24__default_alloc_templateILb1ELi0EE11_S_round_upEm	SAME-FLOW				
+libGLProgrammability	std____default_alloc_template_true_0___deallocate	UNPAIRED				
+libGLProgrammability	std__allocator_char___deallocate	UNPAIRED				
+libGLProgrammability	__ZNSaIcE9constructEPcRKc	SAME-FLOW				
+libGLProgrammability	__ZNSaIcE7destroyEPc	SAME-FLOW				
+libGLProgrammability	__ZNSaIwEC4Ev	SAME-FLOW				
+libGLProgrammability	__ZNSaIwEC4ERKS_	SAME-FLOW				
+libGLProgrammability	__ZNSaIwED2Ev	SAME-FLOW				
+libGLProgrammability	__ZNSaIwED1Ev	SAME-FLOW				
+libGLProgrammability	__ZNSaIwED4Ev	SAME-FLOW				
+libGLProgrammability	__ZNKSaIwE7addressERw	SAME-FLOW				
+libGLProgrammability	__ZNKSaIwE7addressERKw	SAME-FLOW				
+libGLProgrammability	__ZNSaIwE9constructEPwRKw	SAME-FLOW				
+libGLProgrammability	__ZNSaIwE7destroyEPw	SAME-FLOW				
+libGLProgrammability	__ZdaPv	SAME-FLOW				
+libGLProgrammability	__ZNSt11logic_errorD2Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt11logic_errorD1Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt11logic_errorD0Ev	SAME-FLOW				
+libGLProgrammability	__ZNKSt11logic_error4whatEv	SAME-FLOW				
+libGLProgrammability	__ZNSt12domain_errorC2ERKSs	SAME-FLOW				
+libGLProgrammability	__ZNSt12domain_errorC1ERKSs	SAME-FLOW				
+libGLProgrammability	__ZNSt12domain_errorC4ERKSs	SAME-FLOW				
+libGLProgrammability	__ZNSt16invalid_argumentC2ERKSs	SAME-FLOW				
+libGLProgrammability	__ZNSt16invalid_argumentC1ERKSs	SAME-FLOW				
+libGLProgrammability	__ZNSt16invalid_argumentC4ERKSs	SAME-FLOW				
+libGLProgrammability	__ZNSt12length_errorC2ERKSs	SAME-FLOW				
+libGLProgrammability	__ZNSt12length_errorC1ERKSs	SAME-FLOW				
+libGLProgrammability	__ZNSt12length_errorC4ERKSs	SAME-FLOW				
+libGLProgrammability	__ZNSt12out_of_rangeC2ERKSs	SAME-FLOW				
+libGLProgrammability	__ZNSt12out_of_rangeC1ERKSs	SAME-FLOW				
+libGLProgrammability	__ZNSt12out_of_rangeC4ERKSs	SAME-FLOW				
+libGLProgrammability	__ZNSt13runtime_errorC4ERKSs	DIFFERENT	97c17e08	(unk stock@97c17e20)	stock-only site	
+libGLProgrammability	__ZNSt13runtime_errorD2Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt13runtime_errorD1Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt13runtime_errorD0Ev	SAME-FLOW				
+libGLProgrammability	__ZNKSt13runtime_error4whatEv	SAME-FLOW				
+libGLProgrammability	__ZNSt11range_errorC2ERKSs	SAME-FLOW				
+libGLProgrammability	__ZNSt11range_errorC1ERKSs	SAME-FLOW				
+libGLProgrammability	__ZNSt11range_errorC4ERKSs	SAME-FLOW				
+libGLProgrammability	__ZNSt14overflow_errorC2ERKSs	SAME-FLOW				
+libGLProgrammability	__ZNSt14overflow_errorC1ERKSs	SAME-FLOW				
+libGLProgrammability	__ZNSt14overflow_errorC4ERKSs	SAME-FLOW				
+libGLProgrammability	__ZNSt15underflow_errorC2ERKSs	SAME-FLOW				
+libGLProgrammability	__ZNSt15underflow_errorC1ERKSs	SAME-FLOW				
+libGLProgrammability	__ZNSt15underflow_errorC4ERKSs	SAME-FLOW				
+libGLProgrammability	__ZNSt9type_infoD2Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt9type_infoD1Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt9type_infoD0Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt9type_infoD4Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt8bad_castD2Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt8bad_castD1Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt8bad_castD0Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt8bad_castD4Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt10bad_typeidD2Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt10bad_typeidD1Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt10bad_typeidD0Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt10bad_typeidD4Ev	SAME-FLOW				
+libGLProgrammability	__ZNKSt9type_infoeqERKS_	SAME-FLOW				
+libGLProgrammability	__ZNKSt9type_info14__is_pointer_pEv	SAME-FLOW				
+libGLProgrammability	__ZNKSt9type_info15__is_function_pEv	SAME-FLOW				
+libGLProgrammability	__ZNKSt9type_info10__do_catchEPKS_PPvj	SAME-FLOW				
+libGLProgrammability	__ZNKSt9type_info11__do_upcastEPKN10__cxxabiv117__class_type_infoEPPv	SAME-FLOW				
+libGLProgrammability	__ZN10__cxxabiv117__class_type_infoD2Ev	SAME-FLOW				
+libGLProgrammability	__ZN10__cxxabiv117__class_type_infoD1Ev	SAME-FLOW				
+libGLProgrammability	__ZN10__cxxabiv117__class_type_infoD0Ev	SAME-FLOW				
+libGLProgrammability	__ZN10__cxxabiv117__class_type_infoD4Ev	SAME-FLOW				
+libGLProgrammability	__ZN10__cxxabiv120__si_class_type_infoD2Ev	SAME-FLOW				
+libGLProgrammability	__ZN10__cxxabiv120__si_class_type_infoD1Ev	SAME-FLOW				
+libGLProgrammability	__ZN10__cxxabiv120__si_class_type_infoD0Ev	SAME-FLOW				
+libGLProgrammability	__ZN10__cxxabiv120__si_class_type_infoD4Ev	SAME-FLOW				
+libGLProgrammability	__ZN10__cxxabiv121__vmi_class_type_infoD2Ev	SAME-FLOW				
+libGLProgrammability	__ZN10__cxxabiv121__vmi_class_type_infoD1Ev	SAME-FLOW				
+libGLProgrammability	__ZN10__cxxabiv121__vmi_class_type_infoD0Ev	SAME-FLOW				
+libGLProgrammability	__ZN10__cxxabiv121__vmi_class_type_infoD4Ev	SAME-FLOW				
+libGLProgrammability	__ZNK10__cxxabiv117__class_type_info20__do_find_public_srcEiPKvPKS0_S2_	SAME-FLOW				
+libGLProgrammability	__ZNK10__cxxabiv117__class_type_info12__do_dyncastEiNS0_10__sub_kindEPKS0_PKvS3_S5_RNS0_16__dyncast_resultE	SAME-FLOW				
+libGLProgrammability	__ZNK10__cxxabiv117__class_type_info11__do_upcastEPKS0_PKvRNS0_15__upcast_resultE	SAME-FLOW				
+libGLProgrammability	__ZNSt9exceptionD2Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt9exceptionD1Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt9exceptionD0Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt9exceptionD4Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt13bad_exceptionD2Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt13bad_exceptionD1Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt13bad_exceptionD0Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt13bad_exceptionD4Ev	SAME-FLOW				
+libGLProgrammability	__ZNKSt9exception4whatEv	SAME-FLOW				
+libGLProgrammability	__ZNSt9bad_allocD2Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt9bad_allocD1Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt9bad_allocD0Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt9bad_allocD4Ev	SAME-FLOW				
+libGLProgrammability	__gxx_exception_cleanup	UNRESOLVED	97c19304/bcae0 (fn cxa_free_exception)	UNRESOLVED:r3	(sel frozenset({('lin', 32, ((('arg', 1), 1),)), ('lin', 32, ((('sel', frozenset({('arg', 1), ('res', ('fn', 'ZN10__cxxabiv111__terminateEPFvvE'), 32645490, 1)})), 1),))}))	(sel frozenset({('lin', 32, ((('arg', 1), 1),)), ('lin', 32, ((('sel', frozenset({('arg', 1), ('lin', 4294967248, ((('arg', 1), 1),))})), 1),))}))
+libGLProgrammability	__gxx_exception_cleanup	UNRESOLVED	97c192ec/bcac8 indirect	UNRESOLVED:r3	(sel frozenset({('lin', 32, ((('arg', 1), 1),)), ('lin', 32, ((('sel', frozenset({('arg', 1), ('res', ('fn', 'ZN10__cxxabiv111__terminateEPFvvE'), 32645490, 1)})), 1),))}))	(sel frozenset({('lin', 32, ((('arg', 1), 1),)), ('lin', 32, ((('sel', frozenset({('arg', 1), ('lin', 4294967248, ((('arg', 1), 1),))})), 1),))}))
+libGLProgrammability	__Z21size_of_encoded_valueh	SAME-FLOW				
+libGLProgrammability	__Z12read_uleb128PKhPj	SAME-FLOW				
+libGLProgrammability	__Z12read_sleb128PKhPi	SAME-FLOW				
+libGLProgrammability	__Z15get_ttype_entryP16lsda_header_infoj	SAME-FLOW				
+libGLProgrammability	___cxa_begin_catch	SAME-FLOW				
+libGLProgrammability	__ZSt18uncaught_exceptionv	SAME-FLOW				
+libGLProgrammability	__Z21get_globals_init_oncev	SAME-FLOW				
+libGLProgrammability	___eprintf	SAME-FLOW				
+libGLProgrammability	_size_of_encoded_value_97c1a2c8	SAME-FLOW				
+libGLProgrammability	_read_uleb128_97c1a3ec	SAME-FLOW				
+libGLProgrammability	_read_sleb128_97c1a41c	SAME-FLOW				
+libGLProgrammability	__Unwind_GetLanguageSpecificData	SAME-FLOW				
+libGLProgrammability	__Unwind_GetRegionStart	SAME-FLOW				
+libGLProgrammability	__Unwind_GetDataRelBase	SAME-FLOW				
+libGLProgrammability	__Unwind_GetTextRelBase	SAME-FLOW				
+libGLProgrammability	_uw_update_context_1	DIFFERENT	97c1b6a4/bf374 (fn execute_stack_op)	VALUE:r3	(res (fn read_uleb128) 222969908 0)	(res (fn read_uleb128_97c1c41c) 103773114 0)
+libGLProgrammability	_uw_update_context_1	DIFFERENT	97c1b6a4/bf374 (fn execute_stack_op)	VALUE:r4	(lin 0 (((out read_uleb128 1 0) 1) ((res (fn read_uleb128) 222969908 0) 1)))	(lin 0 (((out read_uleb128_97c1c41c 1 0) 1) ((res (fn read_uleb128_97c1c41c) 103773114 0) 1)))
+libGLProgrammability	_uw_update_context_1	DIFFERENT	97c1b72c/bf404 (fn execute_stack_op)	VALUE:r3	(res (fn read_uleb128) 210609139 0)	(res (fn read_uleb128_97c1c41c) 15392928 0)
+libGLProgrammability	_uw_update_context_1	DIFFERENT	97c1b72c/bf404 (fn execute_stack_op)	VALUE:r4	(lin 0 (((out read_uleb128 1 0) 1) ((res (fn read_uleb128) 210609139 0) 1)))	(lin 0 (((out read_uleb128_97c1c41c 1 0) 1) ((res (fn read_uleb128_97c1c41c) 15392928 0) 1)))
+libGLProgrammability	_uw_update_context_1	DIFFERENT	97c1b72c/bf404 (fn execute_stack_op)	UNRESOLVED:r6	(sel frozenset({('res', ('fn', 'execute_stack_op'), 68631538, 0), ('lin', 0, ((('ld', ('lin', 892, ((('arg', 1), 1),)), 0, 4), 1), (('sel', frozenset({('ld', ('ld', ('lin', 0, ((('arg', 0), 1), (('ld', ('lin', 896, ((('arg', 1), 1),)), 0, 4), 4))), 0, 4), 0, 4), ('ld', ('lin', 444, ((('arg', 0), 1),)), 0, 4)})), 1)))}))	(sel frozenset({('phi', ('res', ('fn', 'execute_stack_op'), 217873174, 0)), ('phi', ('lin', 0, ((('ld', ('lin', 892, ((('arg', 1), 1),)), 0, 4), 1), (('sel', frozenset({('ld', ('ld', ('lin', 0, ((('arg', 0), 1), (('ld', ('lin', 896, ((('arg', 1), 1),)), 0, 4), 4))), 0, 4), 0, 4), ('ld', ('lin', 444, ((('arg', 0), 1),)), 0, 4)})), 1)))), ('phi', ('sel', frozenset({('res', ('fn', 'execute_stack_op'), 217873174, 0), ('lin', 0, ((('ld', ('lin', 892, ((('arg', 1), 1),)), 0, 4), 1), (('sel', frozenset({('ld', ('ld', ('lin', 0, ((('arg', 0), 1), (('ld', ('lin', 896, ((('arg', 1), 1),)), 0, 4), 4))), 0, 4), 0, 4), ('ld', ('lin', 444, ((('arg', 0), 1),)), 0, 4)})), 1)))})))}))
+libGLProgrammability	_uw_update_context	SAME-FLOW				
+libGLProgrammability	__Unwind_GetGR	SAME-FLOW				
+libGLProgrammability	__Unwind_SetGR	SAME-FLOW				
+libGLProgrammability	__Unwind_GetIP	SAME-FLOW				
+libGLProgrammability	__Unwind_SetIP	SAME-FLOW				
+libGLProgrammability	_init_dwarf_reg_size_table	SAME-FLOW				
+libGLProgrammability	_size_of_encoded_value_97c1c3a4	SAME-FLOW				
+libGLProgrammability	_read_uleb128_97c1c41c	SAME-FLOW				
+libGLProgrammability	_read_sleb128_97c1c44c	SAME-FLOW				
+libGLProgrammability	_read_encoded_value_with_base_97c1c498	DIFFERENT	97c1c4d8	(unk stock@97c1c5e4)	stock-only site	
+libGLProgrammability	___register_frame_info_bases	SAME-FLOW				
+libGLProgrammability	___register_frame_info	SAME-FLOW				
+libGLProgrammability	___register_frame	SAME-FLOW				
+libGLProgrammability	___register_frame_info_table_bases	SAME-FLOW				
+libGLProgrammability	___register_frame_table	SAME-FLOW				
+libGLProgrammability	_base_from_object	SAME-FLOW				
+libGLProgrammability	_fde_unencoded_compare	SAME-FLOW				
+libGLProgrammability	_fde_single_encoding_compare	SAME-FLOW				
+libGLProgrammability	_fde_mixed_encoding_compare	SAME-FLOW				
+libGLProgrammability	_add_fdes	SAME-LOOP				
+libGLProgrammability	_linear_search_fdes	UNRESOLVED	97c1d070/c0cec (fn get_cie_encoding)	UNRESOLVED:r3	(sel frozenset({('lin', 4, ((('arg', 1), 1), (('ld', ('lin', 4, ((('arg', 1), 1),)), 0, 4), 4294967295))), ('lin', 4, ((('phi', ('arg', 1)), 1), (('sel', frozenset({('ld', ('lin', 4, ((('phi', ('arg', 1)), 1),)), 0, 4), ('ld', ('lin', 4, ((('arg', 1), 1),)), 0, 4)})), 4294967295)))}))	(sel frozenset({('lin', 4, ((('sel', frozenset({('arg', 1), ('lin', 4, ((('arg', 1), 1), (('ld', ('arg', 1), 0, 4), 1)))})), 1), (('sel', frozenset({('ld', ('lin', 4, ((('sel', frozenset({('arg', 1), ('lin', 4, ((('arg', 1), 1), (('ld', ('arg', 1), 0, 4), 1)))})), 1),)), 0, 4), ('ld', ('lin', 4, ((('arg', 1), 1),)), 0, 4)})), 4294967295))), ('lin', 4, ((('phi', ('arg', 1)), 1), (('sel', frozenset({('ld', ('lin', 4, ((('phi', ('arg', 1)), 1),)), 0, 4), ('ld', ('lin', 4, ((('sel', frozenset({('arg', 1), ('lin', 4, ((('arg', 1), 1), (('ld', ('arg', 1), 0, 4), 1)))})), 1),)), 0, 4), ('ld', ('lin', 4, ((('arg', 1), 1),)), 0, 4)})), 4294967295))), ('lin', 4, ((('arg', 1), 1), (('ld', ('lin', 4, ((('arg', 1), 1),)), 0, 4), 4294967295))), ('lin', 4, ((('sel', frozenset({('ld', ('lin', 4, ((('sel', frozenset({('arg', 1), ('lin', 4, ((('arg', 1), 1), (('ld', ('arg', 1), 0, 4), 1)))})), 1),)), 0, 4), ('ld', ('lin', 4, ((('phi', ('arg', 1)), 1),)), 0, 4), ('ld', ('lin', 4, ((('arg', 1), 1),)), 0, 4), ('ld', ('lin', 4, ((('sel', frozenset({('phi', ('arg', 1)), ('phi', ('lin', 4, ((('arg', 1), 1), (('ld', ('arg', 1), 0, 4), 1))))})), 1),)), 0, 4)})), 4294967295), (('sel', frozenset({('phi', ('arg', 1)), ('phi', ('lin', 4, ((('arg', 1), 1), (('ld', ('arg', 1), 0, 4), 1))))})), 1)))}))
+libGLProgrammability	_linear_search_fdes	UNRESOLVED	97c1d0c0/c0d44 (fn read_encoded_value_with_base)	UNRESOLVED:r3	(sel frozenset({('op', 'and', ('c', 255), ('res', ('fn', 'get_cie_encoding'), 128314802, 0)), ('op', 'and', ('c', 255), ('res', ('fn', 'get_cie_encoding'), 223244005, 0)), ('phi', ('op', 'lshr', ('op', 'and', ('c', 534773760), ('ld', ('lin', 16, ((('arg', 0), 1),)), 0, 4)), ('c', 21)))}))	TOP
+libGLProgrammability	_linear_search_fdes	UNRESOLVED	97c1d0c0/c0d44 (fn read_encoded_value_with_base)	UNRESOLVED:r4	(sel frozenset({('res', ('fn', 'base_from_object'), 245248192, 0), ('res', ('fn', 'base_from_object'), 6275812, 0), ('phi', ('res', ('fn', 'base_from_object'), 211822877, 0))}))	TOP
+libGLProgrammability	_linear_search_fdes	UNRESOLVED	97c1d0c0/c0d44 (fn read_encoded_value_with_base)	UNRESOLVED:r5	(lin 8 (((phi (arg 1)) 1)))	(lin 8 (((sel frozenset({('phi', ('arg', 1)), ('phi', ('lin', 4, ((('arg', 1), 1), (('ld', ('arg', 1), 0, 4), 1))))})) 1)))
+libGLProgrammability	_linear_search_fdes	UNRESOLVED	97c1d0d4/c0d58 (fn read_encoded_value_with_base)	UNRESOLVED:r3	(op and 0xf (sel frozenset({('res', ('fn', 'get_cie_encoding'), 128314802, 0), ('phi', ('op', 'lshr', ('op', 'and', ('c', 534773760), ('ld', ('lin', 16, ((('arg', 0), 1),)), 0, 4)), ('c', 21))), ('res', ('fn', 'get_cie_encoding'), 223244005, 0)})))	TOP
+libGLProgrammability	_linear_search_fdes	UNRESOLVED	97c1d0dc/c0d60 (fn size_of_encoded_value)	UNRESOLVED:r3	(sel frozenset({('op', 'and', ('c', 255), ('res', ('fn', 'get_cie_encoding'), 128314802, 0)), ('op', 'and', ('c', 255), ('res', ('fn', 'get_cie_encoding'), 223244005, 0)), ('phi', ('op', 'lshr', ('op', 'and', ('c', 534773760), ('ld', ('lin', 16, ((('arg', 0), 1),)), 0, 4)), ('c', 21)))}))	TOP
+libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1EPKcRKS2_	SAME-FLOW				
+libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_	SAME-FLOW				
+libGLProgrammability	std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol______insert_unique	UNPAIRED				
+libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep8_M_cloneERKS2_m	UNRESOLVED	97c30ea4/c283c (fn memcpy)	UNRESOLVED:r3	(sel frozenset({('lin', 12, ((('res', ('fn', 'ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep9_S_createEmRKS2_'), 112698715, 0), 1),)), ('lin', 12, ((('res', ('fn', 'ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep9_S_createEmRKS2_'), 165164468, 0), 1),))}))	(lin 12 (((sel frozenset({('res', ('fn', 'ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep9_S_createEmRKS2_'), 260960398, 0), ('res', ('fn', 'ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep9_S_createEmRKS2_'), 101707862, 0)})) 1)))
+libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep9_S_createEmRKS2_	UNRESOLVED	97c310b0/c2af4 (fn ZN14TPoolAllocator8allocateEm)	UNRESOLVED:r4	(sel frozenset({('lin', 13, ((('arg', 0), 1),)), ('lin', 13, ((('arg', 0), 1), (('sel', frozenset({('op', 'and', ('c', 4095), ('op', 'subfic', ('op', 'and', ('c', 4095), ('lin', 29, ((('arg', 0), 1),))), ('c', 4096))), ('op', 'and', ('c', 127), ('op', 'subfic', ('op', 'and', ('c', 127), ('lin', 29, ((('arg', 0), 1),))), ('c', 128)))})), 1)))}))	(sel frozenset({('lin', 13, ((('arg', 0), 1),)), ('lin', 13, ((('arg', 0), 1), (('sel', frozenset({('op', 'and', ('c', 127), ('lin', 4294967267, ((('arg', 0), 4294967295),))), ('op', 'and', ('c', 4095), ('lin', 4294967267, ((('arg', 0), 4294967295),)))})), 1))), ('lin', 13, ((('arg', 0), 1), (('op', 'and', ('c', 4095), ('lin', 4294967267, ((('arg', 0), 4294967295),))), 1)))}))
+libGLProgrammability	__ZN5TTypeD1Ev	SAME-FLOW				
+libGLProgrammability	__ZN5TTypeD0Ev	SAME-FLOW				
+libGLProgrammability	TType__getInstanceSize	SAME-FLOW				
+libGLProgrammability	TType__isVector	SAME-FLOW				
+libGLProgrammability	__ZN5TType7setTypeE10TBasicTypeibbi	SAME-FLOW				
+libGLProgrammability	__ZN5TType7setTypeE10TBasicTypeibPS_	SAME-FLOW				
+libGLProgrammability	TType__setTypeName	SAME-FLOW				
+libGLProgrammability	TType__changeQualifier	SAME-FLOW				
+libGLProgrammability	TType__getNominalSize	SAME-FLOW				
+libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6assignERKS3_	SAME-FLOW				
+libGLProgrammability	std__vector_TIntermNode__pool_allocator_TIntermNode_____insert	UNPAIRED				
+libGLProgrammability	TIntermTyped__setType	SAME-FLOW				
+libGLProgrammability	TIntermTyped__getType	SAME-FLOW				
+libGLProgrammability	TIntermTyped__getNominalSize	SAME-FLOW				
+libGLProgrammability	TIntermTyped__getSize	SAME-FLOW				
+libGLProgrammability	TIntermTyped__isVector	SAME-FLOW				
+libGLProgrammability	__ZN12TIntermTypedD1Ev	SAME-FLOW				
+libGLProgrammability	__ZN12TIntermTypedD0Ev	SAME-FLOW				
+libGLProgrammability	std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string______M_erase	UNPAIRED				
+libGLProgrammability	__ZN11TIntermNodeD1Ev	SAME-FLOW				
+libGLProgrammability	__ZN11TIntermNodeD0Ev	SAME-FLOW				
+libGLProgrammability	getQualifierString	SAME-FLOW				
+libGLProgrammability	__ZN16TIntermAggregateD1Ev	SAME-FLOW				
+libGLProgrammability	__ZN16TIntermAggregateD0Ev	SAME-FLOW				
+libGLProgrammability	std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string_____clear	UNPAIRED				
+libGLProgrammability	__ZN13TIntermBranchD1Ev	SAME-FLOW				
+libGLProgrammability	__ZN13TIntermBranchD0Ev	SAME-FLOW				
+libGLProgrammability	__ZN11TIntermLoopD1Ev	SAME-FLOW				
+libGLProgrammability	__ZN11TIntermLoopD0Ev	SAME-FLOW				
+libGLProgrammability	__ZN16TIntermSelectionD1Ev	SAME-FLOW				
+libGLProgrammability	__ZN16TIntermSelectionD0Ev	SAME-FLOW				
+libGLProgrammability	__ZN12TIntermUnaryD1Ev	SAME-FLOW				
+libGLProgrammability	__ZN12TIntermUnaryD0Ev	SAME-FLOW				
+libGLProgrammability	__ZN13TIntermBinaryD1Ev	SAME-FLOW				
+libGLProgrammability	__ZN13TIntermBinaryD0Ev	SAME-FLOW				
+libGLProgrammability	__ZN20TIntermConstantUnionD1Ev	SAME-FLOW				
+libGLProgrammability	__ZN20TIntermConstantUnionD0Ev	SAME-FLOW				
+libGLProgrammability	__ZN13TIntermSymbolD1Ev	SAME-FLOW				
+libGLProgrammability	__ZN13TIntermSymbolD0Ev	SAME-FLOW				
+libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_mm	SAME-FLOW				
+libGLProgrammability	__ZNKSbIcSt11char_traitsIcE14pool_allocatorIcEE7compareEPKc	SAME-FLOW				
+libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendEPKcm	SAME-FLOW				
+libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendERKS3_	SAME-FLOW				
+libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE12_S_constructIN9__gnu_cxx17__normal_iteratorIPcS3_EEEES7_T_S9_RKS2_St20forward_iterator_tag	SAME-FLOW				
+libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1IPKcEET_S7_RKS2_	SAME-FLOW				
+libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4IPKcEET_S7_RKS2_	SAME-FLOW				
+libGLProgrammability	std___Rb_tree_std__string_std__pair_std__string_const_TBehavior__std___Select1st_std__pair_std__string_const_TBehavior___std__less_std__string__pool_allocator_std__pair_std__string_const_TBehavior______M_erase	UNPAIRED				
+libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendEmc	SAME-FLOW				
+libGLProgrammability	std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol_______M_erase	UNPAIRED				
+libGLProgrammability	std___Rb_tree_TVector_TTypeLine___std__pair_TVector_TTypeLine__const_TVector_TTypeLine____std___Select1st_std__pair_TVector_TTypeLine__const_TVector_TTypeLine_____std__less_TVector_TTypeLine____std__allocator_std__pair_TVector_TTypeLine__const_TVector_TTypeLine________M_erase	UNPAIRED				
+libGLProgrammability	__ZN7TSymbolD1Ev	SAME-FLOW				
+libGLProgrammability	__ZN7TSymbolD0Ev	SAME-FLOW				
+libGLProgrammability	__ZN9TVariableD1Ev	SAME-FLOW				
+libGLProgrammability	__ZN9TVariableD0Ev	SAME-FLOW				
+libGLProgrammability	std___Rb_tree_TVector_TTypeLine___std__pair_TVector_TTypeLine__const_TVector_TTypeLine____std___Select1st_std__pair_TVector_TTypeLine__const_TVector_TTypeLine_____std__less_TVector_TTypeLine____std__allocator_std__pair_TVector_TTypeLine__const_TVector_TTypeLine_______find	UNPAIRED				
+libGLProgrammability	__ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0_T1_ERKS7_S9_	SAME-FLOW				
+libGLProgrammability	__ZN13TShHandleBaseD1Ev	SAME-FLOW				
+libGLProgrammability	__ZN13TShHandleBaseD0Ev	SAME-FLOW				
+libGLProgrammability	__ZN9TCompilerD1Ev	SAME-FLOW				
+libGLProgrammability	__ZN9TCompilerD0Ev	SAME-FLOW				
+libGLProgrammability	TCompiler__getNewCompilationAllocator	SAME-FLOW				
+libGLProgrammability	__ZNSt12domain_errorD1Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt16invalid_argumentD1Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt12length_errorD1Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt12out_of_rangeD1Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt11range_errorD1Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt14overflow_errorD1Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt15underflow_errorD1Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt12domain_errorD0Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt16invalid_argumentD0Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt12length_errorD0Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt12out_of_rangeD0Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt11range_errorD0Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt14overflow_errorD0Ev	SAME-FLOW				
+libGLProgrammability	__ZNSt15underflow_errorD0Ev	SAME-FLOW				

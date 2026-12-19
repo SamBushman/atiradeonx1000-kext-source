@@ -1,0 +1,13 @@
+corpus	row	verdict	site	reg	stock_form	head_form
+GA	__SetDestination	SAME-FLOW				
+GA	__UnlockSurface	SAME-FLOW				
+GA	__SwapSurface	SAME-FLOW				
+GA	__Probe	SAME-FLOW				
+GA	__AddRef	SAME-FLOW				
+GA	__Synchronize	SAME-FLOW				
+GA	__GetBeamPosition	SAME-FLOW				
+GA	__WaitSurface	DIFFERENT	2284	(unk stock@22c0)	stock-only site	
+GA	_ATIRadeonX1000GAFactory	SAME-FLOW				
+GA	__Reset	SAME-FLOW				
+GA	_radeon3DCopySetup	SAME-FLOW				
+GA	__WaitComplete	SAME-FLOW				

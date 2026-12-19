@@ -1,0 +1,3 @@
+libGLProgrammability   SAME-LOOP-INIT     1
+libGLProgrammability	_RepifyConstantLoopSimple	SAME-LOOP-INIT	phi	LOOP-UPDATE-UNVERIFIED	loop stock (ld (lin 8 (((arg 1) 1))) 0 4)	
+libGLProgrammability	_RepifyConstantLoopSimple	SAME-LOOP-INIT	phi	LOOP-UPDATE-UNVERIFIED	loop head (ld (lin 8 (((arg 1) 1))) 0 4)	

@@ -1,0 +1,9 @@
+corpus	row	verdict	callee	stores_matched	subcalls_matched
+GLEngine	_glColor3d_CompExec	SAME-FLOW	(fn glColor3d_Exec)	4	1
+GLEngine	_glIndexiv_CompExec	SAME-FLOW	(fn glIndexiv_Exec)	1	0
+GLEngine	_glIndexsv_CompExec	SAME-FLOW	(fn glIndexsv_Exec)	1	0
+GLEngine	_glNormal3d_CompExec	SAME-FLOW	(fn glNormal3d_Exec)	3	0
+GLEngine	_glSamplePass_ListExec	SAME-FLOW	(fn glSamplePass_Exec)	0	0
+GLEngine	_glSamplePass_CompExec	SAME-FLOW	(fn glSamplePass_Exec)	0	0
+GLEngine	_glTexGendv_CompExec	SAME-FLOW	(fn glTexGendv_Exec)	0	1
+GLEngine	_glTexGenfv_CompExec	SAME-FLOW	(fn glTexGenfv_Exec)	0	1

@@ -1,0 +1,3 @@
+libGLProgrammability   DIFFERENT          1
+libGLProgrammability	_RepifyConstantLoopSimple	DIFFERENT	97c106a8/b5300 (fn AddConstantParam)	FPCLASS:r7	(f32bits (s (i2f (arg 3))))	(hi (i2f (arg 3)))
+libGLProgrammability	_RepifyConstantLoopSimple	DIFFERENT	97c106a8/b5300 (fn AddConstantParam)	FPCLASS:r8	0	(lo (i2f (arg 3)))

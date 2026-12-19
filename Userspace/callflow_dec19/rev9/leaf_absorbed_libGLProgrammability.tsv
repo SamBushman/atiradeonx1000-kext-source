@@ -1,0 +1,4 @@
+corpus	row	verdict	callee	stores_matched	subcalls_matched
+libGLProgrammability	__ZNSsD4Ev	SAME-FLOW	(fn ZNKSs13get_allocatorEv)	0	0
+libGLProgrammability	__ZNSsC1IPKcEET_S2_RKSaIcE	SAME-FLOW	(fn ZNSsC4IPKcEET_S2_RKSaIcE)	0	2
+libGLProgrammability	___register_frame_table	SAME-FLOW	(fn register_frame_info_table)	0	1
