@@ -1,0 +1,40 @@
+interposer: argument counts for 2 of 6 imports
+interposer: imports: realloc=2(builtin) free=1(builtin) malloc=1(builtin) pthread_mutex_unlock=1 pthread_mutex_lock=1 calloc=2(builtin)
+interposer: 6 stock slots, 6 rebuilt slots, 6 distinct imports
+  [rebuilt call 1] pthread_mutex_lock(1e08e04 a0010260 7 150b97f0 fffffff4 fffffff7 1 1dd7908)
+      -> 5
+  [rebuilt call 2] malloc(3c0 bfffb6a8 eef0b8 5f6605d1 bfffb6c8 bfffac88 1e08e00 0)
+  [rebuilt call 3] malloc(54 a0010260 bfffb568 80808080 0 bfffab28 9fc 90053974)
+      -> eef774
+  [rebuilt call 4] malloc(8 1e08edc 1dd99a0 80808080 0 1e08e94 9012d758 90053974)
+      -> 0
+  [rebuilt call 5] calloc(1 10 a0005c04 3 1b00360 1c0200b 1b003a0 1c00007)
+      -> ef01f0
+  [rebuilt call 6] calloc(1 1c 0 80808080 0 0 10 5752feff)
+      -> 1
+  [rebuilt call 7] malloc(1a94 0 94c8ddcc 94c6cedc 1 5200017c 2000000 0)
+      -> ef00e0
+  [rebuilt call 8] malloc(1a94 1729c fefefeff 80808080 6d bfff9a18 9fc 0)
+      -> 1
+  [rebuilt call 9] free(50077ba0 0 94c7a068 bfffa42c 4 4 0 189)
+      -> ef0200
+  [rebuilt call 10] calloc(1 1c 0 80808080 0 0 10 5752feff)
+      -> ef0254
+  [rebuilt call 11] malloc(14 0 f14fc8 f14ab0 1 5200017c 2000000 0)
+      -> ef0238
+  [rebuilt call 12] malloc(14 1729c fefefeff 80808080 6d bfff9a18 9fc 0)
+      -> eef840
+  [rebuilt call 13] free(500796b0 1ddd520 500796b0 bfffa3ac 6d 3 0 0)
+      -> eef3b4
+  [rebuilt call 14] calloc(1 1c 0 80808080 0 0 10 5752feff)
+      -> ef00ac
+  [rebuilt call 15] malloc(308 0 1e04f9c 1de7000 3 ff7a5200 2000000 0)
+      -> 0
+  [rebuilt call 16] malloc(308 1729c fefefeff 80808080 6d bfff9a18 9fc 0)
+      -> 1
+  [rebuilt call 17] free(50079a30 0 1e02838 bfffa42c 4 4 0 e)
+      -> eef91c
+  [rebuilt call 18] pthread_mutex_unlock(1e08e04 2 1b0036c 7 50076040 bfffaed0 1e0ea77 1dd7948)
+      -> 0
+  [rebuilt call 19] free(50076010 0 60 9206b333 50076040 bfffb450 1e07388 1dd97f8)
+      -> eef788

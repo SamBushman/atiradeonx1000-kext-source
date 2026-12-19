@@ -1,0 +1,48 @@
+interposer: argument counts for 2 of 6 imports
+interposer: imports: realloc=2(builtin) free=1(builtin) malloc=1(builtin) pthread_mutex_unlock=1 pthread_mutex_lock=1 calloc=2(builtin)
+interposer: 6 stock slots, 6 rebuilt slots, 6 distinct imports
+  [stock call 1] pthread_mutex_lock(a7b7bfe0 a0010260 7 150b97f0 fffffff4 fffffff7 1 97c173d8)
+      -> 5
+  [stock call 2] malloc(3c0 bfffb700 eef0b8 5f6605d1 bfffb6c8 bfffac88 0 14)
+  [stock call 3] malloc(54 a0010260 bfffb5b8 80808080 0 bfffab78 9fc 90053974)
+      -> eef774
+  [stock call 4] malloc(8 a7b7e02c 97c190cc 80808080 0 bfffab28 97c192b0 90053974)
+      -> 0
+  [stock call 5] calloc(1 10 a0005c04 3 1b00360 1c0200b 1b003a0 1c00007)
+      -> ef01f0
+  [stock call 6] calloc(1 1c 0 80808080 0 0 10 5752feff)
+      -> 1
+  [stock call 7] malloc(1a94 0 94c8ddcc bfffa590 1 5200017c 94c8ddfc 0)
+      -> ef00e0
+  [stock call 8] malloc(1a94 1729c fefefeff 80808080 6d bfff9b38 9fc 0)
+      -> 1
+  [stock call 9] free(50077ba0 0 94c7a068 bfffa5a4 51a 189 0 500781cc)
+      -> ef0200
+  [stock call 10] calloc(1 1c 0 80808080 0 0 10 5752feff)
+      -> ef0254
+  [stock call 11] malloc(14 0 f14fc8 bfffa590 1 5200017c f14fec 0)
+      -> ef0238
+  [stock call 12] malloc(14 1729c fefefeff 80808080 6d bfff9b38 9fc 0)
+      -> eef840
+  [stock call 13] free(500796b0 97c1c9ec 500796b0 bfffa524 3 0 50079680 500796b8)
+      -> eef3b4
+  [stock call 14] calloc(1 1c 0 80808080 0 0 10 5752feff)
+      -> ef00ac
+  [stock call 15] malloc(308 0 1e04f9c bfffa590 3 ff7a5200 1e05000 0)
+      -> 0
+  [stock call 16] malloc(308 1729c fefefeff 80808080 6d bfff9b38 9fc 0)
+      -> 1
+  [stock call 17] free(50079a30 0 1e02838 bfffa5a4 b2 e 0 50079a70)
+      -> eef91c
+  [stock call 18] calloc(1 1c 0 80808080 0 0 10 5752feff)
+      -> 0
+  [stock call 19] malloc(2c4 0 97c3cfc8 bfffa590 3 ff7a5200 97c3cffc 0)
+      -> ef0008
+  [stock call 20] malloc(2c4 1729c fefefeff 80808080 6d bfff9b38 9fc 0)
+      -> eefa94
+  [stock call 21] free(5007a060 0 97c3b000 bfffa5a4 a1 e 0 5007a0a0)
+      -> 0
+  [stock call 22] pthread_mutex_unlock(a7b7bfe0 2 0 90002f90 160 97c17508 a7b7b828 97c17404)
+      -> ef00b0
+  [stock call 23] free(50076010 0 60 0 70 f14a5c 50076080 90053974)
+      -> 6

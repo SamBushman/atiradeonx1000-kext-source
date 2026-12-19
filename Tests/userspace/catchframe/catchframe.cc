@@ -3,7 +3,9 @@
 // ___cxa_throw) walks cf_throw_stub -> function under test (the image's FDE/LSDA, its pads) -> cf_call and the image's personality finds the catch(...) here.
 // (Measured Dec 19, t1.cc: with the system personality the image's unwinder gets _URC_CONTINUE_UNWIND from this frame and terminates; with the repointed slot it is caught.)
 #include <typeinfo>
+#include <new>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <dlfcn.h>
 #include <mach-o/dyld.h>
@@ -15,11 +17,13 @@
 typedef unsigned long long (*cf_fn_t)(SA16, SA16, DA13);   /* 8 + 16 integer words (SP+0x38..), 13 FP args: the harness's fi_t */
 extern "C" {
 extern struct mach_header _mh_dylib_header;
-unsigned cf_caught, cf_ncalls, cf_target = 1, cf_selector;
+unsigned cf_busy, cf_caught, cf_ncalls, cf_target = 1, cf_selector;
 void *(*cf_alloc)(unsigned); void (*cf_thr)(void *, const std::type_info *, void (*)(void *));
 int cf_patched;
-int cf_init(unsigned pers_img, unsigned alloc_img, unsigned thr_img, unsigned target) {
-    cf_alloc = (void *(*)(unsigned))alloc_img; cf_thr = (void (*)(void *, const std::type_info *, void (*)(void *)))thr_img; cf_target = target; cf_ncalls = 0; cf_caught = 0;
+unsigned cf_ti;
+int cf_init(unsigned pers_img, unsigned alloc_img, unsigned thr_img, unsigned target, unsigned ti_img) {
+    cf_ti = ti_img;
+    cf_alloc = (void *(*)(unsigned))alloc_img; cf_thr = (void (*)(void *, const std::type_info *, void (*)(void *)))thr_img; cf_target = target; cf_ncalls = 0; cf_caught = 0; cf_busy = 0;
     void *sysp = dlsym(RTLD_DEFAULT, "__gxx_personality_v0"); int n = 0;
     const struct section *sec = getsectbynamefromheader(&_mh_dylib_header, "__DATA", "__nl_symbol_ptr");
     long slide = 0; for (unsigned i = 0; i < _dyld_image_count(); i++) if (_dyld_get_image_header(i) == &_mh_dylib_header) slide = _dyld_get_image_vmaddr_slide(i);
@@ -36,5 +40,6 @@ unsigned long long cf_call(cf_fn_t fn, unsigned a0, unsigned a1, unsigned a2, un
     } catch (...) { cf_caught = 1; return 0; }
 }
 /* installed in place of an interposed import (e.g. _pthread_mutex_lock): throws an int via the image's own ___cxa_allocate_exception/___cxa_throw on call number cf_target, returns 0 before that */
-unsigned cf_throw_stub() { if (++cf_ncalls >= cf_target) { void *e = cf_alloc(4); *(int *)e = 1; cf_thr(e, &typeid(int), 0); } return 0; }
+/* cf_busy: once the throw has started, the image's own ___cxa_allocate_exception may call the SAME import (malloc) again; that nested call must not throw again (infinite recursion, Dec 19), so it gets a real malloc(n) */
+unsigned cf_throw_stub(unsigned n) { if (cf_busy) return (unsigned)(unsigned long)malloc(n ? n : 1); if (++cf_ncalls >= cf_target) { cf_busy = 1; void *e = cf_alloc(4); *(int *)e = 1; if (cf_ti) cf_thr(e, (const std::type_info *)cf_ti, 0); else cf_thr(e, &typeid(int), 0); } return 0; }
 }
