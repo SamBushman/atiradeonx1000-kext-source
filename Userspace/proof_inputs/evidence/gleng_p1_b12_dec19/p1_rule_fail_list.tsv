@@ -1,0 +1,5 @@
+p1c	_glVertexAttrib2fARB_Exec	rot-not-discriminating(DT 15 both-normal 15)
+p1c	_glVertexAttrib3fARB_Exec	rot-not-discriminating(DT 13 both-normal 13)
+p1c	_glVertexAttrib4NubARB_Exec	rot-not-discriminating(DT 18 both-normal 4)
+p1c	_glVertexAttrib4NubvARB_Exec	rot-not-discriminating(DT 4 both-normal 4)
+p1c	_gleVtxTextureCoordGenReflectSTR	rot-not-discriminating(DT 5 both-normal 5)
