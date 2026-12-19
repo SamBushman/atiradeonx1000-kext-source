@@ -1,0 +1,7 @@
+# cube map, each face solid 2x2 (upload 2x2 per face, no mips); order +X -X +Y -Y +Z -Z
++X 255,0,0,255
+-X 128,0,0,255
++Y 0,255,0,255
+-Y 0,128,0,255
++Z 0,0,255,255
+-Z 0,0,128,255

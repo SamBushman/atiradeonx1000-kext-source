@@ -1,0 +1,5 @@
+# 8x8 RGBA8 with explicit mip chain, every level a solid colour: level0 8x8, level1 4x4, level2 2x2, level3 1x1
+level0 200,0,0,255
+level1 0,200,0,255
+level2 0,0,200,255
+level3 200,200,0,255
