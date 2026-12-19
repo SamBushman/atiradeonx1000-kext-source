@@ -26,5 +26,5 @@ for func, addr, mode, name, text, why in SP:
     f = 'fr_m2b_%s.spec' % name; open(f, 'w').write('# %s (stock %s) mech2 path spec %s (fork F, Dec 19, gen_m2b.py): %s\n' % (func, addr, name, why) + text)
     for md in ('real', 'sc'):
         dat = 'FNFUZZ_DATA=$HOME/rung3/fnf_F/d_solver/specs/m2b_f360.data ' if 'gset' in text else ''
-        rows.append("%s\t%s\t%s\t%s\t%sFNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn_cov16 sh ~/rung3/fnf_F/d_solver/specs/solver_run_f360.sh %s %s %s - 100 %s\t%s" % (func, addr, mode, func, dat, func, mode, f, md, f[:-5]))
+        rows.append("%s\t%s\t%s\t%s\t%sFNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn_cov16 sh $HOME/rung3/fnf_F/solver_run_f360.sh %s %s %s - 100 %s\t%s" % (func, addr, mode, func, dat, func, mode, f, md, f[:-5]))
 open('m2b_cmds_f360.tsv', 'w').write('\n'.join(rows) + '\n'); print(len(SP), 'specs', len(rows), 'rows')
