@@ -1,0 +1,156 @@
+STUBHELD ParseSymbol__SetParseTreeType callee(s) not closed: ['ParseSymbol__ResolveOpenGLType']
+STUBHELD TPPStreamCompiler__generateAddressLoad callee(s) not closed: ['TPPStreamCompiler__getOperandAsSourceVar', 'UNRESOLVED@97b82074']
+STUBHELD _PPStreamSortParamConstants callee(s) not closed: ['_PPStreamChunkListGetMaxIndex', '_PPStreamRenumberOperandIndices']
+STUBHELD _ShGetLinkerPPStream callee(s) not closed: ['TGenericLinker__getPPStreamString']
+STUBHELD _ShGetLinkerShaderToProgramString callee(s) not closed: ['TGenericLinker__getShaderToProgramString']
+STUBHELD __ZNKSs2atEm callee(s) not closed: ['std____throw_out_of_range']
+STUBHELD __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4ERKS3_mm callee(s) not closed: ['__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE12_S_constructIN9__gnu_cxx17__normal_iteratorIPcS3_EEEES7_T_S9_RKS2_St20forward_iterator_tag', 'std____throw_out_of_range']
+STUBHELD __ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0_T1_ERKS7_S9_ callee(s) not closed: ['__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendERKS3_']
+STUBHELD generateBuiltInSymbolTable callee(s) not closed: ['initializeSymbolTable']
+AliveSymbol ctx 4 / 4 missing [] rows 3
+BindingTable__AddSingleUniformReference rz 9 / 12 missing ['97bb12dc', '97bb12ec', '97bb1334'] rows 2
+GetGLStringForType rz 9 / 12 missing ['97bb9720', '97bb9728', '97bb9738'] rows 4
+GetShaderStringForType rz 8 / 12 missing ['97bb9794', '97bb97c8', '97bb97d0', '97bb97e0'] rows 3
+GetVec4sForType rz 14 / 14 missing [] rows 6
+InitializeGlobalPools ctx 3 / 7 missing ['97b9fe80', '97b9fe88', '97b9fe9c', '97b9fea4'] rows 1
+PaReservedWord ctx 3 / 3 missing [] rows 1
+STUBDEP PaReservedWord blocks only covered by stubbed-callee rows: ['97bae058', '97bae060', '97bae0a8'] stubs ['97b9a7c4=1fac0:0x0,97b9a7b8=1fab0:0x0']
+ParseOperand__GetAsDestVar rz 24 / 55 missing ['97bbb83c', '97bbb848', '97bbb854', '97bbb880'] rows 1
+ParseOperand__isWriteable ctx 8 / 8 missing [] rows 4
+ParseSymbolTable__ChangeChunk rz 8 / 10 missing ['97bbe0d4', '97bbe0f0'] rows 2
+ParseSymbolTable__FinishArrayAddition rz 18 / 19 missing ['97bbcbac'] rows 6
+ParseSymbol__SetParseTreeType ctx 6 / 6 missing [] rows 3
+HELD-STUBBED-CALLEE ParseSymbol__SetParseTreeType
+QualifierWritten ctx 3 / 4 missing ['97ba04e8'] rows 1
+RemoveAggregate ctx 2 / 3 missing ['97ba060c'] rows 1
+RemoveAllTreeNodes ctx 3 / 3 missing [] rows 1
+RemoveBinary ctx 2 / 3 missing ['97ba059c'] rows 1
+RemoveSelection ctx 2 / 3 missing ['97ba0644'] rows 1
+RemoveUnary ctx 2 / 3 missing ['97ba05d4'] rows 1
+TBuiltIns__getNumStrings rz 9 / 24 missing ['97b8b094', '97b8b0a0', '97b8b0ac', '97b8b0c4'] rows 1
+TBuiltIns__getStringArray rz 8 / 24 missing ['97b8af0c', '97b8af2c', '97b8af3c', '97b8af4c'] rows 1
+TBuiltIns__getStringSizeArray rz 11 / 24 missing ['97b8afd8', '97b8afe8', '97b8b01c', '97b8b024'] rows 3
+TGenericLinker__CollectUniformBindings ctx 18 / 25 missing ['97bb74dc', '97bb74e0', '97bb74ec', '97bb74fc'] rows 1
+TGenericLinker__reset imp 19 / 32 missing ['97bb86c0', '97bb86d8', '97bb86ec', '97bb8700'] rows 1
+TIntermBranch__indirectNode ctx 6 / 6 missing [] rows 2
+STUBDEP TIntermBranch__indirectNode blocks only covered by stubbed-callee rows: ['97bc36d8', '97bc36dc'] stubs ['97bbb320=4d2b0:0x0']
+TIntermUnary__indirectNode ctx 4 / 6 missing ['97bc3404', '97bc3408'] rows 1
+TIntermediate__outputTree ctx 3 / 5 missing ['97b97c7c', '97b97d0c'] rows 1
+TIntermediate__parseConstTree ctx 6 / 7 missing ['97b9a2f4'] rows 3
+TIntermediate__postProcess ctx 4 / 6 missing ['97b90404', '97b90410'] rows 2
+TPPStreamCompiler__AddOperation imp 3 / 4 missing ['97bc7d2c'] rows 1
+TPPStreamCompiler__dumpSymbolTableInfo ctx 7 / 17 missing ['97bc9d48', '97bc9d4c', '97bc9d54', '97bc9d58'] rows 1
+TPPStreamCompiler__generateAddressLoad imp 7 / 7 missing [] rows 3
+HELD-STUBBED-CALLEE TPPStreamCompiler__generateAddressLoad
+TPPStreamCompiler__getNewConstantSourceVar imp 7 / 14 missing ['97bc841c', '97bc842c', '97bc8460', '97bc846c'] rows 2
+TParseContext__constErrorCheck ctx 7 / 7 missing [] rows 4
+TParseContext__paramErrorCheck ctx 7 / 16 missing ['97b9d408', '97b9d410', '97b9d418', '97b9d440'] rows 1
+TParseContext__samplerErrorCheck ctx 5 / 12 missing ['97b9bc14', '97b9bc1c', '97b9bc38', '97b9bc48'] rows 1
+TType__getCompleteString ctx 10 / 19 missing ['97b96e04', '97b96e08', '97b96e1c', '97b96e2c'] rows 1
+_AddConstantParam imp 8 / 19 missing ['97c0b588', '97c0b5dc', '97c0b648', '97c0b654'] rows 1
+_AddSymbol rz 5 / 6 missing ['97b8a1f8'] rows 1
+_BuildLiveOut ctx 13 / 16 missing ['97c09240', '97c09280', '97c09288', 'NO-NORMAL-TRIAL'] rows 2
+_CPPif ctx 8 / 18 missing ['97b87080', '97b870bc', '97b870d0', '97b870d8'] rows 2
+_CPPversion ctx 9 / 19 missing ['97b876f4', '97b87724', '97b8772c', '97b87738'] rows 3
+_DecLineNumber rz 3 / 3 missing [] rows 1
+_FindInAvailableCopyTableSource rz 12 / 23 missing ['97c06e90', '97c06e94', '97c06e9c', '97c06ea0'] rows 1
+_FreeCPP ctx 5 / 5 missing [] rows 1
+STUBDEP _FreeCPP blocks only covered by stubbed-callee rows: ['97b8638c', '97b86394', '97b863b8', '97b863c0', '97b863c8'] stubs ['97b88768=e0e0:0x0']
+_FreeCPPStruct ctx 5 / 5 missing [] rows 2
+_InitScanner ctx 5 / 5 missing [] rows 3
+STUBDEP _InitScanner blocks only covered by stubbed-callee rows: ['97b88930', '97b88938', '97b88950', '97b8895c', '97b88990'] stubs ['97b86060=ede0:0x0', '97b86060=ede0:0x1']
+_LookUpLocalSymbol ctx 12 / 13 missing ['97b8a268'] rows 4
+_PPCRuntimeCompilerDirtyRegistersContainingAttributes rz 8 / 8 missing [] rows 1
+_PPCTextureSamplerWrapCoordinates1DRTCAV rz 6 / 10 missing ['97be20b8', '97be20e4', '97be20ec', '97be20f4'] rows 2
+_PPParserMacroSetSearchString ctx 6 / 8 missing ['97b7bf50', '97b7bf54'] rows 1
+_PPStreamAddLabel imp 4 / 4 missing [] rows 2
+_PPStreamChunkCompare rz 12 / 14 missing ['97bf0eb0', '97bf0ef0'] rows 3
+_PPStreamChunkGetStream rz 6 / 12 missing ['97b82490', '97b8249c', '97b824a8', '97b824b4'] rows 1
+_PPStreamSortParamConstants rz 10 / 10 missing [] rows 1
+HELD-STUBBED-CALLEE _PPStreamSortParamConstants
+_PopScope rz 3 / 3 missing [] rows 1
+_ReadFromTokenStream imp 4 / 4 missing [] rows 1
+STUBDEP _ReadFromTokenStream blocks only covered by stubbed-callee rows: ['97b8ac04', '97b8ac0c', '97b8ac34', '97b8ac90'] stubs ['97b8a778=13c30:0x0']
+_RegisterVectorIsFixed rz 9 / 10 missing ['97c09f90'] rows 2
+_RepifyConstantLoopSimple ctx 8 / 19 missing ['97c105c0', '97c105f0', '97c10604', '97c10614'] rows 2
+_ShAttributeBindingRequest ctx 4 / 5 missing ['97ba1eb0'] rows 2
+_ShFinalize ctx 9 / 9 missing [] rows 3
+STUBDEP _ShFinalize blocks only covered by stubbed-callee rows: ['97ba0a6c', '97ba0a74', '97ba0a98', '97ba0a9c', '97ba0aa8', '97ba0ab0', '97ba0ab8', '97ba0ac0', '97ba0ac4'] stubs ['97ba0248=27a80:0x0', '97ba0248=27a80:0x0,97ba005c=27840:0x0', '97ba0248=27a80:0x0,97ba005c=27840:0x0,97c1734c=ba7e0:0x0']
+_ShGetActiveAttrib ctx 6 / 6 missing [] rows 3
+STUBDEP _ShGetActiveAttrib blocks only covered by stubbed-callee rows: ['97ba222c', '97ba2248'] stubs ['97bb85bc=497b0:0x0']
+_ShGetActiveUniform ctx 6 / 6 missing [] rows 2
+STUBDEP _ShGetActiveUniform blocks only covered by stubbed-callee rows: ['97ba2134', '97ba2150'] stubs ['97bb8450=494f0:0x0']
+_ShGetCompilerPPStream ctx 4 / 6 missing ['97ba24dc', '97ba24ec'] rows 2
+_ShGetCompilerShaderToProgramString ctx 4 / 6 missing ['97ba2590', '97ba25a0'] rows 2
+_ShGetCompilerStats ctx 4 / 6 missing ['97ba2428', '97ba2438'] rows 2
+_ShGetCompilerSymbolTable ctx 4 / 6 missing ['97ba2644', '97ba2654'] rows 2
+_ShGetLinkerBindingTable ctx 6 / 6 missing [] rows 3
+STUBDEP _ShGetLinkerBindingTable blocks only covered by stubbed-callee rows: ['97ba25f0', '97ba25f4'] stubs ['97bb965c=4a980:0x0']
+_ShGetLinkerPPStream ctx 6 / 6 missing [] rows 3
+HELD-STUBBED-CALLEE _ShGetLinkerPPStream
+_ShGetLinkerShaderToProgramString ctx 6 / 6 missing [] rows 3
+HELD-STUBBED-CALLEE _ShGetLinkerShaderToProgramString
+_ShGetLinkerStats ctx 6 / 6 missing [] rows 3
+STUBDEP _ShGetLinkerStats blocks only covered by stubbed-callee rows: ['97ba23d4', '97ba23d8'] stubs ['97bb9098=4a2d0:0x0']
+_ShGetNumShaderLocalParams ctx 6 / 6 missing [] rows 3
+STUBDEP _ShGetNumShaderLocalParams blocks only covered by stubbed-callee rows: ['97ba1e54', '97ba1e5c'] stubs ['97bb8364=493d0:0x0']
+_ShGetPPStream ctx 4 / 6 missing ['97ba1d94', '97ba1da4'] rows 2
+_ShGetPPStreamManager ctx 6 / 6 missing [] rows 3
+STUBDEP _ShGetPPStreamManager blocks only covered by stubbed-callee rows: ['97ba237c', '97ba2384'] stubs ['97bb8678=49980:0x0']
+_ShGetShaderLocalParamRemapTable ctx 6 / 6 missing [] rows 3
+STUBDEP _ShGetShaderLocalParamRemapTable blocks only covered by stubbed-callee rows: ['97ba1df8', '97ba1e00'] stubs ['97bb833c=49390:0x0']
+_ShGetUniformTypeInfo ctx 6 / 6 missing [] rows 3
+STUBDEP _ShGetUniformTypeInfo blocks only covered by stubbed-callee rows: ['97ba21b0', '97ba21c4'] stubs ['97bb8510=496f0:0x0']
+__ZN12ParseOperandD4Ev ctx 17 / 19 missing ['97bbb3d8', '97bbb3e8'] rows 3
+__ZNK10__cxxabiv117__class_type_info11__do_upcastEPKS0_PPv ctx 3 / 4 missing ['97c183c8'] rows 2
+__ZNK10__cxxabiv120__si_class_type_info20__do_find_public_srcEiPKvPKNS_17__class_type_infoES2_ rz 4 / 5 missing ['97c18438'] rows 3
+__ZNKSs2atEm ctx 5 / 5 missing [] rows 1
+HELD-STUBBED-CALLEE __ZNKSs2atEm
+__ZNKSs7compareEmmPKc ctx 4 / 13 missing ['97c162d4', '97c162dc', '97c162f8', '97c162fc'] rows 1
+__ZNKSs7compareEmmPKcm ctx 4 / 15 missing ['97c16394', '97c1639c', '97c163b0', '97c163b4'] rows 1
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE12_S_constructIN9__gnu_cxx17__normal_iteratorIPcS3_EEEES7_T_S9_RKS2_St20forward_iterator_tag rz 8 / 11 missing ['97c3310c', '97c3311c', '97c33134'] rows 2
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE15_M_replace_safeIN9__gnu_cxx17__normal_iteratorIPcS3_EEEERS3_S8_S8_T_SA_ rz 5 / 7 missing ['97c33698', '97c336c8'] rows 2
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE7reserveEm rz 6 / 15 missing ['97c3318c', '97c331c4', '97c331c8', '97c331e8'] rows 1
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4ERKS3_mm rz 10 / 10 missing [] rows 4
+HELD-STUBBED-CALLEE __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4ERKS3_mm
+__ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag rz 8 / 8 missing [] rows 3
+STUBDEP __ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag blocks only covered by stubbed-callee rows: ['97c16c44', '97c16c74', '97c16c7c', '97c16c88', '97c16c98', '97c16cb0', '97c16ccc', '97c16cdc'] stubs ['97c16930=ba550:0x0,97c13278=b0a70:0x0,97c13290=b0a90:0x0,97c16cf4=ba000:0x0', '97c16930=ba550:0x0,97c13278=b0a70:0x0,97c13290=b0a90:0x0,97c16cf4=ba000:0x0,97c13a3c=b7000:0x0']
+__ZNSs15_M_replace_safeIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_ ctx 6 / 8 missing ['97c16f24', '97c16f60'] rows 2
+__ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEE rz 4 / 4 missing [] rows 2
+__ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEES2_ rz 4 / 4 missing [] rows 2
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_NS0_IPKcSsEES5_ rz 3 / 3 missing [] rows 1
+STUBDEP __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_NS0_IPKcSsEES5_ blocks only covered by stubbed-callee rows: ['97c156d8', '97c15708', '97c15724'] stubs ['97c13278=b0a70:0x0,97c14014=b7680:0x0']
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcS4_ rz 3 / 3 missing [] rows 1
+STUBDEP __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcS4_ blocks only covered by stubbed-callee rows: ['97c15618', '97c15648', '97c15664'] stubs ['97c13278=b0a70:0x0,97c14014=b7680:0x0']
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcm rz 3 / 3 missing [] rows 1
+STUBDEP __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcm blocks only covered by stubbed-callee rows: ['97c15454', '97c15484', '97c154a0'] stubs ['97c13278=b0a70:0x0,97c14014=b7680:0x0']
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_RKSs rz 3 / 3 missing [] rows 1
+STUBDEP __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_RKSs blocks only covered by stubbed-callee rows: ['97c154b4', '97c154e4', '97c15500'] stubs ['97c13278=b0a70:0x0,97c14014=b7680:0x0']
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S2_S2_ rz 3 / 3 missing [] rows 1
+STUBDEP __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S2_S2_ blocks only covered by stubbed-callee rows: ['97c15678', '97c156a8', '97c156c4'] stubs ['97c13278=b0a70:0x0,97c14014=b7680:0x0']
+__ZSt13__destroy_auxIPSsEvT_S1_12__false_type rz 2 / 4 missing ['97c1723c', '97c1724c'] rows 1
+__ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0_T1_ERKS7_S9_ rz 3 / 3 missing [] rows 1
+HELD-STUBBED-CALLEE __ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0_T1_ERKS7_S9_
+___cxa_free_exception ctx 5 / 6 missing ['97c19298'] rows 3
+___cxa_get_globals ctx 4 / 21 missing ['97c1a128', '97c1a12c', '97c1a130', '97c1a148'] rows 1
+___cxa_get_globals imp 10 / 21 missing ['97c1a12c', '97c1a130', '97c1a13c', '97c1a17c'] rows 2
+___cxa_get_globals_fast rz 3 / 4 missing ['97c1a0e8'] rows 1
+__cxxabiv1____vmi_class_type_info____do_find_public_src ctx 11 / 17 missing ['97c184b8', '97c184c0', '97c18508', '97c18510'] rows 1
+_check_EOF ctx 7 / 7 missing [] rows 2
+STUBDEP _check_EOF blocks only covered by stubbed-callee rows: ['97b89ed0', '97b89edc'] stubs ['97bae4cc=3e370:0x0']
+_glpWriteBranchOperand ctx 3 / 39 missing ['97be8170', '97be818c', '97be8190', '97be81a0'] rows 1
+_glpWriteTextureOperand_97bf37b4 rz 9 / 38 missing ['97bf3810', '97bf382c', '97bf38a4', '97bf38b8'] rows 3
+_mem_FreePool ctx 7 / 7 missing [] rows 1
+_read_encoded_value_with_base_97c1a468 imp 3 / 23 missing ['97c1a4ac', '97c1a4b8', '97c1a508', '97c1a514'] rows 1
+_uw_init_context_1 imp 5 / 6 missing ['97c1b7e4'] rows 2
+generateBuiltInSymbolTable ctx 4 / 4 missing [] rows 2
+HELD-STUBBED-CALLEE generateBuiltInSymbolTable
+std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string_____operator_ rz 2 / 13 missing ['97c31a34', '97c31a40', '97c31a4c', '97c31a6c'] rows 1
+std__allocator_wchar_t___allocate ctx 5 / 6 missing ['97c1781c'] rows 3
+std__string__copy ctx 7 / 8 missing ['97c1581c'] rows 1
+std__vector_TIntermNode__pool_allocator_TIntermNode______M_insert_aux rz 8 / 14 missing ['97c316a8', '97c316b0', '97c316bc', '97c316dc'] rows 1
+std__vector_TIntermNode__pool_allocator_TIntermNode_____insert rz 8 / 8 missing [] rows 5
+yy_create_buffer rz 7 / 9 missing ['97bada84', '97badaa8'] rows 2
+yy_delete_buffer rz 8 / 8 missing [] rows 6
+yyerror ctx 4 / 8 missing ['97badfe4', '97bae004', '97bae020', '97bae028'] rows 1
+rows skipped (mismatch) 0 functions without any normal trial ['TPPStreamCompiler__getNewConstantSourceVar', '_AddConstantParam', '_BuildLiveOut', '_FindInAvailableCopyTableSource', '_PPCTextureSamplerWrapCoordinates1DRTCAV', '_PPStreamChunkGetStream', '_RepifyConstantLoopSimple', '__ZNKSs7compareEmmPKc', '__ZNKSs7compareEmmPKcm', '__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE7reserveEm', '___cxa_get_globals', '_glpWriteBranchOperand', '_glpWriteTextureOperand_97bf37b4', '_read_encoded_value_with_base_97c1a468'] qualified rows 361 functions full 36 held for credited deviation []

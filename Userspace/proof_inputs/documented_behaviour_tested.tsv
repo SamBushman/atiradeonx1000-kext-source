@@ -1,0 +1,3 @@
+#corpus	function	evidence
+libGLProgrammability	TGenericLinker__getActiveUniform	D15 documented-behaviour test on head354 (G5 Dec 18, F 867e9a32 cases, H runs): 27/27 cases PASS on head354; stock fails the 22 deviated cases and passes the 5 stock-equal; stock-copy control S==R 27/27; wrong-expectation control fails 27/27; arenas on G5 d_solver/out/d15_*; Userspace/proof_inputs/documented_d15_dec18/g5_results/
+libGLProgrammability	TGenericLinker__getActiveAttrib	same D15 run (attrib cases a_*: mat3x4 split name/len/type, counting, truncation, bufSize 0, null outputs, plain, empty)

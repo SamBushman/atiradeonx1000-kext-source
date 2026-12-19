@@ -90,6 +90,8 @@ for _r in list(_csv.reader(open('wt/Userspace/PROOF_LEDGER.tsv'),delimiter='\t')
     if _r[0]!='libGLProgrammability': continue
     _a=_r[2].lower().replace('0x',''); _ADDR.setdefault(_a,[]).append(_r[1])
     if _r[5] in _CL: _BASE.add(_r[1])
+DOCT={l.split('\t')[1] for l in open('wt/Userspace/proof_inputs/documented_behaviour_tested.tsv') if not l.startswith('#') and '\t' in l}   # callee closed = documented-behaviour-tested (coordinator Dec 18)
+_BASE|=DOCT
 if os.path.exists('before_p46_ledger.tsv'):
     pass
 _P46PREV={l.split('\t')[1] for l in open('p46_prev_names.tsv')} if os.path.exists('p46_prev_names.tsv') else set()

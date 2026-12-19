@@ -1,0 +1,71 @@
+ROW ParseSymbol__ResolveOpenGLType.ParseSymbol__ResolveOpenGLType_97bba5ec QUALIFIED hits=9 normal=100 (0, 100) (0, 100) (100, 100)
+ROW ParseSymbol__ResolveOpenGLType.ParseSymbol__ResolveOpenGLType_97bba6bc QUALIFIED hits=16 normal=100 (0, 100) (0, 100) (100, 100)
+ROW ParseSymbol__ResolveOpenGLType.ParseSymbol__ResolveOpenGLType_97bba6cc QUALIFIED hits=17 normal=100 (0, 100) (0, 100) (100, 100)
+ROW ParseSymbol__ResolveOpenGLType.ParseSymbol__ResolveOpenGLType_97bba6d8 QUALIFIED hits=15 normal=100 (0, 100) (0, 100) (100, 100)
+ROW ParseSymbol__ResolveOpenGLType.ParseSymbol__ResolveOpenGLType_97bba704 QUALIFIED hits=16 normal=100 (0, 100) (0, 100) (100, 100)
+ROW ParseSymbol__ResolveOpenGLType.ParseSymbol__ResolveOpenGLType_97bba714 QUALIFIED hits=17 normal=100 (0, 100) (0, 100) (100, 100)
+ROW ParseSymbol__ResolveOpenGLType.ParseSymbol__ResolveOpenGLType_97bba730 QUALIFIED hits=15 normal=100 (0, 100) (0, 100) (100, 100)
+ROW ParseSymbol__ResolveOpenGLType.ParseSymbol__ResolveOpenGLType_97bba738 QUALIFIED hits=17 normal=100 (0, 100) (0, 100) (100, 100)
+ROW ParseSymbol__ResolveOpenGLType.ParseSymbol__ResolveOpenGLType_97bba760 QUALIFIED hits=14 normal=100 (0, 100) (0, 100) (100, 100)
+ROW ParseSymbol__ResolveOpenGLType.ParseSymbol__ResolveOpenGLType_97bba76c QUALIFIED hits=15 normal=100 (0, 100) (0, 100) (100, 100)
+ROW ParseSymbol__ResolveOpenGLType.ParseSymbol__ResolveOpenGLType_97bba774 QUALIFIED hits=16 normal=100 (0, 100) (0, 100) (100, 100)
+ROW ParseSymbol__ResolveOpenGLType.ParseSymbol__ResolveOpenGLType_97bba788 QUALIFIED hits=13 normal=100 (0, 100) (0, 100) (100, 100)
+ROW ParseSymbol__ResolveOpenGLType.ParseSymbol__ResolveOpenGLType_97bba790 QUALIFIED hits=15 normal=100 (0, 100) (0, 100) (100, 100)
+ROW ParseSymbol__ResolveOpenGLType.ParseSymbol__ResolveOpenGLType_97bba7b4 QUALIFIED hits=14 normal=100 (0, 100) (0, 100) (100, 100)
+ROW ParseSymbol__ResolveOpenGLType.ParseSymbol__ResolveOpenGLType_97bba7d4 QUALIFIED hits=18 normal=100 (0, 100) (0, 100) (100, 100)
+ROW ParseSymbol__ResolveOpenGLType.ParseSymbol__ResolveOpenGLType_97bba7dc QUALIFIED hits=15 normal=100 (0, 100) (0, 100) (100, 100)
+ROW ParseSymbol__ResolveOpenGLType.ParseSymbol__ResolveOpenGLType_97bba7e4 QUALIFIED hits=13 normal=100 (0, 100) (0, 100) (100, 100)
+ROW TGenericLinker__getActiveAttrib.TGenericLinker__getActiveAttrib_97bb85f4 real<100; sc<100; rot<100 None None None
+ROW TGenericLinker__getActiveUniform.TGenericLinker__getActiveUniform_97bb8488 real<100; sc<100; rot<100 None None None
+ROW TGenericLinker__getPPStreamString.TGenericLinker__getPPStreamString_97bb9140 QUALIFIED hits=31 normal=100 (0, 100) (0, 100) (100, 100)
+ROW TGenericLinker__getPPStreamString.TGenericLinker__getPPStreamString_97bb917c real<100; sc<100; rot<100 (0, 0) (0, 0) (0, 0)
+ROW TGenericLinker__getPPStreamString.TGenericLinker__getPPStreamString_97bb91d4 rot does not differ (0, 100) (0, 100) (0, 100)
+ROW TGenericLinker__getPPStreamString.TGenericLinker__getPPStreamString_97bb9220 rot does not differ (0, 100) (0, 100) (0, 100)
+ROW TGenericLinker__getPPStreamString.TGenericLinker__getPPStreamString_97bb9280 rot does not differ (0, 100) (0, 100) (0, 100)
+ROW TGenericLinker__getShaderToProgramString.TGenericLinker__getShaderToProgramString_97bb939c QUALIFIED hits=32 normal=100 (0, 100) (0, 100) (100, 100)
+ROW TGenericLinker__getShaderToProgramString.TGenericLinker__getShaderToProgramString_97bb9478 rot does not differ (0, 100) (0, 100) (0, 100)
+ROW TGenericLinker__getShaderToProgramString.TGenericLinker__getShaderToProgramString_97bb94c4 rot does not differ (0, 100) (0, 100) (0, 100)
+ROW TGenericLinker__getShaderToProgramString.TGenericLinker__getShaderToProgramString_97bb950c rot does not differ (0, 100) (0, 100) (0, 100)
+ROW TGenericLinker__getShaderToProgramString.TGenericLinker__getShaderToProgramString_97bb956c rot does not differ (0, 100) (0, 100) (0, 100)
+ROW TParseContext__error.cu_error_a QUALIFIED hits=3 normal=100 (0, 100) (0, 100) (100, 100)
+ROW TParseContext__error.cu_error_b QUALIFIED hits=3 normal=100 (0, 100) (0, 100) (100, 100)
+ROW TParseContext__recover.cu_recover QUALIFIED hits=1 normal=100 (0, 100) (0, 100) (100, 100)
+ROW TParseContext__samplerErrorCheck.fr_sampler_a.ctx QUALIFIED hits=9 normal=100 (0, 100) (0, 100) (100, 100)
+ROW TParseContext__samplerErrorCheck.fr_sampler_a.imp QUALIFIED hits=9 normal=100 (0, 100) (0, 100) (100, 100)
+ROW _InitCPP.fr_initcpp.ctx QUALIFIED hits=35 normal=100 (0, 100) (0, 100) (100, 100)
+ROW _InitCPP.fr_initcpp.rz QUALIFIED hits=35 normal=100 (0, 100) (0, 100) (100, 100)
+ROW _InitCPP.fr_initcpp_b.ctx QUALIFIED hits=37 normal=100 (0, 100) (0, 100) (100, 100)
+ROW _InitCPP.fr_initcpp_b.rz QUALIFIED hits=37 normal=100 (0, 100) (0, 100) (100, 100)
+ROW _PPStreamChunkListGetMaxIndex._PPStreamChunkListGetMaxIndex_97b82c48 rot does not differ (0, 100) (0, 100) (0, 100)
+ROW _PPStreamChunkListGetMaxIndex._PPStreamChunkListGetMaxIndex_97b82c6c QUALIFIED hits=9 normal=45 (0, 100) (0, 100) (9, 100)
+ROW _PPStreamChunkListGetMaxIndex._PPStreamChunkListGetMaxIndex_97b82cf8 rot does not differ (0, 100) (0, 100) (0, 100)
+ROW _PPStreamRenumberOperandIndices._PPStreamRenumberOperandIndices_97bf1dac QUALIFIED hits=4 normal=27 (0, 100) (0, 100) (73, 100)
+ROW _PPStreamRenumberOperandIndices._PPStreamRenumberOperandIndices_97bf1dc0 QUALIFIED hits=16 normal=100 (0, 100) (0, 100) (63, 100)
+ROW __ZN12ParseOperandD1Ev.cu_pod1 QUALIFIED hits=1 normal=100 (0, 100) (0, 100) (100, 100)
+ROW __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE12_S_constructIN9__gnu_cxx17__normal_iteratorIPcS3_EEEES7_T_S9_RKS2_St20forward_iterator_tag.LN015_97c330e8 real<100; sc<100; rot<100 None None None
+ROW __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE12_S_constructIN9__gnu_cxx17__normal_iteratorIPcS3_EEEES7_T_S9_RKS2_St20forward_iterator_tag.LN015_97c33144 real<100; sc<100; rot<100 None None None
+ROW __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendERKS3_.__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendERKS3__97c3306c QUALIFIED hits=3 normal=100 (0, 100) (0, 100) (99, 100)
+ROW __ZNSsC1IPKcEET_S2_RKSaIcE.cu_strctor QUALIFIED hits=1 normal=100 (0, 100) (0, 100) (100, 100)
+ROW __ZNSsD4Ev.cu_strdtor QUALIFIED hits=6 normal=100 (0, 100) (0, 100) (100, 100)
+FUNC ParseAggregate imp 4 46 ['97b993dc', '97b993ec', '97b99418', '97b9942c', '97b9943c', '97b99444'] 0 
+FUNC ParseSymbol__ResolveOpenGLType ctx 51 63 ['97bba6e0', '97bba7cc', '97bba7ec', '97bba7f4', '97bba7fc', '97bba804'] 1700 
+FUNC TAllocation__checkAllocList rz 7 7 [] 68 
+FUNC TGenericLinker__getPPStreamString imp 31 48 ['97bb913c', '97bb9164', '97bb9170', '97bb917c', '97bb918c', '97bb91a0'] 100 
+FUNC TGenericLinker__getShaderToProgramString imp 32 63 ['97bb9398', '97bb93c0', '97bb93cc', '97bb93d8', '97bb93e8', '97bb93fc'] 100 
+FUNC TParseContext__error rz 3 3 [] 200 
+FUNC TParseContext__executeInitializer imp 5 166 ['97b9dbd4', '97b9dbd8', '97b9dbe0', '97b9dc90', '97b9dca4', '97b9dcc0'] 0 
+FUNC TParseContext__recover rz 1 1 [] 100 
+FUNC TParseContext__samplerErrorCheck ctx 12 12 [] 245 
+FUNC TParseContext__samplerErrorCheck imp 12 12 [] 243 
+FUNC TPoolAllocator__allocate ctx 14 14 [] 105 
+FUNC TPoolAllocator__allocate imp 14 14 [] 91 
+FUNC _InitCPP ctx 37 37 [] 200 
+FUNC _InitCPP rz 37 37 [] 200 
+FUNC _PPStreamChunkListGetMaxIndex rz 9 14 ['97b82cb8', '97b82ccc', '97b82ce0', '97b82ce8', '97b82cf0'] 45 
+FUNC _PPStreamRenumberOperandIndices rz 16 34 ['97bf1dbc', '97bf1dc0', '97bf1dc8', '97bf1dcc', '97bf1dd4', '97bf1ddc'] 127 
+FUNC __ZN12ParseOperandD1Ev rz 1 1 [] 100 
+FUNC __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendERKS3_ rz 3 5 ['97c3306c', '97c33070'] 100 
+FUNC __ZNSsC1IPKcEET_S2_RKSaIcE rz 1 1 [] 100 
+FUNC __ZNSsD4Ev imp 6 6 [] 100 
+FUNC _eval ctx 9 58 ['97b86ce8', '97b86cfc', '97b86d24', '97b86d30', '97b86d4c', '97b86d50'] 0 
+FULL ['TAllocation__checkAllocList', 'TParseContext__error', 'TParseContext__recover', 'TParseContext__samplerErrorCheck', 'TParseContext__samplerErrorCheck', 'TPoolAllocator__allocate', 'TPoolAllocator__allocate', '_InitCPP', '_InitCPP', '__ZN12ParseOperandD1Ev', '__ZNSsC1IPKcEET_S2_RKSaIcE', '__ZNSsD4Ev']
