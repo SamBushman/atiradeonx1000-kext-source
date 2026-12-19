@@ -1,4 +1,13 @@
 # TIntermediate::parseConstTree (stock 97b9a170) a (fork F, Dec 19): root node NULL: returns 0 at entry (97b9a308)
+type AEMAL 0x400
+type NCPAGE 0x800
+type NCPOOL 0x40 share
+  set 0x4 0x800
+  set 0xc 0x7
+  set 0x14 0x10
+  ptr 0x1c NCPAGE
+type NCTD 0x10
+  ptr 0x0 NCPOOL
 type PCRREP 0x400
   set 0x4 0x3f0
 type PCSINK 0x10
@@ -20,3 +29,4 @@ func TIntermediate__parseConstTree
   arg 5 ptr PCOBJ
   arg 6 ptr PCTYPE
   arg 7 pick 0
+gset SRD_a7b7ba1c &NCTD
