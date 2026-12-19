@@ -1,0 +1,2 @@
+#function	class	insns_A	insns_B	diff_insns	first_diff(A | B)
+__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_i	FRAME	48	48	22	stmw r27,-0x14(r1) | stmw r26,-0x18(r1)

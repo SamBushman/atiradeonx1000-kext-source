@@ -1,0 +1,29 @@
+== _gldUpdateDispatch diff-EAs 3 EA-object mismatches 0 other differing insns 0 []
+    (509, 'addi', '0x20890', '0x20880', ('noop_22280', 0), ('noop_22280', 0), '__TEXT,__text', '__TEXT,__text', True, True)
+    (558, 'addi', '0x20890', '0x20880', ('noop_22280', 0), ('noop_22280', 0), '__TEXT,__text', '__TEXT,__text', True, True)
+    (615, 'addi', '0x20890', '0x20880', ('noop_22280', 0), ('noop_22280', 0), '__TEXT,__text', '__TEXT,__text', True, True)
+== atifsInit diff-EAs 1 EA-object mismatches 0 other differing insns 0 []
+    (7, 'addi', '0xa72e0', '0xa72d0', ('noop_a0f80', 0), ('noop_a0f80', 0), '__TEXT,__text', '__TEXT,__text', True, True)
+== ffvpCreateBuilder diff-EAs 2 EA-object mismatches 0 other differing insns 0 []
+    (62, 'addi', '0x97700', '0x976f0', ('ffvpAllocTempRegister', 0), ('ffvpAllocTempRegister', 0), '__TEXT,__text', '__TEXT,__text', True, True)
+    (63, 'addi', '0x97ce0', '0x97cd0', ('ffvpFreeTempRegister', 0), ('ffvpFreeTempRegister', 0), '__TEXT,__text', '__TEXT,__text', True, True)
+== ffvpInitContextState diff-EAs 2 EA-object mismatches 0 other differing insns 0 []
+    (6, 'addi', '0xa4fb0', '0xa4fa0', ('mat4StoreAtIndex', 0), ('mat4StoreAtIndex', 0), '__TEXT,__text', '__TEXT,__text', True, True)
+    (15, 'addi', '0xa4f80', '0xa4f70', ('vec4StoreAtIndex', 0), ('vec4StoreAtIndex', 0), '__TEXT,__text', '__TEXT,__text', True, True)
+== gldValidateState diff-EAs 1 EA-object mismatches 0 other differing insns 0 []
+    (18, 'addi', '0x96a70', '0x96a60', ('ffvpComputeOutputMasks', 0), ('ffvpComputeOutputMasks', 0), '__TEXT,__text', '__TEXT,__text', True, True)
+== gld_buildHardwareStateBuffer diff-EAs 4 EA-object mismatches 0 other differing insns 0 []
+    (5, 'addi', '0x27890', '0x27880', ('gld_getStreamCurrent', 0), ('gld_getStreamCurrent', 0), '__TEXT,__text', '__TEXT,__text', True, True)
+    (8, 'addi', '0x278a0', '0x27890', ('noop_2be80', 0), ('noop_2be80', 0), '__TEXT,__text', '__TEXT,__text', True, True)
+    (25, 'addi', '0x27820', '0x27810', ('gld_ensureRingSpace', 0), ('gld_ensureRingSpace', 0), '__TEXT,__text', '__TEXT,__text', True, True)
+== gld_initContextDispatch diff-EAs 4 EA-object mismatches 0 other differing insns 0 []
+    (15, 'addi', '0xae7a0', '0xae790', ('gld_callocBytes', 0), ('gld_callocBytes', 0), '__TEXT,__text', '__TEXT,__text', True, False)
+    (476, 'addi', '0xae7c0', '0xae7b0', ('gld_normalizeVec3', 0), ('gld_normalizeVec3', 0), '__TEXT,__text', '__TEXT,__text', True, True)
+    (477, 'addi', '0xae7a0', '0xae790', ('gld_callocBytes', 0), ('gld_callocBytes', 0), '__TEXT,__text', '__TEXT,__text', True, False)
+== scCreateForContext diff-EAs 8 EA-object mismatches 0 other differing insns 0 []
+    (72, 'addi', '0xd1be0', '0xd1bd0', ('_scCallbackAlloc', 0), ('_scCallbackAlloc', 0), '__TEXT,__text', '__TEXT,__text', True, False)
+    (73, 'addi', '0xd1bec', '0xd1bdc', ('scCallbackFree', 0), ('scCallbackFree', 0), '__TEXT,__text', '__TEXT,__text', True, True)
+    (82, 'addi', '0xd1c14', '0xd1c04', ('scCallbackGetFlagZero', 0), ('scCallbackGetFlagZero', 0), '__TEXT,__text', '__TEXT,__text', True, True)
+== vpStateApplyParameters diff-EAs 1 EA-object mismatches 0 other differing insns 0 []
+    (92, 'addi', '0x7bd60', '0x7bd50', ('vpStateSetConstantVector', 0), ('vpStateSetConstantVector', 0), '__TEXT,__text', '__TEXT,__text', True, True)
+== dyld_stub_binding_helper diff-EAs 0 EA-object mismatches 0 other differing insns 2 [(6, 'lwz', 'r12, -0x7b68(r12)', 'r12, -0x7b58(r12)'), (10, 'lwz', 'r12, 0x6f84(r12)', 'r12, 0x6f94(r12)')]
