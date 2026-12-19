@@ -24,7 +24,7 @@ same-copy control (unw40/unw46): 31 / 31;  selector +1 (unw36/unw42, _Unwind_Res
 ## Success criteria
 
 - `nm -m` of the rebuilt libGLProgrammability shows no `(from libstdc++)` imports; `___cxa_call_unexpected` and `___cxa_rethrow` resolve to in-image functions (disassembly of the in-image `__cxa_rethrow` equal to stock 0x97c1939c modulo addresses).
-- The 12 chain57 selector -1 rows (unw39/45 for `_M_destroy` and the equivalent rows for the other pads that call `__cxa_call_unexpected`) agree stock vs rebuilt over the confirm trials (same status; same interposed-call sequence), with same-copy and rot controls unchanged.
+- The chain57 selector -1 rows (unw39/unw45 for `_M_destroy`, and any other landing row whose pad calls `__cxa_call_unexpected`) agree stock vs rebuilt over the confirm trials (same status; same interposed-call sequence), with same-copy and rot controls unchanged.
 
 ## Prior progress
 
