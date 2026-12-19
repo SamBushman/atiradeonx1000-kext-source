@@ -244,6 +244,12 @@ def run(spec, cmd, img, entry, target, datafile):
             except Exception: return False
         return False
     uc.hook_add(UC_HOOK_CODE, hook); uc.hook_add(UC_HOOK_MEM_READ_UNMAPPED | UC_HOOK_MEM_WRITE_UNMAPPED, unm)
+    if os.environ.get('SC_PCDUMP'):          # emulator diagnostics: SC_PCDUMP=hexpc[,hexpc..] prints r0..r31 the first 3 times each pc executes
+        pcs_ = {int(x, 16): 0 for x in os.environ['SC_PCDUMP'].split(',')}
+        def pcd(uc_, addr, size, ud):
+            if addr in pcs_ and pcs_[addr] < 3:
+                pcs_[addr] += 1; sys.stderr.write('PC %x %s\n' % (addr, ' '.join('r%d=%x' % (k, uc_.reg_read(getattr(pc_, 'UC_PPC_REG_%d' % k))) for k in (0, 2, 3, 9, 10, 13, 17, 18, 19, 20, 21, 25, 30))))
+        uc.hook_add(UC_HOOK_CODE, pcd)
     if os.environ.get('SC_STACKREAD'):
         from unicorn import UC_HOOK_MEM_READ, UC_HOOK_MEM_WRITE
         wr_ = set(); first = []; allread = set()
