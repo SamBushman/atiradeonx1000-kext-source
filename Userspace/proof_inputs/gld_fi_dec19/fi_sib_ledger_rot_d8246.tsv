@@ -1,0 +1,3 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b120
+fi02	fpilTranslateSource	3f1c0	437b0	700	ppppp	i
+fi03	fpilTranslateSourceWithSwizzle	3f4e0	43460	232	ppppp	i
