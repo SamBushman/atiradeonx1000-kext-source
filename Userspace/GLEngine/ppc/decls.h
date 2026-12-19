@@ -163,7 +163,7 @@ extern int _glGetError_Exec();
 extern void _glBlendFunc_Exec();
 extern void _glColorMask_Exec();
 extern void _glColor4ub_Exec();
-extern void _glTexEnvf_Exec(int param_1,int param_2,uint param_3);
+extern void _glTexEnvf_Exec(int param_1,int param_2,uint param_3,double fparam_1);
 extern void _glTexEnvi_Exec();
 extern void _gleSetEnable_TEXTURE_RECTANGLE_EXT();
 extern void _glBegin_Exec(int param_1,uint param_2,double fparam_1,double fparam_2,double fparam_3,double fparam_4,double fparam_5,double fparam_6,double fparam_7,double fparam_8);

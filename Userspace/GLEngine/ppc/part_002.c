@@ -3877,9 +3877,8 @@ void _glColor4ub_Exec(glContext, red, green, blue, alpha)
 }
 
 /* _glTexEnvf_Exec @ 0x1b758 (2524 bytes) */
-void _glTexEnvf_Exec(int glContext,int target,uint pname)
+void _glTexEnvf_Exec(int glContext,int target,uint pname,double param)
 {
-  double param;
   bool enumAllowed;
   undefined4 glErrorCode;
   int texUnitState;

@@ -1186,7 +1186,7 @@ int _glTexEnvf_ListExec(glContext, listRecord)
   undefined4 glContext;
   undefined4 *listRecord;
 {
-  ((void (*)())_glTexEnvf_Exec)(glContext,*listRecord,listRecord[1]);
+  ((void (*)())_glTexEnvf_Exec)(glContext,*listRecord,listRecord[1],(double)GH_U2F((unsigned int)(listRecord[2])));
   return 0xc;
 }
 
@@ -1305,7 +1305,7 @@ checkOperationMatchesUnit:
 void _glTexEnvf_CompExec(undefined4 glContext,undefined4 target,undefined4 pname,float param)
 {
   ((undefined4 * (*)())_glTexEnvf_Comp)(glContext,target,pname,param);
-  ((void (*)())_glTexEnvf_Exec)(glContext,target,pname);
+  ((void (*)())_glTexEnvf_Exec)(glContext,target,pname,param);
   return;
 }
 
