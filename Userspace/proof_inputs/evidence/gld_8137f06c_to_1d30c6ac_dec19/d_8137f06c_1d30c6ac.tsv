@@ -1,0 +1,2 @@
+#function	class	insns_A	insns_B	diff_insns	first_diff(A | B)
+glTexSubImage_impl	STREAM	3044	3044	92	lis r5,0x4330 | lis r9,<hi>
