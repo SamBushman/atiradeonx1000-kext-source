@@ -1,0 +1,8 @@
+#priority	function	type	head354_state	glp354_result (G af07761c; blocks under H block credit)	request
+1	callee unlocks	rz/ctx/imp	see stubbed_callee_unlock_ranking_dec18.tsv	chain37 pending	F specs delivered c8c29ddb; _InitCPP graph and __throw_out_of_range (cov11) outstanding
+2	TGenericLinker__getActiveUniform / getActiveAttrib	ctx	DEVIATION-TESTED	-	documented-behaviour tests (D15) with wrong-expectation control; unlocks _ShGetActive*
+3	TParseContext__samplerErrorCheck	ctx,imp	NOT-ESTABLISHED	ctx 8/12, imp 8/12 blocks, 145/143 normal trials; uncovered 97b9bc00,08,14,1c	spec reaching the 4 missed blocks with valid objects
+4	_eval	ctx	NOT-ESTABLISHED	9/58, 0 normal trials (every trial faults)	valid object graph specs (normal completion)
+5	ParseAggregate	imp	DEVIATION-TESTED	4/46, 0 normal	valid object graph specs
+6	TParseContext__arrayErrorCheck	imp	NOT-ESTABLISHED	8/104, 0 normal, rot control does not differ (0/150)	specs + a discriminating rot partner
+7	TParseContext__executeInitializer	imp	NOT-ESTABLISHED	5/166, 0 normal	valid object graph specs
