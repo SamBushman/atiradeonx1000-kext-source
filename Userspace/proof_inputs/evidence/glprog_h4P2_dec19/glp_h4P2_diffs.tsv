@@ -1,0 +1,4 @@
+ROTDIFF	glp_h4P2	FunctionTable__clear
+ROTDIFF	glp_h4P2	ParseOperand__AddDirectIndex
+ROTDIFF	glp_h4P2	ParseSymbol__TrimNameToBase
+ROTDIFF	glp_h4P2	TemporaryAllocator__releaseTemporary

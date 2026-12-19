@@ -1,0 +1,8 @@
+corpus	per-trial block credit	raw union coverage	static/SMT proof	closed total	not on current head (included in total)	deviation-tested (inclusive only)
+GA	12	0	0	12	0	0
+GLDriver	176	0	369	545	0	23
+GLEngine	7	1412	140	1559	100 (76 static/SMT + 24 raw)	7
+VA	24	0	0	24	0	0
+libGLProgrammability	701	0	289	990	0	44
+libGL	0	0	0	0	0	0
+TOTAL	920	1412	798	3130	100	74
