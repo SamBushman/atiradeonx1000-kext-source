@@ -146,6 +146,13 @@ def main():
     #  head_stream_diff.tsv : corpus old_md5 new_md5 function changed(0|1) (G image_stream_diff; only pairs listed here are decided)
     CURHEAD = {}; LEGACY = {}; RUNHEAD = {}; SDIFF = {}
     PTC = set()
+    FAS = {}
+    _fp = os.path.join(PI, 'forced_arm_stock_only.tsv')
+    if os.path.exists(_fp):
+        for _l in open(_fp):
+            _q = _l.rstrip('\n').split('\t')
+            if _l.startswith('#') or len(_q) < 4: continue
+            FAS[(_q[0], _q[1])] = (int(_q[2]), _q[3])
     SUPR = {}
     _sp = os.path.join(PI, 'superseded_runs.tsv')
     if os.path.exists(_sp):
@@ -466,6 +473,7 @@ def main():
         if (f['corpus'], f['name']) in EXCT and st in ('NOT-ESTABLISHED', 'NO-EVIDENCE', 'UNCOVERED'): f['notes'].append(EXCT[(f['corpus'], f['name'])]); st = 'COVERED-CONTROL-TRIAL-EXCLUDED'
         kk = (f['corpus'], f['name'])
         if kk in STALE and (st in CLOSED or st == 'DEVIATION-TESTED'): f['notes'].append(STALE[kk]); st = 'NOT-ESTABLISHED'
+        if kk in FAS and st in CLOSED: f['notes'].append(FAS[kk][1]); f['fas'] = FAS[kk][0]
         if kk in DDU and st in CLOSED + ('COVERED-SHORT-EXTENT',): f['notes'].append(DDU[kk]); f['ddu'] = True; st = 'DEVIATION-TESTED'
         if f['corpus'] == 'GLEngine' and CHG:
             if st in CLOSED and f['name'] in CHG and not f.get('g11'):
@@ -619,6 +627,7 @@ def main():
     L.append('**Of which closed with a fault-order-only accepted DIFF (fault_order_only_accepted.tsv; included in VERIFIED-DIFFERENTIAL, listed separately per coordinator Dec 18): %d.**\n' % sum(1 for f in fn.values() if f['state'] in CLOSED and f.get('foa')))
     _nad = {k: v for k, v in nspec.items() if k.startswith('gleng_')}; nspec = {k: v for k, v in nspec.items() if not k.startswith('gleng_')}
     L.append('**Of which closed under a graph spec (included in the strict count; closure holds only under that spec): %d (%s).**\n' % (sum(nspec.values()), ', '.join('%s %d' % kv for kv in sorted(nspec.items())) or 'none'))
+    L.append('**Of which closed with stock-only forced-arm blocks (no rebuilt counterpart; unreachable in stock; patched stock images, same-copy 0 differ, covout hits the arm): %d (blocks: %d).**\n' % (sum(1 for f in fn.values() if f['state'] in CLOSED and f.get('fas')), sum(f.get('fas', 0) for f in fn.values() if f['state'] in CLOSED)))
     L.append('**Of which closed under argument-domain restriction (statically validated callers; included in the strict count; closure holds only over the restricted domain): %d (%s).**\n' % (sum(_nad.values()), ', '.join('%s %d' % kv for kv in sorted(_nad.items())) or 'none'))
     L.append('**Shown separately, NOT in the strict count: %d function(s) at COVERED-CONTROL-TRIAL-EXCLUDED (control trial 117 exclusion pending a user decision); %d function(s) in the simulated tier (trace_diff, 14 fnfuzz alarm-stub/status14 rows, partial body coverage).**\n' % (nexct, nsim))
     L.append('**Closed under the rule (>= %d trials/row for VERIFIED-DIFFERENTIAL): %d of %d (%.1f%%). Including COVERED-LOW-TRIALS (%d rows, trials too few, rerun pending): %d (%.1f%%). Demoted for short ledger extent (COVERED-SHORT-EXTENT): %d rows.**\n\n**DEVIATION-TESTED (deviation test passes, rest of the function not established; not closed): %d rows. Including them: %d (%.1f%%).**\n' % (MINTRIALS, closed, total, 100.0 * closed / total, nlow, closed + nlow, 100.0 * (closed + nlow) / total, nshort, ndt, closed + ndt, 100.0 * (closed + ndt) / total))

@@ -1,0 +1,6 @@
+TParseContext__error	97b9a7c4	rz	TParseContext__error	FNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn_cov8 sh ~/rung3/fnf_F/solver_run_h355.sh TParseContext__error rz cu_error_a.spec - 100 real	-	e01
+TParseContext__error	97b9a7c4	rz	TParseContext__error	FNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn_cov8 sh ~/rung3/fnf_F/solver_run_h355.sh TParseContext__error rz cu_error_a.spec - 100 sc	-	e02
+TParseContext__error	97b9a7c4	rz	TParseContext__error	FNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn_cov8 sh ~/rung3/fnf_F/solver_run_h355.sh TParseContext__error rz cu_error_a.spec - 100 rot	-	e03
+TParseContext__error	97b9a7c4	rz	TParseContext__error	FNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn_cov8 sh ~/rung3/fnf_F/solver_run_h355.sh TParseContext__error rz cu_error_b.spec - 100 real	-	e04
+TParseContext__error	97b9a7c4	rz	TParseContext__error	FNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn_cov8 sh ~/rung3/fnf_F/solver_run_h355.sh TParseContext__error rz cu_error_b.spec - 100 sc	-	e05
+TParseContext__error	97b9a7c4	rz	TParseContext__error	FNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn_cov8 sh ~/rung3/fnf_F/solver_run_h355.sh TParseContext__error rz cu_error_b.spec - 100 rot	-	e06
