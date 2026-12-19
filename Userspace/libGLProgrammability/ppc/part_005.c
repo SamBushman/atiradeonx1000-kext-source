@@ -3602,7 +3602,7 @@ int TPoolAllocator__allocate(this, numBytes)
   int allocationResult;
   uint pageSizeReload;
   undefined4 *allocation;
-  float guardBlockSizeF;
+  int guardBlockSizeI;  /* the shared zero word TAllocation__guardBlockSize is read as an integer (stock lwz); the link types the symbol float */
   undefined4 prevPage;
   ulong pageSize;
   undefined4 *page;
@@ -3610,9 +3610,9 @@ int TPoolAllocator__allocate(this, numBytes)
   int allocationSize;
   ulong multiPageSize;
   
-  guardBlockSizeF = TAllocation__guardBlockSize;
+  guardBlockSizeI = *(int *)&TAllocation__guardBlockSize;
   allocationResult = *(int *)(this + 0x14);
-  allocationSize = numBytes + (int)TAllocation__guardBlockSize * 2;
+  allocationSize = numBytes + guardBlockSizeI * 2;
   pageSize = *(ulong *)(this + 4);
   endOffset = allocationResult + allocationSize;
   *(int *)(this + 0x2c) = *(int *)(this + 0x2c) + 1;
@@ -3645,7 +3645,7 @@ int TPoolAllocator__allocate(this, numBytes)
       prevPage = *(undefined4 *)(this + 0x1c);
       page[1] = 1;
       *page = prevPage;
-      allocationResult = (int)page + (int)TAllocation__guardBlockSize + *(int *)(this + 0x10);
+      allocationResult = (int)page + guardBlockSizeI + *(int *)(this + 0x10);
       *(uint *)(this + 0x14) =
            *(int *)(this + 0x10) + allocationSize + *(uint *)(this + 0xc) & ~*(uint *)(this + 0xc);
       *(undefined4 **)(this + 0x1c) = page;
@@ -3653,7 +3653,7 @@ int TPoolAllocator__allocate(this, numBytes)
   }
   else {
     *(uint *)(this + 0x14) = endOffset + *(uint *)(this + 0xc) & ~*(uint *)(this + 0xc);
-    allocationResult = *(int *)(this + 0x1c) + allocationResult + (int)GH_F2U(guardBlockSizeF);
+    allocationResult = *(int *)(this + 0x1c) + allocationResult + (int)guardBlockSizeI;
   }
   return allocationResult;
 }
@@ -3665,17 +3665,17 @@ int TAllocation__checkAllocList(this)
   int rr_;
   byte beginVal;
   byte endVal;
-  float guardBlockSizeF;
+  int guardBlockSizeI;  /* guardBlockSize is read as an integer (stock lwz); the link types the symbol float */
   undefined4 allocationSize;
   
   rr_ = (int)this;
-  guardBlockSizeF = guardBlockSize;
+  guardBlockSizeI = *(int *)&guardBlockSize;
   endVal = guardBlockEndVal;
   beginVal = guardBlockBeginVal;
   for (; this != (unsigned char *)0x0; this = *(unsigned char **)(this + 8)) {
     allocationSize = *(undefined4 *)(this + 4);
     rr_ = (int)((int (*)())TAllocation__checkGuardBlock)((uchar *)this,(uchar)allocationSize,(char *)(uint)beginVal);
-    rr_ = (int)((int (*)())TAllocation__checkGuardBlock)((uchar *)this,(uchar)allocationSize + SUB41(guardBlockSizeF,0) + (char)*(undefined4 *)this, (char *)(uint)endVal);
+    rr_ = (int)((int (*)())TAllocation__checkGuardBlock)((uchar *)this,(uchar)allocationSize + SUB41(guardBlockSizeI,0) + (char)*(undefined4 *)this, (char *)(uint)endVal);
   }
   return rr_;
 }
