@@ -1,0 +1,6 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b0e0
+41	LoopRegister__deleting_dtor	1d7c18	1c40e0	72	pnnn	i
+43	LoopIndexedSet__deleting_dtor	1d7c94	1c4130	72	pnnn	i
+45	LoopIndexedConstSet__deleting_dtor	1d8134	1c4430	88	pnnn	i
+47	LoopIndexedInputSet__deleting_dtor	1d81d0	1c44a0	88	pnnn	i
+49	LoopIndexedOutputSet__deleting_dtor	1d826c	1c4510	88	pnnn	i
