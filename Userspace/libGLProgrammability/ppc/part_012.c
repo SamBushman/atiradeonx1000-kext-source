@@ -3662,15 +3662,14 @@ int __ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_i(this, p
   int rr_;
   int remainingCount;
   unsigned char ** copyCursor;
-  int allocaAdjust;
   unsigned char ** extraOperandCursor;
   unsigned char ** operandCopies;
-  unsigned char * allocaBase [2];
   
   rr_ = (int)this;
-  allocaAdjust = -(extraOperandCount * 4 + 0x22U & 0xfffffff0);
-  *(unsigned char **)(&STACKARG(0xffffffa0) + allocaAdjust) = ((unsigned int)__builtin_frame_address(0));
-  operandCopies = (unsigned char **)((int)allocaBase + allocaAdjust);
+  /* stock moves SP (stwux r1,r1,rN) for the (extraOperandCount + 1)-word operand array; a real alloca keeps
+     the buffer above the new frame's linkage area for every count (the fixed-frame emulation overlapped
+     back chain/CR/LR at counts >= 21 and lay below SP at counts >= 25). */
+  operandCopies = (unsigned char **)__builtin_alloca((extraOperandCount + 1) * 4);
   *operandCopies = *parseOperand1;
   extraOperandCursor = parseOperand2;
   remainingCount = extraOperandCount;
