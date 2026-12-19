@@ -939,7 +939,15 @@ loopCheckGlType:
             fieldNameObj = (**(code **)(*r3In0 + 0x1c))(r3In0);
             *(undefined1 *)(*(int *)(fieldNameObj + 4) + *(int *)(*(int *)(fieldNameObj + 4) + -0xc)) = *terminalCharPtr;
             ParseSymbol__CatName(elementSymbol,*(char **)(fieldNameObj + 4));
-            ParseSymbol__SetParseTreeType(elementSymbol,*(unsigned char **)(*(int *)(structFieldList + 4) + fieldIndex * 8));
+            /* OpenGL 2 backport (#15, issue 379): the members of a uniform structure that is inserted whole (passed to a function) must be uniforms too: the member type carries no
+             * qualifier, so the table kept s[k].a as plain symbols and every later reference found them (processOperand replaces the operand symbol by the table symbol). */
+            if ((*(unsigned int *)(*(int *)(parseSymbol + 0xc) + 0x24) >> 0x19) == 6) {
+              ParseSymbol__SetParseTreeType(elementSymbol,
+                                            gl2_uniformFieldType(*(unsigned char **)(*(int *)(structFieldList + 4) + fieldIndex * 8)));
+            }
+            else {
+              ParseSymbol__SetParseTreeType(elementSymbol,*(unsigned char **)(*(int *)(structFieldList + 4) + fieldIndex * 8));
+            }
             *(undefined4 *)(elementSymbol + 0x48) = 0;
             ParseSymbol__ResolveOpenGLType(elementSymbol);
             elementFlag40 = 0;
