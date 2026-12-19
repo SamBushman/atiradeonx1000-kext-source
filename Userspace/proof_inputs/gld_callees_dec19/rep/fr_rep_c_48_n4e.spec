@@ -1,0 +1,55 @@
+# _RepifyConstantLoopSimple (stock 0x97c10548) c_48_n4e (fork F, Dec 19): body op1 (ABS, known const bank-2 reg 5) then op 0x48 on reg 5, count 4; constant chunk 0x40800000 equals float(count): _AddConstantParam REUSES the binding
+type RPEND 0x40 share
+type RPREG 0x40
+  set 0x8 0x40
+type RPLB 0x10 share
+  ptr 0x0 RPBND
+  ptr 0x4 RPBND
+  set 0x8 0x1
+type RPLC 0x10 share
+  ptr 0x0 RPCONST
+  ptr 0x4 RPCONST
+  set 0x8 0x1
+type RPCC 0x40 share
+  ptr 0x4 RPREG
+  ptr 0x10 RPLB
+  ptr 0x2c RPLC
+  ptr 0x20 RPLOPS
+type RPLOPS 0x10 share
+  ptr 0x0 RPLAB
+type RPLAB 0x20 share
+
+type RPBND 0x20 share
+  set 0x0 0x3000000
+  set 0xc 0x4110000
+  set 0x10 0x5
+type RPCONST 0x20 share
+  set 0x0 0xa000000
+  set 0xc 0x40800000
+type RPOP1 0x40 share
+  ptr 0x8 RPOP2
+  set 0xc 0x20080000
+  set 0x1c 0x1000000
+  set 0x20 0x5
+type RPOP2 0x40 share
+  ptr 0x8 RPEND
+  set 0xc 0x1200000
+  set 0x1c 0x1000000
+  set 0x20 0x5
+
+type RPLS 0x40 share
+  ptr 0x8 RPOP1
+  set 0x1c 0x0
+  set 0x20 0x0000beef
+func _RepifyConstantLoopSimple
+  gptr @CL RPLC 100
+  gptr @CB RPLB 100
+  gptr @LS RPLS 100
+  gwatchp @CL 0 0xc 4
+  gwatchp @CB 0 0xc 4
+  gwatchp @LS - 0x1c 1
+  gwatchp @LS - 0x20 1
+  arg 0 ptr RPCC
+  arg 1 ptr RPLS
+  arg 2 ptr RPEND
+  arg 3 pick 0x4
