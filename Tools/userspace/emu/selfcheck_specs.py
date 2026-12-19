@@ -47,7 +47,7 @@ def run(spec, cmd, img, entry, target, datafile):
             q_ = it_.split(':'); land[int(q_[0], 16)] = [int(q_[0], 16), int(q_[2], 16), 0, int(q_[4]) if len(q_) > 4 else 1, False]
     m_e = re.search(r'FNFUZZ_ENDON=(\S+)', cmd); endon = set(m_e.group(1).split(',')) if m_e else set()
     endat = set(int(x.split('=')[0], 16) for x in (re.search(r'FNFUZZ_ENDAT=(\S+)', cmd).group(1).split(',') if re.search(r'FNFUZZ_ENDAT=(\S+)', cmd) else []))
-    heap = [ARENA + 0x80000]; native_heap = (not re.search(r'solver_run\.sh \S+ imp ', cmd)) or 'FNFUZZ_GCALL_REALHEAP=1' in cmd
+    heap = [ARENA + 0x80000]; native_heap = (not re.search(r'solver_run\w*\.sh \S+ imp ', cmd)) or 'FNFUZZ_GCALL_REALHEAP=1' in cmd
     uc.mem_map(ARENA, 0x100000); uc.mem_map(sr.STACK_TOP - 0x10000, 0x20000); uc.mem_map(0xe0000000, 0x1000)
     uc.mem_write(sr.STACK_TOP - 0x10000, (os.urandom(0x10000) if os.environ.get('SC_FILL') == 'rand' else bytes([int(os.environ.get('SC_FILL', '5a'), 16)]) * 0x10000))
     nxt = [ARENA]; fnq = {}                                     # idx -> value list
@@ -319,7 +319,7 @@ def main():
     for l in open(cmds):
         p = l.rstrip('\n').split('\t')
         if len(p) < 5 or 'NOT-FORCEABLE' in (p[5] if len(p) > 5 else ''): continue
-        m = re.search(r'solver_run\.sh \S+ \S+ (\S+\.spec) (\S+) ', p[4])
+        m = re.search(r'solver_run\w*\.sh \S+ \S+ (\S+\.spec) (\S+) ', p[4])
         if not m: continue
         spec = D + '/' + m.group(1); df = None if m.group(2) == '-' else D + '/' + m.group(2); blk = int(p[1], 16)
         fe = img.func_of(blk); v = run(spec, p[4], img, fe[0], blk, df) if fe else 'SELF-UNSUPPORTED(no function)'

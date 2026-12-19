@@ -22,3 +22,4 @@ for k in (4, 8, 12, 16, 20):
 assert struct.unpack('>I', data[off(0x97ba1170):off(0x97ba1170) + 4])[0] == 0x7d200050
 b = bytearray(data); b[off(0x97ba1170):off(0x97ba1170) + 4] = struct.pack('>I', 0x3920ffff)
 open(os.path.join(outdir, 'shc_throw.dylib'), 'wb').write(b); print('shc_throw.dylib: %d byte(s) differ' % sum(1 for x, y in zip(data, b) if x != y))
+# NOTE: the shc_throw patch throws __throw_length_error (not out_of_range). Build copies: `cp shc_throw.dylib shc_throw_copy.dylib` for ARM_SC. Rows: shc_throw_cmds.tsv (spec fr_wc_f.spec from f_requests_dec18/gcall = _ShInitialize + _ShConstructCompiler + _ShCompile; every snippet reaches 97ba1170, which runs right after the handle->compiler lookup).
