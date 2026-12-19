@@ -27,3 +27,5 @@ verdict_aggcn.tsv / verdict_bincn.tsv: call multiset per callee (calls.py/cmpcal
 
 ## Stack-fill pair over arith4 (swapwin71: 81 rows x fills 00000000/5a5a5a5a/a5a5a5a5, stock and head3xx3; stockfill_arith4_*.txt)
 Fill-sensitive rows: stock 3 (d_sa_float, d_sa_vec3, d_sa_loop: unset struct uniforms, D17), head3xx3 1 (d_sa_param: whole struct-array uniform passed to a function reflects 0 uniforms, same class -> #379). No head-only fill sensitivity otherwise.
+
+## head3xx4 (glprog cc02624b): D19 rows (swapwin85) = same 9 expected values as head3xx3 (stock control swapwin73); compileNode callee census (verdict_*_head3xx4.tsv) identical to head3xx3. Which windows cover which deviation on head3xx4: D18 d_nio_expr_chain 128,191,64 (swapwin82); D19 9 rows (swapwin85); D34 d_sa_loop compile error (swapwin82); D17 five constant-index rows + d_sa_param + d_sa_elem_copy (swapwin82/81/84); stack-fill triple (swapwin83).

@@ -1,0 +1,13 @@
+11:24:45 swap -> head3xx4
+11:24:46 head3xx4 q23-k3-float-param render fnv f2b3c5c5 min 64 128 191 255 max 64 128 191 255 center 4080bfff glerror 0000
+11:24:46 head3xx4 q23-k4-int-mul render fnv f2b3c5c5 min 64 128 191 255 max 64 128 191 255 center 4080bfff glerror 0000
+11:24:46 head3xx4 q23-p1-optoff render fnv f2b3c5c5 min 64 128 191 255 max 64 128 191 255 center 4080bfff glerror 0000
+11:24:46 head3xx4 q23-p2-opton render fnv f2b3c5c5 min 64 128 191 255 max 64 128 191 255 center 4080bfff glerror 0000
+11:24:47 head3xx4 q23-p3-sum render fnv 8f6825c5 min 191 0 0 255 max 191 0 0 255 center bf0000ff glerror 0000
+11:24:47 head3xx4 q23-p4-twice-sep-vec render fnv dfc63dc5 min 64 128 0 255 max 64 128 0 255 center 408000ff glerror 0000
+11:24:47 head3xx4 trx-c2 render fnv a5b8bdc5 min 0 255 0 255 max 0 255 0 255 center 00ff00ff glerror 0000
+11:24:47 head3xx4 trv-B-locals render fnv a5b8bdc5 min 0 255 0 255 max 0 255 0 255 center 00ff00ff glerror 0000
+11:24:48 head3xx4 trv-C-swz render fnv a5b8bdc5 min 0 255 0 255 max 0 255 0 255 center 00ff00ff glerror 0000
+11:24:51 head3xx4: 44 calls, 44 ops
+11:24:51 RESTORE VERIFIED (gl2)
+SW85DONE
