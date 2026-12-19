@@ -1,7 +1,6 @@
 #id	name	blocks_total	blocks_hit	uncovered	flags
 255	ParseSymbol__ResolveOpenGLType	63	63	-	-
 104	TAllocation__checkAllocList	7	7	-	-
-708	TParseContext__error	3	3	-	-
 707	TParseContext__recover	1	1	-	-
 131	TParseContext__samplerErrorCheck	12	12	-	-
 120	TParseContext__samplerErrorCheck	12	12	-	-

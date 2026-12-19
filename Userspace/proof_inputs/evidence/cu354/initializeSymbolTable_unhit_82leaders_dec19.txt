@@ -1,0 +1,2 @@
+initializeSymbolTable true extent 82 leaders; fr_ist_a hit 39; unhit 43:
+97ba0c90,97ba0c98,97ba0d1c,97ba0d24,97ba0d2c,97ba0d50,97ba0d88,97ba0d94,97ba0da0,97ba0dac,97ba0db8,97ba0dc0,97ba0dc8,97ba0dd4,97ba0de4,97ba0df8,97ba0e08,97ba0e14,97ba0e8c,97ba0ec4,97ba0ed0,97ba0edc,97ba0ee8,97ba0ef4,97ba0efc,97ba0f04,97ba0f10,97ba0f20,97ba0f24,97ba0f38,97ba0f48,97ba0f50,97ba0f54,97ba0f58,97ba0f64,97ba0f74,97ba0f94,97ba0fa0,97ba0fb0,97ba0fd0,97ba1030,97ba1044,97ba1054
