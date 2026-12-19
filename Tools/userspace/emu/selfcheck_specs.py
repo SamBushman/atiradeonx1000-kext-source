@@ -55,6 +55,7 @@ def run(spec, cmd, img, entry, target, datafile):
         if ty['share'] and ty['inst']: return ty['inst']
         a = alloc(ty['size'])
         if ty['share']: ty['inst'] = a
+        if depth > int(os.environ.get('SC_GDEPTH', '6')): return a       # fnfuzz.c gb_build: a node deeper than FNFUZZ_GDEPTH (default 6) stays zero-filled (a share instance is registered before this check)
         for f in ty['fields']:
             off = int(f[1], 0)
             if f[0] == 'set': w32(a + off, int(f[2], 0))
@@ -70,7 +71,7 @@ def run(spec, cmd, img, entry, target, datafile):
             elif f[0] in ('u8', 'u16', 'u32'):
                 v_ = int(f[2], 0); uc.mem_write(a + off, v_.to_bytes({'u8': 1, 'u16': 2, 'u32': 4}[f[0]], 'big'))
             elif f[0] == 'fnqp':
-                fnq[int(f[2])] = ['*' + f[3]]; w32(a + off, 0xe0000000 + 0x10 * int(f[2]))
+                fnq[int(f[2])] = [build(f[3], depth + 1)]; w32(a + off, 0xe0000000 + 0x10 * int(f[2]))   # eager, as fnfuzz.c: gs_qv[idx] = gb_build(TYPE, depth+1) at build time
             elif f[0] == 'fnq': fnq[int(f[2])] = [int(x, 0) for x in f[3:]]; w32(a + off, 0xe0000000 + 0x10 * int(f[2]))
             elif f[0] == 'fnaddr':
                 tab_ = {}

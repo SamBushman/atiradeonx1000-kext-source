@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# NOTE (Dec 19): gb_build depth limit 6 (FNFUZZ_GDEPTH): the aggregate vtable types EICHV/EICH2V are `share` and referenced first from the initializer node.
 # generator for fr_ei_*.spec: TParseContext::executeInitializer (stock 97b9db6c), fork F, Dec 19
 import sys
 sys.path.insert(0,'../arr')
@@ -64,7 +65,7 @@ def init(bits=0x180800, cu=False, agg=0, sym=False, ud=False, bt=3):
     if cu:
         t += "type EICA 0x40\ntype EICU 0x80\n  ptr 0x30 EICA\n"
     if agg:
-        t += "type EICHV 0x100\n  fnqp 0x14 9 EICH2\ntype EICH2V 0x100\n  fnqp 0x18 10 EICU2\ntype EICU2 0x80\n  ptr 0x30 EICA\n"
+        t += "type EICHV 0x100 share\n  fnqp 0x14 9 EICH2\ntype EICH2V 0x100 share\n  fnqp 0x18 10 EICU2\ntype EICU2 0x80\n  ptr 0x30 EICA\n"
         t += "type EICA 0x40\ntype EICH2 0x20\n  ptr 0x0 EICH2V\ntype EICH 0x20\n  ptr 0x0 EICHV\n"
         t += "type EISEQP 0x20\n  ptr 0x4 EICHP\n  ptr 0x8 EICHP 100 +%d\n" % (4 * agg)
         t += "type EICHP 0x10 share\n  ptr 0x0 EICH\n  ptr 0x4 EICH\n"
@@ -75,7 +76,7 @@ def init(bits=0x180800, cu=False, agg=0, sym=False, ud=False, bt=3):
     t += "  fnqp 0x18 2 EICU\n" if cu else "  fnq 0x18 2 0\n"
     t += "  fnqp 0x1c 3 EIAG\n" if agg else "  fnq 0x1c 3 0\n"
     t += "  fnqp 0x28 4 EISYN\n" if sym else "  fnq 0x28 4 0\n"
-    t += "type EIIN 0x80\n  ptr 0x0 EIINV\n  set 0x2c 0x%x\n" % bits
+    t += "type EIIN 0x80\n" + ("  ptr 0x70 EICHV\n  ptr 0x74 EICH2V\n" if agg else "") + "  ptr 0x0 EIINV\n  set 0x2c 0x%x\n" % bits
     if ud: t += "  ptr 0x10 EISTRUCT\n"
     return t
 gen('a', 'qual 0: non-constant initializer, addSymbol/addAssign normal', body=init())

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# NOTE (Dec 19): fnfuzz.c gb_build leaves nodes deeper than FNFUZZ_GDEPTH (default 6) zero-filled; the vtable types AESV/AETV are therefore `share` and referenced first from the parseContext (depth 1).
 # generator for fr_arr_*.spec (fork F, Dec 19): TParseContext::arrayErrorCheck (stock 97b9c180) variants
 import sys
 POOL = """type AEMAL 0x400
@@ -24,7 +25,7 @@ type AESINK 0x10
   ptr 0x0 AERRREP 100 +0xc
   set 0x4 0x4
 type AEPC 0x40
-  ptr 0x4 AESYMT
+%(pcv)s  ptr 0x4 AESYMT
   ptr 0x8 AESINK
 type AEINT 0x10
   set 0x0 %(sz)s
@@ -39,9 +40,9 @@ type AENODE 0x10
   ptr 0x0 AENODEV
 """
 # existing-symbol tree
-SYMS = """type AESV 0x100
+SYMS = """type AESV 0x100 share
   fnq 0x10 3 %(isvar)s
-type AETV 0x100
+type AETV 0x100 share
   fnq 0x38 4 %(isarr)s
 type AETY 0x20 share
   ptr 0x0 AETV
@@ -69,11 +70,11 @@ def gen(name, doc, q=0, arr=0, ty=3, text='abc', ud=0, node='ok', bt=2, sz=4, fo
     else:
         b = text.encode().ljust(8, b'\0'); wordsets = "  set 0xc 0x%s\n  set 0x10 0x%s\n" % (b[:4].hex(), b[4:8].hex())
     s = "# TParseContext::arrayErrorCheck (stock 97b9c180) imp row, %s (fork F, Dec 19): %s\n" % (name, doc) + POOL
-    s += BASE % dict(tl=len(text), tx=text.encode().ljust(4, b'\0')[:4].hex(), sz=sz, bt=bt, rc=rc & 0xffffffff)
+    s += BASE % dict(tl=len(text), tx=text.encode().ljust(4, b'\0')[:4].hex(), sz=sz, bt=bt, rc=rc & 0xffffffff, pcv=('  ptr 0x10 AESV\n  ptr 0x14 AETV\n' + ('  ptr 0x18 AELST\n' if lst is not None else '') if found else ''))
     if len(text) > 3:
         s = s.replace("  set 0xc 0x%s\n" % text.encode().ljust(4, b'\0')[:4].hex(), wordsets)
     if found:
-        s += ('type AELST 0x40\n  set 0x1c %d\n' % lst) if lst is not None else ''
+        s += ('type AELST 0x40 share\n  set 0x1c %d\n' % lst) if lst is not None else ''
         s += SYMS % dict(isvar=isvar, isarr=isarr, esz=esz, estr=estr, ebits=ebits, lst=('  ptr 0x3c AELST\n' if lst is not None else ''))
     else: s += EMPTYH
     s += "type AELV 0x20\n  ptr 0x0 NCPOOL\n  ptr 0x4 AEH\n"
