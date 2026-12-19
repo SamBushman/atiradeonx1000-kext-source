@@ -11,7 +11,7 @@ HARNESS CONTRACT (glslexec-style): 32x32 viewport, one quad covering it, origin 
              WRAP CLAMP_TO_EDGE|REPEAT|MIRRORED_REPEAT (all axes). Data files in this dir (RGBA8, row 0 = first uploaded row = t in [0,1/h)), format in each file header.
              Mipmapped file: every level uploaded explicitly (no glGenerateMipmap), base level max.
  vertex    : `vs=FILE;color=c00|c10|c11|c01;tc0=..;tc1=..;n=..` corner order (0,0),(1,0),(1,1),(0,1), each corner `a,b,c,d`.
- kind      : value = shader must compile and expected values apply;  compile_reject_expected = 1.10/1.20 rules say compile/link error (report the error, pixels only if accepted).
+ kind      : stock_limitation = known stock-driver bug (#365 #366 #367 #361): off-tolerance on stock is expected, head must equal stock;  value = shader must compile and expected values apply;  compile_reject_expected = 1.10/1.20 rules say compile/link error (report the error, pixels only if accepted).
 Expected = double precision; where noted, float32 sequence emulated.  GLSL 1.10 unless the case lists #version 120."""
 import math, os, struct, functools
 def f32(x): return struct.unpack('f', struct.pack('f', x))[0]
@@ -67,7 +67,7 @@ tcase('near_repeat', 'NEAREST', 'REPEAT', 1.375, -0.625, 'nearest, repeat: col=f
 tcase('near_mirror', 'NEAREST', 'MIRRORED_REPEAT', 1.375, 0.125, 'nearest, mirrored repeat: s->0.625 col 2')
 tcase('near_clamp_neg', 'NEAREST', 'CLAMP_TO_EDGE', -0.5, 2.0, 'nearest clamp-to-edge: col 0 row 3')
 case('tex_proj3', dict(tex=(0,), u=(0.6, 0.2, 2.0, 0)), 'uniform sampler2D tex; uniform vec4 u;', 'gl_FragColor = texture2DProj(tex, vec3(u.x, u.y, u.z));',
-     lambda: tex2d(TEX, .3, .1, 'NEAREST', 'CLAMP_TO_EDGE'), 1, 'texture2DProj vec3: (s,t)/p = (0.3,0.1)', tex=T4('NEAREST', 'CLAMP_TO_EDGE'))
+     lambda: tex2d(TEX, .3, .1, 'NEAREST', 'CLAMP_TO_EDGE'), 1, 'texture2DProj vec3: (s,t)/p = (0.3,0.1)', tex=T4('NEAREST', 'CLAMP_TO_EDGE'), kind='stock_limitation')
 case('tex_proj4', dict(tex=(0,), u=(1.5, 2.5, 0.0, 2.0)), 'uniform sampler2D tex; uniform vec4 u;', 'gl_FragColor = texture2DProj(tex, u);',
      lambda: tex2d(TEX, .75, 1.25, 'NEAREST', 'CLAMP_TO_EDGE'), 1, 'texture2DProj vec4: (s,t)/q = (0.75,1.25) clamps to row 3 col 3', tex=T4('NEAREST', 'CLAMP_TO_EDGE'))
 case('tex_proj_linear', dict(tex=(0,), u=(0.9, 0.45, 0.0, 1.5)), 'uniform sampler2D tex; uniform vec4 u;', 'gl_FragColor = texture2DProj(tex, u);',
@@ -179,18 +179,20 @@ dcase('discard_alpha_texture', 'uniform sampler2D tex; uniform vec4 u;', 'vec4 c
       tex=T4('NEAREST', 'CLAMP_TO_EDGE'), unif=dict(tex=(0,), u=(0, 0, 0, 0)))
 dcase('discard_nested_branch', U, 'if (gl_FragCoord.x > 8.0) { if (gl_FragCoord.y > 8.0) discard; } gl_FragColor = vec4(1.0, 0.0, 0.0, 1.0);',
       [('16,16', CLEAR), ('4,16', RED), ('16,4', RED), ('4,4', RED)], 'discard in nested branch: only x>8 && y>8 discarded')
-dcase('discard_all', U, 'discard;', [('16,16', CLEAR), ('0,0', CLEAR)], 'unconditional discard: whole quad stays at the clear colour')
+dcase('discard_all', U, 'discard;', [('16,16', CLEAR), ('0,0', CLEAR)], 'unconditional discard: whole quad stays at the clear colour (stock #366: leaves 0,0,0,0)')
 dcase('discard_none_uniform', U, 'if (u.x > 0.5) discard; gl_FragColor = vec4(1.0, 0.0, 0.0, 1.0);',
       [('16,16', RED)], 'uniform false condition: no fragment discarded', unif=dict(u=(0.1, 0, 0, 0), w=(0, 0, 0, 0)))
 # ---------- 4. varying interpolation ----------
 p = 16.5/32
 def bil(c00, c10, c11, c01):
     return [(1-p)*(1-p)*a + p*(1-p)*b + p*p*c + (1-p)*p*d for a, b, c, d in zip(c00, c10, c11, c01)]
-VC = [(1.0, 0.0, 0.0, 1.0), (0.0, 1.0, 0.0, 1.0), (0.0, 0.0, 1.0, 0.5), (1.0, 1.0, 0.0, 0.25)]
-TC = [[(0.0, 0.0, 0.5, 1.0), (1.0, 0.25, 0.0, 1.0), (1.0, 1.0, 0.75, 1.0), (0.0, 0.75, 0.25, 1.0)],
-      [(0.1, 0.2, 0.3, 0.4), (0.9, 0.8, 0.7, 0.6), (0.2, 0.9, 0.4, 0.8), (0.6, 0.1, 0.5, 0.2)],
-      [(0.5, 0.0, 1.0, 0.0), (0.0, 0.5, 0.0, 1.0), (1.0, 0.5, 0.5, 0.5), (0.25, 0.25, 0.25, 0.25)],
-      [(0.0, 1.0, 0.0, 1.0), (1.0, 0.0, 1.0, 0.0), (0.5, 0.5, 0.5, 0.5), (0.8, 0.6, 0.4, 0.2)]]
+# attributes are PLANAR (c11 = c10 + c01 - c00): the hardware draws the quad as two triangles, so only planar corner attributes interpolate bilinear-equivalently (G, Dec 19)
+def planar(c00, c10, c01): return [c00, c10, tuple(round(a+b-c, 6) for a, b, c in zip(c10, c01, c00)), c01]
+VC = planar((0.5, 0.2, 0.1, 0.8), (0.9, 0.3, 0.1, 0.6), (0.4, 0.7, 0.5, 0.9))
+TC = [planar((0.0, 0.1, 0.5, 1.0), (0.6, 0.2, 0.4, 1.0), (0.1, 0.7, 0.6, 1.0)),
+      planar((0.1, 0.2, 0.3, 0.4), (0.5, 0.4, 0.3, 0.5), (0.2, 0.6, 0.4, 0.3)),
+      planar((0.5, 0.0, 0.6, 0.0), (0.3, 0.2, 0.4, 0.3), (0.4, 0.3, 0.2, 0.2)),
+      planar((0.0, 0.5, 0.0, 0.5), (0.4, 0.3, 0.2, 0.1), (0.2, 0.3, 0.5, 0.4))]
 def vs(**k): return ';'.join('%s=%s' % (a, '|'.join(','.join('%g' % x for x in c) for c in b)) if not isinstance(b, str) else '%s=%s' % (a, b) for a, b in k.items())
 case('vary_color', dict(), 'void main_dummy();', 'gl_FragColor = gl_Color;', lambda: bil(*VC), 3, 'gl_Color interpolated from 4 corner colours; centre pixel bilinear weights ((1-p)^2, p(1-p), p^2, (1-p)p), p=0.515625', vtx=vs(color=VC))
 case('vary_color_scaled', dict(u=(0.5, 0.25, 0, 0)), 'uniform vec4 u;', 'gl_FragColor = gl_Color*u.x + vec4(u.y);', lambda: [x*.5+.25 for x in bil(*VC)], 3, 'gl_Color arithmetic', vtx=vs(color=VC))
@@ -199,7 +201,7 @@ case('vary_texcoord_all', dict(), '', 'gl_FragColor = vec4(gl_TexCoord[0].s, gl_
 case('vary_texcoord_swizzle', dict(), '', 'gl_FragColor = gl_TexCoord[1].wzyx*0.5 + gl_TexCoord[2].xyzw*0.5;',
      lambda: [.5*a+.5*b for a, b in zip(bil(*TC[1])[::-1], bil(*TC[2]))], 3, 'two full texcoord vec4s with swizzle', vtx=vs(tc1=TC[1], tc2=TC[2]))
 case('vary_texcoord0_default', dict(), '', 'gl_FragColor = vec4(gl_TexCoord[0].st, 0.0, 1.0);', lambda: [S, S, 0, 1], 2, 'harness default tc0=(x,y): centre pixel = (0.515625,0.515625)')
-NR = [(1, 0, 0), (0, 1, 0), (0, 0, 1), (-1, 0, 0)]
+NR = planar((1.0, 0.0, 0.0), (0.6, 0.4, 0.0), (0.6, 0.0, 0.4))
 case('vary_normal', dict(), 'varying vec3 nrm;', 'vec3 n = normalize(nrm); gl_FragColor = vec4(n*0.5+0.5, length(nrm)*0.5);',
      lambda: (lambda v: (lambda l: [v[0]/l*.5+.5, v[1]/l*.5+.5, v[2]/l*.5+.5, l*.5])(math.sqrt(sum(x*x for x in v))))(bil(*[n+(0,) for n in NR])[:3]), 4,
      'user varying vec3 nrm = gl_Normal from vs v_nrm.vert (interpolated, then normalized in the fragment shader)', vtx='vs=v_nrm.vert;' + vs(n=[n+(0,) for n in NR]))
@@ -299,6 +301,10 @@ case('exp_log_natural', dict(u=(0.5, 2.0, 5.0, -2.0), w=(0, 0, 0, 0)), U, 'gl_Fr
      lambda: [math.exp(.5)*.5, math.log(2), math.log(5)*.5, math.exp(-2)], 8, 'exp/log natural over a range')
 case('mad_dot_chain', dict(u=(0.3, 0.7, 0.5, 0.2), w=(0.6, 0.25, 0.8, 0.1)), U, 'float s = 0.0; s += dot(u, w); s += dot(u.xyz, w.zyx); s = s*s + u.x*w.x - w.y; gl_FragColor = vec4(s*0.25, 0.0, 0.0, 1.0);',
      lambda: (lambda s1: [(((s1+(.3*.8+.7*.25+.5*.6))**2 + .3*.6 - .25)*.25), 0, 0, 1])(.3*.6+.7*.25+.5*.8+.2*.1), 3, 'dot products + MAD')
+STOCK_LIMIT = {'tex_proj3': '#365', 'discard_all': '#366', 'arr_uniform_dyn_nonloop': '#367', 'pow_consts_a': '#361 (pow exponent 0.25)'}
+for c_ in C:
+    if c_['name'] in STOCK_LIMIT:
+        c_['kind'] = 'stock_limitation'; c_['note'] += ' [stock bug %s: stock result is expected to be off tolerance]' % STOCK_LIMIT[c_['name']]
 # ---------- emit ----------
 os.makedirs('.', exist_ok=True)
 VS = {'v_nrm.vert': 'varying vec3 nrm;\nvoid main(){ gl_Position = ftransform(); gl_TexCoord[0] = gl_MultiTexCoord0; nrm = gl_Normal; }\n',
