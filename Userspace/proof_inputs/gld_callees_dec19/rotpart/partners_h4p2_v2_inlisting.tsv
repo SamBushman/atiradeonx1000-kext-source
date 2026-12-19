@@ -1,0 +1,43 @@
+name	type	failure	partners_in_listing_in_order
+AliveSymbol	ctx	stock-normal<20(0);rot-not-discriminating(33 DT, both-normal 0)	PrintTemp,TFunction__clone,TVariable__clone
+ParseSymbol__ResolveOpenGLType	ctx	rot-not-discriminating(56 DT, both-normal 0)	
+RemoveAllTreeNodes	ctx	stock-normal<20(0);rot-not-discriminating(55 DT, both-normal 0)	_PPParserScopeCreateFromScope
+BindingTable__FindUniformBindingByName	imp	stock-normal<20(15);rot-not-discriminating(36 DT, both-normal 3)	BindingTable__FindAttribBindingLocationByName
+BindingTable__InsertClientAttribBinding	imp	stock-normal<20(6);rot-not-discriminating(32 DT, both-normal 0)	BindingTable__FindClientUniformBindingLocationByName,BindingTable__FindAttribBindingLocationByName,BindingTable__FindAttribRequestBindingLocationByName,_macro_scan,Binding__SetNameFromArrayName
+ConstantAllocationList__addConstant	imp	rot-not-discriminating(35 DT, both-normal 1)	
+ConstructLinker	imp	rot-not-discriminating(0 DT, both-normal 0)	ParseWhileLoopStack__pop
+ParseSymbolTable__FindGlobalSymbolByName	imp	stock-normal<20(10);rot-not-discriminating(33 DT, both-normal 5)	ParseSymbolTable__processOperand,ParseSymbolTable__AddTempFromOutput,ParseSymbolTable__FindFirstElement
+ParseSymbolTable__FindSymbolByName	imp	stock-normal<20(12);rot-not-discriminating(30 DT, both-normal 1)	ParseSymbolTable__processOperand,ParseSymbolTable__AddTempFromOutput,ParseSymbolTable__FindFirstElement,BindingTable__FindAttribBindingLocationByName,BindingTable__FindAttribRequestBindingLocationByName
+PrintAttribute	imp	rot-not-discriminating(0 DT, both-normal 0)	_PPParserParseTempDeclaration,PrintOutput,TPPStreamCompiler__FinishScalerSelect
+TGenericLinker__getUniformTypeInfo	imp	stock-normal<20(15);rot-not-discriminating(87 DT, both-normal 2)	std__string___M_replace_safe___gnu_cxx____normal_iterator_char_const__std__string__,std__string___M_replace_safe_char__
+TIntermediate__addSwizzle	imp	stock-normal<20(0);rot-not-discriminating(100 DT, both-normal 0)	TIntermediate__makeAggregate
+TParseContext__structQualifierErrorCheck	imp	rot-not-discriminating(1 DT, both-normal 1)	TParseContext__reservedErrorCheck,_ReadFromTokenStream
+TPPStreamCompiler__newAddressTemp	imp	stock-normal<20(0);rot-not-discriminating(66 DT, both-normal 0)	TPPStreamCompiler__getMVP,TPPStreamCompiler__getVertex,TPPStreamCompiler__getPosition,TPPStreamCompiler__reset,TPPStreamCompiler__compile,TGenericLinker__RemoveExtraVertexOutputs
+AliveSelection	rz	rot-not-discriminating(73 DT, both-normal 0)	__ZNSaIcE9constructEPcRKc,__ZNSaIwE9constructEPwRKw,FunctionTable__setEmpty,FunctionTable__setFirstOp,FunctionTable__setReturnVal
+BindingTable__FindUniformBindingByIndex	rz	rot-not-discriminating(56 DT, both-normal 0)	BindingTable__GetAttribBindingByIndex,BindingTable__GetAttribBindingNameByLocation,BindingTable__FindAttribBinding,BindingTable__FindAttribRequestBinding,BindingTable__FindUniformBinding,BindingTable__FindUniformBindingByLocation
+BindingTable__GetAttribBindingByIndex	rz	rot-not-discriminating(49 DT, both-normal 0)	BindingTable__FindUniformBindingByIndex,BindingTable__GetAttribBindingNameByLocation,BindingTable__FindAttribBinding,BindingTable__FindAttribRequestBinding,BindingTable__FindUniformBinding,BindingTable__FindUniformBindingByLocation
+BindingTable__GetAttribBindingNameByLocation	rz	rot-not-discriminating(54 DT, both-normal 0)	BindingTable__GetAttribBindingByIndex,BindingTable__FindUniformBindingByIndex,BindingTable__FindAttribBinding,BindingTable__FindAttribRequestBinding,BindingTable__FindUniformBinding,BindingTable__FindUniformBindingByLocation
+BindingTable__InsertAttribRequestBinding	rz	stock-normal<20(6);rot-not-discriminating(37 DT, both-normal 0)	BindingTable__FindUniformBindingByLocation,BindingTable__FindAttribBinding,Binding__operator_
+FunctionTable__setLastOp	rz	rot-not-discriminating(18 DT, both-normal 18)	FunctionTable__setEmpty,FunctionTable__setFirstOp,FunctionTable__setReturnVal
+FunctionTable__setNumParams	rz	stock-normal<20(18);rot-not-discriminating(16 DT, both-normal 16)	FunctionTable__setEmpty,FunctionTable__setFirstOp,FunctionTable__setReturnVal
+FunctionTable__updateForRemovingChunk	rz	rot-not-discriminating(51 DT, both-normal 0)	FunctionTable__findFunction
+ParseOperand__PopDirectIndex	rz	stock-normal<20(6);rot-not-discriminating(61 DT, both-normal 5)	ParseOperand__GetBaseSize,ParseOperand__IsMatrix,ParseOperand__Clear
+ParseSymbol__GetDirectIndex	rz	rot-not-discriminating(46 DT, both-normal 14)	FunctionTable__getFunctionName,ParseOperand__GetDirectIndex,TType__changeQualifier,_BlockAddPredecessor
+ParseSymbol__PopDirectIndex	rz	stock-normal<20(7);rot-not-discriminating(67 DT, both-normal 3)	ParseSymbol__RemoveArrayIndex,ParseSymbol__TrimNameToBase
+ParseSymbol__RemoveNameBackToChar	rz	rot-not-discriminating(45 DT, both-normal 7)	Binding__RemoveNameBackToChar,TType__setFieldName,TType__setTypeName
+ParseSymbol__SetArrayPositionFromLastIndex	rz	rot-not-discriminating(63 DT, both-normal 14)	ParseSymbol__RemoveArrayIndex,ParseSymbol__TrimNameToBase
+ParseSymbolTable__AddSymbol	rz	stock-normal<20(9);rot-not-discriminating(37 DT, both-normal 1)	_LookUpAddStringHash,_PPParserGetCharacter,_PPParserReturnCharacter
+ParseSymbolTable__FindSymbol	rz	stock-normal<20(15);rot-not-discriminating(94 DT, both-normal 9)	_BitSetCopyEquals
+ParseSymbolTable__FirstSymbolInHash	rz	rot-not-discriminating(47 DT, both-normal 11)	ParseSymbolTable__NextSymbolInHash,ParseSymbolTable__NextSymbol,ParseSymbolTable__FindSymbol,_GetBlock,_PPParserScopeAttachStream,_op_logand
+RemoveConstantUnion	rz	stock-normal<20(0);rot-not-discriminating(37 DT, both-normal 0)	DeleteCompiler,DeleteLinker,_PPEmulatorFramebufferFormat,_PPEmulatorGetEmulationLevel,__ZNKSs4_Rep12_M_is_sharedEv,TIntermOperator__isConstructor
+RemoveSymbol	rz	stock-normal<20(0);rot-not-discriminating(29 DT, both-normal 0)	DeleteCompiler,DeleteLinker,_PPEmulatorFramebufferFormat,_PPEmulatorGetEmulationLevel,__ZNKSs4_Rep12_M_is_sharedEv,TIntermOperator__isConstructor
+SetGlobalPoolAllocatorPtr	rz	stock-normal<20(0);rot-not-discriminating(56 DT, both-normal 0)	_GetValidArgs,__ZN18TemporaryAllocatorC4Ev,_RewindTokenStream,__ZN11TIntermLoopD0Ev,ParseFunctionStack__current,ParseFunctionStack__getCurrentNumParams
+TAllocation__checkAllocList	rz	rot-not-discriminating(51 DT, both-normal 0)	ParseSymbol__TrimNameToBase,_PPCRuntimeCompilerInitialiseRegisterAllocator,_PPStreamChunkListSort,_pow_10
+TBuiltIns__getStringArray	rz	rot-not-discriminating(94 DT, both-normal 15)	TBuiltIns__getStringSizeArray,TBuiltIns__getNumStrings,_get_cie_encoding
+TCompiler__getNewCompilationAllocator	rz	stock-normal<20(16);rot-not-discriminating(69 DT, both-normal 12)	_PPStreamGetTexOperationCount
+TemporaryAllocator__releaseTemporary	rz	qualifying but unhit blocks 97bba0cc,97bba0ec,97bba0f0	_PPCRuntimeCompilerBuildTransferSwizzle
+TGenericLinker__RenumberLabels	rz	rot-not-discriminating(50 DT, both-normal 9)	_UpdateFunctionIndex,___register_frame_info_table_bases,_renumberLabels
+TParseContext__assignError	rz	stock-normal<20(0);rot-not-discriminating(100 DT, both-normal 0)	TParseContext__binaryOpError,_InterpreterNoiseGeneratorInterpolate
+TParseContext__globalErrorCheck	rz	rot-not-discriminating(79 DT, both-normal 0)	_GetBlockFrom
+TParseContext__voidErrorCheck	rz	rot-not-discriminating(67 DT, both-normal 0)	TParseContext__unaryOpError,check_exception_spec,ConstantAllocationList__updateConstant
+TPPStreamCompiler__LastOperationIndex	rz	stock-normal<20(7);rot-not-discriminating(53 DT, both-normal 0)	TPPStreamCompiler__getTableString,ParseSymbol__RemoveArrayIndex,ParseSymbolTable__ClearCompilerTempData,TIntermTyped__getSize,TIntermTyped__isVector
