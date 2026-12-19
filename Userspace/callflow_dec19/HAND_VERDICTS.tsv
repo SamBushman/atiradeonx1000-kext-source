@@ -1,0 +1,8 @@
+corpus	row	hand_verdict	reason	by
+libGLProgrammability	ParseOperand__GetLogicalSize	SAME	stock has 2 bl GetBaseSize sites that the head merges into one tail-call site; all paths checked equal	H rev5 hand check
+libGLProgrammability	___cxa_pure_virtual	SAME	head extent ran past noreturn __ZSt9terminatev into the next function (tool now cuts at noreturn calls)	H rev5 hand check
+libGLProgrammability	___register_frame_table	SAME	stock tail-calls wrapper (li r5,0; li r6,0; b _bases); head inlines the same	H rev5 hand check
+GLDriver	Program__ensureVRegType13	SAME	stock tail-calls findOrCreate (find; if 0 create); head inlines find+create with args 0x13,0,0	H rev5 hand check
+libGLProgrammability	_InitCPP	SAME	stock copies 9-byte literal inline (lwz/lwz/lbz) then strlen; head strncpy(buf,lit,9)+strlen; same bytes, NUL at byte 8; inline struct copy vs strncpy not automatable	H rev5 hand check
+GLEngine	_glColor3d_CompExec	SAME	dispatch takes (ctx, r4=ptr to the 4 floats stored at ctx+0x2a0); stock f1..f3 at the tail are leftover frsp'd values, not parameters	H rev5 hand check
+libGLProgrammability	_PPParserGetPart	DOCUMENTED-DEVIATION	D29: stock stack-overrun fix, head first calls PPParserMacroGetReplaceString(r5=0,r6=0) for the size and mallocs when >0x103	H rev5 hand check

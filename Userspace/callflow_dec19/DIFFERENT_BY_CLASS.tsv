@@ -1,10 +1,7 @@
 corpus	row	classes
 GLEngine	_gleCreateFuncCacheElem	COUNT
-GLEngine	_glColor3d_CompExec	COUNT
 GLEngine	_glPNTrianglesfATIX_CompExec	COUNT
 GLEngine	_glSampleCoverage_CompExec	VALUE
-GLEngine	_glTexGendv_CompExec	COUNT
-GLEngine	_glTexGenfv_CompExec	COUNT
 GLEngine	_glVertexAttrib4NbvARB_Exec	FPCLASS
 GLEngine	_glVertexAttrib4NsvARB_Exec	FPCLASS
 GLEngine	_glVertexAttrib4NivARB_Exec	FPCLASS
@@ -12,11 +9,11 @@ GLEngine	_gleGetMapData	VALUE
 GLDriver	vsDisassemble	COUNT+EXTRA+UNRESOLVED+VALUE
 GLDriver	ildisPrintProgram	EXTRA+VALUE
 GLDriver	ildisDisassembleBody	EXTRA+VALUE
-GLDriver	Program__ensureVRegType13	COUNT
 libGLProgrammability	_PPParserGetPart	COUNT+UNRESOLVED
 libGLProgrammability	___initialize_Cplusplus	VALUE
 libGLProgrammability	_InitCPP	COUNT+UNRESOLVED
 libGLProgrammability	TParseContext__error	COUNT
+libGLProgrammability	TAllocation__checkAllocList	COUNT
 libGLProgrammability	PrintAttribute	VALUE
 libGLProgrammability	PrintOutput	VALUE
 libGLProgrammability	PrintTemp	VALUE
@@ -26,12 +23,9 @@ libGLProgrammability	_InterpreterTextureSamplerCalculateLambda2D	FPCLASS+UNRESOL
 libGLProgrammability	_InterpreterTextureSamplerCalculateLambda3D	FPCLASS+UNRESOLVED
 libGLProgrammability	_PPCRuntimeCompilerFree	COUNT
 libGLProgrammability	_PPCRasterOpMachine_BlendingRTCAV	UNRESOLVED+VALUE
-libGLProgrammability	__ZNSsC1IPKcEET_S2_RKSaIcE	COUNT
-libGLProgrammability	___cxa_pure_virtual	COUNT
 libGLProgrammability	__ZNSt13runtime_errorC4ERKSs	COUNT
 libGLProgrammability	_uw_update_context_1	UNRESOLVED+VALUE
 libGLProgrammability	_read_encoded_value_with_base_97c1c498	COUNT
-libGLProgrammability	___register_frame_table	COUNT
 GA	__SetDestination	VALUE
 GA	__UnlockSurface	VALUE
 GA	__SwapSurface	VALUE

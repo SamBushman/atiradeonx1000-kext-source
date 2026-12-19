@@ -643,7 +643,10 @@ class Analyzer:
             if m in ('bdnzl', 'bcl') or t == a + 4:
                 st.r['lr'] = C(a + 4); return
             if self.is_millicode(t): st.r['lr'] = C(a + 4); return
-            self.add_site(a, 'direct', t, st, tail=False); self.leaf_effects(t, st); self.after_call(st, a); return
+            self.add_site(a, 'direct', t, st, tail=False); self.leaf_effects(t, st)
+            c_ = self.last_site.callee if self.last_site else None
+            if c_ and c_[0] == 'fn' and re.sub(r'^_+', '', c_[1]) in NORETURN: return 'end'
+            self.after_call(st, a); return
         if m in ('bctrl', 'bctrl+', 'bctrl-'):
             self.add_site(a, 'ctr', None, st, tail=False); self.after_call(st, a); return
         if m == 'blrl': self.add_site(a, 'lr', None, st, tail=False); self.after_call(st, a); return
@@ -828,7 +831,9 @@ def why(site, r, v):
     bl = site.topwhy.get(r) if hasattr(site, 'topwhy') else None
     return ' [TOP at join %s]' % ','.join('%x' % b for b in (bl or [])[:3]) if bl else ' [TOP: joined values differ]'
 def nn_n(n): return re.sub(r'([CD])[124](E|I)', r'\1X\2', re.sub(r'_(?:[0-9a-f]{8}|[0-9a-f]{5,6})\)?$', '', n))
+NORETURN = {'abort', 'exit', '_exit', 'ZSt9terminatev', 'terminate', 'ZSt17__throw_bad_allocv', 'cxa_pure_virtual', 'assert_rtn', 'assert', 'cxa_throw', 'Unwind_Resume', 'Unwind_RaiseException'}
 ABSORBED = []
+ABSDONE = set()
 SKIPIDS = set()
 LEAFLOG = []
 def leaf_absorbed(site, other_stores, other_sites):
@@ -849,13 +854,17 @@ def leaf_absorbed(site, other_stores, other_sites):
     ABSORBED.append((fmt(site.callee), len(stores), len(subs)))
     return True
 def pair_function(Sa, Ha, Sst=None, Hst=None):
-    del ABSORBED[:]; SKIPIDS.clear()
+    del ABSORBED[:]; SKIPIDS.clear(); ABSDONE.clear()
     """Sa/Ha: list of Site. returns verdict, detail list"""
     det = []
     bycal_s = collections.defaultdict(list); bycal_h = collections.defaultdict(list)
     for s in Sa: bycal_s[callee_key(s.callee)].append(s)
     for s in Ha: bycal_h[callee_key(s.callee)].append(s)
     unres = False; verdict = 'SAME-FLOW'
+    for s_ in Sa:
+        if getattr(s_, 'leaf', None) is not None and callee_key(s_.callee) not in bycal_h and leaf_absorbed(s_, Hst, Ha): ABSDONE.add(id(s_))
+    for h_ in Ha:
+        if getattr(h_, 'leaf', None) is not None and callee_key(h_.callee) not in bycal_s and leaf_absorbed(h_, Sst, Sa): ABSDONE.add(id(h_))
     for k in sorted(set(bycal_s) | set(bycal_h)):
         a = sorted(bycal_s.get(k, []), key=lambda s: s.addr); b = sorted(bycal_h.get(k, []), key=lambda s: s.addr)
         if k.startswith('(unk') or k == 'indirect' or k.startswith('(indirect'):
@@ -866,15 +875,14 @@ def pair_function(Sa, Ha, Sst=None, Hst=None):
         for s in a:
             best = None
             for j, h in enumerate(b):
-                if j in used or id(h) in SKIPIDS: continue
+                if j in used: continue
                 d = compare_sites(s, h); sc = (sum(1 for x in d if x[0] in ('VALUE', 'FPCLASS')), len(d))
                 if best is None or sc < best[0]: best = (sc, j, d)
             if best is not None: used.add(best[1]); pairs.append((s, b[best[1]], best[2]))
-            elif leaf_absorbed(s, Hst, Ha): pass
+            elif id(s) in ABSDONE: pass
             else: det.append(('COUNT', '%x' % s.addr, k, 'stock-only site', '')); verdict = 'DIFFERENT'
         for j, h in enumerate(b):
-            if j in used: continue
-            if leaf_absorbed(h, Sst, Sa): continue
+            if j in used or id(h) in SKIPIDS or id(h) in ABSDONE: continue
             det.append(('COUNT', '%x' % h.addr, k, '', 'head-only site')); verdict = 'DIFFERENT'
         for s, h, d in pairs:
             for kind, r, x, y in d:

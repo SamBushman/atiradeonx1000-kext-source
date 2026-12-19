@@ -187,7 +187,7 @@ GLEngine	_glColor3b_CompExec	SAME-FLOW
 GLEngine	_glColor3bv_Comp	SAME-FLOW				
 GLEngine	_glColor3bv_CompExec	SAME-FLOW				
 GLEngine	_glColor3d_Comp	SAME-FLOW				
-GLEngine	_glColor3d_CompExec	DIFFERENT	646ac	indirect		head-only site
+GLEngine	_glColor3d_CompExec	SAME-FLOW				
 GLEngine	_glColor3dv_Comp	SAME-FLOW				
 GLEngine	_glColor3dv_CompExec	SAME-FLOW				
 GLEngine	_glColor3f_Comp	SAME-FLOW				
@@ -674,7 +674,7 @@ GLEngine	_glSampleCoverage_Comp	SAME-FLOW
 GLEngine	_glSamplePass_Comp	SAME-FLOW				
 GLEngine	_glSampleCoverage_Exec	SAME-FLOW				
 GLEngine	_glSamplePass_Exec	SAME-FLOW				
-GLEngine	_glSampleCoverage_CompExec	DIFFERENT	85f58/97208 (fn glSampleCoverage_Exec)	VALUE:r4	(res (fn glSampleCoverage_Comp) 253350481 1)	(arg 0)
+GLEngine	_glSampleCoverage_CompExec	DIFFERENT	85f58/97208 (fn glSampleCoverage_Exec)	VALUE:r4	(res (fn glSampleCoverage_Comp) 201311095 1)	(arg 0)
 GLEngine	_glSamplePass_CompExec	SAME-FLOW				
 GLEngine	_glScaled_Comp	SAME-FLOW				
 GLEngine	_glScaled_CompExec	SAME-FLOW				
@@ -965,12 +965,12 @@ GLEngine	_glTexGend_Comp	SAME-FLOW
 GLEngine	_glTexGend_Exec	SAME-FLOW				
 GLEngine	_glTexGend_CompExec	SAME-FLOW				
 GLEngine	_glTexGendv_Comp	SAME-FLOW				
-GLEngine	_glTexGendv_CompExec	DIFFERENT	b2120	(fn glTexGen_Exec)		head-only site
+GLEngine	_glTexGendv_CompExec	SAME-FLOW				
 GLEngine	_glTexGenf_Comp	SAME-FLOW				
 GLEngine	_glTexGenf_Exec	SAME-FLOW				
 GLEngine	_glTexGenf_CompExec	SAME-FLOW				
 GLEngine	_glTexGenfv_Comp	SAME-FLOW				
-GLEngine	_glTexGenfv_CompExec	DIFFERENT	b2010	(fn glTexGen_Exec)		head-only site
+GLEngine	_glTexGenfv_CompExec	SAME-FLOW				
 GLEngine	_glTexGeni_Comp	SAME-FLOW				
 GLEngine	_glTexGeni_Exec	SAME-FLOW				
 GLEngine	_glTexGeni_CompExec	SAME-FLOW				

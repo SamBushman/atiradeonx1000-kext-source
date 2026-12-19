@@ -1,11 +1,11 @@
-COUNT rows=15
-   GLEngine _gleCreateFuncCacheElem
-   GLEngine _glColor3d_CompExec
-   GLEngine _glPNTrianglesfATIX_CompExec
 VALUE rows=14
    GLEngine _glSampleCoverage_CompExec
    GLEngine _gleGetMapData
    libGLProgrammability ___initialize_Cplusplus
+COUNT rows=9
+   GLEngine _gleCreateFuncCacheElem
+   GLEngine _glPNTrianglesfATIX_CompExec
+   libGLProgrammability TParseContext__error
 UNRESOLVED+VALUE rows=5
    libGLProgrammability _PPCRasterOpMachine_BlendingRTCAV
    libGLProgrammability _uw_update_context_1

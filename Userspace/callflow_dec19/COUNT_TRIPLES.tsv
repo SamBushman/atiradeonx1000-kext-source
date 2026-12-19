@@ -1,19 +1,13 @@
 corpus	function	stock_only_callees	head_only_callees
 GLEngine	_gleCreateFuncCacheElem	indirect@1ded4	(unk head@12dc24)@206f8
-GLEngine	_glColor3d_CompExec		indirect@646ac
 GLEngine	_glPNTrianglesfATIX_CompExec	(fn glPNTrianglesfATIX_Exec)@7e428	
-GLEngine	_glTexGendv_CompExec		(fn glTexGen_Exec)@b2120
-GLEngine	_glTexGenfv_CompExec		(fn glTexGen_Exec)@b2010
 GLDriver	vsDisassemble	(fn scDisasmPrintf)@d02e0	
-GLDriver	Program__ensureVRegType13		(fn VRegPool__create)@ff2a0,(fn VRegPool__find)@ff274
-libGLProgrammability	_PPParserGetPart		(fn PPParserMacroGetReplaceString)@4968,(fn malloc)@4978
+libGLProgrammability	_PPParserGetPart		(fn PPParserMacroGetReplaceString)@4968,(fn free)@4a1c,(fn malloc)@4978
 libGLProgrammability	_InitCPP		(fn strncpy)@f090
 libGLProgrammability	TParseContext__error	indirect@97b9a828	(fn ZN13TInfoSinkBase6appendEPKc)@1fb20,(fn ZN13TInfoSinkBase6appendEPKc)@1fb9c,(fn ZN13TInfoSinkBase6appendEPKc)@1fbdc,(fn ZN13TInfoSinkBase6appendEPKc)@1fbf0,(fn ZN13TInfoSinkBase6appendEPKc)@1fbfc,(fn ZN13TInfoSinkBase6appendEPKc)@1fc0c,(fn ZN13TInfoSinkBase6appendEPKc)@1fc18,(fn ZN13TInfoSinkBase6appendEPKc)@1fc28,(fn ZN13TInfoSinkBase6appendEPKc)@1fc34,(fn ZN13TInfoSinkBase6appendEPKc)@1fc44,(fn ZNSs4_Rep10_M_destroyERKSaIcE)@1fbcc,(fn ZNSsC1EPKcRKSaIcE)@1fb74,(fn sprintf)@1fb44,(fn sprintf)@1fb64
+libGLProgrammability	TAllocation__checkAllocList	(fn ZNK11TAllocation15checkGuardBlockEPhhPc)@97ba0454	
 libGLProgrammability	ParseOperand__GetLogicalSize	(fn ZNK12ParseOperand11GetBaseSizeEv)@97bbbe04	
 libGLProgrammability	_PPCRuntimeCompilerFree	(fn PPCTextureSamplerFree)@97bd7f40	(fn free)@6cc9c
-libGLProgrammability	__ZNSsC1IPKcEET_S2_RKSaIcE		(fn ZNSs12_Alloc_hiderC4EPcRKSaIcE)@ba5d8,(fn ZNSs12_S_constructIPKcEEPcT_S3_RKSaIcESt20forward_iterator_tag)@ba5b8
-libGLProgrammability	___cxa_pure_virtual		(fn free)@ba7f8
 libGLProgrammability	__ZNSt13runtime_errorC4ERKSs	(unk stock@97c17e20)@97c17e08	
 libGLProgrammability	_read_encoded_value_with_base_97c1c498	(unk stock@97c1c5e4)@97c1c4d8	
-libGLProgrammability	___register_frame_table		(fn register_frame_info_table_bases)@c01bc
 GA	__WaitSurface	(unk stock@22c0)@2284	

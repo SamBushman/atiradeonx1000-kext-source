@@ -28,4 +28,19 @@ sm=open('DIFFERENT_SAMPLES.txt','w')
 for k,v in sorted(by.items(),key=lambda x:-len(x[1])):
     sm.write('%s rows=%d\n'%(k,len(v)))
     for c,n in v[:3]: sm.write('   %s %s\n'%(c,n))
+# final verdicts with hand overrides
+hand={}
+for l in open('HAND_VERDICTS.tsv').read().splitlines()[1:]:
+    f=l.split('\t'); hand[(f[0],f[1])]=f[2]
+fin=collections.Counter(); rows={}
+for r in allr: rows.setdefault((r[0],r[1]),r[2])
+with open('callflow_final.tsv','w') as f:
+    f.write('corpus\trow\ttool_verdict\tfinal_verdict\n')
+    for (c,n),v in rows.items():
+        fv=v
+        if (c,n) in hand and v in ('DIFFERENT','DIFFERENT-EXTRA','UNRESOLVED'): fv='SAME-HAND' if hand[(c,n)]=='SAME' else hand[(c,n)]
+        fin[(c,fv)]+=1; f.write('%s\t%s\t%s\t%s\n'%(c,n,v,fv))
+with open('FINAL_TALLY.txt','w') as f:
+    for (c,v),k in sorted(fin.items()): f.write('%s %s %d\n'%(c,v,k))
+print(open('FINAL_TALLY.txt').read())
 print(len(cnt),'COUNT rows'); print(open('DIFFERENT_SAMPLES.txt').read())
