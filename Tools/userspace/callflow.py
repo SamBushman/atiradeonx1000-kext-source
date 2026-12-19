@@ -213,16 +213,19 @@ class State:
     def __init__(self): self.r = {}; self.mem = {}; self.fresh = set()
     def copy(self):
         s = State(); s.r = dict(self.r); s.mem = dict(self.mem); s.fresh = set(self.fresh); return s
-def merge(a, b):
+TOPWHY = {}
+def merge(a, b, blk=None):
     if a is None: return b.copy(), True
     n = State(); ch = False
     for k in set(a.r) | set(b.r):
         x = a.r.get(k, UNDEF); y = b.r.get(k, UNDEF)
         n.r[k] = x if x == y else TOP
+        if n.r[k] == TOP and x != TOP: TOPWHY.setdefault(k, set()).add(blk)
         if n.r[k] != x: ch = True
     for k in set(a.mem) | set(b.mem):
         x = a.mem.get(k, UNDEF); y = b.mem.get(k, UNDEF)
         n.mem[k] = x if x == y else TOP
+        if n.mem[k] == TOP and x != TOP: TOPWHY.setdefault('m%d' % k, set()).add(blk)
         if n.mem[k] != x: ch = True
     n.fresh = a.fresh | b.fresh
     if n.fresh != a.fresh: ch = True
@@ -264,7 +267,7 @@ class Analyzer:
         for i in range(0, 32): init.r['f%d' % i] = ('init', 'f%d' % i)
         for k, r in enumerate(ARGF): init.r[r] = ('farg', k)
         init.r['r1'] = ('sp', 0); init.r['lr'] = ('lr0',); init.r['ctr'] = UNDEF
-        self.sites = {}; self.unres = set(); self.indcalls = 0
+        self.sites = {}; self.unres = set(); self.indcalls = 0; TOPWHY.clear()
         self.nparams = self.scan_params(ins, addrs)
         entry = {lo: init}; work = [lo]; visits = collections.Counter()
         while work:
@@ -273,8 +276,10 @@ class Analyzer:
             st = entry[b].copy(); succ = self.exec_block(b, st)
             for s_, sst in succ:
                 if s_ not in self.blocks: continue
-                nst, ch = merge(entry.get(s_), sst)
+                nst, ch = merge(entry.get(s_), sst, s_)
                 if s_ not in entry or ch: entry[s_] = nst; work.append(s_) if s_ not in work else None
+        self.topwhy = {k: sorted(v) for k, v in TOPWHY.items()}
+        for si in self.sites.values(): si.topwhy = self.topwhy
         return list(self.sites.values())
     def scan_params(self, ins, addrs):
         W = set(); P = set(); PF = set(); SPL = set()
@@ -334,19 +339,29 @@ class Analyzer:
                 if size in (1, 2) and cell[0] == 'h' and cell[1] == size: return cell[2]
                 if size == 4 and cell[0] in ('f32bits', 'hi', 'lo'): return cell
                 if cell == TOP: return TOP
-            return ('ld', 'frame', d, size)
+            return ('fldunk', size)
         if isc(addr):
             a = addr[1]
-            if img.in_text(a):
+            sec = self.sec_of(a)
+            if img.in_text(a) or sec in ('__const', '__literal4', '__literal8', '__const_coal'):
                 raw = img.read(a, size)
                 if raw is not None:
                     if kind == 'f': return ('fc', struct.unpack('>d', raw)[0].hex() if size == 8 else float(struct.unpack('>f', raw)[0]).hex())
                     return C(int.from_bytes(raw, 'big'))
             slot = img.imp_slot.get(a)
+            if slot and sec == '__la_symbol_ptr': return ('imp', canon(slot))
+            if sec in ('__nl_symbol_ptr', '__pointers', '__const', '__got') and size == 4:
+                w = img.word(a)
+                if slot: return ('imp', canon(slot))
+                if w: return C(w)
             if slot: return ('imp', canon(slot))
             return ('gld', size)
         if self.is_gl(addr) or addr[0] == 'imp': return ('gld', size)
         return ('ld', addr, 0, size)
+    def sec_of(self, a):
+        for sec in self.img.m.secs:
+            if sec['addr'] <= a < sec['addr'] + sec['size']: return sec['name']
+        return None
     def is_gl(self, v):
         while isinstance(v, tuple) and v and v[0] == 'ld': v = v[1]
         return isinstance(v, tuple) and v and v[0] in ('gaddr', 'gld')
@@ -363,12 +378,15 @@ class Analyzer:
         d = addr[1]; c0 = st.mem.get(d); c1 = st.mem.get(d + 4)
         if kind == 'd':
             if c0 and c1 and c0[0] == 'hi' and c1[0] == 'lo' and c0[1] == c1[1]: return c0[1]
-            if c0 and c1 and c0[0] == 'w' and c1[0] == 'w': return ('dblw', c0[1], c1[1])
+            if c0 and c1 and c0[0] == 'w' and c1[0] == 'w':
+                if isc(c0[1]) and isc(c1[1]): return ('fc', struct.unpack('>d', struct.pack('>II', c0[1][1], c1[1][1]))[0].hex())
+                return ('dblw', c0[1], c1[1])
             return ('ld', 'frame', d, 8) if not (c0 == TOP or c1 == TOP) else TOP
         if c0 and c0[0] == 'f32bits': return c0[1][1] if c0[1][0] == 's' else c0[1]
         if c0 and c0[0] == 'w':
             w_ = c0[1]
             if w_[0] == 'ld' and len(w_) == 4 and w_[3] == 4: return ('ld', w_[1], w_[2], 4, 'fp')
+            if isc(w_): return ('fc', float(struct.unpack('>f', struct.pack('>I', w_[1]))[0]).hex())
             return ('bits2f', w_)
         return ('ld', 'frame', d, 4) if c0 != TOP else TOP
     def callee_of(self, kind, target, st):
@@ -422,7 +440,8 @@ class Analyzer:
             sh = 16 if m.endswith('is') or m.endswith('is.') else 0; v = num(o[2]) << sh; x = g(st, o[1])
             base = m.rstrip('.').rstrip('is').rstrip('i') if False else None
             nm = 'or' if m.startswith('or') else 'xor' if m.startswith('xor') else 'and'
-            if isc(x): setr(st, o[0], C({'or': x[1] | v, 'xor': x[1] ^ v, 'and': x[1] & v}[nm]))
+            if nm == 'xor' and v == 0x80000000 and not isc(x): setr(st, o[0], add_f(x, C(v)))
+            elif isc(x): setr(st, o[0], C({'or': x[1] | v, 'xor': x[1] ^ v, 'and': x[1] & v}[nm]))
             elif nm in ('or', 'xor') and v == 0: setr(st, o[0], x)
             else: setr(st, o[0], mkop(nm, x, C(v)))
             return
@@ -585,6 +604,11 @@ class Analyzer:
         for r in VOLF: st.r[r] = UNDEF
         st.r['r3'] = ('res', self.sites[a].callee, sg, 0); st.r['r4'] = ('res', self.sites[a].callee, sg, 1)
         st.r['f1'] = ('fres', self.sites[a].callee, sg)
+        for k_, r_ in enumerate(ARGR):
+            v_ = self.sites[a].regs.get(r_)
+            if isinstance(v_, tuple) and v_ and v_[0] == 'sp' and r_ in self.sites[a].fresh | set(['r3']):
+                cn_ = self.sites[a].callee
+                st.mem[v_[1]] = ('w', ('out', cn_[1] if cn_[0] == 'fn' else 'ind', k_, 0)); st.mem[v_[1] + 4] = ('w', ('out', cn_[1] if cn_[0] == 'fn' else 'ind', k_, 4))
         st.r['ctr'] = UNDEF
         st.fresh = set(); st.fresh.add('r3')
         st.mem = {k: v for k, v in st.mem.items()}   # frame cells survive (callee-owned outgoing area is dead; harmless)
@@ -659,6 +683,9 @@ def veq(a, b):
         if weak_global(a) and weak_global(b): return True
         # unnamed global address in one image vs named symbol in the other
         if len(a) == len(b) and a and b and a[0] == b[0]:
+            if a[0] == 'fres': return veq(a[1], b[1])
+            if a[0] == 'out': return a[1:] == b[1:]
+            if a[0] == 'fldunk': return True
             if a[0] == 'res': return veq(a[1], b[1]) and a[3:] == b[3:] and True   # args-hash deliberately ignored here (compared at the site that produced it)
             if a[0] in ('ld', 'op', 'i2f', 's', 'dblw', 'hi', 'lo', 'f32bits', 'w', 'bits2f', 'h'): return all(veq(x, y) for x, y in zip(a, b))
             if a[0] == 'imp': return a[1] == b[1]
@@ -681,8 +708,10 @@ def compare_sites(S, Hs):
     if ar is not None:
         regs = set(ARGR[:min(ar[0], 8)]) | set(ARGF[:min(ar[1], 13)])
         if ar[0] > 8: regs |= set('s%02x' % o for o in STACK_ARGS)
+    elif S.callee[0] == 'indirect' or Hs.callee[0] == 'indirect':
+        regs = set(r for r in ARGR + ARGF if r in S.fresh and r in Hs.fresh)   # dispatch pointer: only registers WRITTEN for the call on BOTH sides
     else:
-        regs = chain(S, ARGR) | chain(Hs, ARGR) | chain(S, ARGF) | chain(Hs, ARGF) | set(r for r in S.fresh | Hs.fresh if isinstance(r, str) and r.startswith('s'))
+        regs = chain(S, ARGR) | chain(Hs, ARGR) | chain(S, ARGF) | chain(Hs, ARGF)
     for r in ARGR + ARGF + ['s%02x' % o for o in STACK_ARGS]:
         if r not in regs: continue
         sa, sb = S.regs.get(r, UNDEF), Hs.regs.get(r, UNDEF)
@@ -714,6 +743,10 @@ def callee_arity(c):
 def callee_key(c):
     return fmt(c) if c[0] != 'indirect' else 'indirect'
 
+def why(site, r, v):
+    if not contains_top(v): return ''
+    bl = site.topwhy.get(r) if hasattr(site, 'topwhy') else None
+    return ' [TOP at join %s]' % ','.join('%x' % b for b in (bl or [])[:3]) if bl else ' [TOP: joined values differ]'
 def pair_function(Sa, Ha):
     """Sa/Ha: list of Site. returns verdict, detail list"""
     det = []

@@ -2,12 +2,8 @@ corpus	row	verdict	site	reg	stock_form	head_form
 VA	ava_destroy_renderer	SAME-FLOW				
 VA	_AVACreateRendererDVDExt	SAME-FLOW				
 VA	_AVAGetRendererInfo	DIFFERENT	2550/1cdc (fn strlcpy)	VALUE:r4	0xd3b0	(str b'ATIVADriver ')
-VA	ava_delete_image	DIFFERENT-EXTRA	2978/25e0 (fn io_connect_method_scalarI_structureI)	EXTRA:s38	undef	(w (ld (ld (lin 40 (((arg 1) 1))) 0 4) 0 4))
+VA	ava_delete_image	SAME-FLOW				
 VA	ava_wait_for_stamps	DIFFERENT	2d48/2d90 (fn io_connect_method_scalarI_structureI)	VALUE:r9	(arg 6)	(sp -92)
-VA	ava_wait_for_stamps	DIFFERENT	2d48/2d90 (fn io_connect_method_scalarI_structureI)	VALUE:s38	(w (ld (lin 2760 (((arg 0) 1) ((arg 2) 8))) 0 4))	(w (lin 1372 (((arg 0) 1) ((arg 2) 8))))
-VA	ava_wait_for_stamps	DIFFERENT	2d48/2d90 (fn io_connect_method_scalarI_structureI)	EXTRA:s3c	(w (ld (lin 2764 (((arg 0) 1) ((arg 2) 8))) 0 4))	undef
-VA	ava_wait_for_stamps	DIFFERENT	2d48/2d90 (fn io_connect_method_scalarI_structureI)	EXTRA:s40	undef	(w (ld (lin 2760 (((arg 0) 1) ((arg 2) 8))) 0 4))
-VA	ava_wait_for_stamps	DIFFERENT	2d48/2d90 (fn io_connect_method_scalarI_structureI)	EXTRA:s44	undef	(w (ld (lin 2764 (((arg 0) 1) ((arg 2) 8))) 0 4))
 VA	ava_get_property	SAME-FLOW				
 VA	ava_get_image_descs	SAME-FLOW				
 VA	ava_new_handle	SAME-FLOW				
@@ -16,11 +12,6 @@ VA	ava_noop_49f0	SAME-FLOW
 VA	ava_noop_4a00	SAME-FLOW				
 VA	ava_queue_display	SAME-FLOW				
 VA	ava_set_macrovision	DIFFERENT	52b8/8270 (fn io_connect_method_scalarI_scalarO)	VALUE:r9	(arg 6)	(ld (lin 20 (((arg 0) 1))) 0 4)
-VA	ava_set_macrovision	DIFFERENT	52b8/8270 (fn io_connect_method_scalarI_scalarO)	EXTRA:s38	(w 0)	undef
-VA	ava_set_macrovision	DIFFERENT	52b8/8270 (fn io_connect_method_scalarI_scalarO)	EXTRA:s3c	(w 0x92)	undef
-VA	ava_set_macrovision	DIFFERENT	52b8/8270 (fn io_connect_method_scalarI_scalarO)	VALUE:s40	(w (arg 1))	(w 0)
-VA	ava_set_macrovision	DIFFERENT	52b8/8270 (fn io_connect_method_scalarI_scalarO)	EXTRA:s44	undef	(w 0x92)
-VA	ava_set_macrovision	DIFFERENT	52b8/8270 (fn io_connect_method_scalarI_scalarO)	EXTRA:s48	undef	(w (arg 1))
 VA	ava_noop_5d60	SAME-FLOW				
 VA	ava_build_stage_program	DIFFERENT	6d70/b6e8 (fn ava_emit_us_vector_data)	UNRESOLVED:r3	TOP	TOP
 VA	ava_build_stage_program	DIFFERENT	6d70/b6e8 (fn ava_emit_us_vector_data)	VALUE:r4	0x10000	(fnaddr text)

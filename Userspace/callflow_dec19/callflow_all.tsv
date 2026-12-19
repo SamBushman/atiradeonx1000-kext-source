@@ -675,7 +675,7 @@ GLEngine	_glSampleCoverage_Comp	SAME-FLOW
 GLEngine	_glSamplePass_Comp	SAME-FLOW				
 GLEngine	_glSampleCoverage_Exec	SAME-FLOW				
 GLEngine	_glSamplePass_Exec	SAME-FLOW				
-GLEngine	_glSampleCoverage_CompExec	DIFFERENT	85f58/97208 (fn glSampleCoverage_Exec)	VALUE:r4	(res (fn glSampleCoverage_Comp) 242755904 1)	(arg 0)
+GLEngine	_glSampleCoverage_CompExec	DIFFERENT	85f58/97208 (fn glSampleCoverage_Exec)	VALUE:r4	(res (fn glSampleCoverage_Comp) 261609722 1)	(arg 0)
 GLEngine	_glSamplePass_CompExec	DIFFERENT	85f90	(fn glSamplePass_Exec)	stock-only site	
 GLEngine	_glScaled_Comp	SAME-FLOW				
 GLEngine	_glScaled_CompExec	DIFFERENT	86070	(fn glScale_Exec)	stock-only site	
@@ -1063,87 +1063,40 @@ GLEngine	_glVertexBlendARB_ListExec	SAME-FLOW
 GLEngine	_glBindVertexArrayEXT_Comp	SAME-FLOW				
 GLEngine	_glBindVertexArrayEXT_CompExec	SAME-FLOW				
 GLEngine	_glBindVertexArrayEXT_ListExec	SAME-FLOW				
-GLEngine	_glVertexAttrib1sARB_Exec	DIFFERENT	ac1a8/c395c indirect	VALUE:r5	(arg 2)	0
-GLEngine	_glVertexAttrib1sARB_Exec	DIFFERENT	ac1a8/c395c indirect	VALUE:r6	(arg 3)	0
-GLEngine	_glVertexAttrib1sARB_Exec	DIFFERENT	ac1a8/c395c indirect	VALUE:r7	(arg 4)	0
-GLEngine	_glVertexAttrib1sARB_Exec	DIFFERENT	ac1a8/c395c indirect	VALUE:r9	(arg 6)	0x43300000
-GLEngine	_glVertexAttrib1sARB_Exec	DIFFERENT	ac1a8/c395c indirect	VALUE:r10	(arg 7)	(lin 2147483648 (((arg 2) 1)))
-GLEngine	_glVertexAttrib1sARB_Exec	DIFFERENT	ac1a8/c395c indirect	EXTRA:s40	(w 0x43300000)	undef
-GLEngine	_glVertexAttrib1sARB_Exec	DIFFERENT	ac1a8/c395c indirect	EXTRA:s44	(w (op xor (arg 2) 0x80000000))	undef
+GLEngine	_glVertexAttrib1sARB_Exec	SAME-FLOW				
 GLEngine	_glVertexAttrib1sARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib1sARB_CompExec	SAME-FLOW				
 GLEngine	_glVertexAttrib1fARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib1fARB_CompExec	SAME-FLOW				
 GLEngine	_glVertexAttrib1dARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib1dARB_CompExec	SAME-FLOW				
-GLEngine	_glVertexAttrib2sARB_Exec	DIFFERENT	ac5b0/c3ae4 indirect	VALUE:r5	(arg 2)	0
-GLEngine	_glVertexAttrib2sARB_Exec	DIFFERENT	ac5b0/c3ae4 indirect	VALUE:r6	(arg 3)	0
-GLEngine	_glVertexAttrib2sARB_Exec	DIFFERENT	ac5b0/c3ae4 indirect	VALUE:r7	(arg 4)	0
-GLEngine	_glVertexAttrib2sARB_Exec	DIFFERENT	ac5b0/c3ae4 indirect	VALUE:r9	(arg 6)	0x43300000
-GLEngine	_glVertexAttrib2sARB_Exec	DIFFERENT	ac5b0/c3ae4 indirect	VALUE:r10	(arg 7)	(lin 2147483648 (((arg 2) 1)))
-GLEngine	_glVertexAttrib2sARB_Exec	DIFFERENT	ac5b0/c3ae4 indirect	EXTRA:s40	(w 0x43300000)	undef
-GLEngine	_glVertexAttrib2sARB_Exec	DIFFERENT	ac5b0/c3ae4 indirect	EXTRA:s44	(w (op xor (arg 3) 0x80000000))	undef
+GLEngine	_glVertexAttrib2sARB_Exec	SAME-FLOW				
 GLEngine	_glVertexAttrib2sARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib2sARB_CompExec	SAME-FLOW				
-GLEngine	_glVertexAttrib2fARB_Exec	DIFFERENT	ac6ec/c2f7c indirect	VALUE:r5	(arg 2)	0
-GLEngine	_glVertexAttrib2fARB_Exec	DIFFERENT	ac6ec/c2f7c indirect	VALUE:r6	(arg 3)	0
-GLEngine	_glVertexAttrib2fARB_Exec	DIFFERENT	ac6ec/c2f7c indirect	VALUE:r7	(arg 4)	0
-GLEngine	_glVertexAttrib2fARB_Exec	DIFFERENT	ac6ec/c2f7c indirect	VALUE:r9	(arg 6)	(arg 0)
+GLEngine	_glVertexAttrib2fARB_Exec	SAME-FLOW				
 GLEngine	_glVertexAttrib2fARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib2fARB_CompExec	SAME-FLOW				
 GLEngine	_glVertexAttrib2dARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib2dARB_CompExec	SAME-FLOW				
-GLEngine	_glVertexAttrib3sARB_Exec	DIFFERENT	aca30/c3d70 indirect	VALUE:r9	(op xor (arg 4) 0x80000000)	(lin 2147483648 (((arg 4) 1)))
-GLEngine	_glVertexAttrib3sARB_Exec	DIFFERENT	aca30/c3d70 indirect	FPCLASS:r10	(arg 7)	(hi (s (i2f (arg 2))))
-GLEngine	_glVertexAttrib3sARB_Exec	DIFFERENT	aca30/c3d70 indirect	FPCLASS:f4	(ld (lin 36 (((arg 0) 1))) 0 4 fp)	(farg 3)
-GLEngine	_glVertexAttrib3sARB_Exec	DIFFERENT	aca30/c3d70 indirect	EXTRA:s38	undef	(w (lo (s (i2f (arg 2)))))
-GLEngine	_glVertexAttrib3sARB_Exec	DIFFERENT	aca30/c3d70 indirect	EXTRA:s3c	undef	(hi (s (i2f (arg 3))))
-GLEngine	_glVertexAttrib3sARB_Exec	DIFFERENT	aca30/c3d70 indirect	FPCLASS:s40	(w 0x43300000)	(lo (s (i2f (arg 3))))
-GLEngine	_glVertexAttrib3sARB_Exec	DIFFERENT	aca30/c3d70 indirect	FPCLASS:s44	(w (op xor (arg 4) 0x80000000))	(hi (s (i2f (arg 4))))
+GLEngine	_glVertexAttrib3sARB_Exec	SAME-FLOW				
 GLEngine	_glVertexAttrib3sARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib3sARB_CompExec	SAME-FLOW				
-GLEngine	_glVertexAttrib3fARB_Exec	DIFFERENT	acb7c/c31a8 indirect	VALUE:r5	(arg 2)	0
-GLEngine	_glVertexAttrib3fARB_Exec	DIFFERENT	acb7c/c31a8 indirect	VALUE:r6	(arg 3)	0
-GLEngine	_glVertexAttrib3fARB_Exec	DIFFERENT	acb7c/c31a8 indirect	VALUE:r7	(arg 4)	0
-GLEngine	_glVertexAttrib3fARB_Exec	DIFFERENT	acb7c/c31a8 indirect	VALUE:r9	(arg 6)	(arg 0)
+GLEngine	_glVertexAttrib3fARB_Exec	SAME-FLOW				
 GLEngine	_glVertexAttrib3fARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib3fARB_CompExec	SAME-FLOW				
 GLEngine	_glVertexAttrib3dARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib3dARB_CompExec	SAME-FLOW				
-GLEngine	_glVertexAttrib4sARB_Exec	DIFFERENT	acf38/c4064 indirect	VALUE:r9	(op xor (arg 4) 0x80000000)	(lin 2147483648 (((arg 4) 1)))
 GLEngine	_glVertexAttrib4sARB_Exec	DIFFERENT	acf38/c4064 indirect	FPCLASS:r10	(arg 5)	(hi (s (i2f (arg 2))))
-GLEngine	_glVertexAttrib4sARB_Exec	DIFFERENT	acf38/c4064 indirect	EXTRA:s38	undef	(w (lo (s (i2f (arg 2)))))
-GLEngine	_glVertexAttrib4sARB_Exec	DIFFERENT	acf38/c4064 indirect	EXTRA:s3c	undef	(hi (s (i2f (arg 3))))
-GLEngine	_glVertexAttrib4sARB_Exec	DIFFERENT	acf38/c4064 indirect	FPCLASS:s40	(w 0x43300000)	(lo (s (i2f (arg 3))))
-GLEngine	_glVertexAttrib4sARB_Exec	DIFFERENT	acf38/c4064 indirect	FPCLASS:s44	(w (op xor (arg 5) 0x80000000))	(hi (s (i2f (arg 4))))
-GLEngine	_glVertexAttrib4sARB_Exec	DIFFERENT	acf38/c4064 indirect	EXTRA:s4c	undef	(hi (s (i2f (arg 5))))
 GLEngine	_glVertexAttrib4sARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib4sARB_CompExec	SAME-FLOW				
-GLEngine	_glVertexAttrib4fARB_Exec	DIFFERENT	ad090/c33f4 indirect	VALUE:r5	(arg 2)	0
-GLEngine	_glVertexAttrib4fARB_Exec	DIFFERENT	ad090/c33f4 indirect	VALUE:r6	(arg 3)	0
-GLEngine	_glVertexAttrib4fARB_Exec	DIFFERENT	ad090/c33f4 indirect	VALUE:r7	(arg 4)	0
+GLEngine	_glVertexAttrib4fARB_Exec	SAME-FLOW				
 GLEngine	_glVertexAttrib4fARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib4dARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib4NubARB_Exec	DIFFERENT	ad448/c46e0 indirect	FPCLASS:r10	(arg 5)	(hi (s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or (arg 2) 0x4b000000)) (fc 0x1.0000000000000p+23))))))
-GLEngine	_glVertexAttrib4NubARB_Exec	DIFFERENT	ad448/c46e0 indirect	FPCLASS:f1	(s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or (arg 2) 0x4b000000)) (bits2f 0x4b000000)))))	(s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or (arg 2) 0x4b000000)) (fc 0x1.0000000000000p+23)))))
-GLEngine	_glVertexAttrib4NubARB_Exec	DIFFERENT	ad448/c46e0 indirect	FPCLASS:f2	(s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or (arg 3) 0x4b000000)) (bits2f 0x4b000000)))))	(s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or (arg 3) 0x4b000000)) (fc 0x1.0000000000000p+23)))))
-GLEngine	_glVertexAttrib4NubARB_Exec	DIFFERENT	ad448/c46e0 indirect	FPCLASS:f3	(s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or (arg 4) 0x4b000000)) (bits2f 0x4b000000)))))	(s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or (arg 4) 0x4b000000)) (fc 0x1.0000000000000p+23)))))
-GLEngine	_glVertexAttrib4NubARB_Exec	DIFFERENT	ad448/c46e0 indirect	FPCLASS:f4	(s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or (arg 5) 0x4b000000)) (bits2f 0x4b000000)))))	(s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or (arg 5) 0x4b000000)) (fc 0x1.0000000000000p+23)))))
-GLEngine	_glVertexAttrib4NubARB_Exec	DIFFERENT	ad448/c46e0 indirect	EXTRA:s38	undef	(w (lo (s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or (arg 2) 0x4b000000)) (fc 0x1.0000000000000p+23)))))))
-GLEngine	_glVertexAttrib4NubARB_Exec	DIFFERENT	ad448/c46e0 indirect	EXTRA:s3c	undef	(hi (s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or (arg 3) 0x4b000000)) (fc 0x1.0000000000000p+23))))))
-GLEngine	_glVertexAttrib4NubARB_Exec	DIFFERENT	ad448/c46e0 indirect	FPCLASS:s40	(w 0x4b000000)	(lo (s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or (arg 3) 0x4b000000)) (fc 0x1.0000000000000p+23))))))
-GLEngine	_glVertexAttrib4NubARB_Exec	DIFFERENT	ad448/c46e0 indirect	FPCLASS:s44	(f32bits (s (bits2f 0x4b000000)))	(hi (s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or (arg 4) 0x4b000000)) (fc 0x1.0000000000000p+23))))))
-GLEngine	_glVertexAttrib4NubARB_Exec	DIFFERENT	ad448/c46e0 indirect	EXTRA:s4c	undef	(hi (s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or (arg 5) 0x4b000000)) (fc 0x1.0000000000000p+23))))))
-GLEngine	_glVertexAttrib4NubARB_Exec	DIFFERENT	ad448/c46e0 indirect	FPCLASS:s50	(w (op or (arg 5) 0x4b000000))	(lo (s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or (arg 5) 0x4b000000)) (fc 0x1.0000000000000p+23))))))
+GLEngine	_glVertexAttrib4NubARB_Exec	DIFFERENT	ad448/c46e0 indirect	FPCLASS:f11	(bits2f (op or (arg 5) 0x4b000000))	(bits2f (op or (arg 3) 0x4b000000))
 GLEngine	_glVertexAttrib4NubARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib4NubARB_CompExec	SAME-FLOW				
-GLEngine	_glVertexAttrib1svARB_Exec	DIFFERENT	ad604/c426c indirect	VALUE:r5	(arg 2)	0
-GLEngine	_glVertexAttrib1svARB_Exec	DIFFERENT	ad604/c426c indirect	VALUE:r6	(arg 3)	0
-GLEngine	_glVertexAttrib1svARB_Exec	DIFFERENT	ad604/c426c indirect	VALUE:r7	(arg 4)	0
-GLEngine	_glVertexAttrib1svARB_Exec	DIFFERENT	ad604/c426c indirect	VALUE:r9	(arg 6)	0x43300000
-GLEngine	_glVertexAttrib1svARB_Exec	DIFFERENT	ad604/c426c indirect	VALUE:r10	(arg 7)	(lin 2147483648 (((op exts16 (ld (arg 2) 0 2)) 1)))
-GLEngine	_glVertexAttrib1svARB_Exec	DIFFERENT	ad604/c426c indirect	EXTRA:s40	(w 0x43300000)	undef
-GLEngine	_glVertexAttrib1svARB_Exec	DIFFERENT	ad604/c426c indirect	EXTRA:s44	(w (op xor 0x80000000 (op exts16 (ld (arg 2) 0 2))))	undef
+GLEngine	_glVertexAttrib1svARB_Exec	SAME-FLOW				
 GLEngine	_glVertexAttrib1svARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib1svARB_CompExec	SAME-FLOW				
 GLEngine	_glVertexAttrib1svARB_ListExec	SAME-FLOW				
@@ -1152,14 +1105,7 @@ GLEngine	_glVertexAttrib1fvARB_ListExec	SAME-FLOW
 GLEngine	_glVertexAttrib1dvARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib1dvARB_CompExec	SAME-FLOW				
 GLEngine	_glVertexAttrib1dvARB_ListExec	SAME-FLOW				
-GLEngine	_glVertexAttrib2svARB_Exec	DIFFERENT	adaa8/c5c08 indirect	FPCLASS:f3	(ld (lin 32 (((arg 0) 1))) 0 4 fp)	(farg 2)
-GLEngine	_glVertexAttrib2svARB_Exec	DIFFERENT	adaa8/c5c08 indirect	FPCLASS:f4	(ld (lin 36 (((arg 0) 1))) 0 4 fp)	(farg 3)
-GLEngine	_glVertexAttrib2svARB_Exec	DIFFERENT	adaa8/c5c08 indirect	EXTRA:s38	undef	(w (lo (s (i2f (op exts16 (ld (arg 2) 0 2))))))
-GLEngine	_glVertexAttrib2svARB_Exec	DIFFERENT	adaa8/c5c08 indirect	EXTRA:s3c	undef	(hi (s (i2f (op exts16 (ld (lin 2 (((arg 2) 1))) 0 2)))))
-GLEngine	_glVertexAttrib2svARB_Exec	DIFFERENT	adaa8/c5c08 indirect	FPCLASS:s40	(w 0x43300000)	(lo (s (i2f (op exts16 (ld (lin 2 (((arg 2) 1))) 0 2)))))
-GLEngine	_glVertexAttrib2svARB_Exec	DIFFERENT	adaa8/c5c08 indirect	EXTRA:s44	(w (op xor 0x80000000 (op exts16 (ld (lin 2 (((arg 2) 1))) 0 2))))	undef
-GLEngine	_glVertexAttrib2svARB_Exec	DIFFERENT	adaa8/c5c08 indirect	EXTRA:s48	undef	(w 0x43300000)
-GLEngine	_glVertexAttrib2svARB_Exec	DIFFERENT	adaa8/c5c08 indirect	EXTRA:s4c	undef	(w (lin 2147483648 (((op exts16 (ld (lin 2 (((arg 2) 1))) 0 2)) 1))))
+GLEngine	_glVertexAttrib2svARB_Exec	SAME-FLOW				
 GLEngine	_glVertexAttrib2svARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib2svARB_ListExec	SAME-FLOW				
 GLEngine	_glVertexAttrib2fvARB_Comp	SAME-FLOW				
@@ -1168,11 +1114,7 @@ GLEngine	_glVertexAttrib2fvARB_ListExec	SAME-FLOW
 GLEngine	_glVertexAttrib2dvARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib2dvARB_CompExec	SAME-FLOW				
 GLEngine	_glVertexAttrib2dvARB_ListExec	SAME-FLOW				
-GLEngine	_glVertexAttrib3svARB_Exec	DIFFERENT	adfa4/c5e34 indirect	FPCLASS:f4	(ld (lin 36 (((arg 0) 1))) 0 4 fp)	(farg 3)
-GLEngine	_glVertexAttrib3svARB_Exec	DIFFERENT	adfa4/c5e34 indirect	EXTRA:s38	undef	(w (lo (s (i2f (op exts16 (ld (arg 2) 0 2))))))
-GLEngine	_glVertexAttrib3svARB_Exec	DIFFERENT	adfa4/c5e34 indirect	EXTRA:s3c	undef	(hi (s (i2f (op exts16 (ld (lin 2 (((arg 2) 1))) 0 2)))))
-GLEngine	_glVertexAttrib3svARB_Exec	DIFFERENT	adfa4/c5e34 indirect	FPCLASS:s40	(w 0x43300000)	(lo (s (i2f (op exts16 (ld (lin 2 (((arg 2) 1))) 0 2)))))
-GLEngine	_glVertexAttrib3svARB_Exec	DIFFERENT	adfa4/c5e34 indirect	FPCLASS:s44	(w (op xor 0x80000000 (op exts16 (ld (lin 4 (((arg 2) 1))) 0 2))))	(hi (s (i2f (op exts16 (ld (lin 4 (((arg 2) 1))) 0 2)))))
+GLEngine	_glVertexAttrib3svARB_Exec	SAME-FLOW				
 GLEngine	_glVertexAttrib3svARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib3svARB_CompExec	SAME-FLOW				
 GLEngine	_glVertexAttrib3svARB_ListExec	SAME-FLOW				
@@ -1182,27 +1124,15 @@ GLEngine	_glVertexAttrib3fvARB_ListExec	SAME-FLOW
 GLEngine	_glVertexAttrib3dvARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib3dvARB_CompExec	SAME-FLOW				
 GLEngine	_glVertexAttrib3dvARB_ListExec	SAME-FLOW				
-GLEngine	_glVertexAttrib4bvARB_Exec	DIFFERENT	ae524/c60bc indirect	EXTRA:s38	undef	(hi (s (i2f (op extsb (ld (arg 2) 0 1)))))
-GLEngine	_glVertexAttrib4bvARB_Exec	DIFFERENT	ae524/c60bc indirect	FPCLASS:s40	(w 0x43300000)	(hi (s (i2f (op extsb (ld (lin 1 (((arg 2) 1))) 0 1)))))
-GLEngine	_glVertexAttrib4bvARB_Exec	DIFFERENT	ae524/c60bc indirect	FPCLASS:s44	(w (op xor 0x80000000 (op extsb (ld (lin 3 (((arg 2) 1))) 0 1))))	(lo (s (i2f (op extsb (ld (lin 1 (((arg 2) 1))) 0 1)))))
-GLEngine	_glVertexAttrib4bvARB_Exec	DIFFERENT	ae524/c60bc indirect	EXTRA:s48	undef	(hi (s (i2f (op extsb (ld (lin 2 (((arg 2) 1))) 0 1)))))
-GLEngine	_glVertexAttrib4bvARB_Exec	DIFFERENT	ae524/c60bc indirect	EXTRA:s50	undef	(hi (s (i2f (op extsb (ld (lin 3 (((arg 2) 1))) 0 1)))))
+GLEngine	_glVertexAttrib4bvARB_Exec	SAME-FLOW				
 GLEngine	_glVertexAttrib4bvARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib4bvARB_CompExec	SAME-FLOW				
 GLEngine	_glVertexAttrib4bvARB_ListExec	SAME-FLOW				
-GLEngine	_glVertexAttrib4svARB_Exec	DIFFERENT	ae78c/c6378 indirect	EXTRA:s38	undef	(w (lo (s (i2f (op exts16 (ld (arg 2) 0 2))))))
-GLEngine	_glVertexAttrib4svARB_Exec	DIFFERENT	ae78c/c6378 indirect	EXTRA:s3c	undef	(hi (s (i2f (op exts16 (ld (lin 2 (((arg 2) 1))) 0 2)))))
-GLEngine	_glVertexAttrib4svARB_Exec	DIFFERENT	ae78c/c6378 indirect	FPCLASS:s40	(w 0x43300000)	(lo (s (i2f (op exts16 (ld (lin 2 (((arg 2) 1))) 0 2)))))
-GLEngine	_glVertexAttrib4svARB_Exec	DIFFERENT	ae78c/c6378 indirect	FPCLASS:s44	(w (op xor 0x80000000 (op exts16 (ld (lin 6 (((arg 2) 1))) 0 2))))	(hi (s (i2f (op exts16 (ld (lin 4 (((arg 2) 1))) 0 2)))))
-GLEngine	_glVertexAttrib4svARB_Exec	DIFFERENT	ae78c/c6378 indirect	EXTRA:s4c	undef	(hi (s (i2f (op exts16 (ld (lin 6 (((arg 2) 1))) 0 2)))))
+GLEngine	_glVertexAttrib4svARB_Exec	SAME-FLOW				
 GLEngine	_glVertexAttrib4svARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib4svARB_CompExec	SAME-FLOW				
 GLEngine	_glVertexAttrib4svARB_ListExec	SAME-FLOW				
-GLEngine	_glVertexAttrib4ivARB_Exec	DIFFERENT	ae9f4/c6618 indirect	EXTRA:s38	undef	(w (lo (s (i2f (ld (arg 2) 0 4)))))
-GLEngine	_glVertexAttrib4ivARB_Exec	DIFFERENT	ae9f4/c6618 indirect	EXTRA:s3c	undef	(hi (s (i2f (ld (lin 4 (((arg 2) 1))) 0 4))))
-GLEngine	_glVertexAttrib4ivARB_Exec	DIFFERENT	ae9f4/c6618 indirect	FPCLASS:s40	(w 0x43300000)	(lo (s (i2f (ld (lin 4 (((arg 2) 1))) 0 4))))
-GLEngine	_glVertexAttrib4ivARB_Exec	DIFFERENT	ae9f4/c6618 indirect	FPCLASS:s44	(w (op xor 0x80000000 (ld (lin 12 (((arg 2) 1))) 0 4)))	(hi (s (i2f (ld (lin 8 (((arg 2) 1))) 0 4))))
-GLEngine	_glVertexAttrib4ivARB_Exec	DIFFERENT	ae9f4/c6618 indirect	EXTRA:s4c	undef	(hi (s (i2f (ld (lin 12 (((arg 2) 1))) 0 4))))
+GLEngine	_glVertexAttrib4ivARB_Exec	SAME-FLOW				
 GLEngine	_glVertexAttrib4ivARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib4ivARB_CompExec	SAME-FLOW				
 GLEngine	_glVertexAttrib4ivARB_ListExec	SAME-FLOW				
@@ -1212,11 +1142,7 @@ GLEngine	_glVertexAttrib4ubvARB_ListExec	SAME-FLOW
 GLEngine	_glVertexAttrib4usvARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib4usvARB_CompExec	SAME-FLOW				
 GLEngine	_glVertexAttrib4usvARB_ListExec	SAME-FLOW				
-GLEngine	_glVertexAttrib4uivARB_Exec	DIFFERENT	af104/c68bc indirect	EXTRA:s38	undef	(w (lo (s (op fsub (dblw 0x43300000 (ld (arg 2) 0 4)) (fc 0x1.0000000000000p+52)))))
-GLEngine	_glVertexAttrib4uivARB_Exec	DIFFERENT	af104/c68bc indirect	EXTRA:s3c	undef	(hi (s (op fsub (dblw 0x43300000 (ld (lin 4 (((arg 2) 1))) 0 4)) (fc 0x1.0000000000000p+52))))
-GLEngine	_glVertexAttrib4uivARB_Exec	DIFFERENT	af104/c68bc indirect	FPCLASS:s40	(w 0x43300000)	(lo (s (op fsub (dblw 0x43300000 (ld (lin 4 (((arg 2) 1))) 0 4)) (fc 0x1.0000000000000p+52))))
-GLEngine	_glVertexAttrib4uivARB_Exec	DIFFERENT	af104/c68bc indirect	FPCLASS:s44	(w (ld (lin 12 (((arg 2) 1))) 0 4))	(hi (s (op fsub (dblw 0x43300000 (ld (lin 8 (((arg 2) 1))) 0 4)) (fc 0x1.0000000000000p+52))))
-GLEngine	_glVertexAttrib4uivARB_Exec	DIFFERENT	af104/c68bc indirect	EXTRA:s4c	undef	(hi (s (op fsub (dblw 0x43300000 (ld (lin 12 (((arg 2) 1))) 0 4)) (fc 0x1.0000000000000p+52))))
+GLEngine	_glVertexAttrib4uivARB_Exec	SAME-FLOW				
 GLEngine	_glVertexAttrib4uivARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib4uivARB_ListExec	SAME-FLOW				
 GLEngine	_glVertexAttrib4fvARB_Comp	SAME-FLOW				
@@ -1228,22 +1154,14 @@ GLEngine	_glVertexAttrib4NbvARB_Exec	DIFFERENT	af6ec/c8568 indirect	FPCLASS:f1	(
 GLEngine	_glVertexAttrib4NbvARB_Exec	DIFFERENT	af6ec/c8568 indirect	FPCLASS:f2	(s (op fmadd (s (i2f (op extsb (ld (lin 1 (((arg 2) 1))) 0 1)))) (fc 0x1.0101020000000p-7) (fc 0x1.0101000000000p-8)))	(s (op fmadd (fc 0x1.0101020000000p-7) (s (i2f (op extsb (ld (lin 1 (((arg 2) 1))) 0 1)))) (fc 0x1.0101000000000p-8)))
 GLEngine	_glVertexAttrib4NbvARB_Exec	DIFFERENT	af6ec/c8568 indirect	FPCLASS:f3	(s (op fmadd (s (i2f (op extsb (ld (lin 2 (((arg 2) 1))) 0 1)))) (fc 0x1.0101020000000p-7) (fc 0x1.0101000000000p-8)))	(s (op fmadd (fc 0x1.0101020000000p-7) (s (i2f (op extsb (ld (lin 2 (((arg 2) 1))) 0 1)))) (fc 0x1.0101000000000p-8)))
 GLEngine	_glVertexAttrib4NbvARB_Exec	DIFFERENT	af6ec/c8568 indirect	FPCLASS:f4	(s (op fmadd (s (i2f (op extsb (ld (lin 3 (((arg 2) 1))) 0 1)))) (fc 0x1.0101020000000p-7) (fc 0x1.0101000000000p-8)))	(s (op fmadd (fc 0x1.0101020000000p-7) (s (i2f (op extsb (ld (lin 3 (((arg 2) 1))) 0 1)))) (fc 0x1.0101000000000p-8)))
-GLEngine	_glVertexAttrib4NbvARB_Exec	DIFFERENT	af6ec/c8568 indirect	EXTRA:s38	undef	(hi (s (op fmadd (fc 0x1.0101020000000p-7) (s (i2f (op extsb (ld (arg 2) 0 1)))) (fc 0x1.0101000000000p-8))))
-GLEngine	_glVertexAttrib4NbvARB_Exec	DIFFERENT	af6ec/c8568 indirect	FPCLASS:s40	(w 0x43300000)	(hi (s (op fmadd (fc 0x1.0101020000000p-7) (s (i2f (op extsb (ld (lin 1 (((arg 2) 1))) 0 1)))) (fc 0x1.0101000000000p-8))))
-GLEngine	_glVertexAttrib4NbvARB_Exec	DIFFERENT	af6ec/c8568 indirect	FPCLASS:s44	(w (op xor 0x80000000 (op extsb (ld (lin 3 (((arg 2) 1))) 0 1))))	(lo (s (op fmadd (fc 0x1.0101020000000p-7) (s (i2f (op extsb (ld (lin 1 (((arg 2) 1))) 0 1)))) (fc 0x1.0101000000000p-8))))
-GLEngine	_glVertexAttrib4NbvARB_Exec	DIFFERENT	af6ec/c8568 indirect	EXTRA:s48	undef	(hi (s (op fmadd (fc 0x1.0101020000000p-7) (s (i2f (op extsb (ld (lin 2 (((arg 2) 1))) 0 1)))) (fc 0x1.0101000000000p-8))))
-GLEngine	_glVertexAttrib4NbvARB_Exec	DIFFERENT	af6ec/c8568 indirect	EXTRA:s50	undef	(hi (s (op fmadd (fc 0x1.0101020000000p-7) (s (i2f (op extsb (ld (lin 3 (((arg 2) 1))) 0 1)))) (fc 0x1.0101000000000p-8))))
+GLEngine	_glVertexAttrib4NbvARB_Exec	DIFFERENT	af6ec/c8568 indirect	FPCLASS:f13	(fc 0x1.0101020000000p-7)	(fc 0x1.0000080000000p+52)
 GLEngine	_glVertexAttrib4NbvARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib4NbvARB_ListExec	SAME-FLOW				
 GLEngine	_glVertexAttrib4NsvARB_Exec	DIFFERENT	af994/c8874 indirect	FPCLASS:f1	(s (op fmadd (s (i2f (op exts16 (ld (arg 2) 0 2)))) (fc 0x1.0001000000000p-15) (fc 0x1.0001000000000p-16)))	(s (op fmadd (fc 0x1.0001000000000p-15) (s (i2f (op exts16 (ld (arg 2) 0 2)))) (fc 0x1.0001000000000p-16)))
 GLEngine	_glVertexAttrib4NsvARB_Exec	DIFFERENT	af994/c8874 indirect	FPCLASS:f2	(s (op fmadd (s (i2f (op exts16 (ld (lin 2 (((arg 2) 1))) 0 2)))) (fc 0x1.0001000000000p-15) (fc 0x1.0001000000000p-16)))	(s (op fmadd (fc 0x1.0001000000000p-15) (s (i2f (op exts16 (ld (lin 2 (((arg 2) 1))) 0 2)))) (fc 0x1.0001000000000p-16)))
 GLEngine	_glVertexAttrib4NsvARB_Exec	DIFFERENT	af994/c8874 indirect	FPCLASS:f3	(s (op fmadd (s (i2f (op exts16 (ld (lin 4 (((arg 2) 1))) 0 2)))) (fc 0x1.0001000000000p-15) (fc 0x1.0001000000000p-16)))	(s (op fmadd (fc 0x1.0001000000000p-15) (s (i2f (op exts16 (ld (lin 4 (((arg 2) 1))) 0 2)))) (fc 0x1.0001000000000p-16)))
 GLEngine	_glVertexAttrib4NsvARB_Exec	DIFFERENT	af994/c8874 indirect	FPCLASS:f4	(s (op fmadd (s (i2f (op exts16 (ld (lin 6 (((arg 2) 1))) 0 2)))) (fc 0x1.0001000000000p-15) (fc 0x1.0001000000000p-16)))	(s (op fmadd (fc 0x1.0001000000000p-15) (s (i2f (op exts16 (ld (lin 6 (((arg 2) 1))) 0 2)))) (fc 0x1.0001000000000p-16)))
-GLEngine	_glVertexAttrib4NsvARB_Exec	DIFFERENT	af994/c8874 indirect	EXTRA:s38	undef	(w (lo (s (op fmadd (fc 0x1.0001000000000p-15) (s (i2f (op exts16 (ld (arg 2) 0 2)))) (fc 0x1.0001000000000p-16)))))
-GLEngine	_glVertexAttrib4NsvARB_Exec	DIFFERENT	af994/c8874 indirect	EXTRA:s3c	undef	(hi (s (op fmadd (fc 0x1.0001000000000p-15) (s (i2f (op exts16 (ld (lin 2 (((arg 2) 1))) 0 2)))) (fc 0x1.0001000000000p-16))))
-GLEngine	_glVertexAttrib4NsvARB_Exec	DIFFERENT	af994/c8874 indirect	FPCLASS:s40	(w 0x43300000)	(lo (s (op fmadd (fc 0x1.0001000000000p-15) (s (i2f (op exts16 (ld (lin 2 (((arg 2) 1))) 0 2)))) (fc 0x1.0001000000000p-16))))
-GLEngine	_glVertexAttrib4NsvARB_Exec	DIFFERENT	af994/c8874 indirect	FPCLASS:s44	(w (op xor 0x80000000 (op exts16 (ld (lin 6 (((arg 2) 1))) 0 2))))	(hi (s (op fmadd (fc 0x1.0001000000000p-15) (s (i2f (op exts16 (ld (lin 4 (((arg 2) 1))) 0 2)))) (fc 0x1.0001000000000p-16))))
-GLEngine	_glVertexAttrib4NsvARB_Exec	DIFFERENT	af994/c8874 indirect	EXTRA:s4c	undef	(hi (s (op fmadd (fc 0x1.0001000000000p-15) (s (i2f (op exts16 (ld (lin 6 (((arg 2) 1))) 0 2)))) (fc 0x1.0001000000000p-16))))
+GLEngine	_glVertexAttrib4NsvARB_Exec	DIFFERENT	af994/c8874 indirect	FPCLASS:f13	(fc 0x1.0001000000000p-15)	(fc 0x1.0000080000000p+52)
 GLEngine	_glVertexAttrib4NsvARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib4NsvARB_CompExec	SAME-FLOW				
 GLEngine	_glVertexAttrib4NsvARB_ListExec	SAME-FLOW				
@@ -1251,43 +1169,19 @@ GLEngine	_glVertexAttrib4NivARB_Exec	DIFFERENT	afc3c/c8b68 indirect	FPCLASS:f1	(
 GLEngine	_glVertexAttrib4NivARB_Exec	DIFFERENT	afc3c/c8b68 indirect	FPCLASS:f2	(s (op fmadd (s (i2f (ld (lin 4 (((arg 2) 1))) 0 4))) (fc 0x1.0000000000000p-31) (fc 0x1.0000000000000p-32)))	(s (op fmadd (fc 0x1.0000000000000p-31) (s (i2f (ld (lin 4 (((arg 2) 1))) 0 4))) (fc 0x1.0000000000000p-32)))
 GLEngine	_glVertexAttrib4NivARB_Exec	DIFFERENT	afc3c/c8b68 indirect	FPCLASS:f3	(s (op fmadd (s (i2f (ld (lin 8 (((arg 2) 1))) 0 4))) (fc 0x1.0000000000000p-31) (fc 0x1.0000000000000p-32)))	(s (op fmadd (fc 0x1.0000000000000p-31) (s (i2f (ld (lin 8 (((arg 2) 1))) 0 4))) (fc 0x1.0000000000000p-32)))
 GLEngine	_glVertexAttrib4NivARB_Exec	DIFFERENT	afc3c/c8b68 indirect	FPCLASS:f4	(s (op fmadd (s (i2f (ld (lin 12 (((arg 2) 1))) 0 4))) (fc 0x1.0000000000000p-31) (fc 0x1.0000000000000p-32)))	(s (op fmadd (fc 0x1.0000000000000p-31) (s (i2f (ld (lin 12 (((arg 2) 1))) 0 4))) (fc 0x1.0000000000000p-32)))
-GLEngine	_glVertexAttrib4NivARB_Exec	DIFFERENT	afc3c/c8b68 indirect	EXTRA:s38	undef	(w (lo (s (op fmadd (fc 0x1.0000000000000p-31) (s (i2f (ld (arg 2) 0 4))) (fc 0x1.0000000000000p-32)))))
-GLEngine	_glVertexAttrib4NivARB_Exec	DIFFERENT	afc3c/c8b68 indirect	EXTRA:s3c	undef	(hi (s (op fmadd (fc 0x1.0000000000000p-31) (s (i2f (ld (lin 4 (((arg 2) 1))) 0 4))) (fc 0x1.0000000000000p-32))))
-GLEngine	_glVertexAttrib4NivARB_Exec	DIFFERENT	afc3c/c8b68 indirect	FPCLASS:s40	(w 0x43300000)	(lo (s (op fmadd (fc 0x1.0000000000000p-31) (s (i2f (ld (lin 4 (((arg 2) 1))) 0 4))) (fc 0x1.0000000000000p-32))))
-GLEngine	_glVertexAttrib4NivARB_Exec	DIFFERENT	afc3c/c8b68 indirect	FPCLASS:s44	(w (op xor 0x80000000 (ld (lin 12 (((arg 2) 1))) 0 4)))	(hi (s (op fmadd (fc 0x1.0000000000000p-31) (s (i2f (ld (lin 8 (((arg 2) 1))) 0 4))) (fc 0x1.0000000000000p-32))))
-GLEngine	_glVertexAttrib4NivARB_Exec	DIFFERENT	afc3c/c8b68 indirect	EXTRA:s4c	undef	(hi (s (op fmadd (fc 0x1.0000000000000p-31) (s (i2f (ld (lin 12 (((arg 2) 1))) 0 4))) (fc 0x1.0000000000000p-32))))
+GLEngine	_glVertexAttrib4NivARB_Exec	DIFFERENT	afc3c/c8b68 indirect	FPCLASS:f13	(fc 0x1.0000000000000p-31)	(fc 0x1.0000080000000p+52)
 GLEngine	_glVertexAttrib4NivARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib4NivARB_CompExec	SAME-FLOW				
 GLEngine	_glVertexAttrib4NivARB_ListExec	SAME-FLOW				
-GLEngine	_glVertexAttrib4NubvARB_Exec	DIFFERENT	afed0/c9a20 indirect	FPCLASS:f1	(s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or 0x4b000000 (ld (arg 2) 0 1))) (bits2f 0x4b000000)))))	(s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or 0x4b000000 (ld (arg 2) 0 1))) (fc 0x1.0000000000000p+23)))))
-GLEngine	_glVertexAttrib4NubvARB_Exec	DIFFERENT	afed0/c9a20 indirect	FPCLASS:f2	(s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or 0x4b000000 (ld (lin 1 (((arg 2) 1))) 0 1))) (bits2f 0x4b000000)))))	(s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or 0x4b000000 (ld (lin 1 (((arg 2) 1))) 0 1))) (fc 0x1.0000000000000p+23)))))
-GLEngine	_glVertexAttrib4NubvARB_Exec	DIFFERENT	afed0/c9a20 indirect	FPCLASS:f3	(s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or 0x4b000000 (ld (lin 2 (((arg 2) 1))) 0 1))) (bits2f 0x4b000000)))))	(s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or 0x4b000000 (ld (lin 2 (((arg 2) 1))) 0 1))) (fc 0x1.0000000000000p+23)))))
-GLEngine	_glVertexAttrib4NubvARB_Exec	DIFFERENT	afed0/c9a20 indirect	FPCLASS:f4	(s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or 0x4b000000 (ld (lin 3 (((arg 2) 1))) 0 1))) (bits2f 0x4b000000)))))	(s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or 0x4b000000 (ld (lin 3 (((arg 2) 1))) 0 1))) (fc 0x1.0000000000000p+23)))))
-GLEngine	_glVertexAttrib4NubvARB_Exec	DIFFERENT	afed0/c9a20 indirect	EXTRA:s38	undef	(hi (s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or 0x4b000000 (ld (arg 2) 0 1))) (fc 0x1.0000000000000p+23))))))
-GLEngine	_glVertexAttrib4NubvARB_Exec	DIFFERENT	afed0/c9a20 indirect	FPCLASS:s40	(w 0x4b000000)	(hi (s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or 0x4b000000 (ld (lin 1 (((arg 2) 1))) 0 1))) (fc 0x1.0000000000000p+23))))))
-GLEngine	_glVertexAttrib4NubvARB_Exec	DIFFERENT	afed0/c9a20 indirect	FPCLASS:s44	(f32bits (s (bits2f 0x4b000000)))	(lo (s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or 0x4b000000 (ld (lin 1 (((arg 2) 1))) 0 1))) (fc 0x1.0000000000000p+23))))))
-GLEngine	_glVertexAttrib4NubvARB_Exec	DIFFERENT	afed0/c9a20 indirect	EXTRA:s48	undef	(hi (s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or 0x4b000000 (ld (lin 2 (((arg 2) 1))) 0 1))) (fc 0x1.0000000000000p+23))))))
-GLEngine	_glVertexAttrib4NubvARB_Exec	DIFFERENT	afed0/c9a20 indirect	FPCLASS:s50	(w (op or 0x4b000000 (ld (lin 3 (((arg 2) 1))) 0 1)))	(hi (s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or 0x4b000000 (ld (lin 3 (((arg 2) 1))) 0 1))) (fc 0x1.0000000000000p+23))))))
+GLEngine	_glVertexAttrib4NubvARB_Exec	DIFFERENT	afed0/c9a20 indirect	FPCLASS:f11	(bits2f (op or 0x4b000000 (ld (lin 3 (((arg 2) 1))) 0 1)))	(bits2f (op or 0x4b000000 (ld (lin 1 (((arg 2) 1))) 0 1)))
 GLEngine	_glVertexAttrib4NubvARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib4NubvARB_CompExec	SAME-FLOW				
 GLEngine	_glVertexAttrib4NubvARB_ListExec	SAME-FLOW				
-GLEngine	_glVertexAttrib4NusvARB_Exec	DIFFERENT	b0164/c9c70 indirect	FPCLASS:f1	(s (op fmul (fc 0x1.0001000000000p-16) (s (op fsub (bits2f (op or 0x4b000000 (ld (arg 2) 0 2))) (bits2f 0x4b000000)))))	(s (op fmul (fc 0x1.0001000000000p-16) (s (op fsub (bits2f (op or 0x4b000000 (ld (arg 2) 0 2))) (fc 0x1.0000000000000p+23)))))
-GLEngine	_glVertexAttrib4NusvARB_Exec	DIFFERENT	b0164/c9c70 indirect	FPCLASS:f2	(s (op fmul (fc 0x1.0001000000000p-16) (s (op fsub (bits2f (op or 0x4b000000 (ld (lin 2 (((arg 2) 1))) 0 2))) (bits2f 0x4b000000)))))	(s (op fmul (fc 0x1.0001000000000p-16) (s (op fsub (bits2f (op or 0x4b000000 (ld (lin 2 (((arg 2) 1))) 0 2))) (fc 0x1.0000000000000p+23)))))
-GLEngine	_glVertexAttrib4NusvARB_Exec	DIFFERENT	b0164/c9c70 indirect	FPCLASS:f3	(s (op fmul (fc 0x1.0001000000000p-16) (s (op fsub (bits2f (op or 0x4b000000 (ld (lin 4 (((arg 2) 1))) 0 2))) (bits2f 0x4b000000)))))	(s (op fmul (fc 0x1.0001000000000p-16) (s (op fsub (bits2f (op or 0x4b000000 (ld (lin 4 (((arg 2) 1))) 0 2))) (fc 0x1.0000000000000p+23)))))
-GLEngine	_glVertexAttrib4NusvARB_Exec	DIFFERENT	b0164/c9c70 indirect	FPCLASS:f4	(s (op fmul (fc 0x1.0001000000000p-16) (s (op fsub (bits2f (op or 0x4b000000 (ld (lin 6 (((arg 2) 1))) 0 2))) (bits2f 0x4b000000)))))	(s (op fmul (fc 0x1.0001000000000p-16) (s (op fsub (bits2f (op or 0x4b000000 (ld (lin 6 (((arg 2) 1))) 0 2))) (fc 0x1.0000000000000p+23)))))
-GLEngine	_glVertexAttrib4NusvARB_Exec	DIFFERENT	b0164/c9c70 indirect	EXTRA:s38	undef	(hi (s (op fmul (fc 0x1.0001000000000p-16) (s (op fsub (bits2f (op or 0x4b000000 (ld (arg 2) 0 2))) (fc 0x1.0000000000000p+23))))))
-GLEngine	_glVertexAttrib4NusvARB_Exec	DIFFERENT	b0164/c9c70 indirect	FPCLASS:s40	(w 0x4b000000)	(hi (s (op fmul (fc 0x1.0001000000000p-16) (s (op fsub (bits2f (op or 0x4b000000 (ld (lin 2 (((arg 2) 1))) 0 2))) (fc 0x1.0000000000000p+23))))))
-GLEngine	_glVertexAttrib4NusvARB_Exec	DIFFERENT	b0164/c9c70 indirect	FPCLASS:s44	(f32bits (s (bits2f 0x4b000000)))	(lo (s (op fmul (fc 0x1.0001000000000p-16) (s (op fsub (bits2f (op or 0x4b000000 (ld (lin 2 (((arg 2) 1))) 0 2))) (fc 0x1.0000000000000p+23))))))
-GLEngine	_glVertexAttrib4NusvARB_Exec	DIFFERENT	b0164/c9c70 indirect	EXTRA:s48	undef	(hi (s (op fmul (fc 0x1.0001000000000p-16) (s (op fsub (bits2f (op or 0x4b000000 (ld (lin 4 (((arg 2) 1))) 0 2))) (fc 0x1.0000000000000p+23))))))
-GLEngine	_glVertexAttrib4NusvARB_Exec	DIFFERENT	b0164/c9c70 indirect	FPCLASS:s50	(w (op or 0x4b000000 (ld (lin 6 (((arg 2) 1))) 0 2)))	(hi (s (op fmul (fc 0x1.0001000000000p-16) (s (op fsub (bits2f (op or 0x4b000000 (ld (lin 6 (((arg 2) 1))) 0 2))) (fc 0x1.0000000000000p+23))))))
+GLEngine	_glVertexAttrib4NusvARB_Exec	DIFFERENT	b0164/c9c70 indirect	FPCLASS:f11	(bits2f (op or 0x4b000000 (ld (lin 6 (((arg 2) 1))) 0 2)))	(bits2f (op or 0x4b000000 (ld (lin 2 (((arg 2) 1))) 0 2)))
 GLEngine	_glVertexAttrib4NusvARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib4NusvARB_CompExec	SAME-FLOW				
 GLEngine	_glVertexAttrib4NusvARB_ListExec	SAME-FLOW				
-GLEngine	_glVertexAttrib4NuivARB_Exec	DIFFERENT	b03dc/c8e1c indirect	EXTRA:s38	undef	(w (lo (s (op fmul (fc 0x1.0000000000000p-32) (s (op fsub (dblw 0x43300000 (ld (arg 2) 0 4)) (fc 0x1.0000000000000p+52)))))))
-GLEngine	_glVertexAttrib4NuivARB_Exec	DIFFERENT	b03dc/c8e1c indirect	EXTRA:s3c	undef	(hi (s (op fmul (fc 0x1.0000000000000p-32) (s (op fsub (dblw 0x43300000 (ld (lin 4 (((arg 2) 1))) 0 4)) (fc 0x1.0000000000000p+52))))))
-GLEngine	_glVertexAttrib4NuivARB_Exec	DIFFERENT	b03dc/c8e1c indirect	FPCLASS:s40	(w 0x43300000)	(lo (s (op fmul (fc 0x1.0000000000000p-32) (s (op fsub (dblw 0x43300000 (ld (lin 4 (((arg 2) 1))) 0 4)) (fc 0x1.0000000000000p+52))))))
-GLEngine	_glVertexAttrib4NuivARB_Exec	DIFFERENT	b03dc/c8e1c indirect	FPCLASS:s44	(w (ld (lin 12 (((arg 2) 1))) 0 4))	(hi (s (op fmul (fc 0x1.0000000000000p-32) (s (op fsub (dblw 0x43300000 (ld (lin 8 (((arg 2) 1))) 0 4)) (fc 0x1.0000000000000p+52))))))
-GLEngine	_glVertexAttrib4NuivARB_Exec	DIFFERENT	b03dc/c8e1c indirect	EXTRA:s4c	undef	(hi (s (op fmul (fc 0x1.0000000000000p-32) (s (op fsub (dblw 0x43300000 (ld (lin 12 (((arg 2) 1))) 0 4)) (fc 0x1.0000000000000p+52))))))
+GLEngine	_glVertexAttrib4NuivARB_Exec	SAME-FLOW				
 GLEngine	_glVertexAttrib4NuivARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib4NuivARB_CompExec	SAME-FLOW				
 GLEngine	_glVertexAttrib4NuivARB_ListExec	SAME-FLOW				
@@ -1470,8 +1364,6 @@ GLEngine	_gleImagingPackData	DIFFERENT-EXTRA	d2980/edf24 (fn glgProcessPixels)	E
 GLEngine	_gleImagingPackData	DIFFERENT-EXTRA	d2980/edf24 (fn glgProcessPixels)	EXTRA:r7	undef	(arg 2)
 GLEngine	_gleImagingPackData	DIFFERENT-EXTRA	d2980/edf24 (fn glgProcessPixels)	EXTRA:r8	undef	(lin 12720 (((arg 0) 1)))
 GLEngine	_gleImagingPackData	DIFFERENT-EXTRA	d2980/edf24 (fn glgProcessPixels)	EXTRA:r10	undef	(sp -148)
-GLEngine	_gleImagingPackData	DIFFERENT-EXTRA	d2980/edf24 (fn glgProcessPixels)	EXTRA:s4c	undef	(w (op mullw (arg 1) (res (fn glePixelBytes) 225023333 0)))
-GLEngine	_gleImagingPackData	DIFFERENT-EXTRA	d2980/edf24 (fn glgProcessPixels)	EXTRA:s54	(w (op mullw (arg 1) (res (fn glePixelBytes) 225023333 0)))	undef
 GLEngine	_gleConvolutionFilter1D	SAME-FLOW				
 GLEngine	_gleConvolutionFilter2D	SAME-FLOW				
 GLEngine	_gleSeparableFilter2D	SAME-FLOW				
@@ -1688,11 +1580,30 @@ GLEngine	_gleSelectTriangles	UNRESOLVED	f3e2c/1163dc (fn gleSelectHitRecord)	UNR
 GLEngine	_gleSelectQuadStrip	UNRESOLVED	f3ffc/11661c (fn gleSelectHitRecord)	UNRESOLVED:f1	(ld TOP 0 4 fp)	(ld TOP 0 4 fp)
 GLEngine	_gleCheckCompressedTexSubImageRange	SAME-FLOW				
 GLEngine	_gleVtxTextureCoordGenReflectST	UNRESOLVED	f6610/118828 indirect	UNRESOLVED:r4	TOP	TOP
+GLEngine	_gleVtxTextureCoordGenReflectST	UNRESOLVED	f6610/118828 indirect	UNRESOLVED:f8	TOP	TOP
+GLEngine	_gleVtxTextureCoordGenReflectST	UNRESOLVED	f6610/118828 indirect	UNRESOLVED:f9	TOP	TOP
+GLEngine	_gleVtxTextureCoordGenReflectST	UNRESOLVED	f6610/118828 indirect	UNRESOLVED:f10	TOP	TOP
+GLEngine	_gleVtxTextureCoordGenReflectST	UNRESOLVED	f6610/118828 indirect	UNRESOLVED:f11	TOP	TOP
+GLEngine	_gleVtxTextureCoordGenReflectST	UNRESOLVED	f6610/118828 indirect	UNRESOLVED:f12	TOP	TOP
+GLEngine	_gleVtxTextureCoordGenReflectST	UNRESOLVED	f6610/118828 indirect	UNRESOLVED:f13	TOP	TOP
 GLEngine	_gleVtxTextureCoordGenReflectSTR	UNRESOLVED	f66b8/1188f8 indirect	UNRESOLVED:r4	TOP	TOP
+GLEngine	_gleVtxTextureCoordGenReflectSTR	UNRESOLVED	f66b8/1188f8 indirect	UNRESOLVED:f9	TOP	TOP
+GLEngine	_gleVtxTextureCoordGenReflectSTR	UNRESOLVED	f66b8/1188f8 indirect	UNRESOLVED:f10	TOP	TOP
+GLEngine	_gleVtxTextureCoordGenReflectSTR	UNRESOLVED	f66b8/1188f8 indirect	UNRESOLVED:f11	TOP	TOP
+GLEngine	_gleVtxTextureCoordGenReflectSTR	UNRESOLVED	f66b8/1188f8 indirect	UNRESOLVED:f12	TOP	TOP
+GLEngine	_gleVtxTextureCoordGenReflectSTR	UNRESOLVED	f66b8/1188f8 indirect	UNRESOLVED:f13	TOP	TOP
 GLEngine	_gleVtxTextureCoordGenNormalST	SAME-FLOW				
 GLEngine	_gleVtxTextureCoordGenNormalSTR	SAME-FLOW				
 GLEngine	_gleMultiVtxTextureCoordGenReflectST	UNRESOLVED	f7234/118ef8 indirect	UNRESOLVED:r4	TOP	TOP
+GLEngine	_gleMultiVtxTextureCoordGenReflectST	UNRESOLVED	f7234/118ef8 indirect	UNRESOLVED:f10	TOP	TOP
+GLEngine	_gleMultiVtxTextureCoordGenReflectST	UNRESOLVED	f7234/118ef8 indirect	UNRESOLVED:f11	TOP	TOP
+GLEngine	_gleMultiVtxTextureCoordGenReflectST	UNRESOLVED	f7234/118ef8 indirect	UNRESOLVED:f12	TOP	TOP
+GLEngine	_gleMultiVtxTextureCoordGenReflectST	UNRESOLVED	f7234/118ef8 indirect	UNRESOLVED:f13	TOP	TOP
 GLEngine	_gleMultiVtxTextureCoordGenReflectSTR	UNRESOLVED	f72ec/118fc8 indirect	UNRESOLVED:r4	TOP	TOP
+GLEngine	_gleMultiVtxTextureCoordGenReflectSTR	UNRESOLVED	f72ec/118fc8 indirect	UNRESOLVED:f10	TOP	TOP
+GLEngine	_gleMultiVtxTextureCoordGenReflectSTR	UNRESOLVED	f72ec/118fc8 indirect	UNRESOLVED:f11	TOP	TOP
+GLEngine	_gleMultiVtxTextureCoordGenReflectSTR	UNRESOLVED	f72ec/118fc8 indirect	UNRESOLVED:f12	TOP	TOP
+GLEngine	_gleMultiVtxTextureCoordGenReflectSTR	UNRESOLVED	f72ec/118fc8 indirect	UNRESOLVED:f13	TOP	TOP
 GLEngine	_gleMultiVtxTextureCoordGenNormalST	SAME-FLOW				
 GLEngine	_gleMultiVtxTextureCoordGenNormalSTR	SAME-FLOW				
 GLEngine	_gleNoopFilter1	SAME-FLOW				
@@ -2081,19 +1992,19 @@ GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcbb4/eb714 (fn ildisPrintTexel
 GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcbb4/eb714 (fn ildisPrintTexelOffsets)	EXTRA:r8	undef	(arg 5)
 GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcbb4/eb714 (fn ildisPrintTexelOffsets)	EXTRA:r9	undef	(arg 6)
 GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcbb4/eb714 (fn ildisPrintTexelOffsets)	EXTRA:r10	undef	(arg 7)
-GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	VALUE:r4	(res (fn ildisSkipToken) 124714 1)	(arg 0)
+GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	VALUE:r4	(res (fn ildisSkipToken) 35505038 1)	(arg 0)
 GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	EXTRA:r5	undef	(arg 2)
 GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	EXTRA:r6	undef	(arg 0)
 GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	EXTRA:r7	undef	(arg 0)
 GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	EXTRA:r8	undef	(arg 0)
 GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	EXTRA:r9	undef	(arg 0)
 GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	EXTRA:r10	undef	(arg 0)
-GLDriver	ildisPrintProgram	DIFFERENT	e06d4/f3044 (fn ildisRun)	VALUE:r4	(res (fn ildisPrintHeader) 156871418 1)	(arg 0)
+GLDriver	ildisPrintProgram	DIFFERENT	e06d4/f3044 (fn ildisRun)	VALUE:r4	(res (fn ildisPrintHeader) 28019724 1)	(arg 0)
 GLDriver	ildisPrintProgram	DIFFERENT	e06d4/f3044 (fn ildisRun)	EXTRA:r5	undef	(arg 2)
 GLDriver	ildisPrintProgram	DIFFERENT	e06d4/f3044 (fn ildisRun)	EXTRA:r6	undef	(arg 0)
 GLDriver	ildisPrintProgram	DIFFERENT	e06d4/f3044 (fn ildisRun)	EXTRA:r7	undef	(arg 0)
 GLDriver	ildisPrintProgram	DIFFERENT	e06d4/f3044 (fn ildisRun)	EXTRA:r8	undef	(arg 0)
-GLDriver	ildisDisassembleBody	DIFFERENT	e078c/f313c (fn ildisRun)	VALUE:r4	(res (fn memset) 97426726 1)	(arg 0)
+GLDriver	ildisDisassembleBody	DIFFERENT	e078c/f313c (fn ildisRun)	VALUE:r4	(res (fn memset) 63502509 1)	(arg 0)
 GLDriver	ildisDisassembleBody	DIFFERENT	e078c/f313c (fn ildisRun)	EXTRA:r5	undef	0x200
 GLDriver	ildisDisassembleBody	DIFFERENT	e078c/f313c (fn ildisRun)	EXTRA:r6	undef	(arg 3)
 GLDriver	ildisDisassembleBody	DIFFERENT	e078c/f313c (fn ildisRun)	EXTRA:r7	undef	(arg 4)
@@ -2114,8 +2025,8 @@ GLDriver	Compiler__setTableEntry534	SAME-FLOW
 GLDriver	Compiler__propagateFlag5a1Bit1	SAME-FLOW				
 GLDriver	Compiler__selectEntry534ByProgramFlags	SAME-FLOW				
 GLDriver	Compiler__selectBlockByProgramFlags	SAME-FLOW				
-GLDriver	MachineCodeWriter__accumulateStats	SAME-FLOW				
-GLDriver	MachineCodeWriter__encodeBlockViaSink	DIFFERENT	e2834/f4ec4 indirect	VALUE:r9	(ld (lin 32 (((arg 1) 1))) 0 4)	(arg 6)
+GLDriver	MachineCodeWriter__accumulateStats	DIFFERENT	e2808/f4e98 indirect	VALUE:r9	(ld (lin 28 (((arg 1) 1))) 0 4)	(arg 1)
+GLDriver	MachineCodeWriter__encodeBlockViaSink	SAME-FLOW				
 GLDriver	EncoderState__emitBlock	SAME-FLOW				
 GLDriver	EncoderState__sinkIsOverflowed	SAME-FLOW				
 GLDriver	Block__accept	SAME-FLOW				
@@ -2145,7 +2056,7 @@ GLDriver	Block__hasDominatedChildren	SAME-FLOW
 GLDriver	Program__ensureVRegType13	DIFFERENT	ff2a0	(fn VRegPool__create)		head-only site
 GLDriver	Program__ensureVRegType13	DIFFERENT	ff274	(fn VRegPool__find)		head-only site
 GLDriver	Program__ensureVRegType13	DIFFERENT	ec1e0	(fn VRegPool__findOrCreate)	stock-only site	
-GLDriver	callTargetSlot25	DIFFERENT	ec204/ff2d0 indirect	VALUE:r5	(ld (lin 8 (((arg 0) 1))) 0 4)	(arg 2)
+GLDriver	callTargetSlot25	SAME-FLOW				
 GLDriver	Program__insertBlockBefore	SAME-FLOW				
 GLDriver	Program__insertBlockAfter	SAME-FLOW				
 GLDriver	Program__prependBlock	SAME-FLOW				
@@ -2206,7 +2117,6 @@ GLDriver	IRInst__getOperandSource	SAME-FLOW
 GLDriver	IRInst__dropCounterAndDeleteIfUnused	SAME-FLOW				
 GLDriver	IRInst__detachWhenTracking	SAME-FLOW				
 GLDriver	IRInst__getDefiningField128	UNRESOLVED	105cec/119908 indirect	UNRESOLVED:r3	TOP	(ld (lin 140 (((arg 0) 1) ((arg 1) 24))) 0 4)
-GLDriver	IRInst__getDefiningField128	UNRESOLVED	105cec/119908 indirect	UNRESOLVED:r4	TOP	(res (fn IRInst__getOperandSource) 124714 1)
 GLDriver	IRInst__scaleByOutputScale	SAME-FLOW				
 GLDriver	IRInst__clampOutputValue	SAME-FLOW				
 GLDriver	IRInst__applyNegateModifier	SAME-FLOW				
@@ -2481,9 +2391,9 @@ libGLProgrammability	_PPParserScopeFindIdentifier	UNRESOLVED	97b7eb78/5700 (fn s
 libGLProgrammability	_PPParserScopeFindMacro	UNRESOLVED	97b802e8/4840 (fn strcmp)	UNRESOLVED:r3	TOP	TOP
 libGLProgrammability	_PPStreamAddParamBinding	SAME-FLOW				
 libGLProgrammability	_PPStreamAddOutputBinding	SAME-FLOW				
-libGLProgrammability	_PPStreamAddOperation_97b82078	UNRESOLVED	97b8214c/9b80 (fn PPStreamChunkListAddChunk)	UNRESOLVED:r4	TOP	(res (fn calloc) 79085283 0)
+libGLProgrammability	_PPStreamAddOperation_97b82078	UNRESOLVED	97b8214c/9b80 (fn PPStreamChunkListAddChunk)	UNRESOLVED:r4	TOP	(res (fn calloc) 128508224 0)
 libGLProgrammability	_PPStreamAddOperation_97b82078	UNRESOLVED	97b820b8/9ac8 (fn calloc)	UNRESOLVED:r3	TOP	TOP
-libGLProgrammability	_PPStreamAddOperation_97b82078	UNRESOLVED	97b820f0/9b04 (fn memmove)	UNRESOLVED:r3	TOP	(lin 68 (((res (fn calloc) 79085283 0) 1)))
+libGLProgrammability	_PPStreamAddOperation_97b82078	UNRESOLVED	97b820f0/9b04 (fn memmove)	UNRESOLVED:r3	TOP	(lin 68 (((res (fn calloc) 128508224 0) 1)))
 libGLProgrammability	_PPStreamAttribBindingIsEqual	SAME-FLOW				
 libGLProgrammability	_PPStreamOutputBindingIsEqual	SAME-FLOW				
 libGLProgrammability	_PPStreamParamBindingIsEqual	SAME-FLOW				
@@ -2515,7 +2425,7 @@ libGLProgrammability	_PPEmulatorFree	SAME-FLOW
 libGLProgrammability	_PPEmulatorProgramFree	SAME-FLOW				
 libGLProgrammability	_PPParserMacroSetReplaceString	SAME-FLOW				
 libGLProgrammability	__dyld_func_lookup	SAME-FLOW				
-libGLProgrammability	___initialize_Cplusplus	SAME-FLOW				
+libGLProgrammability	___initialize_Cplusplus	DIFFERENT	97b85458/134c indirect	VALUE:r3	0x97b7b000	(gld 4)
 libGLProgrammability	InitProcess	SAME-FLOW				
 libGLProgrammability	DetachProcess	SAME-FLOW				
 libGLProgrammability	_InitStringTable	SAME-FLOW				
@@ -2605,12 +2515,8 @@ libGLProgrammability	__ZN13TIntermediate9addBranchE9TOperatori	SAME-FLOW
 libGLProgrammability	TIntermediate__postProcess	SAME-FLOW				
 libGLProgrammability	TIntermOperator__modifiesState	SAME-FLOW				
 libGLProgrammability	TIntermOperator__isConstructor	SAME-FLOW				
-libGLProgrammability	TIntermAggregate__traverse	DIFFERENT	97b97fe4/1d3a8 indirect	VALUE:s54	(w undef)	(w (init r29))
-libGLProgrammability	TIntermAggregate__traverse	DIFFERENT	97b98024/1d40c indirect	UNRESOLVED:r3	(ld TOP 0 4)	(ld TOP 0 4)
-libGLProgrammability	TIntermAggregate__traverse	DIFFERENT	97b98024/1d40c indirect	VALUE:s54	(w undef)	(w (init r29))
-libGLProgrammability	TIntermAggregate__traverse	DIFFERENT	97b98058/1d458 indirect	UNRESOLVED:r3	(ld TOP 0 4)	(ld TOP 0 4)
-libGLProgrammability	TIntermAggregate__traverse	DIFFERENT	97b98058/1d458 indirect	VALUE:s54	(w undef)	(w (init r29))
-libGLProgrammability	TIntermAggregate__traverse	DIFFERENT	97b980a0/1d4b8 indirect	EXTRA:s54	(w undef)	undef
+libGLProgrammability	TIntermAggregate__traverse	UNRESOLVED	97b98024/1d40c indirect	UNRESOLVED:r3	(ld TOP 0 4)	(ld TOP 0 4)
+libGLProgrammability	TIntermAggregate__traverse	UNRESOLVED	97b98058/1d458 indirect	UNRESOLVED:r3	(ld TOP 0 4)	(ld TOP 0 4)
 libGLProgrammability	TParseContext__recover	SAME-FLOW				
 libGLProgrammability	TParseContext__error	DIFFERENT	1fb20	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
 libGLProgrammability	TParseContext__error	DIFFERENT	1fb9c	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
@@ -2626,14 +2532,6 @@ libGLProgrammability	TParseContext__error	DIFFERENT	1fbcc	(fn ZNSs4_Rep10_M_dest
 libGLProgrammability	TParseContext__error	DIFFERENT	1fb74	(fn ZNSsC1EPKcRKSaIcE)		head-only site
 libGLProgrammability	TParseContext__error	DIFFERENT	1fb44	(fn sprintf)		head-only site
 libGLProgrammability	TParseContext__error	DIFFERENT	1fb64	(fn sprintf)		head-only site
-libGLProgrammability	TParseContext__error	DIFFERENT	97b9a808/1fb10 (fn vsnprintf)	EXTRA:s38	undef	(w (arg 0))
-libGLProgrammability	TParseContext__error	DIFFERENT	97b9a808/1fb10 (fn vsnprintf)	EXTRA:s3c	undef	(w (arg 1))
-libGLProgrammability	TParseContext__error	DIFFERENT	97b9a808/1fb10 (fn vsnprintf)	EXTRA:s40	undef	(w (arg 2))
-libGLProgrammability	TParseContext__error	DIFFERENT	97b9a808/1fb10 (fn vsnprintf)	EXTRA:s44	undef	(w (arg 3))
-libGLProgrammability	TParseContext__error	DIFFERENT	97b9a808/1fb10 (fn vsnprintf)	EXTRA:s48	undef	(w (arg 4))
-libGLProgrammability	TParseContext__error	DIFFERENT	97b9a808/1fb10 (fn vsnprintf)	EXTRA:s4c	undef	(w (arg 5))
-libGLProgrammability	TParseContext__error	DIFFERENT	97b9a808/1fb10 (fn vsnprintf)	EXTRA:s50	undef	(w (arg 6))
-libGLProgrammability	TParseContext__error	DIFFERENT	97b9a808/1fb10 (fn vsnprintf)	EXTRA:s54	undef	(w (arg 7))
 libGLProgrammability	TParseContext__error	DIFFERENT	97b9a828	indirect	stock-only site	
 libGLProgrammability	TParseContext__assignError	SAME-FLOW				
 libGLProgrammability	TParseContext__unaryOpError	SAME-FLOW				
@@ -2673,10 +2571,7 @@ libGLProgrammability	RemoveUnary	SAME-FLOW
 libGLProgrammability	RemoveAggregate	SAME-FLOW				
 libGLProgrammability	RemoveSelection	SAME-FLOW				
 libGLProgrammability	RemoveConstantUnion	SAME-FLOW				
-libGLProgrammability	RemoveAllTreeNodes	DIFFERENT	97ba0710/2c148 indirect	EXTRA:s38	undef	(w (gld 4))
-libGLProgrammability	RemoveAllTreeNodes	DIFFERENT	97ba0710/2c148 indirect	EXTRA:s3c	undef	(w (gld 4))
-libGLProgrammability	RemoveAllTreeNodes	DIFFERENT	97ba0710/2c148 indirect	VALUE:s50	(w (gld 4))	(w 0)
-libGLProgrammability	RemoveAllTreeNodes	DIFFERENT	97ba0710/2c148 indirect	VALUE:s54	(w (gld 4))	(w 0)
+libGLProgrammability	RemoveAllTreeNodes	SAME-FLOW				
 libGLProgrammability	GetResources	SAME-FLOW				
 libGLProgrammability	_ShConstructCompiler	SAME-FLOW				
 libGLProgrammability	_ShFinalize	SAME-FLOW				
@@ -2719,9 +2614,9 @@ libGLProgrammability	setInitialState	SAME-FLOW
 libGLProgrammability	scpy	SAME-FLOW				
 libGLProgrammability	handleDigit	SAME-FLOW				
 libGLProgrammability	ncpy	UNRESOLVED	97baf460/3f568 (fn Z11handleDigitPPci)	UNRESOLVED:r4	TOP	TOP
-libGLProgrammability	PrintAttribute	DIFFERENT	97baf4b0/3f5c0 (fn Z4ncpyPci)	VALUE:r4	(ld frame 30 2)	(op rlw (arg 1) 0 0x10 0x1f)
-libGLProgrammability	PrintOutput	DIFFERENT	97bafc24/3fd30 (fn Z4ncpyPci)	VALUE:r4	(ld frame 30 2)	(op rlw (arg 1) 0 0x10 0x1f)
-libGLProgrammability	PrintTemp	DIFFERENT	97bafdec/3fef4 (fn Z4ncpyPci)	VALUE:r4	(ld frame 30 2)	(op rlw (arg 1) 0 0x10 0x1f)
+libGLProgrammability	PrintAttribute	DIFFERENT	97baf4b0/3f5c0 (fn Z4ncpyPci)	VALUE:r4	(fldunk 2)	(op rlw (arg 1) 0 0x10 0x1f)
+libGLProgrammability	PrintOutput	DIFFERENT	97bafc24/3fd30 (fn Z4ncpyPci)	VALUE:r4	(fldunk 2)	(op rlw (arg 1) 0 0x10 0x1f)
+libGLProgrammability	PrintTemp	DIFFERENT	97bafdec/3fef4 (fn Z4ncpyPci)	VALUE:r4	(fldunk 2)	(op rlw (arg 1) 0 0x10 0x1f)
 libGLProgrammability	Binding__ClearName	SAME-FLOW				
 libGLProgrammability	__ZN7BindingC4Ev	SAME-FLOW				
 libGLProgrammability	__ZN7BindingD2Ev	SAME-FLOW				
@@ -2851,7 +2746,7 @@ libGLProgrammability	ParseOperand__GetDirectIndex	SAME-FLOW
 libGLProgrammability	ParseOperand__IsMatrix	SAME-FLOW				
 libGLProgrammability	ParseOperand__GetBaseSize	SAME-FLOW				
 libGLProgrammability	ParseOperand__GetLogicalSize	DIFFERENT	97bbbe04	(fn ZNK12ParseOperand11GetBaseSizeEv)	stock-only site	
-libGLProgrammability	ParseOperand__isWriteable	DIFFERENT-EXTRA	97bbbe5c/4de7c indirect	EXTRA:s4c	(w (init r31))	undef
+libGLProgrammability	ParseOperand__isWriteable	SAME-FLOW				
 libGLProgrammability	ParseOperand__AddSwizzle	SAME-FLOW				
 libGLProgrammability	ParseOperand__RemoveSwizzle	SAME-FLOW				
 libGLProgrammability	ParseOperand__ClearSwizzles	SAME-FLOW				
@@ -2871,7 +2766,7 @@ libGLProgrammability	ParseSymbolTable__ChangeChunk	UNRESOLVED	97bbe0cc/50624 (fn
 libGLProgrammability	ParseSymbolTable__ClearCompilerTempData	SAME-FLOW				
 libGLProgrammability	ParseSymbolTable__Dump	SAME-FLOW				
 libGLProgrammability	TIntermUnary__indirectNode	SAME-FLOW				
-libGLProgrammability	TIntermSelection__indirectNode	UNRESOLVED	97bc358c/57214 (fn ZdlPv)	UNRESOLVED:r3	TOP	(res (indirect (ld (lin 16 (((ld (ld (lin 52 (((arg 0) 1))) 0 4) 0 4) 1))) 0 4)) 240066351 0)
+libGLProgrammability	TIntermSelection__indirectNode	UNRESOLVED	97bc358c/57214 (fn ZdlPv)	UNRESOLVED:r3	TOP	(res (indirect (ld (lin 16 (((ld (ld (lin 52 (((arg 0) 1))) 0 4) 0 4) 1))) 0 4)) 131274475 0)
 libGLProgrammability	TIntermSelection__indirectNode	UNRESOLVED	97bc35c0/57254 (fn ZdlPv)	UNRESOLVED:r3	TOP	TOP
 libGLProgrammability	TIntermLoop__indirectNode	UNRESOLVED	97bc3654/572f4 (fn ZdlPv)	UNRESOLVED:r3	TOP	TOP
 libGLProgrammability	TIntermLoop__indirectNode	UNRESOLVED	97bc3688/57334 (fn ZdlPv)	UNRESOLVED:r3	TOP	TOP
@@ -2907,10 +2802,7 @@ libGLProgrammability	ParseFunctionStack__setCurrentParamList	SAME-FLOW
 libGLProgrammability	TPPStreamCompiler__getVertex	SAME-FLOW				
 libGLProgrammability	TPPStreamCompiler__getPosition	SAME-FLOW				
 libGLProgrammability	TPPStreamCompiler__getMVP	SAME-FLOW				
-libGLProgrammability	TPPStreamCompiler__newTemporary	DIFFERENT-EXTRA	97bc42c4/58134 indirect	EXTRA:r5	undef	(ld (lin 32 (((arg 1) 1))) 0 4)
-libGLProgrammability	TPPStreamCompiler__newTemporary	DIFFERENT-EXTRA	97bc42c4/58134 indirect	EXTRA:r6	undef	(ld (lin 28 (((arg 1) 1))) 0 4)
-libGLProgrammability	TPPStreamCompiler__newTemporary	DIFFERENT-EXTRA	97bc42c4/58134 indirect	EXTRA:r7	undef	(ld (lin 24 (((arg 1) 1))) 0 4)
-libGLProgrammability	TPPStreamCompiler__newTemporary	DIFFERENT-EXTRA	97bc42c4/58134 indirect	EXTRA:r8	undef	(ld (lin 20 (((arg 1) 1))) 0 4)
+libGLProgrammability	TPPStreamCompiler__newTemporary	SAME-FLOW				
 libGLProgrammability	TPPStreamCompiler__newAddressTemp	SAME-FLOW				
 libGLProgrammability	TPPStreamCompiler__newReturnValue	SAME-FLOW				
 libGLProgrammability	TPPStreamCompiler__LastOperationIndex	SAME-FLOW				
@@ -2962,40 +2854,27 @@ libGLProgrammability	_InterpreterTextureSamplerInitialise	SAME-FLOW
 libGLProgrammability	_InterpreterTextureSamplerAttachGLDContext	SAME-FLOW				
 libGLProgrammability	_InterpreterTextureSamplerSetProjectionEnabled	SAME-FLOW				
 libGLProgrammability	_InterpreterTextureSamplerSetLodBiasEnabled	SAME-FLOW				
-libGLProgrammability	_InterpreterTextureSamplerCalculateLambda1D	DIFFERENT	97bd3f28/6f014 (fn log2)	UNRESOLVED:f1	TOP	(s (op fmul (ld (lin 16 (((arg 0) 1))) 0 4 fp) (op fsel (op fneg (s (op fsub (s (fres (fn sqrt) 241693182)) (s (fres (fn sqrt) 172869947))))) (op fsel (s (op fsub (s (fres (fn sqrt) 241693182)) (s (fres (fn sqrt) 172869947)))) (s (fres (fn sqrt) 241693182)) (s (fres (fn sqrt) 172869947))) (s (fres (fn sqrt) 241693182)))))
-libGLProgrammability	_InterpreterTextureSamplerCalculateLambda1D	DIFFERENT	97bd3f00/6efbc (fn sqrt)	FPCLASS:f1	(s (op fmul (s (op fmul (ld (lin 288 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (arg 1) 0 4 fp) (ld (lin 64 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (arg 1) 0 4 fp) (ld (lin 64 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 288 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (arg 1) 0 4 fp) (ld (lin 64 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (arg 1) 0 4 fp) (ld (lin 64 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp)))))))))))))	(s (op fmul (s (op fmul (ld (lin 288 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (arg 1) 0 4 fp) (ld (lin 64 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (gld 8) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (arg 1) 0 4 fp) (ld (lin 64 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (gld 8) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 288 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (arg 1) 0 4 fp) (ld (lin 64 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (gld 8) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (arg 1) 0 4 fp) (ld (lin 64 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (gld 8) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp)))))))))))))
-libGLProgrammability	_InterpreterTextureSamplerCalculateLambda1D	DIFFERENT	97bd3f0c/6efd8 (fn sqrt)	FPCLASS:f1	(s (op fmul (s (op fmul (ld (lin 288 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (arg 1) 0 4 fp) (ld (lin 256 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (arg 1) 0 4 fp) (ld (lin 256 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 288 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (arg 1) 0 4 fp) (ld (lin 256 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (arg 1) 0 4 fp) (ld (lin 256 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp)))))))))))))	(s (op fmul (s (op fmul (ld (lin 288 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (arg 1) 0 4 fp) (ld (lin 256 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (gld 8) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (arg 1) 0 4 fp) (ld (lin 256 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (gld 8) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 288 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (arg 1) 0 4 fp) (ld (lin 256 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (gld 8) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (arg 1) 0 4 fp) (ld (lin 256 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (gld 8) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp)))))))))))))
-libGLProgrammability	_InterpreterTextureSamplerCalculateLambda2D	DIFFERENT	97bd4080/6f1b8 (fn log2)	UNRESOLVED:f1	TOP	(s (op fmul (ld (lin 16 (((arg 0) 1))) 0 4 fp) (op fsel (op fneg (s (op fsub (s (fres (fn sqrt) 252626642)) (s (fres (fn sqrt) 204997517))))) (op fsel (s (op fsub (s (fres (fn sqrt) 252626642)) (s (fres (fn sqrt) 204997517)))) (s (fres (fn sqrt) 252626642)) (s (fres (fn sqrt) 204997517))) (s (fres (fn sqrt) 252626642)))))
-libGLProgrammability	_InterpreterTextureSamplerCalculateLambda2D	DIFFERENT	97bd4054/6f160 (fn sqrt)	FPCLASS:f1	(s (op fmadd (s (op fmul (ld (lin 288 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (arg 1) 0 4 fp) (ld (lin 64 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (arg 1) 0 4 fp) (ld (lin 64 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 288 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (arg 1) 0 4 fp) (ld (lin 64 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (arg 1) 0 4 fp) (ld (lin 64 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (s (op fmul (ld (lin 292 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 68 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 68 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 292 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 68 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 68 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp)))))))))))))))	(s (op fmadd (s (op fmul (ld (lin 288 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fdiv (gld 8) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fsub (ld (arg 1) 0 4 fp) (ld (lin 64 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fmul (s (op fadd (ld (arg 1) 0 4 fp) (ld (lin 64 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (gld 8) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 288 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fdiv (gld 8) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fsub (ld (arg 1) 0 4 fp) (ld (lin 64 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fmul (s (op fadd (ld (arg 1) 0 4 fp) (ld (lin 64 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (gld 8) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (s (op fmul (ld (lin 292 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fdiv (gld 8) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fsub (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 68 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fmul (s (op fadd (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 68 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (gld 8) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 292 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fdiv (gld 8) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fsub (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 68 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fmul (s (op fadd (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 68 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (gld 8) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp)))))))))))))))
-libGLProgrammability	_InterpreterTextureSamplerCalculateLambda2D	DIFFERENT	97bd4064/6f17c (fn sqrt)	FPCLASS:f1	(s (op fmadd (s (op fmul (ld (lin 288 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (arg 1) 0 4 fp) (ld (lin 256 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (arg 1) 0 4 fp) (ld (lin 256 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 288 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (arg 1) 0 4 fp) (ld (lin 256 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (arg 1) 0 4 fp) (ld (lin 256 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (s (op fmul (ld (lin 292 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 260 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (lin 260 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp) (ld (lin 4 (((arg 1) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 292 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 260 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (lin 260 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp) (ld (lin 4 (((arg 1) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp)))))))))))))))	(s (op fmadd (s (op fmul (ld (lin 288 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fdiv (gld 8) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fsub (ld (arg 1) 0 4 fp) (ld (lin 256 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fmul (s (op fadd (ld (arg 1) 0 4 fp) (ld (lin 256 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (gld 8) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 288 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fdiv (gld 8) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fsub (ld (arg 1) 0 4 fp) (ld (lin 256 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fmul (s (op fadd (ld (arg 1) 0 4 fp) (ld (lin 256 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (gld 8) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (s (op fmul (ld (lin 292 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fdiv (gld 8) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fsub (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 260 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fmul (s (op fadd (ld (lin 260 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp) (ld (lin 4 (((arg 1) 1))) 0 4 fp))) (s (op fdiv (gld 8) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 292 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fdiv (gld 8) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fsub (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 260 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fmul (s (op fadd (ld (lin 260 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp) (ld (lin 4 (((arg 1) 1))) 0 4 fp))) (s (op fdiv (gld 8) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp)))))))))))))))
-libGLProgrammability	_InterpreterTextureSamplerCalculateLambda3D	DIFFERENT	97bd41fc/6f370 (fn log2)	UNRESOLVED:f1	TOP	(s (op fmul (ld (lin 16 (((arg 0) 1))) 0 4 fp) (op fsel (op fneg (s (op fsub (s (fres (fn sqrt) 204744789)) (s (fres (fn sqrt) 58421905))))) (op fsel (s (op fsub (s (fres (fn sqrt) 204744789)) (s (fres (fn sqrt) 58421905)))) (s (fres (fn sqrt) 204744789)) (s (fres (fn sqrt) 58421905))) (s (fres (fn sqrt) 204744789)))))
-libGLProgrammability	_InterpreterTextureSamplerCalculateLambda3D	DIFFERENT	97bd41d4/6f318 (fn sqrt)	FPCLASS:f1	(s (op fadd (s (op fmadd (s (op fmul (ld (lin 288 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (arg 1) 0 4 fp) (ld (lin 64 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (arg 1) 0 4 fp) (ld (lin 64 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 288 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (arg 1) 0 4 fp) (ld (lin 64 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (arg 1) 0 4 fp) (ld (lin 64 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (s (op fmul (ld (lin 292 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 68 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 68 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 292 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 68 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 68 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))))))) (s (op fmul (s (op fmul (ld (lin 296 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (lin 8 (((arg 1) 1))) 0 4 fp) (ld (lin 72 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (lin 72 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp) (ld (lin 8 (((arg 1) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 296 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (lin 8 (((arg 1) 1))) 0 4 fp) (ld (lin 72 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (lin 72 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp) (ld (lin 8 (((arg 1) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp)))))))))))))))	(s (op fadd (s (op fmadd (s (op fmul (ld (lin 288 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fdiv (gld 8) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fsub (ld (arg 1) 0 4 fp) (ld (lin 64 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fmul (s (op fadd (ld (arg 1) 0 4 fp) (ld (lin 64 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (gld 8) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 288 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fdiv (gld 8) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fsub (ld (arg 1) 0 4 fp) (ld (lin 64 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fmul (s (op fadd (ld (arg 1) 0 4 fp) (ld (lin 64 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (gld 8) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (s (op fmul (ld (lin 292 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fdiv (gld 8) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fsub (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 68 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fmul (s (op fadd (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 68 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (gld 8) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 292 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fdiv (gld 8) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fsub (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 68 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fmul (s (op fadd (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 68 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (gld 8) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))))))) (s (op fmul (s (op fmul (ld (lin 296 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fdiv (gld 8) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fsub (ld (lin 8 (((arg 1) 1))) 0 4 fp) (ld (lin 72 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fmul (s (op fadd (ld (lin 72 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp) (ld (lin 8 (((arg 1) 1))) 0 4 fp))) (s (op fdiv (gld 8) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 296 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fdiv (gld 8) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fsub (ld (lin 8 (((arg 1) 1))) 0 4 fp) (ld (lin 72 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fmul (s (op fadd (ld (lin 72 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp) (ld (lin 8 (((arg 1) 1))) 0 4 fp))) (s (op fdiv (gld 8) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp)))))))))))))))
-libGLProgrammability	_InterpreterTextureSamplerCalculateLambda3D	DIFFERENT	97bd41e0/6f334 (fn sqrt)	FPCLASS:f1	(s (op fadd (s (op fmadd (s (op fmul (ld (lin 288 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (arg 1) 0 4 fp) (ld (lin 256 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (arg 1) 0 4 fp) (ld (lin 256 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 288 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (arg 1) 0 4 fp) (ld (lin 256 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (arg 1) 0 4 fp) (ld (lin 256 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (s (op fmul (ld (lin 292 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 260 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (lin 260 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp) (ld (lin 4 (((arg 1) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 292 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 260 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (lin 260 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp) (ld (lin 4 (((arg 1) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))))))) (s (op fmul (s (op fmul (ld (lin 296 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (lin 8 (((arg 1) 1))) 0 4 fp) (ld (lin 72 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (lin 72 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp) (ld (lin 8 (((arg 1) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 296 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (lin 8 (((arg 1) 1))) 0 4 fp) (ld (lin 72 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (lin 72 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp) (ld (lin 8 (((arg 1) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp)))))))))))))))	(s (op fadd (s (op fmadd (s (op fmul (ld (lin 288 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fdiv (gld 8) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fsub (ld (arg 1) 0 4 fp) (ld (lin 256 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fmul (s (op fadd (ld (arg 1) 0 4 fp) (ld (lin 256 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (gld 8) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 288 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fdiv (gld 8) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fsub (ld (arg 1) 0 4 fp) (ld (lin 256 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fmul (s (op fadd (ld (arg 1) 0 4 fp) (ld (lin 256 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (gld 8) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (s (op fmul (ld (lin 292 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fdiv (gld 8) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fsub (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 260 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fmul (s (op fadd (ld (lin 260 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp) (ld (lin 4 (((arg 1) 1))) 0 4 fp))) (s (op fdiv (gld 8) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 292 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fdiv (gld 8) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fsub (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 260 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fmul (s (op fadd (ld (lin 260 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp) (ld (lin 4 (((arg 1) 1))) 0 4 fp))) (s (op fdiv (gld 8) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))))))) (s (op fmul (s (op fmul (ld (lin 296 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fdiv (gld 8) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fsub (ld (lin 8 (((arg 1) 1))) 0 4 fp) (ld (lin 72 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fmul (s (op fadd (ld (lin 72 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp) (ld (lin 8 (((arg 1) 1))) 0 4 fp))) (s (op fdiv (gld 8) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 296 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fdiv (gld 8) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fsub (ld (lin 8 (((arg 1) 1))) 0 4 fp) (ld (lin 72 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fmul (s (op fadd (ld (lin 72 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp) (ld (lin 8 (((arg 1) 1))) 0 4 fp))) (s (op fdiv (gld 8) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp)))))))))))))))
+libGLProgrammability	_InterpreterTextureSamplerCalculateLambda1D	UNRESOLVED	97bd3f28/6f014 (fn log2)	UNRESOLVED:f1	TOP	(s (op fmul (ld (lin 16 (((arg 0) 1))) 0 4 fp) (op fsel (op fneg (s (op fsub (s (fres (fn sqrt) 166022405)) (s (fres (fn sqrt) 253570136))))) (op fsel (s (op fsub (s (fres (fn sqrt) 166022405)) (s (fres (fn sqrt) 253570136)))) (s (fres (fn sqrt) 166022405)) (s (fres (fn sqrt) 253570136))) (s (fres (fn sqrt) 166022405)))))
+libGLProgrammability	_InterpreterTextureSamplerCalculateLambda2D	DIFFERENT	97bd4080/6f1b8 (fn log2)	UNRESOLVED:f1	TOP	(s (op fmul (ld (lin 16 (((arg 0) 1))) 0 4 fp) (op fsel (op fneg (s (op fsub (s (fres (fn sqrt) 124955701)) (s (fres (fn sqrt) 225785908))))) (op fsel (s (op fsub (s (fres (fn sqrt) 124955701)) (s (fres (fn sqrt) 225785908)))) (s (fres (fn sqrt) 124955701)) (s (fres (fn sqrt) 225785908))) (s (fres (fn sqrt) 124955701)))))
+libGLProgrammability	_InterpreterTextureSamplerCalculateLambda2D	DIFFERENT	97bd4054/6f160 (fn sqrt)	FPCLASS:f1	(s (op fmadd (s (op fmul (ld (lin 288 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (arg 1) 0 4 fp) (ld (lin 64 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (arg 1) 0 4 fp) (ld (lin 64 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 288 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (arg 1) 0 4 fp) (ld (lin 64 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (arg 1) 0 4 fp) (ld (lin 64 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (s (op fmul (ld (lin 292 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 68 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 68 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 292 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 68 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 68 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp)))))))))))))))	(s (op fmadd (s (op fmul (ld (lin 288 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fsub (ld (arg 1) 0 4 fp) (ld (lin 64 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fmul (s (op fadd (ld (arg 1) 0 4 fp) (ld (lin 64 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 288 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fsub (ld (arg 1) 0 4 fp) (ld (lin 64 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fmul (s (op fadd (ld (arg 1) 0 4 fp) (ld (lin 64 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (s (op fmul (ld (lin 292 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fsub (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 68 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fmul (s (op fadd (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 68 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 292 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fsub (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 68 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fmul (s (op fadd (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 68 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp)))))))))))))))
+libGLProgrammability	_InterpreterTextureSamplerCalculateLambda2D	DIFFERENT	97bd4064/6f17c (fn sqrt)	FPCLASS:f1	(s (op fmadd (s (op fmul (ld (lin 288 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (arg 1) 0 4 fp) (ld (lin 256 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (arg 1) 0 4 fp) (ld (lin 256 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 288 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (arg 1) 0 4 fp) (ld (lin 256 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (arg 1) 0 4 fp) (ld (lin 256 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (s (op fmul (ld (lin 292 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 260 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (lin 260 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp) (ld (lin 4 (((arg 1) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 292 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 260 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (lin 260 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp) (ld (lin 4 (((arg 1) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp)))))))))))))))	(s (op fmadd (s (op fmul (ld (lin 288 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fsub (ld (arg 1) 0 4 fp) (ld (lin 256 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fmul (s (op fadd (ld (arg 1) 0 4 fp) (ld (lin 256 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 288 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fsub (ld (arg 1) 0 4 fp) (ld (lin 256 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fmul (s (op fadd (ld (arg 1) 0 4 fp) (ld (lin 256 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (s (op fmul (ld (lin 292 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fsub (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 260 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fmul (s (op fadd (ld (lin 260 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp) (ld (lin 4 (((arg 1) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 292 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fsub (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 260 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fmul (s (op fadd (ld (lin 260 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp) (ld (lin 4 (((arg 1) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp)))))))))))))))
+libGLProgrammability	_InterpreterTextureSamplerCalculateLambda3D	DIFFERENT	97bd41fc/6f370 (fn log2)	UNRESOLVED:f1	TOP	(s (op fmul (ld (lin 16 (((arg 0) 1))) 0 4 fp) (op fsel (op fneg (s (op fsub (s (fres (fn sqrt) 245294568)) (s (fres (fn sqrt) 262692259))))) (op fsel (s (op fsub (s (fres (fn sqrt) 245294568)) (s (fres (fn sqrt) 262692259)))) (s (fres (fn sqrt) 245294568)) (s (fres (fn sqrt) 262692259))) (s (fres (fn sqrt) 245294568)))))
+libGLProgrammability	_InterpreterTextureSamplerCalculateLambda3D	DIFFERENT	97bd41d4/6f318 (fn sqrt)	FPCLASS:f1	(s (op fadd (s (op fmadd (s (op fmul (ld (lin 288 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (arg 1) 0 4 fp) (ld (lin 64 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (arg 1) 0 4 fp) (ld (lin 64 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 288 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (arg 1) 0 4 fp) (ld (lin 64 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (arg 1) 0 4 fp) (ld (lin 64 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (s (op fmul (ld (lin 292 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 68 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 68 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 292 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 68 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 68 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))))))) (s (op fmul (s (op fmul (ld (lin 296 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (lin 8 (((arg 1) 1))) 0 4 fp) (ld (lin 72 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (lin 72 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp) (ld (lin 8 (((arg 1) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 296 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (lin 8 (((arg 1) 1))) 0 4 fp) (ld (lin 72 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (lin 72 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp) (ld (lin 8 (((arg 1) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp)))))))))))))))	(s (op fadd (s (op fmadd (s (op fmul (ld (lin 288 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fsub (ld (arg 1) 0 4 fp) (ld (lin 64 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fmul (s (op fadd (ld (arg 1) 0 4 fp) (ld (lin 64 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 288 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fsub (ld (arg 1) 0 4 fp) (ld (lin 64 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fmul (s (op fadd (ld (arg 1) 0 4 fp) (ld (lin 64 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (s (op fmul (ld (lin 292 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fsub (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 68 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fmul (s (op fadd (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 68 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 292 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fsub (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 68 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fmul (s (op fadd (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 68 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))))))) (s (op fmul (s (op fmul (ld (lin 296 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fsub (ld (lin 8 (((arg 1) 1))) 0 4 fp) (ld (lin 72 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fmul (s (op fadd (ld (lin 72 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp) (ld (lin 8 (((arg 1) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 296 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fsub (ld (lin 8 (((arg 1) 1))) 0 4 fp) (ld (lin 72 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fmul (s (op fadd (ld (lin 72 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp) (ld (lin 8 (((arg 1) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp)))))))))))))))
+libGLProgrammability	_InterpreterTextureSamplerCalculateLambda3D	DIFFERENT	97bd41e0/6f334 (fn sqrt)	FPCLASS:f1	(s (op fadd (s (op fmadd (s (op fmul (ld (lin 288 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (arg 1) 0 4 fp) (ld (lin 256 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (arg 1) 0 4 fp) (ld (lin 256 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 288 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (arg 1) 0 4 fp) (ld (lin 256 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (arg 1) 0 4 fp) (ld (lin 256 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (s (op fmul (ld (lin 292 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 260 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (lin 260 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp) (ld (lin 4 (((arg 1) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 292 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 260 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (lin 260 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp) (ld (lin 4 (((arg 1) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))))))) (s (op fmul (s (op fmul (ld (lin 296 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (lin 8 (((arg 1) 1))) 0 4 fp) (ld (lin 72 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (lin 72 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp) (ld (lin 8 (((arg 1) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 296 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fsub (ld (lin 8 (((arg 1) 1))) 0 4 fp) (ld (lin 72 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fmul (s (op fadd (ld (lin 72 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp) (ld (lin 8 (((arg 1) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp)))))))))))))))	(s (op fadd (s (op fmadd (s (op fmul (ld (lin 288 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fsub (ld (arg 1) 0 4 fp) (ld (lin 256 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fmul (s (op fadd (ld (arg 1) 0 4 fp) (ld (lin 256 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 288 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fsub (ld (arg 1) 0 4 fp) (ld (lin 256 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fmul (s (op fadd (ld (arg 1) 0 4 fp) (ld (lin 256 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (s (op fmul (ld (lin 292 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fsub (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 260 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fmul (s (op fadd (ld (lin 260 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp) (ld (lin 4 (((arg 1) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 292 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fsub (ld (lin 4 (((arg 1) 1))) 0 4 fp) (ld (lin 260 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fmul (s (op fadd (ld (lin 260 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp) (ld (lin 4 (((arg 1) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 268 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))))))) (s (op fmul (s (op fmul (ld (lin 296 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fsub (ld (lin 8 (((arg 1) 1))) 0 4 fp) (ld (lin 72 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fmul (s (op fadd (ld (lin 72 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp) (ld (lin 8 (((arg 1) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))))))))) (s (op fmul (ld (lin 296 (((ld (lin 0 (((arg 2) 4) ((ld (arg 0) 0 4) 1))) 0 4) 1))) 0 4 fp) (s (op fnmsub (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fsub (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))))) (s (op fsub (ld (lin 8 (((arg 1) 1))) 0 4 fp) (ld (lin 72 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp))) (s (op fmul (s (op fadd (ld (lin 72 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp) (ld (lin 8 (((arg 1) 1))) 0 4 fp))) (s (op fdiv (fc 0x1.0000000000000p+0) (s (op fadd (ld (lin 12 (((arg 1) 1))) 0 4 fp) (ld (lin 76 (((arg 2) 16) ((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4 fp)))))))))))))))
 libGLProgrammability	_InterpreterNoiseGeneratorCreate	SAME-FLOW				
-libGLProgrammability	_InterpreterNoiseGeneratorInitialise	DIFFERENT-EXTRA	97bd57f0/710f8 (fn random)	UNRESOLVED:r3	TOP	TOP
-libGLProgrammability	_InterpreterNoiseGeneratorInitialise	DIFFERENT-EXTRA	97bd57f0/710f8 (fn random)	UNRESOLVED:s38	undef	TOP
-libGLProgrammability	_InterpreterNoiseGeneratorInitialise	DIFFERENT-EXTRA	97bd57f0/710f8 (fn random)	UNRESOLVED:s3c	undef	TOP
-libGLProgrammability	_InterpreterNoiseGeneratorInitialise	DIFFERENT-EXTRA	97bd57f0/710f8 (fn random)	UNRESOLVED:s40	TOP	undef
-libGLProgrammability	_InterpreterNoiseGeneratorInitialise	DIFFERENT-EXTRA	97bd57f0/710f8 (fn random)	UNRESOLVED:s44	TOP	undef
-libGLProgrammability	_InterpreterNoiseGeneratorInitialise	DIFFERENT-EXTRA	97bd5844/71184 (fn random)	UNRESOLVED:r3	TOP	TOP
-libGLProgrammability	_InterpreterNoiseGeneratorInitialise	DIFFERENT-EXTRA	97bd5844/71184 (fn random)	EXTRA:s38	undef	(w 0x43300000)
-libGLProgrammability	_InterpreterNoiseGeneratorInitialise	DIFFERENT-EXTRA	97bd5844/71184 (fn random)	UNRESOLVED:s3c	undef	(w TOP)
-libGLProgrammability	_InterpreterNoiseGeneratorInitialise	DIFFERENT-EXTRA	97bd5844/71184 (fn random)	EXTRA:s40	(w 0x43300000)	undef
-libGLProgrammability	_InterpreterNoiseGeneratorInitialise	DIFFERENT-EXTRA	97bd5844/71184 (fn random)	UNRESOLVED:s44	TOP	undef
+libGLProgrammability	_InterpreterNoiseGeneratorInitialise	UNRESOLVED	97bd57f0/710f8 (fn random)	UNRESOLVED:r3	TOP	TOP
+libGLProgrammability	_InterpreterNoiseGeneratorInitialise	UNRESOLVED	97bd5844/71184 (fn random)	UNRESOLVED:r3	TOP	TOP
 libGLProgrammability	_InterpreterNoiseGeneratorSmoothHermiteCurve	SAME-FLOW				
 libGLProgrammability	_InterpreterNoiseGeneratorInterpolate	SAME-FLOW				
 libGLProgrammability	_InterpreterNoiseGeneratorInterpolatedNoise1D	SAME-FLOW				
 libGLProgrammability	_InterpreterNoiseGeneratorInterpolatedNoise2D	SAME-FLOW				
 libGLProgrammability	_InterpreterNoiseGeneratorInterpolatedNoise3D	SAME-FLOW				
-libGLProgrammability	_InterpreterNoiseGeneratorCalculate1D	DIFFERENT	97bd6130/7234c (fn exp2)	UNRESOLVED:f1	(s (op fsub (dblw 0x43300000 TOP) (fc 0x1.0000000000000p+52)))	(s (op fsub (dblw 0x43300000 TOP) (gld 8)))
-libGLProgrammability	_InterpreterNoiseGeneratorCalculate1D	DIFFERENT	97bd6150/723a0 (fn pow)	FPCLASS:f1	(fc 0x1.0000000000000p-1)	(dblw (gld 4) (ld (lin 4 (((gld 4) 1))) 0 4))
-libGLProgrammability	_InterpreterNoiseGeneratorCalculate1D	DIFFERENT	97bd6150/723a0 (fn pow)	UNRESOLVED:f2	(op fsub (dblw 0x43300000 TOP) (fc 0x1.0000000000000p+52))	(op fsub (dblw 0x43300000 TOP) (gld 8))
-libGLProgrammability	_InterpreterNoiseGeneratorCalculate2D	DIFFERENT	97bd6220/724bc (fn exp2)	UNRESOLVED:f1	(s (op fsub (dblw 0x43300000 TOP) (fc 0x1.0000000000000p+52)))	(s (op fsub (dblw 0x43300000 TOP) (gld 8)))
-libGLProgrammability	_InterpreterNoiseGeneratorCalculate2D	DIFFERENT	97bd6240/72510 (fn pow)	FPCLASS:f1	(fc 0x1.0000000000000p-1)	(dblw (gld 4) (ld (lin 4 (((gld 4) 1))) 0 4))
-libGLProgrammability	_InterpreterNoiseGeneratorCalculate2D	DIFFERENT	97bd6240/72510 (fn pow)	UNRESOLVED:f2	(op fsub (dblw 0x43300000 TOP) (fc 0x1.0000000000000p+52))	(op fsub (dblw 0x43300000 TOP) (gld 8))
-libGLProgrammability	_InterpreterNoiseGeneratorCalculate3D	DIFFERENT	97bd6318/71afc (fn exp2)	UNRESOLVED:f1	(s (op fsub (dblw 0x43300000 TOP) (fc 0x1.0000000000000p+52)))	(s (op fsub (dblw 0x43300000 TOP) (gld 8)))
-libGLProgrammability	_InterpreterNoiseGeneratorCalculate3D	DIFFERENT	97bd6338/71b50 (fn pow)	FPCLASS:f1	(fc 0x1.0000000000000p-1)	(dblw (gld 4) (ld (lin 4 (((gld 4) 1))) 0 4))
-libGLProgrammability	_InterpreterNoiseGeneratorCalculate3D	DIFFERENT	97bd6338/71b50 (fn pow)	UNRESOLVED:f2	(op fsub (dblw 0x43300000 TOP) (fc 0x1.0000000000000p+52))	(op fsub (dblw 0x43300000 TOP) (gld 8))
+libGLProgrammability	_InterpreterNoiseGeneratorCalculate1D	UNRESOLVED	97bd6130/7234c (fn exp2)	UNRESOLVED:f1	(s (op fsub (dblw 0x43300000 TOP) (fc 0x1.0000000000000p+52)))	(s (op fsub (dblw 0x43300000 TOP) (fc 0x1.0000000000000p+52)))
+libGLProgrammability	_InterpreterNoiseGeneratorCalculate1D	UNRESOLVED	97bd6150/723a0 (fn pow)	UNRESOLVED:f2	(op fsub (dblw 0x43300000 TOP) (fc 0x1.0000000000000p+52))	(op fsub (dblw 0x43300000 TOP) (fc 0x1.0000000000000p+52))
+libGLProgrammability	_InterpreterNoiseGeneratorCalculate2D	UNRESOLVED	97bd6220/724bc (fn exp2)	UNRESOLVED:f1	(s (op fsub (dblw 0x43300000 TOP) (fc 0x1.0000000000000p+52)))	(s (op fsub (dblw 0x43300000 TOP) (fc 0x1.0000000000000p+52)))
+libGLProgrammability	_InterpreterNoiseGeneratorCalculate2D	UNRESOLVED	97bd6240/72510 (fn pow)	UNRESOLVED:f2	(op fsub (dblw 0x43300000 TOP) (fc 0x1.0000000000000p+52))	(op fsub (dblw 0x43300000 TOP) (fc 0x1.0000000000000p+52))
+libGLProgrammability	_InterpreterNoiseGeneratorCalculate3D	UNRESOLVED	97bd6318/71afc (fn exp2)	UNRESOLVED:f1	(s (op fsub (dblw 0x43300000 TOP) (fc 0x1.0000000000000p+52)))	(s (op fsub (dblw 0x43300000 TOP) (fc 0x1.0000000000000p+52)))
+libGLProgrammability	_InterpreterNoiseGeneratorCalculate3D	UNRESOLVED	97bd6338/71b50 (fn pow)	UNRESOLVED:f2	(op fsub (dblw 0x43300000 TOP) (fc 0x1.0000000000000p+52))	(op fsub (dblw 0x43300000 TOP) (fc 0x1.0000000000000p+52))
 libGLProgrammability	_InterpreterRasterOpMachineCreate	SAME-FLOW				
 libGLProgrammability	_InterpreterRasterOpMachineInitialise	SAME-FLOW				
 libGLProgrammability	_InterpreterRasterOpMachineAttachEmulatorContext	SAME-FLOW				
@@ -3026,7 +2905,7 @@ libGLProgrammability	_PPCRuntimeCompilerSetRegister	UNRESOLVED	97bd9e08/6d0c0 (f
 libGLProgrammability	_PPCRuntimeCompilerGetBaseIndexInRegister	SAME-FLOW				
 libGLProgrammability	_PPCRuntimeCompilerBuildTransferSwizzle	SAME-FLOW				
 libGLProgrammability	_PPCRuntimeCompilerFindVariableInfo	SAME-FLOW				
-libGLProgrammability	_PPCRuntimeCompilerLoadSourceAV	DIFFERENT-EXTRA	97bdad24/73304 (fn PPCRuntimeCompilerLoadRegister)	EXTRA:s48	undef	(w (arg 5))
+libGLProgrammability	_PPCRuntimeCompilerLoadSourceAV	SAME-FLOW				
 libGLProgrammability	_PPCRuntimeCompilerWriteEpilogNO	SAME-FLOW				
 libGLProgrammability	_PPCRuntimeCompilerWriteEpilogAV	DIFFERENT	97bdc08c	(fn glpRTCAddAChunk)	stock-only site	
 libGLProgrammability	_PPCRuntimeCompilerWriteEpilogAV	DIFFERENT	74850	(fn glpRTCAddAChunk_97be4088)		head-only site
@@ -3040,18 +2919,10 @@ libGLProgrammability	_PPCTextureSamplerSetLodBiasEnabled	SAME-FLOW
 libGLProgrammability	_glpRTCAddAChunk_97be1c2c	SAME-FLOW				
 libGLProgrammability	_PPCTextureSamplerSampleTexel1DRTCNO	SAME-FLOW				
 libGLProgrammability	_PPCTextureSamplerSampleTexel3DRTCNO	SAME-FLOW				
-libGLProgrammability	_PPCTextureSamplerWrapCoordinates2DRTCAV	UNRESOLVED	97be21c4/76e2c (fn glpRTCAddAChunk_97be1c2c)	UNRESOLVED:r3	TOP	(gld 4)
+libGLProgrammability	_PPCTextureSamplerWrapCoordinates2DRTCAV	UNRESOLVED	97be21c4/76e2c (fn glpRTCAddAChunk_97be1c2c)	UNRESOLVED:r3	TOP	TOP
 libGLProgrammability	_PPCNoiseGeneratorCreate	SAME-FLOW				
-libGLProgrammability	_PPCNoiseGeneratorInitialise	DIFFERENT-EXTRA	97be3fbc/78e08 (fn random)	UNRESOLVED:r3	TOP	TOP
-libGLProgrammability	_PPCNoiseGeneratorInitialise	DIFFERENT-EXTRA	97be3fbc/78e08 (fn random)	UNRESOLVED:s38	undef	TOP
-libGLProgrammability	_PPCNoiseGeneratorInitialise	DIFFERENT-EXTRA	97be3fbc/78e08 (fn random)	UNRESOLVED:s3c	undef	TOP
-libGLProgrammability	_PPCNoiseGeneratorInitialise	DIFFERENT-EXTRA	97be3fbc/78e08 (fn random)	UNRESOLVED:s40	TOP	undef
-libGLProgrammability	_PPCNoiseGeneratorInitialise	DIFFERENT-EXTRA	97be3fbc/78e08 (fn random)	UNRESOLVED:s44	TOP	undef
-libGLProgrammability	_PPCNoiseGeneratorInitialise	DIFFERENT-EXTRA	97be4010/78e94 (fn random)	UNRESOLVED:r3	TOP	TOP
-libGLProgrammability	_PPCNoiseGeneratorInitialise	DIFFERENT-EXTRA	97be4010/78e94 (fn random)	EXTRA:s38	undef	(w 0x43300000)
-libGLProgrammability	_PPCNoiseGeneratorInitialise	DIFFERENT-EXTRA	97be4010/78e94 (fn random)	UNRESOLVED:s3c	undef	(w TOP)
-libGLProgrammability	_PPCNoiseGeneratorInitialise	DIFFERENT-EXTRA	97be4010/78e94 (fn random)	EXTRA:s40	(w 0x43300000)	undef
-libGLProgrammability	_PPCNoiseGeneratorInitialise	DIFFERENT-EXTRA	97be4010/78e94 (fn random)	UNRESOLVED:s44	TOP	undef
+libGLProgrammability	_PPCNoiseGeneratorInitialise	UNRESOLVED	97be3fbc/78e08 (fn random)	UNRESOLVED:r3	TOP	TOP
+libGLProgrammability	_PPCNoiseGeneratorInitialise	UNRESOLVED	97be4010/78e94 (fn random)	UNRESOLVED:r3	TOP	TOP
 libGLProgrammability	_glpRTCAddAChunk_97be4088	SAME-FLOW				
 libGLProgrammability	_PPCNoiseGeneratorCalculate1DAVRTC	UNRESOLVED	97be411c/74dbc (fn glpRTCAddAChunk_97be4088)	UNRESOLVED:r4	TOP	TOP
 libGLProgrammability	_PPCNoiseGeneratorCalculate1DAVRTC	UNRESOLVED	97be4134/74dd0 (fn glpRTCAddAChunk_97be4088)	UNRESOLVED:r4	TOP	TOP
@@ -3077,14 +2948,7 @@ libGLProgrammability	_PPCRasterOpMachine_BufferMaskRTCAV	SAME-FLOW
 libGLProgrammability	_PPCRasterOpMachineCalculateBlendingFactorsRTCAV	SAME-FLOW				
 libGLProgrammability	_PPCRasterOpMachineUpdateStencilBufferRTCAV	SAME-FLOW				
 libGLProgrammability	_PPCConstantsAndScratchCreate	SAME-FLOW				
-libGLProgrammability	_PPCConstantsAndScratchInitialise	DIFFERENT	97be5ac0/8dc64 (fn log2)	FPCLASS:f1	(fc 0x1.5bf0a8b145769p+1)	(dblw 0x4005bf0a 0x8b145769)
-libGLProgrammability	_PPCConstantsAndScratchInitialise	DIFFERENT	97be5ad8/8dc8c (fn log2)	FPCLASS:f1	(fc 0x1.5bf0a8b145769p+1)	(dblw 0x4005bf0a 0x8b145769)
-libGLProgrammability	_PPCConstantsAndScratchInitialise	DIFFERENT	97be5ae8/8dcb4 (fn log2)	FPCLASS:f1	(fc 0x1.5bf0a8b145769p+1)	(dblw 0x4005bf0a 0x8b145769)
-libGLProgrammability	_PPCConstantsAndScratchInitialise	DIFFERENT	97be5af8/8dcdc (fn log2)	FPCLASS:f1	(fc 0x1.5bf0a8b145769p+1)	(dblw 0x4005bf0a 0x8b145769)
-libGLProgrammability	_PPCConstantsAndScratchInitialise	DIFFERENT	97be5b08/8dd04 (fn log2)	FPCLASS:f1	(fc 0x1.5bf0a8b145769p+1)	(dblw 0x4005bf0a 0x8b145769)
-libGLProgrammability	_PPCConstantsAndScratchInitialise	DIFFERENT	97be5b1c/8dd38 (fn log2)	FPCLASS:f1	(fc 0x1.5bf0a8b145769p+1)	(dblw 0x4005bf0a 0x8b145769)
-libGLProgrammability	_PPCConstantsAndScratchInitialise	DIFFERENT	97be5b30/8dd6c (fn log2)	FPCLASS:f1	(fc 0x1.5bf0a8b145769p+1)	(dblw 0x4005bf0a 0x8b145769)
-libGLProgrammability	_PPCConstantsAndScratchInitialise	DIFFERENT	97be5b44/8dda0 (fn log2)	FPCLASS:f1	(fc 0x1.5bf0a8b145769p+1)	(dblw 0x4005bf0a 0x8b145769)
+libGLProgrammability	_PPCConstantsAndScratchInitialise	SAME-FLOW				
 libGLProgrammability	_PPEmulatorAttachProgram	SAME-FLOW				
 libGLProgrammability	_PPEmulatorGetEmulationLevel	SAME-FLOW				
 libGLProgrammability	_PPEmulatorFramebufferFormat	SAME-FLOW				
@@ -3132,12 +2996,12 @@ libGLProgrammability	_PPStreamChunkListRemoveChunkNoFree	SAME-FLOW
 libGLProgrammability	_PPStreamAddTempUsageArray	SAME-FLOW				
 libGLProgrammability	_PPStreamAddAddressUsage	SAME-FLOW				
 libGLProgrammability	_PPStreamAddParamBindingArray	SAME-FLOW				
-libGLProgrammability	_PPStreamInsertOperationBeforeChunk	UNRESOLVED	97bf153c/8c3d8 (fn PPStreamChunkListInsertChunkBeforeChunk)	UNRESOLVED:r4	TOP	(res (fn calloc) 79085283 0)
+libGLProgrammability	_PPStreamInsertOperationBeforeChunk	UNRESOLVED	97bf153c/8c3d8 (fn PPStreamChunkListInsertChunkBeforeChunk)	UNRESOLVED:r4	TOP	(res (fn calloc) 128508224 0)
 libGLProgrammability	_PPStreamInsertOperationBeforeChunk	UNRESOLVED	97bf1488/8c2f8 (fn calloc)	UNRESOLVED:r3	TOP	TOP
-libGLProgrammability	_PPStreamInsertOperationBeforeChunk	UNRESOLVED	97bf14c0/8c334 (fn memmove)	UNRESOLVED:r3	TOP	(lin 68 (((res (fn calloc) 79085283 0) 1)))
-libGLProgrammability	_PPStreamInsertOperationAfterChunk	UNRESOLVED	97bf1628/8c4fc (fn PPStreamChunkListInsertChunkAfterChunk)	UNRESOLVED:r4	TOP	(res (fn calloc) 79085283 0)
+libGLProgrammability	_PPStreamInsertOperationBeforeChunk	UNRESOLVED	97bf14c0/8c334 (fn memmove)	UNRESOLVED:r3	TOP	(lin 68 (((res (fn calloc) 128508224 0) 1)))
+libGLProgrammability	_PPStreamInsertOperationAfterChunk	UNRESOLVED	97bf1628/8c4fc (fn PPStreamChunkListInsertChunkAfterChunk)	UNRESOLVED:r4	TOP	(res (fn calloc) 128508224 0)
 libGLProgrammability	_PPStreamInsertOperationAfterChunk	UNRESOLVED	97bf15a8/8c458 (fn calloc)	UNRESOLVED:r3	TOP	TOP
-libGLProgrammability	_PPStreamInsertOperationAfterChunk	UNRESOLVED	97bf15e0/8c494 (fn memmove)	UNRESOLVED:r3	TOP	(lin 68 (((res (fn calloc) 79085283 0) 1)))
+libGLProgrammability	_PPStreamInsertOperationAfterChunk	UNRESOLVED	97bf15e0/8c494 (fn memmove)	UNRESOLVED:r3	TOP	(lin 68 (((res (fn calloc) 128508224 0) 1)))
 libGLProgrammability	_PPStreamAddLabel	SAME-FLOW				
 libGLProgrammability	_PPStreamRemoveLabelsAtOperationIndex	UNRESOLVED	97bf1708/8c5f4 (fn PPStreamChunkListRemoveChunk)	UNRESOLVED:r4	TOP	TOP
 libGLProgrammability	_PPStreamAddRasterOp	SAME-FLOW				
@@ -3279,15 +3143,8 @@ libGLProgrammability	_glp_dtostr	DIFFERENT	97c12b38/b07a8 (fn floor)	UNRESOLVED:
 libGLProgrammability	_glp_dtostr	DIFFERENT	97c128d0/b0470 (fn frexp)	UNRESOLVED:r3	0	(hi TOP)
 libGLProgrammability	_glp_dtostr	DIFFERENT	97c128d0/b0470 (fn frexp)	UNRESOLVED:r4	(arg 1)	(lo TOP)
 libGLProgrammability	_glp_dtostr	DIFFERENT	97c128d0/b0470 (fn frexp)	UNRESOLVED:f1	TOP	TOP
-libGLProgrammability	_glp_dtostr	DIFFERENT	97c1291c/b04ec (fn pow_10)	VALUE:r3	(lo (op fctiwz (fres (fn round) 233868819)))	(lo (op fctiwz (fres (fn round) 89808187)))
-libGLProgrammability	_glp_dtostr	DIFFERENT	97c1292c/b04fc (fn pow_10)	VALUE:r3	(lin 0 (((lo (op fctiwz (fres (fn round) 233868819))) 4294967295)))	(lin 0 (((lo (op fctiwz (fres (fn round) 89808187))) 4294967295)))
-libGLProgrammability	_glp_dtostr	DIFFERENT	97c12904/b04cc (fn round)	FPCLASS:r3	(res (fn frexp) 152932289 0)	(hi (op fmul (gld 8) (i2f (ld frame -192 4))))
-libGLProgrammability	_glp_dtostr	DIFFERENT	97c12904/b04cc (fn round)	FPCLASS:r4	(res (fn frexp) 152932289 1)	(lo (op fmul (gld 8) (i2f (ld frame -192 4))))
-libGLProgrammability	_glp_dtostr	DIFFERENT	97c12904/b04cc (fn round)	FPCLASS:f1	(op fmul (fc 0x1.34413509f79fdp-2) (i2f (ld frame -80 4)))	(op fmul (gld 8) (i2f (ld frame -192 4)))
-libGLProgrammability	_glp_dtostr	DIFFERENT	97c12904/b04cc (fn round)	EXTRA:s38	undef	(w 0x43300000)
-libGLProgrammability	_glp_dtostr	DIFFERENT	97c12904/b04cc (fn round)	EXTRA:s3c	undef	(w (lin 2147483648 (((ld frame -192 4) 1))))
-libGLProgrammability	_glp_dtostr	DIFFERENT	97c12904/b04cc (fn round)	EXTRA:s40	(w 0x43300000)	undef
-libGLProgrammability	_glp_dtostr	DIFFERENT	97c12904/b04cc (fn round)	EXTRA:s44	(w (op xor 0x80000000 (ld frame -80 4)))	undef
+libGLProgrammability	_glp_dtostr	DIFFERENT	97c12904/b04cc (fn round)	FPCLASS:r3	(res (fn frexp) 213535418 0)	(hi (op fmul (fc 0x1.34413509f79fdp-2) (i2f (out frexp 2 0))))
+libGLProgrammability	_glp_dtostr	DIFFERENT	97c12904/b04cc (fn round)	FPCLASS:r4	(res (fn frexp) 213535418 1)	(lo (op fmul (fc 0x1.34413509f79fdp-2) (i2f (out frexp 2 0))))
 libGLProgrammability	__ZNKSs7_M_dataEv	SAME-FLOW				
 libGLProgrammability	__ZNSs7_M_dataEPc	SAME-FLOW				
 libGLProgrammability	__ZNKSs6_M_repEv	SAME-FLOW				
@@ -3320,8 +3177,7 @@ libGLProgrammability	__ZNSsC4ERKSaIcE	SAME-FLOW
 libGLProgrammability	__ZNSsC4ERKSsmm	SAME-FLOW				
 libGLProgrammability	__ZNSsC2ERKSsmmRKSaIcE	SAME-FLOW				
 libGLProgrammability	__ZNSsC1ERKSsmmRKSaIcE	SAME-FLOW				
-libGLProgrammability	__ZNSsC4ERKSsmmRKSaIcE	DIFFERENT	97c138e8/b6dc0 (fn ZNSs12_S_constructIN9__gnu_cxx17__normal_iteratorIPcSsEEEES2_T_S4_RKSaIcESt20forward_iterator_tag)	VALUE:r3	(ld frame -48 4)	(ld frame -136 4)
-libGLProgrammability	__ZNSsC4ERKSsmmRKSaIcE	DIFFERENT	97c138e8/b6dc0 (fn ZNSs12_S_constructIN9__gnu_cxx17__normal_iteratorIPcSsEEEES2_T_S4_RKSaIcESt20forward_iterator_tag)	VALUE:r4	(ld frame -44 4)	(ld frame -132 4)
+libGLProgrammability	__ZNSsC4ERKSsmmRKSaIcE	SAME-FLOW				
 libGLProgrammability	__ZNSsC2EPKcmRKSaIcE	SAME-FLOW				
 libGLProgrammability	__ZNSsC1EPKcmRKSaIcE	SAME-FLOW				
 libGLProgrammability	__ZNSsC4EPKcmRKSaIcE	SAME-FLOW				
@@ -3331,10 +3187,8 @@ libGLProgrammability	__ZNSsC4EmcRKSaIcE	SAME-FLOW
 libGLProgrammability	__ZNSsD2Ev	SAME-FLOW				
 libGLProgrammability	__ZNSsD1Ev	SAME-FLOW				
 libGLProgrammability	__ZNSsD4Ev	DIFFERENT	97c13a58	(fn ZNKSs13get_allocatorEv)	stock-only site	
-libGLProgrammability	__ZNSs6assignEmc	DIFFERENT	97c13df8/b7478 (fn ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_mc)	VALUE:r4	(ld frame -48 4)	(ld frame -136 4)
-libGLProgrammability	__ZNSs6assignEmc	DIFFERENT	97c13df8/b7478 (fn ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_mc)	VALUE:r5	(ld frame -44 4)	(ld frame -132 4)
-libGLProgrammability	__ZNSsaSEc	DIFFERENT	97c13e58/b74d4 (fn ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_mc)	VALUE:r4	(ld frame -48 4)	(ld frame -120 4)
-libGLProgrammability	__ZNSsaSEc	DIFFERENT	97c13e58/b74d4 (fn ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_mc)	VALUE:r5	(ld frame -44 4)	(ld frame -116 4)
+libGLProgrammability	__ZNSs6assignEmc	SAME-FLOW				
+libGLProgrammability	__ZNSsaSEc	SAME-FLOW				
 libGLProgrammability	__ZNSs5beginEv	SAME-FLOW				
 libGLProgrammability	__ZNKSs5beginEv	SAME-FLOW				
 libGLProgrammability	__ZNSs3endEv	SAME-FLOW				
@@ -3344,10 +3198,8 @@ libGLProgrammability	__ZNKSs6rbeginEv	SAME-FLOW
 libGLProgrammability	__ZNSs4rendEv	SAME-FLOW				
 libGLProgrammability	__ZNKSs4rendEv	SAME-FLOW				
 libGLProgrammability	__ZNKSs6lengthEv	SAME-FLOW				
-libGLProgrammability	__ZNSs7replaceEmmPKcm	DIFFERENT	97c14138/b77b0 (fn ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag)	VALUE:r4	(lin 0 (((arg 1) 1) ((ld frame -48 4) 1)))	(lin 0 (((arg 1) 1) ((ld frame -136 4) 1)))
-libGLProgrammability	__ZNSs7replaceEmmPKcm	DIFFERENT	97c14138/b77b0 (fn ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag)	UNRESOLVED:r5	TOP	TOP
-libGLProgrammability	__ZNSs7replaceEmmPKcm	DIFFERENT	97c140f0/b77f8 (fn ZNSs15_M_replace_safeIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_)	VALUE:r4	(lin 0 (((arg 1) 1) ((ld frame -44 4) 1)))	(lin 0 (((arg 1) 1) ((ld frame -132 4) 1)))
-libGLProgrammability	__ZNSs7replaceEmmPKcm	DIFFERENT	97c140f0/b77f8 (fn ZNSs15_M_replace_safeIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_)	UNRESOLVED:r5	TOP	TOP
+libGLProgrammability	__ZNSs7replaceEmmPKcm	UNRESOLVED	97c14138/b77b0 (fn ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag)	UNRESOLVED:r5	TOP	TOP
+libGLProgrammability	__ZNSs7replaceEmmPKcm	UNRESOLVED	97c140f0/b77f8 (fn ZNSs15_M_replace_safeIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_)	UNRESOLVED:r5	TOP	TOP
 libGLProgrammability	__ZNSs6resizeEm	SAME-FLOW				
 libGLProgrammability	__ZNSs5clearEv	SAME-FLOW				
 libGLProgrammability	__ZNKSs5emptyEv	SAME-FLOW				
@@ -3358,34 +3210,25 @@ libGLProgrammability	__ZNSspLERKSs	SAME-FLOW
 libGLProgrammability	__ZNSs6appendEPKc	SAME-FLOW				
 libGLProgrammability	__ZNSspLEPKc	SAME-FLOW				
 libGLProgrammability	__ZNSspLEc	SAME-FLOW				
-libGLProgrammability	__ZNSs6appendERKSsmm	DIFFERENT	97c149e4/b7ed4 (fn ZNSs15_M_replace_safeIN9__gnu_cxx17__normal_iteratorIPcSsEEEERSsS3_S3_T_S5_)	VALUE:r4	(ld frame -64 4)	(ld frame -136 4)
-libGLProgrammability	__ZNSs6appendERKSsmm	DIFFERENT	97c149e4/b7ed4 (fn ZNSs15_M_replace_safeIN9__gnu_cxx17__normal_iteratorIPcSsEEEERSsS3_S3_T_S5_)	VALUE:r5	(ld frame -60 4)	(ld frame -132 4)
-libGLProgrammability	__ZNSs6appendERKSsmm	DIFFERENT	97c149e4/b7ed4 (fn ZNSs15_M_replace_safeIN9__gnu_cxx17__normal_iteratorIPcSsEEEERSsS3_S3_T_S5_)	VALUE:r6	(ld frame -56 4)	(ld frame -128 4)
-libGLProgrammability	__ZNSs6appendERKSsmm	DIFFERENT	97c149e4/b7ed4 (fn ZNSs15_M_replace_safeIN9__gnu_cxx17__normal_iteratorIPcSsEEEERSsS3_S3_T_S5_)	VALUE:r7	(ld frame -52 4)	(ld frame -124 4)
-libGLProgrammability	__ZNSs6appendERKSsmm	DIFFERENT	97c14984/b7e80 (fn ZNSs7reserveEm)	UNRESOLVED:r4	TOP	TOP
-libGLProgrammability	__ZNSs6appendEPKcm	DIFFERENT	97c14a68/b7cb4 (fn ZNSs15_M_replace_safeIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_)	VALUE:r4	(ld frame -48 4)	(ld frame -120 4)
-libGLProgrammability	__ZNSs6appendEPKcm	DIFFERENT	97c14a68/b7cb4 (fn ZNSs15_M_replace_safeIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_)	VALUE:r5	(ld frame -44 4)	(ld frame -116 4)
-libGLProgrammability	__ZNSs6appendEmc	DIFFERENT	97c14ae8/b8ab4 (fn ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_mc)	VALUE:r4	(ld frame -48 4)	(ld frame -120 4)
-libGLProgrammability	__ZNSs6appendEmc	DIFFERENT	97c14ae8/b8ab4 (fn ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_mc)	VALUE:r5	(ld frame -44 4)	(ld frame -116 4)
+libGLProgrammability	__ZNSs6appendERKSsmm	UNRESOLVED	97c14984/b7e80 (fn ZNSs7reserveEm)	UNRESOLVED:r4	TOP	TOP
+libGLProgrammability	__ZNSs6appendEPKcm	SAME-FLOW				
+libGLProgrammability	__ZNSs6appendEmc	SAME-FLOW				
 libGLProgrammability	std__string__push_back	UNPAIRED				
 libGLProgrammability	__ZNSs6insertEN9__gnu_cxx17__normal_iteratorIPcSsEEmc	SAME-FLOW				
 libGLProgrammability	__ZNSs6insertEmPKc	SAME-FLOW				
-libGLProgrammability	__ZNSs6insertEmmc	DIFFERENT	97c15144/b89c0 (fn ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_mc)	VALUE:r4	(ld frame -48 4)	(ld frame -136 4)
-libGLProgrammability	__ZNSs6insertEmmc	DIFFERENT	97c15144/b89c0 (fn ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_mc)	VALUE:r5	(ld frame -48 4)	(ld frame -136 4)
+libGLProgrammability	__ZNSs6insertEmmc	SAME-FLOW				
 libGLProgrammability	__ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEE	SAME-FLOW				
 libGLProgrammability	__ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEES2_	SAME-FLOW				
 libGLProgrammability	__ZNSs7replaceEmmRKSs	SAME-FLOW				
 libGLProgrammability	__ZNSs7replaceEmmPKc	SAME-FLOW				
-libGLProgrammability	__ZNSs7replaceEmmmc	DIFFERENT	97c1543c/b88bc (fn ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_mc)	VALUE:r4	(ld frame -48 4)	(ld frame -136 4)
-libGLProgrammability	__ZNSs7replaceEmmmc	DIFFERENT	97c1543c/b88bc (fn ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_mc)	VALUE:r5	(ld frame -44 4)	(ld frame -132 4)
-libGLProgrammability	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcm	DIFFERENT	97c1549c/b86b8 (fn ZNSs7replaceEmmPKcm)	VALUE:r4	(lin 0 (((arg 1) 1) ((ld frame -48 4) 4294967295)))	(lin 0 (((arg 1) 1) ((ld frame -136 4) 4294967295)))
-libGLProgrammability	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_RKSs	DIFFERENT	97c154fc/b8720 (fn ZNSs7replaceEmmPKcm)	VALUE:r4	(lin 0 (((arg 1) 1) ((ld frame -48 4) 4294967295)))	(lin 0 (((arg 1) 1) ((ld frame -136 4) 4294967295)))
+libGLProgrammability	__ZNSs7replaceEmmmc	SAME-FLOW				
+libGLProgrammability	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcm	SAME-FLOW				
+libGLProgrammability	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_RKSs	SAME-FLOW				
 libGLProgrammability	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKc	SAME-FLOW				
-libGLProgrammability	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_mc	DIFFERENT	97c155e0/b8814 (fn ZNSs9_M_mutateEmmm)	VALUE:r4	(lin 0 (((arg 1) 1) ((ld frame -48 4) 4294967295)))	(lin 0 (((arg 1) 1) ((ld frame -136 4) 4294967295)))
-libGLProgrammability	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_mc	DIFFERENT	97c155fc/b8838 (fn memset)	VALUE:r3	(lin 0 (((arg 1) 1) ((ld frame -48 4) 4294967295) ((ld (arg 0) 0 4) 1)))	(lin 0 (((arg 1) 1) ((ld frame -136 4) 4294967295) ((ld (arg 0) 0 4) 1)))
-libGLProgrammability	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcS4_	DIFFERENT	97c15660/b8d28 (fn ZNSs7replaceEmmPKcm)	VALUE:r4	(lin 0 (((arg 1) 1) ((ld frame -48 4) 4294967295)))	(lin 0 (((arg 1) 1) ((ld frame -136 4) 4294967295)))
-libGLProgrammability	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S2_S2_	DIFFERENT	97c156c0/b8d88 (fn ZNSs7replaceEmmPKcm)	VALUE:r4	(lin 0 (((arg 1) 1) ((ld frame -48 4) 4294967295)))	(lin 0 (((arg 1) 1) ((ld frame -136 4) 4294967295)))
-libGLProgrammability	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_NS0_IPKcSsEES5_	DIFFERENT	97c15720/b8de8 (fn ZNSs7replaceEmmPKcm)	VALUE:r4	(lin 0 (((arg 1) 1) ((ld frame -48 4) 4294967295)))	(lin 0 (((arg 1) 1) ((ld frame -136 4) 4294967295)))
+libGLProgrammability	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_mc	SAME-FLOW				
+libGLProgrammability	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcS4_	SAME-FLOW				
+libGLProgrammability	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S2_S2_	SAME-FLOW				
+libGLProgrammability	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_NS0_IPKcSsEES5_	SAME-FLOW				
 libGLProgrammability	__ZNSs4swapERSs	SAME-FLOW				
 libGLProgrammability	__ZNKSs5c_strEv	SAME-FLOW				
 libGLProgrammability	__ZNKSs4dataEv	SAME-FLOW				
@@ -3430,8 +3273,7 @@ libGLProgrammability	__ZNSsC2IN9__gnu_cxx17__normal_iteratorIPcSsEEEET_S4_RKSaIc
 libGLProgrammability	__ZNSsC4IN9__gnu_cxx17__normal_iteratorIPcSsEEEET_S4_RKSaIcE	SAME-FLOW				
 libGLProgrammability	__ZNSsC2IN9__gnu_cxx17__normal_iteratorIPKcSsEEEET_S5_RKSaIcE	SAME-FLOW				
 libGLProgrammability	__ZNSsC4IN9__gnu_cxx17__normal_iteratorIPKcSsEEEET_S5_RKSaIcE	SAME-FLOW				
-libGLProgrammability	__ZNSs15_M_replace_safeIN9__gnu_cxx17__normal_iteratorIPcSsEEEERSsS3_S3_T_S5_	DIFFERENT	97c16d80/ba0d4 (fn ZNSs13_S_copy_charsEPcN9__gnu_cxx17__normal_iteratorIS_SsEES2_)	VALUE:r3	(lin 0 (((arg 1) 1) ((ld frame -48 4) 4294967295) ((ld (arg 0) 0 4) 1)))	(lin 0 (((arg 1) 1) ((ld frame -136 4) 4294967295) ((ld (arg 0) 0 4) 1)))
-libGLProgrammability	__ZNSs15_M_replace_safeIN9__gnu_cxx17__normal_iteratorIPcSsEEEERSsS3_S3_T_S5_	DIFFERENT	97c16d64/ba0b0 (fn ZNSs9_M_mutateEmmm)	VALUE:r4	(lin 0 (((arg 1) 1) ((ld frame -48 4) 4294967295)))	(lin 0 (((arg 1) 1) ((ld frame -136 4) 4294967295)))
+libGLProgrammability	__ZNSs15_M_replace_safeIN9__gnu_cxx17__normal_iteratorIPcSsEEEERSsS3_S3_T_S5_	SAME-FLOW				
 libGLProgrammability	std__string___M_replace_safe___gnu_cxx____normal_iterator_char_const__std__string__	UNPAIRED				
 libGLProgrammability	___cxa_pure_virtual	DIFFERENT	ba7f8	(fn free)		head-only site
 libGLProgrammability	__ZdlPv	SAME-FLOW				
@@ -3540,7 +3382,6 @@ libGLProgrammability	__ZNSt9bad_allocD0Ev	SAME-FLOW
 libGLProgrammability	__ZNSt9bad_allocD4Ev	SAME-FLOW				
 libGLProgrammability	__gxx_exception_cleanup	UNRESOLVED	97c19304/bcae0 (fn cxa_free_exception)	UNRESOLVED:r3	TOP	TOP
 libGLProgrammability	__gxx_exception_cleanup	UNRESOLVED	97c192ec/bcac8 indirect	UNRESOLVED:r3	TOP	TOP
-libGLProgrammability	__gxx_exception_cleanup	UNRESOLVED	97c192ec/bcac8 indirect	UNRESOLVED:r4	TOP	TOP
 libGLProgrammability	__Z21size_of_encoded_valueh	SAME-FLOW				
 libGLProgrammability	__Z12read_uleb128PKhPj	SAME-FLOW				
 libGLProgrammability	__Z12read_sleb128PKhPi	SAME-FLOW				
@@ -3556,10 +3397,10 @@ libGLProgrammability	__Unwind_GetLanguageSpecificData	SAME-FLOW
 libGLProgrammability	__Unwind_GetRegionStart	SAME-FLOW				
 libGLProgrammability	__Unwind_GetDataRelBase	SAME-FLOW				
 libGLProgrammability	__Unwind_GetTextRelBase	SAME-FLOW				
-libGLProgrammability	_uw_update_context_1	DIFFERENT	97c1b6a4/bf374 (fn execute_stack_op)	VALUE:r3	(res (fn read_uleb128) 48069906 0)	(res (fn read_uleb128_97c1c41c) 20603525 0)
-libGLProgrammability	_uw_update_context_1	DIFFERENT	97c1b6a4/bf374 (fn execute_stack_op)	VALUE:r4	(lin 0 (((ld frame -48 4) 1) ((res (fn read_uleb128) 48069906 0) 1)))	(lin 0 (((ld frame -136 4) 1) ((res (fn read_uleb128_97c1c41c) 20603525 0) 1)))
-libGLProgrammability	_uw_update_context_1	DIFFERENT	97c1b72c/bf404 (fn execute_stack_op)	VALUE:r3	(res (fn read_uleb128) 124384400 0)	(res (fn read_uleb128_97c1c41c) 40495738 0)
-libGLProgrammability	_uw_update_context_1	DIFFERENT	97c1b72c/bf404 (fn execute_stack_op)	VALUE:r4	(lin 0 (((ld frame -44 4) 1) ((res (fn read_uleb128) 124384400 0) 1)))	(lin 0 (((ld frame -132 4) 1) ((res (fn read_uleb128_97c1c41c) 40495738 0) 1)))
+libGLProgrammability	_uw_update_context_1	DIFFERENT	97c1b6a4/bf374 (fn execute_stack_op)	VALUE:r3	(res (fn read_uleb128) 37433275 0)	(res (fn read_uleb128_97c1c41c) 123107046 0)
+libGLProgrammability	_uw_update_context_1	DIFFERENT	97c1b6a4/bf374 (fn execute_stack_op)	VALUE:r4	(lin 0 (((out read_uleb128 1 0) 1) ((res (fn read_uleb128) 37433275 0) 1)))	(lin 0 (((out read_uleb128_97c1c41c 1 0) 1) ((res (fn read_uleb128_97c1c41c) 123107046 0) 1)))
+libGLProgrammability	_uw_update_context_1	DIFFERENT	97c1b72c/bf404 (fn execute_stack_op)	VALUE:r3	(res (fn read_uleb128) 32050748 0)	(res (fn read_uleb128_97c1c41c) 79798322 0)
+libGLProgrammability	_uw_update_context_1	DIFFERENT	97c1b72c/bf404 (fn execute_stack_op)	VALUE:r4	(lin 0 (((out read_uleb128 1 0) 1) ((res (fn read_uleb128) 32050748 0) 1)))	(lin 0 (((out read_uleb128_97c1c41c 1 0) 1) ((res (fn read_uleb128_97c1c41c) 79798322 0) 1)))
 libGLProgrammability	_uw_update_context_1	DIFFERENT	97c1b72c/bf404 (fn execute_stack_op)	UNRESOLVED:r6	TOP	TOP
 libGLProgrammability	_uw_update_context_1	DIFFERENT	97c1b690	(fn read_uleb128)	stock-only site	
 libGLProgrammability	_uw_update_context_1	DIFFERENT	97c1b718	(fn read_uleb128)	stock-only site	
@@ -3678,41 +3519,23 @@ libGLProgrammability	__ZNSt14overflow_errorD0Ev	SAME-FLOW
 libGLProgrammability	__ZNSt15underflow_errorD0Ev	SAME-FLOW				
 GA	__SetDestination	DIFFERENT	1754/140c (fn SetSurface)	VALUE:r4	(op rlw (arg 1) 0xb 0x14 0x14)	(lin 0 (((op rlw (arg 1) 0 0x1f 0x1f) 2048)))
 GA	__UnlockSurface	DIFFERENT	1894/1668 (fn io_connect_method_scalarI_scalarO)	VALUE:r9	(arg 0)	(ld (lin 12 (((arg 0) 1))) 0 4)
-GA	__UnlockSurface	DIFFERENT	1894/1668 (fn io_connect_method_scalarI_scalarO)	VALUE:s38	(w 1)	(w 0)
-GA	__UnlockSurface	DIFFERENT	1894/1668 (fn io_connect_method_scalarI_scalarO)	EXTRA:s3c	(w (arg 1))	undef
-GA	__UnlockSurface	DIFFERENT	1894/1668 (fn io_connect_method_scalarI_scalarO)	EXTRA:s40	undef	(w 1)
-GA	__UnlockSurface	DIFFERENT	1894/1668 (fn io_connect_method_scalarI_scalarO)	EXTRA:s44	undef	(w (arg 1))
 GA	__SwapSurface	DIFFERENT	1924/1760 (fn io_connect_method_scalarI_scalarO)	VALUE:r9	(arg 6)	(ld (lin 12 (((arg 0) 1))) 0 4)
-GA	__SwapSurface	DIFFERENT	1924/1760 (fn io_connect_method_scalarI_scalarO)	EXTRA:s38	(w 1)	undef
-GA	__SwapSurface	DIFFERENT	1924/1760 (fn io_connect_method_scalarI_scalarO)	EXTRA:s3c	(w (arg 1))	undef
-GA	__SwapSurface	DIFFERENT	1924/1760 (fn io_connect_method_scalarI_scalarO)	EXTRA:s40	undef	(w 1)
-GA	__SwapSurface	DIFFERENT	1924/1760 (fn io_connect_method_scalarI_scalarO)	EXTRA:s44	undef	(w (arg 1))
 GA	__Probe	SAME-FLOW				
 GA	__AddRef	SAME-FLOW				
 GA	__Synchronize	SAME-FLOW				
 GA	__GetBeamPosition	DIFFERENT	2244/2918 (fn io_connect_method_structureI_structureO)	VALUE:r9	(ld (lin 144 (((arg 0) 1))) 0 4)	(ld (lin 12 (((arg 0) 1))) 0 4)
-GA	__WaitSurface	DIFFERENT	22b4/29f4 (fn io_connect_method_scalarI_structureI)	EXTRA:s38	undef	(w (ld (ld (lin 40 (((arg 2) 1))) 0 4) 0 4))
-GA	__WaitSurface	DIFFERENT	22b4/29f4 (fn io_connect_method_scalarI_structureI)	EXTRA:s3c	undef	(w 0)
 GA	__WaitSurface	DIFFERENT	2284	(unk stock@22c0)	stock-only site	
 GA	_ATIRadeonX1000GAFactory	SAME-FLOW				
 GA	__Reset	DIFFERENT	24f0/2d14 (fn IOConnectMapMemory)	VALUE:r9	(arg 6)	(gld 4)
 GA	__Reset	DIFFERENT	2578/2e70 (fn IOConnectMapMemory)	UNRESOLVED:r9	TOP	(gld 4)
 GA	__Reset	DIFFERENT	2578/2e70 (fn IOConnectMapMemory)	UNRESOLVED:r10	TOP	undef
-GA	__Reset	DIFFERENT	2578/2e70 (fn IOConnectMapMemory)	UNRESOLVED:s38	TOP	undef
-GA	__Reset	DIFFERENT	2578/2e70 (fn IOConnectMapMemory)	EXTRA:s3c	undef	(w (res (fn IOConnectMapMemory) 17301902 0))
-GA	__Reset	DIFFERENT	2578/2e70 (fn IOConnectMapMemory)	UNRESOLVED:s40	undef	TOP
-GA	__Reset	DIFFERENT	2578/2e70 (fn IOConnectMapMemory)	UNRESOLVED:s48	undef	TOP
 GA	_radeon3DCopySetup	SAME-FLOW				
 GA	__WaitComplete	DIFFERENT-EXTRA	3f14/646c (fn io_connect_method_scalarI_structureI)	EXTRA:r9	undef	(ld (lin 12 (((arg 0) 1))) 0 4)
 VA	ava_destroy_renderer	SAME-FLOW				
 VA	_AVACreateRendererDVDExt	SAME-FLOW				
 VA	_AVAGetRendererInfo	DIFFERENT	2550/1cdc (fn strlcpy)	VALUE:r4	0xd3b0	(str b'ATIVADriver ')
-VA	ava_delete_image	DIFFERENT-EXTRA	2978/25e0 (fn io_connect_method_scalarI_structureI)	EXTRA:s38	undef	(w (ld (ld (lin 40 (((arg 1) 1))) 0 4) 0 4))
+VA	ava_delete_image	SAME-FLOW				
 VA	ava_wait_for_stamps	DIFFERENT	2d48/2d90 (fn io_connect_method_scalarI_structureI)	VALUE:r9	(arg 6)	(sp -92)
-VA	ava_wait_for_stamps	DIFFERENT	2d48/2d90 (fn io_connect_method_scalarI_structureI)	VALUE:s38	(w (ld (lin 2760 (((arg 0) 1) ((arg 2) 8))) 0 4))	(w (lin 1372 (((arg 0) 1) ((arg 2) 8))))
-VA	ava_wait_for_stamps	DIFFERENT	2d48/2d90 (fn io_connect_method_scalarI_structureI)	EXTRA:s3c	(w (ld (lin 2764 (((arg 0) 1) ((arg 2) 8))) 0 4))	undef
-VA	ava_wait_for_stamps	DIFFERENT	2d48/2d90 (fn io_connect_method_scalarI_structureI)	EXTRA:s40	undef	(w (ld (lin 2760 (((arg 0) 1) ((arg 2) 8))) 0 4))
-VA	ava_wait_for_stamps	DIFFERENT	2d48/2d90 (fn io_connect_method_scalarI_structureI)	EXTRA:s44	undef	(w (ld (lin 2764 (((arg 0) 1) ((arg 2) 8))) 0 4))
 VA	ava_get_property	SAME-FLOW				
 VA	ava_get_image_descs	SAME-FLOW				
 VA	ava_new_handle	SAME-FLOW				
@@ -3721,11 +3544,6 @@ VA	ava_noop_49f0	SAME-FLOW
 VA	ava_noop_4a00	SAME-FLOW				
 VA	ava_queue_display	SAME-FLOW				
 VA	ava_set_macrovision	DIFFERENT	52b8/8270 (fn io_connect_method_scalarI_scalarO)	VALUE:r9	(arg 6)	(ld (lin 20 (((arg 0) 1))) 0 4)
-VA	ava_set_macrovision	DIFFERENT	52b8/8270 (fn io_connect_method_scalarI_scalarO)	EXTRA:s38	(w 0)	undef
-VA	ava_set_macrovision	DIFFERENT	52b8/8270 (fn io_connect_method_scalarI_scalarO)	EXTRA:s3c	(w 0x92)	undef
-VA	ava_set_macrovision	DIFFERENT	52b8/8270 (fn io_connect_method_scalarI_scalarO)	VALUE:s40	(w (arg 1))	(w 0)
-VA	ava_set_macrovision	DIFFERENT	52b8/8270 (fn io_connect_method_scalarI_scalarO)	EXTRA:s44	undef	(w 0x92)
-VA	ava_set_macrovision	DIFFERENT	52b8/8270 (fn io_connect_method_scalarI_scalarO)	EXTRA:s48	undef	(w (arg 1))
 VA	ava_noop_5d60	SAME-FLOW				
 VA	ava_build_stage_program	DIFFERENT	6d70/b6e8 (fn ava_emit_us_vector_data)	UNRESOLVED:r3	TOP	TOP
 VA	ava_build_stage_program	DIFFERENT	6d70/b6e8 (fn ava_emit_us_vector_data)	VALUE:r4	0x10000	(fnaddr text)

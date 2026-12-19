@@ -352,19 +352,19 @@ GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcbb4/eb714 (fn ildisPrintTexel
 GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcbb4/eb714 (fn ildisPrintTexelOffsets)	EXTRA:r8	undef	(arg 5)
 GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcbb4/eb714 (fn ildisPrintTexelOffsets)	EXTRA:r9	undef	(arg 6)
 GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcbb4/eb714 (fn ildisPrintTexelOffsets)	EXTRA:r10	undef	(arg 7)
-GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	VALUE:r4	(res (fn ildisSkipToken) 124714 1)	(arg 0)
+GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	VALUE:r4	(res (fn ildisSkipToken) 35505038 1)	(arg 0)
 GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	EXTRA:r5	undef	(arg 2)
 GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	EXTRA:r6	undef	(arg 0)
 GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	EXTRA:r7	undef	(arg 0)
 GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	EXTRA:r8	undef	(arg 0)
 GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	EXTRA:r9	undef	(arg 0)
 GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	EXTRA:r10	undef	(arg 0)
-GLDriver	ildisPrintProgram	DIFFERENT	e06d4/f3044 (fn ildisRun)	VALUE:r4	(res (fn ildisPrintHeader) 156871418 1)	(arg 0)
+GLDriver	ildisPrintProgram	DIFFERENT	e06d4/f3044 (fn ildisRun)	VALUE:r4	(res (fn ildisPrintHeader) 28019724 1)	(arg 0)
 GLDriver	ildisPrintProgram	DIFFERENT	e06d4/f3044 (fn ildisRun)	EXTRA:r5	undef	(arg 2)
 GLDriver	ildisPrintProgram	DIFFERENT	e06d4/f3044 (fn ildisRun)	EXTRA:r6	undef	(arg 0)
 GLDriver	ildisPrintProgram	DIFFERENT	e06d4/f3044 (fn ildisRun)	EXTRA:r7	undef	(arg 0)
 GLDriver	ildisPrintProgram	DIFFERENT	e06d4/f3044 (fn ildisRun)	EXTRA:r8	undef	(arg 0)
-GLDriver	ildisDisassembleBody	DIFFERENT	e078c/f313c (fn ildisRun)	VALUE:r4	(res (fn memset) 97426726 1)	(arg 0)
+GLDriver	ildisDisassembleBody	DIFFERENT	e078c/f313c (fn ildisRun)	VALUE:r4	(res (fn memset) 63502509 1)	(arg 0)
 GLDriver	ildisDisassembleBody	DIFFERENT	e078c/f313c (fn ildisRun)	EXTRA:r5	undef	0x200
 GLDriver	ildisDisassembleBody	DIFFERENT	e078c/f313c (fn ildisRun)	EXTRA:r6	undef	(arg 3)
 GLDriver	ildisDisassembleBody	DIFFERENT	e078c/f313c (fn ildisRun)	EXTRA:r7	undef	(arg 4)
@@ -385,8 +385,8 @@ GLDriver	Compiler__setTableEntry534	SAME-FLOW
 GLDriver	Compiler__propagateFlag5a1Bit1	SAME-FLOW				
 GLDriver	Compiler__selectEntry534ByProgramFlags	SAME-FLOW				
 GLDriver	Compiler__selectBlockByProgramFlags	SAME-FLOW				
-GLDriver	MachineCodeWriter__accumulateStats	SAME-FLOW				
-GLDriver	MachineCodeWriter__encodeBlockViaSink	DIFFERENT	e2834/f4ec4 indirect	VALUE:r9	(ld (lin 32 (((arg 1) 1))) 0 4)	(arg 6)
+GLDriver	MachineCodeWriter__accumulateStats	DIFFERENT	e2808/f4e98 indirect	VALUE:r9	(ld (lin 28 (((arg 1) 1))) 0 4)	(arg 1)
+GLDriver	MachineCodeWriter__encodeBlockViaSink	SAME-FLOW				
 GLDriver	EncoderState__emitBlock	SAME-FLOW				
 GLDriver	EncoderState__sinkIsOverflowed	SAME-FLOW				
 GLDriver	Block__accept	SAME-FLOW				
@@ -416,7 +416,7 @@ GLDriver	Block__hasDominatedChildren	SAME-FLOW
 GLDriver	Program__ensureVRegType13	DIFFERENT	ff2a0	(fn VRegPool__create)		head-only site
 GLDriver	Program__ensureVRegType13	DIFFERENT	ff274	(fn VRegPool__find)		head-only site
 GLDriver	Program__ensureVRegType13	DIFFERENT	ec1e0	(fn VRegPool__findOrCreate)	stock-only site	
-GLDriver	callTargetSlot25	DIFFERENT	ec204/ff2d0 indirect	VALUE:r5	(ld (lin 8 (((arg 0) 1))) 0 4)	(arg 2)
+GLDriver	callTargetSlot25	SAME-FLOW				
 GLDriver	Program__insertBlockBefore	SAME-FLOW				
 GLDriver	Program__insertBlockAfter	SAME-FLOW				
 GLDriver	Program__prependBlock	SAME-FLOW				
@@ -477,7 +477,6 @@ GLDriver	IRInst__getOperandSource	SAME-FLOW
 GLDriver	IRInst__dropCounterAndDeleteIfUnused	SAME-FLOW				
 GLDriver	IRInst__detachWhenTracking	SAME-FLOW				
 GLDriver	IRInst__getDefiningField128	UNRESOLVED	105cec/119908 indirect	UNRESOLVED:r3	TOP	(ld (lin 140 (((arg 0) 1) ((arg 1) 24))) 0 4)
-GLDriver	IRInst__getDefiningField128	UNRESOLVED	105cec/119908 indirect	UNRESOLVED:r4	TOP	(res (fn IRInst__getOperandSource) 124714 1)
 GLDriver	IRInst__scaleByOutputScale	SAME-FLOW				
 GLDriver	IRInst__clampOutputValue	SAME-FLOW				
 GLDriver	IRInst__applyNegateModifier	SAME-FLOW				
