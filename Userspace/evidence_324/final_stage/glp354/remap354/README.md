@@ -5,6 +5,6 @@ Files: `head354_{rz,ctx,imp}_blocks.tsv` = `ID<TAB>hexaddr,hexaddr,...` (head354
 
 Source of each row's leader list:
 - 965 rows (501 rz + 235 ctx + 229 imp): H's `glprog_rebuilt_leaders_head354_dec19.tsv` verbatim (includes the 9 changed functions).
-- 683 rows: computed by `mk_remap.py` from the head354 disassembly (entry, branch targets, after b/bc, after bl/bcl/bctrl; reachable from entry only; PIC `bcl 20,31,+4` is not a call). Check: the same rule reproduces H's list exactly for 744/761 of H's rows; the 17 misses are all functions with a `bctr` jump table (my list is a strict subset of H's there: jump-table targets not followed).
+- 708 rows (206 rz + 244 ctx + 258 imp): computed by `mk_remap.py` from the head354 disassembly (entry, branch targets, after b/bc, after bl/bcl/bctrl; reachable from entry only; PIC `bcl 20,31,+4` is not a call). Check: the same rule reproduces H's list exactly for 744/761 of H's rows; the 17 misses are all functions with a `bctr` jump table (my list is a strict subset of H's there: jump-table targets not followed).
 - 83 rows computed here contain a `bctr` jump table, so their lists can miss table-target leaders: listed in `own_jumptable_rows.txt` (type, id, name). Do not count them as exact; H's method for table targets is needed for them.
 No run on the G5 was made for this file.
