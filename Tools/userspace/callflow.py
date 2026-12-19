@@ -269,6 +269,14 @@ class State:
         s = State(); s.r = dict(self.r); s.mem = dict(self.mem); s.fresh = set(self.fresh); s.cmp = self.cmp; return s
 TOPWHY = {}
 PHIU = {}
+def reaches(g, a, b):
+    seen = {a}; st = [a]
+    while st:
+        x = st.pop()
+        if x == b: return True
+        for y in g.get(x, ()):
+            if y not in seen: seen.add(y); st.append(y)
+    return False
 def subst(v, old, new):
     if v == old: return new
     if isinstance(v, tuple):
@@ -292,7 +300,7 @@ def mksel(u):
         else: flat.add(e)
     for p_ in [e for e in flat if isinstance(e, tuple) and e and e[0] == 'phi']:
         for e in [e for e in flat if not (isinstance(e, tuple) and e and e[0] == 'phi')]:
-            if p_[1] != e and occurs(e, p_[1]) and p_ in flat: flat.discard(p_); flat.add(('phi', e))      # sel{x, phi(g(x))}: the walk from x (list/pointer chase) = phi(x)
+            if p_[1] != e and occurs(e, p_[1]) and p_ in flat: flat.discard(p_); flat.add(('phi', e)); PHIU.setdefault(e, set()).update(subst(u, p_, ('phi', e)) for u in PHIU.get(p_[1], ()))      # sel{x, phi(g(x))}: the walk from x (list/pointer chase) = phi(x); rev 10: the rotated loop's updates move to the new phi
     flat = {e for e in flat if not (isinstance(e, tuple) and e and e[0] != 'phi' and ('phi', e) in flat)}
     ph_ = [e[1] for e in flat if isinstance(e, tuple) and e and e[0] == 'phi']
     flat = {e for e in flat if (isinstance(e, tuple) and e and e[0] == 'phi') or not any(i_ != e and occurs(i_, e) for i_ in ph_)}   # a value derived from a loop phi's init is subsumed by that phi (the walk)
@@ -370,14 +378,15 @@ class Analyzer:
             for r_ in ARGR + ARGF + ['r%d' % i for i in range(0, 32) if i != 1] + ['f%d' % i for i in range(0, 32)]:
                 if r_ in init_from.r: init.r[r_] = init_from.r[r_]
             init.fresh = set(init_from.fresh)
-        entry = {lo: init}; work = [lo]; visits = collections.Counter()
+        entry = {lo: init}; work = [lo]; visits = collections.Counter(); gedges = {}
         while work:
             b = work.pop(0); visits[b] += 1
             if visits[b] > 12: continue
             st = entry[b].copy(); succ = self.exec_block(b, st)
             for s_, sst in succ:
                 if s_ not in self.blocks: continue
-                nst, ch = merge(entry.get(s_), sst, s_, s_ <= b)
+                gedges.setdefault(b, set()).add(s_)
+                nst, ch = merge(entry.get(s_), sst, s_, (s_ <= b) if s_ not in entry else reaches(gedges, s_, b))      # rev 10: a back edge = the target already has an entry state and can reach the source over the observed edges (rotated loops laid out forward)
                 if s_ not in entry or ch: entry[s_] = nst; work.append(s_) if s_ not in work else None
         self.phiu = {k: frozenset(v) for k, v in PHIU.items()}
         self.topwhy = {k: sorted(v) for k, v in TOPWHY.items()}
@@ -1098,6 +1107,12 @@ def main():
     one = a[a.index('--name') + 1] if '--name' in a else None
     outp = a[a.index('--out') + 1] if '--out' in a else None
     verbose = '--verbose' in a
+    allrows = '--all' in a
+    pairmap = {}
+    if '--pairmap' in a:
+        for l_ in open(a[a.index('--pairmap') + 1]):
+            q_ = l_.rstrip('\n').split('\t')
+            if len(q_) >= 4 and q_[2] in ('alias', 'sig'): pairmap[(q_[0], q_[1])] = q_[3]
     rows = [l.rstrip('\n').split('\t') for l in open(LEDGER)][1:]
     aliases = load_aliases()
     out = []; tally = collections.Counter()
@@ -1140,22 +1155,23 @@ def main():
             return ('unk', 'head@%x' % t)
         def alias_fn(n): return canon(aliases.get(n, n))
         for r in rows:
-            if r[0] != corp or (r[5] not in CLOSED and not one): continue
+            if r[0] != corp or (r[5] not in CLOSED and not one and not allrows): continue
             if one and r[1] != one: continue
             name = r[1]
             try: sa = int(r[2], 16); size = int(r[3])
-            except Exception: tally[(corp, 'ERROR')] += 1; out.append((corp, name, 'ERROR', 'bad ledger address', '', '', '')); continue
+            except Exception: tally[(corp, 'ERROR')] += 1; out.append((corp, name, 'ERROR', 'bad ledger address', '', '', '', r[5])); continue
             ha = None
             for n in (name, '_' + name, '__' + name, aliases.get(name, '')):
                 if n and canon(n) in hidx: ha = hidx[canon(n)]; break
+            if ha is None and (corp, name) in pairmap and pairmap[(corp, name)] in H.fsyms: ha = H.fsyms[pairmap[(corp, name)]]
             if ha is None:
-                tally[(corp, 'UNPAIRED')] += 1; out.append((corp, name, 'UNPAIRED', '', '', '', '')); continue
+                tally[(corp, 'UNPAIRED')] += 1; out.append((corp, name, 'UNPAIRED', '', '', '', '', r[5])); continue
             try:
                 AS_ = Analyzer(S, sres); Sa = AS_.run(sa, sa + size)
                 hend = H.fn_extent(ha, size * 3);
                 AH_ = Analyzer(H, hres); Ha = AH_.run(ha, min(hend, ha + max(size * 6, 0x200)))
             except Exception as e:
-                tally[(corp, 'ERROR')] += 1; out.append((corp, name, 'ERROR', repr(e)[:80], '', '', '')); continue
+                tally[(corp, 'ERROR')] += 1; out.append((corp, name, 'ERROR', repr(e)[:80], '', '', '', r[5])); continue
             # canonical callee names: map aliases both ways
             for site in Sa + Ha:
                 c = site.callee
@@ -1171,10 +1187,10 @@ def main():
             elif nphi: v = 'SAME-LOOP'
             for ab in ABSORBED: LEAFLOG.append((corp, name, v) + ab)
             tally[(corp, v)] += 1
-            if not det: out.append((corp, name, v, '', '', '', ''))
-            for d in det: out.append((corp, name, v, d[1], d[2], d[3], d[4]))
+            if not det: out.append((corp, name, v, '', '', '', '', r[5]))
+            for d in det: out.append((corp, name, v, d[1], d[2], d[3], d[4], r[5]))
             if verbose: print(corp, name, v, len(Sa), len(Ha))
-    txt = 'corpus\trow\tverdict\tsite\treg\tstock_form\thead_form\n' + '\n'.join('\t'.join(map(str, x)) for x in out) + '\n'
+    txt = 'corpus\trow\tverdict\tsite\treg\tstock_form\thead_form\tstate\n' + '\n'.join('\t'.join(map(str, x)) for x in out) + '\n'
     if outp:
         open(outp, 'w').write(txt)
         open(outp.replace('callflow_', 'leaf_absorbed_'), 'w').write('corpus\trow\tverdict\tcallee\tstores_matched\tsubcalls_matched\n' + ''.join('\t'.join(map(str, x)) + '\n' for x in LEAFLOG))
