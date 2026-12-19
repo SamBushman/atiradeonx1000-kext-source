@@ -88,7 +88,9 @@ def run(spec, cmd, img, entry, target, datafile):
     regs = {k: 0x12345679 for k in range(3, 11)}      # an argument the spec does not set is a harness-random value: use a nonzero stand-in so a model that needs 0 but does not say so is caught
     try:
         for k, a in sorted(args.items()):
-            if k >= 8: uc.mem_write(sr.STACK_TOP + 0x38 + 4 * (k - 8), int(a[1], 0).to_bytes(4, 'big')); continue
+            if k >= 8:
+                v8 = (build(a[1]) + (int(a[3], 0) if len(a) > 3 else 0)) if a[0] == 'ptr' else int(a[1], 0)
+                uc.mem_write(sr.STACK_TOP + 0x38 + 4 * (k - 8), (v8 & 0xffffffff).to_bytes(4, 'big')); continue
             if a[0] == 'rel' and a[2] == 'val': regs[3 + k] = (regs[3 + int(a[1])] + int(a[3], 0)) & 0xffffffff   # arg N rel M val D: value of argument M plus D (earlier line)
             elif a[0] == 'ptr': regs[3 + k] = build(a[1]) + (int(a[3], 0) if len(a) > 3 else 0)
             elif a[0] == 'pick': regs[3 + k] = int(a[1], 0)
@@ -242,6 +244,7 @@ def run(spec, cmd, img, entry, target, datafile):
         if uc.reg_read(pc_.UC_PPC_REG_PC) == 0xdead0000: st['returned'] = True
     except Exception as e:
         if not st['hit']: st['why'] = 'FAULT %s at %x' % (str(e)[:30], uc.reg_read(pc_.UC_PPC_REG_PC))
+        elif os.environ.get('SC_FULL'): sys.stderr.write('FAULT-AFTER-HIT %s at %x (r3=%x)\n' % (str(e)[:30], uc.reg_read(pc_.UC_PPC_REG_PC), uc.reg_read(pc_.UC_PPC_REG_3)))
     if st.get('allread') is not None: sys.stderr.write('UNWRITTEN-READS %s %s\n' % (spec.split('/')[-1], ' '.join('%x' % o if o >= 0 else '-%x' % -o for o in sorted(st['allread']))))
     if st.get('first') is not None: sys.stderr.write('STACKREAD %s %s\n' % (spec.split('/')[-1], ('pc=%x off=%+#x size=%d' % st['first'][0]) if st['first'] else 'none'))
     if os.environ.get('SC_COVER'): sys.stderr.write('COVER %s returned=%s why=%s %s\n' % (spec.split('/')[-1], bool(st.get('returned')), st['why'].replace(' ', '_') if not st.get('returned') else '-', ' '.join('%x' % a for a in sorted(st.get('seen', ())) if a != 0xdead0000)))
