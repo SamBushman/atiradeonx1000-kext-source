@@ -1,0 +1,4 @@
+closed-state rows with a DIFFERENT flow verdict (f360 head): 21 rows
+  VALUE differences at a compared argument (4): ildisDisassembleBody, ildisPrintProgram, __ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_i, _uw_update_context_1
+  COUNT (call site present in only one image: inlined/merged/outlined callee) (12): __WaitSurface, vsDisassemble, _glPNTrianglesfATIX_CompExec, _gleCreateFuncCacheElem, ParseOperand__GetLogicalSize, TAllocation__checkAllocList, TParseContext__error, _InitCPP, _PPCRuntimeCompilerFree, _PPParserGetPart, __ZNSt13runtime_errorC4ERKSs, _read_encoded_value_with_base_97c1c498
+  EXTRA (head passes an extra argument register; stock undef) (5): _gleImagingPackData, _gleImagingUnpackData, TParseContext__constErrorCheck, TParseContext__samplerErrorCheck, TParseContext__structQualifierErrorCheck

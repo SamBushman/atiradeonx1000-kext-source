@@ -1,0 +1,268 @@
+corpus	row	verdict	site	reg	stock_form	head_form	state
+VA	dyld_stub_binding_helper	SAME-FLOW					UNCOVERED
+VA	__dyld_func_lookup	SAME-FLOW					UNCOVERED
+VA	_cxa_atexit_check_2	UNPAIRED					UNCOVERED
+VA	_cxa_atexit_check_1	UNPAIRED					UNCOVERED
+VA	_check_cxa_atexit	UNPAIRED					UNCOVERED
+VA	_find_atexit_10_3	UNPAIRED					UNCOVERED
+VA	pic_jump_strcmp_1424	UNPAIRED					UNCOVERED
+VA	pic_jump_dyld_func_lookup_1444	UNPAIRED					UNCOVERED
+VA	_get_globals	UNPAIRED					UNCOVERED
+VA	pic_jump_keymgr_set_and_unlock_processwide_ptr_1674	UNPAIRED					UNCOVERED
+VA	pic_jump_check_cxa_atexit_1694	UNPAIRED					UNCOVERED
+VA	pic_jump_dlsym_16b4	UNPAIRED					UNCOVERED
+VA	pic_jump_find_atexit_10_3_16d4	UNPAIRED					UNCOVERED
+VA	pic_jump_dlopen_16f4	UNPAIRED					UNCOVERED
+VA	pic_jump_calloc_1714	UNPAIRED					UNCOVERED
+VA	pic_jump_keymgr_get_and_lock_processwide_ptr_1734	UNPAIRED					UNCOVERED
+VA	_add_routine	UNPAIRED					UNCOVERED
+VA	pic_jump_keymgr_set_and_unlock_processwide_ptr_1860	UNPAIRED					UNCOVERED
+VA	pic_jump_malloc_1880	UNPAIRED					UNCOVERED
+VA	_run_routines	UNPAIRED					NO-EVIDENCE
+VA	pic_jump_keymgr_get_and_lock_processwide_ptr_19c4	UNPAIRED					UNCOVERED
+VA	pic_jump_free_19e4	UNPAIRED					UNCOVERED
+VA	pic_jump_keymgr_set_and_unlock_processwide_ptr_1a04	UNPAIRED					UNCOVERED
+VA	_cxa_atexit_wrapper	UNPAIRED					UNCOVERED
+VA	pic_jump_run_routines_1b5c	UNPAIRED					UNCOVERED
+VA	pic_jump_keymgr_set_and_unlock_processwide_ptr_1b7c	UNPAIRED					UNCOVERED
+VA	pic_jump_keymgr_get_and_lock_processwide_ptr_1b9c	UNPAIRED					UNCOVERED
+VA	_our_atexit	UNPAIRED					UNCOVERED
+VA	pic_jump_keymgr_set_and_unlock_processwide_ptr_1c78	UNPAIRED					UNCOVERED
+VA	pic_jump_run_routines_1c98	UNPAIRED					UNCOVERED
+VA	pic_jump_keymgr_get_and_lock_processwide_ptr_1cb8	UNPAIRED					UNCOVERED
+VA	_atexit_common	UNPAIRED					NO-EVIDENCE
+VA	pic_jump_malloc_1f78	UNPAIRED					UNCOVERED
+VA	pic_jump_keymgr_set_and_unlock_processwide_ptr_1f98	UNPAIRED					UNCOVERED
+VA	pic_jump_add_routine_1fb8	UNPAIRED					UNCOVERED
+VA	pic_jump_get_globals_1fd8	UNPAIRED					UNCOVERED
+VA	___cxa_atexit	UNPAIRED					UNCOVERED
+VA	pic_jump_atexit_common_2058	UNPAIRED					UNCOVERED
+VA	_atexit	UNPAIRED					NO-EVIDENCE
+VA	pic_jump_atexit_common_20d4	UNPAIRED					UNCOVERED
+VA	_AVACreateRenderer	SAME-FLOW					TRACE-EQUIVALENT
+VA	ava_destroy_renderer	SAME-FLOW					VERIFIED-DIFFERENTIAL
+VA	_AVACreateRendererDisplayExt	SAME-FLOW					TRACE-EQUIVALENT
+VA	_AVACreateRendererDVDExt	SAME-FLOW					VERIFIED-DIFFERENTIAL
+VA	_AVAGetRendererInfo	SAME-FLOW					VERIFIED-DIFFERENTIAL
+VA	ava_create_context	UNRESOLVED	2690/1fbc (fn IOServiceOpen)	UNRESOLVED:r3	(ld (lin 0 (((ld (lin 8 (((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4) 1) ((sel frozenset({('lin', 1, ((('phi', ('c', 0)), 1),)), ('phi', ('c', 1)), ('c', 0)})) 4))) 0 4)	(ld (lin 0 (((fldunk 4) 4) ((ld (lin 8 (((ld (lin 12 (((arg 0) 1))) 0 4) 1))) 0 4) 1))) 0 4)	TRACE-EQUIVALENT
+VA	ava_delete_image	SAME-FLOW					VERIFIED-DIFFERENTIAL
+VA	ava_release_image	SAME-FLOW					TRACE-EQUIVALENT
+VA	ava_destroy_context	UNRESOLVED	2bf0/2b18 (fn ava_delete_image)	UNRESOLVED:r4	(phi (lin 2068 (((arg 0) 1))))	(fldunk 4)	TRACE-EQUIVALENT
+VA	ava_destroy_context	UNRESOLVED	2ba8/2a78 (fn free)	UNRESOLVED:r3	(ld (phi (lin 82992 (((arg 0) 1)))) 0 4)	(ld (fldunk 4) 0 4)	TRACE-EQUIVALENT
+VA	ava_check_stamps	SAME-FLOW					NOT-ESTABLISHED
+VA	ava_wait_for_stamps	SAME-FLOW					VERIFIED-DIFFERENTIAL
+VA	ava_get_property	SAME-FLOW					VERIFIED-DIFFERENTIAL
+VA	ava_set_property	SAME-FLOW					TRACE-EQUIVALENT
+VA	ava_get_attribute	SAME-FLOW					TRACE-EQUIVALENT
+VA	ava_set_attribute	SAME-FLOW					TRACE-EQUIVALENT
+VA	ava_declare_image	SAME-FLOW					TRACE-EQUIVALENT
+VA	ava_declare_surface_images	UNRESOLVED	3688/43d0 (fn ava_declare_image)	UNRESOLVED:r4	(lin 2068 (((arg 0) 1) ((phi 0) 100)))	(lin 2068 (((arg 0) 1) ((fldunk 4) 100)))	TRACE-EQUIVALENT
+VA	ava_declare_surface_images	UNRESOLVED	3688/43d0 (fn ava_declare_image)	UNRESOLVED:r5	(ld (lin 1196 (((phi (lin 1372 (((arg 0) 1)))) 1))) 0 4)	(ld (lin 1196 (((fldunk 4) 1))) 0 4)	TRACE-EQUIVALENT
+VA	ava_declare_surface_images	UNRESOLVED	3688/43d0 (fn ava_declare_image)	UNRESOLVED:r6	(ld (ld (lin 0 (((arg 1) 1) ((phi 0) 4))) 0 4) 0 4)	(ld (ld (lin 0 (((arg 1) 1) ((fldunk 4) 4))) 0 4) 0 4)	TRACE-EQUIVALENT
+VA	ava_declare_surface_images	UNRESOLVED	3688/43d0 (fn ava_declare_image)	UNRESOLVED:r7	(ld (lin 4 (((ld (lin 0 (((arg 1) 1) ((phi 0) 4))) 0 4) 1))) 0 4)	(ld (lin 4 (((ld (lin 0 (((arg 1) 1) ((fldunk 4) 4))) 0 4) 1))) 0 4)	TRACE-EQUIVALENT
+VA	ava_declare_surface_images	UNRESOLVED	3688/43d0 (fn ava_declare_image)	UNRESOLVED:r8	(ld (lin 12 (((ld (lin 0 (((arg 1) 1) ((phi 0) 4))) 0 4) 1))) 0 4)	(ld (lin 12 (((ld (lin 0 (((arg 1) 1) ((fldunk 4) 4))) 0 4) 1))) 0 4)	TRACE-EQUIVALENT
+VA	ava_declare_surface_images	UNRESOLVED	3738/4420 (fn ava_delete_image)	UNRESOLVED:r4	(phi (lin 2068 (((arg 0) 1))))	(fldunk 4)	TRACE-EQUIVALENT
+VA	ava_get_surface_descs	SAME-FLOW					NOT-ESTABLISHED
+VA	ava_get_image_descs	SAME-FLOW					VERIFIED-DIFFERENTIAL
+VA	ava_new_handle	SAME-FLOW					VERIFIED-DIFFERENTIAL
+VA	ava_decode_picture	UNRESOLVED	3b5c/4dcc (fn ava_emit_macroblock)	UNRESOLVED:r4	(phi (ld (lin 12 (((arg 1) 1))) 0 4))	(fldunk 4)	TRACE-EQUIVALENT
+VA	ava_decode_picture	UNRESOLVED	3b5c/4dcc (fn ava_emit_macroblock)	UNRESOLVED:r6	(phi 0)	(fldunk 4)	TRACE-EQUIVALENT
+VA	ava_decode_picture	UNRESOLVED	3ba0/4ea8 (fn ava_emit_macroblock)	UNRESOLVED:r4	(phi (ld (lin 12 (((arg 1) 1))) 0 4))	(fldunk 4)	TRACE-EQUIVALENT
+VA	ava_decode_picture	UNRESOLVED	3ba0/4ea8 (fn ava_emit_macroblock)	UNRESOLVED:r6	(phi 0)	(fldunk 4)	TRACE-EQUIVALENT
+VA	ava_decode_picture	UNRESOLVED	3bbc/4ec8 (fn ava_emit_macroblock)	UNRESOLVED:r4	(phi (ld (lin 12 (((arg 1) 1))) 0 4))	(fldunk 4)	TRACE-EQUIVALENT
+VA	ava_decode_picture	UNRESOLVED	3bbc/4ec8 (fn ava_emit_macroblock)	UNRESOLVED:r6	(phi 0)	(fldunk 4)	TRACE-EQUIVALENT
+VA	ava_decode_picture	UNRESOLVED	3bcc/4ed8 (fn ava_emit_mb_motion_vectors)	UNRESOLVED:r4	(phi (ld (lin 12 (((arg 1) 1))) 0 4))	(fldunk 4)	TRACE-EQUIVALENT
+VA	ava_decode_picture	UNRESOLVED	3bcc/4ed8 (fn ava_emit_mb_motion_vectors)	UNRESOLVED:r5	(phi 0)	(fldunk 4)	TRACE-EQUIVALENT
+VA	ava_decode_picture	UNRESOLVED	3c50/4ff4 (fn ava_emit_picture_setup_packet)	UNRESOLVED:r4	(lin 1000 (((phi 0) 258)))	(lin 1000 (((fldunk 4) 258)))	TRACE-EQUIVALENT
+VA	ava_acquire_image	SAME-FLOW					NOT-ESTABLISHED
+VA	ava_get_frame	DIFFERENT-EXTRA	4200/5b4c (fn ava_dcache_flush_range_sync)	EXTRA:r6	undef	(ld (arg 2) 0 4)	TRACE-EQUIVALENT
+VA	ava_get_frame	DIFFERENT-EXTRA	4200/5b4c (fn ava_dcache_flush_range_sync)	EXTRA:r7	undef	(ld (lin 4 (((arg 2) 1))) 0 4)	TRACE-EQUIVALENT
+VA	ava_get_frame	DIFFERENT-EXTRA	4200/5b4c (fn ava_dcache_flush_range_sync)	EXTRA:r8	undef	(ld (lin 12 (((arg 2) 1))) 0 4)	TRACE-EQUIVALENT
+VA	ava_get_frame	DIFFERENT-EXTRA	4200/5b4c (fn ava_dcache_flush_range_sync)	EXTRA:r9	undef	0xfffffffd	TRACE-EQUIVALENT
+VA	ava_slot20_enqueue	SAME-FLOW					VERIFIED-DIFFERENTIAL
+VA	ava_setup_decode	DIFFERENT	4684/6730 (fn ava_build_block_grid)	VALUE:r4	(res (fn ava_build_stage_programs) 54416691 1)	(fldunk 4)	TRACE-EQUIVALENT
+VA	ava_setup_decode	DIFFERENT	4684/6730 (fn ava_build_block_grid)	EXTRA:r5	undef	(ld (lin 87032 (((arg 0) 1))) 0 4)	TRACE-EQUIVALENT
+VA	ava_setup_decode	DIFFERENT	4684/6730 (fn ava_build_block_grid)	EXTRA:r6	undef	(op lshr (ld (lin 1400 (((arg 0) 1))) 0 4) 4)	TRACE-EQUIVALENT
+VA	ava_setup_decode	DIFFERENT	4684/6730 (fn ava_build_block_grid)	EXTRA:r7	undef	(lin 0 (((op lshr (ld (lin 1404 (((arg 0) 1))) 0 4) 4) 24)))	TRACE-EQUIVALENT
+VA	ava_setup_decode	DIFFERENT	4684/6730 (fn ava_build_block_grid)	EXTRA:r8	undef	0x20	TRACE-EQUIVALENT
+VA	ava_setup_decode	DIFFERENT	4684/6730 (fn ava_build_block_grid)	EXTRA:r9	undef	0	TRACE-EQUIVALENT
+VA	ava_setup_decode	DIFFERENT	4684/6730 (fn ava_build_block_grid)	EXTRA:r10	undef	(fldunk 4)	TRACE-EQUIVALENT
+VA	ava_setup_decode	DIFFERENT	467c/670c (fn ava_build_stage_programs)	FPCLASS:f1	(fres (fn ava_acquire_image) 31708283)	(i2f (res (fn ava_acquire_image) 31708283 0))	TRACE-EQUIVALENT
+VA	ava_setup_decode	DIFFERENT	467c/670c (fn ava_build_stage_programs)	EXTRA:f2	undef	(ld frame -216 8)	TRACE-EQUIVALENT
+VA	ava_setup_decode	DIFFERENT	467c/670c (fn ava_build_stage_programs)	EXTRA:f3	undef	(ld frame -224 8)	TRACE-EQUIVALENT
+VA	ava_setup_decode	DIFFERENT	467c/670c (fn ava_build_stage_programs)	EXTRA:f4	undef	(ld frame -232 8)	TRACE-EQUIVALENT
+VA	ava_setup_decode	DIFFERENT	467c/670c (fn ava_build_stage_programs)	EXTRA:f5	undef	(ld frame -240 8)	TRACE-EQUIVALENT
+VA	ava_setup_decode	DIFFERENT	467c/670c (fn ava_build_stage_programs)	EXTRA:f6	undef	(ld frame -248 8)	TRACE-EQUIVALENT
+VA	ava_setup_decode	DIFFERENT	467c/670c (fn ava_build_stage_programs)	EXTRA:f7	undef	(ld frame -256 8)	TRACE-EQUIVALENT
+VA	ava_setup_decode	DIFFERENT	467c/670c (fn ava_build_stage_programs)	EXTRA:f8	undef	(ld frame -264 8)	TRACE-EQUIVALENT
+VA	ava_setup_decode	DIFFERENT	467c/670c (fn ava_build_stage_programs)	EXTRA:f9	undef	(ld frame -272 8)	TRACE-EQUIVALENT
+VA	ava_setup_decode	DIFFERENT	467c/670c (fn ava_build_stage_programs)	EXTRA:f10	undef	(ld frame -280 8)	TRACE-EQUIVALENT
+VA	ava_setup_decode	DIFFERENT	443c/6030 (fn free)	UNRESOLVED:r3	(ld (phi (lin 82992 (((arg 0) 1)))) 0 4)	(ld (fldunk 4) 0 4)	TRACE-EQUIVALENT
+VA	ava_setup_decode	DIFFERENT	444c	(unk stock@4720)	stock-only site		TRACE-EQUIVALENT
+VA	ava_setup_decode	DIFFERENT	46e0	(unk stock@4720)	stock-only site		TRACE-EQUIVALENT
+VA	ava_setup_decode	DIFFERENT	46f4	(unk stock@4720)	stock-only site		TRACE-EQUIVALENT
+VA	ava_setup_decode	DIFFERENT	46fc	(unk stock@4720)	stock-only site		TRACE-EQUIVALENT
+VA	ava_render_slot	DIFFERENT-EXTRA	4904/6c04 (fn ava_render_scale_pass)	UNRESOLVED:f1	(sel frozenset({('fres', ('fn', 'ava_render_source_rect_pass'), 107048256), ('fres', ('fn', 'ava_render_source_rect_pass'), 11970759), ('fres', ('fn', 'ava_render_source_rect_pass'), 12645504), ('fres', ('fn', 'ava_render_source_rect_pass'), 68236609)}))	(ld frame -72 8)	NOT-ESTABLISHED
+VA	ava_render_slot	DIFFERENT-EXTRA	4904/6c04 (fn ava_render_scale_pass)	EXTRA:f2	undef	(ld frame -80 8)	NOT-ESTABLISHED
+VA	ava_render_slot	DIFFERENT-EXTRA	4904/6c04 (fn ava_render_scale_pass)	EXTRA:f3	undef	(ld frame -88 8)	NOT-ESTABLISHED
+VA	ava_render_slot	DIFFERENT-EXTRA	4904/6c04 (fn ava_render_scale_pass)	EXTRA:f4	undef	(ld frame -96 8)	NOT-ESTABLISHED
+VA	ava_noop_49f0	SAME-FLOW					VERIFIED-DIFFERENTIAL
+VA	ava_noop_4a00	SAME-FLOW					VERIFIED-DIFFERENTIAL
+VA	ava_queue_display	SAME-FLOW					VERIFIED-DIFFERENTIAL
+VA	ava_display_refresh	DIFFERENT	7c1c	(fn ava_render_slot)		head-only site	NOT-ESTABLISHED
+VA	ava_setup_subpicture	DIFFERENT	50bc/7e60 (fn ava_declare_image)	UNRESOLVED:r4	(phi (lin 536 (((arg 0) 1))))	(fldunk 4)	TRACE-EQUIVALENT
+VA	ava_setup_subpicture	DIFFERENT	50bc/7e60 (fn ava_declare_image)	UNRESOLVED:r5	(ld (lin 1336 (((phi (arg 0)) 1))) 0 4)	(ld (lin 1336 (((fldunk 4) 1))) 0 4)	TRACE-EQUIVALENT
+VA	ava_setup_subpicture	DIFFERENT	50bc/7e60 (fn ava_declare_image)	UNRESOLVED:r9	(ld (lin 108 (((phi (arg 0)) 1))) 0 4)	(ld (lin 108 (((fldunk 4) 1))) 0 4)	TRACE-EQUIVALENT
+VA	ava_setup_subpicture	DIFFERENT	50f8/7ef8 (fn ava_declare_image)	UNRESOLVED:r7	(sel frozenset({('ld', ('lin', 92, ((('arg', 0), 1),)), 0, 4), ('c', 0)}))	(fldunk 4)	TRACE-EQUIVALENT
+VA	ava_setup_subpicture	DIFFERENT	51b0	(unk stock@51c8)	stock-only site		TRACE-EQUIVALENT
+VA	ava_setup_subpicture	DIFFERENT	4fe0	(unk stock@51d0)	stock-only site		TRACE-EQUIVALENT
+VA	ava_setup_subpicture	DIFFERENT	51c4	(unk stock@51d0)	stock-only site		TRACE-EQUIVALENT
+VA	ava_release_subpicture	UNRESOLVED	5240/81a4 (fn ava_delete_image)	UNRESOLVED:r4	(phi (lin 536 (((arg 0) 1))))	(fldunk 4)	TRACE-EQUIVALENT
+VA	ava_set_macrovision	SAME-FLOW					VERIFIED-DIFFERENTIAL
+VA	ava_display_subpicture	DIFFERENT	55dc/8af0 (fn ava_dcache_flush_range)	UNRESOLVED:r4	(lin 4294967168 (((sel frozenset({('lin', 136, ((('gld', 4), 128), (('op', 'and', ('c', 4294967040), ('lin', 255, ((('ld', ('lin', 432, ((('arg', 0), 1),)), 0, 4), 1),))), 1), (('op', 'mullw', ('ld', ('lin', 92, ((('arg', 0), 1),)), 0, 4), ('op', 'divwu', ('lin', 1, ((('gld', 4), 1),)), ('ld', ('lin', 92, ((('arg', 0), 1),)), 0, 4))), 4294967168))), ('lin', 8, ((('phi', ('lin', 128, ((('gld', 4), 128), (('op', 'and', ('c', 4294967040), ('lin', 255, ((('ld', ('lin', 432, ((('arg', 0), 1),)), 0, 4), 1),))), 1), (('op', 'mullw', ('ld', ('lin', 92, ((('arg', 0), 1),)), 0, 4), ('op', 'divwu', ('lin', 1, ((('gld', 4), 1),)), ('ld', ('lin', 92, ((('arg', 0), 1),)), 0, 4))), 4294967168)))), 1),))})) 1)))	(lin 4294967176 (((fldunk 4) 1)))	TRACE-EQUIVALENT
+VA	ava_display_subpicture	DIFFERENT	55dc/8af0 (fn ava_dcache_flush_range)	UNRESOLVED:r9	(sel frozenset({('lin', 0, ((('op', 'and', ('c', 3), ('phi', ('c', 0))), 4), (('sp', -72), 1))), ('sp', -72)}))	(fldunk 4)	TRACE-EQUIVALENT
+VA	ava_display_subpicture	DIFFERENT	55dc/8af0 (fn ava_dcache_flush_range)	UNRESOLVED:r10	(sel frozenset({('c', 1), ('lin', 1, ((('phi', ('c', 0)), 1),))}))	(fldunk 4)	TRACE-EQUIVALENT
+VA	ava_display_subpicture	DIFFERENT	5608/8b50 (fn ava_dcache_flush_range)	EXTRA:r6	undef	(sp -128)	TRACE-EQUIVALENT
+VA	ava_display_subpicture	DIFFERENT	5608/8b50 (fn ava_dcache_flush_range)	EXTRA:r7	undef	0x10	TRACE-EQUIVALENT
+VA	ava_display_subpicture	DIFFERENT	5608/8b50 (fn ava_dcache_flush_range)	EXTRA:r8	undef	(sp -136)	TRACE-EQUIVALENT
+VA	ava_display_subpicture	DIFFERENT	5608/8b50 (fn ava_dcache_flush_range)	EXTRA:r9	undef	(fldunk 4)	TRACE-EQUIVALENT
+VA	ava_display_subpicture	DIFFERENT	5608/8b50 (fn ava_dcache_flush_range)	EXTRA:r10	undef	(fldunk 4)	TRACE-EQUIVALENT
+VA	ava_display_subpicture	DIFFERENT	5654/8bc4 (fn ava_render_subpicture_pass)	VALUE:r4	(fldunk 4)	(out ava_dcache_flush_range 5 0)	TRACE-EQUIVALENT
+VA	ava_display_subpicture	DIFFERENT	5654/8bc4 (fn ava_render_subpicture_pass)	VALUE:r5	(fldunk 4)	(out ava_dcache_flush_range 5 4)	TRACE-EQUIVALENT
+VA	ava_dvd_ext_emit_packet_0d	SAME-FLOW					NOT-ESTABLISHED
+VA	ava_init_context_state	SAME-FLOW					TRACE-EQUIVALENT
+VA	ava_noop_5d60	SAME-FLOW					VERIFIED-DIFFERENTIAL
+VA	ava_build_block_grid	SAME-FLOW					NOT-ESTABLISHED
+VA	ava_submit_idct_list	SAME-FLOW					NOT-ESTABLISHED
+VA	ava_submit_idct_list_and_remap	SAME-FLOW					NOT-ESTABLISHED
+VA	ava_build_stage_program	UNRESOLVED	6d70/b6e8 (fn ava_emit_us_vector_data)	UNRESOLVED:r3	(sel frozenset({('lin', 272, ((('arg', 1), 1),)), ('lin', 624, ((('res', ('fn', 'ava_emit_state_preamble'), 215013069, 0), 1),))}))	(fldunk 4)	VERIFIED-DIFFERENTIAL
+VA	ava_build_stage_program	UNRESOLVED	6d70/b6e8 (fn ava_emit_us_vector_data)	UNRESOLVED:r6	(sel frozenset({('lin', 86708, ((('arg', 0), 1),)), ('lin', 86820, ((('arg', 0), 1),))}))	(fldunk 4)	VERIFIED-DIFFERENTIAL
+VA	ava_build_stage_programs	SAME-FLOW					NOT-ESTABLISHED
+VA	ava_emit_stage_programs	SAME-FLOW					NOT-ESTABLISHED
+VA	ava_emit_block_table_entries	DIFFERENT	72cc/c5b4 (fn memcpy)	VALUE:r4	(lin 54724 (((ld (arg 1) 0 4) 24)))	(lin 107988 (((ld (arg 1) 0 4) 24)))	NOT-ESTABLISHED
+VA	ava_emit_block_table_entries	DIFFERENT	72f8/c640 (fn memcpy)	VALUE:r4	(lin 54508 (((ld (lin 24 (((arg 1) 1))) 0 4) 24)))	(lin 107772 (((ld (lin 24 (((arg 1) 1))) 0 4) 24)))	NOT-ESTABLISHED
+VA	ava_emit_block_table_entries	DIFFERENT	7354/c794 (fn memcpy)	VALUE:r4	(lin 54724 (((ld (lin 16 (((arg 1) 1))) 0 4) 24)))	(lin 107988 (((ld (lin 16 (((arg 1) 1))) 0 4) 24)))	NOT-ESTABLISHED
+VA	ava_emit_block_table_entries	DIFFERENT	7388/c86c (fn memcpy)	VALUE:r4	(lin 54508 (((ld (lin 40 (((arg 1) 1))) 0 4) 24)))	(lin 107772 (((ld (lin 40 (((arg 1) 1))) 0 4) 24)))	NOT-ESTABLISHED
+VA	ava_emit_block_table_entries	DIFFERENT	7404/c9e0 (fn memcpy)	UNRESOLVED:r4	(lin 0 (((ld (lin 32 (((arg 1) 1))) 0 4) 24) ((sel frozenset({('c', 54724), ('c', 54388)})) 1)))	(lin 0 (((fldunk 4) 1) ((ld (lin 32 (((arg 1) 1))) 0 4) 24)))	NOT-ESTABLISHED
+VA	ava_emit_block_packet	UNRESOLVED	765c/cdf4 (fn ava_emit_block_table_entries)	UNRESOLVED:r3	(lin 24 (((sel frozenset({('ld', ('lin', 86388, ((('arg', 0), 1),)), 0, 4), ('ld', ('lin', 86396, ((('arg', 0), 1),)), 0, 4)})) 1)))	(lin 24 (((fldunk 4) 1)))	NOT-ESTABLISHED
+VA	ava_emit_block_packet	UNRESOLVED	765c/cdf4 (fn ava_emit_block_table_entries)	UNRESOLVED:r4	(sel frozenset({('lin', 57668, ((('arg', 1), 52),)), ('lin', 58968, ((('arg', 1), 52),)), ('lin', 56576, ((('arg', 1), 52),)), ('lin', 55276, ((('arg', 1), 52),))}))	(fldunk 4)	NOT-ESTABLISHED
+VA	ava_emit_block_packet	UNRESOLVED	765c/cdf4 (fn ava_emit_block_table_entries)	UNRESOLVED:r5	(sel frozenset({('c', 1), ('arg', 5)}))	(arg 5)	NOT-ESTABLISHED
+VA	ava_push_reservation_word	SAME-FLOW					VERIFIED-DIFFERENTIAL
+VA	ava_emit_picture_setup_packet	DIFFERENT	7c6c/db9c (fn ava_emit_block_packet)	UNRESOLVED:r4	(phi 0)	(fldunk 4)	NOT-ESTABLISHED
+VA	ava_emit_picture_setup_packet	DIFFERENT	7c6c/db9c (fn ava_emit_block_packet)	UNRESOLVED:r5	(phi (lin 4294967295 (((ld (lin 82980 (((arg 0) 1))) 0 4) 1) ((ld (lin 82984 (((arg 0) 1))) 0 4) 4294967295))))	(fldunk 4)	NOT-ESTABLISHED
+VA	ava_emit_picture_setup_packet	DIFFERENT	7c6c/db9c (fn ava_emit_block_packet)	UNRESOLVED:r6	(lin 4 (((ld (lin 8 (((phi (lin 82984 (((arg 0) 1)))) 1))) 0 4) 1) ((ld (lin 82984 (((arg 0) 1) ((phi 0) 1))) 0 4) 4)))	(lin 4 (((ld (lin 8 (((fldunk 4) 1))) 0 4) 1) ((ld (lin 82984 (((arg 0) 1) ((fldunk 4) 1))) 0 4) 4)))	NOT-ESTABLISHED
+VA	ava_emit_picture_setup_packet	DIFFERENT	7cc4/dc68 (fn ava_emit_block_packet)	UNRESOLVED:r4	(phi 0)	(fldunk 4)	NOT-ESTABLISHED
+VA	ava_emit_picture_setup_packet	DIFFERENT	7cc4/dc68 (fn ava_emit_block_packet)	UNRESOLVED:r5	(phi (lin 4294967295 (((ld (lin 82980 (((arg 0) 1))) 0 4) 1) ((ld (lin 82984 (((arg 0) 1))) 0 4) 4294967295))))	(fldunk 4)	NOT-ESTABLISHED
+VA	ava_emit_picture_setup_packet	DIFFERENT	7cc4/dc68 (fn ava_emit_block_packet)	UNRESOLVED:r6	(lin 4 (((ld (lin 8 (((phi (lin 82984 (((arg 0) 1)))) 1))) 0 4) 1) ((ld (lin 82984 (((arg 0) 1) ((phi 0) 1))) 0 4) 4)))	(lin 4 (((ld (lin 8 (((fldunk 4) 1))) 0 4) 1) ((ld (lin 82984 (((arg 0) 1) ((fldunk 4) 1))) 0 4) 4)))	NOT-ESTABLISHED
+VA	ava_emit_picture_setup_packet	DIFFERENT	7d20/dd3c (fn ava_emit_block_packet)	UNRESOLVED:r4	(phi 0)	(fldunk 4)	NOT-ESTABLISHED
+VA	ava_emit_picture_setup_packet	DIFFERENT	7d20/dd3c (fn ava_emit_block_packet)	UNRESOLVED:r5	(ld (lin 4 (((phi (lin 82984 (((arg 0) 1)))) 1))) 0 4)	(ld (lin 4 (((fldunk 4) 1))) 0 4)	NOT-ESTABLISHED
+VA	ava_emit_picture_setup_packet	DIFFERENT	7d20/dd3c (fn ava_emit_block_packet)	UNRESOLVED:r6	(ld (lin 8 (((phi (lin 82984 (((arg 0) 1)))) 1))) 0 4)	(ld (lin 8 (((fldunk 4) 1))) 0 4)	NOT-ESTABLISHED
+VA	ava_emit_picture_setup_packet	DIFFERENT	7d68/ddf8 (fn ava_emit_block_packet)	UNRESOLVED:r4	(phi 0)	(fldunk 4)	NOT-ESTABLISHED
+VA	ava_emit_picture_setup_packet	DIFFERENT	7d68/ddf8 (fn ava_emit_block_packet)	UNRESOLVED:r5	(ld (lin 4 (((phi (lin 82984 (((arg 0) 1)))) 1))) 0 4)	(ld (lin 4 (((fldunk 4) 1))) 0 4)	NOT-ESTABLISHED
+VA	ava_emit_picture_setup_packet	DIFFERENT	7d68/ddf8 (fn ava_emit_block_packet)	UNRESOLVED:r6	(ld (lin 8 (((phi (lin 82984 (((arg 0) 1)))) 1))) 0 4)	(ld (lin 8 (((fldunk 4) 1))) 0 4)	NOT-ESTABLISHED
+VA	ava_emit_picture_setup_packet	DIFFERENT	7bb4/d95c (fn ava_emit_stage_programs)	UNRESOLVED:r4	(sel frozenset({('ld', ('lin', 52, ((('arg', 0), 1),)), 0, 4), ('lin', 8, ((('ld', ('lin', 52, ((('arg', 0), 1),)), 0, 4), 1),))}))	(fldunk 4)	NOT-ESTABLISHED
+VA	ava_emit_picture_setup_packet	DIFFERENT	7bf8/da60 (fn ava_emit_stage_programs)	VALUE:r4	(lin 0 (((ld (lin 86372 (((arg 0) 1))) 0 4) 1) ((op addze (op srawi (op srawi (lin 0 (((ld (lin 86376 (((arg 0) 1))) 0 4) 1) ((res (fn ava_emit_stage_programs) 181443063 0) 4294967295))) 2) 1)) 4)))	(lin 0 (((fldunk 4) 8) ((ld (lin 86372 (((arg 0) 1))) 0 4) 1)))	NOT-ESTABLISHED
+VA	ava_pad_command_lists	SAME-FLOW					TRACE-EQUIVALENT
+VA	ava_end_picture	DIFFERENT	82bc/e944 (fn ava_dcache_flush_range)	UNRESOLVED:r4	(ld (phi (lin 86516 (((arg 0) 1) ((ld (lin 1384 (((arg 0) 1))) 0 4) 16)))) 0 4)	(ld (fldunk 4) 0 4)	NOT-ESTABLISHED
+VA	ava_end_picture	DIFFERENT	82bc/e944 (fn ava_dcache_flush_range)	UNRESOLVED:r6	undef	TOP	NOT-ESTABLISHED
+VA	ava_end_picture	DIFFERENT	82bc/e944 (fn ava_dcache_flush_range)	UNRESOLVED:r7	undef	TOP	NOT-ESTABLISHED
+VA	ava_end_picture	DIFFERENT	82bc/e944 (fn ava_dcache_flush_range)	EXTRA:r8	undef	0x5c8	NOT-ESTABLISHED
+VA	ava_end_picture	DIFFERENT	82bc/e944 (fn ava_dcache_flush_range)	UNRESOLVED:r9	TOP	(ld (lin 86436 (((arg 0) 1))) 0 4)	NOT-ESTABLISHED
+VA	ava_end_picture	DIFFERENT	82bc/e944 (fn ava_dcache_flush_range)	EXTRA:r10	undef	0xa	NOT-ESTABLISHED
+VA	ava_end_picture	DIFFERENT	82d0/e988 (fn ava_dcache_flush_range)	UNRESOLVED:r4	(ld (lin 80 (((phi (lin 86516 (((arg 0) 1) ((ld (lin 1384 (((arg 0) 1))) 0 4) 16)))) 1))) 0 4)	(ld (lin 80 (((fldunk 4) 1))) 0 4)	NOT-ESTABLISHED
+VA	ava_end_picture	DIFFERENT	82d0/e988 (fn ava_dcache_flush_range)	UNRESOLVED:r6	undef	TOP	NOT-ESTABLISHED
+VA	ava_end_picture	DIFFERENT	82d0/e988 (fn ava_dcache_flush_range)	UNRESOLVED:r7	undef	TOP	NOT-ESTABLISHED
+VA	ava_end_picture	DIFFERENT	82d0/e988 (fn ava_dcache_flush_range)	EXTRA:r8	undef	0x5c8	NOT-ESTABLISHED
+VA	ava_end_picture	DIFFERENT	82d0/e988 (fn ava_dcache_flush_range)	EXTRA:r9	undef	(ld (lin 86436 (((arg 0) 1))) 0 4)	NOT-ESTABLISHED
+VA	ava_end_picture	DIFFERENT	82d0/e988 (fn ava_dcache_flush_range)	EXTRA:r10	undef	0xa	NOT-ESTABLISHED
+VA	ava_end_picture	DIFFERENT	ebcc	(fn ava_submit_idct_list_and_remap)		head-only site	NOT-ESTABLISHED
+VA	ava_end_picture	DIFFERENT	7fe4	(unk stock@83c0)	stock-only site		NOT-ESTABLISHED
+VA	ava_reserve_list_words	UNRESOLVED	84b0/ed74 (fn ava_emit_picture_setup_packet)	UNRESOLVED:r4	(lin 1000 (((phi 0) 258)))	(lin 1000 (((fldunk 4) 258)))	NOT-ESTABLISHED
+VA	ava_emit_macroblock	UNRESOLVED	8584/ef38 (fn ava_reserve_list_words)	UNRESOLVED:r4	(lin 2 (((sel frozenset({('lin', 0, ((('ld', ('lin', 22, ((('phi', ('arg', 1)), 1),)), 0, 1), 1), (('phi', ('c', 0)), 1))), ('ld', ('lin', 22, ((('arg', 1), 1),)), 0, 1)})) 1)))	(lin 2 (((fldunk 4) 1)))	TRACE-EQUIVALENT
+VA	ava_begin_reservation	SAME-FLOW					TRACE-EQUIVALENT
+VA	ava_clear_list_marker	SAME-FLOW					VERIFIED-DIFFERENTIAL
+VA	ava_emit_mb_motion_vectors	SAME-FLOW					NOT-ESTABLISHED
+VA	ava_get_driver_name	SAME-FLOW					VERIFIED-DIFFERENTIAL
+VA	ava_noop_9690	SAME-FLOW					VERIFIED-DIFFERENTIAL
+VA	ava_emit_state_preamble	SAME-FLOW					VERIFIED-DIFFERENTIAL
+VA	ava_emit_shader_stage_setup	SAME-FLOW					VERIFIED-DIFFERENTIAL
+VA	ava_emit_register_data	SAME-FLOW					VERIFIED-DIFFERENTIAL
+VA	ava_emit_us_vector_data	SAME-FLOW					VERIFIED-DIFFERENTIAL
+VA	ava_emit_shader_constants	UNRESOLVED	9a04/12508 (fn ava_emit_us_vector_data)	UNRESOLVED:r3	(sel frozenset({('arg', 0), ('res', ('fn', 'ava_emit_us_vector_data'), 37460555, 0)}))	(fldunk 4)	VERIFIED-DIFFERENTIAL
+VA	ava_emit_textured_quad	DIFFERENT	12850	(unk head@12a2c)		head-only site	TRACE-EQUIVALENT
+VA	ava_emit_textured_quad	DIFFERENT	12878	(unk head@12a2c)		head-only site	TRACE-EQUIVALENT
+VA	ava_emit_textured_quad	DIFFERENT	128c8	(unk head@12a2c)		head-only site	TRACE-EQUIVALENT
+VA	ava_emit_textured_quad	DIFFERENT	128f0	(unk head@12a2c)		head-only site	TRACE-EQUIVALENT
+VA	ava_emit_textured_quad	DIFFERENT	12948	(unk head@12a2c)		head-only site	TRACE-EQUIVALENT
+VA	ava_emit_textured_quad	DIFFERENT	12970	(unk head@12a2c)		head-only site	TRACE-EQUIVALENT
+VA	ava_emit_textured_quad	DIFFERENT	129b8	(unk head@12a2c)		head-only site	TRACE-EQUIVALENT
+VA	ava_emit_textured_quad	DIFFERENT	129e0	(unk head@12a2c)		head-only site	TRACE-EQUIVALENT
+VA	ava_render_hue_saturation_pass	DIFFERENT	9fc0/13230 (fn ava_emit_shader_constants)	VALUE:r4	0xea9c	(gaddr 113324)	NOT-ESTABLISHED
+VA	ava_render_hue_saturation_pass	DIFFERENT	9fc0/13230 (fn ava_emit_shader_constants)	VALUE:r6	0xf004	(gaddr 114696)	NOT-ESTABLISHED
+VA	ava_render_hue_saturation_pass	DIFFERENT	9ddc/12d50 (fn ava_emit_state_preamble)	UNRESOLVED:r3	(sel frozenset({('lin', 4, ((('phi', ('lin', 12, ((('ld', ('lin', 52, ((('arg', 0), 1),)), 0, 4), 1),))), 1),)), ('lin', 16, ((('ld', ('lin', 52, ((('arg', 0), 1),)), 0, 4), 1),))}))	(fldunk 4)	NOT-ESTABLISHED
+VA	ava_render_hue_saturation_pass	DIFFERENT	9f0c/12f78 (fn cos)	FPCLASS:f1	(ld (lin 300 (((arg 0) 1))) 0 4 fp)	(dblw (hi (ld (lin 300 (((arg 0) 1))) 0 4 fp)) (lo (ld (lin 300 (((arg 0) 1))) 0 4 fp)))	NOT-ESTABLISHED
+VA	ava_render_hue_saturation_pass	DIFFERENT	9f18/12fb8 (fn sin)	FPCLASS:f1	(ld (lin 300 (((arg 0) 1))) 0 4 fp)	(dblw (hi (ld (lin 300 (((arg 0) 1))) 0 4 fp)) (lo (ld (lin 300 (((arg 0) 1))) 0 4 fp)))	NOT-ESTABLISHED
+VA	ava_render_hue_saturation_pass	DIFFERENT	12fe4	(unk head@12a2c)		head-only site	NOT-ESTABLISHED
+VA	ava_render_hue_saturation_pass	DIFFERENT	13020	(unk head@12a2c)		head-only site	NOT-ESTABLISHED
+VA	ava_render_hue_saturation_pass	DIFFERENT	13054	(unk head@12a2c)		head-only site	NOT-ESTABLISHED
+VA	ava_render_hue_saturation_pass	DIFFERENT	130d0	(unk head@12a2c)		head-only site	NOT-ESTABLISHED
+VA	ava_render_hue_saturation_pass	DIFFERENT	1314c	(unk head@12a2c)		head-only site	NOT-ESTABLISHED
+VA	ava_render_brightness_contrast_pass	DIFFERENT	a38c/13aac (fn ava_emit_shader_constants)	VALUE:r4	0xeafc	(gaddr 113420)	NOT-ESTABLISHED
+VA	ava_render_brightness_contrast_pass	DIFFERENT	a38c/13aac (fn ava_emit_shader_constants)	VALUE:r6	0xf034	(gaddr 114744)	NOT-ESTABLISHED
+VA	ava_render_brightness_contrast_pass	DIFFERENT	a26c/1386c (fn ava_emit_state_preamble)	UNRESOLVED:r3	(sel frozenset({('lin', 4, ((('phi', ('lin', 12, ((('ld', ('lin', 52, ((('arg', 0), 1),)), 0, 4), 1),))), 1),)), ('lin', 16, ((('ld', ('lin', 52, ((('arg', 0), 1),)), 0, 4), 1),))}))	(fldunk 4)	NOT-ESTABLISHED
+VA	ava_render_brightness_contrast_pass	DIFFERENT	139e0	(unk head@12a2c)		head-only site	NOT-ESTABLISHED
+VA	ava_render_convert_frame	DIFFERENT	a7b8/142ec (fn ava_emit_shader_constants)	VALUE:r4	0xeb7c	(gaddr 113548)	TRACE-EQUIVALENT
+VA	ava_render_convert_frame	DIFFERENT	a7b8/142ec (fn ava_emit_shader_constants)	VALUE:r6	0xeb2c	(gaddr 113468)	TRACE-EQUIVALENT
+VA	ava_render_convert_frame	DIFFERENT	a64c/140bc (fn ava_emit_state_preamble)	UNRESOLVED:r3	(sel frozenset({('lin', 24, ((('ld', ('lin', 52, ((('arg', 0), 1),)), 0, 4), 1),)), ('lin', 4, ((('phi', ('lin', 20, ((('ld', ('lin', 52, ((('arg', 0), 1),)), 0, 4), 1),))), 1),))}))	(fldunk 4)	TRACE-EQUIVALENT
+VA	ava_render_convert_frame	DIFFERENT	a940/145dc (fn ava_emit_textured_quad)	VALUE:r7	(ld (lin 1404 (((arg 0) 1))) 0 4)	(out GH_BITS_D 6 0)	TRACE-EQUIVALENT
+VA	ava_render_convert_frame_yuv2	DIFFERENT	accc/14d30 (fn ava_emit_shader_constants)	VALUE:r4	0xec24	(gaddr 113716)	TRACE-EQUIVALENT
+VA	ava_render_convert_frame_yuv2	DIFFERENT	ab7c/14aec (fn ava_emit_state_preamble)	UNRESOLVED:r3	(sel frozenset({('lin', 24, ((('ld', ('lin', 52, ((('arg', 0), 1),)), 0, 4), 1),)), ('lin', 4, ((('phi', ('lin', 20, ((('ld', ('lin', 52, ((('arg', 0), 1),)), 0, 4), 1),))), 1),))}))	(fldunk 4)	TRACE-EQUIVALENT
+VA	ava_render_scale_pass	DIFFERENT	b72c/16ca4 (fn ava_emit_shader_constants)	VALUE:r4	0xec84	(gaddr 113812)	TRACE-EQUIVALENT
+VA	ava_render_scale_pass	DIFFERENT	b64c/16b1c (fn ava_emit_state_preamble)	UNRESOLVED:r3	(sel frozenset({('lin', 4, ((('phi', ('lin', 12, ((('ld', ('lin', 52, ((('arg', 0), 1),)), 0, 4), 1),))), 1),)), ('lin', 16, ((('ld', ('lin', 52, ((('arg', 0), 1),)), 0, 4), 1),))}))	(fldunk 4)	TRACE-EQUIVALENT
+VA	ava_render_scale_pass	DIFFERENT	b7c4/16ddc (fn ava_emit_textured_quad)	VALUE:r6	(lin 0 (((op exts16 (ld (lin 270 (((arg 0) 1))) 0 2)) 4294967295) ((op exts16 (ld (lin 274 (((arg 0) 1))) 0 2)) 1)))	(lin 0 (((op extsh (ld (lin 270 (((arg 0) 1))) 0 2)) 4294967295) ((op extsh (ld (lin 274 (((arg 0) 1))) 0 2)) 1)))	TRACE-EQUIVALENT
+VA	ava_render_scale_pass	DIFFERENT	b7c4/16ddc (fn ava_emit_textured_quad)	VALUE:r7	(lin 0 (((op exts16 (ld (lin 268 (((arg 0) 1))) 0 2)) 4294967295) ((op exts16 (ld (lin 272 (((arg 0) 1))) 0 2)) 1)))	(lin 0 (((op extsh (ld (lin 268 (((arg 0) 1))) 0 2)) 4294967295) ((op extsh (ld (lin 272 (((arg 0) 1))) 0 2)) 1)))	TRACE-EQUIVALENT
+VA	ava_render_source_rect_pass	DIFFERENT	ba60/172dc (fn ava_emit_shader_constants)	VALUE:r4	0xeb7c	(gaddr 113548)	TRACE-EQUIVALENT
+VA	ava_render_source_rect_pass	DIFFERENT	ba60/172dc (fn ava_emit_shader_constants)	VALUE:r6	0xeb2c	(gaddr 113468)	TRACE-EQUIVALENT
+VA	ava_render_source_rect_pass	DIFFERENT	b92c/1710c (fn ava_emit_state_preamble)	UNRESOLVED:r3	(sel frozenset({('lin', 4, ((('phi', ('lin', 16, ((('ld', ('lin', 52, ((('arg', 0), 1),)), 0, 4), 1),))), 1),)), ('lin', 20, ((('ld', ('lin', 52, ((('arg', 0), 1),)), 0, 4), 1),))}))	(fldunk 4)	TRACE-EQUIVALENT
+VA	ava_render_pass_47	DIFFERENT	bdd8/17afc (fn ava_emit_shader_constants)	VALUE:r4	0xecb4	(gaddr 113860)	TRACE-EQUIVALENT
+VA	ava_render_pass_47	DIFFERENT	bd2c/17a00 (fn ava_emit_state_preamble)	UNRESOLVED:r3	(sel frozenset({('lin', 4, ((('phi', ('lin', 12, ((('ld', ('lin', 52, ((('arg', 0), 1),)), 0, 4), 1),))), 1),)), ('lin', 16, ((('ld', ('lin', 52, ((('arg', 0), 1),)), 0, 4), 1),))}))	(fldunk 4)	TRACE-EQUIVALENT
+VA	ava_render_pass_47	DIFFERENT	be94/17ca4 (fn ava_emit_textured_quad)	UNRESOLVED:r6	(sel frozenset({('op', 'mullw', ('arg', 3), ('op', 'srawi', ('arg', 5), ('c', 2))), ('op', 'addze', ('op', 'divw', ('arg', 3), ('op', 'divw', ('c', 4), ('arg', 5))))}))	(fldunk 4)	TRACE-EQUIVALENT
+VA	ava_dcache_flush_range	SAME-FLOW					NO-EVIDENCE
+VA	ava_dcache_flush_range_sync	SAME-FLOW					NO-EVIDENCE
+VA	ava_emit_deint_enable_packet	SAME-FLOW					TRACE-EQUIVALENT
+VA	ava_emit_deint_field_quad	DIFFERENT	187d8	(unk head@12a2c)		head-only site	TRACE-EQUIVALENT
+VA	ava_emit_deint_field_quad	DIFFERENT	18800	(unk head@12a2c)		head-only site	TRACE-EQUIVALENT
+VA	ava_emit_deint_field_quad	DIFFERENT	1883c	(unk head@12a2c)		head-only site	TRACE-EQUIVALENT
+VA	ava_emit_deint_field_quad	DIFFERENT	18864	(unk head@12a2c)		head-only site	TRACE-EQUIVALENT
+VA	ava_emit_deint_field_quad	DIFFERENT	188ac	(unk head@12a2c)		head-only site	TRACE-EQUIVALENT
+VA	ava_emit_deint_field_quad	DIFFERENT	188d4	(unk head@12a2c)		head-only site	TRACE-EQUIVALENT
+VA	ava_emit_deint_field_quad	DIFFERENT	1890c	(unk head@12a2c)		head-only site	TRACE-EQUIVALENT
+VA	ava_emit_deint_field_quad	DIFFERENT	18934	(unk head@12a2c)		head-only site	TRACE-EQUIVALENT
+VA	ava_render_deinterlace_pass	DIFFERENT	c974/19320 (fn ava_emit_shader_constants)	UNRESOLVED:r3	(lin 144 (((phi (lin 72 (((res (fn ava_emit_state_preamble) 245978762 0) 1)))) 1)))	(lin 144 (((fldunk 4) 1)))	TRACE-EQUIVALENT
+VA	ava_render_deinterlace_pass	DIFFERENT	c974/19320 (fn ava_emit_shader_constants)	VALUE:r4	0xece4	(gaddr 113908)	TRACE-EQUIVALENT
+VA	ava_render_deinterlace_pass	DIFFERENT	c974/19320 (fn ava_emit_shader_constants)	VALUE:r6	0xf054	(gaddr 114776)	TRACE-EQUIVALENT
+VA	ava_render_deinterlace_pass	DIFFERENT	190c8	(unk head@12a2c)		head-only site	TRACE-EQUIVALENT
+VA	ava_render_deinterlace_pass	DIFFERENT	190ec	(unk head@12a2c)		head-only site	TRACE-EQUIVALENT
+VA	ava_render_deinterlace_pass	DIFFERENT	19110	(unk head@12a2c)		head-only site	TRACE-EQUIVALENT
+VA	ava_render_deinterlace_pass	DIFFERENT	19134	(unk head@12a2c)		head-only site	TRACE-EQUIVALENT
+VA	ava_render_deinterlace_pass	DIFFERENT	19158	(unk head@12a2c)		head-only site	TRACE-EQUIVALENT
+VA	ava_render_deinterlace_pass	DIFFERENT	1917c	(unk head@12a2c)		head-only site	TRACE-EQUIVALENT
+VA	ava_render_deinterlace_pass	DIFFERENT	191a0	(unk head@12a2c)		head-only site	TRACE-EQUIVALENT
+VA	ava_render_deinterlace_pass	DIFFERENT	191c4	(unk head@12a2c)		head-only site	TRACE-EQUIVALENT
+VA	ava_render_deinterlace_pass	DIFFERENT	191e8	(unk head@12a2c)		head-only site	TRACE-EQUIVALENT
+VA	ava_render_deinterlace_pass	DIFFERENT	1920c	(unk head@12a2c)		head-only site	TRACE-EQUIVALENT
+VA	ava_render_deinterlace_pass	DIFFERENT	19230	(unk head@12a2c)		head-only site	TRACE-EQUIVALENT
+VA	ava_render_deinterlace_pass	DIFFERENT	19254	(unk head@12a2c)		head-only site	TRACE-EQUIVALENT
+VA	ava_render_deinterlace_pass	DIFFERENT	19278	(unk head@12a2c)		head-only site	TRACE-EQUIVALENT
+VA	ava_render_deinterlace_pass	DIFFERENT	1929c	(unk head@12a2c)		head-only site	TRACE-EQUIVALENT
+VA	ava_render_deinterlace_pass	DIFFERENT	192c0	(unk head@12a2c)		head-only site	TRACE-EQUIVALENT
+VA	ava_render_deinterlace_pass	DIFFERENT	192e4	(unk head@12a2c)		head-only site	TRACE-EQUIVALENT
+VA	ava_deinterlace_frame	SAME-FLOW					TRACE-EQUIVALENT
+VA	ava_render_subpicture_pass	DIFFERENT	ce7c/19f04 (fn ava_emit_shader_constants)	VALUE:r4	0xeef4	(gaddr 114436)	TRACE-EQUIVALENT
+VA	ava_render_subpicture_pass	DIFFERENT	ce7c/19f04 (fn ava_emit_shader_constants)	VALUE:r6	0xf0b4	(gaddr 114872)	TRACE-EQUIVALENT
+VA	ava_render_subpicture_pass	DIFFERENT	ccfc/19c84 (fn ava_emit_state_preamble)	UNRESOLVED:r3	(sel frozenset({('lin', 4, ((('phi', ('lin', 16, ((('ld', ('lin', 52, ((('arg', 0), 1),)), 0, 4), 1),))), 1),)), ('lin', 20, ((('ld', ('lin', 52, ((('arg', 0), 1),)), 0, 4), 1),))}))	(fldunk 4)	TRACE-EQUIVALENT
+VA	ava_render_subpicture_pass	DIFFERENT	19e6c	(unk head@12a2c)		head-only site	TRACE-EQUIVALENT
+VA	_savef24	SAME-FLOW					UNCOVERED
+VA	_savef27	SAME-FLOW					UNCOVERED
+VA	_savef28	SAME-FLOW					UNCOVERED
+VA	_restf24	SAME-FLOW					UNCOVERED

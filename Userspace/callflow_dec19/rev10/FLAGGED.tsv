@@ -1,0 +1,1139 @@
+binary	corpus	row	verdict	state	group	first_site	first_reg	stock_form	head_form
+GA	GA	__AllocateSurface	DIFFERENT	TRACE-EQUIVALENT	credited	28d8	(unk stock@2ce0)	stock-only site	
+GA	GA	__DecodePixelFormat	DIFFERENT	TRACE-EQUIVALENT	credited	1c34	(unk stock@1d80)	stock-only site	
+GA	GA	__GetBlitter	DIFFERENT	TRACE-EQUIVALENT	credited	2124	(unk stock@21dc)	stock-only site	
+GA	GA	__LockSurface	DIFFERENT	TRACE-EQUIVALENT	credited	1790	(unk stock@1800)	stock-only site	
+GA	GA	__QueryInterface	DIFFERENT	TRACE-EQUIVALENT	credited	1b10/1a78 (fn CFUUIDGetConstantUUIDWithBytes)	VALUE:r3	(res (fn CFEqual) 43630713 0)	0
+GA	GA	__Start	DIFFERENT	TRACE-EQUIVALENT	credited	2690	(fn printf$LDBLStub)	stock-only site	
+GA	GA	__Stop	DIFFERENT	NOT-ESTABLISHED	other	4544/6e6c (fn FreeSurface)	VALUE:r5	0xe6bc	(gaddr 120632)
+GA	GA	__WaitSurface	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	2284	(unk stock@22c0)	stock-only site	
+GA	GA	_createOffscreenBuffer	DIFFERENT	TRACE-EQUIVALENT	credited	44a4/6d6c (fn AllocateSurface)	VALUE:r5	0xe6bc	(gaddr 120632)
+GA	GA	_createTextureBuffer	DIFFERENT	TRACE-EQUIVALENT	credited	4234/696c (fn AllocateSurface)	VALUE:r5	0xe720	(gaddr 120732)
+GA	GA	_fillTextureWithPattern	DIFFERENT	NOT-ESTABLISHED	other	1f28	(unk stock@2028)	stock-only site	
+GA	GA	_radeonCopy	DIFFERENT	NOT-ESTABLISHED	other	5554	(unk stock@5580)	stock-only site	
+GA	GA	_radeonCopyRegionBody	DIFFERENT	NOT-ESTABLISHED	other	fbc8	(fn IOConnectMapMemory)		head-only site
+GA	GA	_radeonFill	DIFFERENT-EXTRA	TRACE-EQUIVALENT	credited	86b8/11b7c (fn createOffscreenBuffer)	EXTRA:r5	(op adde (op subfic (op xor 3 (ld (lin 112 (((arg 0) 1))) 0 4)) 0) (op xor 3 (ld (lin 112 (((arg 0) 1))) 0 4)))	undef
+GA	GA	_radeonHighlight	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	a5f4/177f8 (fn createOffscreenBuffer)	EXTRA:r5	(op adde (op subfic (op xor 3 (ld (lin 112 (((arg 0) 1))) 0 4)) 0) (op xor 3 (ld (lin 112 (((arg 0) 1))) 0 4)))	undef
+GA	GA	_radeonSolidScanlines	DIFFERENT	TRACE-EQUIVALENT	credited	bdf0/1ad10 (fn createTextureBuffer)	EXTRA:r6	(op adde (op subfic (op xor 3 (ld (lin 112 (((arg 0) 1))) 0 4)) 0) (op xor 3 (ld (lin 112 (((arg 0) 1))) 0 4)))	undef
+GLDriver	GLDriver	Block__clone	DIFFERENT	NOT-ESTABLISHED	other	e9ec4	(unk stock@e9ee8)	stock-only site	
+GLDriver	GLDriver	Block__createEntryExitInsts	DIFFERENT	NOT-ESTABLISHED	other	fa4cc	(fn DList__pushBack)		head-only site
+GLDriver	GLDriver	Block__deleting_dtor	DIFFERENT	NO-EVIDENCE	other	fef34	(fn memset)		head-only site
+GLDriver	GLDriver	Block__dtor	DIFFERENT	NO-EVIDENCE	other	ebcb0	(unk stock@ebcd0)	stock-only site	
+GLDriver	GLDriver	Block__dtor_ea270	DIFFERENT	DEVIATION-TESTED	credited	ea370	(unk stock@ea390)	stock-only site	
+GLDriver	GLDriver	Block__findRegionHeader	DIFFERENT	NO-EVIDENCE	other	12b20c	(fn Block__findSimplePredecessor)	stock-only site	
+GLDriver	GLDriver	Block__flattenAndRebuildAddMulTree	DIFFERENT	NOT-ESTABLISHED	other	199834	(fn Vector__elementRefGrow)		head-only site
+GLDriver	GLDriver	Block__materializePendingMovs	DIFFERENT	NOT-ESTABLISHED	other	f6be8	(fn Block__getOrAllocSlotId)		head-only site
+GLDriver	GLDriver	Block__moveProducersBefore	DIFFERENT	NO-EVIDENCE	other	19bab0	(fn Vector__elementRefGrow)		head-only site
+GLDriver	GLDriver	BreakBlock__clone	DIFFERENT	NOT-ESTABLISHED	other	ebf34	(unk stock@ebf58)	stock-only site	
+GLDriver	GLDriver	Compare__descendingByRemappedKey	DIFFERENT	NO-EVIDENCE	other	122498	(unk head@121ef0)		head-only site
+GLDriver	GLDriver	Compiler__compileStages	DIFFERENT	NOT-ESTABLISHED	other	f5f30	(fn Arena__free)		head-only site
+GLDriver	GLDriver	Compiler__createFromRequest	DIFFERENT	NO-EVIDENCE	other	e7c58	(fn Compiler__setHardwareFamily)		head-only site
+GLDriver	GLDriver	Compiler__createFromRequest_da0c0	DIFFERENT	NO-EVIDENCE	other	e7848	(fn Compiler__setHardwareFamily)		head-only site
+GLDriver	GLDriver	Compiler__getOrCreateConstVector1	DIFFERENT	NO-EVIDENCE	other	f69ec/1096ec (fn Compiler__getOrCreateConstVectorN)	VALUE:r5	(arg 1)	(fldunk 4)
+GLDriver	GLDriver	Compiler__getOrCreateConstVector2	DIFFERENT	NO-EVIDENCE	other	f68a8/109638 (fn Compiler__getOrCreateConstVectorN)	VALUE:r5	(arg 1)	(fldunk 4)
+GLDriver	GLDriver	Compiler__getOrCreateConstVector3	DIFFERENT	NO-EVIDENCE	other	f6748/109588 (fn Compiler__getOrCreateConstVectorN)	VALUE:r5	(arg 1)	(fldunk 4)
+GLDriver	GLDriver	Compiler__getOrCreateConstVectorN	DIFFERENT	NO-EVIDENCE	other	f6358/10934c (fn HashTable__find)	VALUE:r3	(ld (lin 52 (((arg 1) 4) ((sp -192) 1))) 0 4)	(ld (lin 4 (((arg 1) 4) ((sp -232) 1))) 0 4)
+GLDriver	GLDriver	Compiler__getOrCreateLoadConst1	DIFFERENT	NO-EVIDENCE	other	f57d8/1088fc (fn Compiler__getOrCreateLoadConstN)	VALUE:r5	(arg 1)	(fldunk 4)
+GLDriver	GLDriver	Compiler__getOrCreateLoadConst2	DIFFERENT	NO-EVIDENCE	other	f5694/108848 (fn Compiler__getOrCreateLoadConstN)	VALUE:r5	(arg 1)	(fldunk 4)
+GLDriver	GLDriver	Compiler__getOrCreateLoadConst3	DIFFERENT	NO-EVIDENCE	other	f5534/108798 (fn Compiler__getOrCreateLoadConstN)	VALUE:r5	(arg 1)	(fldunk 4)
+GLDriver	GLDriver	Compiler__getOrCreateLoadConstN	DIFFERENT	NO-EVIDENCE	other	108664	(fn ConstRecord__insertSwizzleVariants)		head-only site
+GLDriver	GLDriver	Compiler__initStaticLocals	DIFFERENT	NO-EVIDENCE	other	11600c	(fn atexit)	stock-only site	
+GLDriver	GLDriver	Compiler__init_e1920	DIFFERENT	NO-EVIDENCE	other	f45b0	(fn Compiler__resetPerStageState)		head-only site
+GLDriver	GLDriver	Compiler__init_e1a48	DIFFERENT	NO-EVIDENCE	other	f46f0	(fn Compiler__resetPerStageState)		head-only site
+GLDriver	GLDriver	Compiler__releaseChipAndPools	DIFFERENT	NOT-ESTABLISHED	other	e2044	(fn List__freeAllNodes)	stock-only site	
+GLDriver	GLDriver	Compiler__setHardwareFamily	DIFFERENT	NOT-ESTABLISHED	other	f47b0	(fn HwLimits__installDefaults)		head-only site
+GLDriver	GLDriver	ConstRecord__emitStores	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	e2eb8/f7b94 (fn scStoreConstantComponent)	EXTRA:r8	(op adde (op subfic (op xor 0xc (ld (lin 152 (((arg 0) 1))) 0 4)) 0) (op xor 0xc (ld (lin 152 (((arg 0) 1))) 0 4)))	undef
+GLDriver	GLDriver	ContinueBlock__clone	DIFFERENT	NOT-ESTABLISHED	other	ec034	(unk stock@ec058)	stock-only site	
+GLDriver	GLDriver	DominatorTree__compress	DIFFERENT	NOT-ESTABLISHED	other	10a5a4	(fn Arena__free)		head-only site
+GLDriver	GLDriver	DominatorTree__dfsNumber	DIFFERENT	NOT-ESTABLISHED	other	10a39c	(fn Arena__free)		head-only site
+GLDriver	GLDriver	EncoderState__init	DIFFERENT	NOT-ESTABLISHED	other	f5a94	indirect		head-only site
+GLDriver	GLDriver	EncoderState__init_e33cc	DIFFERENT	NOT-ESTABLISHED	other	f5934	indirect		head-only site
+GLDriver	GLDriver	ExportSlot__clone	DIFFERENT	NOT-ESTABLISHED	other	139748	(fn Compiler__isOptionEnabled)		head-only site
+GLDriver	GLDriver	ExportSlot__ctor_12622c	DIFFERENT	NOT-ESTABLISHED	other	13b4ac	(fn Block__appendInst)		head-only site
+GLDriver	GLDriver	ExportSlot__ctor_126378	DIFFERENT	NOT-ESTABLISHED	other	13b5cc	(fn Block__appendInst)		head-only site
+GLDriver	GLDriver	ExportValue__ctor_124e68	DIFFERENT	NOT-ESTABLISHED	other	125064	(unk stock@1250c8)	stock-only site	
+GLDriver	GLDriver	ExportValue__ctor_1250dc	DIFFERENT	NOT-ESTABLISHED	other	1252d8	(unk stock@12533c)	stock-only site	
+GLDriver	GLDriver	FixedValue__clone	DIFFERENT	NOT-ESTABLISHED	other	139938	(fn Compiler__isOptionEnabled)		head-only site
+GLDriver	GLDriver	FixedValue__ctor_1245a8	DIFFERENT	NOT-ESTABLISHED	other	139ac4	(fn IRInst__setOperandRef)		head-only site
+GLDriver	GLDriver	FixedValue__ctor_124724	DIFFERENT	NOT-ESTABLISHED	other	139c14	(fn IRInst__setOperandRef)		head-only site
+GLDriver	GLDriver	FudoPs__ctor_191efc	DIFFERENT	NO-EVIDENCE	other	1ac870	(fn pow)		head-only site
+GLDriver	GLDriver	FudoPs__ctor_1920e0	DIFFERENT	NO-EVIDENCE	other	1acb58	(fn pow)		head-only site
+GLDriver	GLDriver	FudoPs__peepholeCombine	DIFFERENT	NO-EVIDENCE	other	1ae104	(fn Block__insertInstBefore)		head-only site
+GLDriver	GLDriver	FudoPs__vslot59_tryEncodeSourceConstant	DIFFERENT	NOT-ESTABLISHED	other	191c48/1ace70 (fn IRInst__makeLiteralVec4Float)	FPCLASS:f2	(ld frame -76 4)	(ld frame -140 4)
+GLDriver	GLDriver	FudoPs__vslot69_shouldFlattenIf	DIFFERENT	NO-EVIDENCE	other	12c238	(fn DList__count)	stock-only site	
+GLDriver	GLDriver	FudoPs__vslot85_findOrEncodeConstantVector	DIFFERENT	NOT-ESTABLISHED	other	191ad8	(fn Program__findOrCreateConstInst)	stock-only site	
+GLDriver	GLDriver	FudoVs__ctor_12a808	DIFFERENT	NO-EVIDENCE	other	12a868	(fn FudoVs__vslot96_installHardwareTables)	stock-only site	
+GLDriver	GLDriver	FudoVs__ctor_12a8bc	DIFFERENT	NO-EVIDENCE	other	12a91c	(fn FudoVs__vslot96_installHardwareTables)	stock-only site	
+GLDriver	GLDriver	FuncEndBlock__clone	DIFFERENT	NOT-ESTABLISHED	other	eb33c	(unk stock@eb360)	stock-only site	
+GLDriver	GLDriver	HashTable__grow	DIFFERENT	NO-EVIDENCE	other	1abe48	(fn Vector__elementRefGrow)		head-only site
+GLDriver	GLDriver	HashTable__grow_194e44	DIFFERENT	NO-EVIDENCE	other	1ac1bc	(fn Vector__elementRefGrow)		head-only site
+GLDriver	GLDriver	HashTable__insert	DIFFERENT	NO-EVIDENCE	other	1ac004	(fn HashTable__grow)		head-only site
+GLDriver	GLDriver	HashTable__insert_1950e0	DIFFERENT	NO-EVIDENCE	other	1ac454	(fn Arena__free)		head-only site
+GLDriver	GLDriver	HwLimits__buildInterferenceGraph	DIFFERENT	NOT-ESTABLISHED	other	148c58	(fn Arena__free)		head-only site
+GLDriver	GLDriver	HwLimits__computeBlockLiveness	DIFFERENT	NOT-ESTABLISHED	other	138d84	(fn Liveness__markUsedBits)	stock-only site	
+GLDriver	GLDriver	HwLimits__vslot10_failNotSupported	DIFFERENT	NO-EVIDENCE	other	10dce4/1217b4 (fn Compiler__fail)	VALUE:r3	(fldunk 4)	(ld (lin 56 (((fldunk 4) 1))) 0 4)
+GLDriver	GLDriver	HwLimits__vslot9_failNotSupported	DIFFERENT	NO-EVIDENCE	other	10de54/121924 (fn Compiler__fail)	VALUE:r3	(fldunk 4)	(ld (lin 60 (((fldunk 4) 1))) 0 4)
+GLDriver	GLDriver	ILReader__ctor_e5570	DIFFERENT	NOT-ESTABLISHED	other	f89f4	(fn Compiler__selectLimitsForShaderKind)		head-only site
+GLDriver	GLDriver	ILReader__ctor_e59f0	DIFFERENT	NOT-ESTABLISHED	other	f8e64	(fn Compiler__selectLimitsForShaderKind)		head-only site
+GLDriver	GLDriver	ILReader__decodeInstruction	DIFFERENT	NOT-ESTABLISHED	other	e4cc0	(unk stock@e5370)	stock-only site	
+GLDriver	GLDriver	IRBinary__new_1081c0	DIFFERENT	NOT-ESTABLISHED	other	108200	(unk stock@108224)	stock-only site	
+GLDriver	GLDriver	IRCmp1S__ctor_10a620	DIFFERENT	NOT-ESTABLISHED	other	10a680	(unk stock@10a6a8)	stock-only site	
+GLDriver	GLDriver	IRCmp1S__ctor_10a6bc	DIFFERENT	NOT-ESTABLISHED	other	10a71c	(unk stock@10a744)	stock-only site	
+GLDriver	GLDriver	IRCmp2__ctor_107fd0	DIFFERENT	NOT-ESTABLISHED	other	108028	(unk stock@108050)	stock-only site	
+GLDriver	GLDriver	IRCmp2__ctor_1080e0	DIFFERENT	NOT-ESTABLISHED	other	108138	(unk stock@108160)	stock-only site	
+GLDriver	GLDriver	IRImmedConstBuff__new_109b74	DIFFERENT	NOT-ESTABLISHED	other	109bb4	(unk stock@109bd8)	stock-only site	
+GLDriver	GLDriver	IRInst__applyDescriptorSelects	DIFFERENT	NOT-ESTABLISHED	other	f8e5c/10afe8 (fn Program__registerFileOfIlType)	VALUE:r4	(op lshr (op and 0x3f0000 (ld (arg 3) 0 4)) 0x10)	(op and 0x3f (ld (arg 3) 0 2))
+GLDriver	GLDriver	IRInst__applyDescriptorSwizzle	DIFFERENT	NO-EVIDENCE	other	f8fe4/10b170 indirect	VALUE:r6	(ld (lin 1747824 (((res (fn psnPackedLaneSource) 100436358 0) 4))) 0 4)	(ld (lin 0 (((gld 4) 1) ((res (fn psnPackedLaneSource) 100436358 0) 4))) 0 4)
+GLDriver	GLDriver	IRInst__cloneIfPresub	DIFFERENT	NOT-ESTABLISHED	other	11e828	(fn Vector__elementRefGrow)		head-only site
+GLDriver	GLDriver	IRInst__convertCompareToBinaryAlu	DIFFERENT	NOT-ESTABLISHED	other	1210b8	(fn IRInst__getOperandRecord)		head-only site
+GLDriver	GLDriver	IRInst__ctor_10502c	DIFFERENT	NOT-ESTABLISHED	other	105160	(unk stock@10519c)	stock-only site	
+GLDriver	GLDriver	IRInst__ctor_1051b0	DIFFERENT	NOT-ESTABLISHED	other	1052e4	(unk stock@105320)	stock-only site	
+GLDriver	GLDriver	IRInst__foldConstantFactor	DIFFERENT	NOT-ESTABLISHED	other	1213e8	(fn IRInst__dropCounterAndDeleteIfUnused)		head-only site
+GLDriver	GLDriver	IRInst__foldConstantSourcesIntoClone	DIFFERENT	NOT-ESTABLISHED	other	10c6bc/11fff8 (fn IRInst__allSelectsAreHwConstants)	EXTRA:r6	undef	(res (fn IRInst__getOperandSource) 3333133 0)
+GLDriver	GLDriver	IRInst__getOrCreateOperandRecord	DIFFERENT	NOT-ESTABLISHED	other	11a01c	(fn Arena__alloc)		head-only site
+GLDriver	GLDriver	IRInst__hasSourceWithKey	DIFFERENT	NOT-ESTABLISHED	other	f50e8	(fn RegAlloc__registerOfInst)		head-only site
+GLDriver	GLDriver	IRInst__isCoalescableMov	DIFFERENT	NO-EVIDENCE	other	11ac00	(fn RegAlloc__registerOfInst)		head-only site
+GLDriver	GLDriver	IRInst__lastSourceKeyEquals	DIFFERENT	NOT-ESTABLISHED	other	f535c	(fn RegAlloc__registerOfInst)		head-only site
+GLDriver	GLDriver	IRInst__newOpcode8c	DIFFERENT	NOT-ESTABLISHED	other	11e5e4	(fn IRInst__getOperandRecord)		head-only site
+GLDriver	GLDriver	IRInst__reduceTernaryToBinary	DIFFERENT	NOT-ESTABLISHED	other	11fb90	(fn IRInst__getOperandRecord)		head-only site
+GLDriver	GLDriver	IRInst__replaceWithMovOfSource	DIFFERENT	NOT-ESTABLISHED	other	120db0	(fn Block__insertInstBefore)		head-only site
+GLDriver	GLDriver	IRInst__setConstantOperand	DIFFERENT	NO-EVIDENCE	other	f7594/10bfd8 (fn Compiler__getOrCreateConstVector3)	VALUE:r4	(ld (fldunk 4) 0 4)	(fldunk 4)
+GLDriver	GLDriver	IRInst__setOperandSourceRaw	DIFFERENT	NOT-ESTABLISHED	other	118c9c	(fn Arena__alloc)		head-only site
+GLDriver	GLDriver	IRInst__writeMasksOverlap	DIFFERENT	NO-EVIDENCE	other	107d1c	(unk head@106bd0)		head-only site
+GLDriver	GLDriver	IRKill2__ctor_107f38	DIFFERENT	NOT-ESTABLISHED	other	107f94	(unk stock@107fbc)	stock-only site	
+GLDriver	GLDriver	IRKill2__ctor_108b54	DIFFERENT	NOT-ESTABLISHED	other	108bb0	(unk stock@108bd8)	stock-only site	
+GLDriver	GLDriver	IRLoadConst__ctor_109614	DIFFERENT	NOT-ESTABLISHED	other	109680	(unk stock@1096a8)	stock-only site	
+GLDriver	GLDriver	IRLoadConst__ctor_1096bc	DIFFERENT	NOT-ESTABLISHED	other	109728	(unk stock@109750)	stock-only site	
+GLDriver	GLDriver	IRLoadConst__ctor_109938	DIFFERENT	NOT-ESTABLISHED	other	1099a0	(unk stock@1099c8)	stock-only site	
+GLDriver	GLDriver	IRLoadConst__ctor_1099dc	DIFFERENT	NOT-ESTABLISHED	other	109a44	(unk stock@109a6c)	stock-only site	
+GLDriver	GLDriver	IRLoadConst__vslot41	DIFFERENT	NOT-ESTABLISHED	other	107b10	(unk stock@107b34)	stock-only site	
+GLDriver	GLDriver	IRLoadConst__vslot43	DIFFERENT	NOT-ESTABLISHED	other	107eb0	(unk stock@107ed4)	stock-only site	
+GLDriver	GLDriver	IRLoadConst__vslot45	DIFFERENT	NOT-ESTABLISHED	other	108574	(unk stock@108598)	stock-only site	
+GLDriver	GLDriver	IRLoadConst__vslot47	DIFFERENT	NOT-ESTABLISHED	other	10827c	(unk stock@1082a0)	stock-only site	
+GLDriver	GLDriver	IRLoadConst__vslot49	DIFFERENT	NOT-ESTABLISHED	other	10840c	(unk stock@108430)	stock-only site	
+GLDriver	GLDriver	IRLoadConst__vslot51	DIFFERENT	NOT-ESTABLISHED	other	107cb0	(unk stock@107cd4)	stock-only site	
+GLDriver	GLDriver	IRLoadConst__vslot53	DIFFERENT	NOT-ESTABLISHED	other	108c2c	(unk stock@108c50)	stock-only site	
+GLDriver	GLDriver	IRLoadConst__vslot55	DIFFERENT	NOT-ESTABLISHED	other	1080a4	(unk stock@1080c8)	stock-only site	
+GLDriver	GLDriver	IRLoadConst__vslot57	DIFFERENT	NOT-ESTABLISHED	other	10a798	(unk stock@10a7bc)	stock-only site	
+GLDriver	GLDriver	IRLoadConst__vslot59	DIFFERENT	NOT-ESTABLISHED	other	107828	(unk stock@10784c)	stock-only site	
+GLDriver	GLDriver	IRLoadConst__vslot61	DIFFERENT	NOT-ESTABLISHED	other	109ec4	(unk stock@109ee8)	stock-only site	
+GLDriver	GLDriver	IRLoadConst__vslot63	DIFFERENT	NOT-ESTABLISHED	other	108f20	(unk stock@108f44)	stock-only site	
+GLDriver	GLDriver	IRLoadConst__vslot65	DIFFERENT	NOT-ESTABLISHED	other	10a5e4	(unk stock@10a608)	stock-only site	
+GLDriver	GLDriver	IRLoadConst__vslot67	DIFFERENT	NOT-ESTABLISHED	other	109fe0	(unk stock@10a004)	stock-only site	
+GLDriver	GLDriver	IRLoadConst__vslot69	DIFFERENT	NOT-ESTABLISHED	other	10a104	(unk stock@10a128)	stock-only site	
+GLDriver	GLDriver	IRLoadConst__vslot71	DIFFERENT	NOT-ESTABLISHED	other	1078f0	(unk stock@107914)	stock-only site	
+GLDriver	GLDriver	IRLoadConst__vslot73	DIFFERENT	NOT-ESTABLISHED	other	10a280	(unk stock@10a2a4)	stock-only site	
+GLDriver	GLDriver	IRLoadConst__vslot75	DIFFERENT	NOT-ESTABLISHED	other	1074a4	(unk stock@1074c8)	stock-only site	
+GLDriver	GLDriver	IRLoadConst__vslot77	DIFFERENT	NOT-ESTABLISHED	other	108b18	(unk stock@108b3c)	stock-only site	
+GLDriver	GLDriver	IRLoadConst__vslot79	DIFFERENT	NOT-ESTABLISHED	other	109d90	(unk stock@109db4)	stock-only site	
+GLDriver	GLDriver	IRLoadTemp__new_109480	DIFFERENT	NOT-ESTABLISHED	other	1094c0	(unk stock@1094e4)	stock-only site	
+GLDriver	GLDriver	IRLoadVertex__ctor_109764	DIFFERENT	NO-EVIDENCE	other	1097d4	(unk stock@1097fc)	stock-only site	
+GLDriver	GLDriver	IRLoadVertex__ctor_10988c	DIFFERENT	NO-EVIDENCE	other	1098fc	(unk stock@109924)	stock-only site	
+GLDriver	GLDriver	IRLoadVertex__new_109810	DIFFERENT	NOT-ESTABLISHED	other	109850	(unk stock@109874)	stock-only site	
+GLDriver	GLDriver	IRLoopStart__ctor_10a474	DIFFERENT	NOT-ESTABLISHED	other	10a4d0	(unk stock@10a4f8)	stock-only site	
+GLDriver	GLDriver	IRLoopStart__ctor_10a50c	DIFFERENT	NOT-ESTABLISHED	other	10a568	(unk stock@10a590)	stock-only site	
+GLDriver	GLDriver	IRMov__new_1084b8	DIFFERENT	NOT-ESTABLISHED	other	1084f8	(unk stock@10851c)	stock-only site	
+GLDriver	GLDriver	IRTextureFetch__ctor_1074e0	DIFFERENT	NOT-ESTABLISHED	other	1075c4	(unk stock@1075ec)	stock-only site	
+GLDriver	GLDriver	IRTextureFetch__ctor_10764c	DIFFERENT	NOT-ESTABLISHED	other	107730	(unk stock@107758)	stock-only site	
+GLDriver	GLDriver	IRTextureFetch__new	DIFFERENT	NOT-ESTABLISHED	other	1077ac	(unk stock@1077d0)	stock-only site	
+GLDriver	GLDriver	IRTrinary__new_108350	DIFFERENT	NOT-ESTABLISHED	other	108390	(unk stock@1083b4)	stock-only site	
+GLDriver	GLDriver	IRUnary__new_107df4	DIFFERENT	NOT-ESTABLISHED	other	107e34	(unk stock@107e58)	stock-only site	
+GLDriver	GLDriver	IRVertexFetch__new	DIFFERENT	NOT-ESTABLISHED	other	1073a0	(unk stock@1073c4)	stock-only site	
+GLDriver	GLDriver	IRZeroary__new	DIFFERENT	NOT-ESTABLISHED	other	107c34	(unk stock@107c58)	stock-only site	
+GLDriver	GLDriver	IfFooterStatic__clone	DIFFERENT	NOT-ESTABLISHED	other	eb8a4	(unk stock@eb8c8)	stock-only site	
+GLDriver	GLDriver	IfFooter__clone	DIFFERENT	NOT-ESTABLISHED	other	eb0e8	(unk stock@eb10c)	stock-only site	
+GLDriver	GLDriver	IfFooter__ctor_12e56c	DIFFERENT	NOT-ESTABLISHED	other	143064	(fn Block__connect)		head-only site
+GLDriver	GLDriver	IfHeaderStatic__clone	DIFFERENT	NOT-ESTABLISHED	other	eb9a4	(unk stock@eb9c8)	stock-only site	
+GLDriver	GLDriver	IfHeader__clone	DIFFERENT	NOT-ESTABLISHED	other	eb20c	(unk stock@eb230)	stock-only site	
+GLDriver	GLDriver	IfHeader__ctor_ea530	DIFFERENT	NOT-ESTABLISHED	other	ea5b8	(unk stock@ea5ec)	stock-only site	
+GLDriver	GLDriver	IfHeader__ctor_ea600	DIFFERENT	NOT-ESTABLISHED	other	ea688	(unk stock@ea6bc)	stock-only site	
+GLDriver	GLDriver	IfHeader__swapArms	DIFFERENT	NOT-ESTABLISHED	other	12ac3c/13ead8 (fn IRInst__setCompareCondition)	VALUE:r4	(ld (lin 1951776 (((res (fn IRInst__getCompareCondition) 28398644 0) 4))) 0 4)	(ld (lin 0 (((gld 4) 1) ((res (fn IRInst__getCompareCondition) 28398644 0) 4))) 0 4)
+GLDriver	GLDriver	ImmedConstBuffer__clone	DIFFERENT	NOT-ESTABLISHED	other	13872c	(fn Compiler__isOptionEnabled)		head-only site
+GLDriver	GLDriver	ImmedConstBuffer__vslot15	DIFFERENT	DEVIATION-TESTED	credited	1269d4	(unk stock@1269f8)	stock-only site	
+GLDriver	GLDriver	ImmedConstBuffer__vslot167	DIFFERENT	DEVIATION-TESTED	credited	126d1c	(unk stock@126d40)	stock-only site	
+GLDriver	GLDriver	ImmedConstBuffer__vslot171	DIFFERENT	DEVIATION-TESTED	credited	126da4	(fn LoopRegister__ctor)	stock-only site	
+GLDriver	GLDriver	ImmedConstBuffer__vslot175	DIFFERENT	DEVIATION-TESTED	credited	126ff4	(fn LoopIndexedConstSet__ctor)	stock-only site	
+GLDriver	GLDriver	ImmedConstBuffer__vslot179	DIFFERENT	DEVIATION-TESTED	credited	126f68	(fn LoopIndexedInputSet__ctor)	stock-only site	
+GLDriver	GLDriver	ImmedConstBuffer__vslot183	DIFFERENT	DEVIATION-TESTED	credited	126edc	(fn LoopIndexedOutputSet__ctor)	stock-only site	
+GLDriver	GLDriver	ImmedConstBuffer__vslot187	DIFFERENT	NOT-ESTABLISHED	other	127084	(unk stock@1270a8)	stock-only site	
+GLDriver	GLDriver	ImmedConstBuffer__vslot191	DIFFERENT	DEVIATION-TESTED	credited	127110	(unk stock@127134)	stock-only site	
+GLDriver	GLDriver	ImmedConstBuffer__vslot23	DIFFERENT	NOT-ESTABLISHED	other	126a60	(unk stock@126a84)	stock-only site	
+GLDriver	GLDriver	ImmedConstBuffer__vslot235	DIFFERENT	DEVIATION-TESTED	credited	126948	(unk stock@12696c)	stock-only site	
+GLDriver	GLDriver	ImmedConstBuffer__vslot283	DIFFERENT	DEVIATION-TESTED	credited	12683c	(unk stock@126860)	stock-only site	
+GLDriver	GLDriver	ImmedConstBuffer__vslot35	DIFFERENT	DEVIATION-TESTED	credited	126c90	(unk stock@126cb4)	stock-only site	
+GLDriver	GLDriver	ImmedConstBuffer__vslot39	DIFFERENT	NOT-ESTABLISHED	other	127228	(unk stock@12724c)	stock-only site	
+GLDriver	GLDriver	ImmedConstBuffer__vslot67	DIFFERENT	NOT-ESTABLISHED	other	126b78	(unk stock@126b9c)	stock-only site	
+GLDriver	GLDriver	ImmedConstBuffer__vslot71	DIFFERENT	NOT-ESTABLISHED	other	126c04	(unk stock@126c28)	stock-only site	
+GLDriver	GLDriver	ImmedConstBuffer__vslot79	DIFFERENT	NOT-ESTABLISHED	other	12719c	(unk stock@1271c0)	stock-only site	
+GLDriver	GLDriver	ImmedConstBuffer__vslot83	DIFFERENT	DEVIATION-TESTED	credited	126aec	(unk stock@126b10)	stock-only site	
+GLDriver	GLDriver	Inst__collapseAddIntoMadMulAddend	DIFFERENT	NOT-ESTABLISHED	other	14b5f8/161df8 (fn IRInst__getOperandRecord)	VALUE:r3	(fldunk 4)	(out IRInst__getOperandRecord 6 0)
+GLDriver	GLDriver	Inst__collapseAddOfMulToMad	DIFFERENT	NOT-ESTABLISHED	other	162534	(fn IRInst__cloneIfPresub)		head-only site
+GLDriver	GLDriver	Inst__collapseAlgebraic_00155a60	DIFFERENT	NOT-ESTABLISHED	other	16db3c	(fn Block__insertInstAfter)		head-only site
+GLDriver	GLDriver	Inst__collapseAlgebraic_00158264	DIFFERENT	NOT-ESTABLISHED	other	16fe44	(fn Block__insertInstAfter)		head-only site
+GLDriver	GLDriver	Inst__collapseAlgebraic_0015ceb0	DIFFERENT	NOT-ESTABLISHED	other	1756a8	(fn Block__insertInstAfter)		head-only site
+GLDriver	GLDriver	Inst__collapseAssociativeChain_00156d48	DIFFERENT	NOT-ESTABLISHED	other	16f2f0	(fn Arena__free)		head-only site
+GLDriver	GLDriver	Inst__collapseClampToSaturate	DIFFERENT	NOT-ESTABLISHED	other	176d00	(fn Block__insertInstAfter)		head-only site
+GLDriver	GLDriver	Inst__collapseDot3VectorTimesScaledVector	DIFFERENT	NOT-ESTABLISHED	other	16417c	(fn Block__insertInstAfter)		head-only site
+GLDriver	GLDriver	Inst__collapseMadOfMulToDot2Add	DIFFERENT	NOT-ESTABLISHED	other	14cd34	(fn IRInst__getOperandSource)	stock-only site	
+GLDriver	GLDriver	Inst__collapseMadWithDot2AddToDot3	DIFFERENT	NOT-ESTABLISHED	other	14d1ec	(fn IRInst__getOperandSource)	stock-only site	
+GLDriver	GLDriver	Inst__collapseMulOfAddWithUnitConstant	DIFFERENT	NOT-ESTABLISHED	other	14c288/162bb4 (fn IRInst__clone)	VALUE:r3	(fldunk 4)	(res (fn IRInst__getOperandSource) 132010471 0)
+GLDriver	GLDriver	Inst__collapseMulOfExps	DIFFERENT	NOT-ESTABLISHED	other	1765f4	(fn Block__insertInstAfter)		head-only site
+GLDriver	GLDriver	Inst__collapseMulSplatByDotOnes	DIFFERENT	NOT-ESTABLISHED	other	161880	(fn IRInst__dropCounterAndDeleteIfUnused)		head-only site
+GLDriver	GLDriver	Inst__collapseThreeComponentSumToDot3	DIFFERENT	NOT-ESTABLISHED	other	164c28	(fn Block__insertInstAfter)		head-only site
+GLDriver	GLDriver	Inst__deleteMergedSources	DIFFERENT	NOT-ESTABLISHED	other	1479a0	(fn IRInst__dropCounterAndDeleteIfUnused)	stock-only site	
+GLDriver	GLDriver	Inst__distributeResultScale	DIFFERENT	NOT-ESTABLISHED	other	1716ec	(fn Arena__free)		head-only site
+GLDriver	GLDriver	Inst__foldCompareChain_00159b58	DIFFERENT	NOT-ESTABLISHED	other	15a2c8	(fn IRInst__dropCounterAndDeleteIfUnused)	stock-only site	
+GLDriver	GLDriver	Inst__foldOutputScaleIntoConstants	DIFFERENT	NOT-ESTABLISHED	other	15f3d4	(fn Block__insertInstAfter)		head-only site
+GLDriver	GLDriver	Inst__foldPowOfConstant	DIFFERENT	NOT-ESTABLISHED	other	179c98	(fn Compiler__bumpStatsCounter100)		head-only site
+GLDriver	GLDriver	Inst__foldProducerIntoConsumer	DIFFERENT	NOT-ESTABLISHED	other	1777f0	(unk head@106bd0)		head-only site
+GLDriver	GLDriver	Inst__hoistScalarMulOutOfDot	DIFFERENT	NOT-ESTABLISHED	other	163968	indirect	stock-only site	
+GLDriver	GLDriver	Inst__insertMovForExtraSource_0015f44c	DIFFERENT	NOT-ESTABLISHED	other	177bcc	(fn Block__insertInstAfter)		head-only site
+GLDriver	GLDriver	Inst__insertMovForOperand	DIFFERENT	NOT-ESTABLISHED	other	1726a4/18b240 (fn SelectWord__maskUnused)	VALUE:r5	(op or (fldunk 4) (out SelectWord__readMask 0 0))	(out SelectWord__readMask 0 0)
+GLDriver	GLDriver	Inst__matchOperandPairs	DIFFERENT	NOT-ESTABLISHED	other	14c9b0	(fn Inst__trySwapOperandSources)	stock-only site	
+GLDriver	GLDriver	Inst__mergeAddWithSharedConstant_00152ea8	DIFFERENT	NOT-ESTABLISHED	other	152f58/16a1dc (fn IRInst__allSelectsAreHwConstants)	EXTRA:r6	undef	(res (fn IRInst__getOperandSource) 45586042 0)
+GLDriver	GLDriver	Inst__mergeComponentMovsIntoCnd	DIFFERENT	NOT-ESTABLISHED	other	16cb10	(fn Block__insertInstAfter)		head-only site
+GLDriver	GLDriver	Inst__mergeMinMaxWithSource_00155654	DIFFERENT	NOT-ESTABLISHED	other	155964	(fn IRInst__setOperandSource)	stock-only site	
+GLDriver	GLDriver	Inst__mergeMulWithSharedConstant_001541f0	DIFFERENT	NOT-ESTABLISHED	other	16c2d8	(fn Block__insertInstAfter)		head-only site
+GLDriver	GLDriver	Inst__mergeSplatSourceInsts_00151370	DIFFERENT	NOT-ESTABLISHED	other	168b18	(fn IRInst__cloneIfPresub)		head-only site
+GLDriver	GLDriver	Inst__mergeSplatSourceInsts_00151a74	DIFFERENT	NOT-ESTABLISHED	other	1694e8	(fn Block__insertInstBefore)		head-only site
+GLDriver	GLDriver	Inst__mergeSplatSourceInsts_001524b8	DIFFERENT	NOT-ESTABLISHED	other	169fb8	(fn Block__insertInstAfter)		head-only site
+GLDriver	GLDriver	Inst__mergeSplatSourceInsts_00161748	DIFFERENT	NOT-ESTABLISHED	other	161830/179de4 (fn IRInst__allSelectsAreHwConstants)	EXTRA:r6	undef	(arg 0)
+GLDriver	GLDriver	Inst__mergeSplatSourceInsts_001621c8	DIFFERENT	NOT-ESTABLISHED	other	1839cc	(fn Block__insertInstAfter)		head-only site
+GLDriver	GLDriver	Inst__reassociate_14e6e4	DIFFERENT	NOT-ESTABLISHED	other	1651c4	(fn Arena__alloc)		head-only site
+GLDriver	GLDriver	Inst__swapMatchedOperandsBetweenUses	DIFFERENT	NO-EVIDENCE	other	1501ec/167710 (fn IRInst__setOperandSource)	VALUE:r4	(lin 1 (((ld (lin 4 (((arg 0) 1))) 0 4) 1) ((op addze (op srawi (ld (lin 4 (((arg 0) 1))) 0 4) 1)) 4294967294)))	(ld (lin 4 (((arg 0) 1))) 0 4)
+GLDriver	GLDriver	Inst__swapSharedTermBetweenUses	DIFFERENT	NOT-ESTABLISHED	other	14f0d4/16597c (fn IROperand__setModifierBits)	VALUE:r5	(op lshr (op and 2 (ld (lin 184 (((ld (arg 1) 0 4) 1) ((ld (lin 4 (((arg 1) 1))) 0 4) 24) ((op addze (op srawi (ld (lin 4 (((arg 1) 1))) 0 4) 1)) 4294967248))) 0 4)) 1)	(fldunk 4)
+GLDriver	GLDriver	Inst__threeSourcesAreRegisters_0015546c	DIFFERENT	NOT-ESTABLISHED	other	155638	(fn IRInst__getOperandSource)	stock-only site	
+GLDriver	GLDriver	Inst__tryComposeSelectWithProducer_00149de4	DIFFERENT	NOT-ESTABLISHED	other	14a778	(fn IRInst__setOperandSource)	stock-only site	
+GLDriver	GLDriver	Inst__tryMix	DIFFERENT	NOT-ESTABLISHED	other	178c08	(fn Block__insertInstAfter)		head-only site
+GLDriver	GLDriver	Inst__trySwapOperandSources	DIFFERENT	NOT-ESTABLISHED	other	147d78	(fn Inst__sameOpcodeAndSources)	stock-only site	
+GLDriver	GLDriver	InterferenceGraph__addNodes	DIFFERENT	NO-EVIDENCE	other	149f4c	(fn Vector__elementRefGrow)		head-only site
+GLDriver	GLDriver	InterferenceGraph__ctor_136ec4	DIFFERENT	NOT-ESTABLISHED	other	14ce88	(fn Arena__alloc)		head-only site
+GLDriver	GLDriver	InterferenceGraph__ctor_13719c	DIFFERENT	NOT-ESTABLISHED	other	14a538	(fn Arena__alloc)		head-only site
+GLDriver	GLDriver	InterferenceGraph__growNodeArray	DIFFERENT	NO-EVIDENCE	other	14a1a0	(fn Vector__elementRefGrow)		head-only site
+GLDriver	GLDriver	Interpolator__ctor_125350	DIFFERENT	NOT-ESTABLISHED	other	13a980	(fn IRInst__getOperandRecord)		head-only site
+GLDriver	GLDriver	Interpolator__ctor_1257b0	DIFFERENT	NOT-ESTABLISHED	other	13ad90	(fn IRInst__getOperandRecord)		head-only site
+GLDriver	GLDriver	Interpolator__vslot10	DIFFERENT	NOT-ESTABLISHED	other	123b58	(unk stock@123bf4)	stock-only site	
+GLDriver	GLDriver	KhanPs__ctor_128fd0	DIFFERENT	NO-EVIDENCE	other	129104	(unk stock@12911c)	stock-only site	
+GLDriver	GLDriver	KhanPs__ctor_129130	DIFFERENT	NO-EVIDENCE	other	129264	(unk stock@12927c)	stock-only site	
+GLDriver	GLDriver	KhanPs__peepholeCombine	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	188814/1a850c (fn Inst__tryCollapseSimilar)	EXTRA:r6	undef	(arg 4)
+GLDriver	GLDriver	KhanPs__vslot59_tryEncodeSourceConstant	DIFFERENT	NOT-ESTABLISHED	other	1288b8/13f788 (fn IRInst__makeLiteralVec4Float)	FPCLASS:f1	(bits2f (out IRInst__sourceMatchesConstant 3 0))	(ld frame -196 4)
+GLDriver	GLDriver	KhanPs__vslot5_materializeSpecialRegister	DIFFERENT	NOT-ESTABLISHED	other	128d30	(fn Block__appendInst)	stock-only site	
+GLDriver	GLDriver	KhanPs__vslot85_findOrEncodeConstantVector	DIFFERENT	NOT-ESTABLISHED	other	128538	(fn Program__findOrCreateConstInst)	stock-only site	
+GLDriver	GLDriver	KhanVs__ctor_12a578	DIFFERENT	NO-EVIDENCE	other	12a694	(unk stock@12a6ac)	stock-only site	
+GLDriver	GLDriver	KhanVs__ctor_12a6c0	DIFFERENT	NO-EVIDENCE	other	12a7dc	(unk stock@12a7f4)	stock-only site	
+GLDriver	GLDriver	KhanVs__peepholeCombine	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	1893d0/1a0b98 (fn Inst__tryCollapseSimilar)	EXTRA:r6	undef	(sel frozenset({('c', 1), ('arg', 4), ('arg', 3)}))
+GLDriver	GLDriver	KhanVs__vslot59_tryEncodeSourceConstant	DIFFERENT	NOT-ESTABLISHED	other	129b24/13f92c (fn IRInst__makeLiteralVec4Float)	FPCLASS:f2	(ld frame -76 4)	(ld frame -140 4)
+GLDriver	GLDriver	KhanVs__vslot71_canCombineSources	DIFFERENT	NOT-ESTABLISHED	other	129ba4	(unk stock@129e60)	stock-only site	
+GLDriver	GLDriver	KhanVs__vslot85_findOrEncodeConstantVector	DIFFERENT	NOT-ESTABLISHED	other	129fb4	(fn Program__findOrCreateConstInst)	stock-only site	
+GLDriver	GLDriver	KhanVs__vslot88_assignOutputBindings	DIFFERENT	NOT-ESTABLISHED	other	112e24	(fn memset)	stock-only site	
+GLDriver	GLDriver	MachineAssembler__dtor_19deb0	DIFFERENT	NO-EVIDENCE	other	1b7b00	(fn Arena__free)		head-only site
+GLDriver	GLDriver	MachineAssembler__dtor_19df54	DIFFERENT	NO-EVIDENCE	other	1b7be0	(fn Arena__free)		head-only site
+GLDriver	GLDriver	MachineAssembler__visitIfHeaderStatic	DIFFERENT	NO-EVIDENCE	other	f5534	(fn RegAlloc__registerOfInst)		head-only site
+GLDriver	GLDriver	MachineAssembler__vslot34_declareDestinationLanesByClass	DIFFERENT	NOT-ESTABLISHED	other	e3048/f53f4 (fn Compiler__setBitInSelectedBlock98)	VALUE:r4	(res (unk stock@134ef0) 251286680 0)	(res (fn RegAlloc__registerOfInst) 251286680 0)
+GLDriver	GLDriver	PackState__tryPlaceInstructionSources	DIFFERENT	NOT-ESTABLISHED	other	18d9fc	(fn ConstantSlots__tryAddToRow)	stock-only site	
+GLDriver	GLDriver	PostLoopFooter__clone	DIFFERENT	NOT-ESTABLISHED	other	ead44	(unk stock@ead68)	stock-only site	
+GLDriver	GLDriver	PostLoopFooter__ctor_ea828	DIFFERENT	NOT-ESTABLISHED	other	fdde4	(fn Block__appendInst)		head-only site
+GLDriver	GLDriver	PostLoopFooter__ctor_eb3c8	DIFFERENT	NOT-ESTABLISHED	other	fe874	(fn Block__appendInst)		head-only site
+GLDriver	GLDriver	PostPack__canMoveLane	DIFFERENT	NOT-ESTABLISHED	other	1579b0	(fn Arena__free)		head-only site
+GLDriver	GLDriver	PostPack__remapRootUsers_0014375c	DIFFERENT	NO-EVIDENCE	other	158958	(fn Arena__free)		head-only site
+GLDriver	GLDriver	PostPack__rewriteLaneGroup	DIFFERENT	NOT-ESTABLISHED	other	1447c8/1591c8 (fn IRInst__createWithConstantOperands)	VALUE:r4	(fldunk 4)	0x1010101
+GLDriver	GLDriver	PostPack__runPass	DIFFERENT	NOT-ESTABLISHED	other	15b574	(fn Arena__free)		head-only site
+GLDriver	GLDriver	PrimitiveIndex__ctor_12499c	DIFFERENT	NOT-ESTABLISHED	other	139e64	(fn Block__appendInst)		head-only site
+GLDriver	GLDriver	PrimitiveIndex__ctor_125db8	DIFFERENT	NOT-ESTABLISHED	other	13b0a4	(fn Block__appendInst)		head-only site
+GLDriver	GLDriver	Program__appendInst	DIFFERENT	NOT-ESTABLISHED	other	f93fc/10d838 (fn IRInst__makeLiteralVec4Int)	VALUE:r6	(op rlwimi (op rlwimi 0 (ld (lin 308 (((arg 1) 1))) 0 4) 0 0x10 0x1f) 6 0x10 0 0xf)	(op or 0x60000 (ld (lin 310 (((arg 1) 1))) 0 2))
+GLDriver	GLDriver	Program__appendLoadFa	DIFFERENT	NOT-ESTABLISHED	other	145474	(fn Block__appendInst)		head-only site
+GLDriver	GLDriver	Program__buildBlockArrayByKey	DIFFERENT	NOT-ESTABLISHED	other	101544	(fn Arena__alloc)		head-only site
+GLDriver	GLDriver	Program__collapseIfRegion	DIFFERENT	NOT-ESTABLISHED	other	140cac	(fn Arena__alloc)		head-only site
+GLDriver	GLDriver	Program__collectExportEntry	DIFFERENT	NOT-ESTABLISHED	other	124234	(fn Arena__alloc)		head-only site
+GLDriver	GLDriver	Program__collectRewriteCandidates_00139d40	DIFFERENT	NOT-ESTABLISHED	other	14fcb8	(fn Arena__free)		head-only site
+GLDriver	GLDriver	Program__combineInstPairs_0013fc38	DIFFERENT	NOT-ESTABLISHED	other	1555b0	(fn Arena__free)		head-only site
+GLDriver	GLDriver	Program__computeDominators	DIFFERENT	NOT-ESTABLISHED	other	10a9f8	(fn DominatorTree__free)		head-only site
+GLDriver	GLDriver	Program__computeHoistWeights	DIFFERENT	NOT-ESTABLISHED	other	133d50	(fn Arena__free)		head-only site
+GLDriver	GLDriver	Program__computeLaneInsertWords_0013a8a4	DIFFERENT	NOT-ESTABLISHED	other	13b0bc	(fn IRInst__getOperandSource)	stock-only site	
+GLDriver	GLDriver	Program__createIfBlock	DIFFERENT	NOT-ESTABLISHED	other	10ded0	(fn IRInst__bindOperandRegisters)		head-only site
+GLDriver	GLDriver	Program__detachRegion	DIFFERENT	NOT-ESTABLISHED	other	142828	(fn Arena__free)		head-only site
+GLDriver	GLDriver	Program__dtor_ecfac	DIFFERENT	NOT-ESTABLISHED	other	ed0e0	(unk stock@ed0fc)	stock-only site	
+GLDriver	GLDriver	Program__dtor_ed124	DIFFERENT	NOT-ESTABLISHED	other	ed258	(unk stock@ed274)	stock-only site	
+GLDriver	GLDriver	Program__eliminateDeadInstsAndRecountUses	DIFFERENT	NOT-ESTABLISHED	other	152230	(fn Arena__free)		head-only site
+GLDriver	GLDriver	Program__eliminatePhiCopies	DIFFERENT	NOT-ESTABLISHED	other	13640c	(fn Arena__alloc)		head-only site
+GLDriver	GLDriver	Program__emitDepthExportScale	DIFFERENT	NO-EVIDENCE	other	101c84	(fn Block__insertInstBefore)		head-only site
+GLDriver	GLDriver	Program__emitLoadVertexAttr	DIFFERENT	NOT-ESTABLISHED	other	10deb0/121984 (fn VRegPool__findOrCreate)	VALUE:r5	(op exts16 (ld (lin 2 (((arg 3) 1))) 0 2))	(op extsh (ld (arg 3) 0 4))
+GLDriver	GLDriver	Program__expandSpecialDestinations	DIFFERENT	NOT-ESTABLISHED	other	101f74	(fn Block__insertInstAfter)		head-only site
+GLDriver	GLDriver	Program__findOrCreateConstInst	DIFFERENT	NOT-ESTABLISHED	other	1099d0	(fn Vector__elementRefGrow)		head-only site
+GLDriver	GLDriver	Program__foldConstantIfRegion	DIFFERENT	NOT-ESTABLISHED	other	142d50	(fn Arena__free)		head-only site
+GLDriver	GLDriver	Program__foldKind6IntoKind7Inst	DIFFERENT	NOT-ESTABLISHED	other	10342c	(fn Block__prependInst)		head-only site
+GLDriver	GLDriver	Program__foldUselessPhis	DIFFERENT	NOT-ESTABLISHED	other	1353e4	(fn Arena__free)		head-only site
+GLDriver	GLDriver	Program__forwardMovIntoConsumers	DIFFERENT	NOT-ESTABLISHED	other	104138	(fn Arena__alloc)		head-only site
+GLDriver	GLDriver	Program__getDominatorInfo	DIFFERENT	NOT-ESTABLISHED	other	ff61c	(fn Arena__free)		head-only site
+GLDriver	GLDriver	Program__getOrCreateLandingBlock	DIFFERENT	NOT-ESTABLISHED	other	12e530	(unk stock@12e554)	stock-only site	
+GLDriver	GLDriver	Program__hoistFetchInsts	DIFFERENT	NOT-ESTABLISHED	other	1514d0	(fn Block__findEnclosingIfHeader)		head-only site
+GLDriver	GLDriver	Program__hoistInstructions	DIFFERENT	NOT-ESTABLISHED	other	136a94	(fn Arena__free)		head-only site
+GLDriver	GLDriver	Program__initAndTranslate	DIFFERENT	NOT-ESTABLISHED	other	10274c	(fn IRInst__getOperandRecord)		head-only site
+GLDriver	GLDriver	Program__insertEntryInst	DIFFERENT	NOT-ESTABLISHED	other	ecf58	(unk stock@ecf98)	stock-only site	
+GLDriver	GLDriver	Program__insertMemLoadFbAfter	DIFFERENT	NOT-ESTABLISHED	other	1455f4	(fn Block__insertInstAfter)		head-only site
+GLDriver	GLDriver	Program__insertPhiNodes	DIFFERENT	NOT-ESTABLISHED	other	1345cc	(fn Arena__alloc)		head-only site
+GLDriver	GLDriver	Program__isRegionTrivial	DIFFERENT	NOT-ESTABLISHED	other	1449e0	(fn Arena__free)		head-only site
+GLDriver	GLDriver	Program__loadDefaultConstants	DIFFERENT	NOT-ESTABLISHED	other	fb264/10b6b8 (fn CompileInput__getBoolConstCount)	VALUE:r4	(op or (op and 1 (ld (lin 48 (((arg 0) 1))) 0 4)) (op lshr (op and 0x4000 (ld (lin 48 (((arg 0) 1))) 0 4)) 0xe))	(op and 1 (op or (ld (lin 48 (((arg 0) 1))) 0 4) (op lshr (ld (lin 48 (((arg 0) 1))) 0 4) 0xe)))
+GLDriver	GLDriver	Program__lowerDestinationToken	DIFFERENT	NOT-ESTABLISHED	other	10d350	(fn DList__pushBack)		head-only site
+GLDriver	GLDriver	Program__packInterpolatorEntries	DIFFERENT	NOT-ESTABLISHED	other	1245a8	(fn DList__unlink)		head-only site
+GLDriver	GLDriver	Program__packPsInputs	DIFFERENT	NOT-ESTABLISHED	other	126850	(fn IRInst__countWrittenComponents)		head-only site
+GLDriver	GLDriver	Program__predicatePendingIfs	DIFFERENT	NOT-ESTABLISHED	other	1434c4	(fn Arena__alloc)		head-only site
+GLDriver	GLDriver	Program__prependLoad79	DIFFERENT	NOT-ESTABLISHED	other	145500	(fn Block__prependInst)		head-only site
+GLDriver	GLDriver	Program__propagateMovThroughUses	DIFFERENT	NOT-ESTABLISHED	other	10598c	(fn Arena__free)		head-only site
+GLDriver	GLDriver	Program__removeUnreachableBlocks	DIFFERENT	NOT-ESTABLISHED	other	14063c	(fn Arena__free)		head-only site
+GLDriver	GLDriver	Program__rewriteAttribShaderInsts_0013da3c	DIFFERENT	NOT-ESTABLISHED	other	15bfc0	(fn Arena__alloc)		head-only site
+GLDriver	GLDriver	Program__runPeepholeRewrite	DIFFERENT	NOT-ESTABLISHED	other	1525f4	(fn RewriteStack__popOrderKey)		head-only site
+GLDriver	GLDriver	Program__scanUsevectorChains	DIFFERENT	NOT-ESTABLISHED	other	152a98	(fn IRInst__getOperandSource)		head-only site
+GLDriver	GLDriver	Program__splitCriticalEdges	DIFFERENT	NOT-ESTABLISHED	other	14324c	(fn Arena__alloc)		head-only site
+GLDriver	GLDriver	Program__translateILInstruction	DIFFERENT	NO-EVIDENCE	other	10f5cc	(fn Arena__alloc)		head-only site
+GLDriver	GLDriver	Program__translateILStream	DIFFERENT	NOT-ESTABLISHED	other	110b98	(fn Arena__alloc)		head-only site
+GLDriver	GLDriver	Program__unrollLoop	DIFFERENT	NOT-ESTABLISHED	other	12fd3c/144620 (fn Block__bypass)	VALUE:r5	(ld (lin 8 (((arg 2) 1))) 0 4)	(fldunk 4)
+GLDriver	GLDriver	R300MachineAssembler__assembleAluInstruction	DIFFERENT	NO-EVIDENCE	other	1b212c	(fn RegAlloc__registerOfInst)		head-only site
+GLDriver	GLDriver	R300MachineAssembler__emitFetchRecord	DIFFERENT	NO-EVIDENCE	other	1af7d0	(fn RegAlloc__registerOfInst)		head-only site
+GLDriver	GLDriver	R300MachineAssembler__emitTexRecord	DIFFERENT	NOT-ESTABLISHED	other	1b0cdc	(fn RegAlloc__registerOfInst)		head-only site
+GLDriver	GLDriver	R300MachineAssembler__placeInstructionConstants	DIFFERENT	NO-EVIDENCE	other	19719c	(fn ConstantSlots__tryAddToRow)	stock-only site	
+GLDriver	GLDriver	R300MachineAssembler__resolveSourceRegister	DIFFERENT	NOT-ESTABLISHED	other	1af9f4	(fn RegAlloc__registerOfInst)		head-only site
+GLDriver	GLDriver	R300MachineAssembler__rgbSelectForSourceSwizzle	DIFFERENT	NOT-ESTABLISHED	other	195a38/1aec04 (fn SelectWord__areCompatible)	VALUE:r3	(op rlwimi (arg 5) 4 0 0x18 0x1f)	(op or 4 (op and (arg 5) 0xffffff00))
+GLDriver	GLDriver	R300MachineAssembler__rgbSelectForSrcpSwizzle	DIFFERENT	NOT-ESTABLISHED	other	195854/1aea44 (fn SelectWord__areCompatible)	VALUE:r3	(op rlwimi (arg 4) 4 0 0x18 0x1f)	(op or 4 (op and (arg 4) 0xffffff00))
+GLDriver	GLDriver	R300MachineAssembler__setOutputDestination	DIFFERENT	NOT-ESTABLISHED	other	1b1260	(unk head@1ae638)		head-only site
+GLDriver	GLDriver	R300MachineAssembler__setTempDestination	DIFFERENT	NOT-ESTABLISHED	other	1b1164	(unk head@1ae638)		head-only site
+GLDriver	GLDriver	R300SchedModel__legalizeInstruction	DIFFERENT	NO-EVIDENCE	other	1a8ea4	(fn Arena__free)		head-only site
+GLDriver	GLDriver	R300SchedModel__tryRewriteConsumerSelects	DIFFERENT	NOT-ESTABLISHED	other	1aa0e0	(fn Arena__free)		head-only site
+GLDriver	GLDriver	R300SchedModel__vslot28	DIFFERENT	NOT-ESTABLISHED	other	1a18ac	(unk head@1a1e34)		head-only site
+GLDriver	GLDriver	R300VMachineAssembler__deleting_dtor	DIFFERENT	NO-EVIDENCE	other	1b4174	(fn memset)		head-only site
+GLDriver	GLDriver	R300VMachineAssembler__encodeDestinationWord	DIFFERENT	NOT-ESTABLISHED	other	19be4c	(fn IRInst__getOperandSource)	stock-only site	
+GLDriver	GLDriver	R300VMachineAssembler__encodeDualMathOperands	DIFFERENT	NOT-ESTABLISHED	other	1b5d5c	(fn RegAlloc__registerOfInst)		head-only site
+GLDriver	GLDriver	R300VMachineAssembler__encodeSourceOperand	DIFFERENT	NOT-ESTABLISHED	other	19c5ac	(fn IRInst__getDefiningField128)	stock-only site	
+GLDriver	GLDriver	R300VMachineAssembler__findFoldableMovePair	DIFFERENT	NOT-ESTABLISHED	other	1b4454	(fn RegAlloc__registerOfInst)		head-only site
+GLDriver	GLDriver	R300VMachineAssembler__transitionState	DIFFERENT	NOT-ESTABLISHED	other	19a5d8	(fn R300VMachineAssembler__nextInstruction)	stock-only site	
+GLDriver	GLDriver	R300VMachineAssembler__vslot14_assembleInstruction	DIFFERENT	NOT-ESTABLISHED	other	19d344	(fn copyLaneWord)	stock-only site	
+GLDriver	GLDriver	R300VSchedModel__vslot27	DIFFERENT	NOT-ESTABLISHED	other	1a6a70	(fn Block__insertInstBefore)		head-only site
+GLDriver	GLDriver	R520MachineAssembler__vslot23_emitTexRecord	DIFFERENT	NOT-ESTABLISHED	other	1bc234	(fn RegAlloc__registerOfInst)		head-only site
+GLDriver	GLDriver	R520MachineAssembler__vslot26_assembleThenAppendRecord	DIFFERENT	NO-EVIDENCE	other	1bb39c	(fn RegAlloc__registerOfInst)		head-only site
+GLDriver	GLDriver	R520MachineAssembler__vslot72_setTempDestination	DIFFERENT	NOT-ESTABLISHED	other	1bbc0c	(unk head@1ae638)		head-only site
+GLDriver	GLDriver	R520MachineAssembler__vslot73_setOutputDestination	DIFFERENT	NOT-ESTABLISHED	other	1bc014	(unk head@1ae638)		head-only site
+GLDriver	GLDriver	R520MachineAssembler__vslot86_resolveSourceRegister	DIFFERENT	NOT-ESTABLISHED	other	1ba758	(fn RegAlloc__registerOfInst)		head-only site
+GLDriver	GLDriver	R520VMachineAssembler__deleting_dtor	DIFFERENT	NO-EVIDENCE	other	1b791c	(fn memset)		head-only site
+GLDriver	GLDriver	R520VMachineAssembler__getOrCreateConstantZeroInst	DIFFERENT	NOT-ESTABLISHED	other	19d558	(unk stock@19d57c)	stock-only site	
+GLDriver	GLDriver	R520VMachineAssembler__vslot12_visitNode	DIFFERENT	NO-EVIDENCE	other	19d4e4	(unk stock@19a468)	stock-only site	
+GLDriver	GLDriver	R520VMachineAssembler__vslot27_assembleLoopHeader	DIFFERENT	NO-EVIDENCE	other	19dbfc	(fn Block__appendInst)	stock-only site	
+GLDriver	GLDriver	RegAlloc__allocateFirstFreeInClass	DIFFERENT	UNCOVERED	other	1306e4	(fn Program__markHwRegUsed)	stock-only site	
+GLDriver	GLDriver	RegAlloc__emitSpillStore	DIFFERENT	NOT-ESTABLISHED	other	1457ac	(fn DList__insertAfter)		head-only site
+GLDriver	GLDriver	RegAlloc__findFreeSpillSlot	DIFFERENT	NOT-ESTABLISHED	other	146c68	(fn Vector__elementRefGrow)		head-only site
+GLDriver	GLDriver	RegAlloc__insertPendingReloads	DIFFERENT	NOT-ESTABLISHED	other	14796c	(fn IRInst__advanceToChainEnd)		head-only site
+GLDriver	GLDriver	RegAlloc__insertSpillCode	DIFFERENT	NOT-ESTABLISHED	other	14b9a0	(fn Arena__alloc)		head-only site
+GLDriver	GLDriver	RegAlloc__run	DIFFERENT	NOT-ESTABLISHED	other	14dd08	(fn Arena__free)		head-only site
+GLDriver	GLDriver	ResourceModel__vslot11	DIFFERENT	NOT-ESTABLISHED	other	1725a8	(fn SchedModel__countIssuedNode)	stock-only site	
+GLDriver	GLDriver	ResourceModel__vslot32	DIFFERENT	NOT-ESTABLISHED	other	18b0c8	(fn IRInst__switchOpcodeVariant)		head-only site
+GLDriver	GLDriver	Resource__clone	DIFFERENT	NOT-ESTABLISHED	other	13983c	(fn Compiler__isOptionEnabled)		head-only site
+GLDriver	GLDriver	Rewrite__tryFoldSourceLaneMask_001396d0	DIFFERENT	NOT-ESTABLISHED	other	1397e8/14f4e8 indirect	VALUE:r6	(ld (lin 0 (((res (indirect (ld (lin 92 (((ld (arg 1) 0 4) 1))) 0 4)) 96354727 0) 1) ((sp -72) 1))) 0 4)	(op or (op lshr (out SelectWord__selectWhereMasked 0 0) 0x18) (op or (op lshr (op and 0xff0000 (out SelectWord__selectWhereMasked 0 0)) 8) (op or (lin 0 (((op and 0xff00 (out SelectWord__selectWhereMasked 0 0)) 256))) (lin 0 (((out SelectWord__selectWhereMasked 0 0) 16777216))))))
+GLDriver	GLDriver	Scheduler__buildDependencyGraph	DIFFERENT	NO-EVIDENCE	other	185458	(fn Arena__free)		head-only site
+GLDriver	GLDriver	Scheduler__createNode	DIFFERENT	NOT-ESTABLISHED	other	17d9b8	(fn SchedModel__countIssuedNode)		head-only site
+GLDriver	GLDriver	Scheduler__findOrCreateExternalNode	DIFFERENT	NO-EVIDENCE	other	17dc9c	(fn Vector__elementRefGrow)		head-only site
+GLDriver	GLDriver	Scheduler__insertOperandCopy	DIFFERENT	NOT-ESTABLISHED	other	168448	(fn DList__unlink)	stock-only site	
+GLDriver	GLDriver	Scheduler__packDotProductCandidates	DIFFERENT	NOT-ESTABLISHED	other	169e14	(unk stock@169e1c)	stock-only site	
+GLDriver	GLDriver	Scheduler__releaseOperandsOfIssuedNode	DIFFERENT	NOT-ESTABLISHED	other	16d0c0	(fn IRInst__getOperandSource)	stock-only site	
+GLDriver	GLDriver	Scheduler__run	DIFFERENT	NOT-ESTABLISHED	other	18acf8	(fn pass_height_reduction)		head-only site
+GLDriver	GLDriver	Scheduler__scheduleBlock	DIFFERENT	NOT-ESTABLISHED	other	18a398	(fn DList__isEmpty)		head-only site
+GLDriver	GLDriver	Scheduler__selectNextNode	DIFFERENT	NO-EVIDENCE	other	189028	(fn Arena__alloc)		head-only site
+GLDriver	GLDriver	Scheduler__transformDotProduct	DIFFERENT	NOT-ESTABLISHED	other	1816cc	(fn Arena__alloc)		head-only site
+GLDriver	GLDriver	Scheduler__tryReuseLoopIndexLoad	DIFFERENT	NOT-ESTABLISHED	other	16de08	(unk stock@16df78)	stock-only site	
+GLDriver	GLDriver	StandardIndex__ctor_124b24	DIFFERENT	NOT-ESTABLISHED	other	139f98	(fn Block__appendInst)		head-only site
+GLDriver	GLDriver	StandardIndex__ctor_124c94	DIFFERENT	NOT-ESTABLISHED	other	13a0b8	(fn Block__appendInst)		head-only site
+GLDriver	GLDriver	TempValue__clone	DIFFERENT	NOT-ESTABLISHED	other	139684	(fn IRInst__bindSourceFromValue)		head-only site
+GLDriver	GLDriver	Template__bindOperand	DIFFERENT	NOT-ESTABLISHED	other	faa08/10dbc0 (fn IRInst__applyDescriptorSelects)	VALUE:r6	(ld (lin 0 (((ld (lin 100 (((arg 3) 1))) 0 4) 1) ((op lshr (ld (lin 1767796 (((arg 1) 4))) 0 4) 0x1d) 4) ((op lshr (op and 0x3800000 (ld (lin 1767796 (((arg 1) 4))) 0 4)) 0x17) 20))) 0 4)	(ld (lin 0 (((ld (lin 100 (((arg 3) 1))) 0 4) 1) ((op lshr (ld (lin 0 (((arg 1) 4) ((gld 4) 1))) 0 4) 0x1d) 4) ((op lshr (op and 0x3800000 (ld (lin 0 (((arg 1) 4) ((gld 4) 1))) 0 4)) 0x17) 20))) 0 4)
+GLDriver	GLDriver	TypedValueArray__createForType	DIFFERENT	DEVIATION-TESTED	credited	193c70	(unk stock@193c94)	stock-only site	
+GLDriver	GLDriver	TypedValueArray__createWrapping	DIFFERENT	NOT-ESTABLISHED	other	193b84	(unk stock@193ba8)	stock-only site	
+GLDriver	GLDriver	VRegInfo__new_127994	DIFFERENT	NO-EVIDENCE	other	13cd68	(fn IRLoadConst__ctor)		head-only site
+GLDriver	GLDriver	ValueKey__canonicalizeConstantSources	DIFFERENT	NOT-ESTABLISHED	other	180798	(fn IRInst__getOperandRecord)	stock-only site	
+GLDriver	GLDriver	ValueKey__createConstantMov	DIFFERENT	NO-EVIDENCE	other	1394b8	(fn Block__recordDefinition)		head-only site
+GLDriver	GLDriver	ValueKey__evaluateConstantInstruction	DIFFERENT	NOT-ESTABLISHED	other	1782ec/194260 (fn IRInst__scaleByOutputScale)	FPCLASS:r5	(ld (arg 0) 0 4)	(f32bits (s (ld (arg 0) 0 4 fp)))
+GLDriver	GLDriver	ValueKey__foldCompareOfFloatConstants	DIFFERENT	NOT-ESTABLISHED	other	17a5a4/19470c (fn evaluateCompareFloats)	FPCLASS:f2	(ld frame -132 4)	(ld frame -212 4)
+GLDriver	GLDriver	ValueKey__foldDotOfSplatsIntoAdd	DIFFERENT	NOT-ESTABLISHED	other	197168	(fn IRInst__appendSource)		head-only site
+GLDriver	GLDriver	ValueKey__foldMadByPlusMinusOne	DIFFERENT	NOT-ESTABLISHED	other	17e7b0	(fn ValueKey__rebuild)	stock-only site	
+GLDriver	GLDriver	ValueKey__foldMinMaxOfNegatedPair	DIFFERENT	NOT-ESTABLISHED	other	17f568	(fn IROperand__setModifierBits)	stock-only site	
+GLDriver	GLDriver	ValueKey__foldMulByPlusMinusOne	DIFFERENT	NOT-ESTABLISHED	other	17c858	(fn ValueKey__rebuild)	stock-only site	
+GLDriver	GLDriver	ValueKey__forwardOperandByCompareToZero	DIFFERENT	NOT-ESTABLISHED	other	17a0f0/1927bc (fn Compiler__exprRecordForValueNumber)	VALUE:r4	(ld (lin 392 (((arg 0) 1) ((arg 1) 4) ((op adde (op subfic (res (fn evaluateCompareFloats) 186408377 0) 0) (res (fn evaluateCompareFloats) 186408377 0)) 16))) 0 4)	(ld (lin 360 (((arg 0) 1) ((arg 1) 4) ((op subfic (op subfe (lin 4294967295 (((res (fn evaluateCompareFloats) 186408377 0) 1))) (res (fn evaluateCompareFloats) 186408377 0)) 3) 16))) 0 4)
+GLDriver	GLDriver	ValueKey__forwardSelectedSourceBySign	DIFFERENT	NOT-ESTABLISHED	other	179a00/1920c8 (fn Compiler__exprRecordForValueNumber)	VALUE:r4	(ld (lin 376 (((arg 0) 1) ((arg 1) 4) ((op lshr (ld (res (fn Compiler__exprRecordForValueNumber) 58531684 0) 0 4) 0x1f) 16))) 0 4)	(ld (lin 360 (((arg 0) 1) ((arg 1) 4) ((op subfic (op srawi (ld (res (fn Compiler__exprRecordForValueNumber) 170654379 0) 0 4) 0x1f) 1) 16))) 0 4)
+GLDriver	GLDriver	ValueKey__insertTempCopyOfOperand	DIFFERENT	NOT-ESTABLISHED	other	1918ec	(fn IRInst__setOperandRef)		head-only site
+GLDriver	GLDriver	ValueKey__rewriteAsAdd	DIFFERENT	NOT-ESTABLISHED	other	196ee8	(fn IRInst__appendSource)		head-only site
+GLDriver	GLDriver	ValueKey__rewriteAsBinaryOfOperands	DIFFERENT	NOT-ESTABLISHED	other	196774	(fn DList__insertAfter)		head-only site
+GLDriver	GLDriver	ValueKey__rewriteAsMovOfOperand	DIFFERENT	NOT-ESTABLISHED	other	195040	(fn Block__insertInstAfter)		head-only site
+GLDriver	GLDriver	ValueKey__rewriteAsMovOfOperandLane	DIFFERENT	NOT-ESTABLISHED	other	194b84	(fn Block__insertInstAfter)		head-only site
+GLDriver	GLDriver	ValueKey__rewriteAsMovOfOperandWithScale	DIFFERENT	NOT-ESTABLISHED	other	19645c	(fn DList__insertAfter)		head-only site
+GLDriver	GLDriver	ValueKey__rewriteDuplicateLanesAsMov	DIFFERENT	NOT-ESTABLISHED	other	1730ec/18bc70 (fn IRMov__new)	VALUE:r5	(arg 2)	1
+GLDriver	GLDriver	ValueKey__setLiteralVec4Operand	DIFFERENT	NOT-ESTABLISHED	other	192920	(fn IRInst__setOperandRef)		head-only site
+GLDriver	GLDriver	ValueKey__setOperandFromValueKey	DIFFERENT	NOT-ESTABLISHED	other	193010	(fn IRInst__getOperandRecord)		head-only site
+GLDriver	GLDriver	ValueKey__simplifyModifiersAndAddressing	DIFFERENT	NOT-ESTABLISHED	other	198780	(fn Arena__alloc)		head-only site
+GLDriver	GLDriver	ValueKey__splitMadIntoMulAdd	DIFFERENT	NOT-ESTABLISHED	other	196c70	(fn IRInst__appendSource)		head-only site
+GLDriver	GLDriver	VertexRegister__clone	DIFFERENT	NOT-ESTABLISHED	other	138868	(fn IRInst__bindSourceFromValue)		head-only site
+GLDriver	GLDriver	_gldAttachDrawable	DIFFERENT	NO-EVIDENCE	other	73d8/61b4 (fn IOServiceOpen)	VALUE:r3	(ld (lin 0 (((gld 4) 1) ((ld (arg 0) 0 4) 4))) 0 4)	(ld (lin 0 (((ld (arg 0) 0 4) 4) ((ld (lin 8 (((gld 4) 1))) 0 4) 1))) 0 4)
+GLDriver	GLDriver	_gldChoosePixelFormat	DIFFERENT	NO-EVIDENCE	other	70a4	(fn free)		head-only site
+GLDriver	GLDriver	_gldCreateContext	DIFFERENT	NOT-ESTABLISHED	other	2198	(fn memset)		head-only site
+GLDriver	GLDriver	_gldCreateQuery	DIFFERENT	NOT-ESTABLISHED	other	a024	(unk stock@a084)	stock-only site	
+GLDriver	GLDriver	_gldDestroyShared	DIFFERENT	NO-EVIDENCE	other	6f5c/5b7c (fn noop)	VALUE:r3	(arg 0)	0x2714
+GLDriver	GLDriver	_gldGetInteger	DIFFERENT	NOT-ESTABLISHED	other	5b24	(unk stock@5d30)	stock-only site	
+GLDriver	GLDriver	_gldInitDispatch	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	22e90/230d0 (fn gldUpdateDispatch)	EXTRA:r8	undef	0xffffffff
+GLDriver	GLDriver	_gldSetInteger	DIFFERENT	NOT-ESTABLISHED	other	5a64	(fn io_connect_method_scalarI_structureI)	stock-only site	
+GLDriver	GLDriver	_gldTestMemoryPluginData	DIFFERENT	NO-EVIDENCE	other	6200	(unk stock@6250)	stock-only site	
+GLDriver	GLDriver	arbDeclareVariable	DIFFERENT	NO-EVIDENCE	other	91474	(fn arbNextToken)		head-only site
+GLDriver	GLDriver	arbEmitIlAdd	DIFFERENT	NOT-ESTABLISHED	other	6776c/67a48 indirect	VALUE:r3	(lin 512 (((ld (lin 1880 (((arg 0) 1))) 0 4) 4)))	(ld (lin 1884 (((arg 0) 1))) 0 4)
+GLDriver	GLDriver	arbEmitIlAddMad3Src	DIFFERENT	NOT-ESTABLISHED	other	691b0	(fn memcpy)	stock-only site	
+GLDriver	GLDriver	arbEmitIlDp4	DIFFERENT	NOT-ESTABLISHED	other	662ec/66370 indirect	VALUE:r3	(lin 512 (((ld (lin 1880 (((arg 0) 1))) 0 4) 4)))	(ld (lin 1884 (((arg 0) 1))) 0 4)
+GLDriver	GLDriver	arbEmitIlExn	DIFFERENT	NOT-ESTABLISHED	other	6da8c/71e20 indirect	VALUE:r3	(lin 512 (((ld (lin 1880 (((arg 0) 1))) 0 4) 4)))	(ld (lin 1884 (((arg 0) 1))) 0 4)
+GLDriver	GLDriver	arbEmitIlExp	DIFFERENT	NOT-ESTABLISHED	other	6d54c/717d0 indirect	VALUE:r3	(lin 512 (((ld (lin 1880 (((arg 0) 1))) 0 4) 4)))	(ld (lin 1884 (((arg 0) 1))) 0 4)
+GLDriver	GLDriver	arbEmitIlMad	DIFFERENT	NOT-ESTABLISHED	other	6804c/684d0 indirect	VALUE:r3	(lin 512 (((ld (lin 1880 (((arg 0) 1))) 0 4) 4)))	(ld (lin 1884 (((arg 0) 1))) 0 4)
+GLDriver	GLDriver	arbEmitIlMax	DIFFERENT	NOT-ESTABLISHED	other	6afec/6b4e8 indirect	VALUE:r3	(lin 512 (((ld (lin 1880 (((arg 0) 1))) 0 4) 4)))	(ld (lin 1884 (((arg 0) 1))) 0 4)
+GLDriver	GLDriver	arbEmitIlMin	DIFFERENT	NOT-ESTABLISHED	other	6a84c/6ac4c indirect	VALUE:r3	(lin 512 (((ld (lin 1880 (((arg 0) 1))) 0 4) 4)))	(ld (lin 1884 (((arg 0) 1))) 0 4)
+GLDriver	GLDriver	arbEmitIlMov	DIFFERENT	NOT-ESTABLISHED	other	6694c/66a20 indirect	VALUE:r3	(lin 512 (((ld (lin 1880 (((arg 0) 1))) 0 4) 4)))	(ld (lin 1884 (((arg 0) 1))) 0 4)
+GLDriver	GLDriver	arbEmitIlMovMadMov	DIFFERENT	NOT-ESTABLISHED	other	6fc90	(fn memcpy)	stock-only site	
+GLDriver	GLDriver	arbEmitIlMul	DIFFERENT	NOT-ESTABLISHED	other	66fcc/671ac indirect	VALUE:r3	(lin 512 (((ld (lin 1880 (((arg 0) 1))) 0 4) 4)))	(ld (lin 1884 (((arg 0) 1))) 0 4)
+GLDriver	GLDriver	arbEmitIlMulMaxMin2Src	DIFFERENT	NOT-ESTABLISHED	other	6a2e8	(fn memcpy)	stock-only site	
+GLDriver	GLDriver	arbEmitIlOp4e	DIFFERENT	NOT-ESTABLISHED	other	6e8bc/73040 indirect	VALUE:r3	(lin 512 (((ld (lin 1880 (((arg 0) 1))) 0 4) 4)))	(ld (lin 1884 (((arg 0) 1))) 0 4)
+GLDriver	GLDriver	arbEmitIlPow	DIFFERENT	NOT-ESTABLISHED	other	6e10c/72690 indirect	VALUE:r3	(lin 512 (((ld (lin 1880 (((arg 0) 1))) 0 4) 4)))	(ld (lin 1884 (((arg 0) 1))) 0 4)
+GLDriver	GLDriver	arbEmitIlRcp	DIFFERENT	NOT-ESTABLISHED	other	6cacc/70b30 indirect	VALUE:r3	(lin 512 (((ld (lin 1880 (((arg 0) 1))) 0 4) 4)))	(ld (lin 1884 (((arg 0) 1))) 0 4)
+GLDriver	GLDriver	arbEmitIlRnd	DIFFERENT	NOT-ESTABLISHED	other	6c58c/6ccd8 indirect	VALUE:r3	(lin 512 (((ld (lin 1880 (((arg 0) 1))) 0 4) 4)))	(ld (lin 1884 (((arg 0) 1))) 0 4)
+GLDriver	GLDriver	arbEmitIlRsq	DIFFERENT	NOT-ESTABLISHED	other	6d00c/71180 indirect	VALUE:r3	(lin 512 (((ld (lin 1880 (((arg 0) 1))) 0 4) 4)))	(ld (lin 1884 (((arg 0) 1))) 0 4)
+GLDriver	GLDriver	arbEmitIlSetCompare2	DIFFERENT	NOT-ESTABLISHED	other	6bf2c/6c628 indirect	VALUE:r3	(lin 512 (((ld (lin 1880 (((arg 0) 1))) 0 4) 4)))	(ld (lin 1884 (((arg 0) 1))) 0 4)
+GLDriver	GLDriver	arbEmitIlSetCompare5	DIFFERENT	NOT-ESTABLISHED	other	6b78c/6bd88 indirect	VALUE:r3	(lin 512 (((ld (lin 1880 (((arg 0) 1))) 0 4) 4)))	(ld (lin 1884 (((arg 0) 1))) 0 4)
+GLDriver	GLDriver	arbParseDestRegister	DIFFERENT	NOT-ESTABLISHED	other	93190	(fn arbNextToken)		head-only site
+GLDriver	GLDriver	arbParseParamBinding	DIFFERENT	NO-EVIDENCE	other	91b80	(fn arbAllocBindingEntry)		head-only site
+GLDriver	GLDriver	arbParseProgramText	DIFFERENT	NO-EVIDENCE	other	93658	(fn arbExpectToken)		head-only site
+GLDriver	GLDriver	arbParseResultBinding	DIFFERENT	NO-EVIDENCE	other	896f4	(unk stock@89720)	stock-only site	
+GLDriver	GLDriver	arbParseSourceRegister	DIFFERENT	NO-EVIDENCE	other	92c44	(fn arbNextToken)		head-only site
+GLDriver	GLDriver	arbParseSwizzleSuffix	DIFFERENT	NOT-ESTABLISHED	other	933f0	(fn arbNextToken)		head-only site
+GLDriver	GLDriver	arbParseVariableName	DIFFERENT	NOT-ESTABLISHED	other	89014	(unk stock@89120)	stock-only site	
+GLDriver	GLDriver	arbValidateProgram	DIFFERENT	NO-EVIDENCE	other	950d0	(fn arbSetError)		head-only site
+GLDriver	GLDriver	arbfpLookupKeyword	DIFFERENT	NOT-ESTABLISHED	other	88554	(unk stock@88590)	stock-only site	
+GLDriver	GLDriver	arbfpProgramString	DIFFERENT	NO-EVIDENCE	other	8dff0	(unk stock@8e2c0)	stock-only site	
+GLDriver	GLDriver	arbfpUpdateConstantsFp24	DIFFERENT	NOT-ESTABLISHED	other	87890/8ed14 (fn floatToFp24)	FPCLASS:f1	(ld frame -64 4)	(ld frame -128 4)
+GLDriver	GLDriver	atifsAddTextureOp	DIFFERENT	NOT-ESTABLISHED	other	a2da0	(unk stock@a2e78)	stock-only site	
+GLDriver	GLDriver	atifsEmitTextureOps	DIFFERENT	NOT-ESTABLISHED	other	b2df4	(fn memcpy)	stock-only site	
+GLDriver	GLDriver	atifsFreeShader	DIFFERENT	NOT-ESTABLISHED	other	a2cb0	(unk stock@a2d40)	stock-only site	
+GLDriver	GLDriver	atifsReplayColorAlphaOps	DIFFERENT	NO-EVIDENCE	other	42e00	(fn glAlphaFragmentOp3ATI_impl)		head-only site
+GLDriver	GLDriver	dxt1DecodeColorIndex	DIFFERENT	NO-EVIDENCE	other	1c284	(unk stock@1c370)	stock-only site	
+GLDriver	GLDriver	dxtDecompressImage	DIFFERENT	NOT-ESTABLISHED	other	1d538	(fn dxt1DecodeColorIndex)		head-only site
+GLDriver	GLDriver	evaluateConstantComparison	DIFFERENT	NOT-ESTABLISHED	other	1a1064	(unk stock@1a114c)	stock-only site	
+GLDriver	GLDriver	evsAllocLocalConstantRegisters	DIFFERENT	NOT-ESTABLISHED	other	70034	(unk stock@70504)	stock-only site	
+GLDriver	GLDriver	evsAllocLocalRegisters	DIFFERENT	NOT-ESTABLISHED	other	707a0	(unk stock@70bd0)	stock-only site	
+GLDriver	GLDriver	evsAssignVertexInputs	DIFFERENT	NOT-ESTABLISHED	other	71c38	(unk stock@738a0)	stock-only site	
+GLDriver	GLDriver	evsFoldConstantMoves	DIFFERENT	NOT-ESTABLISHED	other	7e830	(fn memcpy)	stock-only site	
+GLDriver	GLDriver	extvsAllocConstantRegisters	DIFFERENT	NOT-ESTABLISHED	other	55f44	(unk stock@564a0)	stock-only site	
+GLDriver	GLDriver	extvsAllocTempRegisters	DIFFERENT	NOT-ESTABLISHED	other	5663c	(unk stock@56b60)	stock-only site	
+GLDriver	GLDriver	extvsAppendInstruction	DIFFERENT	NOT-ESTABLISHED	other	555e0	(unk stock@555f4)	stock-only site	
+GLDriver	GLDriver	extvsAssignVertexInputs	DIFFERENT	NOT-ESTABLISHED	other	5e884	(unk stock@5f50c)	stock-only site	
+GLDriver	GLDriver	extvsCreateSymbol	DIFFERENT	NOT-ESTABLISHED	other	559fc	(unk stock@55a10)	stock-only site	
+GLDriver	GLDriver	extvsEmitDot3	DIFFERENT	NOT-ESTABLISHED	other	58480	(fn extvsOperandDataType)	stock-only site	
+GLDriver	GLDriver	extvsEmitMad	DIFFERENT	NOT-ESTABLISHED	other	59448	(unk stock@59b60)	stock-only site	
+GLDriver	GLDriver	extvsEmitOp879c	DIFFERENT	NOT-ESTABLISHED	other	5d5b8	(fn extvsEncodeSourceOperand)	stock-only site	
+GLDriver	GLDriver	extvsEncodeSourceOperand	DIFFERENT	NOT-ESTABLISHED	other	57094	(unk stock@57320)	stock-only site	
+GLDriver	GLDriver	extvsOptimizeProgram	DIFFERENT	NOT-ESTABLISHED	other	ba7f4	(unk stock@bd6e4)	stock-only site	
+GLDriver	GLDriver	extvsPrepareHardwareProgram	DIFFERENT	NO-EVIDENCE	other	61a30	(unk stock@61da8)	stock-only site	
+GLDriver	GLDriver	extvsValidateProgramState	DIFFERENT	NO-EVIDENCE	other	6511c	(unk stock@62330)	stock-only site	
+GLDriver	GLDriver	ffpsBuildAlphaSourceOperand	DIFFERENT	NOT-ESTABLISHED	other	d5358	(unk stock@d5370)	stock-only site	
+GLDriver	GLDriver	ffpsBuildRgbSourceOperand	DIFFERENT	NOT-ESTABLISHED	other	d50dc	(unk stock@d517c)	stock-only site	
+GLDriver	GLDriver	ffpsEmitTexEnvCombine	DIFFERENT	NOT-ESTABLISHED	other	d6e88	(unk stock@d7500)	stock-only site	
+GLDriver	GLDriver	ffvpAllocTempRegister	DIFFERENT	NOT-ESTABLISHED	other	90e5c	(unk stock@91190)	stock-only site	
+GLDriver	GLDriver	ffvpAnalyzeLightState	DIFFERENT	NOT-ESTABLISHED	other	9c604	(unk stock@9c6f0)	stock-only site	
+GLDriver	GLDriver	ffvpBuildProgram	DIFFERENT	NO-EVIDENCE	other	9eb28	(unk stock@9eb70)	stock-only site	
+GLDriver	GLDriver	ffvpEmitBlendWeights	DIFFERENT	NOT-ESTABLISHED	other	92128	indirect	stock-only site	
+GLDriver	GLDriver	ffvpEmitClipPosition	DIFFERENT	NO-EVIDENCE	other	96114	(unk stock@964e0)	stock-only site	
+GLDriver	GLDriver	ffvpEmitDirectionalLight	DIFFERENT	NOT-ESTABLISHED	other	97a7c/a0898 (fn ffvpResolveFixedSource)	VALUE:r6	(sp -436)	(fldunk 4)
+GLDriver	GLDriver	ffvpEmitEyePosition	DIFFERENT	NO-EVIDENCE	other	9e61c	(fn ffvpAllocTempRegister)		head-only site
+GLDriver	GLDriver	ffvpEmitEyeVector_955c0	DIFFERENT	NO-EVIDENCE	other	9dd68	(fn ffvpAllocTempRegister)		head-only site
+GLDriver	GLDriver	ffvpEmitFogDistance	DIFFERENT	NOT-ESTABLISHED	other	9a770	(unk stock@9a8f0)	stock-only site	
+GLDriver	GLDriver	ffvpEmitFogExp	DIFFERENT	NOT-ESTABLISHED	other	9b3f0	(unk stock@9b410)	stock-only site	
+GLDriver	GLDriver	ffvpEmitFogExp2	DIFFERENT	NOT-ESTABLISHED	other	92bb0	(unk stock@92bd0)	stock-only site	
+GLDriver	GLDriver	ffvpEmitFogLinear	DIFFERENT	NOT-ESTABLISHED	other	9ae58	(unk stock@9aee0)	stock-only site	
+GLDriver	GLDriver	ffvpEmitFogPassThrough	DIFFERENT	NOT-ESTABLISHED	other	93364	(unk stock@93374)	stock-only site	
+GLDriver	GLDriver	ffvpEmitFogTexCoord	DIFFERENT	NOT-ESTABLISHED	other	9ba68	(unk stock@9bbd0)	stock-only site	
+GLDriver	GLDriver	ffvpEmitLight	DIFFERENT	NO-EVIDENCE	other	99dd0	(unk stock@99e20)	stock-only site	
+GLDriver	GLDriver	ffvpEmitProjectedPosition	DIFFERENT	NO-EVIDENCE	other	95960	(unk stock@95d50)	stock-only site	
+GLDriver	GLDriver	ffvpEmitReflectionVector	DIFFERENT	NOT-ESTABLISHED	other	92520	(unk stock@92550)	stock-only site	
+GLDriver	GLDriver	ffvpEmitTexCoordGen	DIFFERENT	NOT-ESTABLISHED	other	966cc	(fn ffvpAllocTempRegister)	stock-only site	
+GLDriver	GLDriver	ffvpResolveMaterialSource	DIFFERENT	NOT-ESTABLISHED	other	91350	(unk stock@913c0)	stock-only site	
+GLDriver	GLDriver	ffvpSelectLitProgramVariant	DIFFERENT	NOT-ESTABLISHED	other	653ac	(unk stock@655f0)	stock-only site	
+GLDriver	GLDriver	ffvpSelectPassThroughVariant	DIFFERENT	NOT-ESTABLISHED	other	6593c/65888 (fn fpVariantCacheInsert)	VALUE:r7	(out ffvpInitBuilderOutputSlots 3 0)	(fldunk 4)
+GLDriver	GLDriver	ffvpSetupVertexOutputRouting	DIFFERENT	NOT-ESTABLISHED	other	88378	indirect		head-only site
+GLDriver	GLDriver	ffvpValidateProgram	DIFFERENT	NO-EVIDENCE	other	83a10/88c08 (fn gldValidateState)	VALUE:r4	(res (fn gld_buildActiveUnitList) 151216930 1)	(arg 0)
+GLDriver	GLDriver	floatToHalfBits	DIFFERENT	NO-EVIDENCE	other	1d7f4	(unk stock@1d860)	stock-only site	
+GLDriver	GLDriver	fpilEmitMoveFromTemp	DIFFERENT	NO-EVIDENCE	other	3fa48	(unk stock@3fbd0)	stock-only site	
+GLDriver	GLDriver	fragmentInstructionToIL	DIFFERENT	NO-EVIDENCE	other	4ae94	(fn fpilEmitInstruction)		head-only site
+GLDriver	GLDriver	fragmentTranslateAll	DIFFERENT	NO-EVIDENCE	other	463e0	(unk stock@46780)	stock-only site	
+GLDriver	GLDriver	fragmentTranslateArithmetic	DIFFERENT	NO-EVIDENCE	other	46b74	(unk stock@46e70)	stock-only site	
+GLDriver	GLDriver	fragmentTranslateAtn	DIFFERENT	NO-EVIDENCE	other	47274	(fn realloc)		head-only site
+GLDriver	GLDriver	fragmentTranslateDsl	DIFFERENT	NO-EVIDENCE	other	45660/49574 (fn fpilSetComponentSelect)	VALUE:r3	(res (fn fpilBuildDestinationToken) 775105 0)	0
+GLDriver	GLDriver	fragmentTranslateIf	DIFFERENT	NOT-ESTABLISHED	other	444d0	(unk stock@444e4)	stock-only site	
+GLDriver	GLDriver	fragmentTranslateMod	DIFFERENT	NOT-ESTABLISHED	other	41b90	(unk stock@41be0)	stock-only site	
+GLDriver	GLDriver	fragmentTranslateRep	DIFFERENT	NO-EVIDENCE	other	3ff84	(unk stock@40190)	stock-only site	
+GLDriver	GLDriver	fragmentTranslateRfl	DIFFERENT	NOT-ESTABLISHED	other	44a74	(unk stock@44aa0)	stock-only site	
+GLDriver	GLDriver	fragmentTranslateRfr	DIFFERENT	NO-EVIDENCE	other	43da4	(unk stock@43dd0)	stock-only site	
+GLDriver	GLDriver	fragmentTranslateScalarMath	DIFFERENT	NO-EVIDENCE	other	4465c	(fn malloc)		head-only site
+GLDriver	GLDriver	fragmentTranslateScalarMathBody	DIFFERENT	NO-EVIDENCE	other	40960	(unk stock@40a80)	stock-only site	
+GLDriver	GLDriver	fragmentTranslateSel	DIFFERENT	NO-EVIDENCE	other	458f4	(unk stock@46160)	stock-only site	
+GLDriver	GLDriver	glBitmap_impl	DIFFERENT	NO-EVIDENCE	other	16858/19ec8 (fn ceil)	FPCLASS:f1	(s (op fsub (s (op fadd (farg 1) (ld (lin 4 (((arg 1) 1))) 0 4 fp))) (fc 0x1.0000000000000p+0)))	(s (op fsub (s (op fadd (fc 0x0.0p+0) (ld (lin 4 (((arg 1) 1))) 0 4 fp))) (fc 0x1.0000000000000p+0)))
+GLDriver	GLDriver	glCopyPixels_impl	DIFFERENT	NOT-ESTABLISHED	other	18888	(fn free)	stock-only site	
+GLDriver	GLDriver	glCopyTexSubImage_impl	DIFFERENT	NO-EVIDENCE	other	3f7fc	(fn glGenerateMipmap_impl)		head-only site
+GLDriver	GLDriver	glDeleteProgramsARB_impl	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	a0df8/a714c (fn glBindProgramARB_impl)	EXTRA:r6	undef	(ld (lin 4396 (((arg 0) 1))) 0 4)
+GLDriver	GLDriver	glDrawPixels_impl	DIFFERENT	NOT-ESTABLISHED	other	18f28	(fn gldPixelUnitBytes)	stock-only site	
+GLDriver	GLDriver	glPassTexCoordATI_impl	DIFFERENT	NOT-ESTABLISHED	other	a1b50/abaa0 (fn atifsAddTextureOp)	VALUE:r5	(lin 0 (((ld (lin 4408 (((arg 0) 1))) 0 1) 1) ((op lshr (lin 0 (((ld (lin 4407 (((arg 0) 1))) 0 1) 4294967295))) 0x1f) 1)))	(lin 0 (((ld (lin 4408 (((arg 0) 1))) 0 1) 1) ((op srawi (lin 0 (((ld (lin 4407 (((arg 0) 1))) 0 1) 4294967295))) 0x1f) 4294967295)))
+GLDriver	GLDriver	glReadPixels_entry	DIFFERENT	NO-EVIDENCE	other	2cac8	(fn gld_computePixelStoreLayout)		head-only site
+GLDriver	GLDriver	glReadPixels_impl	DIFFERENT	NOT-ESTABLISHED	other	29570/2c19c (fn glgConvertType)	EXTRA:r8	undef	(sp -248)
+GLDriver	GLDriver	glSampleMapATI_impl	DIFFERENT	NOT-ESTABLISHED	other	a1cb0/abc20 (fn atifsAddTextureOp)	VALUE:r5	(lin 0 (((ld (lin 4408 (((arg 0) 1))) 0 1) 1) ((op lshr (lin 0 (((ld (lin 4407 (((arg 0) 1))) 0 1) 4294967295))) 0x1f) 1)))	(lin 0 (((ld (lin 4408 (((arg 0) 1))) 0 1) 1) ((op srawi (lin 0 (((ld (lin 4407 (((arg 0) 1))) 0 1) 4294967295))) 0x1f) 4294967295)))
+GLDriver	GLDriver	glTexSubImage_impl	DIFFERENT	NOT-ESTABLISHED	other	390bc	(fn glGenerateMipmap_impl)	stock-only site	
+GLDriver	GLDriver	gldAllocAndUploadConstants	DIFFERENT	NOT-ESTABLISHED	other	878d8	(fn gldSetVertexPacketLimits)		head-only site
+GLDriver	GLDriver	gldContextFreeResources	DIFFERENT	NOT-ESTABLISHED	other	29ad0	(fn atifsReleaseShaderTable)		head-only site
+GLDriver	GLDriver	gldDisplayNotificationCallback	DIFFERENT	NOT-ESTABLISHED	other	1f9c8	(fn CFRelease)		head-only site
+GLDriver	GLDriver	gldEmitTclModeRegs	DIFFERENT	NOT-ESTABLISHED	other	973dc	indirect		head-only site
+GLDriver	GLDriver	gldEnterInternalDrawState	DIFFERENT	NOT-ESTABLISHED	other	9042c	indirect		head-only site
+GLDriver	GLDriver	gldFogColorChannelByte	DIFFERENT	NOT-ESTABLISHED	other	4f1d8	(unk stock@4f2c0)	stock-only site	
+GLDriver	GLDriver	gldInitProgramCacheEntry	DIFFERENT	NOT-ESTABLISHED	other	4aba0/4cd04 (fn gld_buildUnitSetupCmdList)	VALUE:r4	(op lshr (op and 0x800000 (op xor 0x800000 (ld (lin 1941332 (((ld (lin 10559 (((arg 0) 1))) 0 1) 36))) 0 4))) 0x17)	(op lshr (op and 0x800000 (op xor 0x800000 (ld (lin 32 (((gld 4) 1) ((ld (lin 10559 (((arg 0) 1))) 0 1) 36))) 0 4))) 0x17)
+GLDriver	GLDriver	gldLeaveInternalDrawState	DIFFERENT	NO-EVIDENCE	other	8ec7c	indirect		head-only site
+GLDriver	GLDriver	gldMarkProgramsDirtyByFlag	DIFFERENT	NO-EVIDENCE	other	51184	indirect		head-only site
+GLDriver	GLDriver	gldPixelUnitBytes	DIFFERENT	NO-EVIDENCE	other	a428	(unk stock@a660)	stock-only site	
+GLDriver	GLDriver	gldPrimWrapperLineLoop_23a24	DIFFERENT	NO-EVIDENCE	other	281e8	(fn gld_emitPrimitiveVertices)		head-only site
+GLDriver	GLDriver	gldPrimWrapperLineStrip_23a24	DIFFERENT	NO-EVIDENCE	other	28168	(fn gld_emitPrimitiveVertices)		head-only site
+GLDriver	GLDriver	gldPrimWrapperLines_23a24	DIFFERENT	NO-EVIDENCE	other	282e4	(fn gld_emitPrimitiveVertices)		head-only site
+GLDriver	GLDriver	gldPrimWrapperPoints_23a24	DIFFERENT	NO-EVIDENCE	other	283e4	(fn gld_emitPrimitiveVertices)		head-only site
+GLDriver	GLDriver	gldPrimWrapperPolygon_23a24	DIFFERENT	NO-EVIDENCE	other	284e8	(fn gld_emitPrimitiveVertices)		head-only site
+GLDriver	GLDriver	gldPrimWrapperQuadStrip_23a24	DIFFERENT	NO-EVIDENCE	other	28568	(fn gld_emitPrimitiveVertices)		head-only site
+GLDriver	GLDriver	gldPrimWrapperQuads_23a24	DIFFERENT	NO-EVIDENCE	other	285e8	(fn gld_emitPrimitiveVertices)		head-only site
+GLDriver	GLDriver	gldPrimWrapperTriangleFan_23a24	DIFFERENT	NO-EVIDENCE	other	28668	(fn gld_emitPrimitiveVertices)		head-only site
+GLDriver	GLDriver	gldPrimWrapperTriangleStrip_23a24	DIFFERENT	NO-EVIDENCE	other	217b8	(fn gld_emitPrimitiveVertices)		head-only site
+GLDriver	GLDriver	gldPrimWrapperTriangles_23a24	DIFFERENT	NO-EVIDENCE	other	21738	(fn gld_emitPrimitiveVertices)		head-only site
+GLDriver	GLDriver	gldRebindCurrentProgram	DIFFERENT	NO-EVIDENCE	other	4caa4	indirect		head-only site
+GLDriver	GLDriver	gldReselectProgramStream	DIFFERENT	NO-EVIDENCE	other	4a890	(unk stock@4a8d0)	stock-only site	
+GLDriver	GLDriver	gldResetProgramEntry	DIFFERENT	NOT-ESTABLISHED	other	4a9b8	(fn freeAndNullField)	stock-only site	
+GLDriver	GLDriver	gldSetProgramStreamMode	DIFFERENT	NO-EVIDENCE	other	4cfdc	(fn arbfpCompileFragmentProgram)		head-only site
+GLDriver	GLDriver	gldTextureMakeResident	DIFFERENT	NOT-ESTABLISHED	other	33ef8/3c53c (fn free)	VALUE:r3	(fldunk 4)	0
+GLDriver	GLDriver	gldValidateAlphaBlendEarlyZ	DIFFERENT	NO-EVIDENCE	other	4d5c0	(unk stock@4d600)	stock-only site	
+GLDriver	GLDriver	gldValidateCullFace	DIFFERENT	NOT-ESTABLISHED	other	4f11c	(unk stock@4f148)	stock-only site	
+GLDriver	GLDriver	gldValidateDepthTest	DIFFERENT	NOT-ESTABLISHED	other	4dbac	(unk stock@4dbd0)	stock-only site	
+GLDriver	GLDriver	gldValidateFog	DIFFERENT	NO-EVIDENCE	other	4f4dc/51bf0 (fn gldFogColorChannelByte)	VALUE:r4	(op lshr (ld (lin 1941328 (((ld (lin 10559 (((arg 0) 1))) 0 1) 36))) 0 4) 0x1e)	(op lshr (ld (lin 28 (((gld 4) 1) ((ld (lin 10559 (((arg 0) 1))) 0 1) 36))) 0 4) 0x1e)
+GLDriver	GLDriver	gldValidatePointSize	DIFFERENT	DEVIATION-TESTED	credited	578f0	(fn gldValidateViewportPolygonOffset)		head-only site
+GLDriver	GLDriver	gldValidatePolygonMode	DIFFERENT	NO-EVIDENCE	other	56814	(fn gldValidateViewportPolygonOffset)		head-only site
+GLDriver	GLDriver	gldValidateTextureUnits	DIFFERENT	NO-EVIDENCE	other	56e58	(fn gld_npotRepeatMaskForUnit)		head-only site
+GLDriver	GLDriver	gldValidateVertexProgramState	DIFFERENT	NO-EVIDENCE	other	a6050	(fn extvsValidateProgramState)		head-only site
+GLDriver	GLDriver	gld_applyPbufferToRenderFlags	DIFFERENT	NOT-ESTABLISHED	other	de74	(fn gld_updateDrawBufferConfig)		head-only site
+GLDriver	GLDriver	gld_applySampleConfiguration	DIFFERENT	NO-EVIDENCE	other	22148	(fn gld_emitDirtyStatePackets)		head-only site
+GLDriver	GLDriver	gld_bindFragmentProgramRecord	DIFFERENT	NOT-ESTABLISHED	other	25f18/24d14 (fn calloc)	VALUE:r4	(lin 20 (((ld (lin 1746116 (((ld (lin 28 (((arg 1) 1))) 0 4) 4))) 0 4) 1)))	(lin 20 (((ld (lin 1902156 (((ld (lin 28 (((arg 1) 1))) 0 4) 4))) 0 4) 1)))
+GLDriver	GLDriver	gld_bindProgramObject	DIFFERENT	NOT-ESTABLISHED	other	26898/25634 (fn calloc)	VALUE:r4	(lin 20 (((ld (lin 1746116 (((ld (lin 28 (((arg 1) 1))) 0 4) 4))) 0 4) 1)))	(lin 20 (((ld (lin 1902156 (((ld (lin 28 (((arg 1) 1))) 0 4) 4))) 0 4) 1)))
+GLDriver	GLDriver	gld_bindProgramRecord	DIFFERENT	NOT-ESTABLISHED	other	2648c/25294 (fn calloc)	VALUE:r4	(lin 20 (((ld (lin 1746116 (((ld (lin 28 (((arg 1) 1))) 0 4) 4))) 0 4) 1)))	(lin 20 (((ld (lin 1902156 (((ld (lin 28 (((arg 1) 1))) 0 4) 4))) 0 4) 1)))
+GLDriver	GLDriver	gld_bindVertexShaderSlot	DIFFERENT	NO-EVIDENCE	other	343c8	(fn extvsBindShader)		head-only site
+GLDriver	GLDriver	gld_bufferEnumToIndex	DIFFERENT	NO-EVIDENCE	other	17010	(unk stock@170e0)	stock-only site	
+GLDriver	GLDriver	gld_buildSmoothPointMask	DIFFERENT	NO-EVIDENCE	other	a4ab8	(unk stock@a5c20)	stock-only site	
+GLDriver	GLDriver	gld_buildVertexStreamCache	DIFFERENT	NOT-ESTABLISHED	other	27a1c	(unk stock@28340)	stock-only site	
+GLDriver	GLDriver	gld_buildVertexStreamLayout	DIFFERENT	NOT-ESTABLISHED	other	1fedc	(unk stock@201d4)	stock-only site	
+GLDriver	GLDriver	gld_classifyOperand	DIFFERENT	NO-EVIDENCE	other	ab9ec	(unk stock@abaa0)	stock-only site	
+GLDriver	GLDriver	gld_classifyTextureVariant	DIFFERENT	NO-EVIDENCE	other	180d0	(unk stock@18100)	stock-only site	
+GLDriver	GLDriver	gld_clearStreamBuffers	DIFFERENT	NO-EVIDENCE	other	b20b4	indirect		head-only site
+GLDriver	GLDriver	gld_compileFragmentProgram	DIFFERENT	NO-EVIDENCE	other	c0278	(fn gld_npotRepeatMaskForUnit)		head-only site
+GLDriver	GLDriver	gld_compileILProgram	DIFFERENT	NOT-ESTABLISHED	other	b4bb0	(unk stock@b4cb4)	stock-only site	
+GLDriver	GLDriver	gld_computePixelStoreLayout	DIFFERENT	NOT-ESTABLISHED	other	a744	(unk stock@a804)	stock-only site	
+GLDriver	GLDriver	gld_computePointSizePixels	DIFFERENT	NO-EVIDENCE	other	a48b4	(unk stock@a4968)	stock-only site	
+GLDriver	GLDriver	gld_createInternalTexture	DIFFERENT	NOT-ESTABLISHED	other	30e4c/3140c (fn malloc)	VALUE:r3	(op mullw (op mullw (arg 3) (op mullw (arg 1) (arg 2))) (op slw 1 (op and 7 (ld (lin 1941320 (((op and (arg 5) 0xff) 36))) 0 4))))	(op mullw (arg 2) (op mullw (arg 1) (op mullw (arg 3) (op slw 1 (op and 7 (ld (lin 2001464 (((op and (arg 5) 0xff) 36))) 0 4))))))
+GLDriver	GLDriver	gld_decodeProgramInterface	DIFFERENT	NOT-ESTABLISHED	other	b4f0c	(unk stock@b4f30)	stock-only site	
+GLDriver	GLDriver	gld_deleteContextProgramObjects	DIFFERENT	NOT-ESTABLISHED	other	24c80	(fn pthread_mutex_unlock)		head-only site
+GLDriver	GLDriver	gld_detachDrawable	DIFFERENT	NO-EVIDENCE	other	7094/5cb0 (fn IOServiceClose)	VALUE:r3	(ld (lin 2082552 (((ld (arg 0) 0 4) 4))) 0 4)	(ld (lin 24 (((gld 4) 1) ((ld (arg 0) 0 4) 4))) 0 4)
+GLDriver	GLDriver	gld_drawArraysDirect	DIFFERENT	NO-EVIDENCE	other	26e2c	(unk stock@26f60)	stock-only site	
+GLDriver	GLDriver	gld_drawElementsImmediate	DIFFERENT	NO-EVIDENCE	other	249c0/27b10 (fn gld_prepareDrawCount)	VALUE:r9	(ld (lin 472 (((arg 0) 1))) 0 4)	(arg 6)
+GLDriver	GLDriver	gld_drawPixelsFromClientSurface	DIFFERENT	NOT-ESTABLISHED	other	2e3c8	(fn gldCopyProgramStreamState)		head-only site
+GLDriver	GLDriver	gld_drawVertexArray	DIFFERENT	NO-EVIDENCE	other	1ede4	(unk stock@1fce0)	stock-only site	
+GLDriver	GLDriver	gld_emitClearColorPacket	DIFFERENT	NOT-ESTABLISHED	other	adfd0	indirect		head-only site
+GLDriver	GLDriver	gld_emitFramebufferState	DIFFERENT	NO-EVIDENCE	other	1be08/1be14 indirect	VALUE:r5	0xffffffff	0
+GLDriver	GLDriver	gld_emitPrimitiveVertices	DIFFERENT	NO-EVIDENCE	other	211d4	(fn gldEmitCurrentAttributeRegisters)		head-only site
+GLDriver	GLDriver	gld_emitProgramConstantUpdates	DIFFERENT	NO-EVIDENCE	other	36c40	(fn glpUniformToFloat)		head-only site
+GLDriver	GLDriver	gld_emitSlotTransformParams	DIFFERENT	NOT-ESTABLISHED	other	b53a0/bab14 (fn gld_storeConstantVec4)	VALUE:r6	(arg 3)	(ld (lin 16 (((ld (lin 4 (((arg 0) 1))) 0 4) 1))) 0 4)
+GLDriver	GLDriver	gld_emitSlotViewportTransforms	DIFFERENT	NOT-ESTABLISHED	other	b52bc/c1d70 (fn gld_storeConstantVec4)	VALUE:r6	(arg 3)	(ld (lin 16 (((ld (lin 4 (((arg 0) 1))) 0 4) 1))) 0 4)
+GLDriver	GLDriver	gld_encodePixelFormatFlags	DIFFERENT	NO-EVIDENCE	other	17ab8	(unk stock@17b10)	stock-only site	
+GLDriver	GLDriver	gld_expandPixelFormatVariants	DIFFERENT	NOT-ESTABLISHED	other	1b034	(unk stock@1b134)	stock-only site	
+GLDriver	GLDriver	gld_getProgramParameter	DIFFERENT	NOT-ESTABLISHED	other	26a80/25824 (fn calloc)	VALUE:r4	(lin 20 (((ld (lin 1746116 (((ld (lin 28 (((arg 1) 1))) 0 4) 4))) 0 4) 1)))	(lin 20 (((ld (lin 1902156 (((ld (lin 28 (((arg 1) 1))) 0 4) 4))) 0 4) 1)))
+GLDriver	GLDriver	gld_getTextureFormatInfo	DIFFERENT	NOT-ESTABLISHED	other	31140	(unk stock@31154)	stock-only site	
+GLDriver	GLDriver	gld_initContextDispatch	DIFFERENT	NO-EVIDENCE	other	aea54	(fn gld_callocBytes)		head-only site
+GLDriver	GLDriver	gld_initContextHardwareState	DIFFERENT	UNCOVERED	other	2cb18/29a04 (fn gld_validateDirtyState)	EXTRA:r5	undef	0
+GLDriver	GLDriver	gld_isBufferBackingIdle	DIFFERENT	NOT-ESTABLISHED	other	5f48	(fn gld_isStampRetired)	stock-only site	
+GLDriver	GLDriver	gld_isTextureBackingIdle	DIFFERENT	NOT-ESTABLISHED	other	ac88	(fn gld_isStampRetired)	stock-only site	
+GLDriver	GLDriver	gld_isVertexArrayBackingIdle	DIFFERENT	NOT-ESTABLISHED	other	ba18	(fn gld_isStampRetired)	stock-only site	
+GLDriver	GLDriver	gld_needsMultisampleResolve	DIFFERENT	NO-EVIDENCE	other	1a0a4	(unk stock@1a0c0)	stock-only site	
+GLDriver	GLDriver	gld_postDisplayNotification	DIFFERENT	UNCOVERED	other	17c4c/e8b4 (fn CFNotificationCenterAddObserver)	VALUE:r5	(fnaddr gldDisplayNotificationCallback)	(gld 4)
+GLDriver	GLDriver	gld_printApplicationPath	DIFFERENT-EXTRA	NO-EVIDENCE	other	17f14/eba4 (fn printf_LDBLStub)	EXTRA:r6	undef	(init r31)
+GLDriver	GLDriver	gld_readPixelsViaBlit	DIFFERENT	NOT-ESTABLISHED	other	2bd84	(fn gldCopyProgramStreamState)		head-only site
+GLDriver	GLDriver	gld_readbackTextureLevel	DIFFERENT-EXTRA	NO-EVIDENCE	other	31690/31da8 (fn glgConvertType)	EXTRA:r7	undef	(sp -324)
+GLDriver	GLDriver	gld_reserveDrawSpace	DIFFERENT	NO-EVIDENCE	other	27958	(unk stock@27970)	stock-only site	
+GLDriver	GLDriver	gld_resetRasterStateForInternalDraw	DIFFERENT	NOT-ESTABLISHED	other	ae3d0	indirect		head-only site
+GLDriver	GLDriver	gld_selectTextureHardwareFormat	DIFFERENT	NOT-ESTABLISHED	other	3027c	(unk stock@30398)	stock-only site	
+GLDriver	GLDriver	gld_setIntegerEngineParam	DIFFERENT	NOT-ESTABLISHED	other	17364	(unk stock@17700)	stock-only site	
+GLDriver	GLDriver	gld_testRendererAvailable	DIFFERENT	NO-EVIDENCE	other	39150/31fe4 (fn IOServiceOpen)	VALUE:r3	(ld (lin 0 (((arg 0) 4) ((gld 4) 1))) 0 4)	(ld (lin 0 (((arg 0) 4) ((ld (lin 8 (((gld 4) 1))) 0 4) 1))) 0 4)
+GLDriver	GLDriver	gld_updateTexCombinerState	DIFFERENT	NO-EVIDENCE	other	bdba0	(unk stock@bde4c)	stock-only site	
+GLDriver	GLDriver	gld_updateTextureSamplerState	DIFFERENT	NOT-ESTABLISHED	other	38bb4	(fn gld_npotRepeatMask)		head-only site
+GLDriver	GLDriver	gld_updateTextureUnitState	DIFFERENT	NOT-ESTABLISHED	other	b24fc	(fn gld_npotRepeatMask)		head-only site
+GLDriver	GLDriver	gld_uploadProgramStateConstants	DIFFERENT	NOT-ESTABLISHED	other	3ba24	(unk stock@3c2d0)	stock-only site	
+GLDriver	GLDriver	gld_uploadTextureLevel	DIFFERENT	NOT-ESTABLISHED	other	31c8c/39584 (fn gldFlushDataCacheRange)	VALUE:r4	(lin 2688 (((ld (arg 1) 0 4) 1)))	(lin 128 (((out gldTextureFormatCodeMatchesType 6 0) 1)))
+GLDriver	GLDriver	gld_validateDirtyState	DIFFERENT	NO-EVIDENCE	other	c492c	(fn gld_clearStateBit28MarkDirty)		head-only site
+GLDriver	GLDriver	gld_validateFramebuffer	DIFFERENT	NOT-ESTABLISHED	other	1b73c	(unk stock@1baa0)	stock-only site	
+GLDriver	GLDriver	gld_validatePixelFormat	DIFFERENT	NO-EVIDENCE	other	1ad10	(unk stock@1ae00)	stock-only site	
+GLDriver	GLDriver	gld_validateStreamState	DIFFERENT	NO-EVIDENCE	other	29544	(fn gld_buildVertexStreamLayout)		head-only site
+GLDriver	GLDriver	ilAssembleProgram	DIFFERENT	NOT-ESTABLISHED	other	d66d0	(fn malloc)		head-only site
+GLDriver	GLDriver	ilCopyInstructionRemapped	DIFFERENT	NOT-ESTABLISHED	other	c8d40	(unk stock@c8dc0)	stock-only site	
+GLDriver	GLDriver	ilRewriteForTextureState	DIFFERENT	NOT-ESTABLISHED	other	d3d28	(fn gld_npotRepeatMaskForUnit)		head-only site
+GLDriver	GLDriver	ildisDisassembleBody	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	e078c/f313c (fn ildisRun)	VALUE:r4	(res (fn memset) 197321138 1)	(arg 0)
+GLDriver	GLDriver	ildisPrintDclpinOperands	DIFFERENT	NOT-ESTABLISHED	other	dbf78/ea224 (fn ildisAppendf)	EXTRA:r5	undef	(op lshr (op and (arg 1) 0x1fe00000) 0x15)
+GLDriver	GLDriver	ildisPrintDclvOperands	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	dc0d4/ea518 (fn ildisAppendf)	EXTRA:r5	undef	(op lshr (op and (arg 1) 0x3f0000) 0x10)
+GLDriver	GLDriver	ildisPrintDclvoutOperands	DIFFERENT	NOT-ESTABLISHED	other	dbe5c/e9fa4 (fn ildisAppendf)	EXTRA:r5	undef	(op lshr (op and (arg 1) 0x1fe00000) 0x15)
+GLDriver	GLDriver	ildisPrintDestAnd1Source	DIFFERENT	NO-EVIDENCE	other	ddbb0/ed0f4 (fn ildisPrintSourceOperand)	VALUE:r4	(res (fn ildisAppendf) 66659484 1)	(arg 0)
+GLDriver	GLDriver	ildisPrintDestAnd2Sources	DIFFERENT	NO-EVIDENCE	other	ddb4c/ecff8 (fn ildisPrintSourceOperand)	VALUE:r4	(res (fn ildisAppendf) 66659484 1)	(str b', ')
+GLDriver	GLDriver	ildisPrintDestAnd3Sources	DIFFERENT	NO-EVIDENCE	other	ddad0/eceb8 (fn ildisPrintSourceOperand)	VALUE:r4	(res (fn ildisAppendf) 66659484 1)	(arg 0)
+GLDriver	GLDriver	ildisPrintDestinationOperand	DIFFERENT	NO-EVIDENCE	other	dd9d4	(fn ildisAppendf)	stock-only site	
+GLDriver	GLDriver	ildisPrintFixedPoint	DIFFERENT-EXTRA	NO-EVIDENCE	other	db6a8/e9970 (fn ildisAppendf)	EXTRA:r5	undef	(sp -368)
+GLDriver	GLDriver	ildisPrintHeader	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	dcecc/ebbb0 (fn ildisAppendf)	EXTRA:r5	undef	(sp -648)
+GLDriver	GLDriver	ildisPrintMipFilter	DIFFERENT	NO-EVIDENCE	other	dbaf8	(fn ildisAppendf)	stock-only site	
+GLDriver	GLDriver	ildisPrintNegateComponents	DIFFERENT-EXTRA	NO-EVIDENCE	other	daba8/e81b4 (fn ildisAppendf)	EXTRA:r5	undef	(sel frozenset({('c', 0), ('arg', 2)}))
+GLDriver	GLDriver	ildisPrintProgram	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	e06bc/f3018 (fn ildisPrintHeader)	VALUE:r4	(res (fn ildisSkipToken) 61234146 1)	(arg 0)
+GLDriver	GLDriver	ildisPrintResourceSampler	DIFFERENT-EXTRA	NO-EVIDENCE	other	db920/e92e8 (fn ildisAppendf)	EXTRA:r5	undef	(op lshr (op and (arg 1) 0xff0000) 0x10)
+GLDriver	GLDriver	ildisPrintShadowMode	DIFFERENT	NO-EVIDENCE	other	dbd64	(fn ildisAppendf)	stock-only site	
+GLDriver	GLDriver	ildisPrintSignedField	DIFFERENT-EXTRA	NO-EVIDENCE	other	db804/e9100 (fn ildisAppendf)	EXTRA:r5	undef	(sel frozenset({('op', 'and', ('arg', 1), ('lin', 4294967295, ((('op', 'slw', ('c', 1), ('op', 'and', ('arg', 2), ('c', 63))), 1),))), ('lin', 1, ((('op', 'andc', ('lin', 4294967295, ((('op', 'slw', ('c', 1), ('op', 'and', ('arg', 2), ('c', 63))), 1),)), ('op', 'and', ('arg', 1), ('lin', 4294967295, ((('op', 'slw', ('c', 1), ('op', 'and', ('arg', 2), ('c', 63))), 1),)))), 1),))}))
+GLDriver	GLDriver	ildisPrintSourceOperand	DIFFERENT	NO-EVIDENCE	other	dd5f4	(fn ildisAppendf)	stock-only site	
+GLDriver	GLDriver	ildisPrintStage	DIFFERENT-EXTRA	NO-EVIDENCE	other	dc874/eb194 (fn ildisAppendf)	EXTRA:r5	undef	(op lshr (op and (arg 1) 0xff0000) 0x10)
+GLDriver	GLDriver	ildisPrintUnsigned	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	db338/e8d20 (fn ildisAppendf)	EXTRA:r5	undef	(ld (ld (lin 8 (((arg 0) 1))) 0 4) 0 4)
+GLDriver	GLDriver	ildisPrintZeroOp	DIFFERENT	NO-EVIDENCE	other	dc60c	(fn ildisAppendf)	stock-only site	
+GLDriver	GLDriver	parseDecimalDouble	DIFFERENT	NO-EVIDENCE	other	c85c	(unk stock@c880)	stock-only site	
+GLDriver	GLDriver	pass_assign_slots	DIFFERENT	NOT-ESTABLISHED	other	105c50	indirect		head-only site
+GLDriver	GLDriver	pass_color_graph	DIFFERENT	NOT-ESTABLISHED	other	14c65c	(fn Arena__free)		head-only site
+GLDriver	GLDriver	pass_flatten_ifs	DIFFERENT	NOT-ESTABLISHED	other	14247c	(fn Block__detach)		head-only site
+GLDriver	GLDriver	pass_height_reduction	DIFFERENT	NOT-ESTABLISHED	other	19b8ac	(fn Arena__free)		head-only site
+GLDriver	GLDriver	pass_loop_trans	DIFFERENT	NOT-ESTABLISHED	other	12cf14	(fn LoopInfo__convertToHardwareLoop)	stock-only site	
+GLDriver	GLDriver	pass_rewrite	DIFFERENT	NOT-ESTABLISHED	other	153498	(fn Compiler__isOptionEnabled)		head-only site
+GLDriver	GLDriver	pass_sched_preprocess_and_schedule_inst	DIFFERENT	NOT-ESTABLISHED	other	18a6a0	(fn Arena__alloc)		head-only site
+GLDriver	GLDriver	pass_ssa_build	DIFFERENT	NOT-ESTABLISHED	other	13834c	(fn Arena__free)		head-only site
+GLDriver	GLDriver	psDisasmFormatAlphaSource	DIFFERENT	NO-EVIDENCE	other	d17b4	(fn psDisasmFormatRegister)	stock-only site	
+GLDriver	GLDriver	psDisasmFormatRgbSource	DIFFERENT	NO-EVIDENCE	other	d1608/dda2c (fn printf_LDBLStub)	VALUE:r6	(lin 1950297 (((op lshr (op and 0xe000 (fldunk 2)) 0xb) 1)))	(lin 2010441 (((op lshr (op and 0xe000 (fldunk 4)) 0xb) 1)))
+GLDriver	GLDriver	psnDecAnyPartialSourceIsReg	DIFFERENT	NOT-ESTABLISHED	other	c3000	(unk stock@c3048)	stock-only site	
+GLDriver	GLDriver	psnDecCanonicalizeEntry	DIFFERENT	NO-EVIDENCE	other	c1758	(fn psnDecRecomputeSourceUsage)	stock-only site	
+GLDriver	GLDriver	psnDecDecodeHwInstruction	DIFFERENT	NOT-ESTABLISHED	other	cc800	(fn psnDecRecomputeSourceUsage)		head-only site
+GLDriver	GLDriver	psnDecEncodeHwWords	DIFFERENT	NOT-ESTABLISHED	other	c219c	(unk stock@c2810)	stock-only site	
+GLDriver	GLDriver	psnDecReplaceSourceAddress	DIFFERENT	NOT-ESTABLISHED	other	ceda8	(fn psnDecCanonicalizeEntry)		head-only site
+GLDriver	GLDriver	psnDecTryRebindAddressWithRollback	DIFFERENT	NOT-ESTABLISHED	other	c3a04	(fn psnDecSwapAddressSlotsInSources)	stock-only site	
+GLDriver	GLDriver	psnDecTrySwapAddressSlots	DIFFERENT	NOT-ESTABLISHED	other	c1d9c	(unk stock@c1e80)	stock-only site	
+GLDriver	GLDriver	psnDecodedToProgram	DIFFERENT	NO-EVIDENCE	other	c4ef8	(unk stock@c5420)	stock-only site	
+GLDriver	GLDriver	psnDumpPixelShader	DIFFERENT	NO-EVIDENCE	other	d1d8c	(fn printf_LDBLStub)	stock-only site	
+GLDriver	GLDriver	psnEncodeHwProgramPhased	DIFFERENT	NO-EVIDENCE	other	be494	(unk stock@bee1c)	stock-only site	
+GLDriver	GLDriver	psnNormalizeProgram	DIFFERENT	NOT-ESTABLISHED	other	d0fdc	(fn psnReportError)	stock-only site	
+GLDriver	GLDriver	psnPlanPhases	DIFFERENT	NO-EVIDENCE	other	bf42c	(unk stock@bf8f0)	stock-only site	
+GLDriver	GLDriver	psnRaReleaseUse	DIFFERENT	NO-EVIDENCE	other	c5b98	(unk stock@c5c20)	stock-only site	
+GLDriver	GLDriver	psnReallocateTemps	DIFFERENT	NO-EVIDENCE	other	c669c	(unk stock@c6e10)	stock-only site	
+GLDriver	GLDriver	recordAssignDestinationRegister	DIFFERENT	NOT-ESTABLISHED	other	787f0/7ce68 (fn recordRegisterIsAssignable)	VALUE:r5	(lin 0 (((op extsb (ld (lin 1746776 (((op lshr (op and 0xf00 (ld (lin 0 (((arg 1) 1) ((arg 2) 16))) 0 4)) 8) 1))) 0 1)) 256) ((op lshr (op and 0xfe000 (ld (lin 0 (((arg 1) 1) ((arg 2) 16))) 0 4)) 0xd) 1)))	(lin 0 (((op extsb (ld (lin 1902816 (((op lshr (op and 0xf00 (ld (lin 0 (((arg 1) 1) ((arg 2) 16))) 0 4)) 8) 1))) 0 1)) 256) ((op lshr (op and 0xfe000 (ld (lin 0 (((arg 1) 1) ((arg 2) 16))) 0 4)) 0xd) 1)))
+GLDriver	GLDriver	recordGetSourceSelect	DIFFERENT	NO-EVIDENCE	other	79a48	(unk stock@79a7c)	stock-only site	
+GLDriver	GLDriver	recordGetWriteEnable	DIFFERENT	NO-EVIDENCE	other	78f38	(unk stock@78f6c)	stock-only site	
+GLDriver	GLDriver	recordLinkSourceToDefinition	DIFFERENT	NOT-ESTABLISHED	other	79dac/7e44c (fn depListAddEdge)	VALUE:r6	(op slw 1 (res (fn recordGetSourceSelect) 219370193 0))	(op slw 1 (op and 0x3f (res (fn recordGetSourceSelect) 219370193 0)))
+GLDriver	GLDriver	recordPickNextToEmit	DIFFERENT	NOT-ESTABLISHED	other	7f7ac	(fn recordAssignDestinationRegister)		head-only site
+GLDriver	GLDriver	recordPlanDestination	DIFFERENT	NOT-ESTABLISHED	other	7f0e4	(fn recordDestFileIs0)		head-only site
+GLDriver	GLDriver	recordProgramAllocateAndEmit	DIFFERENT	NO-EVIDENCE	other	800b0	(fn recordPickNextToEmit)		head-only site
+GLDriver	GLDriver	recordProgramBuildDependencies	DIFFERENT	NO-EVIDENCE	other	81acc	(fn depListAddEdge)		head-only site
+GLDriver	GLDriver	recordRegisterIsAssignable	DIFFERENT	NOT-ESTABLISHED	other	78224	(unk stock@78230)	stock-only site	
+GLDriver	GLDriver	recordRetireBindings	DIFFERENT	NOT-ESTABLISHED	other	7905c	(unk stock@798c4)	stock-only site	
+GLDriver	GLDriver	scCallbackFopen	DIFFERENT	NO-EVIDENCE	other	c6f38	(fn fopen)	stock-only site	
+GLDriver	GLDriver	scCompile	DIFFERENT	NOT-ESTABLISHED	other	d8538	(fn ArenaObject__freeBuffer)		head-only site
+GLDriver	GLDriver	scCreate	DIFFERENT	NO-EVIDENCE	other	d3c04	(fn scDestroyCompilerObject)		head-only site
+GLDriver	GLDriver	scDumpPixelProgram	DIFFERENT	NO-EVIDENCE	other	d4ec4	(unk stock@d4ecc)	stock-only site	
+GLDriver	GLDriver	textPrintDoubleShortest	DIFFERENT	NO-EVIDENCE	other	c0ac/f1b4 (fn powerOfTenDouble)	VALUE:r3	(lin 0 (((lo (op fctiwz (fres (fn round) 113020718))) 4294967295)))	(lin 0 (((out powerOfTenDouble 2 0) 4294967295)))
+GLDriver	GLDriver	vpStateSelectForDraw	DIFFERENT	NOT-ESTABLISHED	other	76e34	indirect	stock-only site	
+GLDriver	GLDriver	vsDisasmSourceOperand	DIFFERENT	NO-EVIDENCE	other	ce200/d8a98 (fn printf_LDBLStub)	EXTRA:r6	undef	(ld (arg 1) 0 4)
+GLDriver	GLDriver	vsDisassemble	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	d02e0	(fn scDisasmPrintf)	stock-only site	
+GLDriver	GLDriver	vsDisassembleToString	DIFFERENT	NO-EVIDENCE	other	d0338/d9540 (fn vsdisPrintShaderData)	EXTRA:r10	undef	(sp -136)
+GLDriver	GLDriver	vsDisassembleVertexProgram	DIFFERENT	NO-EVIDENCE	other	d0390/daee0 (fn vsDisassemble)	EXTRA:r10	undef	(sp -136)
+GLDriver	GLDriver	vsdisFormatFloat	DIFFERENT	NO-EVIDENCE	other	cdc80/dbfb0 (fn ecvt)	FPCLASS:r3	(arg 0)	(hi (farg 0))
+GLDriver	GLDriver	vsdisPrintFlowInstruction	DIFFERENT	NO-EVIDENCE	other	cff00	(fn scDisasmPrintf)	stock-only site	
+GLEngine	GLEngine	_CloseCurrentVAR	DIFFERENT	NOT-ESTABLISHED	other	43df0/47e2c (fn gleAddListItem)	VALUE:r4	(fnaddr gleEndDrawArraysOrElementsOutOfLine_ListExec)	(gld 4)
+GLEngine	GLEngine	_CopySourceSubImageToTexture	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	c99c4/e2f7c (fn glgProcessPixels)	EXTRA:r5	undef	(sp -304)
+GLEngine	GLEngine	_glAttachObjectARB_Exec	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	8735c/987a0 (fn gleLookupHashObject)	EXTRA:r9	(sel frozenset({('res', ('fn', 'gleLookupHashObject'), 252657325, 0), ('res', ('fn', 'gleLookupHashObject'), 106286471, 0)}))	undef
+GLEngine	GLEngine	_glBufferData_Exec_body	DIFFERENT	NO-EVIDENCE	other	62a3c	(fn gleOrphanBufferData)		head-only site
+GLEngine	GLEngine	_glColor3ub_CompExec	DIFFERENT	NOT-ESTABLISHED	other	5b434	(fn glColor3ub_Exec)	stock-only site	
+GLEngine	GLEngine	_glConvolutionFilter1D_Exec	DIFFERENT	NOT-ESTABLISHED	other	692e8/755f8 (fn gleConvolutionFilter1D)	VALUE:r4	(arg 1)	0x8010
+GLEngine	GLEngine	_glConvolutionFilter2D_Exec	DIFFERENT	NOT-ESTABLISHED	other	69480/757c4 (fn gleConvolutionFilter2D)	VALUE:r4	(arg 1)	0x8011
+GLEngine	GLEngine	_glCopyConvolutionFilter1D_Exec	DIFFERENT	NOT-ESTABLISHED	other	69c8c/75e8c (fn glConvolutionFilter1D_Exec)	VALUE:r4	0x8010	(arg 1)
+GLEngine	GLEngine	_glCopyConvolutionFilter2D_Exec	DIFFERENT	NOT-ESTABLISHED	other	69fe4/762e8 (fn glConvolutionFilter2D_Exec)	VALUE:r4	0x8011	(arg 1)
+GLEngine	GLEngine	_glDetachObjectARB_Exec	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	87548/989b0 (fn gleLookupHashObject)	EXTRA:r9	(sel frozenset({('res', ('fn', 'gleLookupHashObject'), 252657325, 0), ('res', ('fn', 'gleLookupHashObject'), 106286471, 0)}))	undef
+GLEngine	GLEngine	_glDrawPixels_Comp	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	63d74/6edb8 (fn glgProcessPixels)	EXTRA:r5	undef	(sp -144)
+GLEngine	GLEngine	_glEvalCoord2f_CompExec	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	64d00/7271c (fn glEvalCoord2f_Exec)	EXTRA:f9	undef	(dblw (arg 0) (op or 0 (lo (farg 8))))
+GLEngine	GLEngine	_glFinishObjectAPPLE_Exec	DIFFERENT	NOT-ESTABLISHED	other	5afa4	(fn gleLookupHashObject)		head-only site
+GLEngine	GLEngine	_glGetColorTableParameterfv_Exec	DIFFERENT	NOT-ESTABLISHED	other	61a98	(unk stock@61be8)	stock-only site	
+GLEngine	GLEngine	_glGetColorTableParameteriv_Exec	DIFFERENT	NOT-ESTABLISHED	other	61c48	(unk stock@61dc8)	stock-only site	
+GLEngine	GLEngine	_glGetColorTable_Exec	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	61520/6b880 (fn glgProcessPixels)	EXTRA:r5	undef	(sp -184)
+GLEngine	GLEngine	_glGetCombinerOutputParameterfvNV_Exec_body	DIFFERENT	NO-EVIDENCE	other	b3ac0	(unk stock@b3bf8)	stock-only site	
+GLEngine	GLEngine	_glGetCombinerOutputParameterivNV_Exec_body	DIFFERENT	NO-EVIDENCE	other	b3c50	(unk stock@b3d68)	stock-only site	
+GLEngine	GLEngine	_glGetCompressedTexImage_Exec	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	93014/a5c88 (fn glgProcessPixels)	EXTRA:r5	undef	(sp -168)
+GLEngine	GLEngine	_glGetHistogram_Exec	DIFFERENT	NOT-ESTABLISHED	other	6a9c0/76958 (fn gleGetHistogram)	VALUE:r4	(arg 1)	0x8024
+GLEngine	GLEngine	_glGetMapdv_Exec	DIFFERENT	NOT-ESTABLISHED	other	72348	(unk stock@73224)	stock-only site	
+GLEngine	GLEngine	_glGetMapfv_Exec	DIFFERENT	NOT-ESTABLISHED	other	73284	(unk stock@7418c)	stock-only site	
+GLEngine	GLEngine	_glGetMapiv_Exec	DIFFERENT	NOT-ESTABLISHED	other	741ec	(unk stock@75628)	stock-only site	
+GLEngine	GLEngine	_glGetMinmax_Exec	DIFFERENT	NOT-ESTABLISHED	other	6ac10/76b98 (fn gleGetMinmax)	VALUE:r4	(arg 1)	0x802e
+GLEngine	GLEngine	_glGetRenderbufferParameterivEXT_Exec	DIFFERENT	NOT-ESTABLISHED	other	664d4	(unk stock@666bc)	stock-only site	
+GLEngine	GLEngine	_glGetSeparableFilter_Exec	DIFFERENT	NOT-ESTABLISHED	other	6a694/7658c (fn gleGetSeparableFilter)	VALUE:r4	(arg 1)	0x8012
+GLEngine	GLEngine	_glGetString_Exec	DIFFERENT	DEVIATION-TESTED	credited	11cd0	(fn memcpy)	stock-only site	
+GLEngine	GLEngine	_glGetTexImage_Exec	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	55fcc/5f88c (fn glgProcessPixels)	EXTRA:r5	undef	(sp -168)
+GLEngine	GLEngine	_glLinkProgramARB_Exec	DIFFERENT	NOT-ESTABLISHED	other	999b8	(fn free)		head-only site
+GLEngine	GLEngine	_glMap1d_Comp	DIFFERENT	NOT-ESTABLISHED	other	6e1c8	(unk stock@6e5b0)	stock-only site	
+GLEngine	GLEngine	_glMap1d_Exec	DIFFERENT	NOT-ESTABLISHED	other	6e630	(unk stock@6e918)	stock-only site	
+GLEngine	GLEngine	_glMap1f_Comp	DIFFERENT	NOT-ESTABLISHED	other	6ea00	(unk stock@6edc4)	stock-only site	
+GLEngine	GLEngine	_glMap1f_Exec	DIFFERENT	NOT-ESTABLISHED	other	6ee44	(unk stock@6f10c)	stock-only site	
+GLEngine	GLEngine	_glMap2d_Comp	DIFFERENT	NO-EVIDENCE	other	703c0	(unk stock@70904)	stock-only site	
+GLEngine	GLEngine	_glMap2d_Exec	DIFFERENT	NO-EVIDENCE	other	70978	(unk stock@70d9c)	stock-only site	
+GLEngine	GLEngine	_glMap2f_Comp	DIFFERENT	NO-EVIDENCE	other	70ea4	(unk stock@713e8)	stock-only site	
+GLEngine	GLEngine	_glMap2f_Exec	DIFFERENT	NO-EVIDENCE	other	7145c	(unk stock@71880)	stock-only site	
+GLEngine	GLEngine	_glMapVertexAttrib1dARB_Comp	DIFFERENT	NOT-ESTABLISHED	other	6f600/7c538 (fn gleAddListItem)	VALUE:r5	(op subfic (lin 0 (((op subfic (fldunk 4) 0xa) 4))) 0x3c)	(lin 100 (((op subfic (fldunk 4) 0xa) 4294967288)))
+GLEngine	GLEngine	_glMapVertexAttrib1fARB_Comp	DIFFERENT	NOT-ESTABLISHED	other	6f21c/7c0b4 (fn gleAddListItem)	VALUE:r5	(op subfic (lin 0 (((op subfic (arg 6) 0xa) 4))) 0x3c)	(lin 100 (((op subfic (arg 6) 0xa) 4294967288)))
+GLEngine	GLEngine	_glMapVertexAttrib2dARB_Comp	DIFFERENT	NO-EVIDENCE	other	71ea0/7f860 (fn gleAddListItem)	VALUE:r5	(op subfic (lin 0 (((op subfic (op mullw (fldunk 4) (fldunk 4)) 0x64) 4))) 0x1b4)	(lin 836 (((op subfic (op mullw (fldunk 4) (fldunk 4)) 0x64) 4294967288)))
+GLEngine	GLEngine	_glMapVertexAttrib2fARB_Comp	DIFFERENT	NOT-ESTABLISHED	other	719b8/7f228 (fn gleAddListItem)	VALUE:r5	(op subfic (lin 0 (((op subfic (op mullw (arg 6) (fldunk 4)) 0x64) 4))) 0x1b4)	(lin 836 (((op subfic (op mullw (arg 6) (fldunk 4)) 0x64) 4294967288)))
+GLEngine	GLEngine	_glMaterialfv_Exec	DIFFERENT	NOT-ESTABLISHED	other	32d74/38b74 (fn gleLightMaterialShineChange_B)	FPCLASS:f1	(ld (arg 3) 0 4 fp)	(s (ld (arg 3) 0 4 fp))
+GLEngine	GLEngine	_glPNTrianglesfATIX_CompExec	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	7e428	(fn glPNTrianglesfATIX_Exec)	stock-only site	
+GLEngine	GLEngine	_glProgramStringARB_Exec	DIFFERENT	NOT-ESTABLISHED	other	22d9c	(fn gleSelectVertexSubmitFunc)	stock-only site	
+GLEngine	GLEngine	_glPushAttrib_Exec	DIFFERENT	NOT-ESTABLISHED	other	49108/57700 (fn gleAddAttribElem)	VALUE:r4	0x80000	(fnaddr glColorMask_ListExec)
+GLEngine	GLEngine	_glRectdv_Exec	DIFFERENT	NOT-ESTABLISHED	other	84c3c/95aec (fn glVertex2d_Exec)	FPCLASS:f1	(ld (arg 1) 0 8 fp)	(dblw (ld (arg 1) 0 4) (ld (lin 4 (((arg 1) 1))) 0 4))
+GLEngine	GLEngine	_glRenderbufferStorageEXT_Exec	DIFFERENT	NOT-ESTABLISHED	other	66384/71178 (fn gleRenderbufferStorage)	VALUE:r4	(arg 1)	0x8d41
+GLEngine	GLEngine	_glSeparableFilter2D_Exec	DIFFERENT	NOT-ESTABLISHED	other	6a874/76798 (fn gleSeparableFilter2D)	VALUE:r4	(arg 1)	0x8012
+GLEngine	GLEngine	_glTexEnvf_Exec	DIFFERENT	NOT-ESTABLISHED	other	1b794	(unk stock@1c14c)	stock-only site	
+GLEngine	GLEngine	_glTexEnvfv_Exec	DIFFERENT	NOT-ESTABLISHED	other	166fc	(unk stock@1736c)	stock-only site	
+GLEngine	GLEngine	_glTexEnvi_Exec	DIFFERENT	NOT-ESTABLISHED	other	1c1a4	(unk stock@1ca64)	stock-only site	
+GLEngine	GLEngine	_glTexEnviv_Exec	DIFFERENT	NOT-ESTABLISHED	other	9a000	(unk stock@9acbc)	stock-only site	
+GLEngine	GLEngine	_glTexImage3D_Comp	DIFFERENT	NOT-ESTABLISHED	other	9f7ec/b4078 (fn glTexImage3D_Exec)	VALUE:r4	0x8070	(arg 1)
+GLEngine	GLEngine	_glUniformMatrix4fvARB_Comp	DIFFERENT	DEVIATION-TESTED	credited	9f930	(fn gleAddListItem)		head-only site
+GLEngine	GLEngine	_glValidateProgramARB_Exec	DIFFERENT	NOT-ESTABLISHED	other	88d04	(fn malloc)	stock-only site	
+GLEngine	GLEngine	_gleBindBufferObject	DIFFERENT	NOT-ESTABLISHED	other	c7314/e0c88 (fn gleLookupHashObject)	VALUE:r9	(ld (lin 19040 (((arg 0) 1))) 0 4)	(arg 6)
+GLEngine	GLEngine	_gleBuildVertexFuncNO	DIFFERENT	NOT-ESTABLISHED	other	20af4	(fn gleCalculateOptions)		head-only site
+GLEngine	GLEngine	_gleClearPipelineProgram	DIFFERENT	NOT-ESTABLISHED	other	305dc/36544 (fn free)	VALUE:r3	(ld (lin 4 (((arg 1) 1))) 0 4)	(ld (lin 1212 (((arg 1) 1))) 0 4)
+GLEngine	GLEngine	_gleCreateFuncCacheElem	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	206f8	(unk head@12dc24)		head-only site
+GLEngine	GLEngine	_gleDrawArraysOrElements_Exec	DIFFERENT	NOT-ESTABLISHED	other	a79c0/ba50c (fn gleDrawArraysOrElements_Core)	VALUE:r8	(op and 1 (op or (lin 0 (((ld (lin 800 (((arg 5) 1))) 0 4) 16384))) (op lshr (ld (lin 804 (((arg 5) 1))) 0 4) 0x12)))	(op lshr (op and 0x40000 (ld (lin 804 (((arg 5) 1))) 0 4)) 0x12)
+GLEngine	GLEngine	_gleDrawArraysOrElements_IMM_Exec	DIFFERENT	NOT-ESTABLISHED	other	4dc54/552bc (fn gleDrawArraysOrElements_Core)	VALUE:r8	(op and 1 (op or (lin 0 (((ld (lin 800 (((arg 5) 1))) 0 4) 16384))) (op lshr (ld (lin 804 (((arg 5) 1))) 0 4) 0x12)))	(op lshr (op and 0x40000 (ld (lin 804 (((arg 5) 1))) 0 4)) 0x12)
+GLEngine	GLEngine	_gleDrawArraysOrElements_VBO_Exec	DIFFERENT	NOT-ESTABLISHED	other	a8084/bb1bc (fn gleDrawArraysOrElements_Core)	VALUE:r8	(op and 1 (op or (lin 0 (((ld (lin 800 (((arg 5) 1))) 0 4) 16384))) (op lshr (ld (lin 804 (((arg 5) 1))) 0 4) 0x12)))	(op lshr (op and 0x40000 (ld (lin 804 (((arg 5) 1))) 0 4)) 0x12)
+GLEngine	GLEngine	_gleDrawPixelsFast	DIFFERENT	NOT-ESTABLISHED	other	cb0dc/e5954 (fn gleDrawPixelsRestoreState)	VALUE:r5	(res (fn gleDrawPixelsSaveState) 1063668 0)	(fldunk 4)
+GLEngine	GLEngine	_gleEvalMap1	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	df1b4/1005e4 (fn gleEvalDomain1Color)	EXTRA:r6	undef	(init r31)
+GLEngine	GLEngine	_gleExecuteClippedVertexArray	DIFFERENT	NOT-ESTABLISHED	other	daee8	(unk stock@dc070)	stock-only site	
+GLEngine	GLEngine	_gleFeedbackHitRecord	DIFFERENT	NOT-ESTABLISHED	other	52194	(fn gleFeedbackToken)	stock-only site	
+GLEngine	GLEngine	_gleFeedbackLineLoopFunc_body	DIFFERENT	NO-EVIDENCE	other	fb228	(fn gleFeedbackHitRecord)		head-only site
+GLEngine	GLEngine	_gleFeedbackLineStripFunc_body	DIFFERENT	NO-EVIDENCE	other	fac80	(fn gleFeedbackHitRecord)		head-only site
+GLEngine	GLEngine	_gleFeedbackLinesFunc_body	DIFFERENT	NO-EVIDENCE	other	f4914	(fn gleFeedbackHitRecord)		head-only site
+GLEngine	GLEngine	_gleFeedbackPointsFunc_body	DIFFERENT	NO-EVIDENCE	other	10b338	(fn gleFeedbackHitRecord)		head-only site
+GLEngine	GLEngine	_gleFlushPrimitiveTCLRDirtyFunc	DIFFERENT	NOT-ESTABLISHED	other	f3570	(unk stock@f3894)	stock-only site	
+GLEngine	GLEngine	_gleFreeShaderObject	DIFFERENT	NOT-ESTABLISHED	other	116808	(fn free)		head-only site
+GLEngine	GLEngine	_gleGenerateMipmapData	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	fa948/11b9f0 (fn glgProcessPixels)	EXTRA:r5	undef	(sp -656)
+GLEngine	GLEngine	_gleGetState	DIFFERENT	NOT-ESTABLISHED	other	144ac	(unk stock@15f48)	stock-only site	
+GLEngine	GLEngine	_gleImagingPackData	DIFFERENT-EXTRA	VERIFIED-DIFFERENTIAL	closed	d2980/edf24 (fn glgProcessPixels)	EXTRA:r5	undef	(sp -256)
+GLEngine	GLEngine	_gleImagingUnpackData	DIFFERENT-EXTRA	VERIFIED-DIFFERENTIAL	closed	d2848/eddc4 (fn glgProcessPixels)	EXTRA:r5	undef	(sp -256)
+GLEngine	GLEngine	_gleOptimizeDisplayList	DIFFERENT	NOT-ESTABLISHED	other	3b574/4a544 (fn gleAddListItem)	VALUE:r4	(fnaddr gleDrawArraysOrElementsOutOfLine_ListExec)	(gld 4)
+GLEngine	GLEngine	_glePPParse	DIFFERENT	NOT-ESTABLISHED	other	22e34/27764 (fn PPParserCreate)	EXTRA:r3	undef	(lin 0 (((op adde (op subfic (op xor (arg 2) 1) 0) (op xor (arg 2) 1)) 2)))
+GLEngine	GLEngine	_gleQuickOptimizeDisplayList	DIFFERENT	NOT-ESTABLISHED	other	c9348/e2894 (fn gleAddListItemWithFree)	VALUE:r4	(fnaddr gleSetupAndDrawArraysOrElementsOutOfLine_ListExec)	(gld 4)
+GLEngine	GLEngine	_gleSelectPixelExtractFunc	DIFFERENT	NOT-ESTABLISHED	other	2e2c8	(unk stock@2ef3c)	stock-only site	
+GLEngine	GLEngine	_gleSelectPixelInsertFunc	DIFFERENT	NOT-ESTABLISHED	other	e74c4	(unk stock@e7e50)	stock-only site	
+GLEngine	GLEngine	_gleSetRasterPos	DIFFERENT	NOT-ESTABLISHED	other	54d94/5ce7c indirect	FPCLASS:f1	(ld (lin 4294966824 (((ld (lin 18516 (((arg 0) 1))) 0 4) 1))) 0 4 fp)	(s (fres (indirect (ld (lin 20452 (((arg 0) 1))) 0 4)) 2309546))
+GLEngine	GLEngine	_gleStoreDataElementNO	DIFFERENT	NOT-ESTABLISHED	other	1e220	(unk stock@1ebe8)	stock-only site	
+GLEngine	GLEngine	_gleTextureImagePut_Slow	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	27840/2b8c4 (fn glgProcessPixels)	EXTRA:r6	undef	(sp -4636)
+GLEngine	GLEngine	_glepValidatePlugin	DIFFERENT	NOT-ESTABLISHED	other	1bd0/3954 indirect	VALUE:r3	(gld 4)	(ld (lin 4 (((gld 4) 1))) 0 4)
+GLEngine	GLEngine	_gliSetInteger	DIFFERENT	NOT-ESTABLISHED	other	20ae8/29fa8 (fn gleCheckTexImage3DArgs)	VALUE:r4	0x806f	(ld (lin 4 (((arg 2) 1))) 0 4)
+GLEngine	GLEngine	_setImageUnit	DIFFERENT	NOT-ESTABLISHED	other	88118	(fn updateShaderState)	stock-only site	
+VA	VA	ava_display_refresh	DIFFERENT	NOT-ESTABLISHED	other	7c1c	(fn ava_render_slot)		head-only site
+VA	VA	ava_display_subpicture	DIFFERENT	TRACE-EQUIVALENT	credited	5608/8b50 (fn ava_dcache_flush_range)	EXTRA:r6	undef	(sp -128)
+VA	VA	ava_emit_block_table_entries	DIFFERENT	NOT-ESTABLISHED	other	72cc/c5b4 (fn memcpy)	VALUE:r4	(lin 54724 (((ld (arg 1) 0 4) 24)))	(lin 107988 (((ld (arg 1) 0 4) 24)))
+VA	VA	ava_emit_deint_field_quad	DIFFERENT	TRACE-EQUIVALENT	credited	187d8	(unk head@12a2c)		head-only site
+VA	VA	ava_emit_picture_setup_packet	DIFFERENT	NOT-ESTABLISHED	other	7bf8/da60 (fn ava_emit_stage_programs)	VALUE:r4	(lin 0 (((ld (lin 86372 (((arg 0) 1))) 0 4) 1) ((op addze (op srawi (op srawi (lin 0 (((ld (lin 86376 (((arg 0) 1))) 0 4) 1) ((res (fn ava_emit_stage_programs) 181443063 0) 4294967295))) 2) 1)) 4)))	(lin 0 (((fldunk 4) 8) ((ld (lin 86372 (((arg 0) 1))) 0 4) 1)))
+VA	VA	ava_emit_textured_quad	DIFFERENT	TRACE-EQUIVALENT	credited	12850	(unk head@12a2c)		head-only site
+VA	VA	ava_end_picture	DIFFERENT	NOT-ESTABLISHED	other	82bc/e944 (fn ava_dcache_flush_range)	EXTRA:r8	undef	0x5c8
+VA	VA	ava_get_frame	DIFFERENT-EXTRA	TRACE-EQUIVALENT	credited	4200/5b4c (fn ava_dcache_flush_range_sync)	EXTRA:r6	undef	(ld (arg 2) 0 4)
+VA	VA	ava_render_brightness_contrast_pass	DIFFERENT	NOT-ESTABLISHED	other	a38c/13aac (fn ava_emit_shader_constants)	VALUE:r4	0xeafc	(gaddr 113420)
+VA	VA	ava_render_convert_frame	DIFFERENT	TRACE-EQUIVALENT	credited	a7b8/142ec (fn ava_emit_shader_constants)	VALUE:r4	0xeb7c	(gaddr 113548)
+VA	VA	ava_render_convert_frame_yuv2	DIFFERENT	TRACE-EQUIVALENT	credited	accc/14d30 (fn ava_emit_shader_constants)	VALUE:r4	0xec24	(gaddr 113716)
+VA	VA	ava_render_deinterlace_pass	DIFFERENT	TRACE-EQUIVALENT	credited	c974/19320 (fn ava_emit_shader_constants)	VALUE:r4	0xece4	(gaddr 113908)
+VA	VA	ava_render_hue_saturation_pass	DIFFERENT	NOT-ESTABLISHED	other	9fc0/13230 (fn ava_emit_shader_constants)	VALUE:r4	0xea9c	(gaddr 113324)
+VA	VA	ava_render_pass_47	DIFFERENT	TRACE-EQUIVALENT	credited	bdd8/17afc (fn ava_emit_shader_constants)	VALUE:r4	0xecb4	(gaddr 113860)
+VA	VA	ava_render_scale_pass	DIFFERENT	TRACE-EQUIVALENT	credited	b72c/16ca4 (fn ava_emit_shader_constants)	VALUE:r4	0xec84	(gaddr 113812)
+VA	VA	ava_render_slot	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	4904/6c04 (fn ava_render_scale_pass)	EXTRA:f2	undef	(ld frame -80 8)
+VA	VA	ava_render_source_rect_pass	DIFFERENT	TRACE-EQUIVALENT	credited	ba60/172dc (fn ava_emit_shader_constants)	VALUE:r4	0xeb7c	(gaddr 113548)
+VA	VA	ava_render_subpicture_pass	DIFFERENT	TRACE-EQUIVALENT	credited	ce7c/19f04 (fn ava_emit_shader_constants)	VALUE:r4	0xeef4	(gaddr 114436)
+VA	VA	ava_setup_decode	DIFFERENT	TRACE-EQUIVALENT	credited	4684/6730 (fn ava_build_block_grid)	VALUE:r4	(res (fn ava_build_stage_programs) 54416691 1)	(fldunk 4)
+VA	VA	ava_setup_subpicture	DIFFERENT	TRACE-EQUIVALENT	credited	51b0	(unk stock@51c8)	stock-only site	
+libGLProgrammability	libGLProgrammability	BindingTable__FindAttribBindingLocationByName	DIFFERENT	DEVIATION-TESTED	credited	41a80	(fn ZN7BindingD1Ev)		head-only site
+libGLProgrammability	libGLProgrammability	BindingTable__FindClientUniformBindingLocationByName	DIFFERENT	DEVIATION-TESTED	credited	42668	(fn ZNK7Binding11GetLocationEv)		head-only site
+libGLProgrammability	libGLProgrammability	GetChunkForSymbol	DIFFERENT	NO-EVIDENCE	other	62358	(fn PPStreamChunkCreateWithType)		head-only site
+libGLProgrammability	libGLProgrammability	OutputAggregate	DIFFERENT	NOT-ESTABLISHED	other	1c5ec	(fn Z14OutputTreeTextR9TInfoSinkP11TIntermNodei)		head-only site
+libGLProgrammability	libGLProgrammability	OutputConstantUnion	DIFFERENT	DEVIATION-TESTED	credited	1cbcc	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	libGLProgrammability	PaParseComment	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97bae248/3e154 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r9	undef	(phi 0)
+libGLProgrammability	libGLProgrammability	PaParseStrings	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97badedc/3dd90 (fn Z7yyparsePv)	EXTRA:r8	undef	(gld 4)
+libGLProgrammability	libGLProgrammability	PaReservedWord	DIFFERENT	NOT-ESTABLISHED	other	97bae0a4/3df78 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	VALUE:r9	(arg 6)	(gaddr 964804)
+libGLProgrammability	libGLProgrammability	ParseAggregate	DIFFERENT	DEVIATION-TESTED	credited	1e98c	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	libGLProgrammability	ParseBinary	DIFFERENT	NO-EVIDENCE	other	1e1b4	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	libGLProgrammability	ParseBinary__errorReportTail	DIFFERENT	NOT-ESTABLISHED	other	1e48c	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	libGLProgrammability	ParseBranch	DIFFERENT	NO-EVIDENCE	other	1f868	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	libGLProgrammability	ParseBranch__errorReportTail	DIFFERENT	NOT-ESTABLISHED	other	1f98c	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	libGLProgrammability	ParseLoop	DIFFERENT	NO-EVIDENCE	other	1f5e8	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	libGLProgrammability	ParseLoop__errorReportTail	DIFFERENT	NO-EVIDENCE	other	1f70c	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	libGLProgrammability	ParseOperand__GetLogicalSize	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	97bbbe04	(fn ZNK12ParseOperand11GetBaseSizeEv)	stock-only site	
+libGLProgrammability	libGLProgrammability	ParseOperand__GetString	DIFFERENT	NOT-ESTABLISHED	other	97bbc1a4/4e1a8 (fn glp_dtostr)	VALUE:r4	(res (fn strlen) 218717241 1)	(res (fn malloc) 18054201 0)
+libGLProgrammability	libGLProgrammability	ParseSelection	DIFFERENT	NO-EVIDENCE	other	1edb8	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	libGLProgrammability	ParseSelection__errorReportTail	DIFFERENT	NO-EVIDENCE	other	1eedc	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	libGLProgrammability	ParseSymbol	DIFFERENT	DEVIATION-TESTED	credited	1dd50	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	libGLProgrammability	ParseUnary	DIFFERENT	NOT-ESTABLISHED	other	1e65c	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	libGLProgrammability	ParseUnary__errorReportTail	DIFFERENT	NOT-ESTABLISHED	other	1e77c	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	libGLProgrammability	TAllocation__checkAllocList	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	97ba0454	(fn ZNK11TAllocation15checkGuardBlockEPhhPc)	stock-only site	
+libGLProgrammability	libGLProgrammability	TGenericLinker__AddAttribBinding	DIFFERENT	NOT-ESTABLISHED	other	45b70	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	libGLProgrammability	TGenericLinker__BuildSymbolTableList	DIFFERENT	NOT-ESTABLISHED	other	48c70	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	libGLProgrammability	TGenericLinker__CollectClientAttributeBindings	DIFFERENT	DEVIATION-TESTED	credited	45dac	(fn ZN12BindingTable24NextAttribRequestBindingEP7Binding)		head-only site
+libGLProgrammability	libGLProgrammability	TGenericLinker__CreateFromStreamWithSymbolTableUpdate	DIFFERENT	NOT-ESTABLISHED	other	44318	(fn PPStreamFree)		head-only site
+libGLProgrammability	libGLProgrammability	TGenericLinker__CreateFunctionTable	DIFFERENT	NOT-ESTABLISHED	other	4877c	(fn ZN13FunctionTable10setFirstOpEij)		head-only site
+libGLProgrammability	libGLProgrammability	TGenericLinker__FindChunkDelta	DIFFERENT	NOT-ESTABLISHED	other	430d4	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	libGLProgrammability	TGenericLinker__MergeCompilers	DIFFERENT	NOT-ESTABLISHED	other	432e4	(fn PPStreamCreate)		head-only site
+libGLProgrammability	libGLProgrammability	TGenericLinker__OptimizeFunctionIO	DIFFERENT	NOT-ESTABLISHED	other	4549c	(fn PPStreamRemoveOperation)		head-only site
+libGLProgrammability	libGLProgrammability	TGenericLinker__RemoveExtraVertexOutputs	DIFFERENT	NOT-ESTABLISHED	other	44c28	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	libGLProgrammability	TGenericLinker__RemoveUnreachableFunctions	DIFFERENT	NOT-ESTABLISHED	other	445f0	(fn PPStreamChunkListRemoveChunk)		head-only site
+libGLProgrammability	libGLProgrammability	TGenericLinker__getActiveAttrib	DIFFERENT	DEVIATION-TESTED	credited	97bb85e4	(fn ZN12BindingTable23GetAttribBindingByIndexEl)	stock-only site	
+libGLProgrammability	libGLProgrammability	TGenericLinker__getActiveUniform	DIFFERENT	DEVIATION-TESTED	credited	97bb8478	(fn ZN12BindingTable25FindUniformBindingByIndexEl)	stock-only site	
+libGLProgrammability	libGLProgrammability	TIntermAggregate__compileNode	DIFFERENT	DEVIATION-TESTED	credited	97bbffd4	(unk stock@97bc132c)	stock-only site	
+libGLProgrammability	libGLProgrammability	TIntermBinary__compileNode	DIFFERENT	DEVIATION-TESTED	credited	97bbf3bc/51ce0 (fn ZN17TPPStreamCompiler19getOperandAsDestVarEP12ParseOperand)	VALUE:r5	(out ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_S2_ 3 4)	(out ZN17TPPStreamCompiler21getOperandAsSourceVarEP12ParseOperand 3 4)
+libGLProgrammability	libGLProgrammability	TIntermBinary__promote	DIFFERENT	NO-EVIDENCE	other	97b90868	(unk stock@97b915bc)	stock-only site	
+libGLProgrammability	libGLProgrammability	TIntermConstantUnion__fold	DIFFERENT	NO-EVIDENCE	other	21c38	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	libGLProgrammability	TIntermLoop__compileNode	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97bc1f10/55560 (fn ZN17TPPStreamCompiler21getOperandAsSourceVarEP12ParseOperand)	EXTRA:r6	undef	(sp -440)
+libGLProgrammability	libGLProgrammability	TIntermSelection__compileNode	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97bc1500/5482c (fn ZN17TPPStreamCompiler21getOperandAsSourceVarEP12ParseOperand)	EXTRA:r6	undef	(ld (lin 140 (((arg 1) 1))) 0 4)
+libGLProgrammability	libGLProgrammability	TIntermUnary__compileNode	DIFFERENT	NOT-ESTABLISHED	other	52898	(fn ZN12ParseOperandD1Ev)		head-only site
+libGLProgrammability	libGLProgrammability	TIntermediate__addBinaryMath	DIFFERENT	DEVIATION-TESTED	credited	194d0	(fn ZN13TIntermediate13addConversionE9TOperatorRK5TTypeP12TIntermTyped)		head-only site
+libGLProgrammability	libGLProgrammability	TIntermediate__addComma	DIFFERENT	NOT-ESTABLISHED	other	97b8fbc4/171a8 indirect	VALUE:r3	(res (indirect (ld (lin 28 (((ld (res (fn ZN13TIntermediate13growAggregateEP11TIntermNodeS1_i) 49274027 0) 0 4) 1))) 0 4)) 214820238 0)	(res (indirect (ld (lin 28 (((ld (res (fn ZN13TIntermediate13growAggregateEP11TIntermNodeS1_i) 235604583 0) 0 4) 1))) 0 4)) 245930493 0)
+libGLProgrammability	libGLProgrammability	TIntermediate__addConversion	DIFFERENT	DEVIATION-TESTED	credited	18054	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	libGLProgrammability	TIntermediate__addUnaryMath	DIFFERENT	DEVIATION-TESTED	credited	18754	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	libGLProgrammability	TIntermediate__makeAggregate	DIFFERENT	NOT-ESTABLISHED	other	97b8f8ac/16e8c indirect	VALUE:r3	(fldunk 4)	(arg 1)
+libGLProgrammability	libGLProgrammability	TIntermediate__promoteConstantUnion	DIFFERENT	DEVIATION-TESTED	credited	25810	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	libGLProgrammability	TPPStreamCompiler__FinishScalerSelect	DIFFERENT	NOT-ESTABLISHED	other	97bc7bd0/5b104 (fn ZN17TPPStreamCompiler21getOperandAsSourceVarEP12ParseOperand)	EXTRA:r6	undef	(sp -136)
+libGLProgrammability	libGLProgrammability	TPPStreamCompiler__assignOperands	DIFFERENT	NO-EVIDENCE	other	97bc6044/5a698 (fn ZN17TPPStreamCompiler21getOperandAsSourceVarEP12ParseOperand)	EXTRA:r7	undef	(sp -260)
+libGLProgrammability	libGLProgrammability	TPPStreamCompiler__construct	DIFFERENT	DEVIATION-TESTED	credited	5e070	(fn TPPStreamCompiler__constructMatrixResize)		head-only site
+libGLProgrammability	libGLProgrammability	TPPStreamCompiler__constructDiagonal	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97bc68d8/5d1f0 (fn ZN17TPPStreamCompiler21getOperandAsSourceVarEP12ParseOperand)	EXTRA:r6	undef	(phi (arg 3))
+libGLProgrammability	libGLProgrammability	TPPStreamCompiler__constructElement	DIFFERENT-EXTRA	DEVIATION-TESTED	credited	97bc6fbc/5cb94 (fn ZN17TPPStreamCompiler21getOperandAsSourceVarEP12ParseOperand)	EXTRA:r6	undef	(phi (arg 3))
+libGLProgrammability	libGLProgrammability	TPPStreamCompiler__constructFromOperand	DIFFERENT	NOT-ESTABLISHED	other	5df00	(fn ZN17TPPStreamCompiler16constructElementEPP12ParseOperandS2_i)		head-only site
+libGLProgrammability	libGLProgrammability	TPPStreamCompiler__constructReplicate	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97bc6530/5d6a0 (fn ZN17TPPStreamCompiler21getOperandAsSourceVarEP12ParseOperand)	EXTRA:r7	undef	(arg 1)
+libGLProgrammability	libGLProgrammability	TPPStreamCompiler__getArrayOffset	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97bc643c/58a40 (fn ZN17TPPStreamCompiler7warningEbPKcS1_z)	EXTRA:r7	undef	(sel frozenset({('c', 0), ('res', ('fn', 'Znwm'), 23832057, 0)}))
+libGLProgrammability	libGLProgrammability	TPPStreamCompiler__getNewConstantSourceVar	DIFFERENT	NOT-ESTABLISHED	other	97bc8458/58c20 (fn ZN22ConstantAllocationList11addConstantEiPbt)	VALUE:r4	0	(op and 0xffff (ld (lin 36 (((ld (lin 104 (((arg 1) 1))) 0 4) 1))) 0 4))
+libGLProgrammability	libGLProgrammability	TPPStreamCompiler__getOperandAsSourceVar	DIFFERENT-EXTRA	DEVIATION-TESTED	credited	97bc8c4c/59450 (fn ZN17TPPStreamCompiler5errorEbPKcS1_z)	EXTRA:r9	undef	4
+libGLProgrammability	libGLProgrammability	TPPStreamCompiler__newNodeFromOperand	DIFFERENT	NOT-ESTABLISHED	other	97bc4194/57f7c indirect	VALUE:r9	(ld (lin 8 (((ld (lin 12 (((ld (arg 1) 0 4) 1))) 0 4) 1))) 0 4)	(op or (op and 0x7f800 (ld (lin 36 (((ld (lin 12 (((ld (arg 1) 0 4) 1))) 0 4) 1))) 0 4)) (op or (op and 0x400 (ld (lin 36 (((ld (lin 12 (((ld (arg 1) 0 4) 1))) 0 4) 1))) 0 4)) (op and 0x200 (ld (lin 36 (((ld (lin 12 (((ld (arg 1) 0 4) 1))) 0 4) 1))) 0 4))))
+libGLProgrammability	libGLProgrammability	TParseContext__addConstMatrixNode	DIFFERENT-EXTRA	DEVIATION-TESTED	credited	97b9f6d0/281c4 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r9	undef	(arg 2)
+libGLProgrammability	libGLProgrammability	TParseContext__addConstStruct	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97b9fcb4/27ed4 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r9	undef	(ld (arg 2) 0 4)
+libGLProgrammability	libGLProgrammability	TParseContext__addConstVectorNode	DIFFERENT	DEVIATION-TESTED	credited	285b8	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	libGLProgrammability	TParseContext__addConstructor	DIFFERENT	DEVIATION-TESTED	credited	97b9ed58/27204 (fn ZN13TIntermediate15removeChildNodeER7TVectorIP11TIntermNodeER5TTypeRiRN9__gnu_cxx17__normal_iteratorIPS2_St6vectorIS2_14pool_allocatorIS2_EEEEP16TIntermAggregate)	VALUE:r4	(res (indirect (ld (lin 100 (((ld (res (indirect (ld (lin 28 (((ld (arg 1) 0 4) 1))) 0 4)) 174116863 0) 0 4) 1))) 0 4)) 249192940 0)	(res (indirect (ld (lin 100 (((ld (res (indirect (ld (lin 28 (((ld (arg 1) 0 4) 1))) 0 4)) 47279037 0) 0 4) 1))) 0 4)) 141210959 0)
+libGLProgrammability	libGLProgrammability	TParseContext__arrayErrorCheck	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97b9c350/2b9b0 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r8	undef	(arg 3)
+libGLProgrammability	libGLProgrammability	TParseContext__arraySetMaxSize	DIFFERENT	DEVIATION-TESTED	credited	2aba4	(fn Z22GetGlobalPoolAllocatorv)		head-only site
+libGLProgrammability	libGLProgrammability	TParseContext__constErrorCheck	DIFFERENT-EXTRA	VERIFIED-DIFFERENTIAL	closed	97b9af38/20964 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r8	undef	(arg 1)
+libGLProgrammability	libGLProgrammability	TParseContext__constructBuiltIn	DIFFERENT	NOT-ESTABLISHED	other	26d08	(fn ZN13TIntermediate12addUnaryMathE9TOperatorP11TIntermNodeiR12TSymbolTable)		head-only site
+libGLProgrammability	libGLProgrammability	TParseContext__error	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	1fb20	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	libGLProgrammability	TParseContext__error__tail	DIFFERENT	NOT-ESTABLISHED	other	2015c	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	libGLProgrammability	TParseContext__executeInitializer	DIFFERENT	DEVIATION-TESTED	credited	294a0	(fn ZN13TIntermediate13addConversionE9TOperatorRK5TTypeP12TIntermTyped)		head-only site
+libGLProgrammability	libGLProgrammability	TParseContext__extensionErrorCheck	DIFFERENT	DEVIATION-TESTED	credited	265d0	(fn Z22GetGlobalPoolAllocatorv)		head-only site
+libGLProgrammability	libGLProgrammability	TParseContext__findFunction	DIFFERENT	DEVIATION-TESTED	credited	2a368	(fn TParseContext__findFunctionImplicit)		head-only site
+libGLProgrammability	libGLProgrammability	TParseContext__insertBuiltInArrayAtGlobalLevel	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97b9c164/2bb68 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r8	undef	(sel frozenset({('ld', ('lin', 24, ((('sel', frozenset({('ld', ('lin', 24, ((('out', 'ZNKSt8_Rb_treeISbIcSt11char_traitsIcE14pool_allocatorIcEESt4pairIKS4_P7TSymbolESt10_Select1stIS9_ESt4lessIS4_ES2_IS9_EE4findERS6_', 0, 0), 1),)), 0, 4), ('c', 0)})), 1),)), 0, 4), ('ld', ('lin', 24, ((('sel', frozenset({('phi', ('ld', ('lin', 24, ((('out', 'ZNKSt8_Rb_treeISbIcSt11char_traitsIcE14pool_allocatorIcEESt4pairIKS4_P7TSymbolESt10_Select1stIS9_ESt4lessIS4_ES2_IS9_EE4findERS6_', 0, 0), 1),)), 0, 4)), ('c', 0)})), 1),)), 0, 4), ('init', 'r17'), ('c', 0)}))
+libGLProgrammability	libGLProgrammability	TParseContext__integerErrorCheck	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97b9afe4/20a40 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r8	undef	(arg 1)
+libGLProgrammability	libGLProgrammability	TParseContext__lValueErrorCheck	DIFFERENT	NOT-ESTABLISHED	other	97b9ab78	(fn ZN13TParseContext16lValueErrorCheckEiPcP12TIntermTyped)	stock-only site	
+libGLProgrammability	libGLProgrammability	TParseContext__nonInitErrorCheck	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97b9d338/2a830 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r8	undef	(ld (arg 3) 0 4)
+libGLProgrammability	libGLProgrammability	TParseContext__paramErrorCheck	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97b9d46c/261d4 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r8	undef	(arg 3)
+libGLProgrammability	libGLProgrammability	TParseContext__parameterSamplerErrorCheck	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97b9bdc4/26088 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r8	undef	(arg 3)
+libGLProgrammability	libGLProgrammability	TParseContext__reservedErrorCheck	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97b9b1b0/20c2c (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r8	undef	0xffffffff
+libGLProgrammability	libGLProgrammability	TParseContext__samplerErrorCheck	DIFFERENT-EXTRA	VERIFIED-DIFFERENTIAL	closed	97b9bc68/25ec8 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r8	undef	(arg 2)
+libGLProgrammability	libGLProgrammability	TParseContext__structQualifierErrorCheck	DIFFERENT-EXTRA	VERIFIED-DIFFERENTIAL	closed	97b9bce4/25f78 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r10	undef	(arg 0)
+libGLProgrammability	libGLProgrammability	_AddToAvailableCopyTable	DIFFERENT	NOT-ESTABLISHED	other	97c06b54/a861c (fn GetStreamArray)	VALUE:r3	(op lshr (op and 0xe0000 (ld (lin 8 (((arg 0) 1))) 0 4)) 0x11)	(op lshr (op and 0x3800000 (ld (lin 16 (((arg 0) 1))) 0 4)) 0x17)
+libGLProgrammability	libGLProgrammability	_CPPWarningToInfoLog	DIFFERENT	NO-EVIDENCE	other	3e25c	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	libGLProgrammability	_CPPif	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97b8712c/106f8 (fn CPPelse)	EXTRA:r5	undef	(sp -136)
+libGLProgrammability	libGLProgrammability	_CPPifdef	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97b87280/10bfc (fn CPPelse)	EXTRA:r5	undef	(res (indirect (ld (lin 4 (((ld (lin 32 (((gld 4) 1))) 0 4) 1))) 0 4)) 175993552 0)
+libGLProgrammability	libGLProgrammability	_CPPundef	DIFFERENT	NOT-ESTABLISHED	other	97b86894	(fn CPPErrorToInfoLog)	stock-only site	
+libGLProgrammability	libGLProgrammability	_CheckRemoveAvailableCopyTable	DIFFERENT	NOT-ESTABLISHED	other	97c06f7c/a8aa0 (fn GetStreamArray)	VALUE:r3	(op lshr (op and (arg 0) 0xe0000) 0x11)	(op lshr (op and (arg 0) (gaddr 917504)) 0x11)
+libGLProgrammability	libGLProgrammability	_ClearDestedOpRegisters	DIFFERENT	NOT-ESTABLISHED	other	97c0c794/ae050 (fn GetRegisterIndicies)	VALUE:r6	(op lshr (op and 0xe0000 (ld (lin 20 (((arg 2) 1))) 0 4)) 0x11)	(op lshr (op and (gaddr 917504) (ld (lin 20 (((arg 2) 1))) 0 4)) 0x11)
+libGLProgrammability	libGLProgrammability	_DumpTokenStream	DIFFERENT	NOT-ESTABLISHED	other	142c8	(fn ReadToken)		head-only site
+libGLProgrammability	libGLProgrammability	_FlattenIfs	DIFFERENT	NOT-ESTABLISHED	other	adc20	(fn FlattenIf)		head-only site
+libGLProgrammability	libGLProgrammability	_InitCPP	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	f090	(fn strncpy)		head-only site
+libGLProgrammability	libGLProgrammability	_InitCPPStruct	DIFFERENT	NOT-ESTABLISHED	other	97b88460/1129c (fn malloc)	VALUE:r3	0x158	0x160
+libGLProgrammability	libGLProgrammability	_InterpreterEmulateOp	DIFFERENT	NOT-ESTABLISHED	other	97bcffc4	(fn InterpreterLoadSource)	stock-only site	
+libGLProgrammability	libGLProgrammability	_InterpreterRasterOpMachine_LogicOp	DIFFERENT	NOT-ESTABLISHED	other	97bd73fc	(unk stock@97bd786c)	stock-only site	
+libGLProgrammability	libGLProgrammability	_InterpreterTextureSamplerSampleTexel1DFromLevel	DIFFERENT	NOT-ESTABLISHED	other	97bd4430/71e14 (fn floor)	FPCLASS:f1	(op fadd (fc 0x0.0p+0) (fc 0x1.0000000000000p-1))	(s (op fadd (fc 0x0.0p+0) (fc 0x1.0000000000000p-1)))
+libGLProgrammability	libGLProgrammability	_InterpreterTextureSamplerSampleTexel2DFromLevel	DIFFERENT	NOT-ESTABLISHED	other	97bd480c/6fb84 (fn floor)	FPCLASS:f1	(op fadd (fc 0x0.0p+0) (fc 0x1.0000000000000p-1))	(s (op fadd (fc 0x0.0p+0) (fc 0x1.0000000000000p-1)))
+libGLProgrammability	libGLProgrammability	_InterpreterTextureSamplerSampleTexelRECTFromLevel	DIFFERENT	NOT-ESTABLISHED	other	97bd52fc/70dfc (fn floor)	FPCLASS:f1	(op fadd (fc 0x1.0000000000000p-1) (ld (lin 4 (((arg 3) 1))) 0 4 fp))	(s (op fadd (fc 0x1.0000000000000p-1) (ld (lin 4 (((arg 3) 1))) 0 4 fp)))
+libGLProgrammability	libGLProgrammability	_InterpreterWriteDestination	DIFFERENT	NOT-ESTABLISHED	other	97bcd8b8/632d4 (fn isnanf)	FPCLASS:f1	(ld (lin 12 (((fldunk 4) 1))) 0 4 fp)	(fres (fn InterpreterTestCR) 168643721)
+libGLProgrammability	libGLProgrammability	_PPCRuntimeCompilerCompileAV	DIFFERENT	NOT-ESTABLISHED	other	97bddea8	(unk stock@97be18e4)	stock-only site	
+libGLProgrammability	libGLProgrammability	_PPCRuntimeCompilerCompileNO	DIFFERENT	NOT-ESTABLISHED	other	97bdc370/754f8 (fn PPCRuntimeCompilerWritePrologNO)	EXTRA:r9	undef	(lin 3656 (((arg 0) 1)))
+libGLProgrammability	libGLProgrammability	_PPCRuntimeCompilerDirtyRegistersWithData	DIFFERENT	NOT-ESTABLISHED	other	97bd9a5c/6eb24 (fn PPCRuntimeCompilerRegisterContainsData)	VALUE:r5	(fldunk 4)	(arg 1)
+libGLProgrammability	libGLProgrammability	_PPCRuntimeCompilerFree	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	97bd7f40	(fn PPCTextureSamplerFree)	stock-only site	
+libGLProgrammability	libGLProgrammability	_PPCRuntimeCompilerWriteDestinationAV	DIFFERENT	NOT-ESTABLISHED	other	97bdb14c/73764 (fn PPCRuntimeCompilerDirtyRegistersWithData)	VALUE:r6	(out PPCRuntimeCompilerSwizzleRegisterAV 2 0)	(out PPEmulatorVariableSwizzleFromMask 2 0)
+libGLProgrammability	libGLProgrammability	_PPCRuntimeCompilerWritePrologAV	DIFFERENT	NOT-ESTABLISHED	other	97bdbe38/744b8 (fn glpRTCAddAChunk)	VALUE:r4	(lin 4 (((ld (lin 3632 (((arg 0) 1))) 0 4) 1)))	(ld (lin 3632 (((arg 0) 1))) 0 4)
+libGLProgrammability	libGLProgrammability	_PPCTextureSamplerSampleTexel1DFromLevelRTCAV	DIFFERENT	NOT-ESTABLISHED	other	97be2fc8/77398 (fn PPCTextureSamplerWrapCoordinates1DRTCAV)	VALUE:r4	(lin 16 (((res (fn PPCTextureSamplerWrapCoordinates1DRTCAV) 204157762 0) 1)))	(lin 16 (((res (fn PPCTextureSamplerWrapCoordinates1DRTCAV) 204157762 0) 1) ((res (fn glpRTCAddAChunk_97be1c2c) 214570902 0) 4)))
+libGLProgrammability	libGLProgrammability	_PPCTextureSamplerSampleTexel1DRTCAV	DIFFERENT	NOT-ESTABLISHED	other	97be2620	(fn PPCTextureSamplerSampleTexel1DFromLevelRTCAV)	stock-only site	
+libGLProgrammability	libGLProgrammability	_PPCTextureSamplerSampleTexel2DFromLevelRTCAV	DIFFERENT	NOT-ESTABLISHED	other	97be33c8/77b48 (fn PPCTextureSamplerWrapCoordinates2DRTCAV)	VALUE:r4	(lin 24 (((res (fn PPCTextureSamplerWrapCoordinates2DRTCAV) 204157762 0) 1)))	(lin 24 (((res (fn PPCTextureSamplerWrapCoordinates2DRTCAV) 204157762 0) 1) ((res (fn glpRTCAddAChunk_97be1c2c) 45031784 0) 4)))
+libGLProgrammability	libGLProgrammability	_PPCTextureSamplerSampleTexel2DRTCAV	DIFFERENT	NOT-ESTABLISHED	other	97be292c	(fn PPCTextureSamplerSampleTexel2DFromLevelRTCAV)	stock-only site	
+libGLProgrammability	libGLProgrammability	_PPCTextureSamplerSampleTexel2DRTCNO	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97be1e74/7545c (fn glpRTCAddAChunk)	EXTRA:r5	undef	(lin 20 (((arg 0) 1)))
+libGLProgrammability	libGLProgrammability	_PPCTextureSamplerSampleTexel3DFromLevelRTCAV	DIFFERENT	NOT-ESTABLISHED	other	97be38ac/783d0 (fn PPCTextureSamplerWrapCoordinates3DRTCAV)	VALUE:r4	(lin 32 (((res (fn PPCTextureSamplerWrapCoordinates3DRTCAV) 204157762 0) 1)))	(lin 32 (((res (fn PPCTextureSamplerWrapCoordinates3DRTCAV) 204157762 0) 1) ((res (fn glpRTCAddAChunk_97be1c2c) 11505029 0) 4)))
+libGLProgrammability	libGLProgrammability	_PPCTextureSamplerSampleTexel3DRTCAV	DIFFERENT	NOT-ESTABLISHED	other	97be2c38	(fn PPCTextureSamplerSampleTexel3DFromLevelRTCAV)	stock-only site	
+libGLProgrammability	libGLProgrammability	_PPCTextureSamplerSampleTexelRECTFromLevelRTCAV	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97be3ee8/78b48 (fn glpRTCAddAChunk)	EXTRA:r5	undef	(sel frozenset({('c', 0), ('c', 33069), ('c', 10496)}))
+libGLProgrammability	libGLProgrammability	_PPCTextureSamplerSampleTexelRECTRTCNO	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97be2064/751d0 (fn glpRTCAddAChunk)	EXTRA:r6	undef	(lin 20 (((arg 0) 1)))
+libGLProgrammability	libGLProgrammability	_PPParserGetPart	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	4968	(fn PPParserMacroGetReplaceString)		head-only site
+libGLProgrammability	libGLProgrammability	_PPParserParseParamBinding	DIFFERENT	NOT-ESTABLISHED	other	97b80168	(fn PPParserReturnPart)	stock-only site	
+libGLProgrammability	libGLProgrammability	_PPStreamGetStream	DIFFERENT	NOT-ESTABLISHED	other	97b82c24/a7f0 (fn PPStreamChunkListGetStream)	VALUE:r4	(lin 128 (((arg 1) 1) ((op and 1 (lin 14 (((out PPStreamChunkListGetStream 2 0) 9)))) 4294967288) ((out PPStreamChunkListGetStream 2 0) 72)))	(lin 16 (((arg 1) 1) ((op and 0xfffffffe (lin 14 (((out PPStreamChunkListGetStream 2 0) 9)))) 8)))
+libGLProgrammability	libGLProgrammability	_ReadToken	DIFFERENT	NOT-ESTABLISHED	other	97b8a944	(fn LookUpAddString)	stock-only site	
+libGLProgrammability	libGLProgrammability	_RegistersCleanup	DIFFERENT	NOT-ESTABLISHED	other	abf94	(fn PPStreamChunkListRemoveChunk)		head-only site
+libGLProgrammability	libGLProgrammability	_ResetTString	DIFFERENT	NOT-ESTABLISHED	other	97baeb20/3eb38 (fn ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE15_M_replace_safeIPKcEERS3_N9__gnu_cxx17__normal_iteratorIPcS3_EESB_T_SC_)	VALUE:r7	(lin 2546089324 (((res (fn strlen) 5518478 0) 1)))	(lin 890076 (((res (fn strlen) 5518478 0) 1)))
+libGLProgrammability	libGLProgrammability	_ShCompile	DIFFERENT	DEVIATION-TESTED	credited	2d308	(fn FinalizePreprocessor)		head-only site
+libGLProgrammability	libGLProgrammability	_ShGetNumActiveAttributes	DIFFERENT	DEVIATION-TESTED	credited	97ba1f24	(fn ZN12BindingTable29GetNumActiveAttributeBindingsEv)	stock-only site	
+libGLProgrammability	libGLProgrammability	_ShGetNumActiveUniforms	DIFFERENT	DEVIATION-TESTED	credited	97ba1f8c	(fn ZN12BindingTable27GetNumActiveUniformBindingsEv)	stock-only site	
+libGLProgrammability	libGLProgrammability	_ShLink	DIFFERENT	NOT-ESTABLISHED	other	2d634	(fn ShGetLinkerPPStream)		head-only site
+libGLProgrammability	libGLProgrammability	_UnrollConstantLoopsSimple	DIFFERENT	NOT-ESTABLISHED	other	b55fc	(fn AddConstantParam)		head-only site
+libGLProgrammability	libGLProgrammability	__Unwind_Find_FDE	DIFFERENT-EXTRA	NO-EVIDENCE	other	97c1d680/c1b44 (fn examine_objects)	EXTRA:r5	undef	(sel frozenset({('op', 'adde', ('op', 'subfic', ('res', ('fn', 'calloc'), 88548532, 0), ('c', 0)), ('res', ('fn', 'calloc'), 88548532, 0)), ('c', 0)}))
+libGLProgrammability	libGLProgrammability	__Unwind_RaiseException	DIFFERENT	NO-EVIDENCE	other	97c1bc48/c23ac (fn Unwind_RaiseException_Phase2)	VALUE:r3	(res (fn save_world) 29291940 0)	(arg 0)
+libGLProgrammability	libGLProgrammability	__Z28read_encoded_value_with_basehjPKhPj	DIFFERENT	NOT-ESTABLISHED	other	97c195c0	(unk stock@97c196cc)	stock-only site	
+libGLProgrammability	libGLProgrammability	__ZN11ParseSymbolC1ERKS_	DIFFERENT	NO-EVIDENCE	other	4c308	(fn ZN11ParseSymbol14AddDirectIndexEj)		head-only site
+libGLProgrammability	libGLProgrammability	__ZN11ParseSymbolC2ERKS_	DIFFERENT	NO-EVIDENCE	other	4c448	(fn ZN11ParseSymbol14AddDirectIndexEj)		head-only site
+libGLProgrammability	libGLProgrammability	__ZN12BindingTableC2Ej	DIFFERENT	NO-EVIDENCE	other	97bb05e0	(fn ZN12BindingTableC4Ej)	stock-only site	
+libGLProgrammability	libGLProgrammability	__ZN13TIntermediate15removeChildNodeER7TVectorIP11TIntermNodeER5TTypeRiRN9__gnu_cxx17__normal_iteratorIPS2_St6vectorIS2_14pool_allocatorIS2_EEEEP16TIntermAggregate	DIFFERENT	DEVIATION-TESTED	credited	97b96638/1b948 indirect	VALUE:r4	(res (indirect (ld (lin 24 (((ld (ld (ld (lin 4 (((res (indirect (ld (lin 100 (((ld (arg 5) 0 4) 1))) 0 4)) 204828892 0) 1))) 0 4) 0 4) 0 4) 1))) 0 4)) 147422274 0)	(arg 5)
+libGLProgrammability	libGLProgrammability	__ZN13TParseContext14boolErrorCheckEiPK12TIntermTyped	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97b9bb2c/25c68 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r9	undef	(arg 2)
+libGLProgrammability	libGLProgrammability	__ZN14TGenericLinkerC1Ei	DIFFERENT	NO-EVIDENCE	other	49248	(fn ZN12BindingTableC1Ej)		head-only site
+libGLProgrammability	libGLProgrammability	__ZN14TGenericLinkerC2Ei	DIFFERENT	NO-EVIDENCE	other	49128	(fn ZN12BindingTableC1Ej)		head-only site
+libGLProgrammability	libGLProgrammability	__ZN14TPoolAllocatorC1Ebii	DIFFERENT	NO-EVIDENCE	other	97b9ffb8	(fn ZN14TPoolAllocatorC4Ebii)	stock-only site	
+libGLProgrammability	libGLProgrammability	__ZN14TPoolAllocatorC2Ebii	DIFFERENT	NO-EVIDENCE	other	97b9ffb4	(fn ZN14TPoolAllocatorC4Ebii)	stock-only site	
+libGLProgrammability	libGLProgrammability	__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_i	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	97bc82cc/5aea8 (fn ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandi)	VALUE:r4	(sp -32)	(lin 64 (((op and 0xfffffff0 (lin 34 (((arg 3) 4)))) 4294967295) ((sp -184) 1)))
+libGLProgrammability	libGLProgrammability	__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandi	DIFFERENT	NOT-ESTABLISHED	other	97bc7eb0/5ab6c (fn ZN17TPPStreamCompiler21getOperandAsSourceVarEP12ParseOperand)	EXTRA:r6	undef	(sp -164)
+libGLProgrammability	libGLProgrammability	__ZN17TPPStreamCompilerC1E11EShLanguagei	DIFFERENT	NO-EVIDENCE	other	5e594	(fn Z8newQueueP1Q)		head-only site
+libGLProgrammability	libGLProgrammability	__ZN17TPPStreamCompilerC2E11EShLanguagei	DIFFERENT	NO-EVIDENCE	other	5e464	(fn Z8newQueueP1Q)		head-only site
+libGLProgrammability	libGLProgrammability	__ZN9TFunctionC1ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	DIFFERENT	NO-EVIDENCE	other	2f778	(fn ZN14TPoolAllocator8allocateEm)		head-only site
+libGLProgrammability	libGLProgrammability	__ZN9TFunctionC2ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	DIFFERENT	NO-EVIDENCE	other	2f558	(fn ZN14TPoolAllocator8allocateEm)		head-only site
+libGLProgrammability	libGLProgrammability	__ZN9TVariableC1ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	DIFFERENT	DEVIATION-TESTED	credited	2f19c	(fn ZN14TPoolAllocator8allocateEm)		head-only site
+libGLProgrammability	libGLProgrammability	__ZN9TVariableC2ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	DIFFERENT	DEVIATION-TESTED	credited	2f00c	(fn ZN14TPoolAllocator8allocateEm)		head-only site
+libGLProgrammability	libGLProgrammability	__ZNK10__cxxabiv117__class_type_info10__do_catchEPKSt9type_infoPPvj	DIFFERENT	NOT-ESTABLISHED	other	bb9fc	indirect		head-only site
+libGLProgrammability	libGLProgrammability	__ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag	DIFFERENT	COVERED-SHORT-EXTENT	other	2334	(fn ZNSsD4Ev)		head-only site
+libGLProgrammability	libGLProgrammability	__ZNSs4_Rep10_M_destroyERKSaIcE	DIFFERENT	COVERED-SHORT-EXTENT	other	97c16610	(unk stock@97c16660)	stock-only site	
+libGLProgrammability	libGLProgrammability	__ZNSs4_Rep9_S_createEmRKSaIcE	DIFFERENT	NOT-ESTABLISHED	other	1e10	(fn pthread_mutex_unlock)		head-only site
+libGLProgrammability	libGLProgrammability	__ZNSs6assignERKSs	DIFFERENT	NO-EVIDENCE	other	1c90	(fn ZNSs4_Rep10_M_destroyERKSaIcE)		head-only site
+libGLProgrammability	libGLProgrammability	__ZNSs7reserveEm	DIFFERENT	NOT-ESTABLISHED	other	97c146b0	(unk stock@97c146b8)	stock-only site	
+libGLProgrammability	libGLProgrammability	__ZNSs9_M_mutateEmmm	DIFFERENT	NO-EVIDENCE	other	19c0	(fn memmove)		head-only site
+libGLProgrammability	libGLProgrammability	__ZNSsC1ERKSs	DIFFERENT	NO-EVIDENCE	other	b6c80	(fn ZNSs12_Alloc_hiderC4EPcRKSaIcE)		head-only site
+libGLProgrammability	libGLProgrammability	__ZNSt11logic_errorC4ERKSs	DIFFERENT	COVERED-SHORT-EXTENT	other	97c17ba0	(unk stock@97c17bb8)	stock-only site	
+libGLProgrammability	libGLProgrammability	__ZNSt13runtime_errorC4ERKSs	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	97c17e08	(unk stock@97c17e20)	stock-only site	
+libGLProgrammability	libGLProgrammability	__ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0_T1_EPKS4_RKS7_	DIFFERENT	NOT-ESTABLISHED	other	97c32c1c	(fn ZSt20__throw_out_of_rangePKc)	stock-only site	
+libGLProgrammability	libGLProgrammability	__ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_EPKS3_RKS6_	DIFFERENT	COVERED-SHORT-EXTENT	other	97c16790	(unk stock@97c167ac)	stock-only site	
+libGLProgrammability	libGLProgrammability	__ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ERKS6_S8_	DIFFERENT	COVERED-SHORT-EXTENT	other	97c16870	(unk stock@97c1688c)	stock-only site	
+libGLProgrammability	libGLProgrammability	__ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ES3_RKS6_	DIFFERENT	COVERED-SHORT-EXTENT	other	97c16814	(unk stock@97c16830)	stock-only site	
+libGLProgrammability	libGLProgrammability	___cxa_call_unexpected_97c19d00	DIFFERENT	NO-EVIDENCE	other	97c19d98/297c (fn Z20check_exception_specP16lsda_header_infoPKSt9type_infoPvi)	VALUE:r4	0xa7b7e020	(gld 4)
+libGLProgrammability	libGLProgrammability	__cxxabiv1____terminate	DIFFERENT	NO-EVIDENCE	other	29f0	(fn abort)		head-only site
+libGLProgrammability	libGLProgrammability	_byte_scan	DIFFERENT	NOT-ESTABLISHED	other	97b88f68	indirect	stock-only site	
+libGLProgrammability	libGLProgrammability	_execute_cfa_program	DIFFERENT	NOT-ESTABLISHED	other	97c1af9c	(unk stock@97c1b3b4)	stock-only site	
+libGLProgrammability	libGLProgrammability	_extract_cie_info	DIFFERENT	NOT-ESTABLISHED	other	97c1a698/be2f4 (fn read_sleb128)	VALUE:r3	(res (fn read_uleb128) 261853401 0)	(res (fn read_uleb128_97c1c41c) 261853401 0)
+libGLProgrammability	libGLProgrammability	_glpDisassemble2Op	DIFFERENT	NOT-ESTABLISHED	other	97bf3b50	(unk stock@97c01780)	stock-only site	
+libGLProgrammability	libGLProgrammability	_readCPPline	DIFFERENT	NOT-ESTABLISHED	other	97b87aac/110f0 (fn CPPelse)	EXTRA:r5	undef	(gld 4)
+libGLProgrammability	libGLProgrammability	_read_encoded_value_with_base_97c1a468	DIFFERENT	NOT-ESTABLISHED	other	97c1a4a8	(unk stock@97c1a5b4)	stock-only site	
+libGLProgrammability	libGLProgrammability	_read_encoded_value_with_base_97c1c498	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	97c1c4d8	(unk stock@97c1c5e4)	stock-only site	
+libGLProgrammability	libGLProgrammability	_updateExtensionBehavior	DIFFERENT	NO-EVIDENCE	other	3f300	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	libGLProgrammability	_uw_frame_state_for	DIFFERENT	NOT-ESTABLISHED	other	97c1b4a8/c1c68 (fn read_uleb128)	VALUE:r3	(lin 8 (((res (fn Unwind_Find_FDE) 246154248 0) 1) ((res (fn size_of_encoded_value) 214125666 0) 2)))	(lin 8 (((res (fn Unwind_Find_FDE) 246154248 0) 1) ((res (fn size_of_encoded_value_97c1c3a4) 214125666 0) 2)))
+libGLProgrammability	libGLProgrammability	_uw_update_context_1	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	97c1b6a4/bf374 (fn execute_stack_op)	VALUE:r3	(res (fn read_uleb128) 29123789 0)	(res (fn read_uleb128_97c1c41c) 74917731 0)
+libGLProgrammability	libGLProgrammability	_yylex_CPP	DIFFERENT	DEVIATION-TESTED	credited	12f58	(fn memcmp)		head-only site
+libGLProgrammability	libGLProgrammability	getOpenGLTypeFromTType	DIFFERENT	NOT-ESTABLISHED	other	97bb9a5c	(unk stock@97bb9cec)	stock-only site	
+libGLProgrammability	libGLProgrammability	initializeSymbolTable	DIFFERENT	NOT-ESTABLISHED	other	2c718	(fn FinalizePreprocessor)		head-only site
+libGLProgrammability	libGLProgrammability	std____default_alloc_template_true_0___allocate	DIFFERENT	NO-EVIDENCE	other	2508	(fn ZNSt24__default_alloc_templateILb1ELi0EE5_LockD4Ev)		head-only site
+libGLProgrammability	libGLProgrammability	std____throw_bad_alloc	DIFFERENT	NO-EVIDENCE	other	97c12d04/13a8 (fn cxa_throw)	VALUE:r4	0xa7b7e02c	(gld 4)
+libGLProgrammability	libGLProgrammability	std____throw_bad_cast	DIFFERENT	NO-EVIDENCE	other	97c12d48/b0a2c (fn cxa_throw)	VALUE:r4	0xa7b7e0a4	(gld 4)
+libGLProgrammability	libGLProgrammability	std____throw_bad_exception	DIFFERENT	NO-EVIDENCE	other	97c12cc0/b09cc (fn cxa_throw)	VALUE:r4	0xa7b7e020	(gld 4)
+libGLProgrammability	libGLProgrammability	std____throw_bad_typeid	DIFFERENT	NO-EVIDENCE	other	97c12d8c/b0a8c (fn cxa_throw)	VALUE:r4	0xa7b7e0b0	(gld 4)
+libGLProgrammability	libGLProgrammability	std____throw_domain_error	DIFFERENT	NO-EVIDENCE	other	14c0	(fn cxa_throw)		head-only site
+libGLProgrammability	libGLProgrammability	std____throw_invalid_argument	DIFFERENT	NO-EVIDENCE	other	154c	(fn cxa_throw)		head-only site
+libGLProgrammability	libGLProgrammability	std____throw_length_error	DIFFERENT	NO-EVIDENCE	other	15d8	(fn cxa_throw)		head-only site
+libGLProgrammability	libGLProgrammability	std____throw_logic_error	DIFFERENT	NO-EVIDENCE	other	1434	(fn cxa_throw)		head-only site
+libGLProgrammability	libGLProgrammability	std____throw_out_of_range	DIFFERENT	NO-EVIDENCE	other	1664	(fn cxa_throw)		head-only site
+libGLProgrammability	libGLProgrammability	std____throw_overflow_error	DIFFERENT	NO-EVIDENCE	other	1808	(fn cxa_throw)		head-only site
+libGLProgrammability	libGLProgrammability	std____throw_range_error	DIFFERENT	NO-EVIDENCE	other	177c	(fn cxa_throw)		head-only site
+libGLProgrammability	libGLProgrammability	std____throw_runtime_error	DIFFERENT	NO-EVIDENCE	other	16f0	(fn cxa_throw)		head-only site
+libGLProgrammability	libGLProgrammability	std____throw_underflow_error	DIFFERENT	NO-EVIDENCE	other	1894	(fn cxa_throw)		head-only site
+libGLProgrammability	libGLProgrammability	std__allocator_char___allocate	DIFFERENT	NO-EVIDENCE	other	2630	(fn ZNSt24__default_alloc_templateILb1ELi0EE5_LockD4Ev)		head-only site
+libGLProgrammability	libGLProgrammability	std__set_new_handler	DIFFERENT	NO-EVIDENCE	other	97c19090	(unk stock@97c190a4)	stock-only site	
+libGLProgrammability	libGLProgrammability	std__set_terminate	DIFFERENT	NO-EVIDENCE	other	97c19edc	(unk stock@97c19ef0)	stock-only site	
+libGLProgrammability	libGLProgrammability	std__set_unexpected	DIFFERENT	NO-EVIDENCE	other	97c19f50	(unk stock@97c19f64)	stock-only site	
+libGLProgrammability	libGLProgrammability	std__terminate	DIFFERENT	NO-EVIDENCE	other	2a30	(fn ZN10__cxxabiv112__unexpectedEPFvvE)		head-only site
+libGLProgrammability	libGLProgrammability	std__unexpected	DIFFERENT	NO-EVIDENCE	other	bd2d8	(fn keymgr_get_per_thread_data)		head-only site
+libGLProgrammability_355b	libGLProgrammability	BindingTable__FindAttribBindingLocationByName	DIFFERENT	DEVIATION-TESTED	credited	41a70	(fn ZN7BindingD1Ev)		head-only site
+libGLProgrammability_355b	libGLProgrammability	BindingTable__FindClientUniformBindingLocationByName	DIFFERENT	DEVIATION-TESTED	credited	42658	(fn ZNK7Binding11GetLocationEv)		head-only site
+libGLProgrammability_355b	libGLProgrammability	GetChunkForSymbol	DIFFERENT	NO-EVIDENCE	other	62348	(fn PPStreamChunkCreateWithType)		head-only site
+libGLProgrammability_355b	libGLProgrammability	OutputAggregate	DIFFERENT	NOT-ESTABLISHED	other	1c68c	(fn Z14OutputTreeTextR9TInfoSinkP11TIntermNodei)		head-only site
+libGLProgrammability_355b	libGLProgrammability	OutputConstantUnion	DIFFERENT	DEVIATION-TESTED	credited	1cc6c	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability_355b	libGLProgrammability	PaParseComment	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97bae248/3e144 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r9	undef	(phi 0)
+libGLProgrammability_355b	libGLProgrammability	PaParseStrings	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97badedc/3dd80 (fn Z7yyparsePv)	EXTRA:r8	undef	(gld 4)
+libGLProgrammability_355b	libGLProgrammability	PaReservedWord	DIFFERENT	NOT-ESTABLISHED	other	97bae0a4/3df68 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	VALUE:r9	(arg 6)	(gaddr 964804)
+libGLProgrammability_355b	libGLProgrammability	ParseAggregate	DIFFERENT	DEVIATION-TESTED	credited	1ea2c	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability_355b	libGLProgrammability	ParseBinary	DIFFERENT	NO-EVIDENCE	other	1e254	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability_355b	libGLProgrammability	ParseBinary__errorReportTail	DIFFERENT	NOT-ESTABLISHED	other	1e52c	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability_355b	libGLProgrammability	ParseBranch	DIFFERENT	NO-EVIDENCE	other	1f908	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability_355b	libGLProgrammability	ParseBranch__errorReportTail	DIFFERENT	NOT-ESTABLISHED	other	1fa2c	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability_355b	libGLProgrammability	ParseLoop	DIFFERENT	NO-EVIDENCE	other	1f688	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability_355b	libGLProgrammability	ParseLoop__errorReportTail	DIFFERENT	NO-EVIDENCE	other	1f7ac	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability_355b	libGLProgrammability	ParseOperand__GetLogicalSize	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	97bbbe04	(fn ZNK12ParseOperand11GetBaseSizeEv)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	ParseOperand__GetString	DIFFERENT	NOT-ESTABLISHED	other	97bbc1a4/4e198 (fn glp_dtostr)	VALUE:r4	(res (fn strlen) 165047555 1)	(res (fn malloc) 237663586 0)
+libGLProgrammability_355b	libGLProgrammability	ParseSelection	DIFFERENT	NO-EVIDENCE	other	1ee58	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability_355b	libGLProgrammability	ParseSelection__errorReportTail	DIFFERENT	NO-EVIDENCE	other	1ef7c	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability_355b	libGLProgrammability	ParseSymbol	DIFFERENT	DEVIATION-TESTED	credited	1ddf0	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability_355b	libGLProgrammability	ParseUnary	DIFFERENT	NOT-ESTABLISHED	other	1e6fc	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability_355b	libGLProgrammability	ParseUnary__errorReportTail	DIFFERENT	NOT-ESTABLISHED	other	1e81c	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability_355b	libGLProgrammability	TAllocation__checkAllocList	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	97ba0454	(fn ZNK11TAllocation15checkGuardBlockEPhhPc)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	TGenericLinker__AddAttribBinding	DIFFERENT	NOT-ESTABLISHED	other	45b60	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability_355b	libGLProgrammability	TGenericLinker__BuildSymbolTableList	DIFFERENT	NOT-ESTABLISHED	other	48c60	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability_355b	libGLProgrammability	TGenericLinker__CollectClientAttributeBindings	DIFFERENT	DEVIATION-TESTED	credited	45d9c	(fn ZN12BindingTable24NextAttribRequestBindingEP7Binding)		head-only site
+libGLProgrammability_355b	libGLProgrammability	TGenericLinker__CreateFromStreamWithSymbolTableUpdate	DIFFERENT	NOT-ESTABLISHED	other	44308	(fn PPStreamFree)		head-only site
+libGLProgrammability_355b	libGLProgrammability	TGenericLinker__CreateFunctionTable	DIFFERENT	NOT-ESTABLISHED	other	4876c	(fn ZN13FunctionTable10setFirstOpEij)		head-only site
+libGLProgrammability_355b	libGLProgrammability	TGenericLinker__FindChunkDelta	DIFFERENT	NOT-ESTABLISHED	other	430c4	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability_355b	libGLProgrammability	TGenericLinker__MergeCompilers	DIFFERENT	NOT-ESTABLISHED	other	432d4	(fn PPStreamCreate)		head-only site
+libGLProgrammability_355b	libGLProgrammability	TGenericLinker__OptimizeFunctionIO	DIFFERENT	NOT-ESTABLISHED	other	4548c	(fn PPStreamRemoveOperation)		head-only site
+libGLProgrammability_355b	libGLProgrammability	TGenericLinker__RemoveExtraVertexOutputs	DIFFERENT	NOT-ESTABLISHED	other	44c18	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability_355b	libGLProgrammability	TGenericLinker__RemoveUnreachableFunctions	DIFFERENT	NOT-ESTABLISHED	other	445e0	(fn PPStreamChunkListRemoveChunk)		head-only site
+libGLProgrammability_355b	libGLProgrammability	TGenericLinker__getActiveAttrib	DIFFERENT	DEVIATION-TESTED	credited	97bb85e4	(fn ZN12BindingTable23GetAttribBindingByIndexEl)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	TGenericLinker__getActiveUniform	DIFFERENT	DEVIATION-TESTED	credited	97bb8478	(fn ZN12BindingTable25FindUniformBindingByIndexEl)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	TIntermAggregate__compileNode	DIFFERENT	DEVIATION-TESTED	credited	97bbffd4	(unk stock@97bc132c)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	TIntermBinary__compileNode	DIFFERENT	DEVIATION-TESTED	credited	97bbf3bc/51cd0 (fn ZN17TPPStreamCompiler19getOperandAsDestVarEP12ParseOperand)	VALUE:r5	(out ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_S2_ 3 4)	(out ZN17TPPStreamCompiler21getOperandAsSourceVarEP12ParseOperand 3 4)
+libGLProgrammability_355b	libGLProgrammability	TIntermBinary__promote	DIFFERENT	NO-EVIDENCE	other	97b90868	(unk stock@97b915bc)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	TIntermConstantUnion__fold	DIFFERENT	NO-EVIDENCE	other	21cd8	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability_355b	libGLProgrammability	TIntermLoop__compileNode	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97bc1f10/55550 (fn ZN17TPPStreamCompiler21getOperandAsSourceVarEP12ParseOperand)	EXTRA:r6	undef	(sp -440)
+libGLProgrammability_355b	libGLProgrammability	TIntermSelection__compileNode	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97bc1500/5481c (fn ZN17TPPStreamCompiler21getOperandAsSourceVarEP12ParseOperand)	EXTRA:r6	undef	(ld (lin 140 (((arg 1) 1))) 0 4)
+libGLProgrammability_355b	libGLProgrammability	TIntermUnary__compileNode	DIFFERENT	NOT-ESTABLISHED	other	52888	(fn ZN12ParseOperandD1Ev)		head-only site
+libGLProgrammability_355b	libGLProgrammability	TIntermediate__addBinaryMath	DIFFERENT	DEVIATION-TESTED	credited	19570	(fn ZN13TIntermediate13addConversionE9TOperatorRK5TTypeP12TIntermTyped)		head-only site
+libGLProgrammability_355b	libGLProgrammability	TIntermediate__addComma	DIFFERENT	NOT-ESTABLISHED	other	97b8fbc4/17248 indirect	VALUE:r3	(res (indirect (ld (lin 28 (((ld (res (fn ZN13TIntermediate13growAggregateEP11TIntermNodeS1_i) 194467525 0) 0 4) 1))) 0 4)) 130892395 0)	(res (indirect (ld (lin 28 (((ld (res (fn ZN13TIntermediate13growAggregateEP11TIntermNodeS1_i) 76138199 0) 0 4) 1))) 0 4)) 240778233 0)
+libGLProgrammability_355b	libGLProgrammability	TIntermediate__addConversion	DIFFERENT	DEVIATION-TESTED	credited	180f4	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability_355b	libGLProgrammability	TIntermediate__addUnaryMath	DIFFERENT	DEVIATION-TESTED	credited	187f4	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability_355b	libGLProgrammability	TIntermediate__makeAggregate	DIFFERENT	NOT-ESTABLISHED	other	97b8f8ac/16f2c indirect	VALUE:r3	(fldunk 4)	(arg 1)
+libGLProgrammability_355b	libGLProgrammability	TIntermediate__promoteConstantUnion	DIFFERENT	DEVIATION-TESTED	credited	258b0	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability_355b	libGLProgrammability	TPPStreamCompiler__FinishScalerSelect	DIFFERENT	NOT-ESTABLISHED	other	97bc7bd0/5b0f4 (fn ZN17TPPStreamCompiler21getOperandAsSourceVarEP12ParseOperand)	EXTRA:r6	undef	(sp -136)
+libGLProgrammability_355b	libGLProgrammability	TPPStreamCompiler__assignOperands	DIFFERENT	NO-EVIDENCE	other	97bc6044/5a688 (fn ZN17TPPStreamCompiler21getOperandAsSourceVarEP12ParseOperand)	EXTRA:r7	undef	(sp -260)
+libGLProgrammability_355b	libGLProgrammability	TPPStreamCompiler__construct	DIFFERENT	DEVIATION-TESTED	credited	5e060	(fn TPPStreamCompiler__constructMatrixResize)		head-only site
+libGLProgrammability_355b	libGLProgrammability	TPPStreamCompiler__constructDiagonal	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97bc68d8/5d1e0 (fn ZN17TPPStreamCompiler21getOperandAsSourceVarEP12ParseOperand)	EXTRA:r6	undef	(phi (arg 3))
+libGLProgrammability_355b	libGLProgrammability	TPPStreamCompiler__constructElement	DIFFERENT-EXTRA	DEVIATION-TESTED	credited	97bc6fbc/5cb84 (fn ZN17TPPStreamCompiler21getOperandAsSourceVarEP12ParseOperand)	EXTRA:r6	undef	(phi (arg 3))
+libGLProgrammability_355b	libGLProgrammability	TPPStreamCompiler__constructFromOperand	DIFFERENT	NOT-ESTABLISHED	other	5def0	(fn ZN17TPPStreamCompiler16constructElementEPP12ParseOperandS2_i)		head-only site
+libGLProgrammability_355b	libGLProgrammability	TPPStreamCompiler__constructReplicate	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97bc6530/5d690 (fn ZN17TPPStreamCompiler21getOperandAsSourceVarEP12ParseOperand)	EXTRA:r7	undef	(arg 1)
+libGLProgrammability_355b	libGLProgrammability	TPPStreamCompiler__getArrayOffset	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97bc643c/58a30 (fn ZN17TPPStreamCompiler7warningEbPKcS1_z)	EXTRA:r7	undef	(sel frozenset({('c', 0), ('res', ('fn', 'Znwm'), 126134077, 0)}))
+libGLProgrammability_355b	libGLProgrammability	TPPStreamCompiler__getNewConstantSourceVar	DIFFERENT	NOT-ESTABLISHED	other	97bc8458/58c10 (fn ZN22ConstantAllocationList11addConstantEiPbt)	VALUE:r4	0	(op and 0xffff (ld (lin 36 (((ld (lin 104 (((arg 1) 1))) 0 4) 1))) 0 4))
+libGLProgrammability_355b	libGLProgrammability	TPPStreamCompiler__getOperandAsSourceVar	DIFFERENT-EXTRA	DEVIATION-TESTED	credited	97bc8c4c/59440 (fn ZN17TPPStreamCompiler5errorEbPKcS1_z)	EXTRA:r9	undef	4
+libGLProgrammability_355b	libGLProgrammability	TPPStreamCompiler__newNodeFromOperand	DIFFERENT	NOT-ESTABLISHED	other	97bc4194/57f6c indirect	VALUE:r9	(ld (lin 8 (((ld (lin 12 (((ld (arg 1) 0 4) 1))) 0 4) 1))) 0 4)	(op or (op and 0x7f800 (ld (lin 36 (((ld (lin 12 (((ld (arg 1) 0 4) 1))) 0 4) 1))) 0 4)) (op or (op and 0x400 (ld (lin 36 (((ld (lin 12 (((ld (arg 1) 0 4) 1))) 0 4) 1))) 0 4)) (op and 0x200 (ld (lin 36 (((ld (lin 12 (((ld (arg 1) 0 4) 1))) 0 4) 1))) 0 4))))
+libGLProgrammability_355b	libGLProgrammability	TParseContext__addConstMatrixNode	DIFFERENT-EXTRA	DEVIATION-TESTED	credited	97b9f6d0/28264 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r9	undef	(arg 2)
+libGLProgrammability_355b	libGLProgrammability	TParseContext__addConstStruct	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97b9fcb4/27f74 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r9	undef	(ld (arg 2) 0 4)
+libGLProgrammability_355b	libGLProgrammability	TParseContext__addConstVectorNode	DIFFERENT	DEVIATION-TESTED	credited	28658	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability_355b	libGLProgrammability	TParseContext__addConstructor	DIFFERENT	DEVIATION-TESTED	credited	97b9ed58/272a4 (fn ZN13TIntermediate15removeChildNodeER7TVectorIP11TIntermNodeER5TTypeRiRN9__gnu_cxx17__normal_iteratorIPS2_St6vectorIS2_14pool_allocatorIS2_EEEEP16TIntermAggregate)	VALUE:r4	(res (indirect (ld (lin 100 (((ld (res (indirect (ld (lin 28 (((ld (arg 1) 0 4) 1))) 0 4)) 130542697 0) 0 4) 1))) 0 4)) 231720962 0)	(res (indirect (ld (lin 100 (((ld (res (indirect (ld (lin 28 (((ld (arg 1) 0 4) 1))) 0 4)) 214193713 0) 0 4) 1))) 0 4)) 241966149 0)
+libGLProgrammability_355b	libGLProgrammability	TParseContext__arrayErrorCheck	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97b9c350/2ba10 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r8	undef	(arg 3)
+libGLProgrammability_355b	libGLProgrammability	TParseContext__arraySetMaxSize	DIFFERENT	DEVIATION-TESTED	credited	2ac04	(fn Z22GetGlobalPoolAllocatorv)		head-only site
+libGLProgrammability_355b	libGLProgrammability	TParseContext__constErrorCheck	DIFFERENT-EXTRA	VERIFIED-DIFFERENTIAL	closed	97b9af38/20a04 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r8	undef	(arg 1)
+libGLProgrammability_355b	libGLProgrammability	TParseContext__constructBuiltIn	DIFFERENT	NOT-ESTABLISHED	other	26da8	(fn ZN13TIntermediate12addUnaryMathE9TOperatorP11TIntermNodeiR12TSymbolTable)		head-only site
+libGLProgrammability_355b	libGLProgrammability	TParseContext__error	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	1fbc0	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability_355b	libGLProgrammability	TParseContext__error__tail	DIFFERENT	NOT-ESTABLISHED	other	201fc	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability_355b	libGLProgrammability	TParseContext__executeInitializer	DIFFERENT	DEVIATION-TESTED	credited	97b9dfa0/2929c (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r10	undef	(ld (ld (lin 4 (((arg 0) 1))) 0 4) 0 4)
+libGLProgrammability_355b	libGLProgrammability	TParseContext__extensionErrorCheck	DIFFERENT	DEVIATION-TESTED	credited	26670	(fn Z22GetGlobalPoolAllocatorv)		head-only site
+libGLProgrammability_355b	libGLProgrammability	TParseContext__findFunction	DIFFERENT	DEVIATION-TESTED	credited	2a3c8	(fn TParseContext__findFunctionImplicit)		head-only site
+libGLProgrammability_355b	libGLProgrammability	TParseContext__insertBuiltInArrayAtGlobalLevel	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97b9c164/2bbc8 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r8	undef	(sel frozenset({('ld', ('lin', 24, ((('sel', frozenset({('ld', ('lin', 24, ((('out', 'ZNKSt8_Rb_treeISbIcSt11char_traitsIcE14pool_allocatorIcEESt4pairIKS4_P7TSymbolESt10_Select1stIS9_ESt4lessIS4_ES2_IS9_EE4findERS6_', 0, 0), 1),)), 0, 4), ('c', 0)})), 1),)), 0, 4), ('ld', ('lin', 24, ((('sel', frozenset({('phi', ('ld', ('lin', 24, ((('out', 'ZNKSt8_Rb_treeISbIcSt11char_traitsIcE14pool_allocatorIcEESt4pairIKS4_P7TSymbolESt10_Select1stIS9_ESt4lessIS4_ES2_IS9_EE4findERS6_', 0, 0), 1),)), 0, 4)), ('c', 0)})), 1),)), 0, 4), ('init', 'r17'), ('c', 0)}))
+libGLProgrammability_355b	libGLProgrammability	TParseContext__integerErrorCheck	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97b9afe4/20ae0 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r8	undef	(arg 1)
+libGLProgrammability_355b	libGLProgrammability	TParseContext__lValueErrorCheck	DIFFERENT	NOT-ESTABLISHED	other	97b9ab78	(fn ZN13TParseContext16lValueErrorCheckEiPcP12TIntermTyped)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	TParseContext__nonInitErrorCheck	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97b9d338/2a890 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r8	undef	(ld (arg 3) 0 4)
+libGLProgrammability_355b	libGLProgrammability	TParseContext__paramErrorCheck	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97b9d46c/26274 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r8	undef	(arg 3)
+libGLProgrammability_355b	libGLProgrammability	TParseContext__parameterSamplerErrorCheck	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97b9bdc4/26128 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r8	undef	(arg 3)
+libGLProgrammability_355b	libGLProgrammability	TParseContext__reservedErrorCheck	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97b9b1b0/20ccc (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r8	undef	0xffffffff
+libGLProgrammability_355b	libGLProgrammability	TParseContext__samplerErrorCheck	DIFFERENT-EXTRA	VERIFIED-DIFFERENTIAL	closed	97b9bc68/25f68 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r8	undef	(arg 2)
+libGLProgrammability_355b	libGLProgrammability	TParseContext__structQualifierErrorCheck	DIFFERENT-EXTRA	VERIFIED-DIFFERENTIAL	closed	97b9bce4/26018 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r10	undef	(arg 0)
+libGLProgrammability_355b	libGLProgrammability	_AddToAvailableCopyTable	DIFFERENT	NOT-ESTABLISHED	other	97c06b54/a860c (fn GetStreamArray)	VALUE:r3	(op lshr (op and 0xe0000 (ld (lin 8 (((arg 0) 1))) 0 4)) 0x11)	(op lshr (op and 0x3800000 (ld (lin 16 (((arg 0) 1))) 0 4)) 0x17)
+libGLProgrammability_355b	libGLProgrammability	_CPPWarningToInfoLog	DIFFERENT	NO-EVIDENCE	other	3e24c	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability_355b	libGLProgrammability	_CPPif	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97b8712c/10798 (fn CPPelse)	EXTRA:r5	undef	(sp -136)
+libGLProgrammability_355b	libGLProgrammability	_CPPifdef	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97b87280/10c9c (fn CPPelse)	EXTRA:r5	undef	(res (indirect (ld (lin 4 (((ld (lin 32 (((gld 4) 1))) 0 4) 1))) 0 4)) 256435006 0)
+libGLProgrammability_355b	libGLProgrammability	_CPPundef	DIFFERENT	NOT-ESTABLISHED	other	97b86894	(fn CPPErrorToInfoLog)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	_CheckRemoveAvailableCopyTable	DIFFERENT	NOT-ESTABLISHED	other	97c06f7c/a8a90 (fn GetStreamArray)	VALUE:r3	(op lshr (op and (arg 0) 0xe0000) 0x11)	(op lshr (op and (arg 0) (gaddr 917504)) 0x11)
+libGLProgrammability_355b	libGLProgrammability	_ClearDestedOpRegisters	DIFFERENT	NOT-ESTABLISHED	other	97c0c794/ae040 (fn GetRegisterIndicies)	VALUE:r6	(op lshr (op and 0xe0000 (ld (lin 20 (((arg 2) 1))) 0 4)) 0x11)	(op lshr (op and (gaddr 917504) (ld (lin 20 (((arg 2) 1))) 0 4)) 0x11)
+libGLProgrammability_355b	libGLProgrammability	_DumpTokenStream	DIFFERENT	NOT-ESTABLISHED	other	14368	(fn ReadToken)		head-only site
+libGLProgrammability_355b	libGLProgrammability	_FlattenIfs	DIFFERENT	NOT-ESTABLISHED	other	adc10	(fn FlattenIf)		head-only site
+libGLProgrammability_355b	libGLProgrammability	_InitCPP	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	f130	(fn strncpy)		head-only site
+libGLProgrammability_355b	libGLProgrammability	_InitCPPStruct	DIFFERENT	NOT-ESTABLISHED	other	97b88460/1133c (fn malloc)	VALUE:r3	0x158	0x160
+libGLProgrammability_355b	libGLProgrammability	_InterpreterEmulateOp	DIFFERENT	NOT-ESTABLISHED	other	97bcffc4	(fn InterpreterLoadSource)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	_InterpreterRasterOpMachine_LogicOp	DIFFERENT	NOT-ESTABLISHED	other	97bd73fc	(unk stock@97bd786c)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	_InterpreterTextureSamplerSampleTexel1DFromLevel	DIFFERENT	NOT-ESTABLISHED	other	97bd4430/71e04 (fn floor)	FPCLASS:f1	(op fadd (fc 0x0.0p+0) (fc 0x1.0000000000000p-1))	(s (op fadd (fc 0x0.0p+0) (fc 0x1.0000000000000p-1)))
+libGLProgrammability_355b	libGLProgrammability	_InterpreterTextureSamplerSampleTexel2DFromLevel	DIFFERENT	NOT-ESTABLISHED	other	97bd480c/6fb74 (fn floor)	FPCLASS:f1	(op fadd (fc 0x0.0p+0) (fc 0x1.0000000000000p-1))	(s (op fadd (fc 0x0.0p+0) (fc 0x1.0000000000000p-1)))
+libGLProgrammability_355b	libGLProgrammability	_InterpreterTextureSamplerSampleTexelRECTFromLevel	DIFFERENT	NOT-ESTABLISHED	other	97bd52fc/70dec (fn floor)	FPCLASS:f1	(op fadd (fc 0x1.0000000000000p-1) (ld (lin 4 (((arg 3) 1))) 0 4 fp))	(s (op fadd (fc 0x1.0000000000000p-1) (ld (lin 4 (((arg 3) 1))) 0 4 fp)))
+libGLProgrammability_355b	libGLProgrammability	_InterpreterWriteDestination	DIFFERENT	NOT-ESTABLISHED	other	97bcd8b8/632c4 (fn isnanf)	FPCLASS:f1	(ld (lin 12 (((fldunk 4) 1))) 0 4 fp)	(fres (fn InterpreterTestCR) 208993454)
+libGLProgrammability_355b	libGLProgrammability	_PPCRuntimeCompilerCompileAV	DIFFERENT	NOT-ESTABLISHED	other	97bddea8	(unk stock@97be18e4)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	_PPCRuntimeCompilerCompileNO	DIFFERENT	NOT-ESTABLISHED	other	97bdc370/754e8 (fn PPCRuntimeCompilerWritePrologNO)	EXTRA:r9	undef	(lin 3656 (((arg 0) 1)))
+libGLProgrammability_355b	libGLProgrammability	_PPCRuntimeCompilerDirtyRegistersWithData	DIFFERENT	NOT-ESTABLISHED	other	97bd9a5c/6eb14 (fn PPCRuntimeCompilerRegisterContainsData)	VALUE:r5	(fldunk 4)	(arg 1)
+libGLProgrammability_355b	libGLProgrammability	_PPCRuntimeCompilerFree	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	97bd7f40	(fn PPCTextureSamplerFree)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	_PPCRuntimeCompilerWriteDestinationAV	DIFFERENT	NOT-ESTABLISHED	other	97bdb14c/73754 (fn PPCRuntimeCompilerDirtyRegistersWithData)	VALUE:r6	(out PPCRuntimeCompilerSwizzleRegisterAV 2 0)	(out PPEmulatorVariableSwizzleFromMask 2 0)
+libGLProgrammability_355b	libGLProgrammability	_PPCRuntimeCompilerWritePrologAV	DIFFERENT	NOT-ESTABLISHED	other	97bdbe38/744a8 (fn glpRTCAddAChunk)	VALUE:r4	(lin 4 (((ld (lin 3632 (((arg 0) 1))) 0 4) 1)))	(ld (lin 3632 (((arg 0) 1))) 0 4)
+libGLProgrammability_355b	libGLProgrammability	_PPCTextureSamplerSampleTexel1DFromLevelRTCAV	DIFFERENT	NOT-ESTABLISHED	other	97be2fc8/77388 (fn PPCTextureSamplerWrapCoordinates1DRTCAV)	VALUE:r4	(lin 16 (((res (fn PPCTextureSamplerWrapCoordinates1DRTCAV) 3078680 0) 1)))	(lin 16 (((res (fn PPCTextureSamplerWrapCoordinates1DRTCAV) 3078680 0) 1) ((res (fn glpRTCAddAChunk_97be1c2c) 59705232 0) 4)))
+libGLProgrammability_355b	libGLProgrammability	_PPCTextureSamplerSampleTexel1DRTCAV	DIFFERENT	NOT-ESTABLISHED	other	97be2620	(fn PPCTextureSamplerSampleTexel1DFromLevelRTCAV)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	_PPCTextureSamplerSampleTexel2DFromLevelRTCAV	DIFFERENT	NOT-ESTABLISHED	other	97be33c8/77b38 (fn PPCTextureSamplerWrapCoordinates2DRTCAV)	VALUE:r4	(lin 24 (((res (fn PPCTextureSamplerWrapCoordinates2DRTCAV) 3078680 0) 1)))	(lin 24 (((res (fn PPCTextureSamplerWrapCoordinates2DRTCAV) 3078680 0) 1) ((res (fn glpRTCAddAChunk_97be1c2c) 117911430 0) 4)))
+libGLProgrammability_355b	libGLProgrammability	_PPCTextureSamplerSampleTexel2DRTCAV	DIFFERENT	NOT-ESTABLISHED	other	97be292c	(fn PPCTextureSamplerSampleTexel2DFromLevelRTCAV)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	_PPCTextureSamplerSampleTexel2DRTCNO	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97be1e74/7544c (fn glpRTCAddAChunk)	EXTRA:r5	undef	(lin 20 (((arg 0) 1)))
+libGLProgrammability_355b	libGLProgrammability	_PPCTextureSamplerSampleTexel3DFromLevelRTCAV	DIFFERENT	NOT-ESTABLISHED	other	97be38ac/783c0 (fn PPCTextureSamplerWrapCoordinates3DRTCAV)	VALUE:r4	(lin 32 (((res (fn PPCTextureSamplerWrapCoordinates3DRTCAV) 3078680 0) 1)))	(lin 32 (((res (fn PPCTextureSamplerWrapCoordinates3DRTCAV) 3078680 0) 1) ((res (fn glpRTCAddAChunk_97be1c2c) 140481688 0) 4)))
+libGLProgrammability_355b	libGLProgrammability	_PPCTextureSamplerSampleTexel3DRTCAV	DIFFERENT	NOT-ESTABLISHED	other	97be2c38	(fn PPCTextureSamplerSampleTexel3DFromLevelRTCAV)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	_PPCTextureSamplerSampleTexelRECTFromLevelRTCAV	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97be3ee8/78b38 (fn glpRTCAddAChunk)	EXTRA:r5	undef	(sel frozenset({('c', 33069), ('c', 0), ('c', 10496)}))
+libGLProgrammability_355b	libGLProgrammability	_PPCTextureSamplerSampleTexelRECTRTCNO	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97be2064/751c0 (fn glpRTCAddAChunk)	EXTRA:r6	undef	(lin 20 (((arg 0) 1)))
+libGLProgrammability_355b	libGLProgrammability	_PPParserGetPart	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	4a08	(fn PPParserMacroGetReplaceString)		head-only site
+libGLProgrammability_355b	libGLProgrammability	_PPParserParseParamBinding	DIFFERENT	NOT-ESTABLISHED	other	97b80168	(fn PPParserReturnPart)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	_PPStreamGetStream	DIFFERENT	NOT-ESTABLISHED	other	97b82c24/a890 (fn PPStreamChunkListGetStream)	VALUE:r4	(lin 128 (((arg 1) 1) ((op and 1 (lin 14 (((out PPStreamChunkListGetStream 2 0) 9)))) 4294967288) ((out PPStreamChunkListGetStream 2 0) 72)))	(lin 16 (((arg 1) 1) ((op and 0xfffffffe (lin 14 (((out PPStreamChunkListGetStream 2 0) 9)))) 8)))
+libGLProgrammability_355b	libGLProgrammability	_ReadToken	DIFFERENT	NOT-ESTABLISHED	other	97b8a944	(fn LookUpAddString)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	_RegistersCleanup	DIFFERENT	NOT-ESTABLISHED	other	abf84	(fn PPStreamChunkListRemoveChunk)		head-only site
+libGLProgrammability_355b	libGLProgrammability	_RepifyConstantLoopSimple	DIFFERENT	NOT-ESTABLISHED	other	97c106a8/b5300 (fn AddConstantParam)	FPCLASS:r7	(f32bits (s (i2f (arg 3))))	(hi (i2f (arg 3)))
+libGLProgrammability_355b	libGLProgrammability	_ResetTString	DIFFERENT	NOT-ESTABLISHED	other	97baeb20/3eb28 (fn ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE15_M_replace_safeIPKcEERS3_N9__gnu_cxx17__normal_iteratorIPcS3_EESB_T_SC_)	VALUE:r7	(lin 2546089324 (((res (fn strlen) 212703032 0) 1)))	(lin 890076 (((res (fn strlen) 212703032 0) 1)))
+libGLProgrammability_355b	libGLProgrammability	_ShCompile	DIFFERENT	DEVIATION-TESTED	credited	2d368	(fn FinalizePreprocessor)		head-only site
+libGLProgrammability_355b	libGLProgrammability	_ShGetNumActiveAttributes	DIFFERENT	DEVIATION-TESTED	credited	97ba1f24	(fn ZN12BindingTable29GetNumActiveAttributeBindingsEv)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	_ShGetNumActiveUniforms	DIFFERENT	DEVIATION-TESTED	credited	97ba1f8c	(fn ZN12BindingTable27GetNumActiveUniformBindingsEv)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	_ShLink	DIFFERENT	NOT-ESTABLISHED	other	2d694	(fn ShGetLinkerPPStream)		head-only site
+libGLProgrammability_355b	libGLProgrammability	_UnrollConstantLoopsSimple	DIFFERENT	NOT-ESTABLISHED	other	b55fc	(fn AddConstantParam)		head-only site
+libGLProgrammability_355b	libGLProgrammability	__Unwind_Find_FDE	DIFFERENT-EXTRA	NO-EVIDENCE	other	97c1d680/c1b44 (fn examine_objects)	EXTRA:r5	undef	(sel frozenset({('op', 'adde', ('op', 'subfic', ('res', ('fn', 'calloc'), 212746913, 0), ('c', 0)), ('res', ('fn', 'calloc'), 212746913, 0)), ('c', 0)}))
+libGLProgrammability_355b	libGLProgrammability	__Unwind_RaiseException	DIFFERENT	NO-EVIDENCE	other	97c1bc48/c23ac (fn Unwind_RaiseException_Phase2)	VALUE:r3	(res (fn save_world) 206937818 0)	(arg 0)
+libGLProgrammability_355b	libGLProgrammability	__Z28read_encoded_value_with_basehjPKhPj	DIFFERENT	NOT-ESTABLISHED	other	97c195c0	(unk stock@97c196cc)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	__ZN11ParseSymbolC1ERKS_	DIFFERENT	NO-EVIDENCE	other	4c2f8	(fn ZN11ParseSymbol14AddDirectIndexEj)		head-only site
+libGLProgrammability_355b	libGLProgrammability	__ZN11ParseSymbolC2ERKS_	DIFFERENT	NO-EVIDENCE	other	4c438	(fn ZN11ParseSymbol14AddDirectIndexEj)		head-only site
+libGLProgrammability_355b	libGLProgrammability	__ZN12BindingTableC2Ej	DIFFERENT	NO-EVIDENCE	other	97bb05e0	(fn ZN12BindingTableC4Ej)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	__ZN13TIntermediate15removeChildNodeER7TVectorIP11TIntermNodeER5TTypeRiRN9__gnu_cxx17__normal_iteratorIPS2_St6vectorIS2_14pool_allocatorIS2_EEEEP16TIntermAggregate	DIFFERENT	DEVIATION-TESTED	credited	97b96638/1b9e8 indirect	VALUE:r4	(res (indirect (ld (lin 24 (((ld (ld (ld (lin 4 (((res (indirect (ld (lin 100 (((ld (arg 5) 0 4) 1))) 0 4)) 69778696 0) 1))) 0 4) 0 4) 0 4) 1))) 0 4)) 54144119 0)	(arg 5)
+libGLProgrammability_355b	libGLProgrammability	__ZN13TParseContext14boolErrorCheckEiPK12TIntermTyped	DIFFERENT-EXTRA	NOT-ESTABLISHED	other	97b9bb2c/25d08 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r9	undef	(arg 2)
+libGLProgrammability_355b	libGLProgrammability	__ZN14TGenericLinkerC1Ei	DIFFERENT	NO-EVIDENCE	other	49238	(fn ZN12BindingTableC1Ej)		head-only site
+libGLProgrammability_355b	libGLProgrammability	__ZN14TGenericLinkerC2Ei	DIFFERENT	NO-EVIDENCE	other	49118	(fn ZN12BindingTableC1Ej)		head-only site
+libGLProgrammability_355b	libGLProgrammability	__ZN14TPoolAllocatorC1Ebii	DIFFERENT	NO-EVIDENCE	other	97b9ffb8	(fn ZN14TPoolAllocatorC4Ebii)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	__ZN14TPoolAllocatorC2Ebii	DIFFERENT	NO-EVIDENCE	other	97b9ffb4	(fn ZN14TPoolAllocatorC4Ebii)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_i	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	97bc82cc/5ae98 (fn ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandi)	VALUE:r4	(sp -32)	(lin 64 (((op and 0xfffffff0 (lin 34 (((arg 3) 4)))) 4294967295) ((sp -184) 1)))
+libGLProgrammability_355b	libGLProgrammability	__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandi	DIFFERENT	NOT-ESTABLISHED	other	97bc7eb0/5ab5c (fn ZN17TPPStreamCompiler21getOperandAsSourceVarEP12ParseOperand)	EXTRA:r6	undef	(sp -164)
+libGLProgrammability_355b	libGLProgrammability	__ZN17TPPStreamCompilerC1E11EShLanguagei	DIFFERENT	NO-EVIDENCE	other	5e584	(fn Z8newQueueP1Q)		head-only site
+libGLProgrammability_355b	libGLProgrammability	__ZN17TPPStreamCompilerC2E11EShLanguagei	DIFFERENT	NO-EVIDENCE	other	5e454	(fn Z8newQueueP1Q)		head-only site
+libGLProgrammability_355b	libGLProgrammability	__ZN9TFunctionC1ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	DIFFERENT	NO-EVIDENCE	other	2f7d8	(fn ZN14TPoolAllocator8allocateEm)		head-only site
+libGLProgrammability_355b	libGLProgrammability	__ZN9TFunctionC2ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	DIFFERENT	NO-EVIDENCE	other	2f5b8	(fn ZN14TPoolAllocator8allocateEm)		head-only site
+libGLProgrammability_355b	libGLProgrammability	__ZN9TVariableC1ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	DIFFERENT	DEVIATION-TESTED	credited	2f1fc	(fn ZN14TPoolAllocator8allocateEm)		head-only site
+libGLProgrammability_355b	libGLProgrammability	__ZN9TVariableC2ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	DIFFERENT	DEVIATION-TESTED	credited	2f06c	(fn ZN14TPoolAllocator8allocateEm)		head-only site
+libGLProgrammability_355b	libGLProgrammability	__ZNK10__cxxabiv117__class_type_info10__do_catchEPKSt9type_infoPPvj	DIFFERENT	NOT-ESTABLISHED	other	bb9fc	indirect		head-only site
+libGLProgrammability_355b	libGLProgrammability	__ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag	DIFFERENT	COVERED-SHORT-EXTENT	other	23d4	(fn ZNSsD4Ev)		head-only site
+libGLProgrammability_355b	libGLProgrammability	__ZNSs4_Rep10_M_destroyERKSaIcE	DIFFERENT	COVERED-SHORT-EXTENT	other	97c16610	(unk stock@97c16660)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	__ZNSs4_Rep9_S_createEmRKSaIcE	DIFFERENT	NOT-ESTABLISHED	other	1eb0	(fn pthread_mutex_unlock)		head-only site
+libGLProgrammability_355b	libGLProgrammability	__ZNSs6assignERKSs	DIFFERENT	NO-EVIDENCE	other	1d30	(fn ZNSs4_Rep10_M_destroyERKSaIcE)		head-only site
+libGLProgrammability_355b	libGLProgrammability	__ZNSs7reserveEm	DIFFERENT	NOT-ESTABLISHED	other	97c146b0	(unk stock@97c146b8)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	__ZNSs9_M_mutateEmmm	DIFFERENT	NO-EVIDENCE	other	1a60	(fn memmove)		head-only site
+libGLProgrammability_355b	libGLProgrammability	__ZNSsC1ERKSs	DIFFERENT	NO-EVIDENCE	other	b6c80	(fn ZNSs12_Alloc_hiderC4EPcRKSaIcE)		head-only site
+libGLProgrammability_355b	libGLProgrammability	__ZNSt11logic_errorC4ERKSs	DIFFERENT	COVERED-SHORT-EXTENT	other	97c17ba0	(unk stock@97c17bb8)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	__ZNSt13runtime_errorC4ERKSs	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	97c17e08	(unk stock@97c17e20)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	__ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0_T1_EPKS4_RKS7_	DIFFERENT	NOT-ESTABLISHED	other	97c32c1c	(fn ZSt20__throw_out_of_rangePKc)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	__ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_EPKS3_RKS6_	DIFFERENT	COVERED-SHORT-EXTENT	other	97c16790	(unk stock@97c167ac)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	__ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ERKS6_S8_	DIFFERENT	COVERED-SHORT-EXTENT	other	97c16870	(unk stock@97c1688c)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	__ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ES3_RKS6_	DIFFERENT	COVERED-SHORT-EXTENT	other	97c16814	(unk stock@97c16830)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	___cxa_call_unexpected_97c19d00	DIFFERENT	NO-EVIDENCE	other	97c19d98/2a1c (fn Z20check_exception_specP16lsda_header_infoPKSt9type_infoPvi)	VALUE:r4	0xa7b7e020	(gld 4)
+libGLProgrammability_355b	libGLProgrammability	__cxxabiv1____terminate	DIFFERENT	NO-EVIDENCE	other	2a90	(fn abort)		head-only site
+libGLProgrammability_355b	libGLProgrammability	_byte_scan	DIFFERENT	NOT-ESTABLISHED	other	97b88f68	indirect	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	_execute_cfa_program	DIFFERENT	NOT-ESTABLISHED	other	97c1af9c	(unk stock@97c1b3b4)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	_extract_cie_info	DIFFERENT	NOT-ESTABLISHED	other	97c1a698/be2f4 (fn read_sleb128)	VALUE:r3	(res (fn read_uleb128) 263850253 0)	(res (fn read_uleb128_97c1c41c) 263850253 0)
+libGLProgrammability_355b	libGLProgrammability	_glpDisassemble2Op	DIFFERENT	NOT-ESTABLISHED	other	97bf3b50	(unk stock@97c01780)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	_readCPPline	DIFFERENT	NOT-ESTABLISHED	other	97b87aac/11190 (fn CPPelse)	EXTRA:r5	undef	(gld 4)
+libGLProgrammability_355b	libGLProgrammability	_read_encoded_value_with_base_97c1a468	DIFFERENT	NOT-ESTABLISHED	other	97c1a4a8	(unk stock@97c1a5b4)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	_read_encoded_value_with_base_97c1c498	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	97c1c4d8	(unk stock@97c1c5e4)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	_updateExtensionBehavior	DIFFERENT	NO-EVIDENCE	other	3f2f0	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability_355b	libGLProgrammability	_uw_frame_state_for	DIFFERENT	NOT-ESTABLISHED	other	97c1b4a8/c1c68 (fn read_uleb128)	VALUE:r3	(lin 8 (((res (fn Unwind_Find_FDE) 222447414 0) 1) ((res (fn size_of_encoded_value) 136057627 0) 2)))	(lin 8 (((res (fn Unwind_Find_FDE) 222447414 0) 1) ((res (fn size_of_encoded_value_97c1c3a4) 136057627 0) 2)))
+libGLProgrammability_355b	libGLProgrammability	_uw_update_context_1	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	97c1b6a4/bf374 (fn execute_stack_op)	VALUE:r3	(res (fn read_uleb128) 244149281 0)	(res (fn read_uleb128_97c1c41c) 49255372 0)
+libGLProgrammability_355b	libGLProgrammability	_yylex_CPP	DIFFERENT	DEVIATION-TESTED	credited	12ff8	(fn memcmp)		head-only site
+libGLProgrammability_355b	libGLProgrammability	getOpenGLTypeFromTType	DIFFERENT	NOT-ESTABLISHED	other	97bb9a5c	(unk stock@97bb9cec)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	initializeSymbolTable	DIFFERENT	NOT-ESTABLISHED	other	2c778	(fn FinalizePreprocessor)		head-only site
+libGLProgrammability_355b	libGLProgrammability	std____default_alloc_template_true_0___allocate	DIFFERENT	NO-EVIDENCE	other	25a8	(fn ZNSt24__default_alloc_templateILb1ELi0EE5_LockD4Ev)		head-only site
+libGLProgrammability_355b	libGLProgrammability	std____throw_bad_alloc	DIFFERENT	NO-EVIDENCE	other	97c12d04/1448 (fn cxa_throw)	VALUE:r4	0xa7b7e02c	(gld 4)
+libGLProgrammability_355b	libGLProgrammability	std____throw_bad_cast	DIFFERENT	NO-EVIDENCE	other	97c12d48/b0a1c (fn cxa_throw)	VALUE:r4	0xa7b7e0a4	(gld 4)
+libGLProgrammability_355b	libGLProgrammability	std____throw_bad_exception	DIFFERENT	NO-EVIDENCE	other	97c12cc0/b09bc (fn cxa_throw)	VALUE:r4	0xa7b7e020	(gld 4)
+libGLProgrammability_355b	libGLProgrammability	std____throw_bad_typeid	DIFFERENT	NO-EVIDENCE	other	97c12d8c/b0a7c (fn cxa_throw)	VALUE:r4	0xa7b7e0b0	(gld 4)
+libGLProgrammability_355b	libGLProgrammability	std____throw_domain_error	DIFFERENT	NO-EVIDENCE	other	1560	(fn cxa_throw)		head-only site
+libGLProgrammability_355b	libGLProgrammability	std____throw_invalid_argument	DIFFERENT	NO-EVIDENCE	other	15ec	(fn cxa_throw)		head-only site
+libGLProgrammability_355b	libGLProgrammability	std____throw_length_error	DIFFERENT	NO-EVIDENCE	other	1678	(fn cxa_throw)		head-only site
+libGLProgrammability_355b	libGLProgrammability	std____throw_logic_error	DIFFERENT	NO-EVIDENCE	other	14d4	(fn cxa_throw)		head-only site
+libGLProgrammability_355b	libGLProgrammability	std____throw_out_of_range	DIFFERENT	NO-EVIDENCE	other	1704	(fn cxa_throw)		head-only site
+libGLProgrammability_355b	libGLProgrammability	std____throw_overflow_error	DIFFERENT	NO-EVIDENCE	other	18a8	(fn cxa_throw)		head-only site
+libGLProgrammability_355b	libGLProgrammability	std____throw_range_error	DIFFERENT	NO-EVIDENCE	other	181c	(fn cxa_throw)		head-only site
+libGLProgrammability_355b	libGLProgrammability	std____throw_runtime_error	DIFFERENT	NO-EVIDENCE	other	1790	(fn cxa_throw)		head-only site
+libGLProgrammability_355b	libGLProgrammability	std____throw_underflow_error	DIFFERENT	NO-EVIDENCE	other	1934	(fn cxa_throw)		head-only site
+libGLProgrammability_355b	libGLProgrammability	std__allocator_char___allocate	DIFFERENT	NO-EVIDENCE	other	26d0	(fn ZNSt24__default_alloc_templateILb1ELi0EE5_LockD4Ev)		head-only site
+libGLProgrammability_355b	libGLProgrammability	std__set_new_handler	DIFFERENT	NO-EVIDENCE	other	97c19090	(unk stock@97c190a4)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	std__set_terminate	DIFFERENT	NO-EVIDENCE	other	97c19edc	(unk stock@97c19ef0)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	std__set_unexpected	DIFFERENT	NO-EVIDENCE	other	97c19f50	(unk stock@97c19f64)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	std__terminate	DIFFERENT	NO-EVIDENCE	other	2ad0	(fn ZN10__cxxabiv112__unexpectedEPFvvE)		head-only site
+libGLProgrammability_355b	libGLProgrammability	std__unexpected	DIFFERENT	NO-EVIDENCE	other	bd2d8	(fn keymgr_get_per_thread_data)		head-only site

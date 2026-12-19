@@ -1,0 +1,127 @@
+corpus	row	verdict	site	reg	stock_form	head_form	state
+GA	dyld_stub_binding_helper	SAME-FLOW					UNCOVERED
+GA	__dyld_func_lookup	SAME-FLOW					NOT-ESTABLISHED
+GA	_cxa_atexit_check_2	UNPAIRED					UNCOVERED
+GA	_cxa_atexit_check_1	UNPAIRED					UNCOVERED
+GA	_check_cxa_atexit	UNPAIRED					UNCOVERED
+GA	_find_atexit_10_3	UNPAIRED					UNCOVERED
+GA	_strcmp_island_9b4	UNPAIRED					UNCOVERED
+GA	__dyld_func_lookup_island_9d4	UNPAIRED					UNCOVERED
+GA	_get_globals	UNPAIRED					UNCOVERED
+GA	__keymgr_set_and_unlock_processwide_ptr_island_c04	UNPAIRED					UNCOVERED
+GA	_check_cxa_atexit_island_c24	UNPAIRED					UNCOVERED
+GA	_dlsym_island_c44	UNPAIRED					UNCOVERED
+GA	_find_atexit_10_3_island_c64	UNPAIRED					UNCOVERED
+GA	_dlopen_island_c84	UNPAIRED					UNCOVERED
+GA	_calloc_island_ca4	UNPAIRED					UNCOVERED
+GA	__keymgr_get_and_lock_processwide_ptr_island_cc4	UNPAIRED					UNCOVERED
+GA	_add_routine	UNPAIRED					UNCOVERED
+GA	__keymgr_set_and_unlock_processwide_ptr_island_df0	UNPAIRED					UNCOVERED
+GA	_malloc_island_e10	UNPAIRED					UNCOVERED
+GA	_run_routines	UNPAIRED					NO-EVIDENCE
+GA	__keymgr_get_and_lock_processwide_ptr_island_f54	UNPAIRED					UNCOVERED
+GA	_free_island_f74	UNPAIRED					UNCOVERED
+GA	__keymgr_set_and_unlock_processwide_ptr_island_f94	UNPAIRED					UNCOVERED
+GA	_cxa_atexit_wrapper	UNPAIRED					UNCOVERED
+GA	_run_routines_island_10ec	UNPAIRED					UNCOVERED
+GA	__keymgr_set_and_unlock_processwide_ptr_island_110c	UNPAIRED					UNCOVERED
+GA	__keymgr_get_and_lock_processwide_ptr_island_112c	UNPAIRED					UNCOVERED
+GA	_our_atexit	UNPAIRED					UNCOVERED
+GA	__keymgr_set_and_unlock_processwide_ptr_island_1208	UNPAIRED					UNCOVERED
+GA	_run_routines_island_1228	UNPAIRED					UNCOVERED
+GA	__keymgr_get_and_lock_processwide_ptr_island_1248	UNPAIRED					UNCOVERED
+GA	_atexit_common	UNPAIRED					NO-EVIDENCE
+GA	_malloc_island_1508	UNPAIRED					UNCOVERED
+GA	__keymgr_set_and_unlock_processwide_ptr_island_1528	UNPAIRED					UNCOVERED
+GA	_add_routine_island_1548	UNPAIRED					UNCOVERED
+GA	_get_globals_island_1568	UNPAIRED					UNCOVERED
+GA	___cxa_atexit	UNPAIRED					UNCOVERED
+GA	_atexit_common_island_15e8	UNPAIRED					UNCOVERED
+GA	_atexit	UNPAIRED					NO-EVIDENCE
+GA	_atexit_common_island_1664	UNPAIRED					UNCOVERED
+GA	__SetSurface	SAME-FLOW					NOT-ESTABLISHED
+GA	__SetDestination	SAME-FLOW					VERIFIED-DIFFERENTIAL
+GA	__LockSurface	DIFFERENT	1790	(unk stock@1800)	stock-only site		TRACE-EQUIVALENT
+GA	__LockSurface	DIFFERENT	17b4	(unk stock@1800)	stock-only site		TRACE-EQUIVALENT
+GA	__UnlockSurface	SAME-FLOW					VERIFIED-DIFFERENTIAL
+GA	__SwapSurface	SAME-FLOW					VERIFIED-DIFFERENTIAL
+GA	__Probe	SAME-FLOW					VERIFIED-DIFFERENTIAL
+GA	_window_mode_to_ati_format	SAME-FLOW					TRACE-EQUIVALENT
+GA	__QueryInterface	DIFFERENT	1b10/1a78 (fn CFUUIDGetConstantUUIDWithBytes)	VALUE:r3	(res (fn CFEqual) 43630713 0)	0	TRACE-EQUIVALENT
+GA	__AddRef	SAME-FLOW					VERIFIED-DIFFERENTIAL
+GA	__DecodePixelFormat	DIFFERENT	1c34	(unk stock@1d80)	stock-only site		TRACE-EQUIVALENT
+GA	__DecodePixelFormat	DIFFERENT	1d54	(unk stock@1d80)	stock-only site		TRACE-EQUIVALENT
+GA	_fillTextureWithPattern	DIFFERENT	1f28	(unk stock@2028)	stock-only site		NOT-ESTABLISHED
+GA	__GetCapabilities	SAME-FLOW					TRACE-EQUIVALENT
+GA	__GetBlitter	DIFFERENT	2124	(unk stock@21dc)	stock-only site		TRACE-EQUIVALENT
+GA	__Synchronize	SAME-FLOW					VERIFIED-DIFFERENTIAL
+GA	__GetBeamPosition	SAME-FLOW					VERIFIED-DIFFERENTIAL
+GA	__WaitSurface	DIFFERENT	2284	(unk stock@22c0)	stock-only site		VERIFIED-DIFFERENTIAL
+GA	_ATIRadeonX1000GAFactory	SAME-FLOW					VERIFIED-DIFFERENTIAL
+GA	__Release	SAME-FLOW					TRACE-EQUIVALENT
+GA	__Reset	SAME-FLOW					VERIFIED-DIFFERENTIAL
+GA	__Start	DIFFERENT	2690	(fn printf$LDBLStub)	stock-only site		TRACE-EQUIVALENT
+GA	__Start	DIFFERENT	30c4	(fn printf)		head-only site	TRACE-EQUIVALENT
+GA	__AllocateSurface	DIFFERENT	2c44/38bc (fn bcopy)	UNRESOLVED:r3	(phi (ld (arg 2) 0 4))	(fldunk 4)	TRACE-EQUIVALENT
+GA	__AllocateSurface	DIFFERENT	2c44/38bc (fn bcopy)	UNRESOLVED:r4	(phi (lin 196 (((out io_connect_method_scalarI_scalarO 4 0) 1))))	(fldunk 4)	TRACE-EQUIVALENT
+GA	__AllocateSurface	DIFFERENT	28d8	(unk stock@2ce0)	stock-only site		TRACE-EQUIVALENT
+GA	__AllocateSurface	DIFFERENT	2ca0	(unk stock@2ce0)	stock-only site		TRACE-EQUIVALENT
+GA	__AllocateSurface	DIFFERENT	2cc4	(unk stock@2ce0)	stock-only site		TRACE-EQUIVALENT
+GA	_radeon3DCopySetup	SAME-FLOW					VERIFIED-DIFFERENTIAL
+GA	_radeon3DFillSetup	SAME-FLOW					TRACE-EQUIVALENT
+GA	__Flush	SAME-FLOW					NOT-ESTABLISHED
+GA	__WaitComplete	SAME-FLOW					VERIFIED-DIFFERENTIAL
+GA	__FreeSurface	SAME-FLOW					TRACE-EQUIVALENT
+GA	_createTextureBuffer	DIFFERENT	4234/696c (fn AllocateSurface)	VALUE:r5	0xe720	(gaddr 120732)	TRACE-EQUIVALENT
+GA	_createTextureBuffer	DIFFERENT	4180/6804 (fn FreeSurface)	VALUE:r5	0xe720	(gaddr 120732)	TRACE-EQUIVALENT
+GA	_createTextureBuffer	DIFFERENT	4254	(unk stock@4270)	stock-only site		TRACE-EQUIVALENT
+GA	_createOffscreenBuffer	DIFFERENT	44a4/6d6c (fn AllocateSurface)	VALUE:r5	0xe6bc	(gaddr 120632)	TRACE-EQUIVALENT
+GA	_createOffscreenBuffer	DIFFERENT	43c8/6b8c (fn FreeSurface)	VALUE:r5	0xe6bc	(gaddr 120632)	TRACE-EQUIVALENT
+GA	_createOffscreenBuffer	DIFFERENT	44c4	(unk stock@44e0)	stock-only site		TRACE-EQUIVALENT
+GA	__Stop	DIFFERENT	4544/6e6c (fn FreeSurface)	VALUE:r5	0xe6bc	(gaddr 120632)	NOT-ESTABLISHED
+GA	__Stop	DIFFERENT	4584/6edc (fn FreeSurface)	VALUE:r5	0xe720	(gaddr 120732)	NOT-ESTABLISHED
+GA	_radeonCopy	DIFFERENT	4c38/8074 (fn radeon3DCopySetup)	UNRESOLVED:r4	(phi (sel frozenset({('lin', 56, ((('out', 'IOConnectMapMemory', 3, 0), 1),)), ('lin', 24, ((('ld', ('lin', 128, ((('arg', 0), 1),)), 0, 4), 1),)), ('c', 24)})))	(fldunk 4)	NOT-ESTABLISHED
+GA	_radeonCopy	DIFFERENT	5190/8f08 (fn radeon3DCopySetup)	UNRESOLVED:r4	(phi (sel frozenset({('lin', 56, ((('out', 'IOConnectMapMemory', 3, 0), 1),)), ('c', 24), ('lin', 24, ((('sel', frozenset({('lin', 24, ((('ld', ('lin', 128, ((('arg', 0), 1),)), 0, 4), 1), (('sel', frozenset({('c', 28), ('lin', 22, ((('res', ('fn', 'radeon3DCopySetup'), 246698720, 0), 1),))})), 4))), ('lin', 0, ((('sel', frozenset({('lin', 22, ((('res', ('fn', 'radeon3DCopySetup'), 267005608, 0), 1),)), ('c', 28), ('lin', 22, ((('res', ('fn', 'radeon3DCopySetup'), 246698720, 0), 1),))})), 4), (('sel', frozenset({('lin', 56, ((('out', 'IOConnectMapMemory', 3, 0), 1),)), ('lin', 24, ((('ld', ('lin', 128, ((('arg', 0), 1),)), 0, 4), 1),)), ('c', 24)})), 1)))})), 1),)), ('lin', 48, ((('ld', ('lin', 128, ((('arg', 0), 1),)), 0, 4), 1), (('sel', frozenset({('c', 28), ('lin', 22, ((('res', ('fn', 'radeon3DCopySetup'), 246698720, 0), 1),))})), 4)))})))	(fldunk 4)	NOT-ESTABLISHED
+GA	_radeonCopy	DIFFERENT	5554	(unk stock@5580)	stock-only site		NOT-ESTABLISHED
+GA	_radeonCopyRegionBody	DIFFERENT	fbc8	(fn IOConnectMapMemory)		head-only site	NOT-ESTABLISHED
+GA	_radeonCopyRegionBody	DIFFERENT	10c0c	(fn IOConnectMapMemory)		head-only site	NOT-ESTABLISHED
+GA	_radeonCopyRegionBody	DIFFERENT	11204	(fn IOConnectMapMemory)		head-only site	NOT-ESTABLISHED
+GA	_radeonCopyRegionBody	DIFFERENT	d838	(fn radeon3DCopySetup)		head-only site	NOT-ESTABLISHED
+GA	_radeonCopyRegionBody	DIFFERENT	e7c4	(fn radeon3DCopySetup)		head-only site	NOT-ESTABLISHED
+GA	_radeonCopyRegionBody	DIFFERENT	5f60/b534 (fn radeon3DCopySetup)	UNRESOLVED:r4	TOP	(fldunk 4)	NOT-ESTABLISHED
+GA	_radeonCopyRegionBody	DIFFERENT	64d4/c420 (fn radeon3DCopySetup)	UNRESOLVED:r4	TOP	(fldunk 4)	NOT-ESTABLISHED
+GA	_radeonCopyRegionBody	DIFFERENT	76c0/f92c (fn radeon3DCopySetup)	UNRESOLVED:r4	(phi (lin 24 (((ld (lin 128 (((arg 0) 1))) 0 4) 1))))	(fldunk 4)	NOT-ESTABLISHED
+GA	_radeonCopyRegionBody	DIFFERENT	76c0/f92c (fn radeon3DCopySetup)	UNRESOLVED:r5	TOP	TOP	NOT-ESTABLISHED
+GA	_radeonCopyRegionBody	DIFFERENT	76c0/f92c (fn radeon3DCopySetup)	UNRESOLVED:r6	TOP	TOP	NOT-ESTABLISHED
+GA	_radeonCopyRegionBody	DIFFERENT	7898/fea8 (fn radeon3DCopySetup)	UNRESOLVED:r4	(phi (sel frozenset({('lin', 56, ((('out', 'IOConnectMapMemory', 3, 0), 1),)), ('c', 24)})))	(fldunk 4)	NOT-ESTABLISHED
+GA	_radeonCopyRegionBody	DIFFERENT	7898/fea8 (fn radeon3DCopySetup)	UNRESOLVED:r5	TOP	TOP	NOT-ESTABLISHED
+GA	_radeonCopyRegionBody	DIFFERENT	7898/fea8 (fn radeon3DCopySetup)	UNRESOLVED:r6	TOP	TOP	NOT-ESTABLISHED
+GA	_radeonCopyRegionBody	DIFFERENT	7e04/10f68 (fn radeon3DCopySetup)	UNRESOLVED:r4	(phi (lin 24 (((ld (lin 128 (((arg 0) 1))) 0 4) 1))))	(fldunk 4)	NOT-ESTABLISHED
+GA	_radeonCopyRegionBody	DIFFERENT	7e04/10f68 (fn radeon3DCopySetup)	UNRESOLVED:r5	TOP	TOP	NOT-ESTABLISHED
+GA	_radeonCopyRegionBody	DIFFERENT	7e04/10f68 (fn radeon3DCopySetup)	UNRESOLVED:r6	TOP	TOP	NOT-ESTABLISHED
+GA	_radeonCopyRegionBody	DIFFERENT	7fec/11504 (fn radeon3DCopySetup)	UNRESOLVED:r4	(phi (sel frozenset({('lin', 56, ((('out', 'IOConnectMapMemory', 4, 4), 1),)), ('c', 24)})))	(fldunk 4)	NOT-ESTABLISHED
+GA	_radeonCopyRegionBody	DIFFERENT	7fec/11504 (fn radeon3DCopySetup)	UNRESOLVED:r5	TOP	TOP	NOT-ESTABLISHED
+GA	_radeonCopyRegionBody	DIFFERENT	7fec/11504 (fn radeon3DCopySetup)	UNRESOLVED:r6	TOP	TOP	NOT-ESTABLISHED
+GA	_radeonCopyRegionBody	DIFFERENT	5620	(unk stock@8240)	stock-only site		NOT-ESTABLISHED
+GA	_radeonCopyRegionBody	DIFFERENT	81d4	(unk stock@8240)	stock-only site		NOT-ESTABLISHED
+GA	_radeonCopyRegionBody	DIFFERENT	81e8	(unk stock@8240)	stock-only site		NOT-ESTABLISHED
+GA	_radeonCopyRegionBody	DIFFERENT	81f4	(unk stock@8240)	stock-only site		NOT-ESTABLISHED
+GA	_radeonFill	DIFFERENT-EXTRA	86b8/11b7c (fn createOffscreenBuffer)	EXTRA:r5	(op adde (op subfic (op xor 3 (ld (lin 112 (((arg 0) 1))) 0 4)) 0) (op xor 3 (ld (lin 112 (((arg 0) 1))) 0 4)))	undef	TRACE-EQUIVALENT
+GA	_radeonFill	DIFFERENT-EXTRA	86e0/11bc0 (fn createTextureBuffer)	EXTRA:r6	(op adde (op subfic (op xor 3 (ld (lin 112 (((arg 0) 1))) 0 4)) 0) (op xor 3 (ld (lin 112 (((arg 0) 1))) 0 4)))	undef	TRACE-EQUIVALENT
+GA	_radeonFill	DIFFERENT-EXTRA	8730/11c60 (fn fillTextureWithPattern)	UNRESOLVED:r4	(sel frozenset({('op', 'and', ('arg', 3), ('c', 2147479552)), ('c', 24576)}))	(op and (arg 3) 0x7ffff000)	TRACE-EQUIVALENT
+GA	_radeonFill	DIFFERENT-EXTRA	a2c4/16470 (fn radeon3DCopySetup)	UNRESOLVED:r4	TOP	(fldunk 4)	TRACE-EQUIVALENT
+GA	_radeonFill	DIFFERENT-EXTRA	a2c4/16470 (fn radeon3DCopySetup)	UNRESOLVED:r6	(phi (sel frozenset({('ld', ('lin', 48, ((('gld', 4), 1),)), 0, 4), ('c', 11)})))	(fldunk 4)	TRACE-EQUIVALENT
+GA	_radeonFill	DIFFERENT-EXTRA	8438/17060 (fn radeon3DFillSetup)	UNRESOLVED:r3	(phi (ld (lin 128 (((arg 0) 1))) 0 4))	(fldunk 4)	TRACE-EQUIVALENT
+GA	_radeonHighlight	DIFFERENT-EXTRA	a5f4/177f8 (fn createOffscreenBuffer)	EXTRA:r5	(op adde (op subfic (op xor 3 (ld (lin 112 (((arg 0) 1))) 0 4)) 0) (op xor 3 (ld (lin 112 (((arg 0) 1))) 0 4)))	undef	NOT-ESTABLISHED
+GA	_radeonHighlight	DIFFERENT-EXTRA	b7fc/19f38 (fn radeon3DCopySetup)	UNRESOLVED:r4	(sel frozenset({('lin', 56, ((('out', 'IOConnectMapMemory', 3, 0), 1),)), ('lin', 888, ((('ld', ('lin', 128, ((('arg', 0), 1),)), 0, 4), 1),)), ('c', 24), ('lin', 864, ((('sel', frozenset({('lin', 56, ((('out', 'IOConnectMapMemory', 4, 4), 1),)), ('lin', 24, ((('ld', ('lin', 128, ((('arg', 0), 1),)), 0, 4), 1),)), ('c', 24)})), 1),))}))	(fldunk 4)	NOT-ESTABLISHED
+GA	_radeonHighlight	DIFFERENT-EXTRA	b7fc/19f38 (fn radeon3DCopySetup)	UNRESOLVED:r6	(sel frozenset({('ld', ('lin', 48, ((('gld', 4), 1),)), 0, 4), ('c', 11), ('c', 12)}))	(fldunk 4)	NOT-ESTABLISHED
+GA	_radeonSolidScanlines	DIFFERENT	bdf0/1ad10 (fn createTextureBuffer)	EXTRA:r6	(op adde (op subfic (op xor 3 (ld (lin 112 (((arg 0) 1))) 0 4)) 0) (op xor 3 (ld (lin 112 (((arg 0) 1))) 0 4)))	undef	TRACE-EQUIVALENT
+GA	_radeonSolidScanlines	DIFFERENT	c3dc/1b924 (fn radeon3DCopySetup)	UNRESOLVED:r4	TOP	(fldunk 4)	TRACE-EQUIVALENT
+GA	_radeonSolidScanlines	DIFFERENT	c3dc/1b924 (fn radeon3DCopySetup)	VALUE:r5	(lin 12 (((gld 4) 1)))	0x38020260	TRACE-EQUIVALENT
+GA	_radeonSolidScanlines	DIFFERENT	bbe0/1a964 (fn radeon3DFillSetup)	UNRESOLVED:r3	(sel frozenset({('ld', ('lin', 128, ((('arg', 0), 1),)), 0, 4), ('lin', 32, ((('out', 'IOConnectMapMemory', 3, 0), 1),)), ('c', 0)}))	(fldunk 4)	TRACE-EQUIVALENT
+GA	_printf_LDBLStub	UNPAIRED					NO-EVIDENCE
+GA	_savef17	SAME-FLOW					UNCOVERED
+GA	_savef20	SAME-FLOW					UNCOVERED
+GA	_savef22	SAME-FLOW					UNCOVERED
+GA	_savef25	SAME-FLOW					UNCOVERED
+GA	___stub_getrealaddr	UNPAIRED					UNCOVERED

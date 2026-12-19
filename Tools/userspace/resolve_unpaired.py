@@ -25,7 +25,7 @@ def sig(img, a, size):
         out.append(m + (':' + ','.join(imm) if imm else ''))
     return out
 def main():
-    corp = sys.argv[1]; unp = [l.rstrip('\n').split('\t')[1] for l in open(sys.argv[2]) if l.split('\t')[0] == corp and l.split('\t')[2] == 'UNPAIRED']
+    corp = sys.argv[1]; unp = [l.rstrip('\n').split('\t')[1] for l in open(sys.argv[2]) if l.split('\t')[0] == corp and l.rstrip('\n').split('\t')[2] == 'UNPAIRED']
     sf, hf = cf.CORP[corp]
     rows = {r[1]: r for r in (l.rstrip('\n').split('\t') for l in open(cf.LEDGER)) if r[0] == corp}
     S = cf.Img(cf.IMG + sf, True); H = cf.Img(cf.IMG + hf, False)

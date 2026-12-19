@@ -1,0 +1,136 @@
+binary	corpus	row	verdict	state	group	first_site	first_reg	stock_form	head_form
+GA	GA	__AllocateSurface	DIFFERENT	TRACE-EQUIVALENT	credited	28d8	(unk stock@2ce0)	stock-only site	
+GA	GA	__DecodePixelFormat	DIFFERENT	TRACE-EQUIVALENT	credited	1c34	(unk stock@1d80)	stock-only site	
+GA	GA	__GetBlitter	DIFFERENT	TRACE-EQUIVALENT	credited	2124	(unk stock@21dc)	stock-only site	
+GA	GA	__LockSurface	DIFFERENT	TRACE-EQUIVALENT	credited	1790	(unk stock@1800)	stock-only site	
+GA	GA	__QueryInterface	DIFFERENT	TRACE-EQUIVALENT	credited	1b10/1a78 (fn CFUUIDGetConstantUUIDWithBytes)	VALUE:r3	(res (fn CFEqual) 43630713 0)	0
+GA	GA	__Start	DIFFERENT	TRACE-EQUIVALENT	credited	2690	(fn printf$LDBLStub)	stock-only site	
+GA	GA	__WaitSurface	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	2284	(unk stock@22c0)	stock-only site	
+GA	GA	_createOffscreenBuffer	DIFFERENT	TRACE-EQUIVALENT	credited	44a4/6d6c (fn AllocateSurface)	VALUE:r5	0xe6bc	(gaddr 120632)
+GA	GA	_createTextureBuffer	DIFFERENT	TRACE-EQUIVALENT	credited	4234/696c (fn AllocateSurface)	VALUE:r5	0xe720	(gaddr 120732)
+GA	GA	_radeonFill	DIFFERENT-EXTRA	TRACE-EQUIVALENT	credited	86b8/11b7c (fn createOffscreenBuffer)	EXTRA:r5	(op adde (op subfic (op xor 3 (ld (lin 112 (((arg 0) 1))) 0 4)) 0) (op xor 3 (ld (lin 112 (((arg 0) 1))) 0 4)))	undef
+GA	GA	_radeonSolidScanlines	DIFFERENT	TRACE-EQUIVALENT	credited	bdf0/1ad10 (fn createTextureBuffer)	EXTRA:r6	(op adde (op subfic (op xor 3 (ld (lin 112 (((arg 0) 1))) 0 4)) 0) (op xor 3 (ld (lin 112 (((arg 0) 1))) 0 4)))	undef
+GLDriver	GLDriver	Block__dtor_ea270	DIFFERENT	DEVIATION-TESTED	credited	ea370	(unk stock@ea390)	stock-only site	
+GLDriver	GLDriver	ImmedConstBuffer__vslot15	DIFFERENT	DEVIATION-TESTED	credited	1269d4	(unk stock@1269f8)	stock-only site	
+GLDriver	GLDriver	ImmedConstBuffer__vslot167	DIFFERENT	DEVIATION-TESTED	credited	126d1c	(unk stock@126d40)	stock-only site	
+GLDriver	GLDriver	ImmedConstBuffer__vslot171	DIFFERENT	DEVIATION-TESTED	credited	126da4	(fn LoopRegister__ctor)	stock-only site	
+GLDriver	GLDriver	ImmedConstBuffer__vslot175	DIFFERENT	DEVIATION-TESTED	credited	126ff4	(fn LoopIndexedConstSet__ctor)	stock-only site	
+GLDriver	GLDriver	ImmedConstBuffer__vslot179	DIFFERENT	DEVIATION-TESTED	credited	126f68	(fn LoopIndexedInputSet__ctor)	stock-only site	
+GLDriver	GLDriver	ImmedConstBuffer__vslot183	DIFFERENT	DEVIATION-TESTED	credited	126edc	(fn LoopIndexedOutputSet__ctor)	stock-only site	
+GLDriver	GLDriver	ImmedConstBuffer__vslot191	DIFFERENT	DEVIATION-TESTED	credited	127110	(unk stock@127134)	stock-only site	
+GLDriver	GLDriver	ImmedConstBuffer__vslot235	DIFFERENT	DEVIATION-TESTED	credited	126948	(unk stock@12696c)	stock-only site	
+GLDriver	GLDriver	ImmedConstBuffer__vslot283	DIFFERENT	DEVIATION-TESTED	credited	12683c	(unk stock@126860)	stock-only site	
+GLDriver	GLDriver	ImmedConstBuffer__vslot35	DIFFERENT	DEVIATION-TESTED	credited	126c90	(unk stock@126cb4)	stock-only site	
+GLDriver	GLDriver	ImmedConstBuffer__vslot83	DIFFERENT	DEVIATION-TESTED	credited	126aec	(unk stock@126b10)	stock-only site	
+GLDriver	GLDriver	TypedValueArray__createForType	DIFFERENT	DEVIATION-TESTED	credited	193c70	(unk stock@193c94)	stock-only site	
+GLDriver	GLDriver	gldValidatePointSize	DIFFERENT	DEVIATION-TESTED	credited	578f0	(fn gldValidateViewportPolygonOffset)		head-only site
+GLDriver	GLDriver	ildisDisassembleBody	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	e078c/f313c (fn ildisRun)	VALUE:r4	(res (fn memset) 197321138 1)	(arg 0)
+GLDriver	GLDriver	ildisPrintProgram	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	e06bc/f3018 (fn ildisPrintHeader)	VALUE:r4	(res (fn ildisSkipToken) 61234146 1)	(arg 0)
+GLDriver	GLDriver	vsDisassemble	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	d02e0	(fn scDisasmPrintf)	stock-only site	
+GLEngine	GLEngine	_glGetString_Exec	DIFFERENT	DEVIATION-TESTED	credited	11cd0	(fn memcpy)	stock-only site	
+GLEngine	GLEngine	_glPNTrianglesfATIX_CompExec	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	7e428	(fn glPNTrianglesfATIX_Exec)	stock-only site	
+GLEngine	GLEngine	_glUniformMatrix4fvARB_Comp	DIFFERENT	DEVIATION-TESTED	credited	9f930	(fn gleAddListItem)		head-only site
+GLEngine	GLEngine	_gleCreateFuncCacheElem	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	206f8	(unk head@12dc24)		head-only site
+GLEngine	GLEngine	_gleImagingPackData	DIFFERENT-EXTRA	VERIFIED-DIFFERENTIAL	closed	d2980/edf24 (fn glgProcessPixels)	EXTRA:r5	undef	(sp -256)
+GLEngine	GLEngine	_gleImagingUnpackData	DIFFERENT-EXTRA	VERIFIED-DIFFERENTIAL	closed	d2848/eddc4 (fn glgProcessPixels)	EXTRA:r5	undef	(sp -256)
+VA	VA	ava_display_subpicture	DIFFERENT	TRACE-EQUIVALENT	credited	5608/8b50 (fn ava_dcache_flush_range)	EXTRA:r6	undef	(sp -128)
+VA	VA	ava_emit_deint_field_quad	DIFFERENT	TRACE-EQUIVALENT	credited	187d8	(unk head@12a2c)		head-only site
+VA	VA	ava_emit_textured_quad	DIFFERENT	TRACE-EQUIVALENT	credited	12850	(unk head@12a2c)		head-only site
+VA	VA	ava_get_frame	DIFFERENT-EXTRA	TRACE-EQUIVALENT	credited	4200/5b4c (fn ava_dcache_flush_range_sync)	EXTRA:r6	undef	(ld (arg 2) 0 4)
+VA	VA	ava_render_convert_frame	DIFFERENT	TRACE-EQUIVALENT	credited	a7b8/142ec (fn ava_emit_shader_constants)	VALUE:r4	0xeb7c	(gaddr 113548)
+VA	VA	ava_render_convert_frame_yuv2	DIFFERENT	TRACE-EQUIVALENT	credited	accc/14d30 (fn ava_emit_shader_constants)	VALUE:r4	0xec24	(gaddr 113716)
+VA	VA	ava_render_deinterlace_pass	DIFFERENT	TRACE-EQUIVALENT	credited	c974/19320 (fn ava_emit_shader_constants)	VALUE:r4	0xece4	(gaddr 113908)
+VA	VA	ava_render_pass_47	DIFFERENT	TRACE-EQUIVALENT	credited	bdd8/17afc (fn ava_emit_shader_constants)	VALUE:r4	0xecb4	(gaddr 113860)
+VA	VA	ava_render_scale_pass	DIFFERENT	TRACE-EQUIVALENT	credited	b72c/16ca4 (fn ava_emit_shader_constants)	VALUE:r4	0xec84	(gaddr 113812)
+VA	VA	ava_render_source_rect_pass	DIFFERENT	TRACE-EQUIVALENT	credited	ba60/172dc (fn ava_emit_shader_constants)	VALUE:r4	0xeb7c	(gaddr 113548)
+VA	VA	ava_render_subpicture_pass	DIFFERENT	TRACE-EQUIVALENT	credited	ce7c/19f04 (fn ava_emit_shader_constants)	VALUE:r4	0xeef4	(gaddr 114436)
+VA	VA	ava_setup_decode	DIFFERENT	TRACE-EQUIVALENT	credited	4684/6730 (fn ava_build_block_grid)	VALUE:r4	(res (fn ava_build_stage_programs) 54416691 1)	(fldunk 4)
+VA	VA	ava_setup_subpicture	DIFFERENT	TRACE-EQUIVALENT	credited	51b0	(unk stock@51c8)	stock-only site	
+libGLProgrammability	libGLProgrammability	BindingTable__FindAttribBindingLocationByName	DIFFERENT	DEVIATION-TESTED	credited	41a80	(fn ZN7BindingD1Ev)		head-only site
+libGLProgrammability	libGLProgrammability	BindingTable__FindClientUniformBindingLocationByName	DIFFERENT	DEVIATION-TESTED	credited	42668	(fn ZNK7Binding11GetLocationEv)		head-only site
+libGLProgrammability	libGLProgrammability	OutputConstantUnion	DIFFERENT	DEVIATION-TESTED	credited	1cbcc	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	libGLProgrammability	ParseAggregate	DIFFERENT	DEVIATION-TESTED	credited	1e98c	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	libGLProgrammability	ParseOperand__GetLogicalSize	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	97bbbe04	(fn ZNK12ParseOperand11GetBaseSizeEv)	stock-only site	
+libGLProgrammability	libGLProgrammability	ParseSymbol	DIFFERENT	DEVIATION-TESTED	credited	1dd50	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	libGLProgrammability	TAllocation__checkAllocList	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	97ba0454	(fn ZNK11TAllocation15checkGuardBlockEPhhPc)	stock-only site	
+libGLProgrammability	libGLProgrammability	TGenericLinker__CollectClientAttributeBindings	DIFFERENT	DEVIATION-TESTED	credited	45dac	(fn ZN12BindingTable24NextAttribRequestBindingEP7Binding)		head-only site
+libGLProgrammability	libGLProgrammability	TGenericLinker__getActiveAttrib	DIFFERENT	DEVIATION-TESTED	credited	97bb85e4	(fn ZN12BindingTable23GetAttribBindingByIndexEl)	stock-only site	
+libGLProgrammability	libGLProgrammability	TGenericLinker__getActiveUniform	DIFFERENT	DEVIATION-TESTED	credited	97bb8478	(fn ZN12BindingTable25FindUniformBindingByIndexEl)	stock-only site	
+libGLProgrammability	libGLProgrammability	TIntermAggregate__compileNode	DIFFERENT	DEVIATION-TESTED	credited	97bbffd4	(unk stock@97bc132c)	stock-only site	
+libGLProgrammability	libGLProgrammability	TIntermBinary__compileNode	DIFFERENT	DEVIATION-TESTED	credited	97bbf3bc/51ce0 (fn ZN17TPPStreamCompiler19getOperandAsDestVarEP12ParseOperand)	VALUE:r5	(out ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_S2_ 3 4)	(out ZN17TPPStreamCompiler21getOperandAsSourceVarEP12ParseOperand 3 4)
+libGLProgrammability	libGLProgrammability	TIntermediate__addBinaryMath	DIFFERENT	DEVIATION-TESTED	credited	194d0	(fn ZN13TIntermediate13addConversionE9TOperatorRK5TTypeP12TIntermTyped)		head-only site
+libGLProgrammability	libGLProgrammability	TIntermediate__addConversion	DIFFERENT	DEVIATION-TESTED	credited	18054	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	libGLProgrammability	TIntermediate__addUnaryMath	DIFFERENT	DEVIATION-TESTED	credited	18754	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	libGLProgrammability	TIntermediate__promoteConstantUnion	DIFFERENT	DEVIATION-TESTED	credited	25810	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	libGLProgrammability	TPPStreamCompiler__construct	DIFFERENT	DEVIATION-TESTED	credited	5e070	(fn TPPStreamCompiler__constructMatrixResize)		head-only site
+libGLProgrammability	libGLProgrammability	TPPStreamCompiler__constructElement	DIFFERENT-EXTRA	DEVIATION-TESTED	credited	97bc6fbc/5cb94 (fn ZN17TPPStreamCompiler21getOperandAsSourceVarEP12ParseOperand)	EXTRA:r6	undef	(phi (arg 3))
+libGLProgrammability	libGLProgrammability	TPPStreamCompiler__getOperandAsSourceVar	DIFFERENT-EXTRA	DEVIATION-TESTED	credited	97bc8c4c/59450 (fn ZN17TPPStreamCompiler5errorEbPKcS1_z)	EXTRA:r9	undef	4
+libGLProgrammability	libGLProgrammability	TParseContext__addConstMatrixNode	DIFFERENT-EXTRA	DEVIATION-TESTED	credited	97b9f6d0/281c4 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r9	undef	(arg 2)
+libGLProgrammability	libGLProgrammability	TParseContext__addConstVectorNode	DIFFERENT	DEVIATION-TESTED	credited	285b8	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	libGLProgrammability	TParseContext__addConstructor	DIFFERENT	DEVIATION-TESTED	credited	97b9ed58/27204 (fn ZN13TIntermediate15removeChildNodeER7TVectorIP11TIntermNodeER5TTypeRiRN9__gnu_cxx17__normal_iteratorIPS2_St6vectorIS2_14pool_allocatorIS2_EEEEP16TIntermAggregate)	VALUE:r4	(res (indirect (ld (lin 100 (((ld (res (indirect (ld (lin 28 (((ld (arg 1) 0 4) 1))) 0 4)) 174116863 0) 0 4) 1))) 0 4)) 249192940 0)	(res (indirect (ld (lin 100 (((ld (res (indirect (ld (lin 28 (((ld (arg 1) 0 4) 1))) 0 4)) 47279037 0) 0 4) 1))) 0 4)) 141210959 0)
+libGLProgrammability	libGLProgrammability	TParseContext__arraySetMaxSize	DIFFERENT	DEVIATION-TESTED	credited	2aba4	(fn Z22GetGlobalPoolAllocatorv)		head-only site
+libGLProgrammability	libGLProgrammability	TParseContext__constErrorCheck	DIFFERENT-EXTRA	VERIFIED-DIFFERENTIAL	closed	97b9af38/20964 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r8	undef	(arg 1)
+libGLProgrammability	libGLProgrammability	TParseContext__error	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	1fb20	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability	libGLProgrammability	TParseContext__executeInitializer	DIFFERENT	DEVIATION-TESTED	credited	294a0	(fn ZN13TIntermediate13addConversionE9TOperatorRK5TTypeP12TIntermTyped)		head-only site
+libGLProgrammability	libGLProgrammability	TParseContext__extensionErrorCheck	DIFFERENT	DEVIATION-TESTED	credited	265d0	(fn Z22GetGlobalPoolAllocatorv)		head-only site
+libGLProgrammability	libGLProgrammability	TParseContext__findFunction	DIFFERENT	DEVIATION-TESTED	credited	2a368	(fn TParseContext__findFunctionImplicit)		head-only site
+libGLProgrammability	libGLProgrammability	TParseContext__samplerErrorCheck	DIFFERENT-EXTRA	VERIFIED-DIFFERENTIAL	closed	97b9bc68/25ec8 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r8	undef	(arg 2)
+libGLProgrammability	libGLProgrammability	TParseContext__structQualifierErrorCheck	DIFFERENT-EXTRA	VERIFIED-DIFFERENTIAL	closed	97b9bce4/25f78 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r10	undef	(arg 0)
+libGLProgrammability	libGLProgrammability	_InitCPP	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	f090	(fn strncpy)		head-only site
+libGLProgrammability	libGLProgrammability	_PPCRuntimeCompilerFree	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	97bd7f40	(fn PPCTextureSamplerFree)	stock-only site	
+libGLProgrammability	libGLProgrammability	_PPParserGetPart	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	4968	(fn PPParserMacroGetReplaceString)		head-only site
+libGLProgrammability	libGLProgrammability	_ShCompile	DIFFERENT	DEVIATION-TESTED	credited	2d308	(fn FinalizePreprocessor)		head-only site
+libGLProgrammability	libGLProgrammability	_ShGetNumActiveAttributes	DIFFERENT	DEVIATION-TESTED	credited	97ba1f24	(fn ZN12BindingTable29GetNumActiveAttributeBindingsEv)	stock-only site	
+libGLProgrammability	libGLProgrammability	_ShGetNumActiveUniforms	DIFFERENT	DEVIATION-TESTED	credited	97ba1f8c	(fn ZN12BindingTable27GetNumActiveUniformBindingsEv)	stock-only site	
+libGLProgrammability	libGLProgrammability	__ZN13TIntermediate15removeChildNodeER7TVectorIP11TIntermNodeER5TTypeRiRN9__gnu_cxx17__normal_iteratorIPS2_St6vectorIS2_14pool_allocatorIS2_EEEEP16TIntermAggregate	DIFFERENT	DEVIATION-TESTED	credited	97b96638/1b948 indirect	VALUE:r4	(res (indirect (ld (lin 24 (((ld (ld (ld (lin 4 (((res (indirect (ld (lin 100 (((ld (arg 5) 0 4) 1))) 0 4)) 204828892 0) 1))) 0 4) 0 4) 0 4) 1))) 0 4)) 147422274 0)	(arg 5)
+libGLProgrammability	libGLProgrammability	__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_i	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	97bc82cc/5aea8 (fn ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandi)	VALUE:r4	(sp -32)	(lin 64 (((op and 0xfffffff0 (lin 34 (((arg 3) 4)))) 4294967295) ((sp -184) 1)))
+libGLProgrammability	libGLProgrammability	__ZN9TVariableC1ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	DIFFERENT	DEVIATION-TESTED	credited	2f19c	(fn ZN14TPoolAllocator8allocateEm)		head-only site
+libGLProgrammability	libGLProgrammability	__ZN9TVariableC2ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	DIFFERENT	DEVIATION-TESTED	credited	2f00c	(fn ZN14TPoolAllocator8allocateEm)		head-only site
+libGLProgrammability	libGLProgrammability	__ZNSt13runtime_errorC4ERKSs	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	97c17e08	(unk stock@97c17e20)	stock-only site	
+libGLProgrammability	libGLProgrammability	_read_encoded_value_with_base_97c1c498	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	97c1c4d8	(unk stock@97c1c5e4)	stock-only site	
+libGLProgrammability	libGLProgrammability	_uw_update_context_1	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	97c1b6a4/bf374 (fn execute_stack_op)	VALUE:r3	(res (fn read_uleb128) 29123789 0)	(res (fn read_uleb128_97c1c41c) 74917731 0)
+libGLProgrammability	libGLProgrammability	_yylex_CPP	DIFFERENT	DEVIATION-TESTED	credited	12f58	(fn memcmp)		head-only site
+libGLProgrammability_355b	libGLProgrammability	BindingTable__FindAttribBindingLocationByName	DIFFERENT	DEVIATION-TESTED	credited	41a70	(fn ZN7BindingD1Ev)		head-only site
+libGLProgrammability_355b	libGLProgrammability	BindingTable__FindClientUniformBindingLocationByName	DIFFERENT	DEVIATION-TESTED	credited	42658	(fn ZNK7Binding11GetLocationEv)		head-only site
+libGLProgrammability_355b	libGLProgrammability	OutputConstantUnion	DIFFERENT	DEVIATION-TESTED	credited	1cc6c	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability_355b	libGLProgrammability	ParseAggregate	DIFFERENT	DEVIATION-TESTED	credited	1ea2c	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability_355b	libGLProgrammability	ParseOperand__GetLogicalSize	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	97bbbe04	(fn ZNK12ParseOperand11GetBaseSizeEv)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	ParseSymbol	DIFFERENT	DEVIATION-TESTED	credited	1ddf0	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability_355b	libGLProgrammability	TAllocation__checkAllocList	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	97ba0454	(fn ZNK11TAllocation15checkGuardBlockEPhhPc)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	TGenericLinker__CollectClientAttributeBindings	DIFFERENT	DEVIATION-TESTED	credited	45d9c	(fn ZN12BindingTable24NextAttribRequestBindingEP7Binding)		head-only site
+libGLProgrammability_355b	libGLProgrammability	TGenericLinker__getActiveAttrib	DIFFERENT	DEVIATION-TESTED	credited	97bb85e4	(fn ZN12BindingTable23GetAttribBindingByIndexEl)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	TGenericLinker__getActiveUniform	DIFFERENT	DEVIATION-TESTED	credited	97bb8478	(fn ZN12BindingTable25FindUniformBindingByIndexEl)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	TIntermAggregate__compileNode	DIFFERENT	DEVIATION-TESTED	credited	97bbffd4	(unk stock@97bc132c)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	TIntermBinary__compileNode	DIFFERENT	DEVIATION-TESTED	credited	97bbf3bc/51cd0 (fn ZN17TPPStreamCompiler19getOperandAsDestVarEP12ParseOperand)	VALUE:r5	(out ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_S2_ 3 4)	(out ZN17TPPStreamCompiler21getOperandAsSourceVarEP12ParseOperand 3 4)
+libGLProgrammability_355b	libGLProgrammability	TIntermediate__addBinaryMath	DIFFERENT	DEVIATION-TESTED	credited	19570	(fn ZN13TIntermediate13addConversionE9TOperatorRK5TTypeP12TIntermTyped)		head-only site
+libGLProgrammability_355b	libGLProgrammability	TIntermediate__addConversion	DIFFERENT	DEVIATION-TESTED	credited	180f4	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability_355b	libGLProgrammability	TIntermediate__addUnaryMath	DIFFERENT	DEVIATION-TESTED	credited	187f4	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability_355b	libGLProgrammability	TIntermediate__promoteConstantUnion	DIFFERENT	DEVIATION-TESTED	credited	258b0	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability_355b	libGLProgrammability	TPPStreamCompiler__construct	DIFFERENT	DEVIATION-TESTED	credited	5e060	(fn TPPStreamCompiler__constructMatrixResize)		head-only site
+libGLProgrammability_355b	libGLProgrammability	TPPStreamCompiler__constructElement	DIFFERENT-EXTRA	DEVIATION-TESTED	credited	97bc6fbc/5cb84 (fn ZN17TPPStreamCompiler21getOperandAsSourceVarEP12ParseOperand)	EXTRA:r6	undef	(phi (arg 3))
+libGLProgrammability_355b	libGLProgrammability	TPPStreamCompiler__getOperandAsSourceVar	DIFFERENT-EXTRA	DEVIATION-TESTED	credited	97bc8c4c/59440 (fn ZN17TPPStreamCompiler5errorEbPKcS1_z)	EXTRA:r9	undef	4
+libGLProgrammability_355b	libGLProgrammability	TParseContext__addConstMatrixNode	DIFFERENT-EXTRA	DEVIATION-TESTED	credited	97b9f6d0/28264 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r9	undef	(arg 2)
+libGLProgrammability_355b	libGLProgrammability	TParseContext__addConstVectorNode	DIFFERENT	DEVIATION-TESTED	credited	28658	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability_355b	libGLProgrammability	TParseContext__addConstructor	DIFFERENT	DEVIATION-TESTED	credited	97b9ed58/272a4 (fn ZN13TIntermediate15removeChildNodeER7TVectorIP11TIntermNodeER5TTypeRiRN9__gnu_cxx17__normal_iteratorIPS2_St6vectorIS2_14pool_allocatorIS2_EEEEP16TIntermAggregate)	VALUE:r4	(res (indirect (ld (lin 100 (((ld (res (indirect (ld (lin 28 (((ld (arg 1) 0 4) 1))) 0 4)) 130542697 0) 0 4) 1))) 0 4)) 231720962 0)	(res (indirect (ld (lin 100 (((ld (res (indirect (ld (lin 28 (((ld (arg 1) 0 4) 1))) 0 4)) 214193713 0) 0 4) 1))) 0 4)) 241966149 0)
+libGLProgrammability_355b	libGLProgrammability	TParseContext__arraySetMaxSize	DIFFERENT	DEVIATION-TESTED	credited	2ac04	(fn Z22GetGlobalPoolAllocatorv)		head-only site
+libGLProgrammability_355b	libGLProgrammability	TParseContext__constErrorCheck	DIFFERENT-EXTRA	VERIFIED-DIFFERENTIAL	closed	97b9af38/20a04 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r8	undef	(arg 1)
+libGLProgrammability_355b	libGLProgrammability	TParseContext__error	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	1fbc0	(fn ZN13TInfoSinkBase6appendEPKc)		head-only site
+libGLProgrammability_355b	libGLProgrammability	TParseContext__executeInitializer	DIFFERENT	DEVIATION-TESTED	credited	97b9dfa0/2929c (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r10	undef	(ld (ld (lin 4 (((arg 0) 1))) 0 4) 0 4)
+libGLProgrammability_355b	libGLProgrammability	TParseContext__extensionErrorCheck	DIFFERENT	DEVIATION-TESTED	credited	26670	(fn Z22GetGlobalPoolAllocatorv)		head-only site
+libGLProgrammability_355b	libGLProgrammability	TParseContext__findFunction	DIFFERENT	DEVIATION-TESTED	credited	2a3c8	(fn TParseContext__findFunctionImplicit)		head-only site
+libGLProgrammability_355b	libGLProgrammability	TParseContext__samplerErrorCheck	DIFFERENT-EXTRA	VERIFIED-DIFFERENTIAL	closed	97b9bc68/25f68 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r8	undef	(arg 2)
+libGLProgrammability_355b	libGLProgrammability	TParseContext__structQualifierErrorCheck	DIFFERENT-EXTRA	VERIFIED-DIFFERENTIAL	closed	97b9bce4/26018 (fn ZN13TParseContext5errorEiPKcS1_S1_z)	EXTRA:r10	undef	(arg 0)
+libGLProgrammability_355b	libGLProgrammability	_InitCPP	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	f130	(fn strncpy)		head-only site
+libGLProgrammability_355b	libGLProgrammability	_PPCRuntimeCompilerFree	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	97bd7f40	(fn PPCTextureSamplerFree)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	_PPParserGetPart	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	4a08	(fn PPParserMacroGetReplaceString)		head-only site
+libGLProgrammability_355b	libGLProgrammability	_ShCompile	DIFFERENT	DEVIATION-TESTED	credited	2d368	(fn FinalizePreprocessor)		head-only site
+libGLProgrammability_355b	libGLProgrammability	_ShGetNumActiveAttributes	DIFFERENT	DEVIATION-TESTED	credited	97ba1f24	(fn ZN12BindingTable29GetNumActiveAttributeBindingsEv)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	_ShGetNumActiveUniforms	DIFFERENT	DEVIATION-TESTED	credited	97ba1f8c	(fn ZN12BindingTable27GetNumActiveUniformBindingsEv)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	__ZN13TIntermediate15removeChildNodeER7TVectorIP11TIntermNodeER5TTypeRiRN9__gnu_cxx17__normal_iteratorIPS2_St6vectorIS2_14pool_allocatorIS2_EEEEP16TIntermAggregate	DIFFERENT	DEVIATION-TESTED	credited	97b96638/1b9e8 indirect	VALUE:r4	(res (indirect (ld (lin 24 (((ld (ld (ld (lin 4 (((res (indirect (ld (lin 100 (((ld (arg 5) 0 4) 1))) 0 4)) 69778696 0) 1))) 0 4) 0 4) 0 4) 1))) 0 4)) 54144119 0)	(arg 5)
+libGLProgrammability_355b	libGLProgrammability	__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_i	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	97bc82cc/5ae98 (fn ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandi)	VALUE:r4	(sp -32)	(lin 64 (((op and 0xfffffff0 (lin 34 (((arg 3) 4)))) 4294967295) ((sp -184) 1)))
+libGLProgrammability_355b	libGLProgrammability	__ZN9TVariableC1ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	DIFFERENT	DEVIATION-TESTED	credited	2f1fc	(fn ZN14TPoolAllocator8allocateEm)		head-only site
+libGLProgrammability_355b	libGLProgrammability	__ZN9TVariableC2ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	DIFFERENT	DEVIATION-TESTED	credited	2f06c	(fn ZN14TPoolAllocator8allocateEm)		head-only site
+libGLProgrammability_355b	libGLProgrammability	__ZNSt13runtime_errorC4ERKSs	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	97c17e08	(unk stock@97c17e20)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	_read_encoded_value_with_base_97c1c498	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	97c1c4d8	(unk stock@97c1c5e4)	stock-only site	
+libGLProgrammability_355b	libGLProgrammability	_uw_update_context_1	DIFFERENT	VERIFIED-DIFFERENTIAL	closed	97c1b6a4/bf374 (fn execute_stack_op)	VALUE:r3	(res (fn read_uleb128) 244149281 0)	(res (fn read_uleb128_97c1c41c) 49255372 0)
+libGLProgrammability_355b	libGLProgrammability	_yylex_CPP	DIFFERENT	DEVIATION-TESTED	credited	12ff8	(fn memcmp)		head-only site
