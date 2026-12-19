@@ -7,6 +7,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+/* build: gcc -std=gnu99 */
 typedef int (*fn_t)(void *, void **, void **, int);
 int main(int argc, char **argv) {
     void *h = dlopen(argv[1], RTLD_NOW | RTLD_LOCAL);
