@@ -55,7 +55,6 @@ GLDriver	EncoderState__sinkIsOverflowed	PROVEN-STATIC	tier2-stream-identical	bb5
 GLDriver	ExprRecordTable__eqByValueNumber	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	ExprRecordTable__hashByValueNumber	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	FudoChip__vslot2	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
-GLDriver	FudoPs__flattenIfs	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	FudoPs__vslot96_installHardwareTables	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	HwLimits__installDefaults	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	HwLimits__vslot24_resetBindingTables	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
@@ -65,7 +64,6 @@ GLDriver	IRInst__applyAbsModifier	VERIFIED-DIFFERENTIAL	tier2-stream-identical	b
 GLDriver	IRInst__applyNegateModifier	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	IRInst__clampOutputValue	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	IRInst__cloneInto	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
-GLDriver	IRInst__detachWhenTracking	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	IRInst__dropCounterAndDeleteIfUnused	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	IRInst__findSameClassNode	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	IRInst__getDefiningField128	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
@@ -557,7 +555,6 @@ GLEngine	_glEnableVertexAttribARB_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identi
 GLEngine	_glEnableVertexAttribARB_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
 GLEngine	_glEnable_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
 GLEngine	_glEnable_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
-GLEngine	_glEndList_Exec	PROVEN-SEMANTIC	INSUFFICIENT	ea5fcb98:0	0
 GLEngine	_glEndQuery_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
 GLEngine	_glEndQuery_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
 GLEngine	_glEnd_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
@@ -583,7 +580,6 @@ GLEngine	_glFinalCombinerInputNV_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-ide
 GLEngine	_glFinalCombinerInputNV_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
 GLEngine	_glFinishFenceAPPLE_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
 GLEngine	_glFinishFenceAPPLE_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
-GLEngine	_glFinishFenceAPPLE_Exec	PROVEN-SEMANTIC	INSUFFICIENT	ea5fcb98:0	0
 GLEngine	_glFinishObjectAPPLE_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
 GLEngine	_glFinishObjectAPPLE_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
 GLEngine	_glFogCoord_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
@@ -1507,14 +1503,12 @@ GLEngine	_gleByteFilter1	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0
 GLEngine	_gleCheckCompressedTexSubImageRange	PROVEN-SEMANTIC	INSUFFICIENT	ea5fcb98:0	0
 GLEngine	_gleCheckTexSubImageRange	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
 GLEngine	_gleClipPoints	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
-GLEngine	_gleCompileVertexArray	PROVEN-STATIC	INSUFFICIENT	ea5fcb98:0	0
 GLEngine	_gleComputeFirstPartial	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
 GLEngine	_gleConvolutionFilter1D	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0	0
 GLEngine	_gleConvolutionFilter2D	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0	0
 GLEngine	_gleCopyMatrix	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
 GLEngine	_gleCreateBufferObject	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0
 GLEngine	_gleCreateColorTableLevel	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
-GLEngine	_gleCreateEnableHashTable	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
 GLEngine	_gleCreateFenceObject	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
 GLEngine	_gleCreateFramebufferObject	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
 GLEngine	_gleCreateFuncCacheElem	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
@@ -1523,7 +1517,6 @@ GLEngine	_gleCullPolygonStack	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd
 GLEngine	_gleDeleteFuncCacheElem	PROVEN-STATIC	tier2-stream-identical	ea5fcb98:0	0
 GLEngine	_gleDrawPixelsFastPickTextureType	PROVEN-SEMANTIC	INSUFFICIENT	ea5fcb98:0	0
 GLEngine	_gleEvalDomain1Coord	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0	0
-GLEngine	_gleExecuteVertexArray	PROVEN-STATIC	INSUFFICIENT	ea5fcb98:0	0
 GLEngine	_gleExtractPixel_ABGR_EXT_Byte	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
 GLEngine	_gleExtractPixel_ABGR_EXT_Float	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
 GLEngine	_gleExtractPixel_ABGR_EXT_Int	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
@@ -2071,7 +2064,6 @@ libGLProgrammability	_CPPShInfoLogMsg	VERIFIED-DIFFERENTIAL	tier2-stream-identic
 libGLProgrammability	_ChkCorrectElseNesting	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
 libGLProgrammability	_ClearDestedRegisters	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
 libGLProgrammability	_ClearJumpTable	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
-libGLProgrammability	_CopyPropagateOperation	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
 libGLProgrammability	_DecLineNumber	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
 libGLProgrammability	_DeleteTokenStream	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
 libGLProgrammability	_EndLocalAvailableCopyList	PROVEN-SEMANTIC	tier2-stream-identical	fbb8ab13:0	0
@@ -2435,7 +2427,6 @@ libGLProgrammability	__ZNSs6appendERKSsmm	VERIFIED-DIFFERENTIAL	tier2-stream-ide
 libGLProgrammability	__ZNSs6appendEmc	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
 libGLProgrammability	__ZNSs6assignEmc	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
 libGLProgrammability	__ZNSs6insertEN9__gnu_cxx17__normal_iteratorIPcSsEEmc	PROVEN-STATIC	tier2-stream-identical	fbb8ab13:0	0
-libGLProgrammability	__ZNSs6insertEmPKc	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
 libGLProgrammability	__ZNSs6insertEmmc	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
 libGLProgrammability	__ZNSs6rbeginEv	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
 libGLProgrammability	__ZNSs7_M_leakEv	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
