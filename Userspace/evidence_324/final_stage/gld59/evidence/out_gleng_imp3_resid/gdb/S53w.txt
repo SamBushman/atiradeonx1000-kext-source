@@ -1,0 +1,36 @@
+.. done
+Breakpoint 1 at 0x1d3fdc0
+. done
+Re-enabling shared library breakpoint 1
+stock _glePPParse at 0x1d3fdc0 trial 53
+Breakpoint 1, 0x01d3fdc0 in glePPParse ()
+===ENTRY===
+0x50015ca8:	0x15326448	0x5001ef80
+Hardware watchpoint 2: *(int *) 1342266536
+Hardware watchpoint 2: *(int *) 1342266536
+Old value = 355624008
+New value = 1342246208
+0x01d424e4 in PPEmulatorProgramSetupHandlesFromPPStream ()
+===WATCH1===
+pc=1d424e4
+0x1d424d4 <PPEmulatorProgramSetupHandlesFromPPStream+700>:	lhz     r0,6(r29)
+0x1d424d8 <PPEmulatorProgramSetupHandlesFromPPStream+704>:	lwz     r2,84(r1)
+0x1d424dc <PPEmulatorProgramSetupHandlesFromPPStream+708>:	rlwinm  r0,r0,4,0,27
+0x1d424e0 <PPEmulatorProgramSetupHandlesFromPPStream+712>:	stwx    r2,r28,r0
+0x1d424e4 <PPEmulatorProgramSetupHandlesFromPPStream+716>:	lhz     r9,6(r29)
+0x1d424e8 <PPEmulatorProgramSetupHandlesFromPPStream+720>:	lwz     r2,92(r1)
+r0             0x0	0
+r1             0xbfffc9a0	3221211552
+r2             0x50010d40	1342246208
+r3             0x50001000	1342181376
+r4             0x4	4
+r5             0x0	0
+r6             0xbfffc9f4	3221211636
+r7             0xbfffc9fc	3221211644
+r30            0x50011d30	1342250288
+r31            0xde08	56840
+0x50015ca8:	0x50010d40	0x5001ef80
+Program exited normally.
+===WATCH2===
+S53w.cmd:17: Error in sourced command file:
+No registers.

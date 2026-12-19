@@ -1,0 +1,12 @@
+.. done
+Breakpoint 1 at 0x282f45c
+Breakpoint 2 at 0x282f460
+. done
+rebuilt _glLinkProgramARB_Exec at 0x28a1790 trial 8
+Re-enabling shared library breakpoint 1
+Re-enabling shared library breakpoint 2
+CALL pc=282f45c r3=50001000 r4=a r6(slot)=bfffc96c slot_before=500118a0
+RET  pc=282f460 r6(slot ptr)=bfffc96c slot_after=500118a0
+CALL pc=282f45c r3=50001000 r4=0 r6(slot)=bfffc96c slot_before=500118a0
+RET  pc=282f460 r6(slot ptr)=bfffc96c slot_after=500118a0
+Program exited normally.

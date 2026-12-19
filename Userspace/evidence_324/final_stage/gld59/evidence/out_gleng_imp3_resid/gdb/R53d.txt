@@ -1,0 +1,13 @@
+.. done
+Breakpoint 1 at 0x282f6e0
+. done
+rebuilt _glePPParse at 0x282f6e0 trial 53
+Re-enabling shared library breakpoint 1
+Breakpoint 1, 0x0282f6e0 in glePPParse ()
+Breakpoint 2 at 0x282f64c
+Breakpoint 3 at 0x282f650
+CALL pc=282f64c r3=50001000 r4=4 r5=0 r6(slot)=bfffc93c slot_before=50011360
+RET  pc=282f650 r6=bfffc93c slot_after=50011360
+CALL pc=282f64c r3=50001000 r4=6 r5=0 r6(slot)=bfffc93c slot_before=50011360
+RET  pc=282f650 r6=bfffc93c slot_after=50011360
+Program exited normally.

@@ -1,0 +1,81 @@
+.. done
+. done
+rebuilt _gleClearPipelineProgram at 0x28385b0 trial 9
+Program received signal EXC_BAD_ACCESS, Could not access memory.
+Reason: KERN_PROTECTION_FAILURE at address: 0x01d69958
+0x0283908c in glePPUnlogParameters ()
+===SIG===
+r0             0x2e24	11812
+r1             0xbfffcb10	3221211920
+r2             0x1d70ec0	30871232
+r3             0x50004b0c	1342196492
+r4             0x5001ba30	1342290480
+r5             0x0	0
+r6             0xd00c8ef8	3490483960
+r7             0x0	0
+r8             0x0	0
+r9             0xd9a40061	3651403873
+r10            0x0	0
+r11            0xbfffca80	3221211776
+r12            0x90002e80	2415931008
+r13            0x1	1
+r14            0xbffff520	3221222688
+r15            0xed3cd8	15547608
+r16            0xed3cd8	15547608
+r17            0x1	1
+r18            0xecde08	15523336
+r19            0x21de08	2219528
+r20            0xaaaaaaab	2863311531
+r21            0x1de08	122376
+r22            0x11590	71056
+r23            0xbfffcc58	3221212248
+r24            0x1c05000	29380608
+r25            0x0	0
+r26            0x4fffffff	1342177279
+r27            0x50004b0c	1342196492
+r28            0x5000de78	1342234232
+r29            0x0	0
+r30            0x5001ba30	1342290480
+r31            0xde08	56840
+pc             0x283908c	42176652
+ps             0x100000000200f030	1152921504640462896
+cr             0x42008242	1107329602
+lr             0x28386b4	42174132
+ctr            0x0	0
+xer            0x20000000	536870912
+mq             0x0	0
+fpscr          0x82068000	2181464064
+vscr           0x10000	65536
+vrsave         0x0	0
+===BT===
+#0  0x0283908c in glePPUnlogParameters ()
+#1  0x028386b4 in gleClearPipelineProgram ()
+#2  0x0000f284 in child ()
+#3  0x000167dc in main ()
+0xbfffcb10:	0xbfffcb70	0x00000000	0x02838618	0x0000de08
+0xbfffcb20:	0xbfffcb70	0x00000000	0x90002ca8	0x00000000
+0xbfffcb30:	0x00000000	0x00000000	0x00000000	0x00000000
+The DYLD shared library state has been initialized from the executable's shared library information.  All symbols should be present, but the addresses of some symbols may move when the program is executed, as DYLD may relocate library load addresses if necessary.
+                                          Requested State Current State
+Num Basename                Type Address         Reason | | Source     
+  | |                          | |                    | | | |          
+  1 dyld                       - 0x8fe00000        dyld Y Y /usr/lib/dyld at 0x8fe00000 (offset 0x0) with prefix "__dyld_"
+  2 libmathCommon.A.dylib      - 0x90214000        dyld Y Y /usr/lib/system/libmathCommon.A.dylib at 0x90214000 (offset 0x0)
+  3 libSystem.B.dylib          - 0x90000000        dyld Y Y /usr/lib/libSystem.B.dylib at 0x90000000 (offset 0x0)
+                                      (commpage objfile is) /usr/lib/libSystem.B.dylib[LC_SEGMENT.__DATA.__commpage]
+  4 libgcc_s.1.dylib           - 0x91434000        dyld Y Y /usr/lib/libgcc_s.1.dylib at 0x91434000 (offset 0x0)
+  5 libgcc_s.1.dylib           - 0xedc000          dyld Y Y /usr/local/Cellar/gcc7/7.5.0_1/lib/gcc/7/libgcc_s.1.dylib at 0xedc000 (offset 0xedc000)
+  6 fnfuzz_F344b               - 0x1000            exec Y Y /Volumes/Test HD/rung3/fnf_F/fnfuzz_F344b (offset 0x0)
+  7 libicucore.A.dylib         - 0x908e0000        dyld Y Y /usr/lib/libicucore.A.dylib at 0x908e0000 (offset 0x0)
+  8 libauto.dylib              - 0x90b72000        dyld Y Y /usr/lib/libauto.dylib at 0x90b72000 (offset 0x0)
+  9 libobjc.A.dylib            - 0x90a3c000        dyld Y Y /usr/lib/libobjc.A.dylib at 0x90a3c000 (offset 0x0)
+                                      (commpage objfile is) /usr/lib/libobjc.A.dylib[LC_SEGMENT.__DATA.__commpage]
+ 10 CoreFoundation             F 0x907bb000        dyld Y Y /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation at 0x907bb000 (offset 0x0)
+ 11 SystemConfiguration        F 0x913f9000        dyld Y Y /System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration at 0x913f9000 (offset 0x0)
+ 12 libz.1.2.3.dylib           - 0x91112000        dyld Y Y /usr/lib/libz.1.2.3.dylib at 0x91112000 (offset 0x0)
+ 13 IOKit                      F 0x90aea000        dyld Y Y /System/Library/Frameworks/IOKit.framework/Versions/A/IOKit at 0x90aea000 (offset 0x0)
+ 14 libGLImage.dylib           - 0x9455d000        dyld Y Y /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGLImage.dylib at 0x9455d000 (offset 0x0)
+ 15 libstdc++.6.0.4.dylib      - 0x94c1d000        dyld Y Y /usr/lib/libstdc++.6.0.4.dylib at 0x94c1d000 (offset 0x0)
+ 16 libGLProgrammability.dylib - 0x1e5b000         dyld Y Y /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGLProgrammability.dylib at 0x1e5b000 (offset 0x1e5b000)
+ 17 GLEngine_stockcopy         - 0x1d1d000         dyld Y Y /Volumes/Test HD/rung3/gleng_fz/GLEngine_stockcopy at 0x1d1d000 (offset 0x1d1d000)
+ 18 stockcopy                  - 0x2808000         dyld Y Y /Volumes/Test HD/rung3/gleng_rerun_11fe9981_imp3/stockcopy at 0x2808000 (offset 0x2808000)

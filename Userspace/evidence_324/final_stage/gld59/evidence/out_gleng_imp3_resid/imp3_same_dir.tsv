@@ -1,0 +1,5 @@
+#anchor	_gliAttachDrawable	107ad8	107ad8
+1	_glepLoadRenderers	1630	1630	856	-	v
+27	_glePPParse	22dc0	22dc0	4884	npn	v
+42	_gleClearPipelineProgram	305b0	305b0	364	ip	v
+104	_glLinkProgramARB_Exec	88140	88140	2600	ni	v

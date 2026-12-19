@@ -1,0 +1,11 @@
+.. done
+Breakpoint 1 at 0x1d4d5b0
+. done
+Re-enabling shared library breakpoint 1
+stock _gleClearPipelineProgram at 0x1d4d5b0 trial 9
+Breakpoint 1, 0x01d4d5b0 in gleClearPipelineProgram ()
+Breakpoint 2 at 0x1d4e08c
+STORE pc=1d4e08c r2=1d70ec0 r9=d9a40061 r7=0 r0=2e24 r3=50004b0c r4=5001ba30 ea=1d79958
+Program received signal EXC_BAD_ACCESS, Could not access memory.
+Reason: KERN_PROTECTION_FAILURE at address: 0x01d69958
+0x01d4e08c in glePPUnlogParameters ()
