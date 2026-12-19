@@ -77,8 +77,43 @@ for sub in ('out4','out6','out7','out8','out13','out_pc','out_pc2','out_thr','ou
 # functions with a CREDITED DEVIATION (rebuilt deliberately differs from stock on some input) are not closed by a differential whose inputs may not trigger it: they stay DEVIATION-TESTED until the coordinator rules (Dec 18, H)
 CRED={l.split('\t')[0] for l in open('wt/Userspace/proof_inputs/deviations_credited.tsv') if l.strip() and not l.startswith('#') and len(l.split('\t'))>1 and l.split('\t')[1]=='libGLProgrammability'}
 held_dev=[]
-HOLD_STUB={'PaReservedWord','_InitScanner','ParseSymbol__SetParseTreeType','__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4ERKS3_mm'}
+HOLD_STUB=set()
 full=[]
+# STUBBED-CALLEE RULE (coordinator, Dec 18, ruling a): a function whose coverage needs rows with a stubbed callee closes only if every stubbed callee is closed. Computed here, no manual step:
+# base-closed = functions closed in the previous PROOF_LEDGER.tsv that are NOT in the previous p46 ingest (those depend on this ingest); then fixpoint over the p46 candidates (a candidate is accepted once all its stubbed callees are in base-closed or already accepted).
+import csv as _csv
+_CL={'PROVEN-STATIC','PROVEN-SEMANTIC','VERIFIED-DIFFERENTIAL','DOCUMENTED-DEVIATION','INTEGRATION-COVERED'}
+_prev=set()
+_pf='wt/Userspace/proof_inputs/runs/solver_p46/glprog_solver_p46_ledger.tsv'
+_ADDR={}; _BASE=set()
+for _r in list(_csv.reader(open('wt/Userspace/PROOF_LEDGER.tsv'),delimiter='\t'))[1:]:
+    if _r[0]!='libGLProgrammability': continue
+    _a=_r[2].lower().replace('0x',''); _ADDR.setdefault(_a,[]).append(_r[1])
+    if _r[5] in _CL: _BASE.add(_r[1])
+if os.path.exists('before_p46_ledger.tsv'):
+    pass
+_P46PREV={l.split('\t')[1] for l in open('p46_prev_names.tsv')} if os.path.exists('p46_prev_names.tsv') else set()
+def _callees(f):
+    out=set()
+    for st in f['stub']:
+        for part in st.split(','):
+            out.add(part.split('=')[0].lower())
+    return out
+def _cname(a):
+    n=_ADDR.get(a); return n[0] if n else 'UNRESOLVED@'+a
+_cand={ (r,t):f for (r,t),f in fn.items() if f['stub'] and (blk[(t,f['ids'])]-f['hit_ns']) and not (blk[(t,f['ids'])]-f['hit']) }
+_BASE-={r for (r,t) in _cand}   # only the stub-dependent candidates are recomputed; other p46 closes keep their previous-ledger state
+_acc=set(); _chg=True
+while _chg:
+    _chg=False
+    for (r,t),f in _cand.items():
+        if r in _acc: continue
+        if all(_cname(a) in _BASE or _cname(a) in _acc for a in _callees(f)): _acc.add(r); _chg=True
+STUBHELD={}
+for (r,t),f in _cand.items():
+    if r not in _acc: STUBHELD[r]=sorted(_cname(a) for a in _callees(f) if not (_cname(a) in _BASE or _cname(a) in _acc))
+HOLD_STUB=set(STUBHELD)
+for r,cs in sorted(STUBHELD.items()): print('STUBHELD',r,'callee(s) not closed:',cs)
 for (row,typ),f in sorted(fn.items()):
     b=blk[(typ,f['ids'])]
     miss=sorted(b-f['hit'])
