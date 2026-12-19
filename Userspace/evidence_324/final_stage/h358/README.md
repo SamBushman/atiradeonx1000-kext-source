@@ -16,3 +16,5 @@ Triage against the LINKED trees (what is compiled: GLDriver f358, GLEngine ev_ge
 - 9 groups: base is a function parameter (detector false positive): gld_sumQueryCounters, extvsComputeStateKey, ffvpEmitFogExp/Exp2/Linear, gld_scalePointSizeToPixels, ConstRecord__findInTable, Program__translateILStream, Program__insertPhiNodes.
 - 1 group: text of the #358 comment itself; 1 group: gl2 code TIntermConstantUnion__getAsConstantUnion `cols[4]` pointer array (false positives).
 Not done: a disassembly check of the frame of the 56 mirror_frame groups (they are one object by construction; the audit does not prove stock offsets are right, the fnfuzz rows do).
+## IL stream compare (Tests/userspace/glsl_cc/swapwin7.sh = stock via mixA, swapwin10.sh = head358; gdb dump of the 257 token words at the entry of ilRewriteForTextureState for 108_bi_common.frag)
+il108_stock.txt and il108_f358.txt are byte-identical (257 words). The unfixed head stream (il108.bin, 20 words zero: 182,189,196,198,199,201,203,204,206,208,209,211,213,214,216,218,220,225,226,227) is the #358 symptom.
