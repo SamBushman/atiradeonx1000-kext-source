@@ -1,0 +1,234 @@
+## 0 c_fmt_rgba8_nearest_rep.frag 16,16
+tex unit0 2d tex_4x4a.txt NEAREST REPEAT bias 0 texels 16 fmt RGBA8
+selftest clear read 8040bfff glerror 0000
+render fnv 4f733dc5 min 208 119 44 230 max 208 119 44 230 center d0772ce6 glerror 0000
+## 1 c_fmt_rgba8_nearest_clamp.frag 16,16
+tex unit0 2d tex_4x4a.txt NEAREST CLAMP_TO_EDGE bias 0 texels 16 fmt RGBA8
+selftest clear read 8040bfff glerror 0000
+render fnv 9cf415c5 min 48 199 5 90 max 48 199 5 90 center 30c7055a glerror 0000
+## 2 c_fmt_rgba8_linear_rep.frag 16,16
+tex unit0 2d tex_4x4a.txt LINEAR REPEAT bias 0 texels 16 fmt RGBA8
+selftest clear read 8040bfff glerror 0000
+render fnv 61d7ddc5 min 162 90 26 138 max 162 90 26 138 center a25a1a8a glerror 0000
+## 3 c_fmt_rgba8_linear_clamp.frag 16,16
+tex unit0 2d tex_4x4a.txt LINEAR CLAMP_TO_EDGE bias 0 texels 16 fmt RGBA8
+selftest clear read 8040bfff glerror 0000
+render fnv 7f0615c5 min 192 55 5 210 max 192 55 5 210 center c03705d2 glerror 0000
+## 4 c_fmt_rgb8_nearest_rep.frag 16,16
+tex unit0 2d tex_4x4a.txt NEAREST REPEAT bias 0 texels 16 fmt RGB8
+selftest clear read 8040bfff glerror 0000
+render fnv 5c7d1dc5 min 208 119 44 255 max 208 119 44 255 center d0772cff glerror 0000
+## 5 c_fmt_rgb8_nearest_clamp.frag 16,16
+tex unit0 2d tex_4x4a.txt NEAREST CLAMP_TO_EDGE bias 0 texels 16 fmt RGB8
+selftest clear read 8040bfff glerror 0000
+render fnv f9463dc5 min 48 199 5 255 max 48 199 5 255 center 30c705ff glerror 0000
+## 6 c_fmt_rgb8_linear_rep.frag 16,16
+tex unit0 2d tex_4x4a.txt LINEAR REPEAT bias 0 texels 16 fmt RGB8
+selftest clear read 8040bfff glerror 0000
+render fnv c33bedc5 min 162 90 26 255 max 162 90 26 255 center a25a1aff glerror 0000
+## 7 c_fmt_rgb8_linear_clamp.frag 16,16
+tex unit0 2d tex_4x4a.txt LINEAR CLAMP_TO_EDGE bias 0 texels 16 fmt RGB8
+selftest clear read 8040bfff glerror 0000
+render fnv 64b63dc5 min 192 55 5 255 max 192 55 5 255 center c03705ff glerror 0000
+## 8 c_fmt_luminance8_nearest_rep.frag 16,16
+tex unit0 2d tex_4x4a.txt NEAREST REPEAT bias 0 texels 16 fmt LUMINANCE8
+selftest clear read 8040bfff glerror 0000
+render fnv e6263dc5 min 208 208 208 255 max 208 208 208 255 center d0d0d0ff glerror 0000
+## 9 c_fmt_luminance8_nearest_clamp.frag 16,16
+tex unit0 2d tex_4x4a.txt NEAREST CLAMP_TO_EDGE bias 0 texels 16 fmt LUMINANCE8
+selftest clear read 8040bfff glerror 0000
+render fnv 4ff63dc5 min 48 48 48 255 max 48 48 48 255 center 303030ff glerror 0000
+## 10 c_fmt_luminance8_linear_rep.frag 16,16
+tex unit0 2d tex_4x4a.txt LINEAR REPEAT bias 0 texels 16 fmt LUMINANCE8
+selftest clear read 8040bfff glerror 0000
+render fnv 14cfedc5 min 162 162 162 255 max 162 162 162 255 center a2a2a2ff glerror 0000
+## 11 c_fmt_luminance8_linear_clamp.frag 16,16
+tex unit0 2d tex_4x4a.txt LINEAR CLAMP_TO_EDGE bias 0 texels 16 fmt LUMINANCE8
+selftest clear read 8040bfff glerror 0000
+render fnv a2e63dc5 min 192 192 192 255 max 192 192 192 255 center c0c0c0ff glerror 0000
+## 12 c_fmt_alpha8_nearest_rep.frag 16,16
+tex unit0 2d tex_4x4a.txt NEAREST REPEAT bias 0 texels 16 fmt ALPHA8
+selftest clear read 8040bfff glerror 0000
+render fnv 45ec1dc5 min 0 0 0 230 max 0 0 0 230 center 000000e6 glerror 0000
+## 13 c_fmt_alpha8_nearest_clamp.frag 16,16
+tex unit0 2d tex_4x4a.txt NEAREST CLAMP_TO_EDGE bias 0 texels 16 fmt ALPHA8
+selftest clear read 8040bfff glerror 0000
+render fnv 4ad75dc5 min 0 0 0 90 max 0 0 0 90 center 0000005a glerror 0000
+## 14 c_fmt_alpha8_linear_rep.frag 16,16
+tex unit0 2d tex_4x4a.txt LINEAR REPEAT bias 0 texels 16 fmt ALPHA8
+selftest clear read 8040bfff glerror 0000
+render fnv 0fb61dc5 min 0 0 0 138 max 0 0 0 138 center 0000008a glerror 0000
+## 15 c_fmt_alpha8_linear_clamp.frag 16,16
+tex unit0 2d tex_4x4a.txt LINEAR CLAMP_TO_EDGE bias 0 texels 16 fmt ALPHA8
+selftest clear read 8040bfff glerror 0000
+render fnv dd245dc5 min 0 0 0 210 max 0 0 0 210 center 000000d2 glerror 0000
+## 16 c_fmt_luminance8_alpha8_nearest_rep.frag 16,16
+tex unit0 2d tex_4x4a.txt NEAREST REPEAT bias 0 texels 16 fmt LUMINANCE8_ALPHA8
+selftest clear read 8040bfff glerror 0000
+render fnv 3c29ddc5 min 208 208 208 230 max 208 208 208 230 center d0d0d0e6 glerror 0000
+## 17 c_fmt_luminance8_alpha8_nearest_clamp.frag 16,16
+tex unit0 2d tex_4x4a.txt NEAREST CLAMP_TO_EDGE bias 0 texels 16 fmt LUMINANCE8_ALPHA8
+selftest clear read 8040bfff glerror 0000
+render fnv 36365dc5 min 48 48 48 90 max 48 48 48 90 center 3030305a glerror 0000
+## 18 c_fmt_luminance8_alpha8_linear_rep.frag 16,16
+tex unit0 2d tex_4x4a.txt LINEAR REPEAT bias 0 texels 16 fmt LUMINANCE8_ALPHA8
+selftest clear read 8040bfff glerror 0000
+render fnv 7c1b9dc5 min 162 162 162 138 max 162 162 162 138 center a2a2a28a glerror 0000
+## 19 c_fmt_luminance8_alpha8_linear_clamp.frag 16,16
+tex unit0 2d tex_4x4a.txt LINEAR CLAMP_TO_EDGE bias 0 texels 16 fmt LUMINANCE8_ALPHA8
+selftest clear read 8040bfff glerror 0000
+render fnv 09c45dc5 min 192 192 192 210 max 192 192 192 210 center c0c0c0d2 glerror 0000
+## 20 c_fmtmip_rgba8_nn.frag 16,16
+tex unit0 2d mip8.txt NEAREST_MIPMAP_NEAREST CLAMP_TO_EDGE bias 0 texels 4 fmt RGBA8
+selftest clear read 8040bfff glerror 0000
+render fnv 056eddc5 min 0 200 0 255 max 0 200 0 255 center 00c800ff glerror 0000
+## 21 c_fmtmip_rgba8_ll.frag 16,16
+tex unit0 2d mip8.txt LINEAR_MIPMAP_LINEAR CLAMP_TO_EDGE bias 0 texels 4 fmt RGBA8
+selftest clear read 8040bfff glerror 0000
+render fnv 3037fdc5 min 100 100 100 255 max 100 100 100 255 center 646464ff glerror 0000
+## 22 c_fmtmip_rgb8_nn.frag 16,16
+tex unit0 2d mip8.txt NEAREST_MIPMAP_NEAREST CLAMP_TO_EDGE bias 0 texels 4 fmt RGB8
+selftest clear read 8040bfff glerror 0000
+render fnv 056eddc5 min 0 200 0 255 max 0 200 0 255 center 00c800ff glerror 0000
+## 23 c_fmtmip_rgb8_ll.frag 16,16
+tex unit0 2d mip8.txt LINEAR_MIPMAP_LINEAR CLAMP_TO_EDGE bias 0 texels 4 fmt RGB8
+selftest clear read 8040bfff glerror 0000
+render fnv 3037fdc5 min 100 100 100 255 max 100 100 100 255 center 646464ff glerror 0000
+## 24 c_fmtmip_luminance8_nn.frag 16,16
+tex unit0 2d mip8.txt NEAREST_MIPMAP_NEAREST CLAMP_TO_EDGE bias 0 texels 4 fmt LUMINANCE8
+selftest clear read 8040bfff glerror 0000
+render fnv ec863dc5 min 0 0 0 255 max 0 0 0 255 center 000000ff glerror 0000
+## 25 c_fmtmip_luminance8_ll.frag 16,16
+tex unit0 2d mip8.txt LINEAR_MIPMAP_LINEAR CLAMP_TO_EDGE bias 0 texels 4 fmt LUMINANCE8
+selftest clear read 8040bfff glerror 0000
+render fnv 3037fdc5 min 100 100 100 255 max 100 100 100 255 center 646464ff glerror 0000
+## 26 c_fmtmip_alpha8_nn.frag 16,16
+tex unit0 2d mip8.txt NEAREST_MIPMAP_NEAREST CLAMP_TO_EDGE bias 0 texels 4 fmt ALPHA8
+selftest clear read 8040bfff glerror 0000
+render fnv ec863dc5 min 0 0 0 255 max 0 0 0 255 center 000000ff glerror 0000
+## 27 c_fmtmip_alpha8_ll.frag 16,16
+tex unit0 2d mip8.txt LINEAR_MIPMAP_LINEAR CLAMP_TO_EDGE bias 0 texels 4 fmt ALPHA8
+selftest clear read 8040bfff glerror 0000
+render fnv ec863dc5 min 0 0 0 255 max 0 0 0 255 center 000000ff glerror 0000
+## 28 c_fmtmip_luminance8_alpha8_nn.frag 16,16
+tex unit0 2d mip8.txt NEAREST_MIPMAP_NEAREST CLAMP_TO_EDGE bias 0 texels 4 fmt LUMINANCE8_ALPHA8
+selftest clear read 8040bfff glerror 0000
+render fnv ec863dc5 min 0 0 0 255 max 0 0 0 255 center 000000ff glerror 0000
+## 29 c_fmtmip_luminance8_alpha8_ll.frag 16,16
+tex unit0 2d mip8.txt LINEAR_MIPMAP_LINEAR CLAMP_TO_EDGE bias 0 texels 4 fmt LUMINANCE8_ALPHA8
+selftest clear read 8040bfff glerror 0000
+render fnv 3037fdc5 min 100 100 100 255 max 100 100 100 255 center 646464ff glerror 0000
+## 30 c_units4_sum.frag 16,16
+tex unit0 2d tex_4x4.txt NEAREST CLAMP_TO_EDGE bias 0 texels 16 fmt 
+tex unit1 2d tex_4x4b.txt NEAREST CLAMP_TO_EDGE bias 0 texels 16 fmt 
+tex unit2 2d tex_4x4a.txt NEAREST CLAMP_TO_EDGE bias 0 texels 16 fmt 
+tex unit3 2d tex_4x4.txt NEAREST CLAMP_TO_EDGE bias 0 texels 16 fmt 
+selftest clear read 8040bfff glerror 0000
+render fnv 9fabfdc5 min 121 127 95 239 max 121 127 95 239 center 797f5fef glerror 0000
+## 31 c_units4_scrambled.frag 16,16
+tex unit0 2d tex_4x4.txt NEAREST CLAMP_TO_EDGE bias 0 texels 16 fmt 
+tex unit1 2d tex_4x4b.txt NEAREST CLAMP_TO_EDGE bias 0 texels 16 fmt 
+tex unit2 2d tex_4x4a.txt NEAREST CLAMP_TO_EDGE bias 0 texels 16 fmt 
+tex unit3 2d tex_4x4.txt NEAREST CLAMP_TO_EDGE bias 0 texels 16 fmt 
+selftest clear read 8040bfff glerror 0000
+render fnv 11f99dc5 min 123 128 70 219 max 123 128 70 219 center 7b8046db glerror 0000
+## 32 c_tex1d_mirror.frag 16,16
+tex unit0 1d tex1d_4.txt NEAREST MIRRORED_REPEAT bias 0 texels 4 fmt 
+selftest clear read 8040bfff glerror 0000
+== c_tex1d_mirror.frag fragment
+render fnv 8953c5c5 min 0 0 255 255 max 0 0 255 255 center 0000ffff glerror 0000
+## 33 c_tex3d_proj.frag 16,16
+tex unit0 3d tex3d_2.txt NEAREST CLAMP_TO_EDGE bias 0 texels 8 fmt 
+selftest clear read 8040bfff glerror 0000
+render fnv 1926fdc5 min 0 255 255 255 max 0 255 255 255 center 00ffffff glerror 0000
+## 34 c_cube_unnormalised.frag 16,16
+tex unit0 cube cube.txt NEAREST CLAMP_TO_EDGE bias 0 texels 6 fmt 
+selftest clear read 8040bfff glerror 0000
+render fnv a5b8bdc5 min 0 255 0 255 max 0 255 0 255 center 00ff00ff glerror 0000
+## 35 c_cube_two_units.frag 16,16
+tex unit0 cube cube.txt NEAREST CLAMP_TO_EDGE bias 0 texels 6 fmt 
+tex unit1 2d tex_4x4b.txt NEAREST CLAMP_TO_EDGE bias 0 texels 16 fmt 
+selftest clear read 8040bfff glerror 0000
+render fnv 8da95dc5 min 170 43 98 255 max 170 43 98 255 center aa2b62ff glerror 0000
+## 36 c_tex_bias_no_mips.frag 16,16
+tex unit0 2d tex_4x4.txt LINEAR CLAMP_TO_EDGE bias 0 texels 16 fmt 
+selftest clear read 8040bfff glerror 0000
+render fnv fa555dc5 min 132 81 22 255 max 132 81 22 255 center 845116ff glerror 0000
+## 37 c_cube_lod_frag.frag 16,16
+tex unit0 cube cube.txt NEAREST CLAMP_TO_EDGE bias 0 texels 6 fmt 
+selftest clear read 8040bfff glerror 0000
+render fnv 99c8b565 min 0 0 0 255 max 255 255 0 255 center 00ff00ff glerror 0000
+## 38 c_tex1d_lod_frag.frag 16,16
+tex unit0 1d tex1d_4.txt NEAREST CLAMP_TO_EDGE bias 0 texels 4 fmt 
+selftest clear read 8040bfff glerror 0000
+render fnv 3111c9c5 min 0 0 0 255 max 255 255 255 255 center 0000ffff glerror 0000
+## 39 c_tex_nested_sample.frag 16,16
+tex unit0 2d tex_4x4.txt NEAREST CLAMP_TO_EDGE bias 0 texels 16 fmt 
+selftest clear read 8040bfff glerror 0000
+render fnv 87833dc5 min 96 151 31 255 max 96 151 31 255 center 60971fff glerror 0000
+## 40 c_vary_color_vbo.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 8c6d9402 min 5 54 27 154 max 228 201 126 228 center a7824ebf glerror 0000
+## 41 c_vary_tc01_vbo.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv a3a829c5 min 3 28 14 27 max 176 201 76 101 center 5c762e41 glerror 0000
+## 42 c_vary_user_vbo.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv d2ac6549 min 28 54 29 20 max 151 202 202 32 center 5b82941a glerror 0000
+## 43 c_vary_normal_vbo.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv deac2c4d min 173 128 128 255 max 255 214 214 255 center f2a8a8ff glerror 0000
+## 44 c_vary_color_array.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 8c6d9402 min 5 54 27 154 max 228 201 126 228 center a7824ebf glerror 0000
+## 45 c_vary_tc01_array.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv a3a829c5 min 3 28 14 27 max 176 201 76 101 center 5c762e41 glerror 0000
+## 46 c_vary_user_array.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv d2ac6549 min 28 54 29 20 max 151 202 202 32 center 5b82941a glerror 0000
+## 47 c_vary_normal_array.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv deac2c4d min 173 128 128 255 max 255 214 214 255 center f2a8a8ff glerror 0000
+## 48 c_uni_bool.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 06d825c5 min 255 0 0 255 max 255 0 0 255 center ff0000ff glerror 0000
+## 49 c_uni_int_arith.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 51ddc5c5 min 54 77 77 255 max 54 77 77 255 center 364d4dff glerror 0000
+## 50 c_uni_ivec2.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv e48d75c5 min 77 102 31 255 max 77 102 31 255 center 4d661fff glerror 0000
+## 51 c_uni_bvec3.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 9f167dc5 min 255 0 0 128 max 255 0 0 128 center ff000080 glerror 0000
+## 52 c_uni_struct.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 910b7dc5 min 64 128 191 128 max 64 128 191 128 center 4080bf80 glerror 0000
+## 53 c_uni_vec3_array_loop.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv c0409dc5 min 140 166 191 255 max 140 166 191 255 center 8ca6bfff glerror 0000
+## 54 c_uni_mat2_array_const.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv c7bd75c5 min 77 102 255 255 max 77 102 255 255 center 4d66ffff glerror 0000
+## 55 c_uni_mat3_chain.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 5a299dc5 min 61 83 105 255 max 61 83 105 255 center 3d5369ff glerror 0000
+## 56 c_uni_mat3_transpose_120.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv ef38ddc5 min 70 204 255 255 max 70 204 255 255 center 46ccffff glerror 0000
+## 57 c_uni_outer_120.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 6e263dc5 min 96 32 64 255 max 96 32 64 255 center 602040ff glerror 0000
+## 58 c_uni_mat2x3_120.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 1e0ebdc5 min 38 58 77 255 max 38 58 77 255 center 263a4dff glerror 0000
+## 59 c_uni_mat3x2_120.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 902a25c5 min 159 204 0 255 max 159 204 0 255 center 9fcc00ff glerror 0000
+## 60 c_uni_mat3x4_120.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv a0e66dc5 min 73 96 118 140 max 73 96 118 140 center 4960768c glerror 0000
+## 61 c_uni_vec2_array_swizzle.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 87b085c5 min 153 128 51 77 max 153 128 51 77 center 9980334d glerror 0000

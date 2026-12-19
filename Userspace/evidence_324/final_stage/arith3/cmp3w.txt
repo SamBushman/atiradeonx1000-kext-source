@@ -1,0 +1,63 @@
+i file pixel kind tol exp | stock err | head err | same
+0 c_fmt_rgba8_nearest_rep.frag 16,16 value 1 (208, 119, 44, 230) | (208, 119, 44, 230) 0 | (208, 119, 44, 230) 0 | 
+1 c_fmt_rgba8_nearest_clamp.frag 16,16 value 1 (48, 199, 5, 90) | (48, 199, 5, 90) 0 | (48, 199, 5, 90) 0 | 
+2 c_fmt_rgba8_linear_rep.frag 16,16 value 4 (160, 87, 25, 140) | (162, 90, 26, 138) 3 | (162, 90, 26, 138) 3 | 
+3 c_fmt_rgba8_linear_clamp.frag 16,16 value 4 (192, 55, 5, 210) | (192, 55, 5, 210) 0 | (192, 55, 5, 210) 0 | 
+4 c_fmt_rgb8_nearest_rep.frag 16,16 value 1 (208, 119, 44, 255) | (208, 119, 44, 255) 0 | (208, 119, 44, 255) 0 | 
+5 c_fmt_rgb8_nearest_clamp.frag 16,16 value 1 (48, 199, 5, 255) | (48, 199, 5, 255) 0 | (48, 199, 5, 255) 0 | 
+6 c_fmt_rgb8_linear_rep.frag 16,16 value 4 (160, 87, 25, 255) | (162, 90, 26, 255) 3 | (162, 90, 26, 255) 3 | 
+7 c_fmt_rgb8_linear_clamp.frag 16,16 value 4 (192, 55, 5, 255) | (192, 55, 5, 255) 0 | (192, 55, 5, 255) 0 | 
+8 c_fmt_luminance8_nearest_rep.frag 16,16 value 1 (208, 208, 208, 255) | (208, 208, 208, 255) 0 | (208, 208, 208, 255) 0 | 
+9 c_fmt_luminance8_nearest_clamp.frag 16,16 value 1 (48, 48, 48, 255) | (48, 48, 48, 255) 0 | (48, 48, 48, 255) 0 | 
+10 c_fmt_luminance8_linear_rep.frag 16,16 value 4 (160, 160, 160, 255) | (162, 162, 162, 255) 2 | (162, 162, 162, 255) 2 | 
+11 c_fmt_luminance8_linear_clamp.frag 16,16 value 4 (192, 192, 192, 255) | (192, 192, 192, 255) 0 | (192, 192, 192, 255) 0 | 
+12 c_fmt_alpha8_nearest_rep.frag 16,16 value 1 (0, 0, 0, 230) | (0, 0, 0, 230) 0 | (0, 0, 0, 230) 0 | 
+13 c_fmt_alpha8_nearest_clamp.frag 16,16 value 1 (0, 0, 0, 90) | (0, 0, 0, 90) 0 | (0, 0, 0, 90) 0 | 
+14 c_fmt_alpha8_linear_rep.frag 16,16 value 4 (0, 0, 0, 140) | (0, 0, 0, 138) 2 | (0, 0, 0, 138) 2 | 
+15 c_fmt_alpha8_linear_clamp.frag 16,16 value 4 (0, 0, 0, 210) | (0, 0, 0, 210) 0 | (0, 0, 0, 210) 0 | 
+16 c_fmt_luminance8_alpha8_nearest_rep.frag 16,16 value 1 (208, 208, 208, 230) | (208, 208, 208, 230) 0 | (208, 208, 208, 230) 0 | 
+17 c_fmt_luminance8_alpha8_nearest_clamp.frag 16,16 value 1 (48, 48, 48, 90) | (48, 48, 48, 90) 0 | (48, 48, 48, 90) 0 | 
+18 c_fmt_luminance8_alpha8_linear_rep.frag 16,16 value 4 (160, 160, 160, 140) | (162, 162, 162, 138) 2 | (162, 162, 162, 138) 2 | 
+19 c_fmt_luminance8_alpha8_linear_clamp.frag 16,16 value 4 (192, 192, 192, 210) | (192, 192, 192, 210) 0 | (192, 192, 192, 210) 0 | 
+20 c_fmtmip_rgba8_nn.frag 16,16 value 1 (0, 200, 0, 255) | (0, 200, 0, 255) 0 | (0, 200, 0, 255) 0 | 
+21 c_fmtmip_rgba8_ll.frag 16,16 value 12 (100, 100, 100, 255) | (100, 100, 100, 255) 0 | (100, 100, 100, 255) 0 | 
+22 c_fmtmip_rgb8_nn.frag 16,16 value 1 (0, 200, 0, 255) | (0, 200, 0, 255) 0 | (0, 200, 0, 255) 0 | 
+23 c_fmtmip_rgb8_ll.frag 16,16 value 12 (100, 100, 100, 255) | (100, 100, 100, 255) 0 | (100, 100, 100, 255) 0 | 
+24 c_fmtmip_luminance8_nn.frag 16,16 value 1 (0, 0, 0, 255) | (0, 0, 0, 255) 0 | (0, 0, 0, 255) 0 | 
+25 c_fmtmip_luminance8_ll.frag 16,16 value 12 (100, 100, 100, 255) | (100, 100, 100, 255) 0 | (100, 100, 100, 255) 0 | 
+26 c_fmtmip_alpha8_nn.frag 16,16 value 1 (0, 0, 0, 255) | (0, 0, 0, 255) 0 | (0, 0, 0, 255) 0 | 
+27 c_fmtmip_alpha8_ll.frag 16,16 value 12 (0, 0, 0, 255) | (0, 0, 0, 255) 0 | (0, 0, 0, 255) 0 | 
+28 c_fmtmip_luminance8_alpha8_nn.frag 16,16 value 1 (0, 0, 0, 255) | (0, 0, 0, 255) 0 | (0, 0, 0, 255) 0 | 
+29 c_fmtmip_luminance8_alpha8_ll.frag 16,16 value 12 (100, 100, 100, 255) | (100, 100, 100, 255) 0 | (100, 100, 100, 255) 0 | 
+30 c_units4_sum.frag 16,16 value 2 (121, 127, 95, 239) | (121, 127, 95, 239) 0 | (121, 127, 95, 239) 0 | 
+31 c_units4_scrambled.frag 16,16 value 2 (122, 128, 70, 219) | (123, 128, 70, 219) 1 | (123, 128, 70, 219) 1 | 
+32 c_tex1d_mirror.frag 16,16 value 1 (0, 0, 255, 255) | (0, 0, 255, 255) 0 | (0, 0, 255, 255) 0 | 
+33 c_tex3d_proj.frag 16,16 value 1 (0, 255, 255, 255) | (0, 255, 255, 255) 0 | (0, 255, 255, 255) 0 | 
+34 c_cube_unnormalised.frag 16,16 value 1 (0, 255, 0, 255) | (0, 255, 0, 255) 0 | (0, 255, 0, 255) 0 | 
+35 c_cube_two_units.frag 16,16 value 2 (170, 43, 98, 255) | (170, 43, 98, 255) 0 | (170, 43, 98, 255) 0 | 
+36 c_tex_bias_no_mips.frag 16,16 value 4 (133, 82, 22, 255) | (132, 81, 22, 255) 1 | (132, 81, 22, 255) 1 | 
+37 c_cube_lod_frag.frag 16,16 compile_reject_expected 1 (255, 0, 0, 255) | (0, 255, 0, 255) 255 | (0, 255, 0, 255) 255 | 
+38 c_tex1d_lod_frag.frag 16,16 compile_reject_expected 1 (0, 0, 255, 255) | (0, 0, 255, 255) 0 | (0, 0, 255, 255) 0 | 
+39 c_tex_nested_sample.frag 16,16 value 1 (96, 151, 31, 255) | (96, 151, 31, 255) 0 | (96, 151, 31, 255) 0 | 
+40 c_vary_color_vbo.frag 16,16 value 3 (167, 130, 78, 191) | (167, 130, 78, 191) 0 | (167, 130, 78, 191) 0 | 
+41 c_vary_tc01_vbo.frag 16,16 value 3 (92, 118, 46, 65) | (92, 118, 46, 65) 0 | (92, 118, 46, 65) 0 | 
+42 c_vary_user_vbo.frag 16,16 value 4 (91, 130, 148, 26) | (91, 130, 148, 26) 0 | (91, 130, 148, 26) 0 | 
+43 c_vary_normal_vbo.frag 16,16 value 4 (242, 168, 168, 255) | (242, 168, 168, 255) 0 | (242, 168, 168, 255) 0 | 
+44 c_vary_color_array.frag 16,16 value 3 (167, 130, 78, 191) | (167, 130, 78, 191) 0 | (167, 130, 78, 191) 0 | 
+45 c_vary_tc01_array.frag 16,16 value 3 (92, 118, 46, 65) | (92, 118, 46, 65) 0 | (92, 118, 46, 65) 0 | 
+46 c_vary_user_array.frag 16,16 value 4 (91, 130, 148, 26) | (91, 130, 148, 26) 0 | (91, 130, 148, 26) 0 | 
+47 c_vary_normal_array.frag 16,16 value 4 (242, 168, 168, 255) | (242, 168, 168, 255) 0 | (242, 168, 168, 255) 0 | 
+48 c_uni_bool.frag 16,16 value 1 (255, 0, 0, 255) | (255, 0, 0, 255) 0 | (255, 0, 0, 255) 0 | 
+49 c_uni_int_arith.frag 16,16 value 1 (54, 77, 77, 255) | (54, 77, 77, 255) 0 | (54, 77, 77, 255) 0 | 
+50 c_uni_ivec2.frag 16,16 value 1 (77, 102, 31, 255) | (77, 102, 31, 255) 0 | (77, 102, 31, 255) 0 | 
+51 c_uni_bvec3.frag 16,16 value 1 (255, 0, 0, 128) | (255, 0, 0, 128) 0 | (255, 0, 0, 128) 0 | 
+52 c_uni_struct.frag 16,16 value 1 (64, 128, 191, 128) | (255, 255, 255, 0) 191 | (64, 128, 191, 128) 0 |  STOCK-OFF DIFF
+53 c_uni_vec3_array_loop.frag 16,16 value 2 (140, 166, 191, 255) | (140, 166, 191, 255) 0 | (140, 166, 191, 255) 0 | 
+54 c_uni_mat2_array_const.frag 16,16 value 2 (77, 102, 255, 255) | (77, 102, 255, 255) 0 | (77, 102, 255, 255) 0 | 
+55 c_uni_mat3_chain.frag 16,16 value 3 (61, 83, 105, 255) | (61, 83, 105, 255) 0 | (61, 83, 105, 255) 0 | 
+56 c_uni_mat3_transpose_120.frag 16,16 value 3 (70, 204, 255, 255) | skip None | (70, 204, 255, 255) 0 |  STOCK-OFF DIFF
+57 c_uni_outer_120.frag 16,16 value 2 (96, 32, 64, 255) | skip None | (96, 32, 64, 255) 0 |  STOCK-OFF DIFF
+58 c_uni_mat2x3_120.frag 16,16 value 2 (38, 57, 77, 255) | skip None | (38, 58, 77, 255) 1 |  STOCK-OFF DIFF
+59 c_uni_mat3x2_120.frag 16,16 value 2 (159, 204, 0, 255) | skip None | (159, 204, 0, 255) 0 |  STOCK-OFF DIFF
+60 c_uni_mat3x4_120.frag 16,16 value 3 (73, 96, 118, 140) | skip None | (73, 96, 118, 140) 0 |  STOCK-OFF DIFF
+61 c_uni_vec2_array_swizzle.frag 16,16 value 1 (153, 128, 51, 77) | (153, 128, 51, 77) 0 | (153, 128, 51, 77) 0 | 
