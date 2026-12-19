@@ -195,6 +195,51 @@ def const_switch(words, start, pc):
     t = (base + hi * 65536 + lo + off) & 0xffffffff
     return t if t & 3 == 0 else None
 
+def unbounded_switch(words, start, pc):
+    """PIC jump table with no `cmplwi` bound in reach (`addis rT,rBase,hi; addi rT,rT,lo; lwzx rX,rI,rT; add rX,rX,rT; mtctr rX; bctr`): arms = consecutive table words whose
+    tbl+word is a 4-aligned address inside the window, stopping at the first word that is not (>=2 entries required). Returns the target list or None."""
+    end = start + 4 * len(words)
+    def W(a): return words[(a - start) // 4]
+    i = (pc - start) // 4
+    if i < 4: return None
+    mt = W(pc - 4)
+    if (mt >> 26) != 31 or ((mt >> 1) & 0x3ff) != 467: return None
+    ad = W(pc - 8)
+    if (ad >> 26) != 31 or ((ad >> 1) & 0x1ff) != 266: return None
+    rX = (mt >> 21) & 31; ra = (ad >> 16) & 31; rb = (ad >> 11) & 31
+    if (ad >> 21) & 31 != rX: return None
+    rT = rb if ra == rX else ra
+    lo = hi = rB = None
+    for k in range(3, 40):
+        if i - k < 0: break
+        w = W(pc - 4 * k); op = w >> 26
+        if op == 14 and ((w >> 21) & 31) == rT and ((w >> 16) & 31) == rT and lo is None:
+            lo = (w & 0xffff) - 0x10000 if w & 0x8000 else (w & 0xffff)
+        elif op == 15 and ((w >> 21) & 31) == rT and lo is not None and hi is None:
+            rB = (w >> 16) & 31; hi = (w & 0xffff) - 0x10000 if w & 0x8000 else (w & 0xffff)
+        if hi is not None: break
+    if lo is None or hi is None: return None
+    base = None
+    for j in range(0, i):
+        w = W(start + 4 * j)
+        if (w >> 26) == 31 and ((w >> 1) & 0x3ff) == 339 and ((w >> 21) & 31) == rB and j >= 1:
+            for q in range(1, 9):
+                if j - q < 0: break
+                b = W(start + 4 * (j - q))
+                if (b >> 26) in (16, 18) and (b & 1):
+                    off = b & 0x03fffffc if (b >> 26) == 18 else b & 0xfffc
+                    if (b >> 26) == 18 and off & 0x02000000: off -= 0x04000000
+                    if (b >> 26) == 16 and off & 0x8000: off -= 0x10000
+                    if off == 4: base = start + 4 * (j - q) + 4
+    if base is None: return None
+    tbl = base + hi * 65536 + lo; out = []; a = tbl
+    while start <= a < end and len(out) < 512:
+        off = W(a); off = off - (1 << 32) if off & 0x80000000 else off
+        t = (tbl + off) & 0xffffffff
+        if t & 3 or not (start <= t < end): break
+        out.append(t); a += 4
+    return out if len(out) >= 2 else None
+
 def find_tables(ins, lo, hi, img):
     skip = set(); jt = {}   # bctr addr -> [targets]
     addrs = sorted(ins)
@@ -216,6 +261,11 @@ def find_tables(ins, lo, hi, img):
             except Exception: sw_ = None
             if sw_:
                 jt[ad] = [t for t in sw_ if lo <= t < hi]; continue
+            try:
+                ub_ = unbounded_switch(words_, lo, ad) if words_ and k is None else None
+            except Exception: ub_ = None
+            if ub_:
+                jt[ad] = [t for t in ub_ if lo <= t < hi]; continue
             try:                                  # constant-index PIC table: `lwz rX,d(rT); add rX,rX,rT; mtctr rX; bctr` with rT = base+hi<<16+lo -> exactly one live arm
                 cs_ = const_switch(words_, lo, ad) if words_ else None
             except Exception: cs_ = None
