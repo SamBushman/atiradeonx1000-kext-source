@@ -3029,7 +3029,7 @@ int gldTextureMakeResident(ctx, texture, scratchArg3, staleArgR6, staleArgR7, sc
   int scratchStack204;
   int scratchStackArr200 [14];
   int scratchStackArr1c8 [10];
-  uint lookupBlk [15];
+  uint lookupBlk [19];
   int *scratchStacke8;
   int scratchStacke4;
   int scratchStacke0;
