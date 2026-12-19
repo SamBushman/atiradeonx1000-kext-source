@@ -1,4 +1,4 @@
-#anchor	_gldAllocVertexBuffer	1b1e0	1b0e0
+#anchor	_gldAllocVertexBuffer	1b1e0	1b1e0
 0	LoopHeader__getKindName	e77c0	e77c0	52	pnnn	i
 1	LoopHeader__verify	e86f0	e86f0	236	pnnn	i
 2	LoopFooter__ctor_eadd0	eadd0	eadd0	80	pnnn	i

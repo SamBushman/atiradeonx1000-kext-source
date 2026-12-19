@@ -1,0 +1,5 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b0e0
+2	LoopFooter__ctor_eadd0	eadd0	fe0d0	80	pnnn	i
+4	LoopFooter__ctor_eae98	eae98	fe180	80	pnnn	i
+5	LoopHeader__ctor_eaee8	eaee8	fe1d0	132	pnnn	i
+7	LoopHeader__ctor_eafe4	eafe4	fe2b0	132	pnnn	i

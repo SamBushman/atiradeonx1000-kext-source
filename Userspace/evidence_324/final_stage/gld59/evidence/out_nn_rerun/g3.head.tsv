@@ -1,0 +1,9 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b0e0
+20	LoopRegister__ctor_125fe8	125fe8	13b160	76	pnnn	i
+21	LoopRegister__ctor_126034	126034	13b1b0	76	pnnn	i
+22	LoopIndexedOutputSet__ctor_126080	126080	13b200	116	pnnn	i
+23	LoopIndexedConstSet__ctor_1264c4	1264c4	13b5f0	116	pnnn	i
+24	LoopIndexedConstSet__ctor_126538	126538	13b660	116	pnnn	i
+25	LoopIndexedInputSet__ctor_1265ac	1265ac	13b6d0	116	pnnn	i
+26	LoopIndexedInputSet__ctor_126620	126620	13b740	116	pnnn	i
+27	LoopIndexedOutputSet__ctor_126694	126694	13b7b0	116	pnnn	i
