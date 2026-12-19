@@ -1,0 +1,2 @@
+/Users/bushmas/rung3/fnf_F/solver_run_f360.sh: line 28: syntax error near unexpected token `)'
+/Users/bushmas/rung3/fnf_F/solver_run_f360.sh: line 28: `'^#anchor' $L | awk 'BEGIN{OFS="\t"}{$4=$3;print}'; awk -F'\t' -v n=$N 'BEGIN{OFS="\t"} $2==n{$4=$3;print}' $L) > $O/$N.$M.tsv; img=$SC;;'

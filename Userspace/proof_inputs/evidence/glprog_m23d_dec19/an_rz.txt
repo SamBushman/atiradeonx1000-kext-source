@@ -1,0 +1,17 @@
+UNHIT 89 []
+89 TIntermSymbol__traverse blocks 2 qualifying-hit 2 unhit 0 specs 1 qual 1
+UNHIT 141 ['97bb09f0', '97bb09f8', '97bb0a00']
+141 BindingTable__NextAttribRequestBinding blocks 3 qualifying-hit 0 unhit 3 specs 1 qual 0
+     ('fr_m2b_nextattr_null', 'rot not discriminating (DT 0 both-normal 0)', 2)
+UNHIT 150 ['97bb171c', '97bb1724', '97bb172c']
+150 BindingTable__NextUniformBinding blocks 3 qualifying-hit 0 unhit 3 specs 1 qual 0
+     ('fr_m2b_nextuni_null', 'rot not discriminating (DT 0 both-normal 0)', 2)
+UNHIT 295 ['97bda07c', '97bda0a8']
+295 _PPCRuntimeCompilerGetOffsetInRegister blocks 2 qualifying-hit 0 unhit 2 specs 2 qual 0
+     ('fr_m3b_getoffset_a', 'rot not discriminating (DT 100 both-normal 0)', 2)
+     ('fr_m3b_getoffset_b', 'rot not discriminating (DT 100 both-normal 0)', 2)
+UNHIT 571 ['97c1a0c8', '97c1a0d0', '97c1a0e8', '97c1a0f0']
+571 ___cxa_get_globals_fast blocks 4 qualifying-hit 0 unhit 4 specs 1 qual 0
+     ('fr_m2b_cxa_nokey', 'scDT=100;rot not discriminating (DT 0 both-normal 0)', 3)
+UNHIT 610 []
+610 std___Rb_tree_rotate_left blocks 8 qualifying-hit 8 unhit 0 specs 4 qual 4

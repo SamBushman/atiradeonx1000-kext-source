@@ -1,0 +1,3 @@
+ROTDIFF	glp_m23d	_ShGetLinkerShaderToProgramString
+ROTDIFF	glp_m23d	TIntermSymbol__traverse
+ROTDIFF	glp_m23d	std___Rb_tree_rotate_left

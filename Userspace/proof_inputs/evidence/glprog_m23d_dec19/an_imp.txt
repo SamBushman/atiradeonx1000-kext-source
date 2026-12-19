@@ -1,0 +1,25 @@
+UNHIT 93 ['97b8ca78', '97b8ca88', '97b8caa4', '97b8cac8', '97b8cad4', '97b8cad8', '97b8caf8', '97b8cb08', '97b8cb0c', '97b8cb14', '97b8cb58']
+93 __ZN13TInfoSinkBase6appendERKSbIcSt11char_traitsIcE14pool_allocatorIcEE blocks 11 qualifying-hit 0 unhit 11 specs 2 qual 0
+     ('fr_m2b_append_f2', 'stock-normal<20(18);rot not discriminating (DT 18 both-normal 0)', 4)
+     ('fr_m2b_append_f6', 'stock-normal<20(3);rot not discriminating (DT 3 both-normal 0)', 10)
+UNHIT 106 ['97b972b8', '97b972c8', '97b972e4', '97b9737c', '97b97388', '97b973a8', '97b973b4', '97b973bc', '97b973cc', '97b973d8', '97b973e4', '97b973f4', '97b97408', '97b97418', '97b97420', '97b97428', '97b97438']
+106 OutputAggregate blocks 17 qualifying-hit 0 unhit 17 specs 3 qual 0
+     ('fr_m3b_agg_eopnull', 'rot not discriminating (DT 200 both-normal 0)', 4)
+     ('fr_m3b_agg_op1', 'stock-normal<20(0);rot not discriminating (DT 0 both-normal 0)', 2)
+     ('fr_m3b_agg_op4', 'stock-normal<20(0);rot not discriminating (DT 0 both-normal 0)', 2)
+UNHIT 352 ['97c06614', '97c06630', '97c06638', '97c06648', '97c06650']
+352 _IsParamSampler blocks 5 qualifying-hit 0 unhit 5 specs 3 qual 0
+     ('fr_m2b_isparam_nochunk', 'stock-normal<20(0);rot not discriminating (DT - both-normal 0)', 2)
+     ('fr_m2b_isparam_notsampler', 'rot not discriminating (DT - both-normal 0)', 4)
+     ('fr_m2b_isparam_sampler', 'rot not discriminating (DT - both-normal 0)', 5)
+UNHIT 405 ['97c12c80', '97c12c88', '97c12ca0']
+405 std____throw_bad_exception blocks 3 qualifying-hit 0 unhit 3 specs 1 qual 0
+     ('fr_m3b_bad_exception', 'realDT=100;scDT=100', 3)
+UNHIT 407 ['97c12d4c', '97c12d54', '97c12d6c']
+407 std____throw_bad_typeid blocks 3 qualifying-hit 0 unhit 3 specs 1 qual 0
+     ('fr_m3b_bad_typeid', 'realDT=100;scDT=100', 3)
+UNHIT 446 ['97c177e0', '97c177fc', '97c1780c', '97c17814', '97c1781c', '97c17820']
+446 std__allocator_wchar_t___allocate blocks 6 qualifying-hit 0 unhit 6 specs 3 qual 0
+     ('fr_m3b_alloc_small', 'rot not discriminating (DT 100 both-normal 0)', 5)
+     ('fr_m3b_alloc_toobig', 'scDT=100;rot not discriminating (DT 100 both-normal 0)', 3)
+     ('fr_m3b_alloc_zero', 'rot not discriminating (DT 100 both-normal 0)', 2)

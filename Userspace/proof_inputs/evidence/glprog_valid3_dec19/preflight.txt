@@ -1,0 +1,3 @@
+smoke ok (out+covout) fr_valid_PPParserGetInteger_0.rot
+smoke ok (out+covout) fr_valid_PPParserGetInteger_5.rot
+POSTCHECK ok out        6/       6 covout        6/       6 empty 0

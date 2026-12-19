@@ -1,0 +1,6 @@
+UNHIT 182 []
+182 _ShGetLinkerShaderToProgramString blocks 6 qualifying-hit 6 unhit 0 specs 3 qual 2
+     ('fr_m3b_sg_null', 'rot not discriminating (DT 100 both-normal 0)', 2)
+UNHIT 467 ['97c19e44', '97c19e5c']
+467 __cxxabiv1____unexpected blocks 2 qualifying-hit 0 unhit 2 specs 1 qual 0
+     ('fr_m3b_unexpected_cb', 'scDT=100', 2)
