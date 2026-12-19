@@ -1,0 +1,214 @@
+part_006.c	30	_glVertex3f_Exec	param 1 a4 is int
+part_006.c	30	_glVertex3f_Exec	param 2 a5 is int
+part_006.c	30	_glVertex3f_Exec	param 3 a6 is int
+part_009.c	1618	INDIRECT-or-extern	xmove,ymove);
+part_009.c	1618	INDIRECT-or-extern	xmove,ymove);
+part_009.c	1620	INDIRECT-or-extern	xmove,ymove,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8);
+part_009.c	1620	INDIRECT-or-extern	xmove,ymove,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8);
+part_009.c	1737	INDIRECT-or-extern	xmove,ymove,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
+part_009.c	1737	INDIRECT-or-extern	xmove,ymove,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
+part_018.c	1293	INDIRECT-or-extern	u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	1293	INDIRECT-or-extern	u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	1307	INDIRECT-or-extern	u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	1307	INDIRECT-or-extern	u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	1321	INDIRECT-or-extern	u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	1321	INDIRECT-or-extern	u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	1335	INDIRECT-or-extern	u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	1349	INDIRECT-or-extern	u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	1363	INDIRECT-or-extern	u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	1377	INDIRECT-or-extern	u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	1391	INDIRECT-or-extern	u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	1405	INDIRECT-or-extern	u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	1457	INDIRECT-or-extern	u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	1466	INDIRECT-or-extern	u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	1475	INDIRECT-or-extern	u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	1665	INDIRECT-or-extern	mapData + index * 0xb0 + 0x2ca8,u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7
+part_018.c	1665	INDIRECT-or-extern	mapData + index * 0xb0 + 0x2ca8,u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7
+part_018.c	1674	INDIRECT-or-extern	mapData + index * 0xb0 + 0x2ca8,u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7
+part_018.c	1674	INDIRECT-or-extern	mapData + index * 0xb0 + 0x2ca8,u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7
+part_018.c	1683	INDIRECT-or-extern	mapData + index * 0xb0 + 0x2ca8,u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7
+part_018.c	1683	INDIRECT-or-extern	mapData + index * 0xb0 + 0x2ca8,u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7
+part_018.c	1691	INDIRECT-or-extern	,u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff9
+part_018.c	1691	INDIRECT-or-extern	,u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff9
+part_018.c	2913	INDIRECT-or-extern	vorder,points,listRecord,u1,u2,v1,v2,incomingFpr5,
+part_018.c	2913	INDIRECT-or-extern	vorder,points,listRecord,u1,u2,v1,v2,incomingFpr5,
+part_018.c	2913	INDIRECT-or-extern	vorder,points,listRecord,u1,u2,v1,v2,incomingFpr5,
+part_018.c	2913	INDIRECT-or-extern	vorder,points,listRecord,u1,u2,v1,v2,incomingFpr5,
+part_018.c	2927	INDIRECT-or-extern	vorder,points,listRecord,u1,u2,v1,v2,incomingFpr5,
+part_018.c	2927	INDIRECT-or-extern	vorder,points,listRecord,u1,u2,v1,v2,incomingFpr5,
+part_018.c	2927	INDIRECT-or-extern	vorder,points,listRecord,u1,u2,v1,v2,incomingFpr5,
+part_018.c	2927	INDIRECT-or-extern	vorder,points,listRecord,u1,u2,v1,v2,incomingFpr5,
+part_018.c	2941	INDIRECT-or-extern	vorder,points,listRecord,u1,u2,v1,v2,incomingFpr5,
+part_018.c	2941	INDIRECT-or-extern	vorder,points,listRecord,u1,u2,v1,v2,incomingFpr5,
+part_018.c	2941	INDIRECT-or-extern	vorder,points,listRecord,u1,u2,v1,v2,incomingFpr5,
+part_018.c	2941	INDIRECT-or-extern	vorder,points,listRecord,u1,u2,v1,v2,incomingFpr5,
+part_018.c	2955	INDIRECT-or-extern	points,listRecord,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	2955	INDIRECT-or-extern	points,listRecord,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	2955	INDIRECT-or-extern	points,listRecord,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	2955	INDIRECT-or-extern	points,listRecord,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	2969	INDIRECT-or-extern	points,listRecord,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	2969	INDIRECT-or-extern	points,listRecord,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	2969	INDIRECT-or-extern	points,listRecord,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	2969	INDIRECT-or-extern	points,listRecord,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	2983	INDIRECT-or-extern	points,listRecord,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	2983	INDIRECT-or-extern	points,listRecord,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	2983	INDIRECT-or-extern	points,listRecord,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	2983	INDIRECT-or-extern	points,listRecord,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	2997	INDIRECT-or-extern	points,listRecord,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	2997	INDIRECT-or-extern	points,listRecord,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	2997	INDIRECT-or-extern	points,listRecord,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	2997	INDIRECT-or-extern	points,listRecord,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	3011	INDIRECT-or-extern	points,listRecord,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	3011	INDIRECT-or-extern	points,listRecord,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	3011	INDIRECT-or-extern	points,listRecord,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	3011	INDIRECT-or-extern	points,listRecord,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	3025	INDIRECT-or-extern	points,listRecord,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	3025	INDIRECT-or-extern	points,listRecord,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	3025	INDIRECT-or-extern	points,listRecord,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	3025	INDIRECT-or-extern	points,listRecord,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	3080	INDIRECT-or-extern	points,mapData + 0x1478,u1,u2,v1,v2,incomingFpr5,incomingFpr6
+part_018.c	3080	INDIRECT-or-extern	points,mapData + 0x1478,u1,u2,v1,v2,incomingFpr5,incomingFpr6
+part_018.c	3080	INDIRECT-or-extern	points,mapData + 0x1478,u1,u2,v1,v2,incomingFpr5,incomingFpr6
+part_018.c	3080	INDIRECT-or-extern	points,mapData + 0x1478,u1,u2,v1,v2,incomingFpr5,incomingFpr6
+part_018.c	3088	INDIRECT-or-extern	points,mapData + 0x1ad8,u1,u2,v1,v2,incomingFpr5,incomingFpr6
+part_018.c	3088	INDIRECT-or-extern	points,mapData + 0x1ad8,u1,u2,v1,v2,incomingFpr5,incomingFpr6
+part_018.c	3088	INDIRECT-or-extern	points,mapData + 0x1ad8,u1,u2,v1,v2,incomingFpr5,incomingFpr6
+part_018.c	3088	INDIRECT-or-extern	points,mapData + 0x1ad8,u1,u2,v1,v2,incomingFpr5,incomingFpr6
+part_018.c	3096	INDIRECT-or-extern	points,mapData + 0xfa8,u1,u2,v1,v2,incomingFpr5,incomingFpr6
+part_018.c	3096	INDIRECT-or-extern	points,mapData + 0xfa8,u1,u2,v1,v2,incomingFpr5,incomingFpr6
+part_018.c	3096	INDIRECT-or-extern	points,mapData + 0xfa8,u1,u2,v1,v2,incomingFpr5,incomingFpr6
+part_018.c	3096	INDIRECT-or-extern	points,mapData + 0xfa8,u1,u2,v1,v2,incomingFpr5,incomingFpr6
+part_018.c	3104	INDIRECT-or-extern	mapData + 0x1c88,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	3104	INDIRECT-or-extern	mapData + 0x1c88,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	3104	INDIRECT-or-extern	mapData + 0x1c88,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	3104	INDIRECT-or-extern	mapData + 0x1c88,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	3112	INDIRECT-or-extern	mapData + 0x1e38,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	3112	INDIRECT-or-extern	mapData + 0x1e38,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	3112	INDIRECT-or-extern	mapData + 0x1e38,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	3112	INDIRECT-or-extern	mapData + 0x1e38,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	3120	INDIRECT-or-extern	mapData + 0x2178,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	3120	INDIRECT-or-extern	mapData + 0x2178,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	3120	INDIRECT-or-extern	mapData + 0x2178,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	3120	INDIRECT-or-extern	mapData + 0x2178,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	3128	INDIRECT-or-extern	mapData + 0x2648,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	3128	INDIRECT-or-extern	mapData + 0x2648,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	3128	INDIRECT-or-extern	mapData + 0x2648,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	3128	INDIRECT-or-extern	mapData + 0x2648,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
+part_018.c	3136	INDIRECT-or-extern	mapData + 0x478,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9
+part_018.c	3136	INDIRECT-or-extern	mapData + 0x478,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9
+part_018.c	3136	INDIRECT-or-extern	mapData + 0x478,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9
+part_018.c	3136	INDIRECT-or-extern	mapData + 0x478,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9
+part_018.c	3144	INDIRECT-or-extern	mapData + 0x948,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9
+part_018.c	3144	INDIRECT-or-extern	mapData + 0x948,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9
+part_018.c	3144	INDIRECT-or-extern	mapData + 0x948,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9
+part_018.c	3144	INDIRECT-or-extern	mapData + 0x948,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9
+part_018.c	3167	INDIRECT-or-extern	points,u1,u2,v1,v2);
+part_018.c	3167	INDIRECT-or-extern	points,u1,u2,v1,v2);
+part_018.c	3167	INDIRECT-or-extern	points,u1,u2,v1,v2);
+part_018.c	3167	INDIRECT-or-extern	points,u1,u2,v1,v2);
+part_018.c	3169	INDIRECT-or-extern	points,u1,u2,v1,v2);
+part_018.c	3169	INDIRECT-or-extern	points,u1,u2,v1,v2);
+part_018.c	3169	INDIRECT-or-extern	points,u1,u2,v1,v2);
+part_018.c	3169	INDIRECT-or-extern	points,u1,u2,v1,v2);
+part_019.c	32	INDIRECT-or-extern	listRecord + 1,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,
+part_019.c	32	INDIRECT-or-extern	listRecord + 1,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,
+part_019.c	32	INDIRECT-or-extern	listRecord + 1,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,
+part_019.c	32	INDIRECT-or-extern	listRecord + 1,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,
+part_019.c	50	INDIRECT-or-extern	listRecord + 1,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,
+part_019.c	50	INDIRECT-or-extern	listRecord + 1,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,
+part_019.c	50	INDIRECT-or-extern	listRecord + 1,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,
+part_019.c	50	INDIRECT-or-extern	listRecord + 1,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,
+part_019.c	61	INDIRECT-or-extern	listRecord + 1,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,
+part_019.c	61	INDIRECT-or-extern	listRecord + 1,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,
+part_019.c	61	INDIRECT-or-extern	listRecord + 1,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,
+part_019.c	61	INDIRECT-or-extern	listRecord + 1,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,
+part_019.c	73	INDIRECT-or-extern	listRecord + 1,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,
+part_019.c	73	INDIRECT-or-extern	listRecord + 1,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,
+part_019.c	73	INDIRECT-or-extern	listRecord + 1,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,
+part_019.c	73	INDIRECT-or-extern	listRecord + 1,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,
+part_019.c	110	INDIRECT-or-extern	points,mapData + index * 0x660 + 0x37a8,u1,u2,v1,v2,
+part_019.c	110	INDIRECT-or-extern	points,mapData + index * 0x660 + 0x37a8,u1,u2,v1,v2,
+part_019.c	110	INDIRECT-or-extern	points,mapData + index * 0x660 + 0x37a8,u1,u2,v1,v2,
+part_019.c	110	INDIRECT-or-extern	points,mapData + index * 0x660 + 0x37a8,u1,u2,v1,v2,
+part_019.c	118	INDIRECT-or-extern	points,mapData + index * 0x660 + 0x37a8,u1,u2,v1,v2,
+part_019.c	118	INDIRECT-or-extern	points,mapData + index * 0x660 + 0x37a8,u1,u2,v1,v2,
+part_019.c	118	INDIRECT-or-extern	points,mapData + index * 0x660 + 0x37a8,u1,u2,v1,v2,
+part_019.c	118	INDIRECT-or-extern	points,mapData + index * 0x660 + 0x37a8,u1,u2,v1,v2,
+part_019.c	126	INDIRECT-or-extern	points,mapData + index * 0x660 + 0x37a8,u1,u2,v1,v2,
+part_019.c	126	INDIRECT-or-extern	points,mapData + index * 0x660 + 0x37a8,u1,u2,v1,v2,
+part_019.c	126	INDIRECT-or-extern	points,mapData + index * 0x660 + 0x37a8,u1,u2,v1,v2,
+part_019.c	126	INDIRECT-or-extern	points,mapData + index * 0x660 + 0x37a8,u1,u2,v1,v2,
+part_019.c	133	INDIRECT-or-extern	mapData + index * 0x660 + 0x37a8,u1,u2,v1,v2,incomingFpr5,incomingFpr6,
+part_019.c	133	INDIRECT-or-extern	mapData + index * 0x660 + 0x37a8,u1,u2,v1,v2,incomingFpr5,incomingFpr6,
+part_019.c	133	INDIRECT-or-extern	mapData + index * 0x660 + 0x37a8,u1,u2,v1,v2,incomingFpr5,incomingFpr6,
+part_019.c	133	INDIRECT-or-extern	mapData + index * 0x660 + 0x37a8,u1,u2,v1,v2,incomingFpr5,incomingFpr6,
+part_019.c	158	INDIRECT-or-extern	vstride,vorder,points,u1,u2,v1,v2);
+part_019.c	158	INDIRECT-or-extern	vstride,vorder,points,u1,u2,v1,v2);
+part_019.c	158	INDIRECT-or-extern	vstride,vorder,points,u1,u2,v1,v2);
+part_019.c	158	INDIRECT-or-extern	vstride,vorder,points,u1,u2,v1,v2);
+part_019.c	160	INDIRECT-or-extern	vorder,points,u1,u2,v1,v2);
+part_019.c	160	INDIRECT-or-extern	vorder,points,u1,u2,v1,v2);
+part_019.c	160	INDIRECT-or-extern	vorder,points,u1,u2,v1,v2);
+part_019.c	160	INDIRECT-or-extern	vorder,points,u1,u2,v1,v2);
+part_023.c	1881	INDIRECT-or-extern	_glRasterPos4f_Comp(glContext,x,y,z,w);
+part_023.c	1881	INDIRECT-or-extern	_glRasterPos4f_Comp(glContext,x,y,z,w);
+part_023.c	1881	INDIRECT-or-extern	_glRasterPos4f_Comp(glContext,x,y,z,w);
+part_023.c	1881	INDIRECT-or-extern	_glRasterPos4f_Comp(glContext,x,y,z,w);
+part_026.c	1861	INDIRECT-or-extern	roundedComponent = _roundf(*(float *)(uniformValues + locationValueOffset));
+part_026.c	1863	INDIRECT-or-extern	roundedComponent = _roundf(GH_U2F((unsigned int)(uniformValue[1])));
+part_026.c	1865	INDIRECT-or-extern	roundedComponent = _roundf(GH_U2F((unsigned int)(uniformValue[4])));
+part_026.c	1869	INDIRECT-or-extern	roundedComponent = _roundf(roundedComponent);
+part_026.c	1892	INDIRECT-or-extern	roundedComponent = _roundf(*(float *)(uniformValues + locationValueOffset));
+part_026.c	1894	INDIRECT-or-extern	roundedComponent = _roundf(GH_U2F((unsigned int)(uniformValue[1])));
+part_026.c	1896	INDIRECT-or-extern	roundedComponent = _roundf(GH_U2F((unsigned int)(uniformValue[2])));
+part_026.c	1898	INDIRECT-or-extern	roundedComponent = _roundf(GH_U2F((unsigned int)(uniformValue[3])));
+part_026.c	1900	INDIRECT-or-extern	roundedComponent = _roundf(GH_U2F((unsigned int)(uniformValue[4])));
+part_026.c	1902	INDIRECT-or-extern	roundedComponent = _roundf(GH_U2F((unsigned int)(uniformValue[5])));
+part_026.c	1904	INDIRECT-or-extern	roundedComponent = _roundf(GH_U2F((unsigned int)(uniformValue[6])));
+part_026.c	1906	INDIRECT-or-extern	roundedComponent = _roundf(GH_U2F((unsigned int)(uniformValue[7])));
+part_026.c	1908	INDIRECT-or-extern	roundedComponent = _roundf(GH_U2F((unsigned int)(uniformValue[8])));
+part_026.c	1910	INDIRECT-or-extern	roundedComponent = _roundf(GH_U2F((unsigned int)(uniformValue[9])));
+part_026.c	1912	INDIRECT-or-extern	roundedComponent = _roundf(GH_U2F((unsigned int)(uniformValue[10])));
+part_026.c	1914	INDIRECT-or-extern	roundedComponent = _roundf(GH_U2F((unsigned int)(uniformValue[0xb])));
+part_026.c	1916	INDIRECT-or-extern	roundedComponent = _roundf(GH_U2F((unsigned int)(uniformValue[0xc])));
+part_026.c	1918	INDIRECT-or-extern	roundedComponent = _roundf(GH_U2F((unsigned int)(uniformValue[0xd])));
+part_026.c	1920	INDIRECT-or-extern	roundedComponent = _roundf(GH_U2F((unsigned int)(uniformValue[0xe])));
+part_026.c	1922	INDIRECT-or-extern	roundedComponent = _roundf(GH_U2F((unsigned int)(uniformValue[0xf])));
+part_026.c	1927	INDIRECT-or-extern	roundedComponent = _roundf(*(float *)(uniformValues + locationValueOffset));
+part_026.c	1929	INDIRECT-or-extern	roundedComponent = _roundf(GH_U2F((unsigned int)(uniformValue[1])));
+part_026.c	1931	INDIRECT-or-extern	roundedComponent = _roundf(GH_U2F((unsigned int)(uniformValue[2])));
+part_026.c	1933	INDIRECT-or-extern	roundedComponent = _roundf(GH_U2F((unsigned int)(uniformValue[4])));
+part_026.c	1935	INDIRECT-or-extern	roundedComponent = _roundf(GH_U2F((unsigned int)(uniformValue[5])));
+part_026.c	1937	INDIRECT-or-extern	roundedComponent = _roundf(GH_U2F((unsigned int)(uniformValue[6])));
+part_026.c	1939	INDIRECT-or-extern	roundedComponent = _roundf(GH_U2F((unsigned int)(uniformValue[8])));
+part_026.c	1941	INDIRECT-or-extern	roundedComponent = _roundf(GH_U2F((unsigned int)(uniformValue[9])));
+part_026.c	1943	INDIRECT-or-extern	roundedComponent = _roundf(GH_U2F((unsigned int)(uniformValue[10])));
+part_026.c	1951	INDIRECT-or-extern	roundedComponent = _roundf(*(float *)(uniformValues + locationValueOffset));
+part_026.c	1953	INDIRECT-or-extern	roundedComponent = _roundf(GH_U2F((unsigned int)(uniformValue[1])));
+part_026.c	1955	INDIRECT-or-extern	roundedComponent = _roundf(GH_U2F((unsigned int)(uniformValue[2])));
+part_026.c	1975	INDIRECT-or-extern	roundedComponent = _roundf(*(float *)(uniformValues + locationValueOffset));
+part_026.c	1977	INDIRECT-or-extern	roundedComponent = _roundf(GH_U2F((unsigned int)(uniformValue[1])));
+part_026.c	1979	INDIRECT-or-extern	roundedComponent = _roundf(GH_U2F((unsigned int)(uniformValue[2])));
+part_026.c	1987	INDIRECT-or-extern	roundedComponent = _roundf(*(float *)(uniformValues + locationValueOffset));
+part_026.c	1989	INDIRECT-or-extern	roundedComponent = _roundf(GH_U2F((unsigned int)(uniformValue[1])));
+part_026.c	1997	INDIRECT-or-extern	roundedComponent = _roundf(*(float *)(uniformValues + locationValueOffset));
+part_032.c	2681	_glVertex2f_Exec	param 1 a4 is int
+part_032.c	2681	_glVertex2f_Exec	param 2 a5 is int
+part_035.c	573	INDIRECT-or-extern	((void (*)())_glVertexAttrib1fARB_Exec)(glContext,index,x);
+part_035.c	758	INDIRECT-or-extern	((void (*)())_glVertexAttrib2fARB_Exec)(glContext,index,x,y);
+part_035.c	758	INDIRECT-or-extern	((void (*)())_glVertexAttrib2fARB_Exec)(glContext,index,x,y);
+part_035.c	960	INDIRECT-or-extern	((void (*)())_glVertexAttrib3fARB_Exec)(glContext,index,x,y,z);
+part_035.c	960	INDIRECT-or-extern	((void (*)())_glVertexAttrib3fARB_Exec)(glContext,index,x,y,z);
+part_035.c	960	INDIRECT-or-extern	((void (*)())_glVertexAttrib3fARB_Exec)(glContext,index,x,y,z);
+part_035.c	1163	INDIRECT-or-extern	((void (*)())_glVertexAttrib4fARB_Exec)(glContext,index,x,y,z,w);
+part_035.c	1163	INDIRECT-or-extern	((void (*)())_glVertexAttrib4fARB_Exec)(glContext,index,x,y,z,w);
+part_035.c	1163	INDIRECT-or-extern	((void (*)())_glVertexAttrib4fARB_Exec)(glContext,index,x,y,z,w);
+part_035.c	1163	INDIRECT-or-extern	((void (*)())_glVertexAttrib4fARB_Exec)(glContext,index,x,y,z,w);
+part_045.c	4268	INDIRECT-or-extern	floatArg4,floatArg5,floatArg6,floatArg7,floatArg8,incomingStackWord_ffffff78,incomingStackWord_ffffff80,
+part_045.c	4268	INDIRECT-or-extern	floatArg4,floatArg5,floatArg6,floatArg7,floatArg8,incomingStackWord_ffffff78,incomingStackWord_ffffff80,
+part_045.c	4268	INDIRECT-or-extern	floatArg4,floatArg5,floatArg6,floatArg7,floatArg8,incomingStackWord_ffffff78,incomingStackWord_ffffff80,
+part_045.c	4268	INDIRECT-or-extern	floatArg4,floatArg5,floatArg6,floatArg7,floatArg8,incomingStackWord_ffffff78,incomingStackWord_ffffff80,
+part_045.c	4276	INDIRECT-or-extern	floatArg5,floatArg6,floatArg7,floatArg8,incomingStackWord_ffffff78,incomingStackWord_ffffff80,
+part_045.c	4276	INDIRECT-or-extern	floatArg5,floatArg6,floatArg7,floatArg8,incomingStackWord_ffffff78,incomingStackWord_ffffff80,
+part_045.c	4276	INDIRECT-or-extern	floatArg5,floatArg6,floatArg7,floatArg8,incomingStackWord_ffffff78,incomingStackWord_ffffff80,
+part_045.c	4276	INDIRECT-or-extern	floatArg5,floatArg6,floatArg7,floatArg8,incomingStackWord_ffffff78,incomingStackWord_ffffff80,

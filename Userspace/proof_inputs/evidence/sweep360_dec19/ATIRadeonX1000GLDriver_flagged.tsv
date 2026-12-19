@@ -1,0 +1,15 @@
+part_014.c	7305	INDIRECT-or-extern	(scratchProduct,&stateVecX,elementIndex * 0x10 + ctx + 0x318);
+part_015.c	2671	INDIRECT-or-extern	distSq = _sqrtf(distSq);
+part_016.c	640	INDIRECT-or-extern	_restf14(fpPassThrough1,fpPassThrough2,fpPassThrough3,fpPassThrough4,fpPassThrough5,fpPassThrough6,fpPassThrou
+part_016.c	640	INDIRECT-or-extern	_restf14(fpPassThrough1,fpPassThrough2,fpPassThrough3,fpPassThrough4,fpPassThrough5,fpPassThrough6,fpPassThrou
+part_016.c	640	INDIRECT-or-extern	_restf14(fpPassThrough1,fpPassThrough2,fpPassThrough3,fpPassThrough4,fpPassThrough5,fpPassThrough6,fpPassThrou
+part_016.c	640	INDIRECT-or-extern	_restf14(fpPassThrough1,fpPassThrough2,fpPassThrough3,fpPassThrough4,fpPassThrough5,fpPassThrough6,fpPassThrou
+part_016.c	640	INDIRECT-or-extern	_restf14(fpPassThrough1,fpPassThrough2,fpPassThrough3,fpPassThrough4,fpPassThrough5,fpPassThrough6,fpPassThrou
+part_016.c	640	INDIRECT-or-extern	_restf14(fpPassThrough1,fpPassThrough2,fpPassThrough3,fpPassThrough4,fpPassThrough5,fpPassThrough6,fpPassThrou
+part_016.c	640	INDIRECT-or-extern	_restf14(fpPassThrough1,fpPassThrough2,fpPassThrough3,fpPassThrough4,fpPassThrough5,fpPassThrough6,fpPassThrou
+part_016.c	640	INDIRECT-or-extern	_restf14(fpPassThrough1,fpPassThrough2,fpPassThrough3,fpPassThrough4,fpPassThrough5,fpPassThrough6,fpPassThrou
+part_016.c	8177	INDIRECT-or-extern	slotRecord,slotIndex,staleArgR7,staleArgR8,*(undefined4 *)(glContext + 0x2454),fpPassThrough1,fpPassThrough2,
+part_016.c	8177	INDIRECT-or-extern	slotRecord,slotIndex,staleArgR7,staleArgR8,*(undefined4 *)(glContext + 0x2454),fpPassThrough1,fpPassThrough2,
+part_016.c	8178	INDIRECT-or-extern	fpPassThrough3,fpPassThrough4);
+part_016.c	8178	INDIRECT-or-extern	fpPassThrough3,fpPassThrough4);
+part_057.c	216	INDIRECT-or-extern	absOperandOrLn = _logf(absOperandOrLn);

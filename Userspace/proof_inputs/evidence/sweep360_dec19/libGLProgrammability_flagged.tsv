@@ -1,0 +1,21 @@
+part_004.c	1681	INDIRECT-or-extern	thisElementCount = (**(code **)(*(int *)this + 0x4c))(this,r4Value,rightOperandArg,infoSinkArg,operandTypeQuer
+part_004.c	1695	INDIRECT-or-extern	(this,r4Value,rightOperandArg,infoSinkArg,operandTypeQuery,unusedArg6,operandValue), componentIndex < thisElem
+part_004.c	1753	INDIRECT-or-extern	thisElementCount = (**(code **)(*(int *)this + 0x4c))(this,r4Value,rightOperandArg,infoSinkArg,operandTypeQuer
+part_004.c	1792	INDIRECT-or-extern	thisElementCount = (**(code **)(*(int *)this + 0x4c))(this,r4Value,rightOperandArg,infoSinkArg,operandTypeQuer
+part_013.c	4266	INDIRECT-or-extern	opVec[0] = _atan2f(opVec[4],opVec[8]);
+part_013.c	4266	INDIRECT-or-extern	opVec[0] = _atan2f(opVec[4],opVec[8]);
+part_013.c	4267	INDIRECT-or-extern	opVec[1] = _atan2f(opVec[5],opVec[9]);
+part_013.c	4267	INDIRECT-or-extern	opVec[1] = _atan2f(opVec[5],opVec[9]);
+part_013.c	4268	INDIRECT-or-extern	opVec[2] = _atan2f(opVec[6],opVec[10]);
+part_013.c	4268	INDIRECT-or-extern	opVec[2] = _atan2f(opVec[6],opVec[10]);
+part_013.c	4270	INDIRECT-or-extern	opVec[3] = _atan2f(opVec[7],opVec[0xb]);
+part_013.c	4270	INDIRECT-or-extern	opVec[3] = _atan2f(opVec[7],opVec[0xb]);
+part_019.c	1298	INDIRECT-or-extern	resultX = _atan2f(*src0,*src1);
+part_019.c	1298	INDIRECT-or-extern	resultX = _atan2f(*src0,*src1);
+part_019.c	1300	INDIRECT-or-extern	resultY = _atan2f(src0[1],src1[1]);
+part_019.c	1300	INDIRECT-or-extern	resultY = _atan2f(src0[1],src1[1]);
+part_019.c	1302	INDIRECT-or-extern	resultZ = _atan2f(src0[2],src1[2]);
+part_019.c	1302	INDIRECT-or-extern	resultZ = _atan2f(src0[2],src1[2]);
+part_019.c	1304	INDIRECT-or-extern	resultW = _atan2f(src0[3],src1[3]);
+part_019.c	1304	INDIRECT-or-extern	resultW = _atan2f(src0[3],src1[3]);
+part_019.c	3116	_AddConstantParam	param 4 constXBits is unsigned int
