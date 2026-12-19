@@ -1,0 +1,31 @@
+corpus	row	site	callee_or_loop	class	undecided_by	evidence
+GLEngine	_gleFeedbackLineLoop	cc46c/ec2a0	gleFeedbackToken	u	floating-point expression	stock (s (sel frozenset({('op', 'fsub', ('dblw', ('c', 1127219200) | head (s (op fsub (dblw 0x43300000 (sel frozenset({('c', 1794), ('
+GLEngine	_gleFeedbackLinesPtr	cc5c0/ec440	gleFeedbackToken	u	floating-point expression	stock (s (sel frozenset({('op', 'fsub', ('dblw', ('c', 1127219200) | head (s (op fsub (dblw 0x43300000 (sel frozenset({('c', 1794), ('
+GLDriver	IRInst__getDefiningField128	105cec/119908	indirect	u	indirect callee (bctrl target not resolved)	stock (sel frozenset({('ld', ('lin', 140, ((('arg', 0), 1), (('arg | head (ld (lin 140 (((arg 0) 1) ((arg 1) 24))) 0 4)
+libGLProgrammability	_PPStreamAddOperation_97b82078	97b8214c/9b80	PPStreamChunkListAddChunk	u	call result (value returned by a callee)	stock (sel frozenset({('res', ('fn', 'calloc'), 51357731, 0), ('re | head (res (fn calloc) 183563527 0)
+libGLProgrammability	_PPStreamAddOperation_97b82078	97b820f0/9b04	memmove	u	call result (value returned by a callee)	stock (lin 68 (((sel frozenset({('res', ('fn', 'calloc'), 51357731 | head (lin 68 (((res (fn calloc) 183563527 0) 1)))
+libGLProgrammability	PrintAttribute	97baf52c/3f6a4	Z4scpyPcPKc	u	TOP (value not tracked)	stock TOP | head (sel frozenset({('c', 897488), ('c', 897736), ('c', 897708),
+libGLProgrammability	PrintAttribute	97baf588/3f6c8	Z4scpyPcPKc	c		both sides resolve to string sets and differ: stock ["b': PP_BIND_ATTRIB_ATTRI", "b': PP_BIND_ATTRIB_MATRI", "b': PP_BIND_ATTRIB_TEX_C"] head ["b'PP_BIND_ATTRIB_MATERIA"]
+libGLProgrammability	PrintAttribute	97baf5c0/3f764	Z4scpyPcPKc	u	TOP (value not tracked)	stock (str b'PP_BIND_ATTRIB_MATERIAL:') | head TOP
+libGLProgrammability	PrintAttribute	97baf648/3f748	Z4scpyPcPKc	u	TOP (value not tracked)	stock TOP | head TOP
+libGLProgrammability	PrintOutput	97bafd94/3fe94	Z4scpyPcPKc	u	TOP (value not tracked)	stock TOP | head TOP
+libGLProgrammability	_InterpreterTextureSamplerCalculateLambda1D	97bd3f28/6f014	log2	u	floating-point expression	stock (s (op fmul (ld (lin 16 (((arg 0) 1))) 0 4 fp) (sel frozense | head (s (op fmul (ld (lin 16 (((arg 0) 1))) 0 4 fp) (op fsel (op 
+libGLProgrammability	_InterpreterTextureSamplerCalculateLambda2D	97bd4080/6f1b8	log2	u	floating-point expression	stock (s (op fmul (ld (lin 16 (((arg 0) 1))) 0 4 fp) (sel frozense | head (s (op fmul (ld (lin 16 (((arg 0) 1))) 0 4 fp) (op fsel (op 
+libGLProgrammability	_InterpreterTextureSamplerCalculateLambda3D	97bd41fc/6f370	log2	u	floating-point expression	stock (s (op fmul (ld (lin 16 (((arg 0) 1))) 0 4 fp) (sel frozense | head (s (op fmul (ld (lin 16 (((arg 0) 1))) 0 4 fp) (op fsel (op 
+libGLProgrammability	_InterpreterNoiseGeneratorCalculate1D	97bd6130/7234c	exp2	u	floating-point expression	stock (s (op fsub (dblw 0x43300000 (phi 0)) (fc 0x1.0000000000000p | head (s (op fsub (dblw 0x43300000 (fldunk 4)) (fc 0x1.00000000000
+libGLProgrammability	_InterpreterNoiseGeneratorCalculate1D	97bd6150/723a0	pow	u	floating-point expression	stock (op fsub (dblw 0x43300000 (lin 1 (((phi 0) 1)))) (fc 0x1.000 | head (op fsub (dblw 0x43300000 (lin 1 (((fldunk 4) 1)))) (fc 0x1.
+libGLProgrammability	_InterpreterNoiseGeneratorCalculate2D	97bd6220/724bc	exp2	u	floating-point expression	stock (s (op fsub (dblw 0x43300000 (phi 0)) (fc 0x1.0000000000000p | head (s (op fsub (dblw 0x43300000 (fldunk 4)) (fc 0x1.00000000000
+libGLProgrammability	_InterpreterNoiseGeneratorCalculate2D	97bd6240/72510	pow	u	floating-point expression	stock (op fsub (dblw 0x43300000 (lin 1 (((phi 0) 1)))) (fc 0x1.000 | head (op fsub (dblw 0x43300000 (lin 1 (((fldunk 4) 1)))) (fc 0x1.
+libGLProgrammability	_InterpreterNoiseGeneratorCalculate3D	97bd6318/71afc	exp2	u	floating-point expression	stock (s (op fsub (dblw 0x43300000 (phi 0)) (fc 0x1.0000000000000p | head (s (op fsub (dblw 0x43300000 (fldunk 4)) (fc 0x1.00000000000
+libGLProgrammability	_InterpreterNoiseGeneratorCalculate3D	97bd6338/71b50	pow	u	floating-point expression	stock (op fsub (dblw 0x43300000 (lin 1 (((phi 0) 1)))) (fc 0x1.000 | head (op fsub (dblw 0x43300000 (lin 1 (((fldunk 4) 1)))) (fc 0x1.
+libGLProgrammability	_PPCRasterOpMachine_BlendingRTCAV	97be4de8/79a24	PPCRasterOpMachineCalculateBlendingFactorsRTCAV	u	TOP (value not tracked)	stock TOP | head TOP
+libGLProgrammability	_glpWriteSourceOperand_97be7fc0	97be80e0/81a7c	glpWriteOperandSize	u	TOP (value not tracked)	stock TOP | head TOP
+libGLProgrammability	_PPStreamInsertOperationBeforeChunk	97bf153c/8c3d8	PPStreamChunkListInsertChunkBeforeChunk	u	call result (value returned by a callee)	stock (sel frozenset({('res', ('fn', 'calloc'), 51357731, 0), ('re | head (res (fn calloc) 183563527 0)
+libGLProgrammability	_PPStreamInsertOperationBeforeChunk	97bf14c0/8c334	memmove	u	call result (value returned by a callee)	stock (lin 68 (((sel frozenset({('res', ('fn', 'calloc'), 51357731 | head (lin 68 (((res (fn calloc) 183563527 0) 1)))
+libGLProgrammability	_PPStreamInsertOperationAfterChunk	97bf1628/8c4fc	PPStreamChunkListInsertChunkAfterChunk	u	call result (value returned by a callee)	stock (sel frozenset({('res', ('fn', 'calloc'), 51357731, 0), ('re | head (res (fn calloc) 183563527 0)
+libGLProgrammability	_PPStreamInsertOperationAfterChunk	97bf15e0/8c494	memmove	u	call result (value returned by a callee)	stock (lin 68 (((sel frozenset({('res', ('fn', 'calloc'), 51357731 | head (lin 68 (((res (fn calloc) 183563527 0) 1)))
+libGLProgrammability	_glp_dtostr	97c12a3c/b0610	floor	u	TOP (value not tracked)	stock TOP | head TOP
+libGLProgrammability	_glp_dtostr	97c12a70/b0654	floor	u	TOP (value not tracked)	stock TOP | head TOP
+libGLProgrammability	_glp_dtostr	97c12af0/b0690	floor	u	TOP (value not tracked)	stock TOP | head TOP
+libGLProgrammability	_glp_dtostr	97c12b38/b07a8	floor	u	TOP (value not tracked)	stock TOP | head TOP
+libGLProgrammability	__gxx_exception_cleanup	97c192ec/bcac8	indirect	u	indirect callee (bctrl target not resolved)	stock (sel frozenset({('lin', 32, ((('arg', 1), 1),)), ('lin', 32, | head (sel frozenset({('lin', 32, ((('arg', 1), 1),)), ('lin', 32,
