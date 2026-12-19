@@ -9,3 +9,6 @@ Spec: arg0 = translator (0x38 B, fpilCreateTranslator layout; token buffer +0x28
 
 ## fi01 rot partner (Dec 19, H's request)
 fi_gld_ledger_rot.tsv: fi01 now swaps in `fpilEmitEmptyProgram` (stock 0x3f850, f358 head 0x43b00; same `(translator)` -> int signature, resets +0x24/+0x2c and writes tokens into the +0x28 buffer, so its token/count/status watches differ from fragmentInstructionToIL's) instead of 0xd3cd0 (which only faulted). Expected: rot DT on every spec that emits tokens; a spec whose program produces exactly fpilEmitEmptyProgram's output would be indistinguishable (unlikely).
+
+## Dec 19 later: 5 more specs for the leaders only fr_fi_r6_209 (#371) reached
+Seeds 7-9 (400 candidates each): emulator-predicted hits of 47228/47234 (r7_135), 481b4/481c4 (r7_145), 48458 (r7_228), 4868c (r8_89), 48a68/48b20/48b40/48b48 (r7_250) — all 10 now reached without r6_209. Rows appended to fi_cmds_{f358,rot,sc}.tsv; SELECTED.txt extended. Still unreached in the emulator (9): 46f24 46fa8 470f0 48098 480ac 48124 4818c 482b4 48908 (46f24 needs fragmentOpcodeInfoFlagMask_001db344 bit3 nonzero: gset/forced-arm only; others to analyse). Predictions only; real runs decide.

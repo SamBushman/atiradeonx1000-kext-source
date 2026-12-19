@@ -24,3 +24,8 @@ fr_fi_r6_85.spec
 fr_fi_r6_88.spec
 fr_fi_z0.spec
 fr_fi_z1.spec
+fr_fi_r7_250.spec
+fr_fi_r7_135.spec
+fr_fi_r7_145.spec
+fr_fi_r7_228.spec
+fr_fi_r8_89.spec
