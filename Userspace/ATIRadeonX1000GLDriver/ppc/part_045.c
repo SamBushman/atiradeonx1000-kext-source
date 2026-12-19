@@ -1705,8 +1705,6 @@ int Scheduler__selectNextNode(scheduler, cycleLimit)
   #define vec2Count (*(undefined * *)(local_68_buf + 0x04))
   #define vec2Data (*(int *)(local_68_buf + 0x08))
   #define vec2Arena (*(undefined4 *)(local_68_buf + 0x0c))
-  undefined4 stackArgB8;
-  undefined4 stackArgBC;
   
   fetchBatchMode = scheduler[0x46];
   if (fetchBatchMode == 0) {
@@ -2297,11 +2295,11 @@ workStackLoop:
                   ((int (*)())SchedModel__uncountNode)(scheduler[2],copyNode);
                   copyInst = *(int *)(copyNode + 0x38);
                   SelectWord__selectWhereMasked(((unsigned char *)&fr + 48),0,*(undefined4 *)(copyInst + 0xc));
-                  *(undefined4 *)(copyInst + 0x9c) = stackArgB8;
+                  *(undefined4 *)(copyInst + 0x9c) = *(undefined4 *)((unsigned char *)&fr + 48); /* #376: the SelectWord__selectWhereMasked result just written to fr+48 (stock stw 0x68(r1),0x9c(r30)); was an uninitialised local stackArgB8 */
                   copyInst = *(int *)(copyNode + 0x38);
                   SelectWord__maskUnused(((unsigned char *)&fr + 52),0x10203,*(undefined4 *)(copyInst + 0xc));
                   operandRecord = IRInst__getOperandRecord(copyInst,1);
-                  *(undefined4 *)(operandRecord + 0x10) = stackArgBC;
+                  *(undefined4 *)(operandRecord + 0x10) = *(undefined4 *)((unsigned char *)&fr + 52); /* #376: the SelectWord__maskUnused result written to fr+52; was an uninitialised local stackArgBC */
                   arena = (**(code **)(*(int *)scheduler[2] + 0x4c))
                                      ((int *)scheduler[2],*(undefined4 *)(copyNode + 0x38));
                   *(undefined4 *)(copyNode + 0x58) = arena;
