@@ -133,7 +133,7 @@ for (r,t),f in fn.items():
     if f['normal']==0: miss=miss+['NO-NORMAL-TRIAL']
     res.append((r,t,len(f['hit']&b),len(b),miss[:6],f['normal']))
     if miss: open('unhit_blocks.tsv','a').write('%s\t%s\t%s\t%d\t%s\n'%(r,t,f['lid'],len(miss),','.join(sorted(miss))))
-    if not miss and (r not in CRED):
+    if (not miss or r in SHORTROWS) and (r not in CRED):   # short-extent rows keep their (real, partial) evidence rows; their state stays COVERED-SHORT-EXTENT via short_pending
         cand[(r,t)]=f
 # stub fixpoint
 acc=set(); chg=True

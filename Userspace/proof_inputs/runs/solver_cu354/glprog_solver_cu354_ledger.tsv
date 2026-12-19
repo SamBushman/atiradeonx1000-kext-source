@@ -1,5 +1,6 @@
 255	ParseSymbol__ResolveOpenGLType	-	-	-	-	-
 104	TAllocation__checkAllocList	-	-	-	-	-
+708	TParseContext__error	-	-	-	-	-
 707	TParseContext__recover	-	-	-	-	-
 131	TParseContext__samplerErrorCheck	-	-	-	-	-
 120	TParseContext__samplerErrorCheck	-	-	-	-	-

@@ -229,6 +229,12 @@ def main():
                 fn[k]['notes'].append('SMT strict EQUIVALENT (+ unicorn oracle 300 trials)')
 
     # ---- run ingestion (manifest = Userspace/proof_inputs/runs.tsv)
+    DDU = {}
+    _dp = os.path.join(PI, 'documented_deviation_unobservable.tsv')   # coordinator Dec 19: rows whose rebuilt code differs by design in an unobservable way (GLDriver EH pads, #356): DEVIATION-TESTED (inclusive line only), never strict
+    if os.path.exists(_dp):
+        for l in open(_dp):
+            q = l.rstrip('\n').split('\t')
+            if len(q) >= 3 and not q[0].startswith('#'): DDU[(q[0], q[1])] = q[2]
     FOA = {}
     _fp = os.path.join(PI, 'fault_order_only_accepted.tsv')   # coordinator Dec 18: fault-order-only DIFF accepted case by case (corpus, function, run_id, proof)
     if os.path.exists(_fp):
@@ -443,6 +449,7 @@ def main():
         if (f['corpus'], f['name']) in EXCT and st in ('NOT-ESTABLISHED', 'NO-EVIDENCE', 'UNCOVERED'): f['notes'].append(EXCT[(f['corpus'], f['name'])]); st = 'COVERED-CONTROL-TRIAL-EXCLUDED'
         kk = (f['corpus'], f['name'])
         if kk in STALE and (st in CLOSED or st == 'DEVIATION-TESTED'): f['notes'].append(STALE[kk]); st = 'NOT-ESTABLISHED'
+        if kk in DDU and st in CLOSED + ('COVERED-SHORT-EXTENT',): f['notes'].append(DDU[kk]); f['ddu'] = True; st = 'DEVIATION-TESTED'
         if f['corpus'] == 'GLEngine' and CHG:
             if st in CLOSED and f['name'] in CHG and not f.get('g11'):
                 f['notes'].append('closure was on the old GLEngine head; function CHANGED on 11fe9981 and not re-established there: demoted'); st = 'NOT-ESTABLISHED'
@@ -591,6 +598,7 @@ def main():
     nspec = {}
     for f in fn.values():
         if f['state'] in CLOSED and f.get('spec'): nspec[f['spec']] = nspec.get(f['spec'], 0) + 1
+    L.append('**Of which DEVIATION-TESTED as documented-deviation, unobservable (EH pads absent from the rebuilt GLDriver, #356; counted in the inclusive line only): %d.**\n' % sum(1 for f in fn.values() if f.get('ddu') and f['state'] == 'DEVIATION-TESTED'))
     L.append('**Of which closed with a fault-order-only accepted DIFF (fault_order_only_accepted.tsv; included in VERIFIED-DIFFERENTIAL, listed separately per coordinator Dec 18): %d.**\n' % sum(1 for f in fn.values() if f['state'] in CLOSED and f.get('foa')))
     L.append('**Of which closed under a graph spec (included in the strict count; closure holds only under that spec): %d (%s).**\n' % (sum(nspec.values()), ', '.join('%s %d' % kv for kv in sorted(nspec.items())) or 'none'))
     L.append('**Shown separately, NOT in the strict count: %d function(s) at COVERED-CONTROL-TRIAL-EXCLUDED (control trial 117 exclusion pending a user decision); %d function(s) in the simulated tier (trace_diff, 14 fnfuzz alarm-stub/status14 rows, partial body coverage).**\n' % (nexct, nsim))
