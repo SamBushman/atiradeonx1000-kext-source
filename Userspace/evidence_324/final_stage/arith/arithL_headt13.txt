@@ -1,0 +1,14 @@
+## a_loop_sum.frag
+render fnv d478fdc5 min 8 0 0 255 max 8 0 0 255 center 080000ff glerror 0000
+## a_loop_nested.frag
+render fnv c9859dc5 min 5 0 0 255 max 5 0 0 255 center 050000ff glerror 0000
+## a_loop_break.frag
+render fnv 77c63dc5 min 64 0 0 255 max 64 0 0 255 center 400000ff glerror 0000
+## a_while_newton.frag
+render fnv 0946ddc5 min 181 0 0 255 max 181 0 0 255 center b50000ff glerror 0000
+## a_long_chain_mul.frag
+render fnv 68863dc5 min 128 0 0 255 max 128 0 0 255 center 800000ff glerror 0000
+## a_big_alu_chain.frag
+render fnv 629895c5 min 198 255 255 198 max 198 255 255 198 center c6ffffc6 glerror 0000
+## a_loop_continue_mix.frag
+render fnv 57912ec5 min 66 66 102 230 max 189 189 102 230 center 817e66e6 glerror 0000
