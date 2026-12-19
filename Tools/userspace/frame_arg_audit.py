@@ -73,10 +73,18 @@ def dest_of(mn, ops):
     m = re.match(r'(r\d+)\s*,', ops)
     return m.group(1) if m else None
 
-def scan_function(insns, resolve):
-    """insns: list of (addr,label,mn,ops,comment) of one function. returns list of calls"""
+ACC = {'lwz': 4, 'stw': 4, 'lfs': 4, 'stfs': 4, 'lfd': 8, 'stfd': 8, 'lhz': 2, 'lha': 2, 'sth': 2, 'lbz': 1, 'stb': 1,
+       'lwzu': 4, 'stwu': 4, 'lwbrx': 4}
+
+def scan_function(insns, resolve, extra=None):
+    """insns: list of (addr,label,mn,ops,comment) of one function. returns list of calls.
+    extra (dict, optional) is filled with: touched = {sp offset: width} of direct and derived-pointer accesses, stores = list of stored frame-address imms
+    (addi rX,r1,imm then stw rX,d(rY) with rY any base), stackargs are merged into calls as args keys 20+k (k-th word at 0x38(r1))"""
     regs = {}
     calls = []
+    pend_stack = {}
+    if extra is not None:
+        extra.setdefault('touched', {}); extra.setdefault('stores', [])
     occ = collections.Counter()
     for (addr, label, mn, ops, com) in insns:
         if mn in ('bl', 'bla', 'bctrl', 'blrl'):
@@ -91,12 +99,33 @@ def scan_function(insns, resolve):
                 v = regs.get('r%d' % r)
                 if v is not None:
                     args[r] = v
+            for off, v in pend_stack.items():
+                args[20 + (off - 0x38) // 4] = v
+            pend_stack = {}
             o = occ[callee]
             occ[callee] += 1
             calls.append((callee, o, args))
             for r in range(0, 13):
                 regs.pop('r%d' % r, None)
             continue
+        if extra is not None and mn in ACC:
+            mm = re.match(r'(r\d+|f\d+),(\S+)\((r\d+)\)', ops)
+            if mm:
+                d = sp_off(sint(mm.group(2)))
+                base = mm.group(3)
+                if base == 'r1':
+                    extra['touched'][d] = max(extra['touched'].get(d, 0), ACC[mn])
+                    if mn in ('stw',) and 0x38 <= d < 0x80 and regs.get(mm.group(1)) and regs[mm.group(1)][0] == 'sp':
+                        pend_stack[d] = regs[mm.group(1)]
+                    if mn == 'stw' and regs.get(mm.group(1)) and regs[mm.group(1)][0] == 'sp' and not (0x38 <= d < 0x80):
+                        extra['stores'].append(regs[mm.group(1)][1])
+                elif regs.get(base) and regs[base][0] == 'sp':
+                    o_ = regs[base][1] + d
+                    extra['touched'][o_] = max(extra['touched'].get(o_, 0), ACC[mn])
+                    if mn == 'stw' and regs.get(mm.group(1)) and regs[mm.group(1)][0] == 'sp':
+                        extra['stores'].append(regs[mm.group(1)][1])
+                elif mn == 'stw' and regs.get(mm.group(1)) and regs[mm.group(1)][0] == 'sp':
+                    extra['stores'].append(regs[mm.group(1)][1])
         if mn == 'addi':
             m = re.match(r'(r\d+),(r\d+),(\S+)', ops)
             if m:
@@ -211,6 +240,39 @@ def demangle(lbl):
         break
     return '__'.join(names) if names else None
 
+def extent_after(touched, x, cap=0x200):
+    """bytes of contiguous touched frame bytes starting at x (gaps of <=0 bytes: strictly contiguous words)"""
+    cover = set()
+    for o, w in touched.items():
+        for b in range(o, o + w):
+            cover.add(b)
+    n = 0
+    while x + n in cover and n < cap:
+        n += 1
+    return n
+
+def callee_reach(insns, reg):
+    """max byte offset (+width) the function reads/writes through parameter register reg (r3..r10) directly or via mr copies, before the reg is redefined"""
+    alias = {reg}; reach = 0; n = 0
+    for (addr, label, mn, ops, com) in insns:
+        n += 1
+        if mn in ('or', 'mr'):
+            m = re.match(r'(r\d+),(r\d+),(r\d+)', ops)
+            if m and m.group(2) == m.group(3) and m.group(2) in alias:
+                alias.add(m.group(1)); continue
+        if mn in ACC or mn in ('lhzx',):
+            m = re.match(r'(r\d+|f\d+),(\S+)\((r\d+)\)', ops)
+            if m and m.group(3) in alias:
+                d = sp_off(sint(m.group(2)))
+                if d >= 0:
+                    reach = max(reach, d + ACC.get(mn, 4))
+        d_ = dest_of(mn, ops)
+        if d_ and d_ in alias and mn not in ('or', 'mr'):
+            alias.discard(d_)
+        if not alias:
+            break
+    return reach
+
 def norm(n):
     return n[1:] if n.startswith('_') else n
 
@@ -235,15 +297,16 @@ def main():
         sd += read_dis(sp_)
     s_funcs, s_res = build_stock(fl, sd)
     h_funcs, h_res = build_head(read_dis(hdis))
-    strong, weak, bag = [], [], []
+    strong, weak, bag, ext_ = [], [], [], []
     scanned = matched = 0
     for name in sorted(s_funcs):
         hf = h_funcs.get(name) or h_funcs.get('_' + name) or h_funcs.get(name.lstrip('_'))
         if hf is None:
             continue
         scanned += 1
-        sc = scan_function(s_funcs[name], s_res)
-        hc = scan_function(hf, h_res)
+        sx, hx = {}, {}
+        sc = scan_function(s_funcs[name], s_res, sx)
+        hc = scan_function(hf, h_res, hx)
         hmap = {}
         for (callee, o, args) in hc:
             hmap[(norm(callee), o)] = args
@@ -298,6 +361,30 @@ def main():
         sb, hb_ = bagof(sc, sobjs), bagof(hc, hobjs)
         for k, n in (sb - hb_).items():
             bag.append((name, k[0], k[1], k[2], k[3], n, sb[k], hb_[k]))
+        # second derivation (no memset needed): per (callee,argreg) / stored-address multiset of contiguous touched extent after the address
+        def extbag(calls, ext):
+            c = collections.Counter()
+            for (callee, o, args) in calls:
+                for r, v in args.items():
+                    if v[0] == 'sp' and not (norm(callee) in ('memset', 'bzero') and r == 3):
+                        e = extent_after(ext['touched'], v[1])
+                        c[(norm(callee), r, min(e, 64) // 4 * 4)] += 1
+            return c
+        def storebag(ext):
+            c = collections.Counter()
+            for v in ext['stores']:
+                c[('<stored>', 0, min(extent_after(ext['touched'], v), 64) // 4 * 4)] += 1
+            return c
+        se = extbag(sc, sx) + storebag(sx)
+        he = extbag(hc, hx) + storebag(hx)
+        for k, n in (se - he).items():
+            if k[2] >= 8:
+                hm = max([kk[2] for kk in he if kk[0] == k[0] and kk[1] == k[1]] or [-1])
+                reach = -1
+                cf = s_funcs.get(k[0]) or s_funcs.get('_' + k[0])
+                if cf is not None and 3 <= k[1] <= 10:
+                    reach = callee_reach(cf, 'r%d' % k[1])
+                ext_.append((name, k[0], k[1], k[2], n, se[k], he[k], hm, reach))
         matched += 1
     with open(outp + '.strong.tsv', 'w') as f:
         f.write('function\tcallee\tocc\targreg\tstock_imm\tstock_obj_base\tobj_size\tfield_off\tnote\n')
@@ -311,6 +398,11 @@ def main():
         f.write('function\tcallee\targreg\tobj_size\tfield_off\tmissing_in_head\tstock_count\thead_count\n')
         for r in bag:
             f.write('\t'.join(str(x) for x in r) + '\n')
+    with open(outp + '.ext.tsv', 'w') as f:
+        f.write('function\tcallee\targreg(20+=stack arg)\tstock_extent_bytes\tmissing_in_head\tstock_count\thead_count\thead_max_extent_same_key\tcallee_reach_bytes\n')
+        for r in ext_:
+            f.write('\t'.join(str(x) for x in r) + '\n')
+    print('ext sites %d in %d functions' % (len(ext_), len(set(r[0] for r in ext_))))
     print('bag sites %d in %d functions' % (len(bag), len(set(r[0] for r in bag))))
     sf = len(set(r[0] for r in strong)); wf = len(set(r[0] for r in weak))
     print('%s: corpus functions %d, found in both images %d, scanned %d, strong sites %d in %d functions, weak sites %d in %d functions' % (os.path.basename(os.path.dirname(os.path.normpath(cdir))) if cdir.rstrip('/').endswith('ppc') else cdir, len(fl), scanned, matched, len(strong), sf, len(weak), wf))
