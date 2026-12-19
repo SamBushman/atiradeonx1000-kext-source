@@ -9,7 +9,7 @@ functions whose sets differ:
   REBUILTONLY the rebuilt itself reads an argument register the stock neither reads nor passes on (the rebuilt C reads a parameter that does not exist / an uninitialised value)
 Stock extents come from the corpus ledger (`addr<TAB>size<TAB>name...`), rebuilt extents from the sorted text symbols of `nm -n`.
 Output TSV: name  stock_addr  rebuilt_addr  class  registers"""
-import sys, re, bisect
+import sys, re, bisect, os
 sdis, sled, rdis, rnm = sys.argv[1:5]; extra = sys.argv[5:]
 TRK = {('r', i): i - 3 for i in range(3, 11)}
 TRK.update({('f', i): 8 + i - 1 for i in range(1, 14)})
@@ -56,7 +56,7 @@ def sem(op, args):
     return u, d, 'x'
 class Img:
     def __init__(s, path):
-        s.ins = parse(path); s.addrs = sorted(s.ins); s.idx = {a: i for i, a in enumerate(s.addrs)}; s.sem = {}; s.funcs = {}; s.memo = {}
+        s.ins = parse(path); s.addrs = sorted(s.ins); s.idx = {a: i for i, a in enumerate(s.addrs)}; s.sem = {}; s.funcs = {}; s.memo = {}; s.first = {}
         for a, (op, ar) in s.ins.items(): s.sem[a] = sem(op, ar)
         # `bl` to the compiler's register save/restore millicode (target starts with a store/load of a callee-saved r13..r31 / f14..f31) preserves the argument registers
         for a, (op, ar) in s.ins.items():
@@ -105,6 +105,9 @@ class Img:
                 if calls and (kind == 'call' or (base == 'b' and (t is None or t < lo or t >= hi))):
                     u = s.callreads(a, t, calls)
                 seen_reads |= u & mk
+                if u & mk and not calls:
+                    for bb in range(21):
+                        if (u & mk) >> bb & 1: s.first.setdefault((lo, bb), a)
                 mk2 = mk & ~d
                 nxt = a + 4
                 if base in ('blr', 'bctr'): continue
@@ -153,7 +156,10 @@ for name, (sa, ssz) in sorted(led.items(), key=lambda x: x[1][0]):
     if sm is None or rm is None: continue
     smc = S.livein(sa, sa + ssz, 3); rmc = R.livein(ra, ra + rsz, 3)
     n += 1
+    if os.environ.get('ARGREG_ALL'):
+        L = lambda m: ','.join(rname(x) for x in range(21) if m >> x & 1) or '-'
+        print('ALL\t%s\t%x\t%x\tstock_direct=%s\tstock_with_calls=%s\trebuilt_direct=%s\trebuilt_with_calls=%s' % (name, sa, ra, L(sm), L(smc), L(rm), L(rmc)))
     a = sm & ~rmc; b = rm & ~smc
-    if a: print('%s\t%x\t%x\tSTOCKONLY\t%s' % (name, sa, ra, ','.join(rname(x) for x in range(21) if a >> x & 1)))
-    if b: print('%s\t%x\t%x\tREBUILTONLY\t%s' % (name, sa, ra, ','.join(rname(x) for x in range(21) if b >> x & 1)))
+    if a: print('%s\t%x\t%x\tSTOCKONLY\t%s\tfirst-read %s' % (name, sa, ra, ','.join(rname(x) for x in range(21) if a >> x & 1), ' '.join('%s@%x' % (rname(x), S.first.get((sa, x), 0)) for x in range(21) if a >> x & 1)))
+    if b: print('%s\t%x\t%x\tREBUILTONLY\t%s\tfirst-read %s' % (name, sa, ra, ','.join(rname(x) for x in range(21) if b >> x & 1), ' '.join('%s@%x' % (rname(x), R.first.get((ra, x), 0)) for x in range(21) if b >> x & 1)))
 sys.stderr.write('compared %d functions\n' % n)

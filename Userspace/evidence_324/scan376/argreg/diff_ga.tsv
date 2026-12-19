@@ -1,0 +1,11 @@
+__Probe	1950	17ac	REBUILTONLY	r3,r4,r5
+__GetBlitter	20e0	26f4	REBUILTONLY	r3
+__GetBeamPosition	2200	288c	REBUILTONLY	r4
+_ATIRadeonX1000GAFactory	22d0	2a28	REBUILTONLY	r3
+__Start	2610	2fcc	REBUILTONLY	r4
+_radeon3DCopySetup	2d10	3f6c	REBUILTONLY	r3
+_radeon3DFillSetup	3540	4ff0	REBUILTONLY	f1
+_radeonCopy	4600	6fc0	REBUILTONLY	r4,r5
+_radeonCopyRegionBody	55a4	99b0	REBUILTONLY	f1,f2,f3,f4,f5,f6,f7,f8
+_radeonFill	8260	11a90	REBUILTONLY	r4
+_radeonHighlight	a5a0	17728	REBUILTONLY	r4,r5
