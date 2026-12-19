@@ -311,6 +311,9 @@ def run(spec, cmd, img, entry, target, datafile):
                 i_ += 1
         except Exception as e_: sys.stderr.write('OUT error %s\n' % e_)
     if os.environ.get('SC_FULL'): sys.stderr.write('FULL %s hit=%s why=%s n=%d\n' % (spec.split('/')[-1], st['hit'], st['why'], st['n']))
+    if os.environ.get('SC_R3'):
+        try: sys.stderr.write('R3 %x RET=%s %s\n' % (uc.reg_read(pc_.UC_PPC_REG_3), bool(st.get('returned')), ' '.join('%s=%s' % (k, bytes(uc.mem_read(v, 0x20)).hex()) for k, v in sorted(gcells.items()) if ARENA <= v < ARENA + 0xff000)))
+        except Exception as e_: sys.stderr.write('R3 error %s\n' % e_)
     return 'SELF-HIT' if st['hit'] else 'SELF-MISS(%s)' % st['why']
 
 def main():
