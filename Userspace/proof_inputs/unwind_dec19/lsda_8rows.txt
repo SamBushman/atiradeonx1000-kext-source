@@ -1,0 +1,28 @@
+175 FDEs
+FDE 97c13810..97c1388c lsda=0xa7b7e3c0
+   call 97c13834..97c13838  pad -  action 0
+   call 97c13860..97c13864  pad 0x97c13888  action 0
+   call 97c13888..97c1388c  pad -  action 0
+FDE 97c165cc..97c16674 lsda=0xa7b7e47c
+   call 97c16634..97c1664c  pad 0x97c16650  action 3
+   call 97c16658..97c16660  pad -  action 0
+FDE 97c16708..97c167c4 lsda=0xa7b7e4a1
+   call 97c16748..97c16790  pad 0x97c16794  action 0
+   call 97c167a8..97c167ac  pad -  action 0
+FDE 97c167c4..97c16848 lsda=0xa7b7e4bf
+   call 97c167f4..97c16814  pad 0x97c16818  action 0
+   call 97c1682c..97c16830  pad -  action 0
+FDE 97c16848..97c168a4 lsda=0xa7b7e4dd
+   call 97c16860..97c16864  pad -  action 0
+   call 97c1686c..97c16870  pad 0x97c16874  action 0
+   call 97c16888..97c1688c  pad -  action 0
+FDE 97c16c44..97c16cf4 lsda=0xa7b7e589
+   call 97c16c70..97c16c74  pad 0x97c16c78  action 0
+   call 97c16cac..97c16cb0  pad 0x97c16cb4  action 0
+   call 97c16cc8..97c16ccc  pad -  action 0
+FDE 97c17b6c..97c17bcc lsda=0xa7b7e65e
+   call 97c17b9c..97c17ba0  pad 0x97c17ba4  action 0
+   call 97c17bb4..97c17bb8  pad -  action 0
+FDE 97c17dd4..97c17e34 lsda=0xa7b7e67c
+   call 97c17e04..97c17e08  pad 0x97c17e0c  action 0
+   call 97c17e1c..97c17e20  pad -  action 0
