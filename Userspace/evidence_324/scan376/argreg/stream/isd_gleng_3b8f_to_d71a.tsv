@@ -1,0 +1,2 @@
+#function	class	insns_A	insns_B	diff_insns	first_diff(A | B)
+_LFSParserParseOperation	STREAM	304	304	1	addi r31,r1,0x48 | addi r31,r1,0x4c
