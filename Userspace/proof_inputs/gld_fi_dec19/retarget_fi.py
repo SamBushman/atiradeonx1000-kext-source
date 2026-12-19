@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""retarget_fi.py NMFILE TAG HEADDIR [OUTDIR]  (fork F, Dec 19)
+"""retarget_fi.py NMFILE TAG HEADDIR [OUTDIR]  (HEADDIR = the rung3 build dir that CONTAINS gld_link, e.g. ~/rung3/gld_1d4ef550)  (fork F, Dec 19)
 Re-point the fi01/fi02/fi03 forced-arm + coverage rows at another rebuilt GLDriver image (e.g. head3xx d8246b31 = ~/rung3/gld_4d488007/gld_link/ATIRadeonX1000GLDriver_renamed).
 NMFILE = `nm` (or `nm -n`) output of THAT image: lines `ADDR T name`. Only the head addresses change; stock addresses and all specs are unchanged.
 Reads the f358 ledgers/data/cmds in this directory, writes fi_gld_ledger_{f358,rot}_TAG.tsv (sc is image-independent, reused), fi_sib_ledger_*_TAG.tsv, fi_gld_TAG.data and fi_cmds_{TAG,rot_TAG}.tsv / fisib_cmds_{TAG,rot_TAG}.tsv with the image path gld_f358 -> HEADDIR."""
