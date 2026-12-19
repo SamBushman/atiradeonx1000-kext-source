@@ -570,3 +570,4 @@ GLDriver	Vector__insertAt	nn_per_part_object	0x1ab450	G operand-chain run: paire
 GLDriver	Arena__free	nn_per_part_object	0x1aad6c	G operand-chain run: paired by NAME on the nn image
 GLDriver	Arena__allocZeroed	nn_per_part_object	0x1ab12c	G operand-chain run: paired by NAME on the nn image
 GLDriver	LoopInfo__init	anon_head_piece	0x141138	G gld59 pair_check tier B-STRUCT (C-FAIL resolved by reading both, coordinator Dec 18: identical logic, same callees and constants, only instruction selection differs); basis: structure + behavioural differential; gld59_init3 run
+GLDriver	DList__initSentinel	nn_per_part_object	0x1ab200	G dlist run: paired by NAME on the nn image
