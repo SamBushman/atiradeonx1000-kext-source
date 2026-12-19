@@ -162,7 +162,7 @@ class Img:
                         x += 4
                 if base is not None and nmax is not None and targets:
                     for t in targets: push(t, mk)
-                elif os.environ.get('ARGREG_NOFALLBACK'): sys.stderr.write('undecoded table: %x\n' % a)
+                elif not os.environ.get('ARGREG_FALLBACK'): sys.stderr.write('undecoded table / tail bctr: %x\n' % a)   # default (Dec 19): an undecodable bctr is mostly an indirect TAIL CALL (mtctr from a loaded pointer), not a switch; the old fallback seeded every orphan block with the registers unwritten there and produced the false STOCKONLY/REBUILTONLY rows (arbNextToken, vpStateUpdateFogConstants ...)
                 else:
                     prev_end = True
                     for b in pcs:

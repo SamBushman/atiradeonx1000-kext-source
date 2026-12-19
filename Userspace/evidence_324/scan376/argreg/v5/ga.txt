@@ -1,0 +1,60 @@
+undecoded table / tail bctr: 62c
+undecoded table / tail bctr: 11f8
+undecoded table / tail bctr: 62c
+undecoded table / tail bctr: 11f8
+undecoded table / tail bctr: 64c
+undecoded table / tail bctr: 1218
+undecoded table / tail bctr: 64c
+undecoded table / tail bctr: 1218
+compared 40 functions
+ALL	dyld_stub_binding_helper	600	11cc	stock_direct=-	stock_with_calls=-	rebuilt_direct=-	rebuilt_with_calls=-
+ALL	__dyld_func_lookup	630	11fc	stock_direct=-	stock_with_calls=-	rebuilt_direct=-	rebuilt_with_calls=-
+ALL	__SetSurface	1690	121c	stock_direct=r3,r4,r5	stock_with_calls=r3,r4,r5,r9,r10	rebuilt_direct=r3,r4,r5	rebuilt_with_calls=r3,r4,r5,r10
+ALL	__SetDestination	1750	13d4	stock_direct=r4	stock_with_calls=r3,r4,r5,r9,r10	rebuilt_direct=r3,r4,r5	rebuilt_with_calls=r3,r4,r5,r10
+ALL	__LockSurface	1760	1434	stock_direct=r3,r4,r5,r6	stock_with_calls=r3,r4,r5,r6,r7,r8,r10	rebuilt_direct=r3,r4,r5,r6	rebuilt_with_calls=r3,r4,r5,r6,r10
+ALL	__UnlockSurface	1820	1590	stock_direct=r3,r4,r5,r6	stock_with_calls=r3,r4,r5,r6,r10	rebuilt_direct=r3,r4,r5,r6	rebuilt_with_calls=r3,r4,r5,r6,r10
+ALL	__SwapSurface	18c0	16b4	stock_direct=r3,r4,r5,r6	stock_with_calls=r3,r4,r5,r6,r9,r10	rebuilt_direct=r3,r4,r5,r6	rebuilt_with_calls=r3,r4,r5,r6,r10
+ALL	__Probe	1950	17ac	stock_direct=r6	stock_with_calls=r6	rebuilt_direct=r3,r4,r5,r6	rebuilt_with_calls=r3,r4,r5,r6
+__Probe	1950	17ac	REBUILTONLY	r3,r4,r5	first-read r3@17b8 r4@17bc r5@17c0
+ALL	_window_mode_to_ati_format	1960	17e8	stock_direct=r3	stock_with_calls=r3	rebuilt_direct=r3	rebuilt_with_calls=r3
+ALL	__QueryInterface	1a20	1910	stock_direct=r3,r4,r5,r6,r7,r8	stock_with_calls=r3,r4,r5,r6,r7,r8,r9,r10	rebuilt_direct=r3,r4,r5,r6,r7,r8	rebuilt_with_calls=r3,r4,r5,r6,r7,r8,r9,r10
+ALL	__AddRef	1b80	1b1c	stock_direct=r3	stock_with_calls=r3	rebuilt_direct=r3	rebuilt_with_calls=r3
+ALL	__DecodePixelFormat	1ba0	1b6c	stock_direct=r3,r4,r5,r6,r7,r8,r9,r10	stock_with_calls=r3,r4,r5,r6,r7,r8,r9,r10	rebuilt_direct=r3,r4,r5,r6,r7,r8,r9,r10	rebuilt_with_calls=r3,r4,r5,r6,r7,r8,r9,r10
+ALL	_fillTextureWithPattern	1d90	1ed0	stock_direct=r3,r4,r5,r6	stock_with_calls=r3,r4,r5,r6	rebuilt_direct=r3,r4,r5,r6	rebuilt_with_calls=r3,r4,r5,r6
+ALL	__GetCapabilities	2030	25bc	stock_direct=r3,r4,r5	stock_with_calls=r3,r4,r5	rebuilt_direct=r3,r4,r5	rebuilt_with_calls=r3,r4,r5,r9,r10
+ALL	__GetBlitter	20e0	26f4	stock_direct=r5,r6,r7	stock_with_calls=r4,r5,r6,r7,r8,r9	rebuilt_direct=r3,r4,r5,r6,r7	rebuilt_with_calls=r3,r4,r5,r6,r7
+__GetBlitter	20e0	26f4	REBUILTONLY	r3	first-read r3@2710
+ALL	__Synchronize	21f0	286c	stock_direct=-	stock_with_calls=-	rebuilt_direct=-	rebuilt_with_calls=-
+ALL	__GetBeamPosition	2200	288c	stock_direct=r3,r5	stock_with_calls=r3,r5,r10	rebuilt_direct=r3,r4,r5	rebuilt_with_calls=r3,r4,r5,r10
+__GetBeamPosition	2200	288c	REBUILTONLY	r4	first-read r4@28a4
+ALL	__WaitSurface	2270	2950	stock_direct=r3,r5	stock_with_calls=r3,r4,r5,r6,r7,r8,r9,r10	rebuilt_direct=r3,r4,r5	rebuilt_with_calls=r3,r4,r5,r9,r10
+ALL	_ATIRadeonX1000GAFactory	22d0	2a28	stock_direct=r4	stock_with_calls=r4	rebuilt_direct=r3,r4	rebuilt_with_calls=r3,r4
+_ATIRadeonX1000GAFactory	22d0	2a28	REBUILTONLY	r3	first-read r3@2a44
+ALL	__Release	2420	2be0	stock_direct=r3	stock_with_calls=r3,r4,r5,r6,r7,r8,r9,r10	rebuilt_direct=r3	rebuilt_with_calls=r3,r4,r5,r6,r7,r8,r9,r10
+ALL	__Reset	2490	2c84	stock_direct=r3	stock_with_calls=r3,r9,r10	rebuilt_direct=r3	rebuilt_with_calls=r3,r10
+ALL	__Start	2610	2fcc	stock_direct=r3,r5	stock_with_calls=r3,r5,r6,r7,r8,r9,r10	rebuilt_direct=r3,r4,r5,r6,r7,r8,r9,r10	rebuilt_with_calls=r3,r4,r5,r6,r7,r8,r9,r10
+__Start	2610	2fcc	REBUILTONLY	r4	first-read r4@2fec
+ALL	__AllocateSurface	2750	3268	stock_direct=r3,r4,r5,r6	stock_with_calls=r3,r4,r5,r6,r7,r8,r9,r10	rebuilt_direct=r3,r4,r5,r6	rebuilt_with_calls=r3,r4,r5,r6,r7,r8,r9,r10
+ALL	_radeon3DCopySetup	2d10	3f6c	stock_direct=r4,r5,r6,r7,r8,r9,r10	stock_with_calls=r4,r5,r6,r7,r8,r9,r10	rebuilt_direct=r3,r4,r5,r6,r7,r8,r9,r10	rebuilt_with_calls=r3,r4,r5,r6,r7,r8,r9,r10
+_radeon3DCopySetup	2d10	3f6c	REBUILTONLY	r3	first-read r3@3f88
+ALL	_radeon3DFillSetup	3540	4ff0	stock_direct=r3,r4,r5,r6	stock_with_calls=r3,r4,r5,r6	rebuilt_direct=r3,r4,r5,r6,f1	rebuilt_with_calls=r3,r4,r5,r6,f1
+_radeon3DFillSetup	3540	4ff0	REBUILTONLY	f1	first-read f1@57d4
+ALL	__Flush	3d30	6004	stock_direct=r3,r4	stock_with_calls=r3,r4,r10	rebuilt_direct=r3,r4	rebuilt_with_calls=r3,r4,r10
+ALL	__WaitComplete	3ea0	6350	stock_direct=r3,r4	stock_with_calls=r3,r4,r10	rebuilt_direct=r3,r4	rebuilt_with_calls=r3,r4,r10
+ALL	__FreeSurface	3f30	648c	stock_direct=r3,r4,r5	stock_with_calls=r3,r4,r5,r6,r7,r8,r9,r10	rebuilt_direct=r3,r4,r5	rebuilt_with_calls=r3,r4,r5,r6,r7,r8,r9,r10
+ALL	_createTextureBuffer	4020	6644	stock_direct=r3,r4,r5,r6	stock_with_calls=r3,r4,r5,r6,r7,r8,r9,r10	rebuilt_direct=r3,r4,r5,r6	rebuilt_with_calls=r3,r4,r5,r6,r7,r8,r9,r10
+ALL	_createOffscreenBuffer	4290	6a04	stock_direct=r3,r4,r5	stock_with_calls=r3,r4,r5,r6,r7,r8,r9,r10	rebuilt_direct=r3,r4,r5	rebuilt_with_calls=r3,r4,r5,r6,r7,r8,r10
+ALL	__Stop	4500	6e04	stock_direct=r3	stock_with_calls=r3,r6,r7,r8,r9,r10	rebuilt_direct=r3	rebuilt_with_calls=r3,r6,r7,r8,r10
+ALL	_radeonCopy	4600	6fc0	stock_direct=r3,r7	stock_with_calls=r3,r6,r7,r8,r10	rebuilt_direct=r3,r4,r5,r6,r7	rebuilt_with_calls=r3,r4,r5,r6,r7,r8,r10
+_radeonCopy	4600	6fc0	REBUILTONLY	r4,r5	first-read r4@6fe0 r5@6fe4
+ALL	_radeonCopyRegionBody	55a4	99b0	stock_direct=r3,r6,r7,r8	stock_with_calls=r3,r4,r5,r6,r7,r8,r9,r10	rebuilt_direct=r3,r4,r5,r6,r7,r8,f1,f2,f3,f4,f5,f6,f7,f8	rebuilt_with_calls=r3,r4,r5,r6,r7,r8,r10,f1,f2,f3,f4,f5,f6,f7,f8
+_radeonCopyRegionBody	55a4	99b0	REBUILTONLY	f1,f2,f3,f4,f5,f6,f7,f8	first-read f1@99e8 f2@99ec f3@99f0 f4@99f4 f5@99f8 f6@99fc f7@9a00 f8@9a04
+ALL	_radeonFill	8260	11a90	stock_direct=r3,r5,r6,r7,r8	stock_with_calls=r3,r5,r6,r7,r8,r9,r10	rebuilt_direct=r3,r4,r5,r6,r7,r8	rebuilt_with_calls=r3,r4,r5,r6,r7,r8,r10,f1
+_radeonFill	8260	11a90	REBUILTONLY	r4	first-read r4@11ab4
+ALL	_radeonHighlight	a5a0	17728	stock_direct=r3,r7,r8	stock_with_calls=r3,r6,r7,r8,r9,r10	rebuilt_direct=r3,r4,r5,r6,r7,r8	rebuilt_with_calls=r3,r4,r5,r6,r7,r8,r10
+_radeonHighlight	a5a0	17728	REBUILTONLY	r4,r5	first-read r4@1774c r5@17750
+ALL	_radeonSolidScanlines	ba90	1a670	stock_direct=r3,r6,r7,r8	stock_with_calls=r3,r4,r5,r6,r7,r8,r9,r10	rebuilt_direct=r3,r4,r5,r6,r7,r8	rebuilt_with_calls=r3,r4,r5,r6,r7,r8,r9,r10,f1
+ALL	_savef17	c954	1cbfc	stock_direct=-	stock_with_calls=-	rebuilt_direct=-	rebuilt_with_calls=-
+ALL	_savef20	c960	1cc14	stock_direct=-	stock_with_calls=-	rebuilt_direct=-	rebuilt_with_calls=-
+ALL	_savef22	c968	1cc2c	stock_direct=-	stock_with_calls=-	rebuilt_direct=-	rebuilt_with_calls=-
+ALL	_savef25	c974	1cc44	stock_direct=-	stock_with_calls=-	rebuilt_direct=-	rebuilt_with_calls=-
