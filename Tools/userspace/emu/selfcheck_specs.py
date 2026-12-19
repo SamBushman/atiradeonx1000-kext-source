@@ -71,7 +71,7 @@ def run(spec, cmd, img, entry, target, datafile):
             elif f[0] == 'istr':
                 uc.mem_write(a + off, f[2].split('|')[0].encode() + b'\0')
             elif f[0] == 'str':
-                tx = f[2].split('|')[0].encode() + b'\0'; sa = alloc(len(tx)); uc.mem_write(sa, tx); w32(a + off, sa)
+                tx = f[2].split('|')[0].replace('\\r', '\r').replace('\\n', '\n').encode() + b'\0'; sa = alloc(len(tx)); uc.mem_write(sa, tx); w32(a + off, sa)
             elif f[0] in ('u8', 'u16', 'u32'):
                 v_ = int(f[2], 0); uc.mem_write(a + off, v_.to_bytes({'u8': 1, 'u16': 2, 'u32': 4}[f[0]], 'big'))
             elif f[0] == 'fnqp':
