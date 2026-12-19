@@ -1,0 +1,28 @@
+fr_fi_a.spec real AT/DT (100, 0) stock-ok 100 sc (100, 0) rot (100, 100) ok
+fr_fi_r5_147.spec real AT/DT (100, 0) stock-ok 100 sc (100, 0) rot (100, 100) ok
+fr_fi_r5_267.spec real AT/DT (100, 0) stock-ok 100 sc (100, 0) rot (100, 100) ok
+fr_fi_r5_392.spec real AT/DT (100, 0) stock-ok 100 sc (100, 0) rot (100, 100) ok
+fr_fi_r5_41.spec real AT/DT (100, 0) stock-ok 100 sc (100, 0) rot (100, 100) ok
+fr_fi_r5_488.spec real AT/DT (100, 0) stock-ok 100 sc (100, 0) rot (100, 100) ok
+fr_fi_r6_118.spec real AT/DT (100, 0) stock-ok 100 sc (100, 0) rot (100, 100) ok
+fr_fi_r6_130.spec real AT/DT (100, 0) stock-ok 100 sc (100, 0) rot (100, 100) ok
+fr_fi_r6_189.spec real AT/DT (100, 0) stock-ok 100 sc (100, 0) rot (100, 100) ok
+fr_fi_r6_201.spec real AT/DT (100, 0) stock-ok 100 sc (100, 0) rot (100, 100) ok
+fr_fi_r6_209.spec real AT/DT (100, 100) stock-ok 100 sc (100, 0) rot (100, 100) FAIL
+fr_fi_r6_22.spec real AT/DT (100, 0) stock-ok 100 sc (100, 0) rot (100, 100) ok
+fr_fi_r6_324.spec real AT/DT (100, 0) stock-ok 100 sc (100, 0) rot (100, 100) ok
+fr_fi_r6_349.spec real AT/DT (100, 0) stock-ok 100 sc (100, 0) rot (100, 100) ok
+fr_fi_r6_35.spec real AT/DT (100, 0) stock-ok 100 sc (100, 0) rot (100, 100) ok
+fr_fi_r6_358.spec real AT/DT (100, 0) stock-ok 100 sc (100, 0) rot (100, 100) ok
+fr_fi_r6_400.spec real AT/DT (100, 0) stock-ok 100 sc (100, 0) rot (100, 100) ok
+fr_fi_r6_403.spec real AT/DT (100, 0) stock-ok 100 sc (100, 0) rot (100, 100) ok
+fr_fi_r6_47.spec real AT/DT (100, 0) stock-ok 100 sc (100, 0) rot (100, 100) ok
+fr_fi_r6_482.spec real AT/DT (100, 0) stock-ok 100 sc (100, 0) rot (100, 100) ok
+fr_fi_r6_54.spec real AT/DT (100, 0) stock-ok 100 sc (100, 0) rot (100, 100) ok
+fr_fi_r6_57.spec real AT/DT (100, 0) stock-ok 100 sc (100, 0) rot (100, 100) ok
+fr_fi_r6_85.spec real AT/DT (100, 0) stock-ok 100 sc (100, 0) rot (100, 100) ok
+fr_fi_r6_88.spec real AT/DT (100, 0) stock-ok 100 sc (100, 0) rot (100, 100) ok
+fr_fi_z0.spec real AT/DT (100, 0) stock-ok 100 sc (100, 0) rot (100, 100) ok
+fr_fi_z1.spec real AT/DT (100, 0) stock-ok 100 sc (100, 0) rot (100, 100) ok
+fi01 hit 311 of 330 unhit 19 UNHIT 46f24,46fa8,470f0,47228,47234,48098,480ac,48124,4818c,481b4,481c4,482b4,48458,4868c,48908,48a68,48b20,48b40,48b48
+bad ['fr_fi_r6_209.spec']

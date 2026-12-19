@@ -1,1 +1,22 @@
-bad [('fr_fpilsrc_cc0.spec', 'missing'), ('fr_fpilsrc_cc1.spec', 'missing'), ('fr_fpilsrc_cc2.spec', 'missing'), ('fr_fpilsrc_cc3.spec', 'missing'), ('fr_fpilsrc_k0p1.spec', 'missing'), ('fr_fpilsrc_k0p2.spec', 'missing'), ('fr_fpilsrc_k0p3.spec', 'missing'), ('fr_fpilsrc_k0p4.spec', 'missing'), ('fr_fpilsrc_k0p5.spec', 'missing'), ('fr_fpilsrc_k0p7.spec', 'missing'), ('fr_fpilsrc_kind1000000.spec', 'missing'), ('fr_fpilsrc_kind1800000.spec', 'missing'), ('fr_fpilsrc_kind2000000.spec', 'missing'), ('fr_fpilsrc_kind800000.spec', 'missing'), ('fr_fpilsrc_neg.spec', 'missing'), ('fr_fpilsw_sw0.spec', 'missing'), ('fr_fpilsw_sw1234.spec', 'missing'), ('fr_fpilsw_swbad.spec', 'missing'), ('fr_fpilsw_swfff0.spec', 'missing')]
+fr_fpilsrc_cc0.spec real AT/DT (200, 0) stock-ok 16 sc (200, 0) rot (200, 102) ok
+fr_fpilsrc_cc1.spec real AT/DT (200, 0) stock-ok 16 sc (200, 0) rot (200, 102) ok
+fr_fpilsrc_cc2.spec real AT/DT (200, 0) stock-ok 16 sc (200, 0) rot (200, 102) ok
+fr_fpilsrc_cc3.spec real AT/DT (200, 0) stock-ok 16 sc (200, 0) rot (200, 102) ok
+fr_fpilsrc_k0p1.spec real AT/DT (200, 0) stock-ok 16 sc (200, 0) rot (200, 73) ok
+fr_fpilsrc_k0p2.spec real AT/DT (200, 0) stock-ok 16 sc (200, 0) rot (200, 73) ok
+fr_fpilsrc_k0p3.spec real AT/DT (200, 0) stock-ok 16 sc (200, 0) rot (200, 73) ok
+fr_fpilsrc_k0p4.spec real AT/DT (200, 0) stock-ok 16 sc (200, 0) rot (200, 2) ok
+fr_fpilsrc_k0p5.spec real AT/DT (200, 0) stock-ok 16 sc (200, 0) rot (200, 73) ok
+fr_fpilsrc_k0p7.spec real AT/DT (200, 0) stock-ok 16 sc (200, 0) rot (200, 73) ok
+fr_fpilsrc_kind1000000.spec real AT/DT (200, 0) stock-ok 16 sc (200, 0) rot (200, 73) ok
+fr_fpilsrc_kind1800000.spec real AT/DT (200, 0) stock-ok 16 sc (200, 0) rot (200, 73) ok
+fr_fpilsrc_kind2000000.spec real AT/DT (200, 0) stock-ok 16 sc (200, 0) rot (200, 2) ok
+fr_fpilsrc_kind800000.spec real AT/DT (200, 0) stock-ok 16 sc (200, 0) rot (200, 73) ok
+fr_fpilsrc_neg.spec real AT/DT (200, 0) stock-ok 16 sc (200, 0) rot (200, 73) ok
+fr_fpilsw_sw0.spec real AT/DT (200, 0) stock-ok 100 sc (200, 0) rot (200, 7) ok
+fr_fpilsw_sw1234.spec real AT/DT (200, 0) stock-ok 100 sc (200, 0) rot (200, 107) ok
+fr_fpilsw_swbad.spec real AT/DT (200, 0) stock-ok 100 sc (200, 0) rot (200, 7) ok
+fr_fpilsw_swfff0.spec real AT/DT (200, 0) stock-ok 100 sc (200, 0) rot (200, 107) ok
+fi02 hit 29 of 29 unhit 0 UNHIT 
+fi03 hit 5 of 5 unhit 0 UNHIT 
+bad []
