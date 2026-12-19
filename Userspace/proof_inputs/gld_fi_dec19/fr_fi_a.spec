@@ -23,4 +23,8 @@ type FITR 0x40
   ptr 0x28 FITOK
   set 0x30 0x80
 func fragmentInstructionToIL
-  arg 0 ptr FITR
+  gptr @TR FITR 100
+  gwatchp @TR 0x28 0 32
+  gwatchp @TR - 0x20 2
+  gwatchp @TR - 0x2c 2
+  arg 0 cell @TR

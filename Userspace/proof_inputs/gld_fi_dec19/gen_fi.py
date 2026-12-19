@@ -16,7 +16,7 @@ def spec(name, doc, recs, tflags=0, tbase=0x10, extra=''):
     for i, w in enumerate(flat): s += '  set 0x%x 0x%x\n' % (ra + 4 * i, w)
     s += extra
     s += 'type FITR 0x40\n  ptr 0x0 FIPROG\n  set 0x4 0xffffffff\n  set 0x8 0xffffffff\n  set 0x14 0x%x\n  set 0x20 0x%x\n  ptr 0x34 FIAUX\n  ptr 0x28 FITOK\n  set 0x30 0x80\n' % (tflags, tbase)
-    s += 'func fragmentInstructionToIL\n  arg 0 ptr FITR\n'
+    s += 'func fragmentInstructionToIL\n  gptr @TR FITR 100\n  gwatchp @TR 0x28 0 32\n  gwatchp @TR - 0x20 2\n  gwatchp @TR - 0x2c 2\n  arg 0 cell @TR\n'
     open('fr_fi_%s.spec' % name, 'w').write(s)
 TMP = (0x800000, 0)     # source kind 0x800000 = temp register (index in ushort at +6)
 DST = (0, 0)
