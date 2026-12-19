@@ -1,0 +1,27 @@
+## c1_continue.frag
+render fnv 57912ec5 min 66 66 102 230 max 189 189 102 230 center 817e66e6 glerror 0000
+## c2b_if_no_continue.frag
+## c4_while_continue.frag
+render fnv 57912ec5 min 66 66 102 230 max 189 189 102 230 center 817e66e6 glerror 0000
+## c5_break_ok.frag
+render fnv 06d825c5 min 255 0 0 255 max 255 0 0 255 center ff0000ff glerror 0000
+## p10_exp2_log2.frag
+render fnv 06d825c5 min 255 0 0 255 max 255 0 0 255 center ff0000ff glerror 0000
+## p1_pow_const_half.frag
+render fnv 06d825c5 min 255 0 0 255 max 255 0 0 255 center ff0000ff glerror 0000
+## p6_pow_uniform_exp.frag
+render fnv 286f5dc5 min 89 0 0 255 max 89 0 0 255 center 590000ff glerror 0000
+## p7_pow_const_04.frag
+render fnv 286f5dc5 min 89 0 0 255 max 89 0 0 255 center 590000ff glerror 0000
+## p8_pow_const_2.frag
+render fnv 05de25c5 min 135 0 0 255 max 135 0 0 255 center 870000ff glerror 0000
+## p9_pow_all_const.frag
+render fnv 1a4f1dc5 min 97 0 0 255 max 97 0 0 255 center 610000ff glerror 0000
+## s1_selfswizzle.frag
+render fnv d68985c5 min 45 147 26 45 max 45 147 26 45 center 2d931a2d glerror 0000
+## s2_swizzle_copy.frag
+render fnv 0b8e1dc5 min 45 147 26 19 max 45 147 26 19 center 2d931a13 glerror 0000
+## s3_selfswizzle_syntax.frag
+render fnv 0b8e1dc5 min 45 147 26 19 max 45 147 26 19 center 2d931a13 glerror 0000
+## s4_selfswap_pairs.frag
+render fnv 841f85c5 min 45 45 26 26 max 45 45 26 26 center 2d2d1a1a glerror 0000

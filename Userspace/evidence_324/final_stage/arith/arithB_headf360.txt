@@ -1,0 +1,30 @@
+## b01_rot.frag
+render fnv bc8315c5 min 34 125 77 34 max 34 125 77 34 center 227d4d22 glerror 0000
+## b02_rot.frag
+render fnv 83563dc5 min 54 109 67 54 max 54 109 67 54 center 366d4336 glerror 0000
+## b03_rot.frag
+render fnv fc2efdc5 min 50 102 69 50 max 50 102 69 50 center 32664532 glerror 0000
+## b04_rot.frag
+render fnv 094bddc5 min 48 103 69 48 max 48 103 69 48 center 30674530 glerror 0000
+## b05_rot.frag
+render fnv 094bddc5 min 48 103 69 48 max 48 103 69 48 center 30674530 glerror 0000
+## b06_rot.frag
+render fnv 094bddc5 min 48 103 69 48 max 48 103 69 48 center 30674530 glerror 0000
+## b08_rot.frag
+render fnv 094bddc5 min 48 103 69 48 max 48 103 69 48 center 30674530 glerror 0000
+## b12_rot.frag
+render fnv 094bddc5 min 48 103 69 48 max 48 103 69 48 center 30674530 glerror 0000
+## b16_rot.frag
+render fnv 094bddc5 min 48 103 69 48 max 48 103 69 48 center 30674530 glerror 0000
+## b24_rot.frag
+render fnv 094bddc5 min 48 103 69 48 max 48 103 69 48 center 30674530 glerror 0000
+## b32_rot.frag
+render fnv 094bddc5 min 48 103 69 48 max 48 103 69 48 center 30674530 glerror 0000
+## b48_rot.frag
+render fnv 094bddc5 min 48 103 69 48 max 48 103 69 48 center 30674530 glerror 0000
+## b60_rot.frag
+render fnv 094bddc5 min 48 103 69 48 max 48 103 69 48 center 30674530 glerror 0000
+## c04_norot.frag
+render fnv 61472dc5 min 23 30 180 71 max 23 30 180 71 center 171eb447 glerror 0000
+## c60_norot.frag
+render fnv bceffdc5 min 24 30 239 71 max 24 30 239 71 center 181eef47 glerror 0000
