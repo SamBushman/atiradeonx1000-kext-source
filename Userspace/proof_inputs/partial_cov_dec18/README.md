@@ -1,0 +1,5 @@
+# Partial-coverage follow-up (fork F, Dec 18): unhit blocks from H's v5.1 real-run column
+Solver rerun (native-memset model, d230ada0 sbs head mapping) on the 37 unhit blocks H listed. 32 solver-REACHED (emulator only, not real-run), 5 no result.
+- `partial_cov_cmds.tsv`: **26 rows** that are SELF-HIT in the emulator under harness semantics, cov8, STUBFN head offsets from the sbs image. Long names use H's LN aliases (func line, spec filenames, commands). Run order: stock first as usual; same controls as before.
+- NOT queued, with causes: LN008 97c31a40/4c/84 (solver time budget, no model), LN008 97c31adc and 97c31af8, yy_delete_buffer 97badb14, yyerror 97badfe4/97bae004/97bae020/97bae028 (SELF-MISS: emulator fault or returns without the block; the yyerror reads at 97badfc8 are a data/global cell not modelled), `_uw_init_context_1` 97c1b7e4 (STACK-BELOW-SP-NOT-FORCEABLE). ___cxa_get_globals (4/21) and _read_encoded_value_with_base (4/23) were not in this pass.
+- `selfcheck.tsv` has the emulator verdict for every row; `g5_cmds_stubfn.tsv` the full set; specs/json in this directory. "Reached" here = emulator-reached only.

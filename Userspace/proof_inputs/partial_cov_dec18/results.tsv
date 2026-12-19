@@ -1,0 +1,34 @@
+LN008	97c31acc	a	REACHED	stubbed-callee:97c31aa8; alt-callee-returns-reached=3/3; loopbound=2	16.2
+LN008	97c31adc	a	REACHED	stubbed-callee:97c31aa8; alt-callee-returns-reached=3/3; loopbound=2	6.1
+LN008	97c31af8	a	REACHED	stubbed-callee:97c31aa8; alt-callee-returns-reached=3/3; loopbound=2	10.7
+LN008	97c31b08	a	REACHED	stubbed-callee:97c31aa8; alt-callee-returns-reached=3/3; loopbound=2	9.4
+LN008	97c31b14	a	REACHED	no-calls; control-zero-input-also-hits; loopbound=2	0.0
+LN015	97c3310c	a	REACHED	no-calls; loopbound=2	0.0
+LN015	97c3311c	a	REACHED	stubbed-callee:97c33118; alt-callee-returns-reached=0/0; loopbound=2	0.0
+LN015	97c33134	a	REACHED	stubbed-callee:97c33118,97c33130; alt-callee-returns-reached=0/0; loopbound=2	0.0
+LN020	97c33698	a	REACHED	no-calls; loopbound=2	0.1
+_uw_init_context_1	97c1b7e4	d	REACHED	stubbed-callee:97c1b7c8,97c1b7d8; alt-callee-returns-reached=3/3; loopbound=2	0.4
+std__allocator_wchar_t___allocate	97c1781c	b	REACHED	no-calls; loopbound=2	0.0
+std__vector_TIntermNode__pool_allocator_TIntermNode______M_insert_aux	97c316a8	a	REACHED	no-calls; loopbound=2	2.1
+std__vector_TIntermNode__pool_allocator_TIntermNode______M_insert_aux	97c316b0	a	REACHED	no-calls; loopbound=2	1.9
+std__vector_TIntermNode__pool_allocator_TIntermNode______M_insert_aux	97c316bc	a	REACHED	no-calls; loopbound=2	1.8
+std__vector_TIntermNode__pool_allocator_TIntermNode______M_insert_aux	97c316dc	a	REACHED	stubbed-callee:97c316d8; alt-callee-returns-reached=0/0; loopbound=2	1.8
+std__vector_TIntermNode__pool_allocator_TIntermNode______M_insert_aux	97c316f8	a	REACHED	no-calls; loopbound=2	1.5
+std__vector_TIntermNode__pool_allocator_TIntermNode______M_insert_aux	97c31728	a	REACHED	stubbed-callee:97c31708,97c3171c; alt-callee-returns-reached=3/3; loopbound=2	2.1
+std__vector_TIntermNode__pool_allocator_TIntermNode_____insert	97c31820	a	REACHED	no-calls; loopbound=2	0.3
+std__vector_TIntermNode__pool_allocator_TIntermNode_____insert	97c3183c	a	REACHED	no-calls; control-zero-input-also-hits; loopbound=2	0.1
+std__vector_TIntermNode__pool_allocator_TIntermNode_____insert	97c31844	a	REACHED	stubbed-callee:97c31840; control-zero-input-also-hits; alt-callee-returns-reached=0/0; loopbound=2	0.1
+yy_create_buffer	97bada90	a	REACHED	stubbed-callee:97bada78; alt-callee-returns-reached=3/3; loopbound=2	0.0
+yy_create_buffer	97bada9c	a	REACHED	stubbed-callee:97bada78,97bada98; alt-callee-returns-reached=3/3; loopbound=2	0.0
+yy_create_buffer	97badaa8	a	REACHED	stubbed-callee:97bada78,97bada98; alt-callee-returns-reached=3/3; loopbound=2	0.0
+yy_create_buffer	97badab4	a	REACHED	stubbed-callee:97bada78,97bada98; alt-callee-returns-reached=3/3; loopbound=2	0.0
+yy_create_buffer	97badac8	a	REACHED	stubbed-callee:97bada78,97bada98,97badac4; alt-callee-returns-reached=3/3; loopbound=2	0.0
+yy_delete_buffer	97badb00	a	REACHED	no-calls; loopbound=2	0.0
+yy_delete_buffer	97badb14	a	REACHED	no-calls; needs-data-map:1; loopbound=2	0.0
+yy_delete_buffer	97badb1c	a	REACHED	no-calls; loopbound=2	0.0
+yy_delete_buffer	97badb28	a	REACHED	no-calls; loopbound=2	0.0
+yy_delete_buffer	97badb30	a	REACHED	no-calls; loopbound=2	0.0
+yyerror	97badfe4	b	REACHED	no-calls; needs-data-map:1; loopbound=2	0.8
+yyerror	97bae004	b	REACHED	no-calls; control-zero-input-also-hits; needs-data-map:1; loopbound=2	0.5
+yyerror	97bae020	b	REACHED	no-calls; control-zero-input-also-hits; needs-data-map:1; loopbound=2	0.3
+yyerror	97bae028	b	REACHED	stubbed-callee:97bae024; control-zero-input-also-hits; alt-callee-returns-reached=0/0; needs-data-map:1; loopbound=2	0.3

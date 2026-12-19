@@ -1,0 +1,33 @@
+LN008	97c31acc	SELF-HIT
+LN008	97c31adc	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97c31ac0)
+LN008	97c31af8	SELF-MISS(returned without reaching the block)
+LN008	97c31b08	SELF-HIT
+LN008	97c31b14	SELF-HIT
+LN015	97c3310c	SELF-HIT
+LN015	97c3311c	SELF-HIT
+LN015	97c33134	SELF-HIT
+LN020	97c33698	SELF-HIT
+std__allocator_wchar_t___allocate	97c1781c	SELF-HIT
+std__vector_TIntermNode__pool_allocator_TIntermNode______M_insert_aux	97c316a8	SELF-HIT
+std__vector_TIntermNode__pool_allocator_TIntermNode______M_insert_aux	97c316b0	SELF-HIT
+std__vector_TIntermNode__pool_allocator_TIntermNode______M_insert_aux	97c316bc	SELF-HIT
+std__vector_TIntermNode__pool_allocator_TIntermNode______M_insert_aux	97c316dc	SELF-HIT
+std__vector_TIntermNode__pool_allocator_TIntermNode______M_insert_aux	97c316f8	SELF-HIT
+std__vector_TIntermNode__pool_allocator_TIntermNode______M_insert_aux	97c31728	SELF-HIT
+std__vector_TIntermNode__pool_allocator_TIntermNode_____insert	97c31820	SELF-HIT
+std__vector_TIntermNode__pool_allocator_TIntermNode_____insert	97c3183c	SELF-HIT
+std__vector_TIntermNode__pool_allocator_TIntermNode_____insert	97c31844	SELF-HIT
+yy_create_buffer	97bada90	SELF-HIT
+yy_create_buffer	97bada9c	SELF-HIT
+yy_create_buffer	97badaa8	SELF-HIT
+yy_create_buffer	97badab4	SELF-HIT
+yy_create_buffer	97badac8	SELF-HIT
+yy_delete_buffer	97badb00	SELF-HIT
+yy_delete_buffer	97badb14	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97badb1c)
+yy_delete_buffer	97badb1c	SELF-HIT
+yy_delete_buffer	97badb28	SELF-HIT
+yy_delete_buffer	97badb30	SELF-HIT
+yyerror	97badfe4	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97badfc8)
+yyerror	97bae004	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97badfc8)
+yyerror	97bae020	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97badfc8)
+yyerror	97bae028	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97badfc8)
