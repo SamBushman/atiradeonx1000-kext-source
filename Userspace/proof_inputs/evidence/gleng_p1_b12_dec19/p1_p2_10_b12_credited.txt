@@ -1,0 +1,14 @@
+_gle233RevFilter3
+_gleBeginRSLNoop
+_gleClipPoints
+_gleCullPolygonStack
+_gleInsertPixel_Depth_Ushort
+_gleInsertPixel_Index_Float
+_gleInsertPixel_LA_Float
+_gleInsertPixel_LA_Ubyte
+_gleInsertPixel_LA_Ushort
+_gleInsertPixel_RGB_Float
+_gleMultiVtxTextureCoordGenNormalST
+_gleMultiVtxTextureCoordGenNormalSTR
+_gleVtxTextureCoordGenNormalSTR
+_gles8s8Filter3

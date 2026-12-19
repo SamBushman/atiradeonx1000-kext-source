@@ -483,3 +483,17 @@ GLEngine	_gleSelectVertexAddMaterialFunc	per-trial block credit verified (gleng_
 GLEngine	_gleShareEnableHashTable	per-trial block credit verified (gleng_p2_01_b12 on head 3e00644a): stock st=0 trials counted per trial, all blocks entered, same-copy 0 differ, rot informative
 GLEngine	_gleUpdateEvalData	per-trial block credit verified (gleng_p2_01_b12 on head 3e00644a): stock st=0 trials counted per trial, all blocks entered, same-copy 0 differ, rot informative
 GLEngine	_gleUpdateLightModel	per-trial block credit verified (gleng_p2_01_b12 on head 3e00644a): stock st=0 trials counted per trial, all blocks entered, same-copy 0 differ, rot informative
+GLEngine	_gle233RevFilter3	per-trial block credit verified (gleng_p2_10_b12 on head 3e00644a): stock st=0 trials counted per trial, all blocks entered, same-copy 0 differ, rot informative
+GLEngine	_gleBeginRSLNoop	per-trial block credit verified (gleng_p2_10_b12 on head 3e00644a): stock st=0 trials counted per trial, all blocks entered, same-copy 0 differ, rot informative
+GLEngine	_gleClipPoints	per-trial block credit verified (gleng_p2_10_b12 on head 3e00644a): stock st=0 trials counted per trial, all blocks entered, same-copy 0 differ, rot informative
+GLEngine	_gleCullPolygonStack	per-trial block credit verified (gleng_p2_10_b12 on head 3e00644a): stock st=0 trials counted per trial, all blocks entered, same-copy 0 differ, rot informative
+GLEngine	_gleInsertPixel_Depth_Ushort	per-trial block credit verified (gleng_p2_10_b12 on head 3e00644a): stock st=0 trials counted per trial, all blocks entered, same-copy 0 differ, rot informative
+GLEngine	_gleInsertPixel_Index_Float	per-trial block credit verified (gleng_p2_10_b12 on head 3e00644a): stock st=0 trials counted per trial, all blocks entered, same-copy 0 differ, rot informative
+GLEngine	_gleInsertPixel_LA_Float	per-trial block credit verified (gleng_p2_10_b12 on head 3e00644a): stock st=0 trials counted per trial, all blocks entered, same-copy 0 differ, rot informative
+GLEngine	_gleInsertPixel_LA_Ubyte	per-trial block credit verified (gleng_p2_10_b12 on head 3e00644a): stock st=0 trials counted per trial, all blocks entered, same-copy 0 differ, rot informative
+GLEngine	_gleInsertPixel_LA_Ushort	per-trial block credit verified (gleng_p2_10_b12 on head 3e00644a): stock st=0 trials counted per trial, all blocks entered, same-copy 0 differ, rot informative
+GLEngine	_gleInsertPixel_RGB_Float	per-trial block credit verified (gleng_p2_10_b12 on head 3e00644a): stock st=0 trials counted per trial, all blocks entered, same-copy 0 differ, rot informative
+GLEngine	_gleMultiVtxTextureCoordGenNormalST	per-trial block credit verified (gleng_p2_10_b12 on head 3e00644a): stock st=0 trials counted per trial, all blocks entered, same-copy 0 differ, rot informative
+GLEngine	_gleMultiVtxTextureCoordGenNormalSTR	per-trial block credit verified (gleng_p2_10_b12 on head 3e00644a): stock st=0 trials counted per trial, all blocks entered, same-copy 0 differ, rot informative
+GLEngine	_gleVtxTextureCoordGenNormalSTR	per-trial block credit verified (gleng_p2_10_b12 on head 3e00644a): stock st=0 trials counted per trial, all blocks entered, same-copy 0 differ, rot informative
+GLEngine	_gles8s8Filter3	per-trial block credit verified (gleng_p2_10_b12 on head 3e00644a): stock st=0 trials counted per trial, all blocks entered, same-copy 0 differ, rot informative
