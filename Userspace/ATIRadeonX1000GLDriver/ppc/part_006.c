@@ -6249,25 +6249,20 @@ loopCheckTranslator:
                 instructionBlock2 = instructionBlock2 + 8;
                 srcWordOffset = srcWordOffset + 4;
               } while (moreSources);
+              /* issue #358: the stock frame happens to lay dstToken..dstMask2/reservedTokens, tempWord[6] and ilInstB_blk out
+               * contiguously, so Ghidra walked tempWord[0..2] as dstOutPair[7+i] and ilInstB_blk[0..2] as dstOutPair[0xd+i]
+               * (offsets +0x1c/+0x34 from &dstToken). In the rebuilt image the locals are not in that order, so those writes
+               * landed in other locals: tempWord[0..2] and ilInstB[0..2] stayed 0 and every IL token naming scratch temps
+               * 4..6 (smoothstep etc, opcode 0x40) came out as 0. Address the two real arrays directly. */
               tempRegBase = translator[8];
-              tempIndex = 0;
-              tempWordOffset = 0;
-              ilInstBPtr = &ilInstBOpcode;
-              dstOutPair = &dstToken;
-              do {
+              for (tempIndex = 0; tempIndex < 3; tempIndex++) {
                 tempRegisterIndex = (short)tempRegBase + (short)tempIndex;
-                moreTemps = tempIndex != 2;
-                tempIndex = tempIndex + 1;
-                *(undefined4 *)(tempWordOffset + (int)ilInstBPtr) = 0;
-                dstOutPair[0xd] = dstOutPair[0xd] & 0xffc0ffff | 0x40000;
-                *(short *)((int)dstOutPair + 0x36) = tempRegisterIndex;
-                *(undefined4 *)((int)&tempWord[0] + tempWordOffset) = 0;
-                tempWordOffset = tempWordOffset + 4;
-                dstOutPair[7] = dstOutPair[7] & 0xffc0ffff | 0x40000;
-                *(short *)((int)dstOutPair + 0x1e) = tempRegisterIndex;
-                dstOutPair[7] = dstOutPair[7] | 0x400000;
-                dstOutPair = dstOutPair + 1;
-              } while (moreTemps);
+                ilInstB_blk[tempIndex] = 0;
+                ilInstB_blk[tempIndex] = (ilInstB_blk[tempIndex] & 0xffc0ffff | 0x40000) & 0xffff0000 | (uint)(ushort)tempRegisterIndex;
+                tempWord[tempIndex] = 0;
+                tempWord[tempIndex] = (tempWord[tempIndex] & 0xffc0ffff | 0x40000) & 0xffff0000 | (uint)(ushort)tempRegisterIndex;
+                tempWord[tempIndex] = tempWord[tempIndex] | 0x400000;
+              }
               reserveStatus = ((int (*)())fpilReserveTokens)(translator,7,&reservedTokens);
               savedDstWord = tempWord[0];
               if (reserveStatus == 0) {
