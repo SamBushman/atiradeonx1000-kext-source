@@ -1,0 +1,10 @@
+16 _PPParserGetInteger blocks 188 qualifying-hit 0 unhit 188 specs 6 qual 0
+     ('fr_valid_PPParserGetInteger_0', 'rot not discriminating (DT 100 both-normal 0)', 0)
+     ('fr_valid_PPParserGetInteger_1', 'rot not discriminating (DT 100 both-normal 0)', 0)
+     ('fr_valid_PPParserGetInteger_2', 'rot not discriminating (DT 100 both-normal 0)', 0)
+     ('fr_valid_PPParserGetInteger_3', 'rot not discriminating (DT 100 both-normal 0)', 0)
+     ('fr_valid_PPParserGetInteger_4', 'rot not discriminating (DT 100 both-normal 0)', 0)
+     ('fr_valid_PPParserGetInteger_5', 'rot not discriminating (DT 100 both-normal 0)', 0)
+9301 _PPStreamFree blocks 13 qualifying-hit 13 unhit 0 specs 3 qual 3
+9302 _AddSymbol blocks 6 qualifying-hit 5 unhit 1 specs 2 qual 1
+     ('fr_valid_AddSymbol_1', 'rot not discriminating (DT 100 both-normal 0)', 6)
