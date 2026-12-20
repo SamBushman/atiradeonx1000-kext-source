@@ -1,0 +1,23 @@
+PASS 1424 strcmp stub
+PASS 1444 dyld_func_lookup stub -> __dyld_image_count()
+PASS keymgr set stub #0 stores 0xbffffb68, libSystem get returns 0xbffffb68
+PASS keymgr set stub #1 stores 0xbffffb69, libSystem get returns 0xbffffb69
+PASS keymgr set stub #2 stores 0xbffffb6a, libSystem get returns 0xbffffb6a
+PASS keymgr set stub #3 stores 0xbffffb6b, libSystem get returns 0xbffffb6b
+PASS keymgr set stub #4 stores 0xbffffb6c, libSystem get returns 0xbffffb6c
+PASS keymgr set stub #5 stores 0xbffffb6d, libSystem get returns 0xbffffb6d
+PASS keymgr get stub returns the stored pointer
+PASS keymgr get stub returns the stored pointer
+PASS keymgr get stub returns the stored pointer
+PASS keymgr get stub returns the stored pointer
+PASS 16b4 dlsym stub
+PASS 16f4 dlopen stub
+PASS 1714 calloc stub zeroed 64 bytes
+PASS 1880/1f78 malloc stubs
+PASS 19e4 free stub returned
+get_globals stub 0x501450 direct 0x501530 third 0x501550
+PASS 1fd8 get_globals stub returns an equal 0x14-byte globals block as the direct call (fresh block per call: keymgr key 14 not stored)
+atexit_common stub 2058 rc 0, stub 20d4 rc 0 (h1, h2 registered, expect RUN h2 then RUN h1 at exit)
+bad=0
+RUN h2
+RUN h1

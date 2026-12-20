@@ -1,0 +1,42 @@
+
+warning: --arch option not supported in this gdb.
+Reading symbols for shared libraries .. done
+Breakpoint 1 at 0x25d8: file stubtest2.c, line 15.
+Reading symbols for shared libraries . done
+Reading symbols for shared libraries .................................................... done
+
+Breakpoint 1, probe_ready (base=0x11000 "ώνϊΞ") at stubtest2.c:15
+15	void __attribute__((noinline)) probe_ready(char *base) { __asm__ volatile(""); }
+Breakpoint 2 at 0x12fb8
+Breakpoint 3 at 0x12754
+Breakpoint 4 at 0x12b5c
+Breakpoint 5 at 0x12c98
+Breakpoint 6 at 0x128a0
+Breakpoint 7 at 0x12694
+Breakpoint 8 at 0x12160
+Breakpoint 9 at 0x126d4
+Breakpoint 10 at 0x1222c
+Breakpoint 11 at 0x10abc
+  TARGET _check_cxa_atexit
+STUB add_routine
+  TARGET _add_routine
+add_routine stub 1fb8 returned 0
+STUB run_routines 1b5c
+  TARGET _run_routines
+RUN h1
+run_routines stub 1b5c returned 3150560
+STUB run_routines 1c98
+  TARGET _run_routines
+run_routines stub 1c98 returned 3150560
+STUB check_cxa_atexit
+  TARGET _check_cxa_atexit
+STUB check_cxa_atexit
+  TARGET _check_cxa_atexit
+check_cxa_atexit stub 1694 with the real dyld_func_lookup stub: returned 0x2518 (0xffff = __cxa_atexit found)
+check_cxa_atexit stub 1694 with failing lookup: returned 0x2518, fallback calls 2
+STUB find_atexit_10_3
+  TARGET _find_atexit_10_3
+find_atexit_10_3 stub 16d4 returned 0x900013b4
+our_atexit (direct, 0x1bbc) returned 0
+
+Program exited normally.
