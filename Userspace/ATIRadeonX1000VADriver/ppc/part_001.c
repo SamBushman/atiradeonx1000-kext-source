@@ -2754,7 +2754,7 @@ int ava_clear_list_marker(ctx)
   int ctx;
 {
   *(undefined4 *)(*(int *)(ctx + 0x15164) + -0xc) = 0;
-  return;
+  return ctx + 0x10000;   /* stock leaves r3 = ctx+0x10000 (the addis base for the 0x15164 field); rebuilt returned ctx (#387) */
 }
 
 /* ava_emit_mb_motion_vectors @ 0x8820 (3588 bytes) */
