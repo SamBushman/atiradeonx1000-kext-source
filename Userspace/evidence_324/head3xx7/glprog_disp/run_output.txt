@@ -1,6 +1,22 @@
-{'BRANCH-REL-EQUAL': 1281, 'EXACT-EA-EQUAL': 344, 'IMM-SAME-VALUE': 19, 'PIC-SHIFT': 7}
-RESULT PASS 0 bad of 1651 differing words
---- negative control (a displacement altered by +4 in _eval at new 0xff84): must FAIL
-{'BRANCH-REL-EQUAL': 1281, 'EXACT-EA-EQUAL': 343, 'IMM-SAME-VALUE': 19, 'PIC-SHIFT': 7, 'EA-DIFF': 1}
-RESULT FAIL 1 bad of 1651 differing words
-control FAILED as required (rc=1)
+--- real run
+{'BRANCH-REL-EQUAL': 1281, 'EXACT-EA-EQUAL': 289, 'IMM-SAME-VALUE': 20, 'JT-SEEDED-EA-EQUAL': 57, 'UNRESOLVED': 4}
+RESULT FAIL 4 bad of 1651 differing words
+--- control: --perturb _eval:0xff84:4 (must add EA-DIFF words)
+{'BRANCH-REL-EQUAL': 1281, 'EXACT-EA-EQUAL': 288, 'IMM-SAME-VALUE': 20, 'JT-SEEDED-EA-EQUAL': 57, 'UNRESOLVED': 4, 'EA-DIFF': 1}
+RESULT FAIL 5 bad of 1651 differing words
+_eval	0xff94	lwz r2,0x814c(r19)	lwz r2,0x8160(r19)
+--- control: --perturb __ZN14TGenericLinker14MergeCompilersEi:0x43108:8 (must add EA-DIFF words)
+{'BRANCH-REL-EQUAL': 1281, 'EXACT-EA-EQUAL': 288, 'IMM-SAME-VALUE': 20, 'JT-SEEDED-EA-EQUAL': 57, 'UNRESOLVED': 4, 'EA-DIFF': 1}
+RESULT FAIL 5 bad of 1651 differing words
+__ZN14TGenericLinker14MergeCompilersEi	0x43118	lwz r2,0x538c(r2)	lwz r2,0x53a4(r2)
+--- control: --perturb __ZN12ParseOperand9GetStringEv:0x4de28:-4 (must add EA-DIFF words)
+{'BRANCH-REL-EQUAL': 1281, 'EXACT-EA-EQUAL': 288, 'IMM-SAME-VALUE': 20, 'JT-SEEDED-EA-EQUAL': 57, 'UNRESOLVED': 4, 'EA-DIFF': 1}
+RESULT FAIL 5 bad of 1651 differing words
+__ZN12ParseOperand9GetStringEv	0x4de38	lwz r2,0xa694(r2)	lwz r2,0xa6a0(r2)
+--- control: --perturb-slot _eval:0xff84:1 (must add EA-DIFF words)
+{'BRANCH-REL-EQUAL': 1281, 'EXACT-EA-EQUAL': 285, 'IMM-SAME-VALUE': 21, 'JT-SEEDED-EA-EQUAL': 57, 'UNRESOLVED': 4, 'EA-DIFF': 4}
+RESULT FAIL 8 bad of 1652 differing words
+_eval	0xff94	lwz r2,0x814c(r19)	lwz r2,0x815c(r19)
+_eval	0x10060	lwz r2,0x814c(r19)	lwz r2,0x815c(r19)
+_eval	0x100f4	lwz r29,0x814c(r19)	lwz r29,0x815c(r19)
+_eval	0x101ac	lwz r2,0x814c(r19)	lwz r2,0x815c(r19)
