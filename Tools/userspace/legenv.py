@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""legenv.py check RUNDIR [--proven FILE] [--spec-ref REPO_SPEC_DIR]   exit 0 = legs identical, 3 = mismatch, 4 = no legs files (unproven)
+"""legenv.py check RUNDIR [--proven FILE] [--spec-ref REPO_SPEC_DIR] [--spec-arch evidence/run_specs]   exit 0 = legs identical, 3 = mismatch, 4 = no legs files (unproven)
 Compares head.legs / same.legs / rot.legs written by legrun.sh. Every FNFUZZ_* knob must be identical across the three legs except the
 cosmetic ones (TRIALLOG_EVERY, DUMP*, LISTDIFFS, COVOUT, COVBLOCKS, BCFILE, ONE, VERBOSE). When SEEDOFF is set in any leg, all legs must have the
 same seedoff_support (a leg run by a binary that ignores SEEDOFF next to one that honours it executes different trial inputs: the controls then do not test the head trials).
@@ -24,11 +24,15 @@ def _read(p):
         elif '=' in l:
             k, _, v = l.partition('='); d[k] = v
     return d
-def legs_status(rundir, proven=None, spec_ref=None):
+def legs_status(rundir, proven=None, spec_ref=None, spec_arch=None):
     ps = [os.path.join(rundir, n + '.legs') for n in ('head', 'same', 'rot')]
     if not all(os.path.exists(p) for p in ps):
         name = os.path.basename(rundir.rstrip('/'))
-        if proven and name in proven: return 'ok', 'proven from job script: ' + proven[name]
+        if proven and name in proven:
+            if spec_arch:   # a proven-from-job-script run is spec-pinned too when it has a graph spec: its spec.txt must equal the archived copy
+                ap = os.path.join(spec_arch, name, 'spec.txt'); rp = os.path.join(rundir, 'spec.txt')
+                if os.path.exists(ap) and os.path.exists(rp) and _md5(ap) != _md5(rp): return 'mismatch', 'run spec.txt md5 %s != archived spec md5 %s' % (_md5(rp), _md5(ap))
+            return 'ok', 'proven from job script: ' + proven[name]
         return 'unproven', 'no head/same/rot .legs files and not in the proven list'
     L = [_read(p) for p in ps]
     keys = set().union(*[set(x['env']) for x in L]) - IGN
@@ -40,6 +44,11 @@ def legs_status(rundir, proven=None, spec_ref=None):
     if any(sp):
         ms = [run_spec_md5(rundir, x, n) for x, n in zip(L, ('head', 'same', 'rot'))]
         if len(set(ms)) > 1: return 'mismatch', 'legs ran different graph specs: ' + ','.join(str(m) for m in ms)
+        if spec_arch:   # coordinator ruling Dec 20: the run's own archived spec.txt (evidence/run_specs/<run>/spec.txt) is the evidence; the run's spec md5 must equal it
+            ap = os.path.join(spec_arch, os.path.basename(rundir.rstrip('/')), 'spec.txt')
+            if not os.path.exists(ap): return 'unproven', 'no archived spec.txt for run ' + os.path.basename(rundir.rstrip('/'))
+            if ms[0] is None: return 'unproven', 'run spec md5 unknown'
+            if ms[0] != _md5(ap): return 'mismatch', 'run spec md5 %s != archived spec md5 %s' % (ms[0], _md5(ap))
         if spec_ref and ms[0] is None: return 'unproven', 'run spec md5 unknown (no spec_md5 in .legs, no .legs.spec / spec.txt copy)'
         if spec_ref:   # repo spec pin (Dec 20): the credited spec is the repo copy; the run must have read exactly it
             ref = os.path.join(spec_ref, os.path.basename(sp[0]))
@@ -57,5 +66,5 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if len(a) < 2 or a[0] != 'check': sys.exit(__doc__)
     prov = load_proven(a[a.index('--proven') + 1]) if '--proven' in a else None
-    st, msg = legs_status(a[1], prov, a[a.index('--spec-ref') + 1] if '--spec-ref' in a else None); print(st, msg)
+    st, msg = legs_status(a[1], prov, a[a.index('--spec-ref') + 1] if '--spec-ref' in a else None, a[a.index('--spec-arch') + 1] if '--spec-arch' in a else None); print(st, msg)
     sys.exit({'ok': 0, 'mismatch': 3, 'unproven': 4}[st])

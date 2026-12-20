@@ -108,8 +108,8 @@ def _legs_gate(d):
     pf = os.path.join(CURPI[0], 'legs_proven.tsv')
     if not os.path.exists(pf): return None
     if _LEGS_PROVEN[0] is None: _LEGS_PROVEN[0] = legenv.load_proven(pf)
-    sr = os.path.join(CURPI[0], 'fam_dec20')   # repo-pinned graph specs (spec md5 gate, Dec 20)
-    return legenv.legs_status(d, _LEGS_PROVEN[0], sr if os.path.isdir(sr) else None)
+    sa = os.path.join(CURPI[0], 'evidence', 'run_specs')   # per-run archived spec.txt (spec md5 gate, Dec 20; coordinator: compare to the archived copy, not the authoring dir)
+    return legenv.legs_status(d, _LEGS_PROVEN[0], None, sa if os.path.isdir(sa) else None)
 _PROV = [None]
 def _prov_gate(ledger):
     """None while evidence/run_specs/LEDGER_INDEX.tsv does not exist; else True when runs/<ledger> md5 == the archived md5, False if the run is unindexed or the md5 differs."""
