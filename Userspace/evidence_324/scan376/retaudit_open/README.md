@@ -1,3 +1,4 @@
 # retaudit open-state tables (Fork G, Dec 19)
 retaudit_open_all.tsv: all six corpora, every row NOT in H's CLOSED states (columns corpus,name,addr,state,ledger_ret,r3,f1). retaudit_gld_open.tsv: GLDriver only. ra_open.py = H's retaudit.py with the state filter inverted (run from ~/g5logs/proof_ledger/retaudit).
 Class letters (stock, last r3/f1 write among the 12 instructions before each blr): D = non-call write; D* = callee defines it; C = unresolved callee/bctrl result left; L = none found in that 12-instruction window (NOT proof r3 is untouched: an earlier write passing through is missed); L* = callee leaves it void. Rows with no ledger type are omitted.
+retaudit_w40_all.tsv: same audit, all states, 40-instruction window. retaudit_w40_delta.tsv: rows typed v whose r3 (D or C) or f1 (D) is newly defined vs the 12-instruction tables (a write earlier than 12 instructions before a blr).
