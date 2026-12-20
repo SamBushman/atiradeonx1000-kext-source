@@ -1,0 +1,4 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+600	_glColorTableParameterfv_Exec	615f4	6b9f0	260	ninp	i
+604	_glColorTableParameteriv_Exec	61814	6cfa0	476	ninp	i
+775	_glGetHistogramParameteriv_Exec	6aa3c	76a00	168	nnip	i
