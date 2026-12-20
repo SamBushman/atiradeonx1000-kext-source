@@ -8047,6 +8047,7 @@ int gldResetProgramEntryDefaults(glContext, programEntry)
   int glContext;
   uint *programEntry;
 {
+  int stockRetArg0 = (int)glContext;   /* stock r3 at exit = arg0 (#388) */
   uint *nextUnit;
   uint *unitCursor;
   int loopIndex;
@@ -8070,7 +8071,7 @@ int gldResetProgramEntryDefaults(glContext, programEntry)
   programEntry[1] = programEntry[1] & 0xfffc0fff | 0x10000;
   programEntry[0x22] = programEntry[0x22] & 0xffffe03f;
   programEntry[0x82] = programEntry[0x82] & 0xfffff800 | 0x80;
-  return;
+  return stockRetArg0;
 }
 
 /* gldInitProgramCacheEntry @ 0x4ab60 (304 bytes) */
@@ -8500,6 +8501,7 @@ int gldRemoveProgramFromList(glContext, programEntry)
   int glContext;
   int programEntry;
 {
+  int stockRetArg0 = (int)glContext;   /* stock r3 at exit = arg0 (#388) */
   int *glContextWord1e7c;
   int loopIndex;
   int listCount;
@@ -8509,7 +8511,7 @@ int gldRemoveProgramFromList(glContext, programEntry)
   listCount = *(int *)(glContext + 0x1e74);
   while( true ) {
     if (listCount < 1) {
-      return;
+      return stockRetArg0;
     }
     glContextWord1e7c = *(int **)(glContext + 0x1e7c);
     loopIndex = 0;
@@ -8520,7 +8522,7 @@ int gldRemoveProgramFromList(glContext, programEntry)
         loopIndex = loopIndex + 1;
         searchCountdown = searchCountdown + -1;
         if (searchCountdown == 0) {
-          return;
+          return stockRetArg0;
         }
       } while (programEntry != glContextWord1e7c[loopIndex]);
     }
@@ -8539,7 +8541,7 @@ int gldRemoveProgramFromList(glContext, programEntry)
       }
     }
   }
-  return;
+  return stockRetArg0;
 }
 
 /* gldReleaseProgramEntry @ 0x4b5d0 (296 bytes) */

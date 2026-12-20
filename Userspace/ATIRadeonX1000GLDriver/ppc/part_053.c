@@ -1690,13 +1690,14 @@ int R520MachineAssembler__vslot79_setTexCompareFlags(this, textureClass, compare
   int textureClass;
   int compareMode;
 {
+  int stockRetArg0 = (int)this;   /* stock r3 at exit = arg0 (#388) */
   int recordsBase;
   int recordOffset;
   undefined1 modeValue;
   
   if (textureClass != 2) {
     if (textureClass != 3) {
-      return;
+      return stockRetArg0;
     }
     *(undefined1 *)(*(int *)(this + 0x60) * 0x48 + *(int *)(this + 0xa8) + 6) = 1;
     *(undefined1 *)(*(int *)(this + 0x60) * 0x48 + *(int *)(this + 0xa8) + 8) = 1;
@@ -1704,7 +1705,7 @@ int R520MachineAssembler__vslot79_setTexCompareFlags(this, textureClass, compare
   if (compareMode == laneWord00010203_001b2d68) {
     *(undefined1 *)(*(int *)(this + 0x60) * 0x48 + *(int *)(this + 0xa8) + 5) = 1;
     *(undefined1 *)(*(int *)(this + 0x60) * 0x48 + *(int *)(this + 0xa8) + 7) = 5;
-    return;
+    return stockRetArg0;
   }
   if (compareMode == laneWord00000000_001b2d64) {
     modeValue = 2;
@@ -1723,7 +1724,7 @@ int R520MachineAssembler__vslot79_setTexCompareFlags(this, textureClass, compare
   }
   else {
     if (compareMode != laneWord03030303_001b2d58) {
-      return;
+      return stockRetArg0;
     }
     modeValue = 5;
     recordsBase = *(int *)(this + 0xa8);
@@ -1731,7 +1732,7 @@ int R520MachineAssembler__vslot79_setTexCompareFlags(this, textureClass, compare
   }
   *(undefined1 *)(recordOffset + recordsBase + 5) = modeValue;
   *(undefined1 *)(*(int *)(this + 0x60) * 0x48 + *(int *)(this + 0xa8) + 7) = modeValue;
-  return;
+  return stockRetArg0;
 }
 
 /* R520MachineAssembler__vslot31_assembleChildrenAndMark @ 0x19ff2c (176 bytes) */

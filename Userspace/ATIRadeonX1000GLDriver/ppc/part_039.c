@@ -1030,6 +1030,7 @@ int KhanVs__vslot22_appendRegisterBindingWithLaneArrays(this, laneValues, laneCo
   undefined4 registerNumber;
   uint laneMask;
 {
+  int stockRetArg0 = (int)this;   /* stock r3 at exit = arg0 (#388) */
   int recordLaneBase;
   int record;
   uint lane;
@@ -1058,7 +1059,7 @@ int KhanVs__vslot22_appendRegisterBindingWithLaneArrays(this, laneValues, laneCo
     laneComponents = laneComponents + 1;
     lanesLeft = lanesLeft + -1;
   } while (lanesLeft != 0);
-  return;
+  return stockRetArg0;
 }
 
 /* KhanVs__vslot21_appendRegisterBinding @ 0x129748 (156 bytes) */

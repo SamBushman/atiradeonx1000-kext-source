@@ -3736,6 +3736,7 @@ int arbfpUpdateConstantsFp24(context, fpProgram, unusedArg3, unusedArg4)
 int arbfpInitResourceLimits(ctx)
   int ctx;
 {
+  int stockRetArg0 = (int)ctx;   /* stock r3 at exit = arg0+0x11d0 (#388) */
   *(undefined4 *)(((unsigned char *)0x0000120cU) + ctx) = 0x1ff;
   *(undefined4 *)(((unsigned char *)0x00001200) + ctx) = 0x40;
   *(undefined4 *)(((unsigned char *)0x000011e0) + ctx) = 0x40;
@@ -3754,7 +3755,7 @@ int arbfpInitResourceLimits(ctx)
   *(undefined4 *)(((unsigned char *)0x00001218) + ctx) = 4;
   *(undefined4 *)(((unsigned char *)0x000011d4) + ctx) = 0x600;
   *(undefined4 *)(((unsigned char *)0x000011f4) + ctx) = 0;
-  return;
+  return stockRetArg0 + 0x11d0;
 }
 
 /* noop_879e0 @ 0x879e0 (4 bytes) */

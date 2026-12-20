@@ -4744,13 +4744,14 @@ int gldDisplayNotificationCallback(unusedArg1, ctx, unusedArg3, staleArgR6, noti
 int gld_resetNotificationSettings(ctx)
   int ctx;
 {
+  int stockRetArg0 = (int)ctx;   /* stock r3 at exit = arg0+0x240 (#388) */
   *(undefined4 *)(ctx + 0x2a7c) = 0;
   *(undefined4 *)(ctx + 0x2a70) = 0;
   *(undefined1 *)(ctx + 0x2a6c) = 0;
   *(undefined1 *)(ctx + 0x2a6a) = 0;
   *(undefined4 *)(ctx + 0x2a74) = 0;
   *(undefined4 *)(ctx + 0x2a78) = 0;
-  return;
+  return stockRetArg0 + 0x240;
 }
 
 /* gld_emitCopyRectPacket @ 0x20b30 (620 bytes) */

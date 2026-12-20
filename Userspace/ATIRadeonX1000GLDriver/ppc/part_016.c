@@ -647,6 +647,7 @@ int gld_transformClipPlanes(glContextPtr4, dirtyBitsWord8)
   int glContextPtr4;
   uint dirtyBitsWord8;
 {
+  int stockRetArg0 = (int)glContextPtr4;   /* stock r3 at exit = arg0+0x618 (#388) */
   float planeW;
   float planeX;
   float planeY;
@@ -726,7 +727,7 @@ int gld_transformClipPlanes(glContextPtr4, dirtyBitsWord8)
   } while (remaining != 0);
   *(undefined1 *)(glContextPtr4 + 0x269) = 1;
   *(uint *)(glContextPtr4 + 0x278) = *(uint *)(glContextPtr4 + 0x278) | 0x20000;
-  return;
+  return stockRetArg0 + 0x618;
 }
 
 /* gld_updateProgramFlags @ 0xa8c00 (356 bytes) */
