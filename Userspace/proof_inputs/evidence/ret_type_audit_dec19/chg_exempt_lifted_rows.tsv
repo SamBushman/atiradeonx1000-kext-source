@@ -1,0 +1,10 @@
+# CHG exemption (coordinator approval Dec 19): rows lifted, counts before 2796 strict / 2848 (+DT) / 2852 incl; after 2804 / 2856 / 2860
+#corpus	name	state_before	state_after	run(s) crediting (per-trial credit file)	image_md5	stock_md5
+GLEngine	_glDepthRange_ListExec	NO-EVIDENCE	VERIFIED-DIFFERENTIAL	gleng_lx_sn,gleng_p1a_b12,	3e00644a9c24ee17bd2b94c38f72f0c8	02f4a2854a95be1f2853baeb99ae22b3
+GLEngine	_glLightfv_ListExec	NO-EVIDENCE	VERIFIED-DIFFERENTIAL	gleng_lx_sn,	3e00644a9c24ee17bd2b94c38f72f0c8	02f4a2854a95be1f2853baeb99ae22b3
+GLEngine	_glLighti_ListExec	NO-EVIDENCE	VERIFIED-DIFFERENTIAL	gleng_lx_sn,	3e00644a9c24ee17bd2b94c38f72f0c8	02f4a2854a95be1f2853baeb99ae22b3
+GLEngine	_glLightiv_ListExec	NO-EVIDENCE	VERIFIED-DIFFERENTIAL	gleng_lx_sn,	3e00644a9c24ee17bd2b94c38f72f0c8	02f4a2854a95be1f2853baeb99ae22b3
+GLEngine	_glMapGrid1_ListExec	NO-EVIDENCE	VERIFIED-DIFFERENTIAL	gleng_lx_sn,	3e00644a9c24ee17bd2b94c38f72f0c8	02f4a2854a95be1f2853baeb99ae22b3
+GLEngine	_glMapGrid2_ListExec	NO-EVIDENCE	VERIFIED-DIFFERENTIAL	gleng_rr_g3_b12,	3e00644a9c24ee17bd2b94c38f72f0c8	02f4a2854a95be1f2853baeb99ae22b3
+GLEngine	_glScissor_ListExec	NO-EVIDENCE	VERIFIED-DIFFERENTIAL	gleng_lx_sn,	3e00644a9c24ee17bd2b94c38f72f0c8	02f4a2854a95be1f2853baeb99ae22b3
+GLEngine	_glCombinerParameteriNV_ListExec	NO-EVIDENCE	VERIFIED-DIFFERENTIAL	gleng_lx_sn,	3e00644a9c24ee17bd2b94c38f72f0c8	02f4a2854a95be1f2853baeb99ae22b3
