@@ -1,0 +1,4 @@
+#run	g5_ledger_path_md5_matched_to_LEDGER_INDEX	raw_file(G5 ~/rung3-relative)	md5	bytes
+gleng_plain27a	proof_h/cov/gl_plain27.tsv	-	-	-
+gleng_plain27b	proof_h/cov/gl_plain27.tsv	-	-	-
+gleng_plain27_all	proof_h/cov/gl_plain27.tsv	-	-	-
