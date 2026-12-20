@@ -1,0 +1,4 @@
+ROTDIFF	gleng_h7_deref4b	_LFSStreamChunkListAddChunk
+ROTDIFF	gleng_h7_deref4b	_gleMap1Vertex3fLoad
+ROTDIFF	gleng_h7_deref4b	_glePipelineProgramTargetExtactor
+ROTDIFF	gleng_h7_deref4b	_gleSetFunctionIDToList

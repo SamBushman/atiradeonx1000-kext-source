@@ -1,0 +1,7 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+20120	_gleClipPoints	6	6	-	-
+20121	_gleCreateColorTableLevel	8	8	-	-
+20122	_gleFloatFilter3	5	5	-	-
+20124	_gleMultiVtxTextureCoordGenNormalST	4	4	-	-
+20127	_glePreEvaluateWithDeriv	17	17	-	-
+20130	_gleVtxTextureCoordGenNormalST	4	4	-	-

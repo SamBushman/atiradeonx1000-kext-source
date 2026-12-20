@@ -1,0 +1,7 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+20120	_gleClipPoints	ea9e4	10aec0	76	ipii	i
+20121	_gleCreateColorTableLevel	103454	125c70	224	pipiiiii	i
+20122	_gleFloatFilter3	f7e70	11a910	156	ppiiiiii	v
+20124	_gleMultiVtxTextureCoordGenNormalST	f7370	119050	68	ipii	v
+20127	_glePreEvaluateWithDeriv	dda70	fbbe0	356	iiippp	v
+20130	_gleVtxTextureCoordGenNormalST	f6728	118970	60	ipi	v

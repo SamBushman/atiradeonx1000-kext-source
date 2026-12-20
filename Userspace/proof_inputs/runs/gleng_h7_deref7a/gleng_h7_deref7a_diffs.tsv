@@ -1,0 +1,6 @@
+ROTDIFF	gleng_h7_deref7a	_gleClipPoints
+ROTDIFF	gleng_h7_deref7a	_gleCreateColorTableLevel
+ROTDIFF	gleng_h7_deref7a	_gleFloatFilter3
+ROTDIFF	gleng_h7_deref7a	_gleMultiVtxTextureCoordGenNormalST
+ROTDIFF	gleng_h7_deref7a	_glePreEvaluateWithDeriv
+ROTDIFF	gleng_h7_deref7a	_gleVtxTextureCoordGenNormalST
