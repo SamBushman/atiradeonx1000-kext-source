@@ -1,0 +1,20 @@
+entry	decl_return	call_sites	site_kinds	sites(first 6)
+_glAttachObjectARB_Exec	void	1	{'bare call': 1}	part_025.c:60:bare call
+_glBegin_Exec	void	18	{'bare call': 1, 'void-cast call': 17}	part_002.c:4505:bare call;part_005.c:2821:void-cast call;part_006.c:4724:void-cast call;part_007.c:5313:void-cast call;part_009.c:1304:void-cast call;part_015.c:171:void-cast call
+_glBindAttribLocationARB_Exec	void	1	{'bare call': 1}	part_026.c:2067:bare call
+_glBindBuffer_Exec	void	14	{'bare call': 14}	part_010.c:3:bare call;part_041.c:1204:bare call;part_041.c:1210:bare call;part_041.c:1216:bare call;part_041.c:1222:bare call;part_041.c:1228:bare call
+_glBindFramebufferEXT_Exec	void	1	{'bare call': 1}	part_015.c:1435:bare call
+_glBindProgramARB_Exec	void	3	{'bare call': 3}	part_003.c:2636:bare call;part_021.c:142:bare call;part_021.c:151:bare call
+_glBindRenderbufferEXT_Exec	void	1	{'bare call': 1}	part_015.c:1091:bare call
+_glBindTexture_Exec	void	3	{'bare call': 3}	part_002.c:908:bare call;part_027.c:506:bare call;part_027.c:533:bare call
+_glClear_Exec	void	4	{'bare call': 1, 'void-cast call': 3}	part_004.c:2122:bare call;part_005.c:3291:void-cast call;part_010.c:861:void-cast call;part_010.c:975:void-cast call
+_glCompileShaderARB_Exec	void	1	{'bare call': 1}	part_025.c:415:bare call
+_glConvolutionFilter1D_Exec	void	4	{'bare call': 2, 'void-cast call': 2}	part_016.c:684:bare call;part_017.c:31:bare call;part_017.c:495:void-cast call;part_017.c:1464:void-cast call
+_glConvolutionFilter2D_Exec	void	4	{'bare call': 2, 'void-cast call': 2}	part_016.c:694:bare call;part_017.c:101:bare call;part_017.c:665:void-cast call;part_017.c:1480:void-cast call
+_glCopyPixels_Exec	void	3	{'bare call': 1, 'void-cast call': 2}	part_008.c:4392:bare call;part_013.c:2428:void-cast call;part_014.c:116:void-cast call
+_glDeleteObjectARB_Exec	void	1	{'bare call': 1}	part_025.c:3:bare call
+_glDetachObjectARB_Exec	void	1	{'bare call': 1}	part_025.c:146:bare call
+_glDisableVertexAttribArrayARB_Exec	void	1	{'bare call': 1}	part_037.c:674:bare call
+_glColorTableParameterfv_Exec	void	3	{'void-cast call': 2, 'bare call': 1}	part_013.c:1825:void-cast call;part_013.c:1853:bare call;part_013.c:1920:void-cast call
+_glColorTableParameteriv_Exec	void	3	{'void-cast call': 2, 'bare call': 1}	part_013.c:1929:void-cast call;part_013.c:1957:bare call;part_013.c:2026:void-cast call
+_glGetHistogramParameteriv_Exec	void	2	{'void-cast call': 1, 'bare call': 1}	part_017.c:1135:void-cast call;part_017.c:1140:bare call
