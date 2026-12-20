@@ -1,0 +1,27 @@
+row	addr	shape	jump_target	target_kind	lazy_slot	import	name_match	h7_has_import_stub
+_strcmp_stub_00001af4	1af4	pic_jump	1a3720	symbol_stub	1e8764	_strcmp	yes	yes
+dyld_func_lookup_stub_00001b14	1b14	pic_jump	1770	function@1770			n/a(internal)	
+__keymgr_set_and_unlock_processwide_ptr_stub_00001d44	1d44	pic_jump	1a36c0	symbol_stub	1e8758	__keymgr_set_and_unlock_processwide_ptr	yes	no
+check_cxa_atexit_stub_00001d64	1d64	pic_jump	1830	function@1830			n/a(internal)	
+dlsym_stub_00001d84	1d84	pic_jump	1a36e0	symbol_stub	1e875c	_dlsym	yes	no
+find_atexit_10_3_stub_00001da4	1da4	pic_jump	18fc	function@18fc			n/a(internal)	
+dlopen_stub_00001dc4	1dc4	pic_jump	1a3640	symbol_stub	1e8748	_dlopen	yes	no
+calloc_stub_00001de4	1de4	pic_jump	1a3700	symbol_stub	1e8760	_calloc	yes	yes
+__keymgr_get_and_lock_processwide_ptr_stub_00001e04	1e04	pic_jump	1a3680	symbol_stub	1e8750	__keymgr_get_and_lock_processwide_ptr	yes	no
+__keymgr_set_and_unlock_processwide_ptr_stub_00001f30	1f30	pic_jump	1a36c0	symbol_stub	1e8758	__keymgr_set_and_unlock_processwide_ptr	yes	no
+malloc_stub_00001f50	1f50	pic_jump	1a3660	symbol_stub	1e874c	_malloc	yes	yes
+__keymgr_get_and_lock_processwide_ptr_stub_00002094	2094	pic_jump	1a3680	symbol_stub	1e8750	__keymgr_get_and_lock_processwide_ptr	yes	no
+free_stub_000020b4	20b4	pic_jump	1a36a0	symbol_stub	1e8754	_free	yes	yes
+__keymgr_set_and_unlock_processwide_ptr_stub_000020d4	20d4	pic_jump	1a36c0	symbol_stub	1e8758	__keymgr_set_and_unlock_processwide_ptr	yes	no
+run_routines_stub_0000222c	222c	pic_jump	1f70	function@1f70			n/a(internal)	
+__keymgr_set_and_unlock_processwide_ptr_stub_0000224c	224c	pic_jump	1a36c0	symbol_stub	1e8758	__keymgr_set_and_unlock_processwide_ptr	yes	no
+__keymgr_get_and_lock_processwide_ptr_stub_0000226c	226c	pic_jump	1a3680	symbol_stub	1e8750	__keymgr_get_and_lock_processwide_ptr	yes	no
+__keymgr_set_and_unlock_processwide_ptr_stub_00002348	2348	pic_jump	1a36c0	symbol_stub	1e8758	__keymgr_set_and_unlock_processwide_ptr	yes	no
+run_routines_stub_00002368	2368	pic_jump	1f70	function@1f70			n/a(internal)	
+__keymgr_get_and_lock_processwide_ptr_stub_00002388	2388	pic_jump	1a3680	symbol_stub	1e8750	__keymgr_get_and_lock_processwide_ptr	yes	no
+malloc_stub_00002648	2648	pic_jump	1a3660	symbol_stub	1e874c	_malloc	yes	yes
+__keymgr_set_and_unlock_processwide_ptr_stub_00002668	2668	pic_jump	1a36c0	symbol_stub	1e8758	__keymgr_set_and_unlock_processwide_ptr	yes	no
+add_routine_stub_00002688	2688	pic_jump	1e24	function@1e24			n/a(internal)	
+get_globals_stub_000026a8	26a8	pic_jump	1b34	function@1b34			n/a(internal)	
+atexit_common_stub_00002728	2728	pic_jump	23a8	function@23a8			n/a(internal)	
+atexit_common_stub_000027a4	27a4	pic_jump	23a8	function@23a8			n/a(internal)	

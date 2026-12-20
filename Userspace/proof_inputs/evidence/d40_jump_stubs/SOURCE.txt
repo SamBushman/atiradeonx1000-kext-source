@@ -1,0 +1,4 @@
+source branch origin/gld-sched-selectnext-uninit-376 at 2fdba4bd9a975ed228b35fa5fe736c1da671a88c
+source path Userspace/evidence_324/head3xx7/stub_decode/jump_stubs (copied verbatim)
+citations (G): commits 0db9848ac 2fdba4bd9 (both in the source branch)
+copied by fork H Dec 20 (coordinator ruling) so the ledger is self-contained
