@@ -1,0 +1,31 @@
+UNINF _glVertex4d_CompExec                     a1f80 (idddd->v) every one of 100 trials ended in a signal in both images
+UNINF _glVertex4f_CompExec                     a2370 (iffff->v) every one of 100 trials ended in a signal in both images
+UNINF _glVertex3d_CompExec                     399f8 (iddd->v) every one of 100 trials ended in a signal in both images
+UNINF _glVertex3f_CompExec                     3a950 (ifff->v) every one of 100 trials ended in a signal in both images
+UNINF _glCallList_CompExec                     62a10 (ii->v) every one of 100 trials ended in a signal in both images
+UNINF _glVertex2d_CompExec                     a1cdc (idd->v) every one of 100 trials ended in a signal in both images
+UNINF _glVertex2dv_CompExec                    a1dc8 (ii->v) every one of 100 trials ended in a signal in both images
+UNINF _glVertex3dv_CompExec                    a1eac (ii->v) every one of 100 trials ended in a signal in both images
+UNINF _glVertex4dv_CompExec                    a2098 (ii->v) every one of 100 trials ended in a signal in both images
+UNINF _glVertex2f_CompExec                     a2134 (iff->v) every one of 100 trials ended in a signal in both images
+UNINF _glVertex2fv_CompExec                    a2210 (ii->v) every one of 100 trials ended in a signal in both images
+UNINF _glVertex3fv_CompExec                    a22dc (ii->v) every one of 100 trials ended in a signal in both images
+UNINF _glVertex4fv_CompExec                    a2438 (ii->v) every one of 100 trials ended in a signal in both images
+UNINF _glVertex2i_CompExec                     a2500 (iii->v) every one of 100 trials ended in a signal in both images
+UNINF _glVertex2iv_CompExec                    a266c (ii->v) every one of 100 trials ended in a signal in both images
+UNINF _glVertex3i_CompExec                     a27f4 (iiii->v) every one of 100 trials ended in a signal in both images
+UNINF _glVertex3iv_CompExec                    a299c (ii->v) every one of 100 trials ended in a signal in both images
+UNINF _glVertex4i_CompExec                     a2b50 (iiiii->v) every one of 100 trials ended in a signal in both images
+UNINF _glVertex4iv_CompExec                    a2d30 (ii->v) every one of 100 trials ended in a signal in both images
+UNINF _glVertex2s_CompExec                     a2e88 (iii->v) every one of 100 trials ended in a signal in both images
+UNINF _glVertex2sv_CompExec                    a2ff4 (ii->v) every one of 100 trials ended in a signal in both images
+UNINF _glVertex3s_CompExec                     a317c (iiii->v) every one of 100 trials ended in a signal in both images
+UNINF _glVertex3sv_CompExec                    a3324 (ii->v) every one of 100 trials ended in a signal in both images
+UNINF _glVertex4s_CompExec                     a34d8 (iiiii->v) every one of 100 trials ended in a signal in both images
+UNINF _glVertex4sv_CompExec                    a36b8 (ii->v) every one of 100 trials ended in a signal in both images
+UNINF _glArrayElement_CompExec                 a65f0 (ii->v) every one of 100 trials ended in a signal in both images
+UNINF _glDrawArrays_CompExec                   a8624 (iiii->v) every one of 100 trials ended in a signal in both images
+UNINF _glDrawElementArrayAPPLE_CompExec        a9e04 (iiii->v) every one of 100 trials ended in a signal in both images
+UNINF _glViewport_CompExec                     b1854 (iiiii->v) every one of 100 trials ended in a signal in both images
+fnfuzz: 90 functions, 9000 trials (each: stock twice + rebuilt); 0 differ, 29 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS

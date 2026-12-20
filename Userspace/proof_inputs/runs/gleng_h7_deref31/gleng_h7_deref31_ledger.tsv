@@ -1,12 +1,8 @@
 #anchor	_gliAttachDrawable	107ad8	12b470
-20101	_LFSStreamChunkListAddChunk	d1910	ecc30	64	pp	v
 20102	_glCombinerParameteriNV_ListExec	b45ec	ccad0	44	pp	i
-20103	_glCopyColorSubTable_ListExec	60cd0	6b520	60	pp	i
 20104	_glCopyColorTable_ListExec	60700	6af20	60	pp	i
 20105	_glCopyTexImage1D_ListExec	9cdec	afe80	68	pp	i
 20106	_glCopyTexImage2D_ListExec	9d7fc	b0300	76	pp	i
-20107	_glCopyTexSubImage1D_ListExec	97c84	a9720	64	pp	i
-20108	_glDepthRange_ListExec	625c8	70110	44	pp	i
 20109	_glEvalCoord2dv_Exec	64bcc	702b0	20	pp	v
 20110	_glEvalMesh2_ListExec	64fa0	73260	60	pp	i
 20111	_glLightfv_ListExec	6b7e8	77430	52	pp	i
@@ -18,15 +14,6 @@
 20117	_glMaterialiv_ListExec	7651c	85670	52	pp	i
 20118	_glNormal3iv_Exec	784d8	87bc0	156	pp	v
 20119	_glScissor_ListExec	86074	972d0	56	pp	i
-20120	_gleClipPoints	ea9e4	10aec0	76	ipii	i
-20121	_gleCreateColorTableLevel	103454	125c70	224	pipiiiii	i
-20122	_gleFloatFilter3	f7e70	11a910	156	ppiiiiii	v
-20123	_gleMap1Vertex3fLoad	deb80	fdc10	112	iiiiiipip	v
-20124	_gleMultiVtxTextureCoordGenNormalST	f7370	119050	68	ipii	v
 20125	_gleMultiVtxTextureCoordGenNormalSTR	f73b4	11a150	88	ppii	v
-20126	_glePipelineProgramTargetExtactor	e1d34	100d70	52	ip	i
-20127	_glePreEvaluateWithDeriv	dda70	fbbe0	356	iiippp	v
-20128	_gleSetFunctionIDToList	b4eac	cd3e0	508	ppp	v
 20129	_gleTransformModelviewBlend	c4614	d5680	76	ipi	v
-20130	_gleVtxTextureCoordGenNormalST	f6728	118970	60	ipi	v
 20131	_gleVtxTextureCoordGenNormalSTR	f6764	1189b0	80	ppi	v
