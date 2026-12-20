@@ -618,7 +618,7 @@ def run_one(mach, fnaddr, cand, trial, seed, mode, fill):
     if status: f1 = 0
     unc = status == 11 and mach.faddr is not None and 0x1000 <= mach.faddr < 0xfffff000   # native: page zero and the top page are certainly unmapped; anything else may be the harness image/heap/libSystem/dyld
     ic = (Interp.ncalls, Interp.trace, tuple(Interp.mask)) if Interp.active else None
-    return dict(ic=ic, hits=frozenset(mach.hits), unc=unc, status=status, r3=r3, f1=f1, dg=dg, args=pre, err=mach.err)
+    return dict(ic=ic, hits=frozenset(mach.hits), unc=unc, status=status, r3=r3, f1=f1, dg=dg, args=pre, err=mach.err, fpc=(mach.finfo[1] if status in (11, 4, 99) and getattr(mach, 'finfo', None) else None), faddr=mach.faddr if status == 11 else None)
 def same(a, b, rc):
     if (a['status'] != 0) != (b['status'] != 0): return False
     if a['status']: return True
@@ -694,6 +694,13 @@ def run_row2(cand, partner, anchor, trials):
             rcm = 'v' if (rc == 'd' and mode == 0) else ('d' if mode else rc)
             sa_ = [run_one(S, fs, cand, t, seed, mode, f) for f in F]; rb_ = [run_one(R, fr, cand, t, seed, mode, f) for f in F]
             res['trials'] += 1
+            if 'ff' not in res and sa_[0]['status'] == 11 and sa_[0].get('fpc'):   # first stock fault per row (spec-dev aid): pc (image offset), address, instruction
+                _pc = sa_[0]['fpc']; _w = struct.unpack('>I', bytes(S.uc.mem_read(_pc, 4)))[0]
+                try:
+                    from capstone import Cs, CS_ARCH_PPC, CS_MODE_32, CS_MODE_BIG_ENDIAN
+                    _i = next(Cs(CS_ARCH_PPC, CS_MODE_32 | CS_MODE_BIG_ENDIAN).disasm(struct.pack('>I', _w), _pc)); _t = '%s %s' % (_i.mnemonic, _i.op_str)
+                except Exception: _t = '%08x' % _w
+                res['ff'] = 1; res['lines'].append('FAULT %s trial %d pc_off %x addr %s insn %s' % (name, t, _pc - SLIDE['S'], 'None' if sa_[0].get('faddr') is None else '%x' % sa_[0]['faddr'], _t))
             hit_raw |= (sa_[0]['hits'] & {SLIDE['S'] + l for l in ls})
             if any(x['status'] == 99 for x in sa_ + rb_): res['unsup'] += 1; res['lines'].append('UNSUP %s trial %d mode %d: %s' % (name, t, mode, [x['err'] for x in sa_ + rb_ if x['err']][:1])); continue
             if any(x['unc'] for x in sa_ + rb_): res['asu'] += 1; res['lines'].append('ASU %-40s trial %d mode %d' % (name, t, mode)); continue
