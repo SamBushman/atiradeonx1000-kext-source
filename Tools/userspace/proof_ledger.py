@@ -537,6 +537,11 @@ def main():
                         nunk += 1
 
     # ---- deviations register (filled by fork G): Userspace/DEVIATIONS.tsv  function<TAB>corpus<TAB>test<TAB>status
+    NEROWS = {}
+    _np = os.path.join(PI, 'not_established_rows.tsv')
+    if os.path.exists(_np):
+        for _p in read_tsv(_np):
+            if len(_p) >= 3: NEROWS[(_p[0], _p[1])] = _p[2]
     UNREF = {}   # coordinator Dec 20: unreferenced code proved identical statically only
     _up = os.path.join(PI, 'unreferenced_static.tsv')
     if os.path.exists(_up):
@@ -636,6 +641,8 @@ def main():
             f['notes'].append('DEVIATION-PARTIAL (coordinator Dec 20): ' + PARTIAL[(f['corpus'], f['name'])]); f['evid'].append('Userspace/proof_inputs/deviations_partial.tsv'); st = 'DEVIATION-PARTIAL'
         if (f['corpus'], f['name']) in UNREF and st not in CLOSED:
             f['notes'].append('PROVEN-STATIC-UNREFERENCED (coordinator Dec 20): word-for-word displacement-normalised identical to head3xx7, but no caller reaches it; own line, not strict, not in the headline until run in isolation stock vs rebuilt: ' + UNREF[(f['corpus'], f['name'])]); f['evid'].append('Userspace/proof_inputs/unreferenced_static.tsv'); st = 'PROVEN-STATIC-UNREFERENCED'
+        if (f['corpus'], f['name']) in NEROWS and st == 'NO-EVIDENCE':
+            f['notes'].append('NOT-ESTABLISHED: ' + NEROWS[(f['corpus'], f['name'])]); f['evid'].append('Userspace/proof_inputs/not_established_rows.tsv'); st = 'NOT-ESTABLISHED'
         f['trace'] = trc.get((f['corpus'], f['name']), '-')
         if f['trace'] == 'head' and (st in ('NO-EVIDENCE', 'UNCOVERED') or (st == 'NOT-ESTABLISHED' and f['diffev'] != 'DIFF' and 'NOT-ESTABLISHED' not in t)):
             f['notes'].append('was %s; unicorn trace-differential agrees (%s image): not closed' % (st, f['trace']))

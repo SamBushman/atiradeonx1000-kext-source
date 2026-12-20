@@ -1,0 +1,7 @@
+#corpus	name	reason
+GLEngine	unsym_25f34	G static compare 6d287040: no-match; tail of _glePPUpdateProgram: credit through owner row
+GLEngine	unsym_52e80	G static compare 6d287040: no-match; tail of _glFinishObjectAPPLE_Exec: credit through owner row
+GLEngine	_raw_entry_5da00	G static compare 6d287040: no-match; words 2,11,13 differ: bcl target and PIC constant displacement (addis/lfd to a different literal address); 15 of 18 words identical; constant VALUE not yet compared
+GLEngine	_raw_entry_5dbf0	G static compare 6d287040: no-match; same as 5da00 (PIC constant displacement); constant value not yet compared
+GLEngine	unsym_cc1f8	G static compare 6d287040: no-match; 12 B, not matched anywhere in head3xx7 (no-match)
+GLEngine	_raw_entry_f9f90	G static compare 6d287040: no-match; 52 of 54 words identical (partial match, last 2 words belong to the next stock function; no credit from a partial match)

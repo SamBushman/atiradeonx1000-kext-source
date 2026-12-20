@@ -1183,3 +1183,4 @@ libGLProgrammability	eh_rest_world_r10	DEVIATION-PARTIAL	DEVIATION-TESTED	coordi
 libGLProgrammability	_dyld_func_lookup_call_97b85470	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: glprog baseline not shown to be what the rebuilt callers bind
 libGLProgrammability	save_world	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: glprog baseline not shown to be what the rebuilt callers bind
 libGLProgrammability	eh_rest_world_r10	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: glprog baseline not shown to be what the rebuilt callers bind
+libGLProgrammability	_dyld_func_lookup_call_97b85470	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator Dec 20 ruling: dyld stub vs head3xx7 __dyld_func_lookup compared
