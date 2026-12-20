@@ -4908,8 +4908,8 @@ GLDriver	SelectWord__canonicalize	0xf3470	340	loops+calls	NO-EVIDENCE				NONE	DI
 GLDriver	IRInst__clearSourceSelectsOfUnwrittenComponents	0xf35c4	168	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x106ee0	-	pre-head		-
 GLDriver	WriteMask__fromUsedComponents	0xf366c	76	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x106fa0	-	pre-head		-
 GLDriver	WriteMask__fromUsedLanes	0xf36b8	84	loops+calls	VERIFIED-DIFFERENTIAL	fork H Dec 19 head3xx7 (image 20782dd9);Userspace/proof_inputs/runs/GLEngine_head/cov_coverage.tsv		runs: gld_h7_rz=AGREE-CTL | control pair + 0 DIFF + 6/6 blocks hit	AGREE-CTL-NOCOV	DIFF-LEN	0x107000	-	pre-head	20782dd9	current
-GLDriver	LaneBytes__buildSelectWordOfZeroLanes	0xf370c	88	loops+calls	NO-EVIDENCE				NONE	NO-HEAD	0x0	-	-		-
-GLDriver	laneBytes__clearSetLanes	0xf3764	84	loops+calls	NO-EVIDENCE				NONE	NO-HEAD	0x0	-	-		-
+GLDriver	LaneBytes__buildSelectWordOfZeroLanes	0xf370c	88	loops+calls	VERIFIED-DIFFERENTIAL	fork H Dec 20 head3xx7 (image 20782dd9) F carry spec s2_lanebytes__buildselectwordofzerolanes;Userspace/proof_inputs/runs/GLEngine_head/cov_coverage.tsv		runs: gld_h7_sp2_lane_buildselect=AGREE-CTL | control pair + 0 DIFF + 6/6 blocks hit	AGREE-CTL-NOCOV	NO-HEAD	0x0	-	-	20782dd9	current
+GLDriver	laneBytes__clearSetLanes	0xf3764	84	loops+calls	VERIFIED-DIFFERENTIAL	fork H Dec 20 head3xx7 (image 20782dd9) F carry spec s2_lanebytes__clearsetlanes;Userspace/proof_inputs/runs/GLEngine_head/cov_coverage.tsv		runs: gld_h7_sp2_lane_clearset=AGREE-CTL | control pair + 0 DIFF + 6/6 blocks hit	AGREE-CTL-NOCOV	NO-HEAD	0x0	-	-	20782dd9	current
 GLDriver	SelectWord__splatComponent	0xf37b8	108	calls	NO-EVIDENCE				NONE	DIFF-LEN	0x107130	-	pre-head		-
 GLDriver	SelectWord__isSingleComponentConstant	0xf3824	96	calls	NO-EVIDENCE				NONE	DIFF-LEN	0x107190	-	pre-head		-
 GLDriver	IRInst__destIsSingleComponent	0xf3884	8	leaf	PROVEN-SEMANTIC	Userspace/proof_inputs/smt/GLDriver.tsv		SMT strict EQUIVALENT (+ unicorn oracle 300 trials) | proved on bb5744bd; stream-identical on the current head 20782dd9 (head_stream_diff); rerun pending	NONE	DIFF-LEN	0x1071f0	EQUIVALENT	pre-head		identical
@@ -5288,8 +5288,8 @@ GLDriver	IRInst__query68AndWord4fNotIn6_7	0x10e634	92	calls	NO-EVIDENCE				NONE	
 GLDriver	IRInst__query68AndWord4fIs18	0x10e690	88	calls	NO-EVIDENCE				NONE	DIFF-LEN	0x122900	-	pre-head		-
 GLDriver	IRInst__query68AndWord4fIn16_17	0x10e6e8	92	calls	NO-EVIDENCE				NONE	DIFF-LEN	0x122960	-	pre-head		-
 GLDriver	IRInst__query68AndWord4fNotMasked	0x10e744	116	calls	VERIFIED-DIFFERENTIAL	fork H Dec 20 head3xx7 (image 20782dd9) directed spec s_irinst_query68andword4fnotmasked;Userspace/proof_inputs/runs/GLEngine_head/cov_coverage.tsv		runs: gld_h7_sp_irinst_query68andword4fnotmasked=AGREE-CTL | control pair + 0 DIFF + 7/7 blocks hit	AGREE-CTL-NOCOV	DIFF-LEN	0x1229d0	-	pre-head	20782dd9	current
-GLDriver	LaneInfo__ctor_10e7b8	0x10e7b8	92	loops+calls	NO-EVIDENCE				NONE	NO-HEAD	0x0	-	-		-
-GLDriver	LaneInfo__ctor_10e814	0x10e814	92	loops+calls	NO-EVIDENCE				NONE	NO-HEAD	0x0	-	-		-
+GLDriver	LaneInfo__ctor_10e7b8	0x10e7b8	92	loops+calls	VERIFIED-DIFFERENTIAL	fork H Dec 20 head3xx7 (image 20782dd9) F carry spec s2_laneinfo__ctor_10e7b8;Userspace/proof_inputs/runs/GLEngine_head/cov_coverage.tsv		runs: gld_h7_sp2_laneinfo_10e7b8=AGREE-CTL | control pair + 0 DIFF + 4/4 blocks hit	AGREE-CTL-NOCOV	NO-HEAD	0x0	-	-	20782dd9	current
+GLDriver	LaneInfo__ctor_10e814	0x10e814	92	loops+calls	VERIFIED-DIFFERENTIAL	fork H Dec 20 head3xx7 (image 20782dd9) F carry spec s2_laneinfo__ctor_10e814;Userspace/proof_inputs/runs/GLEngine_head/cov_coverage.tsv		runs: gld_h7_sp2_laneinfo_10e814=AGREE-CTL | control pair + 0 DIFF + 4/4 blocks hit	AGREE-CTL-NOCOV	NO-HEAD	0x0	-	-	20782dd9	current
 GLDriver	Compare__descendingByRemappedKey	0x10e870	84	calls	NO-EVIDENCE				NONE	DIFF-LEN	0x122b50	-	pre-head		-
 GLDriver	Compare__descendingByField140	0x10e8c4	32	leaf	NO-EVIDENCE				NONE	DIFF	0x122bb0	INCONCLUSIVE	pre-head		-
 GLDriver	PackEntry__assignLaneSources	0x10e8e4	120	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x122bd0	-	pre-head		-
