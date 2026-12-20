@@ -1,0 +1,31 @@
+_LFSStreamChunkListAddChunk PROVEN-STATIC pn [1] {'invalid_fault_mismatch': 100}
+_glCombinerParameteriNV_ListExec VERIFIED-DIFFERENTIAL iidddddddddd [1] {'uncertain': 28, 'invalid_both_fault': 67, 'valid_fault': 5}
+_glCopyColorSubTable_ListExec VERIFIED-DIFFERENTIAL iidddddddd [1] {'invalid_both_fault': 59, 'uncertain': 32, 'valid_fault': 9}
+_glCopyColorTable_ListExec VERIFIED-DIFFERENTIAL iidddddddd [1] {'uncertain': 100}
+_glCopyTexImage1D_ListExec VERIFIED-DIFFERENTIAL iidddddddd [1] {'invalid_both_fault': 69, 'valid_fault': 7, 'uncertain': 24}
+_glCopyTexImage2D_ListExec VERIFIED-DIFFERENTIAL iidddddddd [1] {'invalid_fault_mismatch': 72, 'uncertain': 21, 'valid_both_ok': 7, 'valid_both_ok_DT': 7}
+_glCopyTexSubImage1D_ListExec VERIFIED-DIFFERENTIAL iidddddddd [1] {'uncertain': 24, 'invalid_both_fault': 65, 'valid_fault': 11}
+_glDepthRange_ListExec VERIFIED-DIFFERENTIAL iiddddddddddddd [1] {'invalid_both_fault': 59, 'valid_fault': 16, 'uncertain': 25}
+_glEvalCoord2dv_Exec PROVEN-STATIC iidddddddddddd [1] {'invalid_both_fault': 65, 'valid_fault': 12, 'uncertain': 23}
+_glEvalMesh2_ListExec VERIFIED-DIFFERENTIAL iidddddddd [1] {'invalid_both_fault': 58, 'uncertain': 28, 'valid_fault': 14}
+_glLightfv_ListExec VERIFIED-DIFFERENTIAL iidddddddddd [1] {'invalid_fault_mismatch': 68, 'uncertain': 26, 'valid_both_ok': 6, 'valid_both_ok_DT': 6}
+_glLighti_ListExec VERIFIED-DIFFERENTIAL iidddddddddddd [1] {'valid_fault': 6, 'invalid_both_fault': 67, 'uncertain': 27}
+_glLightiv_ListExec VERIFIED-DIFFERENTIAL iidddddddddddd [1] {'invalid_fault_mismatch': 60, 'valid_both_ok': 9, 'valid_both_ok_DT': 9, 'uncertain': 31}
+_glMapGrid1_ListExec VERIFIED-DIFFERENTIAL iidddddddddddd [1] {'invalid_both_fault': 77, 'uncertain': 16, 'valid_fault': 7}
+_glMapGrid2_ListExec VERIFIED-DIFFERENTIAL iiddddddddddddd [1] {'invalid_both_fault': 65, 'uncertain': 29, 'valid_fault': 6}
+_glMateriali_ListExec VERIFIED-DIFFERENTIAL iidddddddd [1] {'uncertain': 29, 'invalid_both_fault': 62, 'valid_fault': 9}
+_glMaterialiv_ListExec VERIFIED-DIFFERENTIAL iidddddddd [1] {'valid_fault': 11, 'invalid_both_fault': 60, 'uncertain': 29}
+_glNormal3iv_Exec VERIFIED-DIFFERENTIAL iiddddddddddd [1] {'invalid_both_fault': 71, 'valid_fault': 11, 'uncertain': 18}
+_glScissor_ListExec VERIFIED-DIFFERENTIAL iidddddddd [1] {'invalid_both_fault': 66, 'valid_fault': 14, 'uncertain': 20}
+_gleClipPoints VERIFIED-DIFFERENTIAL innp [1] {'uncertain': 100}
+_gleCreateColorTableLevel VERIFIED-DIFFERENTIAL iininiin [2] {'uncertain': 100}
+_gleFloatFilter3 VERIFIED-DIFFERENTIAL nnnnnnii [1] {'invalid_both_fault': 47, 'invalid_fault_mismatch': 37, 'uncertain': 16}
+_gleMap1Vertex3fLoad VERIFIED-DIFFERENTIAL iiiiiiiddddddddddddd [6] {'uncertain': 100}
+_gleMultiVtxTextureCoordGenNormalST VERIFIED-DIFFERENTIAL innn [1] {'invalid_fault_mismatch': 43, 'invalid_both_fault': 41, 'uncertain': 16}
+_gleMultiVtxTextureCoordGenNormalSTR VERIFIED-DIFFERENTIAL nnnn [1] {'uncertain': 13, 'invalid_both_fault': 35, 'invalid_fault_mismatch': 52}
+_glePipelineProgramTargetExtactor PROVEN-SEMANTIC in [1] {'uncertain': 100}
+_glePreEvaluateWithDeriv VERIFIED-DIFFERENTIAL iiiiiddddddddddddd [3, 4] {'invalid_both_fault': 72, 'uncertain': 27, 'valid_fault': 1}
+_gleSetFunctionIDToList VERIFIED-DIFFERENTIAL nnp [1] {'invalid_both_fault': 77, 'uncertain': 23}
+_gleTransformModelviewBlend VERIFIED-DIFFERENTIAL inn [1] {'uncertain': 37, 'invalid_both_fault': 32, 'invalid_fault_mismatch': 31}
+_gleVtxTextureCoordGenNormalST VERIFIED-DIFFERENTIAL inn [1] {'uncertain': 42, 'invalid_fault_mismatch': 33, 'invalid_both_fault': 25}
+_gleVtxTextureCoordGenNormalSTR VERIFIED-DIFFERENTIAL nnn [1] {'uncertain': 100}
