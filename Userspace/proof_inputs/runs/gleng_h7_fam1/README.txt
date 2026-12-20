@@ -1,0 +1,1 @@
+Filtered package (fork H Dec 20): ledger and head.out.txt contain only the 49 rows that passed every gate (gle_eval.py); head.out.full.txt is the complete native output of all 116 rows; rows that failed a gate (67; 2 had real DT: _glRotatef_CompExec, _glUniformMatrix4fvARB_CompExec) are not credited by this run.
