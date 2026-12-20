@@ -321,7 +321,7 @@ func Program__ensureVRegType13
 func Program__registerFileOfIlType
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_PROG
-  arg 1 ptr FM_IRI
+  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
 func Program__freeWorkArrays
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_PROG
@@ -768,3 +768,15 @@ func Program__valueNumberInst
   arg 2 ptr FM_IRI
   arg 3 ptr FM_IRIL
   arg 4 ptr FM_BLOCK
+func Program__interpSlotOfIlType
+  gcall @IS Compiler__initStaticLocals 0
+  arg 0 ptr FM_PROG
+  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+func Program__laneKindOfIlType
+  gcall @IS Compiler__initStaticLocals 0
+  arg 0 ptr FM_PROG
+  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+func Program__laneKindOfInterpSlot
+  gcall @IS Compiler__initStaticLocals 0
+  arg 0 ptr FM_PROG
+  arg 1 pick 0 1 2 3 4 0x31 0xffffffff

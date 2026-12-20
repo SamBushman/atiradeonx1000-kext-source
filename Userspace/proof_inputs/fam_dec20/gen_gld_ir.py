@@ -338,6 +338,7 @@ for c in rows:
             elif ptr_names.match(p): out.append('  arg %d ptr FM_IRI'%i)
             elif p in('compiler','compilerCtx','ctx','compilerContext'): out.append('  arg %d ptr FM_COMP'%i)
             elif p=='program': out.append('  arg %d ptr FM_PROG'%i)
+            elif p in('ilType','ilRegisterType','interpSlot'): out.append('  arg %d pick 0 1 2 3 4 0x31 0xffffffff'%i)   # table index: keep in the enum range (out-of-range reads layout-dependent memory; G j169)
             elif p in('block','blockPtr'): out.append('  arg %d ptr FM_BLOCK'%i)
             elif re.search(r'(Reg|reg|vreg|operandRef|ref)$',p) and '*' in ptype: out.append('  arg %d ptr FM_VREG'%i)
             elif '*' in ptype or PCAND.search(p) or (c[1] in GD and famlib.deref(GD[c[1]][2],p)): out.append('  arg %d ptr FM_IRI'%i)
@@ -362,5 +363,8 @@ for _x in out:
         if _n>2: _x=_x+'L'
     _o.append(_x)
 out=[out[0],T]+_o[2:]
+if C=='Program':   # verified rows that j169 still runs: pin their enum args (G, j169)
+    for _n in ('interpSlotOfIlType','laneKindOfIlType','laneKindOfInterpSlot'):
+        if 'func Program__%s\n'%_n not in '\n'.join(out)+'\n': out.append('func Program__%s\n  gcall @IS Compiler__initStaticLocals 0\n  arg 0 ptr FM_PROG\n  arg 1 pick 0 1 2 3 4 0x31 0xffffffff'%_n)
 open('fam_gld_%s.spec'%C,'w').write('\n'.join(out)+'\n'); open('fam_gld_%s.rows.tsv'%C,'w').write('#name\tstock_addr\tsize\tnparams\tparams\tstate\n'+'\n'.join(tsv)+'\n')
 print(C,len(rows),'rows',sum(1 for c in rows if c[1] in decl),'decl')
