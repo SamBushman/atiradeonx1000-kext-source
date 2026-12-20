@@ -1,3 +1,4 @@
+# out directives (Dec 20): the interposer stub of _IOConnectMapMemory otherwise writes a small int into ctx+0x40 (H j95 fault). ctx = ARENA_BASE+0x1000, then VA_HDR 0x50002000, VA_PKT 0x50002040 (0x4000), VA_MAP 0x50006040 (build order of ptr 0x30/0x34/0x40). out ARG3 -> *(ctx+0x40) = VA_MAP, ARG4 -> *(ctx+0x44) = 0x4000.
 # ava_render_scale_pass (stock VA 0xae80, 2380 B): void (ctx, fp args). Same VA command-buffer ctx; shorts at +0x10c..+0x112 (src top/left/bottom/right), +0x124..+0x12a (clip), surface +0x578/+0x57c; unhit-block targets b2a0,b2ac,b5ac,b640..b7c8 are the clip/scale float compare arms (f1 = fpPassThrough picks).
 type VA_HDR 0x40
 type VA_PKT 0x4000
@@ -64,3 +65,5 @@ func ava_render_scale_pass
   arg 0 ptr VA_CTX
 func ava_render_scale_pass
   arg 0 ptr VA_CTXR
+  out IOConnectMapMemory 3 0x50006040
+  out IOConnectMapMemory 4 0x4000

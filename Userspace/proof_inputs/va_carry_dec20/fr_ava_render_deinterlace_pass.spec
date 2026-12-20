@@ -1,3 +1,4 @@
+# out directives (Dec 20): the interposer stub of _IOConnectMapMemory otherwise writes a small int into ctx+0x40 (H j95 fault). ctx = ARENA_BASE+0x1000, then VA_HDR 0x50002000, VA_PKT 0x50002040 (0x4000), VA_MAP 0x50006040 (build order of ptr 0x30/0x34/0x40). out ARG3 -> *(ctx+0x40) = VA_MAP, ARG4 -> *(ctx+0x44) = 0x4000.
 # ava_render_deinterlace_pass: VA command-buffer model (fork F Dec 20). ctx+0x30 header word, +0x34 packet cursor, +0x38 limit = cursor+0x2000 (padd), +0x40 map base, picks for width/height/pitch.
 type VA_HDR 0x40
 type VA_PKT 0x4000
@@ -70,3 +71,5 @@ func ava_render_deinterlace_pass
   arg 1 ptr VA_FRAME
   arg 2 pick 0 1
   arg 3 pick 0 1 2
+  out IOConnectMapMemory 3 0x50006040
+  out IOConnectMapMemory 4 0x4000
