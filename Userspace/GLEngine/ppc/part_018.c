@@ -992,7 +992,7 @@ void _glMap1d_Comp(int glContext,undefined4 target,undefined4 u1ShadowHi,undefin
           if (listRecord == 0) {
             return;
           }
-          ((void (*)())_gleMap1ColordLoad)(glContext,r4AfterCall2,recordSize,u1ShadowLo,u2ShadowHi,stride,order,points,
+          ((double (*)())_gleMap1ColordLoad)(glContext,r4AfterCall2,recordSize,u1ShadowLo,u2ShadowHi,stride,order,points,
                              listRecord,u1,u2);
           return;
         }
@@ -1142,7 +1142,7 @@ void _glMap1d_Exec(int glContext,int target,undefined4 u1ShadowHi,undefined4 u1S
       switch(map1Index) {
       case 0:
         if (3 < stride) {
-          ((void (*)())_gleMap1ColordLoad)(glContext,map1Index,u1ShadowHi,u1ShadowLo,u2ShadowHi,stride,order,points,
+          ((double (*)())_gleMap1ColordLoad)(glContext,map1Index,u1ShadowHi,u1ShadowLo,u2ShadowHi,stride,order,points,
                              mapData + 0x1c0,u1,u2);
           return;
         }
@@ -1717,7 +1717,7 @@ errorInvalidValueBadSize:
     if (listRecord == (undefined4 *)0x0) {
       return;
     }
-    ((void (*)())_gleMap1VertexAttrib4dLoad)(glContext,r4AfterAddListItemSize4,recordSize,u1ShadowHi,u1ShadowLo,stride,order,points,listRecord + 1,
+    ((double (*)())_gleMap1VertexAttrib4dLoad)(glContext,r4AfterAddListItemSize4,recordSize,u1ShadowHi,u1ShadowLo,stride,order,points,listRecord + 1,
                u1,u2);
   }
   *listRecord = index;
@@ -1769,7 +1769,7 @@ void _glMapVertexAttrib1dARB_Exec(int glContext,uint index,uint size,undefined4 
         }
       }
       else if ((size == 4) && (3 < stride)) {
-        ((void (*)())_gleMap1VertexAttrib4dLoad)(glContext,r4AfterGetMapData,forwardedSize,u1ShadowHi,u1ShadowLo,stride,order,points,
+        ((double (*)())_gleMap1VertexAttrib4dLoad)(glContext,r4AfterGetMapData,forwardedSize,u1ShadowHi,u1ShadowLo,stride,order,points,
                    mapData + index * 0xb0 + 0x2ca8,u1,u2);
 recordAttribMapSize:
         ((unsigned char *)0x9da8)[index + mapData]= SUB41(size,0);
