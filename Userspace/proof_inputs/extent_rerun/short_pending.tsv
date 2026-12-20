@@ -19,3 +19,4 @@ GLDriver	0x126f1c
 GLDriver	0x126fa8
 GLDriver	0x1270c0
 GLDriver	0x193c00
+GLDriver	0x3f1c0	H Dec 20 extent audit: fpilTranslateSource credited 33/33 blocks but true extent (gap 800 B) has 34 blocks (proof_extent_audit.py)

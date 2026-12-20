@@ -262,7 +262,6 @@ GLDriver	ffvpInitContextState	VERIFIED-DIFFERENTIAL	tier2-stream-identical	2f9b2
 GLDriver	ffvpPrepareNormalizedNormal	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	ffvpSetOutputRoute	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	fpilClassifyDestination	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
-GLDriver	fpilTranslateSource	VERIFIED-DIFFERENTIAL	tier2-stream-identical	1d4ef550:0	0
 GLDriver	fpilTranslateSourceWithSwizzle	VERIFIED-DIFFERENTIAL	tier2-stream-identical	1d4ef550:0,bb5744bd:0	0
 GLDriver	fragmentTranslateFfw	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	freeAndNullField	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
