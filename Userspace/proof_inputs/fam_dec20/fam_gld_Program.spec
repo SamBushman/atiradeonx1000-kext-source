@@ -210,6 +210,33 @@ type FM_IRI 0x600
   ptr 0x158 FM_BLOCK
   set 0x14c 0x77
 
+type FM_VREG0 0x300
+  ptr 0x2c FM_VEC
+  ptr 0xb0 FM_LEAF0
+  pick 0x98 0 3 5
+  pick 0x178 0 0xffffffff
+type FM_IRIL 0x600
+  ptr 0x0 FM_VT
+  pick 0x14 0 2 0x200
+  pick 0x84 0
+  ptr 0x88 FM_OPINFO
+  ptr 0x8c FM_VREG0
+  ptr 0x90 FM_LEAF0 70
+  pick 0x94 0 0x3039
+  pick 0x98 0 3 5
+  pick 0x9c 0 0x01000000 0x01010101 0x00010000
+  ptr 0xa4 FM_VREG0
+  ptr 0xa8 FM_LEAF0 70
+  ptr 0xbc FM_VREG0
+  ptr 0xc0 FM_LEAF0 70
+  ptr 0xd4 FM_VREG0
+  pick 0xa0 0 2 1 3
+  pick 0xb8 0 2 1 3
+  pick 0xd0 0 2 1 3
+  pick 0x10 0 0x01010101 0x00010101
+  ptr 0x158 FM_BLOCK
+  set 0x14c 0x77
+
 func Program__forwardMulOperandToUsers
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_PROG
@@ -369,7 +396,7 @@ func Program__applySourceTokenToOperand
   arg 1 ptr FM_IRI
   arg 2 ptr FM_IRI
   arg 3 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 4 ptr FM_IRI
+  arg 4 ptr FM_IRIL
 func Program__emitClampPair
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_PROG
@@ -407,8 +434,8 @@ func Program__createIfBlock
   arg 1 ptr FM_IRI
   arg 2 ptr FM_IRI
   arg 3 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 4 ptr FM_IRI
-  arg 5 ptr FM_IRI
+  arg 4 ptr FM_IRIL
+  arg 5 ptr FM_IRIL
   arg 6 pick 0 1 2 3 4 0x31 0xffffffff
 func Program__createConstantVReg
   gcall @IS Compiler__initStaticLocals 0
@@ -427,9 +454,9 @@ func Program__translateILInstruction
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
   arg 2 ptr FM_IRI
   arg 3 ptr FM_IRI
-  arg 4 ptr FM_IRI
-  arg 5 ptr FM_IRI
-  arg 6 ptr FM_IRI
+  arg 4 ptr FM_IRIL
+  arg 5 ptr FM_IRIL
+  arg 6 ptr FM_IRIL
 func Program__translateILStream
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_PROG
@@ -508,10 +535,10 @@ func Program__sequentializeParallelCopies
   arg 1 ptr FM_BLOCK
   arg 2 ptr FM_IRI
   arg 3 ptr FM_IRI
-  arg 4 ptr FM_IRI
-  arg 5 ptr FM_IRI
-  arg 6 ptr FM_IRI
-  arg 7 ptr FM_IRI
+  arg 4 ptr FM_IRIL
+  arg 5 ptr FM_IRIL
+  arg 6 ptr FM_IRIL
+  arg 7 ptr FM_IRIL
 func Program__eliminatePhiCopies
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_PROG
@@ -579,8 +606,8 @@ func Program__foldConstantIfRegion
   arg 0 ptr FM_PROG
   arg 1 ptr FM_IRI
   arg 2 ptr FM_IRI
-  arg 3 ptr FM_IRI
-  arg 4 ptr FM_IRI
+  arg 3 ptr FM_IRIL
+  arg 4 ptr FM_IRIL
 func Program__getOrCreateLandingBlock
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_PROG
@@ -600,7 +627,7 @@ func Program__unrollLoop
   arg 2 ptr FM_BLOCK
   arg 3 ptr FM_IRI
   arg 4 ptr FM_IRI
-  arg 5 ptr FM_IRI
+  arg 5 ptr FM_IRIL
 func Program__isRegionTrivial
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_PROG
@@ -679,5 +706,5 @@ func Program__valueNumberInst
   arg 0 ptr FM_PROG
   arg 1 ptr FM_IRI
   arg 2 ptr FM_IRI
-  arg 3 ptr FM_IRI
+  arg 3 ptr FM_IRIL
   arg 4 ptr FM_BLOCK

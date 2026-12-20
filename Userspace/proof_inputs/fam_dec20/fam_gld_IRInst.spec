@@ -210,6 +210,33 @@ type FM_IRI 0x600
   ptr 0x158 FM_BLOCK
   set 0x14c 0x77
 
+type FM_VREG0 0x300
+  ptr 0x2c FM_VEC
+  ptr 0xb0 FM_LEAF0
+  pick 0x98 0 3 5
+  pick 0x178 0 0xffffffff
+type FM_IRIL 0x600
+  ptr 0x0 FM_VT
+  pick 0x14 0 2 0x200
+  pick 0x84 0
+  ptr 0x88 FM_OPINFO
+  ptr 0x8c FM_VREG0
+  ptr 0x90 FM_LEAF0 70
+  pick 0x94 0 0x3039
+  pick 0x98 0 3 5
+  pick 0x9c 0 0x01000000 0x01010101 0x00010000
+  ptr 0xa4 FM_VREG0
+  ptr 0xa8 FM_LEAF0 70
+  ptr 0xbc FM_VREG0
+  ptr 0xc0 FM_LEAF0 70
+  ptr 0xd4 FM_VREG0
+  pick 0xa0 0 2 1 3
+  pick 0xb8 0 2 1 3
+  pick 0xd0 0 2 1 3
+  pick 0x10 0 0x01010101 0x00010101
+  ptr 0x158 FM_BLOCK
+  set 0x14c 0x77
+
 func IRInst__hasSourceWithKey
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
@@ -292,7 +319,7 @@ func IRInst__computeSourceReadMask
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
   arg 1 ptr FM_IRI
-  arg 2 ptr FM_IRI
+  arg 2 ptr FM_IRIL
   arg 3 pick 0 1 2 3 4 0x31 0xffffffff
   arg 4 ptr FM_PROG
 func IRInst__sourceReadMaskAvoidsDestKind1
@@ -310,7 +337,7 @@ func IRInst__mergeDestMasksIntoFirst
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
   arg 1 ptr FM_IRI
-  arg 2 ptr FM_IRI
+  arg 2 ptr FM_IRIL
 func IRInst__sourceLanesAllWritten_f485c
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
@@ -327,7 +354,7 @@ func IRInst__canFoldConstantSource
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
   arg 1 ptr FM_IRI
-  arg 2 ptr FM_IRI
+  arg 2 ptr FM_IRIL
   arg 3 ptr FM_PROG
 func IRInst__sourceMatchesConstant
   gcall @IS Compiler__initStaticLocals 0
@@ -340,7 +367,7 @@ func IRInst__getUniformSourceConstant
   arg 0 ptr FM_IRI
   arg 1 ptr FM_IRI
   arg 2 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 3 ptr FM_IRI
+  arg 3 ptr FM_IRIL
 func IRInst__operandIsNonNegativeFloatConst
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
@@ -357,19 +384,19 @@ func IRInst__setConstantOperand
   arg 7 pick 0 1 2 3 4 0x31 0xffffffff
   arg 8 pick 0 1 2 3 4 0x31 0xffffffff
   arg 9 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 10 ptr FM_IRI
+  arg 10 ptr FM_IRIL
   arg 11 pick 0 1 2 3 4 0x31 0xffffffff
   arg 12 pick 0 1 2 3 4 0x31 0xffffffff
   arg 13 pick 0 1 2 3 4 0x31 0xffffffff
   arg 14 pick 0 1 2 3 4 0x31 0xffffffff
   arg 15 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 16 ptr FM_IRI
+  arg 16 ptr FM_IRIL
   arg 17 pick 0 1 2 3 4 0x31 0xffffffff
   arg 18 pick 0 1 2 3 4 0x31 0xffffffff
   arg 19 pick 0 1 2 3 4 0x31 0xffffffff
   arg 20 pick 0 1 2 3 4 0x31 0xffffffff
   arg 21 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 22 ptr FM_IRI
+  arg 22 ptr FM_IRIL
 func IRInst__makeLiteralVec4Int
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
@@ -410,7 +437,7 @@ func IRInst__applyDescriptorSelects
   arg 2 pick 0 1 2 3 4 0x31 0xffffffff
   arg 3 ptr FM_IRI
   arg 4 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 5 ptr FM_IRI
+  arg 5 ptr FM_IRIL
   arg 6 pick 0 1 2 3 4 0x31 0xffffffff
 func IRInst__applyDescriptorSwizzle
   gcall @IS Compiler__initStaticLocals 0
@@ -501,7 +528,7 @@ func IRInst__setOperandSourceRaw
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
   arg 1 ptr FM_IRI
-  arg 2 ptr FM_IRI
+  arg 2 ptr FM_IRIL
   arg 3 ptr FM_COMP
 func IRInst__isProjectionOfOpcode2a
   gcall @IS Compiler__initStaticLocals 0
@@ -544,8 +571,8 @@ func IRInst__copyOperandFrom
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
   arg 1 ptr FM_IRI
-  arg 2 ptr FM_IRI
-  arg 3 ptr FM_IRI
+  arg 2 ptr FM_IRIL
+  arg 3 ptr FM_IRIL
 func IRInst__addToUseLists
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
@@ -574,7 +601,7 @@ func IRInst__getOrCreateOperandRecord
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
   arg 1 ptr FM_IRI
-  arg 2 ptr FM_IRI
+  arg 2 ptr FM_IRIL
   arg 3 ptr FM_COMP
 func IRInst__validate
   gcall @IS Compiler__initStaticLocals 0
@@ -715,7 +742,7 @@ func IRInst__foldConstantSourcesIntoClone
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
   arg 1 ptr FM_IRI
-  arg 2 ptr FM_IRI
+  arg 2 ptr FM_IRIL
 func IRInst__foldCompareResultIntoCopy
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI

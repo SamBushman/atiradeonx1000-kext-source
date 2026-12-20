@@ -257,5 +257,18 @@ for c in rows:
             elif re.search(r'(Reg|reg|vreg|operandRef|ref)$',p) and '*' in ptype: out.append('  arg %d ptr FM_VREG'%i)
             elif '*' in ptype or PCAND.search(p) or (c[1] in GD and famlib.deref(GD[c[1]][2],p)): out.append('  arg %d ptr FM_IRI'%i)
             else: out.append('  arg %d pick 0 1 2 3 4 0x31 0xffffffff'%i)
+
+# light IRInst copy for 3rd+ IRInst args (pool): leaves terminal, no recursion
+_m=re.search(r'type FM_IRI 0x600\n(?:  .*\n)+',T+'\n')
+_l=_m.group(0).replace('type FM_IRI 0x600','type FM_IRIL 0x600').replace('FM_VREG','FM_VREG0').replace('FM_LEAF','FM_LEAF0')
+T=T+'\ntype FM_VREG0 0x300\n  ptr 0x2c FM_VEC\n  ptr 0xb0 FM_LEAF0\n  pick 0x98 0 3 5\n  pick 0x178 0 0xffffffff\n'+_l
+_o=[];_n=0
+for _x in out:
+    if _x.startswith('func '): _n=0
+    if _x.endswith('ptr FM_IRI'):
+        _n+=1
+        if _n>2: _x=_x+'L'
+    _o.append(_x)
+out=[out[0],T]+_o[2:]
 open('fam_gld_%s.spec'%C,'w').write('\n'.join(out)+'\n'); open('fam_gld_%s.rows.tsv'%C,'w').write('#name\tstock_addr\tsize\tnparams\tparams\tstate\n'+'\n'.join(tsv)+'\n')
 print(C,len(rows),'rows',sum(1 for c in rows if c[1] in decl),'decl')
