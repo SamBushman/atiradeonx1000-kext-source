@@ -1295,7 +1295,7 @@ int _PPCRuntimeCompilerWriteEpilogAV(compiler)
   *(undefined4 **)(compiler + 0xe30) = cursorAfterMove;
   chunkIndex = _glpRTCAddAChunk_97bd7cbc(&_glpEpilogAVRTC,cursorAfterMove);
   *(int *)(compiler + 0xe30) = *(int *)(compiler + 0xe30) + chunkIndex * 4;
-  return;
+  return chunkIndex * 4;   /* stock r3 at exit = chunkIndex*4 (#389) */
 }
 
 /* _PPCRuntimeCompilerStride @ 0x97bdc0b4 (548 bytes) */

@@ -362,7 +362,7 @@ int _PPEmulatorVariableSwizzleFromMask(emulator, unusedArg2, unusedArg3, unusedA
     *(undefined1 *)(emulator + 0xb) = 3;
     *(undefined1 *)(emulator + 10) = 2;
     *(undefined1 *)(emulator + 9) = 1;
-    return;
+    return emulator;   /* stock r3 untouched on this path (#389) */
   }
   componentsLeft = 4;
   swizzleByte = (undefined1 *)(emulator + 8);
@@ -378,7 +378,7 @@ int _PPEmulatorVariableSwizzleFromMask(emulator, unusedArg2, unusedArg3, unusedA
     swizzleByte = swizzleByte + 1;
     componentsLeft = componentsLeft + -1;
   } while (componentsLeft != 0);
-  return;
+  return (int)swizzleByte;   /* stock r3 = emulator+0xc (cursor ends 4 past emulator+8) (#389) */
 }
 
 /* _PPEmulatorVariableMaskFromSwizzle @ 0x97be5f14 (68 bytes) */
