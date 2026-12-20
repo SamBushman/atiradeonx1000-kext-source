@@ -1,0 +1,4 @@
+ROTDIFF	gleng_ov_trueext_dec20	_glColor3d_CompExec
+ROTDIFF	gleng_ov_trueext_dec20	_glIndexiv_CompExec
+ROTDIFF	gleng_ov_trueext_dec20	_glIndexsv_CompExec
+ROTDIFF	gleng_ov_trueext_dec20	_glNormal3d_CompExec

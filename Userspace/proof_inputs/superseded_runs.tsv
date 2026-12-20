@@ -28,3 +28,33 @@ GLDriver	gld_transformClipPlanes	gld_dir300_rz	Dec 20: run on head3xx6 (image bb
 GLDriver	R300VMachineAssembler__copyControlFlowToOutput	solo_gldptr_rz	Dec 20: run on head3xx6 (image bb5744bd/1d30c6ac); function changed in head3xx7; superseded by gld_h7_sp_* head3xx7 run
 GLDriver	R300VMachineAssembler__vslot14_assembleInstruction	solo_gldptr_ctx	Dec 20: run on head3xx6 (image bb5744bd/1d30c6ac); function changed in head3xx7; superseded by gld_h7_sp_* head3xx7 run
 GLDriver	R520MachineAssembler__vslot79_setTexCompareFlags	solo_gldptr_rz	Dec 20: run on head3xx6 (image bb5744bd/1d30c6ac); function changed in head3xx7; superseded by gld_h7_sp_* head3xx7 run
+GLEngine	_glColor3d_CompExec	gleng_plain27a	OVERLAP: true-extent credit in gleng_ov_trueext_dec20
+GLEngine	_glColor3d_CompExec	gleng_ctx30	OVERLAP: true-extent credit in gleng_ov_trueext_dec20
+GLEngine	_glColor3d_CompExec	gleng_plain27_all	OVERLAP: true-extent credit in gleng_ov_trueext_dec20
+GLEngine	_glColor3d_CompExec	gleng_plain60	OVERLAP: true-extent credit in gleng_ov_trueext_dec20
+GLEngine	_glColor3d_CompExec	gleng_ctx30_60	OVERLAP: true-extent credit in gleng_ov_trueext_dec20
+GLEngine	_glColor3d_CompExec	g11_all_plain27	OVERLAP: true-extent credit in gleng_ov_trueext_dec20
+GLEngine	_glColor3d_CompExec	g11_all_ctx30	OVERLAP: true-extent credit in gleng_ov_trueext_dec20
+GLEngine	_glColor3d_CompExec	gleng_p1a_b12	OVERLAP: true-extent credit in gleng_ov_trueext_dec20
+GLEngine	_glColor3d_CompExec	gleng_p1c_b12	OVERLAP: true-extent credit in gleng_ov_trueext_dec20
+GLEngine	_glColor3d_CompExec	gleng_p2_12_b12	OVERLAP: true-extent credit in gleng_ov_trueext_dec20
+GLEngine	_glColor3d_CompExec	gleng_p2_16_b12	OVERLAP: true-extent credit in gleng_ov_trueext_dec20
+GLEngine	_glIndexiv_CompExec	gleng_plain27a	OVERLAP: true-extent credit in gleng_ov_trueext_dec20
+GLEngine	_glIndexiv_CompExec	gleng_plain27_all	OVERLAP: true-extent credit in gleng_ov_trueext_dec20
+GLEngine	_glIndexiv_CompExec	gleng_plain60	OVERLAP: true-extent credit in gleng_ov_trueext_dec20
+GLEngine	_glIndexiv_CompExec	g11_all_plain27	OVERLAP: true-extent credit in gleng_ov_trueext_dec20
+GLEngine	_glIndexiv_CompExec	gleng_p2_12_b12	OVERLAP: true-extent credit in gleng_ov_trueext_dec20
+GLEngine	_glIndexiv_CompExec	gleng_p2_16_b12	OVERLAP: true-extent credit in gleng_ov_trueext_dec20
+GLEngine	_glIndexsv_CompExec	gleng_plain27a	OVERLAP: true-extent credit in gleng_ov_trueext_dec20
+GLEngine	_glIndexsv_CompExec	gleng_plain27_all	OVERLAP: true-extent credit in gleng_ov_trueext_dec20
+GLEngine	_glIndexsv_CompExec	gleng_plain60	OVERLAP: true-extent credit in gleng_ov_trueext_dec20
+GLEngine	_glIndexsv_CompExec	g11_all_plain27	OVERLAP: true-extent credit in gleng_ov_trueext_dec20
+GLEngine	_glIndexsv_CompExec	gleng_p2_12_b12	OVERLAP: true-extent credit in gleng_ov_trueext_dec20
+GLEngine	_glIndexsv_CompExec	gleng_p2_16_b12	OVERLAP: true-extent credit in gleng_ov_trueext_dec20
+GLEngine	_glNormal3d_CompExec	gleng_plain27a	OVERLAP: true-extent credit in gleng_ov_trueext_dec20
+GLEngine	_glNormal3d_CompExec	gleng_plain27_all	OVERLAP: true-extent credit in gleng_ov_trueext_dec20
+GLEngine	_glNormal3d_CompExec	gleng_plain60	OVERLAP: true-extent credit in gleng_ov_trueext_dec20
+GLEngine	_glNormal3d_CompExec	g11_all_plain27	OVERLAP: true-extent credit in gleng_ov_trueext_dec20
+GLEngine	_glNormal3d_CompExec	gleng_p1a_b12	OVERLAP: true-extent credit in gleng_ov_trueext_dec20
+GLEngine	_glNormal3d_CompExec	gleng_p2_12_b12	OVERLAP: true-extent credit in gleng_ov_trueext_dec20
+GLEngine	_glNormal3d_CompExec	gleng_p2_16_b12	OVERLAP: true-extent credit in gleng_ov_trueext_dec20
