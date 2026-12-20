@@ -1,0 +1,9 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+713	IRInst__lastSourceKeyEquals	3	3	-	-
+849	IRInst__isFoldableByOpcodeFlags	10	10	-	-
+889	IRInst__countWrittenComponents	6	6	-	-
+895	IRInst__sourceReadMaskAvoidsDestKind1	10	10	-	-
+993	IRInst__resetFields	14	14	-	-
+1194	IRInst__destMaskHasGap	12	12	-	-
+1607	IRInst__chainLastOfPredecessor	2	2	-	-
+1608	IRInst__chainEndNext	2	2	-	-

@@ -1,0 +1,10 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b090
+713	IRInst__lastSourceKeyEquals	e2f8c	f52c0	76	pnp	i
+849	IRInst__isFoldableByOpcodeFlags	ecb90	ffb9c	140	pi	i
+889	IRInst__countWrittenComponents	f3a30	106c80	96	i	i
+895	IRInst__sourceReadMaskAvoidsDestKind1	f45f8	107890	160	iiii	i
+993	IRInst__resetFields	104bf8	118450	324	pi	v
+1194	IRInst__destMaskHasGap	10ecb8	122940	148	i	i
+1607	IRInst__chainLastOfPredecessor	1307cc	144ef0	44	i	i
+1608	IRInst__chainEndNext	1308e0	145000	36	i	i
+

@@ -1,0 +1,21 @@
+UNINF IRInst__setConstantOperand               f6d14 (iiiiiiiiiiiiiiiiiiiiii->i) every one of 100 trials ended in a signal in both images
+UNINF IRInst__makeLiteralVec4Int               f771c (iiiiiii->v) every one of 100 trials ended in a signal in both images
+UNINF IRInst__setIntConstantOperand4           f7870 (iiiiiii->v) every one of 100 trials ended in a signal in both images
+UNINF IRInst__makeLiteralVec4Float             f79c4 (iiidddd->v) every one of 100 trials ended in a signal in both images
+UNINF IRInst__setExtraFixed3_4_1048d4          1048d4 (id->i) every one of 100 trials ended in a signal in both images
+UNINF IRInst__setExtraFixed3_4_10490c          10490c (id->i) every one of 100 trials ended in a signal in both images
+UNINF IRInst__setExtraFixed3_4_104944          104944 (id->i) every one of 100 trials ended in a signal in both images
+UNINF IRInst__setOperandSourceRaw              105334 (pnip->i) every one of 100 trials ended in a signal in both images
+UNINF IRInst__copyOperandFrom                  105e54 (nnii->v) every one of 100 trials ended in a signal in both images
+UNINF IRInst__reinitAsUnary                    107da8 (pii->i) every one of 100 trials ended in a signal in both images
+UNINF IRInst__reinitAsBinary                   108174 (pii->i) every one of 100 trials ended in a signal in both images
+UNINF IRInst__reinitAsTrinary                  108304 (pii->i) every one of 100 trials ended in a signal in both images
+UNINF IRInst__reinitAsMov                      108448 (pii->i) every one of 100 trials ended in a signal in both images
+UNINF IRInst__newOpcode8c                      10ad68 (ip->i) every one of 100 trials ended in a signal in both images
+UNINF IRInst__createCompareConstInst           10b32c (iiiiid->i) every one of 100 trials ended in a signal in both images
+UNINF IRInst__setLiteralOperandAndSource       10bd50 (iiiid->v) every one of 100 trials ended in a signal in both images
+UNINF IRInst__createWithConstantOperands       10bed0 (iiiiid->i) every one of 100 trials ended in a signal in both images
+UNINF IRInst__reduceTernaryToBinary            10c010 (pnp->v) every one of 100 trials ended in a signal in both images
+lazystock2: 15500 second stock runs skipped (trials where stock and rebuilt agreed)
+fnfuzz: 154 functions, 15500 trials (each: stock twice + rebuilt); 0 differ, 18 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
