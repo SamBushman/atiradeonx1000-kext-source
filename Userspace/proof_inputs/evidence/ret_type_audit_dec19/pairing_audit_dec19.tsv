@@ -1,0 +1,11 @@
+# rot/same-control pairing audit (fork H, Dec 19 21:2x) with pairchk.py (rot ledger row id/name/stock addr/size/sig/ret must equal the head ledger row; fnfuzz seeds trial args from row id, fnfuzz_F.c:791). Negative test: rotp66 vs rr ledgers 111/111 UNPAIRED.
+run_group	rot_source	rot_ledgers_checked	unpaired	credits_withdrawn
+GLEngine p1a/p1b/p1c/p2_01..19/rr_g1..g4/lx_sn/cctl same-dir rot+same	head job writes rot.tsv/same.tsv from ledger.tsv	each dir	0	0
+GLEngine rp1 (rotp66 partners, 39 rows)	separate F344b run, ledgers from baseR (other ids)	111 (rotp66)	111 vs rr ledgers (32 rows credited on them)	32 withdrawn (strict 2849->2817)
+GLEngine rp1 _gleSelect* 7 rows (rotp_sel)	separate run, ids 7506..7512	21	0	0
+GLEngine cctl_rot (not yet ingested)	separate run vs cctl ledger	7	0	0
+VA/GA vaga_rt2 (ga __WaitSurface; va ava_get_driver_name, ava_emit_register_data; ava_set_macrovision ctx/imp)	vaga_rot*, derived from retyped/*R.tsv by awk col4	15	0	0
+VA vaga_rt3 (ava_get_image_descs, ava_push_reservation_word)	va_specs	2	0	0
+glprog d_solver rot/sc (glp_rt_a_rz 35 rows, h4r3 rz/imp, glp_h4P2, glp_h4P2s)	solver_run_auto_h4.sh derives from the same listing L	142 rot + 3 sc	3 (LN003/LN027/LN029: listing aliases, not credited names, row absent from head listing)	0
+GLDriver solo (gld_rt2 rz/ctx/imp, khanps, mh_solo) S/R/copy/rotd	same real.tsv; copy.tsv rotd.tsv derived	all d_solo6 dirs	0 (after ignoring trailing hits column)	0
+GLDriver fi/fisib rot ledgers	fi_cmds_rot*, fisib_cmds_rot*	8	0	0

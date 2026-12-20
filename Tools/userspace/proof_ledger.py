@@ -389,6 +389,14 @@ def main():
         for r in rows:
             (run_id, corpus, ledger, first, count, kind, sfun, sdiff, diffkey, diffsrc, on_head, ctl_slice, cov, ref, note) = r[:15]
             run_trials = int(r[17]) if len(r) > 17 and r[17].isdigit() else 0
+            # rot-pairing gate (coordinator Dec 19): a run whose rot control came from a SEPARATE run (rot partners, vaga_rt2/3, rp*) needs <run>_rot_pairing.txt (pairchk.py output, first line '... 0 unpaired'): same row id/name/stock addr/sig/ret as the head ledger and same trial count, or it credits nothing
+            if re.match(r'^(vaga_rt[23]_|gleng_rp)', run_id) or os.path.exists(os.path.join(PI, 'runs', os.path.dirname(ledger), 'partners.tsv')):
+                _pf = os.path.join(PI, 'runs', os.path.dirname(ledger), run_id + '_rot_pairing.txt')
+                try: _ok = ' 0 unpaired' in open(_pf).read().split('\n')[0]
+                except OSError: _ok = False
+                if not _ok:
+                    print('REFUSED (rot ledger not proven paired with head ledger): ' + run_id, file=sys.stderr)
+                    continue
             lrows = read_tsv(os.path.join(PI, 'runs', ledger))
             lrows = [x for x in lrows if len(x) > 1]
             first, count = int(first), int(count)
