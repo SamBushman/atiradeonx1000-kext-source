@@ -46,3 +46,4 @@ GLEngine	_gleImagingPackData	gleng_imaging_validargs
 GLDriver	fpilTranslateSource	gld_fi_dec19
 GLDriver	fpilTranslateSourceWithSwizzle	gld_fi_dec19
 GLDriver	fragmentInstructionToIL	gld_fi_dec19
+GLDriver	LoopInfo__init	gld_init_v3
