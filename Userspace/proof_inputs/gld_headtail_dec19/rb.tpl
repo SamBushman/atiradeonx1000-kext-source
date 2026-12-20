@@ -1,0 +1,55 @@
+# gld_readbackTextureLevel directed template (fork F, Dec 19); {PLACEHOLDERS} filled by emu_cov.py / gen_rb.py
+type RBSRC 0x400
+type RBBUF 0x1000
+type RBFMT 0x10
+  set 0x0 {BASEFMT}
+type RBSTO 0x100
+  set 0x0 0x77
+  set 0xc 0x11
+  set 0x10 {SZ}
+  set 0x14 {KINDW}
+  set 0x1c {H1C}
+  set 0x28 {H28}
+type RBLEV 0xa00
+  set 0x10 {LSTR}
+  set 0x14 {LWH}
+  set 0x18 {DEPTH}
+  set 0x1c 0x22
+  set 0x20 {LFLAGS}
+  set 0x40 {CNT}
+  set 0x4c 0x40
+  ptr 0x5c RBSRC
+  set 0x60 {CNT}
+  set 0x6c 0x40
+  ptr 0x7c RBSRC
+  set 0x1e0 {CNT}
+  set 0x1ec 0x40
+  ptr 0x1fc RBSRC
+  set 0x200 {CNT}
+  set 0x20c 0x40
+  ptr 0x21c RBSRC
+type RBTEX 0x400
+  ptr 0x0 RBLEV
+  set 0x10 0x1000
+  ptr 0x30 RBFMT
+  ptr 0x34 RBSTO
+  set 0x38 {FB}
+  set 0xc8 {F32}
+type RBTAIL 0x40
+type RBPKT 0x2000
+type RBCTX 0x3000
+  set 0x4 0x1000
+  set 0x24 {CFLAGS}
+  set 0x1dc {DC}
+  ptr 0x1d8 RBTAIL
+  fnqp 0x2998 0 RBPKT
+  fnq 0x299c 1 0
+func gld_readbackTextureLevel
+  arg 0 ptr RBCTX
+  arg 1 ptr RBTEX
+  arg 2 pick {FACE}
+  arg 3 pick {MIP}
+  arg 4 ptr RBFMT
+  arg 5 pick 0x1401
+  arg 6 ptr RBBUF
+  arg 7 pick 0x40

@@ -1,0 +1,8 @@
+901	__Znwm	97c17268	21f0	144	p	p	-
+902	__ZN14TPoolAllocatorC1Ebii	97b9ffb8	27370	4	pbii	v	-
+903	TPoolAllocator__push	97ba0120	27700	136	p	v	-
+904	SetGlobalPoolAllocatorPtr	97b9ff74	27420	32	p	v	-
+905	InitProcess	97b85490	d1b0	36	-	i	-
+916	__ZN17TPPStreamCompilerC1E11EShLanguagei	97bc96b4	5e450	304	pii	v	-
+917	TPPStreamCompiler__reset	97bc9e00	625d0	324	p	v	-
+918	TIntermTyped__getType	97c31e34	c3d90	192	pn	v	-
