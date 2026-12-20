@@ -16,3 +16,15 @@ GLEngine	_gleImagingPackData	gleng_ctx30	same (superseded by g11_img_valid)
 GLEngine	_gleImagingPackData	gleng_imp3_rg_b	same (superseded by g11_img_valid)
 GLDriver	extvsInitLimits	solo_gldptr_rz	Dec 20: head3xx6 run; function changed in head3xx7, evidence superseded by gld_h7_rz (image 20782dd9)
 GLDriver	arbfpInitResourceLimits	solo_gldptr_rz	Dec 20: head3xx6 run; function changed in head3xx7, evidence superseded by gld_h7_rz (image 20782dd9)
+GLDriver	gldUpdateTextureTargetDirtyMask	solo_gldptr_rz	Dec 20: run on head3xx6 (image bb5744bd/1d30c6ac); function changed in head3xx7; superseded by gld_h7_sp_* head3xx7 run
+GLDriver	gldUpdateTextureTargetDirtyMask	gld_dir300_rz	Dec 20: run on head3xx6 (image bb5744bd/1d30c6ac); function changed in head3xx7; superseded by gld_h7_sp_* head3xx7 run
+GLDriver	gldResetProgramEntryDefaults	solo_gldptr_rz	Dec 20: run on head3xx6 (image bb5744bd/1d30c6ac); function changed in head3xx7; superseded by gld_h7_sp_* head3xx7 run
+GLDriver	gldResetProgramEntryDefaults	gld_dir300_rz	Dec 20: run on head3xx6 (image bb5744bd/1d30c6ac); function changed in head3xx7; superseded by gld_h7_sp_* head3xx7 run
+GLDriver	gldRemoveProgramFromList	solo_gldptr_ctx	Dec 20: run on head3xx6 (image bb5744bd/1d30c6ac); function changed in head3xx7; superseded by gld_h7_sp_* head3xx7 run
+GLDriver	gldRemoveProgramFromList	solo_gldptr_rz	Dec 20: run on head3xx6 (image bb5744bd/1d30c6ac); function changed in head3xx7; superseded by gld_h7_sp_* head3xx7 run
+GLDriver	extvsGetSymbolStorageInfo	solo_gldptr_rz	Dec 20: run on head3xx6 (image bb5744bd/1d30c6ac); function changed in head3xx7; superseded by gld_h7_sp_* head3xx7 run
+GLDriver	gld_transformClipPlanes	solo_gldptr_rz	Dec 20: run on head3xx6 (image bb5744bd/1d30c6ac); function changed in head3xx7; superseded by gld_h7_sp_* head3xx7 run
+GLDriver	gld_transformClipPlanes	gld_dir300_rz	Dec 20: run on head3xx6 (image bb5744bd/1d30c6ac); function changed in head3xx7; superseded by gld_h7_sp_* head3xx7 run
+GLDriver	R300VMachineAssembler__copyControlFlowToOutput	solo_gldptr_rz	Dec 20: run on head3xx6 (image bb5744bd/1d30c6ac); function changed in head3xx7; superseded by gld_h7_sp_* head3xx7 run
+GLDriver	R300VMachineAssembler__vslot14_assembleInstruction	solo_gldptr_ctx	Dec 20: run on head3xx6 (image bb5744bd/1d30c6ac); function changed in head3xx7; superseded by gld_h7_sp_* head3xx7 run
+GLDriver	R520MachineAssembler__vslot79_setTexCompareFlags	solo_gldptr_rz	Dec 20: run on head3xx6 (image bb5744bd/1d30c6ac); function changed in head3xx7; superseded by gld_h7_sp_* head3xx7 run

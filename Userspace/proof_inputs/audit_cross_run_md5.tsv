@@ -275,7 +275,6 @@ GLDriver	gldEmitProgramStatePacket	VERIFIED-DIFFERENTIAL	tier2-stream-identical	
 GLDriver	gldEmitScissorRegs	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	gldEmitViewportAndGuardBand	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	gldLoadUnitFlagBits	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
-GLDriver	gldResetProgramEntryDefaults	NOT-ESTABLISHED	INSUFFICIENT	bb5744bd:1	1
 GLDriver	gldSaveRasterState	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	gld_buildTextureStatePacket	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	gld_clearPacketSlot	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
