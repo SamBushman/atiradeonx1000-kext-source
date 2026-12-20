@@ -1,0 +1,19 @@
+ROW IRInst__countWrittenComponents EMU-CREDITABLE trials 1000 inf 999 diffs 0 same_dt 0/1000 rot_dt 999 rot_bn 590 stock_normal 999 ud 0 asu 0 unsup 0 cov_s 6/6 cov_all 6/6 cov_raw 6/6 cov_h 6/6 partner IRInst__deleting_dtor uncov -
+FAULT IRInst__deleting_dtor trial 0 pc_off 193cd4 addr 28 insn lwz r0, 0x28(r3)
+ROW IRInst__deleting_dtor EMU-CREDITABLE trials 1000 inf 570 diffs 0 same_dt 0/1000 rot_dt 1000 rot_bn 570 stock_normal 570 ud 0 asu 0 unsup 0 cov_s 3/3 cov_all 3/3 cov_raw 3/3 cov_h 2/2 partner IRInst__destMaskHasGap uncov -
+ROW IRInst__destMaskHasGap EMU-CREDITABLE trials 1000 inf 998 diffs 0 same_dt 0/1000 rot_dt 259 rot_bn 998 stock_normal 998 ud 0 asu 0 unsup 0 cov_s 12/12 cov_all 12/12 cov_raw 12/12 cov_h 11/11 partner IRInst__destSelectLane3IsX uncov -
+ROW IRInst__destSelectLane3IsX EMU-CREDITABLE trials 1000 inf 999 diffs 0 same_dt 0/1000 rot_dt 999 rot_bn 999 stock_normal 999 ud 0 asu 0 unsup 0 cov_s 2/2 cov_all 2/2 cov_raw 2/2 cov_h 2/2 partner IRInst__dtor_1cf2ec uncov -
+ROW IRInst__dtor_1cf2ec EMU-CREDITABLE trials 1000 inf 999 diffs 0 same_dt 0/1000 rot_dt 392 rot_bn 607 stock_normal 999 ud 0 asu 0 unsup 0 cov_s 2/2 cov_all 2/2 cov_raw 2/2 cov_h 1/1 partner IRInst__dtor_1cf320 uncov -
+FAULT IRInst__dtor_1cf320 trial 1 pc_off 193cd4 addr 38 insn lwz r0, 0x28(r3)
+ROW IRInst__dtor_1cf320 EMU-CREDITABLE trials 1000 inf 597 diffs 0 same_dt 0/1000 rot_dt 403 rot_bn 597 stock_normal 597 ud 0 asu 0 unsup 0 cov_s 3/3 cov_all 3/3 cov_raw 3/3 cov_h 2/2 partner IRInst__dtor_1cf494 uncov -
+ROW IRInst__dtor_1cf494 ROT-WEAK trials 1000 inf 1000 diffs 0 same_dt 0/1000 rot_dt 0 rot_bn 1000 stock_normal 1000 ud 0 asu 0 unsup 0 cov_s 2/2 cov_all 2/2 cov_raw 2/2 cov_h 1/1 partner IRInst__dtor_1cf510 uncov -
+ROW IRInst__dtor_1cf510 EMU-CREDITABLE trials 1000 inf 999 diffs 0 same_dt 0/1000 rot_dt 407 rot_bn 592 stock_normal 999 ud 0 asu 0 unsup 0 cov_s 2/2 cov_all 2/2 cov_raw 2/2 cov_h 1/1 partner IRInst__dtor_1cf768 uncov -
+FAULT IRInst__dtor_1cf768 trial 0 pc_off 193cd4 addr 5a insn lwz r0, 0x28(r3)
+ROW IRInst__dtor_1cf768 EMU-CREDITABLE trials 1000 inf 594 diffs 0 same_dt 0/1000 rot_dt 406 rot_bn 594 stock_normal 594 ud 0 asu 0 unsup 0 cov_s 3/3 cov_all 3/3 cov_raw 3/3 cov_h 2/2 partner IRInst__dtor_1cfe30 uncov -
+ROW IRInst__dtor_1cfe30 ROT-WEAK trials 1000 inf 1000 diffs 0 same_dt 0/1000 rot_dt 0 rot_bn 1000 stock_normal 1000 ud 0 asu 0 unsup 0 cov_s 2/2 cov_all 2/2 cov_raw 2/2 cov_h 1/1 partner IRInst__dtor_1cfeac uncov -
+ROW IRInst__dtor_1cfeac EMU-CREDITABLE trials 1000 inf 997 diffs 0 same_dt 0/1000 rot_dt 997 rot_bn 997 stock_normal 997 ud 0 asu 0 unsup 0 cov_s 2/2 cov_all 2/2 cov_raw 2/2 cov_h 1/1 partner IRInst__getCompareCondition uncov -
+ROW IRInst__getCompareCondition EMU-CREDITABLE trials 1000 inf 999 diffs 0 same_dt 0/1000 rot_dt 999 rot_bn 999 stock_normal 999 ud 0 asu 0 unsup 0 cov_s 3/3 cov_all 3/3 cov_raw 3/3 cov_h 2/2 partner IRInst__isOpcodeInSet147398 uncov -
+ROW IRInst__isOpcodeInSet147398 EMU-CREDITABLE trials 1000 inf 999 diffs 0 same_dt 0/1000 rot_dt 574 rot_bn 383 stock_normal 999 ud 0 asu 0 unsup 0 cov_s 5/5 cov_all 5/5 cov_raw 5/5 cov_h 5/5 partner IRInst__operandKindClass uncov -
+FAULT IRInst__operandKindClass trial 18 pc_off 105520 addr 0 insn lwz r0, 0(r30)
+ROW IRInst__operandKindClass EMU-CREDITABLE trials 1000 inf 860 diffs 0 same_dt 0/1000 rot_dt 797 rot_bn 860 stock_normal 860 ud 0 asu 0 unsup 0 cov_s 11/11 cov_all 11/11 cov_raw 11/11 cov_h 10/10 partner IRInst__countWrittenComponents uncov -
+EMU rows 14 time 128.9s

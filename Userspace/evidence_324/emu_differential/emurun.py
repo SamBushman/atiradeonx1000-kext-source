@@ -271,7 +271,7 @@ def call_model(run, name):
 
 # ---------------------------------------------------------------- one emulated machine per image (reused)
 HOST_NAMES = ['gs_q%d' % i for i in range(16)] + ['gs_nop', 'gs_nopd', 'gs_rec', 'gs_recv', 'gs_recw', 'gs_recp', 'gs_rec1', 'gs_rec3', 'gs_rec3a', 'gs_reca', 'gs_out3']
-HOSTADDR = {nm: 0x7a008000 + 16 * i for i, nm in enumerate(HOST_NAMES)}
+HOSTADDR = {nm: 0x7d008000 + 16 * i for i, nm in enumerate(HOST_NAMES)}
 def rec_c(v): return 0x1A6E0004 if 0xb0000000 <= v < 0xc0000000 else v
 def host_cb(run, name):
     uc = run.uc; r = lambda k: uc.reg_read(R_[k]); st = run.gs
@@ -395,8 +395,21 @@ class Machine:
         if Cfg.lowmem:   # native: the harness image sits at 0x1000: low reads succeed (same bytes in both images); calibration aid, such rows stay ASU for credit
             uc.mem_map(0x1000, 0x100000)   # zero-filled (native dumps show the matrix payload read from 0x1700 is zero)
         uc.hook_add(UC_HOOK_CODE, self._tramp_hook, begin=TRAMP, end=TRAMP + 0xffff)
+        self.guard = None
+        if not Cfg.noguard:   # native FNFUZZ guard (GUARD_STATUS 31): a taken bcctr/bcctrl to a non-code target ends the trial
+            for lo, hi in im.text:
+                for a in range(lo - sl, hi - sl, 4):
+                    x = struct.unpack('>I', mem[a:a + 4])[0]
+                    if (x & 0xfc0007fe) == 0x4c000420: uc.hook_add(UC_HOOK_CODE, self._guard_hook, begin=a + sl, end=a + sl, user_data=x)
         self.heap = Heap(); self.insns = 0; self.faddr = None; self.hits = set(); self.ranges_world = None
         uc.hook_add(UC_HOOK_MEM_READ_UNMAPPED | UC_HOOK_MEM_WRITE_UNMAPPED | UC_HOOK_MEM_FETCH_UNMAPPED, self._unm)
+    def _guard_hook(self, uc, addr, size, w):
+        bo = (w >> 21) & 31; bi = (w >> 16) & 31; cr = uc.reg_read(UC_PPC_REG_CR)
+        if not ((bo & 0x10) or (((cr >> (31 - bi)) & 1) == ((bo >> 3) & 1))): return
+        t = uc.reg_read(UC_PPC_REG_CTR) & ~3
+        if (TRAMP <= t < TRAMP + 0x8000 or TRAMP + 0x8000 <= t < TRAMP + 0x8000 + 16 * 16 or t >= 0xffff8000) or any(lo <= t < hi for lo, hi in self.img.text): return
+        if any(lo <= t < hi for lo, hi in (self.ranges_world or SLRANGES)): return
+        self.guard = t; uc.emu_stop()
     def _unm(self, uc, acc, addr, sz, val, ud):
         if self.faddr is None: self.faddr = addr
         return False
@@ -429,7 +442,7 @@ class Cfg:
     leaders_s = None; leaders_h = None; atlines = False; full = False
     fills3 = False
     fill1 = 0; fill2 = 0   # FNFUZZ_STACKFILL / STACKFILL2: unset natively in the plain27 runs => no fill (stack residue modelled as zero)
-    fpexact = False; nanmode = False; floatargs = False; tiny = False; narrow = False; listctx = False; nancanon = False; seedoff = 0; arena = 0x20000
+    noguard = False; fpexact = False; nanmode = False; floatargs = False; tiny = False; narrow = False; listctx = False; nancanon = False; seedoff = 0; arena = 0x20000
 def f2u(d): return struct.unpack('>Q', struct.pack('>d', d))[0]
 def s32(v): return v - (1 << 32) if v & 0x80000000 else v
 def arena_ptr(R): return ARENA_BASE + ARENA_PTR_LO + ((R.r32() % (Cfg.arena - 2 * ARENA_PTR_LO)) & ~3)
@@ -580,7 +593,7 @@ def run_one(mach, fnaddr, cand, trial, seed, mode, fill):
         uc.mem_write(va + mach.img.slide, dat)
         if vs > len(dat): uc.mem_write(va + mach.img.slide + len(dat), bytes(vs - len(dat)))
     uc.mem_write(STACK_LO, bytes(STACK_SZ)); uc.mem_write(SP0 - 0x8000, struct.pack('>I', fill) * (0x8000 // 4))   # native: 32 KB below the harness frame only
-    mach.heap = Heap(); mach.err = None; mach.faddr = None; mach.hits = set(); mach.gs = {'h': 0, 'n': 0}
+    mach.guard = None; mach.heap = Heap(); mach.err = None; mach.faddr = None; mach.hits = set(); mach.gs = {'h': 0, 'n': 0}
     if Interp.active:
         global RETBLK_INIT
         if RETBLK_INIT is None: RETBLK_INIT = retblk_init()
@@ -604,7 +617,8 @@ def run_one(mach, fnaddr, cand, trial, seed, mode, fill):
             mach.err = 'UC_ERR %d at %08x' % (en, pcnow)
     else:
         pcnow = uc.reg_read(UC_PPC_REG_PC)
-        if mach.err: status = 99
+        if mach.guard is not None: status = 31
+        elif mach.err: status = 99
         elif pcnow != RET: status = 14
     arena_b = bytes(uc.mem_read(ARENA_BASE, Cfg.arena)); mach.last_arena = None
     if Interp.active:
@@ -790,6 +804,7 @@ def main():
         elif k == 'GRAPHSPEC': Cfg.gspec = v
         elif k == 'PROFILE_GRAPH': Cfg.graph = True
         elif k == 'LOWMEM': Cfg.lowmem = True
+        elif k == 'NOGUARD': Cfg.noguard = False if False else True
         elif k == 'IMPORT_NARGS': Cfg.nargs_file = v
         elif k == 'PROFILE': Cfg.narrow = v in ('narrow', 'tiny'); Cfg.tiny = v == 'tiny'
         elif k == 'SEEDOFF': Cfg.seedoff = int(v)
