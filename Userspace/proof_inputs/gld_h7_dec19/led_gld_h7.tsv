@@ -1,0 +1,12 @@
+9140	gldUpdateTextureTargetDirtyMask	3e1d0	36500	144	p	i
+9141	gldResetProgramEntryDefaults	4aa90	4cb70	208	pp	i
+9142	gldRemoveProgramFromList	4b520	4d160	208	pn	i
+9143	extvsGetSymbolStorageInfo	530c0	55640	208	pnp	i
+9144	gld_transformClipPlanes	a8a00	b2e40	496	pn	i
+9145	FudoPs__vslot69_shouldFlattenIf	12c134	146668	520	npp	i
+9146	R300VMachineAssembler__copyControlFlowToOutput	19a484	1b3848	140	p	i
+9147	R520MachineAssembler__vslot79_setTexCompareFlags	19fdf0	1b9b90	400	pnn	i
+9148	extvsPrepareHardwareProgram	5f810	6dcf4	10652	pp	i
+9149	IRInst__query68AndWord4fNotMasked	10e744	1222d0	384	p	i
+9150	R300VMachineAssembler__vslot14_assembleInstruction	19d1f4	1b71ac	564	pp	v
+9151	Compiler__initStaticLocals	115fa0	129bc8	39860	-	i
