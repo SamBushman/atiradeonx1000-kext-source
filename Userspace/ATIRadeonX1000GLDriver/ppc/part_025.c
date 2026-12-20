@@ -655,6 +655,7 @@ int LaneBytes__buildSelectWordOfZeroLanes(outBytes, laneBytes)
   undefined4 laneBytes;
 {
   unsigned int ghidra_home[8] = { outBytes, laneBytes, 0, 0, 0, 0, 0, 0 };   /* r3..r10 as spilled at entry-sp + 0x18..0x34 (fix_home_slots) */
+  char *outCursor = outBytes;
   char *laneCursor;
   char laneIndexByte;
   int loopCounter;
@@ -663,17 +664,17 @@ int LaneBytes__buildSelectWordOfZeroLanes(outBytes, laneBytes)
   laneIndexByte = '\0';
   laneCursor = (char *)&(*(unsigned int *)((unsigned char *)ghidra_home + 4));
   loopCounter = 4;
-  *(undefined4 *)outBytes = laneWord04040404_001aa83c;
+  *(undefined4 *)outCursor = laneWord04040404_001aa83c;
   do {
     if (*laneCursor == '\0') {
-      *outBytes = laneIndexByte;
+      *outCursor = laneIndexByte;
     }
     laneIndexByte = laneIndexByte + '\x01';
     laneCursor = laneCursor + 1;
-    outBytes = outBytes + 1;
+    outCursor = outCursor + 1;
     loopCounter = loopCounter + -1;
   } while (loopCounter != 0);
-  return;
+  return (int)outBytes;   /* stock leaves r3 = arg0 (cursor lives in r2); rebuilt returned arg0+4 */
 }
 
 /* laneBytes__clearSetLanes @ 0xf3764 (84 bytes) */
@@ -682,22 +683,23 @@ int laneBytes__clearSetLanes(outMask, laneBytes)
   undefined4 laneBytes;
 {
   unsigned int ghidra_home[8] = { outMask, laneBytes, 0, 0, 0, 0, 0, 0 };   /* r3..r10 as spilled at entry-sp + 0x18..0x34 (fix_home_slots) */
+  undefined4 *maskCursor = outMask;
   char *laneCursor;
   int loopCounter;
   
   (*(unsigned int *)((unsigned char *)ghidra_home + 4)) = laneBytes;
   laneCursor = (char *)&(*(unsigned int *)((unsigned char *)ghidra_home + 4));
   loopCounter = 4;
-  *outMask = laneWord01010101_001aa838;
+  *maskCursor = laneWord01010101_001aa838;
   do {
     if (*laneCursor != '\0') {
-      *(undefined1 *)outMask = 0;
+      *(undefined1 *)maskCursor = 0;
     }
     laneCursor = laneCursor + 1;
-    outMask = (undefined4 *)((int)outMask + 1);
+    maskCursor = (undefined4 *)((int)maskCursor + 1);
     loopCounter = loopCounter + -1;
   } while (loopCounter != 0);
-  return;
+  return (int)outMask;   /* stock returns arg0 (r3 untouched) */
 }
 
 /* SelectWord__splatComponent @ 0xf37b8 (108 bytes) */

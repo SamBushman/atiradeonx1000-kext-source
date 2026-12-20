@@ -1736,6 +1736,7 @@ int LaneInfo__ctor_10e7b8(laneInfo, source)
 {
   int laneSourceCount;
   int remainingLanes;
+  int *laneCursor = laneInfo;
   
   laneInfo[5] = 0;
   *laneInfo = source;
@@ -1743,12 +1744,12 @@ int LaneInfo__ctor_10e7b8(laneInfo, source)
   remainingLanes = 4;
   laneInfo[6] = laneSourceCount;
   do {
-    laneInfo[1] = 0;
-    laneInfo[7] = 0;
-    laneInfo = laneInfo + 1;
+    laneCursor[1] = 0;
+    laneCursor[7] = 0;
+    laneCursor = laneCursor + 1;
     remainingLanes = remainingLanes + -1;
   } while (remainingLanes != 0);
-  return;
+  return laneSourceCount;   /* stock r3 = callee result at exit (cursor lives in r29) */
 }
 
 /* LaneInfo__ctor_10e814 @ 0x10e814 (92 bytes) */
@@ -1758,6 +1759,7 @@ int LaneInfo__ctor_10e814(laneInfo, source)
 {
   int laneSourceCount;
   int remainingLanes;
+  int *laneCursor = laneInfo;
   
   laneInfo[5] = 0;
   *laneInfo = source;
@@ -1765,12 +1767,12 @@ int LaneInfo__ctor_10e814(laneInfo, source)
   remainingLanes = 4;
   laneInfo[6] = laneSourceCount;
   do {
-    laneInfo[1] = 0;
-    laneInfo[7] = 0;
-    laneInfo = laneInfo + 1;
+    laneCursor[1] = 0;
+    laneCursor[7] = 0;
+    laneCursor = laneCursor + 1;
     remainingLanes = remainingLanes + -1;
   } while (remainingLanes != 0);
-  return;
+  return laneSourceCount;   /* stock r3 = callee result at exit (cursor lives in r29) */
 }
 
 /* Compare__descendingByRemappedKey @ 0x10e870 (84 bytes) */
