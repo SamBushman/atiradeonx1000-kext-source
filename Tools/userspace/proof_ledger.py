@@ -96,6 +96,24 @@ SPECCL = {}
 DIRN = {}
 STALE = {}
 RMU = {}
+
+CURHEADS = {}
+CURPI = [None]
+def run_cur_ok(corpus, ledger):
+    """True when the run's evidence dir records an image_md5 equal to the CURRENT head md5 of the corpus (current_heads.tsv), a stock md5, head.rc 0 and an addrchk with 0 mismatches.
+    The md5 is the run's own recorded gate file (written by gleng_pt*.sh), never hand-entered. PROOF_CHG_EXEMPT=0 disables."""
+    if os.environ.get('PROOF_CHG_EXEMPT') == '0': return False
+    cur = CURHEADS.get(corpus)
+    if not cur: return False
+    d = os.path.join(CURPI[0], 'runs', os.path.dirname(ledger))
+    try:
+        im = open(os.path.join(d, 'image_md5.txt')).read().strip()
+        sm = open(os.path.join(d, 'stock_md5.txt')).read().strip()
+        rc = open(os.path.join(d, 'head.rc')).read().strip()
+        ac = open(os.path.join(d, 'addrchk.txt')).read()
+    except OSError:
+        return False
+    return im == cur and len(sm) == 32 and rc == '0' and ' 0 mismatch' in ac.split('\n')[0]
 CHG2 = set()      # GLEngine functions changed between 3b8fd502 (g11_ runs) and the current head 3e00644a (b12a5097)
 CHG = set()      # GLEngine functions whose instruction stream differs between the old head and 11fe9981 (G, image_stream_diff): nothing proved on the old head counts for them
 IMG2 = {}
@@ -143,6 +161,12 @@ def main():
     if os.path.exists(_cp2): CHG2.update(x.strip() for x in open(_cp2) if x.strip())
     U = os.path.join(R, 'Userspace')
     PI = os.path.join(U, 'proof_inputs')
+    CURPI[0] = PI
+    _ch = os.path.join(PI, 'current_heads.tsv')
+    if os.path.exists(_ch):
+        for _l in open(_ch):
+            _q = _l.rstrip('\n').split('\t')
+            if len(_q) >= 2 and not _l.startswith('#'): CURHEADS[_q[0]] = _q[1]
     MISPAIR = {}
     # ---- head identity (Dec 18, issue #353): optional inputs; absent files change nothing.
     #  head_identity.tsv : corpus  current_head_md5  legacy_run_head_md5   (legacy = head the on_head=yes runs were done on)
@@ -414,7 +438,9 @@ def main():
                 if on_head != 'yes':
                     f['notes'].append('run %s on a different image: not counted' % run_id)
                     continue
-                if corpus == 'GLEngine' and CHG and ((not run_id.startswith('g11_') and nm in CHG) or (run_id.startswith('g11_') and nm in CHG2)):
+                if corpus == 'GLEngine' and CHG and run_cur_ok(corpus, ledger):
+                    f['curexempt'] = True   # run executed on the CURRENT head image (own recorded image_md5 + stock md5 + head.rc 0 + addrchk 0 mismatch): CHG/CHG2 do not apply (coordinator Dec 19)
+                elif corpus == 'GLEngine' and CHG and ((not run_id.startswith('g11_') and nm in CHG) or (run_id.startswith('g11_') and nm in CHG2)):
                     f['notes'].append('run %s was on the old GLEngine head; function CHANGED on 11fe9981: not counted' % run_id)
                     continue
                 if run_id.startswith('g11_'): f['g11'] = True
@@ -591,7 +617,7 @@ def main():
         if kk in FAD and st in CLOSED: f['notes'].append(FAD[kk]); st = 'FORCED-ARM-DATA-POKE'
         if kk in DDU and st in CLOSED + ('COVERED-SHORT-EXTENT',): f['notes'].append(DDU[kk]); f['ddu'] = True; st = 'DEVIATION-TESTED'
         if f['corpus'] == 'GLEngine' and CHG:
-            if st in CLOSED and ((f['name'] in CHG and not f.get('g11')) or (f.get('g11') and f['name'] in CHG2)):
+            if st in CLOSED and not f.get('curexempt') and ((f['name'] in CHG and not f.get('g11')) or (f.get('g11') and f['name'] in CHG2)):
                 f['notes'].append('closure was on the old GLEngine head; function CHANGED on 11fe9981 and not re-established there: demoted'); st = 'NOT-ESTABLISHED'
             elif st in CLOSED and not f.get('g11'):
                 f['notes'].append('proved on ea5fcb98; stream-identical on 11fe9981; rerun pending (not counted as evidence on the current head)'); f['nohead'] = True
