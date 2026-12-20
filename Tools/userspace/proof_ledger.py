@@ -99,7 +99,8 @@ RMU = {}
 
 CURHEADS = {}
 CURPI = [None]
-def run_cur_ok(corpus, ledger):
+PREVHEAD = {}   # corpus -> (previous head md5, set of functions changed since it): runs on the previous head count as current for functions NOT in the set (head_prev.tsv, Dec 20)
+def run_cur_ok(corpus, ledger, nm=None):
     """True when the run's evidence dir records an image_md5 equal to the CURRENT head md5 of the corpus (current_heads.tsv), a stock md5, head.rc 0 and an addrchk with 0 mismatches.
     The md5 is the run's own recorded gate file (written by gleng_pt*.sh), never hand-entered. PROOF_CHG_EXEMPT=0 disables."""
     if os.environ.get('PROOF_CHG_EXEMPT') == '0': return False
@@ -113,7 +114,9 @@ def run_cur_ok(corpus, ledger):
         ac = open(os.path.join(d, 'addrchk.txt')).read()
     except OSError:
         return False
-    return im == cur and len(sm) == 32 and rc == '0' and ' 0 mismatch' in ac.split('\n')[0]
+    _pv = PREVHEAD.get(corpus)
+    _md5ok = (im == cur) or (_pv is not None and im == _pv[0] and nm is not None and nm not in _pv[1])
+    return _md5ok and len(sm) == 32 and rc == '0' and ' 0 mismatch' in ac.split('\n')[0]
 CHG2 = set()      # GLEngine functions changed between 3b8fd502 (g11_ runs) and the current head 3e00644a (b12a5097)
 CHG = set()      # GLEngine functions whose instruction stream differs between the old head and 11fe9981 (G, image_stream_diff): nothing proved on the old head counts for them
 IMG2 = {}
@@ -167,6 +170,12 @@ def main():
         for _l in open(_ch):
             _q = _l.rstrip('\n').split('\t')
             if len(_q) >= 2 and not _l.startswith('#'): CURHEADS[_q[0]] = _q[1]
+    _hp = os.path.join(PI, 'head_prev.tsv')
+    if os.path.exists(_hp):
+        for _l in open(_hp):
+            _q = _l.rstrip('\n').split('\t')
+            if len(_q) >= 3 and not _l.startswith('#'):
+                PREVHEAD[_q[0]] = (_q[1], set(x.strip() for x in open(os.path.join(PI, _q[2])) if x.strip()))
     MISPAIR = {}
     # ---- head identity (Dec 18, issue #353): optional inputs; absent files change nothing.
     #  head_identity.tsv : corpus  current_head_md5  legacy_run_head_md5   (legacy = head the on_head=yes runs were done on)
@@ -446,7 +455,7 @@ def main():
                 if on_head != 'yes':
                     f['notes'].append('run %s on a different image: not counted' % run_id)
                     continue
-                if corpus == 'GLEngine' and CHG and run_cur_ok(corpus, ledger):
+                if corpus == 'GLEngine' and CHG and run_cur_ok(corpus, ledger, nm):
                     f['curexempt'] = True   # run executed on the CURRENT head image (own recorded image_md5 + stock md5 + head.rc 0 + addrchk 0 mismatch): CHG/CHG2 do not apply (coordinator Dec 19)
                 elif corpus == 'GLEngine' and CHG and ((not run_id.startswith('g11_') and nm in CHG) or (run_id.startswith('g11_') and nm in CHG2)):
                     f['notes'].append('run %s was on the old GLEngine head; function CHANGED on 11fe9981: not counted' % run_id)
@@ -659,6 +668,9 @@ def main():
             _cr = f['covruns']; _n = max(x[2] for x in _cr); _cur = CURHEAD[f['corpus']]
             def _stat(x):
                 if x[1] == _cur: return 'M'
+                _pv2 = PREVHEAD.get(f['corpus'])
+                if _pv2 and x[1] != _cur and f['name'] in _pv2[1]: return '1'   # changed since the previous head: nothing older than the current head counts for it (Dec 20)
+                if _pv2 and x[1] == _pv2[0]: return '1' if f['name'] in _pv2[1] else '0'   # run on the previous head: stream-identical unless in head_prev changed set (Dec 20)
                 if f['corpus'] == 'GLEngine' and CHG: return '1' if f['name'] in (CHG2 if x[1].startswith('3b8fd502') else CHG) else '0'
                 return SDIFF.get((f['corpus'], x[1], _cur, f['name'])) or SDIFF.get((f['corpus'], x[1], _cur, '*')) or 'undiffed'
             _all = [x for x in _cr if x[2] == _n]
