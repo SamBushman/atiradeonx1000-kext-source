@@ -1,0 +1,4 @@
+stock _Unwind_RaiseException(no handler, stack prefilled 0xA5) -> 0xa5a5a5a5 (r3 restored from the never-written frame slot by eh_rest_world_r10 / the inline epilogue in both)
+stock __dyld_func_lookup (stock 97b853f8 = target of the 97b85470 stub; h7 0x1188): rc 1, fn() = 4, dyld_image_count 4
+h7 _Unwind_RaiseException(no handler, stack prefilled 0xA5) -> 0xbffffb70 (r3 restored from the never-written frame slot by eh_rest_world_r10 / the inline epilogue in both)
+h7 __dyld_func_lookup (stock 97b853f8 = target of the 97b85470 stub; h7 0x1188): rc 1, fn() = 4, dyld_image_count 4

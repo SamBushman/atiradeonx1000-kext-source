@@ -1,0 +1,8 @@
+symbol	stock_caller	stock_site	stock_bl_target	h7_caller	h7_caller_addr(nm)	h7_site_equivalent	h7_target
+save_world	__Unwind_RaiseException	0x97c1bb74	bl 0x97c1dd00	__Unwind_RaiseException	0xc2200	0xc220c..0xc2254 inline stfd f14-f31 + stmw r13 into the frame	none (no call; prologue open-coded)
+save_world	__Unwind_ForcedUnwind	0x97c1bd94	bl 0x97c1dd00	__Unwind_ForcedUnwind	0xc2090	inline prologue (stfd f14-31/stmw)	none
+save_world	__Unwind_Resume	0x97c1be28	bl 0x97c1dd00	__Unwind_Resume	0xc1f20	inline prologue (stfd f14-31/stmw)	none
+eh_rest_world_r10	__Unwind_RaiseException	0x97c1bc84	b 0x97c1de10	__Unwind_RaiseException	0xc2200	0xc238c..0xc2408 inline lwz r3-r6/lmw r13/lfd f14-31/add r1,r1,r10/blr	none (epilogue open-coded)
+eh_rest_world_r10	__Unwind_ForcedUnwind	0x97c1be1c	b 0x97c1de10	__Unwind_ForcedUnwind	0xc2090	inline epilogue	none
+eh_rest_world_r10	__Unwind_Resume	0x97c1beb4	b 0x97c1de10	__Unwind_Resume	0xc1f20	inline epilogue	none
+_dyld_func_lookup_call_97b85470	(none: 0 direct callers; stub of 97b853f8 __dyld_func_lookup)	-	-	__dyld_func_lookup	0x1188 (caller bl at 0x11cc)	-	head3xx7 calls __dyld_func_lookup directly; vector-less stock stub unused
