@@ -1,0 +1,12 @@
+name	verdict	basis
+_glTexEnvfv_Exec	compare-chain equivalent	stock `cmplwi r28,<0x2100 shown as a symbol>; blt default; cmplwi 0x2101; ble ok; ==0x8570` vs h7 `cmplwi 0x20ff; ble default; cmplwi 0x2101; ble ok; ^0x8570`: x<0x2100 == x<=0x20ff
+_glTexEnvf_Exec	compare-chain equivalent	same chain (stock 0x1ba54 vs h7 0x1e7f0)
+_glTexEnvi_Exec	compare-chain equivalent	same chain (stock 0x1c3b0 vs h7 0x22008)
+_glTexEnviv_Exec	compare-chain equivalent	same chain (stock 0x9a3a8 vs h7 0xb0cf8)
+_gleReqToBase	INTENDED FEATURE (not parity)	h7 corpus adds a GL_SRGB* 0x8c40..0x8c4b block (cmplwi 0xb after x-0x8c40, bit table 0xe4af50) = OpenGL2 #16 commits 6baeda3f/82f193f6; stock has no 0x8c4x constants
+_gleTexLevelStorage	INTENDED FEATURE (not parity)	same sRGB block (OpenGL2 #16)
+_glPNTrianglesfATIX_CompExec	LEDGER EXTENT ARTIFACT, equivalent	stock row 0x7e3e4+216 overruns into _glPointParameterf_Exec (0x7e42c) = source of lost 0x60b3/0x8127; real stock = CompExec(72 B, Comp + tail `b` to the fATIX Exec body at 0x7e354, 144 B = _raw_entry_7e354); h7 CompExec inlines that Exec body; instruction-level chain (fb<0 -> 0x502; cvt; ==0x6093/<=0x6093 -> 0x500; ==0x6094 -> limit(ctx[0x468c]+0x9c) > 0x6093 ? ok : 0x501) is the same; gained 0x6093/0x6094 are the stock Exec's own constants
+_gleOptimizeDisplayList	PIC address compare folded (equivalent, argued)	stock 0x3b1ec `cmpwi r28,-16` where r28 = r31+0xd0000+0x5a74 (a PIC data address): can never be -16; non-PIC h7 folds it away
+glCopyPixels_impl	LEDGER EXTENT ARTIFACT (needs true-extent recompute)	GLDriver stock row 0x18120+6016 overruns into glDrawPixels_impl (0x18a40..0x198a8); stock CopyPixels is 0x18120..0x18a3c (2332 B); lost 0x7fe/0x8016 are DrawPixels constants (h7 glDrawPixels_impl has the 0x7fe tile clamp at 0x17fc0). h7 CopyPixels extent (6848 B) vs stock 2332 B is itself unexplained: recompute pending
+arbParseSourceRegister	LEDGER EXTENT OVERLAP 448 B (needs recompute)	stock row 0x8b160+864, next row 0x8b300
+(others: _gleCheckTexSubImageArgs, _glColorTable_Comp, _glColorSubTable_Comp, _glGetColorTable_Exec, _CheckTypeFormat(equivalent per earlier verification), _glUniform1iARB_Exec, _glTexGen_Comp, _glVertexAttribPointerARB_Exec, _gliCopyAttributes, extvsOperandDataType, evsEncodeSource, atifsPackArgument, IRInst__computeSourceLaneMask, _testAttribMatch, _PPParserParseIndirectArray)	NOT YET DECODED	
