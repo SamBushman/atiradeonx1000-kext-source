@@ -244,6 +244,7 @@ for name, (sa, ssz) in sorted(led.items(), key=lambda x: x[1][0]):
     if (su[3] or ru[3]) and not su[1] and not ru[1] and (sr[0] & X_ or rr[0] & X_ or su[0] or ru[0]): row('UNKNOWN_CONSUMER_R3')
     if rr[0] & P_ and not sr[0] & P_ and not (sr[0] & X_ and sr[0] & ~(X_|P_) == 0 and False): row('RETCURSOR_R3')
     if sr[0] & P_ and not rr[0] & P_ and rr[0] & E_ and not rr[0] & (X_ | C_): row('RETCURSOR_REV_R3')   # stock bumps r3, rebuilt returns the entry r3 unchanged (reverse of #386)
+    if sr[0] & C_ and not sr[0] & (X_ | P_) and rr[0] & E_ and not rr[0] & (X_ | C_ | P_): row('RETTAILDROP_R3')   # stock returns only a callee's value, rebuilt returns the entry r3 (inlined void body)
     if os.environ.get('RETREG_ALL'): print('ALL\t%s\t%x\t%x\t%s' % (name, sa, ra, det))
 # per (caller, callee) pairs present in both images (matched by name): stock caller uses the result, rebuilt caller calls the same callee but never uses it
 sname = {v[0]: k for k, v in led.items()}

@@ -1,0 +1,10 @@
+__dyld_func_lookup	10a0	1494	UNKNOWN_CONSUMER_R3	r3 E->E f1 E->E stockuse=0/5(f0) rebuiltuse=0/0(f0) unk_s=1/5 unk_r=0/0
+ava_render_slot	4740	6858	RETCALLONLY_R3	r3 EXC->EC f1 EC->EC stockuse=0/1(f0) rebuiltuse=1/2(f2) unk_s=1/1 unk_r=0/0
+ava_emit_block_packet	7490	cb14	RETCALLONLY_R3	r3 X->C f1 C->C stockuse=0/4(f0) rebuiltuse=2/4(f2) unk_s=0/4 unk_r=0/2
+ava_emit_picture_setup_packet	7850	d160	RETCALLONLY_R3	r3 XC->C f1 C->C stockuse=0/2(f0) rebuiltuse=0/2(f0) unk_s=0/2 unk_r=0/2
+ava_emit_macroblock	8510	ee54	RETCALLONLY_R3	r3 EX->EC f1 EC->EC stockuse=0/3(f0) rebuiltuse=0/3(f0) unk_s=0/3 unk_r=0/3
+ava_clear_list_marker	8800	f498	RETDROP_R3	r3 X->E f1 E->E stockuse=0/0(f0) rebuiltuse=0/0(f0) unk_s=0/0 unk_r=0/0
+ava_clear_list_marker	8800	f498	RETCURSOR_REV_R3	r3 X->E f1 E->E stockuse=0/0(f0) rebuiltuse=0/0(f0) unk_s=0/0 unk_r=0/0
+ava_emit_mb_motion_vectors	8820	f4d8	RETDROP_R3	r3 EX->E f1 E->E stockuse=0/1(f0) rebuiltuse=0/1(f0) unk_s=0/1 unk_r=0/1
+ava_emit_mb_motion_vectors	8820	f4d8	RETCURSOR_REV_R3	r3 EX->E f1 E->E stockuse=0/1(f0) rebuiltuse=0/1(f0) unk_s=0/1 unk_r=0/1
+_savef27	cfa4	1a140	UNKNOWN_CONSUMER_R3	r3 -->E f1 -->E stockuse=0/1(f0) rebuiltuse=0/0(f0) unk_s=1/0 unk_r=0/0

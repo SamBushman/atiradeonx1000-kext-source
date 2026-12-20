@@ -1,0 +1,2 @@
+__dyld_func_lookup	630	11fc	UNKNOWN_CONSUMER_R3	r3 E->E f1 E->E stockuse=0/5(f0) rebuiltuse=0/0(f0) unk_s=1/5 unk_r=0/0
+_fillTextureWithPattern	1d90	1ed0	RETDROP_R3	r3 X->E f1 E->E stockuse=0/3(f0) rebuiltuse=0/3(f2) unk_s=0/1 unk_r=0/1
