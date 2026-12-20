@@ -134,7 +134,7 @@ def _load_two(R, fn, dst):
             q = l.rstrip('\n').split('\t')
             if len(q) >= 3 and not l.startswith('#'): dst[(q[0], q[1])] = q[2]
 CLOSED = ('PROVEN-STATIC', 'PROVEN-SEMANTIC', 'VERIFIED-DIFFERENTIAL', 'DOCUMENTED-DEVIATION', 'INTEGRATION-COVERED')
-STATES = CLOSED + ('COVERED-CONTROL-TRIAL-EXCLUDED', 'COVERED-CONTROLS-PENDING', 'DEVIATION-TESTED', 'DEVIATION-PARTIAL', 'FAULT-PATH-TESTED', 'CONSTANT-FOLDED-UNREACHABLE', 'FORCED-ARM-DATA-POKE', 'COVERED-LOW-TRIALS', 'COVERED-SHORT-EXTENT', 'TRACE-EQUIVALENT', 'UNCOVERED', 'NOT-ESTABLISHED', 'NO-EVIDENCE')
+STATES = CLOSED + ('COVERED-CONTROL-TRIAL-EXCLUDED', 'COVERED-CONTROLS-PENDING', 'DEVIATION-TESTED', 'DEVIATION-PARTIAL', 'PROVEN-STATIC-UNREFERENCED', 'FAULT-PATH-TESTED', 'CONSTANT-FOLDED-UNREACHABLE', 'FORCED-ARM-DATA-POKE', 'COVERED-LOW-TRIALS', 'COVERED-SHORT-EXTENT', 'TRACE-EQUIVALENT', 'UNCOVERED', 'NOT-ESTABLISHED', 'NO-EVIDENCE')
 
 
 def git(repo, *a):
@@ -537,6 +537,11 @@ def main():
                         nunk += 1
 
     # ---- deviations register (filled by fork G): Userspace/DEVIATIONS.tsv  function<TAB>corpus<TAB>test<TAB>status
+    UNREF = {}   # coordinator Dec 20: unreferenced code proved identical statically only
+    _up = os.path.join(PI, 'unreferenced_static.tsv')
+    if os.path.exists(_up):
+        for _p in read_tsv(_up):
+            if len(_p) >= 3: UNREF[(_p[0], _p[1])] = _p[2]
     PARTIAL = {}   # coordinator Dec 20: deviation tests that observe only the rebuilt side: own state DEVIATION-PARTIAL, excluded from strict+DT headline and DT counts
     _pp = os.path.join(PI, 'deviations_partial.tsv')
     if os.path.exists(_pp):
@@ -629,6 +634,8 @@ def main():
                 st = 'DEVIATION-TESTED'
         if (f['corpus'], f['name']) in PARTIAL and st not in CLOSED + ('DEVIATION-TESTED',):
             f['notes'].append('DEVIATION-PARTIAL (coordinator Dec 20): ' + PARTIAL[(f['corpus'], f['name'])]); f['evid'].append('Userspace/proof_inputs/deviations_partial.tsv'); st = 'DEVIATION-PARTIAL'
+        if (f['corpus'], f['name']) in UNREF and st not in CLOSED:
+            f['notes'].append('PROVEN-STATIC-UNREFERENCED (coordinator Dec 20): word-for-word displacement-normalised identical to head3xx7, but no caller reaches it; own line, not strict, not in the headline until run in isolation stock vs rebuilt: ' + UNREF[(f['corpus'], f['name'])]); f['evid'].append('Userspace/proof_inputs/unreferenced_static.tsv'); st = 'PROVEN-STATIC-UNREFERENCED'
         f['trace'] = trc.get((f['corpus'], f['name']), '-')
         if f['trace'] == 'head' and (st in ('NO-EVIDENCE', 'UNCOVERED') or (st == 'NOT-ESTABLISHED' and f['diffev'] != 'DIFF' and 'NOT-ESTABLISHED' not in t)):
             f['notes'].append('was %s; unicorn trace-differential agrees (%s image): not closed' % (st, f['trace']))
@@ -800,7 +807,7 @@ def main():
                 changed = True
 
     # ---- self-check (Dec 17): previous vs new row count per state; a row may not end in a LOWER-ranked state than in the previous ledger unless Userspace/proof_inputs/state_moves.tsv lists it (corpus, function, old, new, reason)
-    RANK = {'NO-EVIDENCE': 0, 'NOT-ESTABLISHED': 1, 'UNCOVERED': 1, 'TRACE-EQUIVALENT': 2, 'COVERED-CONTROLS-PENDING': 3, 'COVERED-LOW-TRIALS': 3, 'COVERED-SHORT-EXTENT': 3, 'COVERED-CONTROL-TRIAL-EXCLUDED': 3, 'DEVIATION-TESTED': 4, 'DEVIATION-PARTIAL': 3, 'FAULT-PATH-TESTED': 4, 'CONSTANT-FOLDED-UNREACHABLE': 4, 'FORCED-ARM-DATA-POKE': 4}
+    RANK = {'NO-EVIDENCE': 0, 'NOT-ESTABLISHED': 1, 'UNCOVERED': 1, 'TRACE-EQUIVALENT': 2, 'COVERED-CONTROLS-PENDING': 3, 'COVERED-LOW-TRIALS': 3, 'COVERED-SHORT-EXTENT': 3, 'COVERED-CONTROL-TRIAL-EXCLUDED': 3, 'DEVIATION-TESTED': 4, 'DEVIATION-PARTIAL': 3, 'PROVEN-STATIC-UNREFERENCED': 3, 'FAULT-PATH-TESTED': 4, 'CONSTANT-FOLDED-UNREACHABLE': 4, 'FORCED-ARM-DATA-POKE': 4}
     rk = lambda s_: 5 if s_ in CLOSED else RANK.get(s_, 0)
     oldst = {}; oldp = os.path.join(R, a.out)
     if os.path.exists(oldp):
@@ -825,6 +832,7 @@ def main():
     print('  CONSTANT-FOLDED-UNREACHABLE (arms non-executable by construction: read-only __text constant; inclusive line only, not strict): %d' % nc.get('CONSTANT-FOLDED-UNREACHABLE', 0))
     print('  FORCED-ARM-DATA-POKE (forced-arm closure; poked data, same poke both images, sc control 0; inclusive line only, not strict): %d' % nc.get('FORCED-ARM-DATA-POKE', 0))
     print('  DEVIATION-PARTIAL (deviation test observes only the rebuilt side; stock-side half pending; own line, NOT in strict, NOT in DEVIATION-TESTED, NOT in the headline): %d' % nc.get('DEVIATION-PARTIAL', 0))
+    print('  PROVEN-STATIC-UNREFERENCED (identical by static compare, unreferenced code; own line, NOT strict, NOT in the headline): %d' % nc.get('PROVEN-STATIC-UNREFERENCED', 0))
     print('  strict %d + DEVIATION-TESTED %d = %d' % (sum(1 for f in fn.values() if f['state'] in CLOSED), nc.get('DEVIATION-TESTED', 0), sum(1 for f in fn.values() if f['state'] in CLOSED) + nc.get('DEVIATION-TESTED', 0)))
 
     # ---- write ledger
@@ -852,6 +860,7 @@ def main():
     for f in fn.values():
         if f['state'] in CLOSED and f.get('spec'): nspec[f['spec']] = nspec.get(f['spec'], 0) + 1
     L.append('**Counted in the strict count but run mode unverified (plain rerun pending, coordinator Dec 19; demoted if the rerun differs): %d (%s).**\n' % (sum(1 for f in fn.values() if (f['corpus'], f['name']) in RMU and f['state'] in CLOSED), ', '.join(sorted(k[1] for k in RMU if fn.get(k) is not None and fn[k]['state'] in CLOSED))))
+    L.append('**PROVEN-STATIC-UNREFERENCED (identical by word-for-word compare against head3xx7, but unreferenced code: own line, not strict, not in the headline until run in isolation): %d rows.**\n' % sum(1 for f in fn.values() if f['state'] == 'PROVEN-STATIC-UNREFERENCED'))
     L.append('**DEVIATION-PARTIAL (deviation test observes only the rebuilt side; stock-side half pending; own line, not strict, not in DEVIATION-TESTED): %d rows.**\n' % sum(1 for f in fn.values() if f['state'] == 'DEVIATION-PARTIAL'))
     L.append('**FAULT-PATH-TESTED (both images fault identically; blocks after the fault unvisited; inclusive line only, never strict): %d rows.**\n' % sum(1 for f in fn.values() if f['state'] == 'FAULT-PATH-TESTED'))
     L.append('**CONSTANT-FOLDED-UNREACHABLE (arms non-executable by construction: the selector is a read-only __text constant; static proof, no run; inclusive line only, never strict): %d rows.**\n' % sum(1 for f in fn.values() if f['state'] == 'CONSTANT-FOLDED-UNREACHABLE'))
