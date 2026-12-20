@@ -1814,7 +1814,7 @@ VA	ava_emit_shader_constants	VERIFIED-DIFFERENTIAL	tier2-stream-identical	76ef89
 VA	ava_emit_shader_stage_setup	VERIFIED-DIFFERENTIAL	tier2-stream-identical	76ef8913:0	0
 VA	ava_emit_state_preamble	VERIFIED-DIFFERENTIAL	tier2-stream-identical	76ef8913:0	0
 VA	ava_emit_us_vector_data	VERIFIED-DIFFERENTIAL	tier2-stream-identical	76ef8913:0	0
-VA	ava_get_driver_name	VERIFIED-DIFFERENTIAL	tier2-stream-identical	76ef8913:0	0
+VA	ava_get_driver_name	NOT-ESTABLISHED	INSUFFICIENT	76ef8913:1	1
 VA	ava_get_image_descs	VERIFIED-DIFFERENTIAL	tier2-stream-identical	76ef8913:0	0
 VA	ava_noop_49f0	VERIFIED-DIFFERENTIAL	tier2-stream-identical	76ef8913:0	0
 VA	ava_noop_4a00	VERIFIED-DIFFERENTIAL	tier2-stream-identical	76ef8913:0	0
@@ -1861,7 +1861,7 @@ libGLProgrammability	FunctionTable__setReturnVal	VERIFIED-DIFFERENTIAL	tier2-str
 libGLProgrammability	FunctionTable__updateForRemovingChunk	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,cc02624b:0,fbb8ab13:0	0
 libGLProgrammability	GetCompilerPoolAllocator	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,cc02624b:0,fbb8ab13:0	0
 libGLProgrammability	GetGlobalPoolAllocator	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
-libGLProgrammability	GetPreprocessorBuiltinString	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
+libGLProgrammability	GetPreprocessorBuiltinString	NOT-ESTABLISHED	INSUFFICIENT	5062a153:1,fbb8ab13:1	1
 libGLProgrammability	GetResources	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
 libGLProgrammability	GetVec4sForType	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
 libGLProgrammability	InitProcess	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
