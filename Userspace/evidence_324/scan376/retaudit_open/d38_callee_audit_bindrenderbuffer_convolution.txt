@@ -1,0 +1,22 @@
+== stock _gleBindRenderbuffer 0xcd4bc
+  66070 bl in _glDeleteRenderbuffersEXT_Exec_body: overwritten at 66078 (mr r3, r22)
+  661c4 TAIL (b) in _glBindRenderbufferEXT_Exec: caller returns the callee r3
+  661dc bl in _glBindRenderbufferEXT_Exec: overwritten at 661e8 (mr r3, r29)
+== stock _gleConvolutionFilter1D 0xd3be8
+  692e8 bl in _glConvolutionFilter1D_Exec: falls-to-return(r3 left) at 692fc
+== stock _gleConvolutionFilter2D 0xd3cc8
+  69480 bl in _glConvolutionFilter2D_Exec: falls-to-return(r3 left) at 69494
+== head _gleBindRenderbuffer 0xe7410
+  70dd0 bl in head@70dd0: overwritten at 70de4 (mr r3, r21)
+  70f4c bl in head@70f4c: overwritten at 70f54 (mr r3, r29)
+  70f7c TAIL (b) in head@70f7c: caller returns the callee r3
+== head _gleConvolutionFilter1D 0xee320
+  755d8 TAIL (b) in head@755d8: caller returns the callee r3
+== head _gleConvolutionFilter2D 0xee410
+  757a4 TAIL (b) in head@757a4: caller returns the callee r3
+stock 0xcd4bc 32-bit data words equal to the address (pointers/tables/relocs): []
+stock 0xd3be8 32-bit data words equal to the address (pointers/tables/relocs): []
+stock 0xd3cc8 32-bit data words equal to the address (pointers/tables/relocs): []
+head 0xe7410 32-bit data words equal to the address (pointers/tables/relocs): []
+head 0xee320 32-bit data words equal to the address (pointers/tables/relocs): []
+head 0xee410 32-bit data words equal to the address (pointers/tables/relocs): []
