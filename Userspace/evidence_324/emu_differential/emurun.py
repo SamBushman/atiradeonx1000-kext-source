@@ -695,7 +695,7 @@ def run_row2(cand, partner, anchor, trials):
     anchor_check(anchor, S, R)
     cid, name, saddr, roff, size, pc, rc = cand
     fs = SLIDE['S'] + saddr; fr = SLIDE['R'] + roff; fc = SLIDE['C'] + saddr; frot = SLIDE['R'] + partner[3]
-    res = dict(name=name, diffs=0, good=0, nd=0, unsup=0, trials=0, lines=[], uninf=0, ud=0, asu=0, inf=0, same_dt=0, same_n=0, rot_dt=0, rot_bn=0, stock_normal=0, partner=partner[1])
+    res = dict(name=name, diffs=0, good=0, nd=0, unsup=0, trials=0, lines=[], uninf=0, ud=0, asu=0, inf=0, same_dt=0, same_n=0, rot_dt=0, rot_bn=0, rot_dtb=0, stock_normal=0, partner=partner[1])
     ls = LEAD_S.get(name, set()); lh = LEAD_H.get(name, set())
     ext = lambda L, sl: (sl + min(L), sl + max(L) + 64) if L else (1, 0)
     hS = S.uc.hook_add(UC_HOOK_CODE, lambda uc_, a, sz, ud: S.hits.add(a), begin=ext(ls, SLIDE['S'])[0], end=ext(ls, SLIDE['S'])[1])
@@ -734,6 +734,7 @@ def run_row2(cand, partner, anchor, trials):
             if z['status'] != 99 and not z['unc']:
                 if not same(a, z, rcm): res['rot_dt'] += 1
                 if a['status'] == 0 and z['status'] == 0: res['rot_bn'] += 1
+                if a['status'] == 0 and z['status'] == 0 and not same(a, z, rcm): res['rot_dtb'] += 1   # H's 'rotboth': rot DT trials where both sides are normal
             d = not same(a, b, rcm)
             if a['status'] == 0 and b['status'] == 0 and not d: res['inf'] += 1; hit_s |= (a['hits'] & {SLIDE['S'] + l for l in ls}); hit_h |= (b['hits'] & {SLIDE['R'] + l for l in lh})
             if a['status'] and b['status']: res['uninf'] += 1
@@ -748,7 +749,7 @@ def run_row2(cand, partner, anchor, trials):
 def work2(args):
     cand, partner, anchor, trials = args
     try: return run_row2(cand, partner, anchor, trials)
-    except Exception as e: return dict(name=cand[1], diffs=0, good=0, nd=0, unsup=1, trials=0, lines=['EMUERR %s %r' % (cand[1], e)], ud=0, asu=0, inf=0, same_dt=0, same_n=0, rot_dt=0, rot_bn=0, stock_normal=0, cov_s=(0, 0), cov_h=(0, 0), uncov_s=[], partner='-')
+    except Exception as e: return dict(name=cand[1], diffs=0, good=0, nd=0, unsup=1, trials=0, lines=['EMUERR %s %r' % (cand[1], e)], ud=0, asu=0, inf=0, same_dt=0, same_n=0, rot_dt=0, rot_bn=0, rot_dtb=0, stock_normal=0, cov_s=(0, 0), cov_h=(0, 0), uncov_s=[], partner='-')
 def row_verdict(r):
     if r['unsup'] or r['trials'] == 0: return 'UNSUPPORTED'
     if r['ud']: return 'UNINIT-DEP'
@@ -759,6 +760,7 @@ def row_verdict(r):
     if ls == 0: return 'NO-LEADERS'
     if cs < ls: return 'COVERAGE-GAP'
     if r['rot_dt'] < 1 or r['rot_bn'] < 20: return 'ROT-WEAK'
+    if r.get('rot_dtb', 99) * 100 < 20 * r['trials'] and r['trials']: return 'ROT-WEAK-DTB'   # H gate: >=20 both-normal rot DT per 100 trials
     return 'EMU-CREDITABLE' + ('' if not r['asu'] else '+ASU-DROPPED')
 def init_worker(spath, hpath, cfg=None):
     try: _init_worker(spath, hpath, cfg)
@@ -828,7 +830,7 @@ def main():
             results = list(pool.imap(work2, jobs, chunksize=1))
         for r in results:
             for l in r['lines']: out.write(l + '\n')
-            out.write('ROW %s %s trials %d inf %d diffs %d same_dt %d/%d rot_dt %d rot_bn %d stock_normal %d ud %d asu %d unsup %d cov_s %d/%d cov_all %d/%d cov_raw %d/%d cov_h %d/%d partner %s uncov %s\n' % (r['name'], row_verdict(r), r['trials'], r['inf'], r['diffs'], r['same_dt'], r['same_n'], r['rot_dt'], r['rot_bn'], r['stock_normal'], r['ud'], r['asu'], r['unsup'], r['cov_s'][0], r['cov_s'][1], r.get('cov_all', (0, 0))[0], r.get('cov_all', (0, 0))[1], r.get('cov_raw', (0, 0))[0], r.get('cov_raw', (0, 0))[1], r['cov_h'][0], r['cov_h'][1], r.get('partner', '-'), ','.join(r['uncov_s'][:12]) or '-'))
+            out.write('ROW %s %s trials %d inf %d diffs %d same_dt %d/%d rot_dt %d rot_bn %d stock_normal %d ud %d asu %d unsup %d cov_s %d/%d cov_all %d/%d cov_raw %d/%d cov_h %d/%d partner %s uncov %s rotdtb %d\n' % (r['name'], row_verdict(r), r['trials'], r['inf'], r['diffs'], r['same_dt'], r['same_n'], r['rot_dt'], r['rot_bn'], r['stock_normal'], r['ud'], r['asu'], r['unsup'], r['cov_s'][0], r['cov_s'][1], r.get('cov_all', (0, 0))[0], r.get('cov_all', (0, 0))[1], r.get('cov_raw', (0, 0))[0], r.get('cov_raw', (0, 0))[1], r['cov_h'][0], r['cov_h'][1], r.get('partner', '-'), ','.join(r['uncov_s'][:12]) or '-', r.get('rot_dtb', 0)))
         out.write('EMU rows %d time %.1fs\n' % (len(results), time.time() - t0)); return
     t0 = time.time()
     if a.jobs > 1:
