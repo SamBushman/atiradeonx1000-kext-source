@@ -36,6 +36,8 @@ env = dflt[a.corpus][2] + ' GRAPHSPEC=' + os.path.abspath(a.spec) + ' FPEXACT ' 
 cmd = [sys.executable, EMU + '/emurun.py', led, stock, head, str(a.trials), '--full', '--jobs', str(a.jobs), '--leaders-s', ls, '--leaders-h', lh, '--env', env, '--out', os.path.join(a.out, 'raw.txt')]
 t0 = time.time(); subprocess.call(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 pat = re.compile(r'^ROW (\S+) (\S+) trials (\d+) inf (\d+) diffs (\d+) same_dt (\d+)/(\d+) rot_dt (\d+) rot_bn (\d+) stock_normal (\d+) ud (\d+) asu (\d+) unsup (\d+) cov_s (\d+)/(\d+) cov_all (\d+)/(\d+) cov_raw (\d+)/(\d+) cov_h (\d+)/(\d+) partner (\S+) uncov (\S*)')
+DEV = bool(os.environ.get('GAPSIZE'))
+if DEV: open(os.path.join(a.out, 'DEV-ONLY.txt'), 'w').write('leaders built from next-symbol gaps (GAPSIZE): include padding/unowned neighbours; spec-development only, never credit. Credit uses H true-extent block lists (proof_extent_audit.py gate).\n')
 cnt = {}; out = open(os.path.join(a.out, 'table.tsv'), 'w')
 ff = {}
 for l in open(os.path.join(a.out, 'raw.txt')):
@@ -45,7 +47,9 @@ out.write('row\tverdict\ttrials\tinformative\tdiffs\tsame_dt\trot_dt\trot_both_n
 for l in open(os.path.join(a.out, 'raw.txt')):
     m = pat.match(l)
     if not m: continue
-    g = m.groups(); v = g[1]; cnt[v] = cnt.get(v, 0) + 1
+    g = m.groups(); v = g[1]
+    if DEV and v == 'EMU-CREDITABLE': v = 'DEV-ONLY-' + v   # GAPSIZE leaders are never credit evidence
+    cnt[v] = cnt.get(v, 0) + 1
     note = ''
     if v == 'LOW-INFORMATIVE': note = 'stock runs normally in only %s/%s trials: spec does not satisfy the entry guards (arg shapes / ctx state)' % (g[3], g[2])
     if v == 'COVERAGE-GAP': note = 'missing leaders are behind guards on args/fields: see gld_gap_sources.tsv (F gap tool) for the compare source'
@@ -54,6 +58,7 @@ for l in open(os.path.join(a.out, 'raw.txt')):
 out.close()
 md5 = hashlib.md5(open(a.spec, 'rb').read()).hexdigest()
 with open(os.path.join(a.out, 'summary.txt'), 'w') as f:
+    if DEV: f.write('*** DEV-ONLY: GAPSIZE next-symbol leaders; not credit evidence ***\n')
     f.write('spec %s md5 %s\nrows %d trials %d elapsed %.0fs\n%s\ncmd %s\n' % (a.spec, md5, len(rows), a.trials, time.time() - t0, '\n'.join('%6d %s' % (n, v) for v, n in sorted(cnt.items(), key=lambda x: -x[1])), ' '.join(cmd)))
 dis = a.dis or {'gld': os.path.expanduser('~/g5logs/g181/audit_dis/stock_gld.dis'), 'gleng': os.path.expanduser('~/g5logs/g181/audit_dis/stock_gleng_GLEngine.dis')}[a.corpus]
 if os.path.exists(dis):
