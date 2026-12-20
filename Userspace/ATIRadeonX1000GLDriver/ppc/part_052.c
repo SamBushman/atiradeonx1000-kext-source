@@ -1355,7 +1355,7 @@ int R300VMachineAssembler__transitionState(this, event)
       ((int (*)())R300VMachineAssembler__nextInstruction)(this);
     } while (loopIndex != loopRemaining);
   }
-  return;
+  return this;   /* stock r3 = this on every path (nextInstruction returns its arg) (#390) */
 }
 
 /* R300VMachineAssembler__vslot2_exceedsLimits @ 0x19a618 (120 bytes) */

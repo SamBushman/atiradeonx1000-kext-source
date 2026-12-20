@@ -1860,7 +1860,8 @@ int R520SchedModel__vslot2_reset(schedModel)
   *(undefined4 *)(schedModel + 0x18) = 0xffffffff;
   *(undefined4 *)(schedModel + 0x1c) = 0xffffffff;
   *(undefined4 *)(schedModel + 0x20) = 0xffffffff;
-  return ((int (*)())PackState__reset)(schedModel + 0x28);
+  ((int (*)())PackState__reset)(schedModel + 0x28);
+  return schedModel + 0x34;   /* stock tail-jumps into PackState__reset, whose loop leaves r3 = arg+12 (#390) */
 }
 
 /* KhanPs__vslot31_isNotTextureFetch @ 0x18962c (52 bytes) */

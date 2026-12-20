@@ -1595,7 +1595,8 @@ int DList__pushFront(list, node)
   undefined4 list;
   undefined4 node;
 {
-  return ((int (*)())DList__insertAfter)(node,list);
+  ((int (*)())DList__insertAfter)(node,list);
+  return node;   /* stock: r3 = node from insertAfter (#390) */
 }
 
 /* DList__initSentinel @ 0x193fa4 (16 bytes) */
