@@ -1,0 +1,14 @@
+gldEmitCurrentAttributeRegistersMasked extent 23870..23a14 (420 B) code-span; instrs reached 105 leaders 16 jt -
+  23870,23878,238a0,238a8,238d8,238e0,23908,23920,2392c,2395c,23964,23974,2397c,23990,23998,239c8
+gld_drawPixelsAtRasterPos extent 198b0..199a0 (240 B) code-span; instrs reached 57 leaders 6 jt -
+  198b0,198c4,19900,19940,19960,1998c
+PrintAttribute extent 97baf480..97baf68c (524 B) code-span; instrs reached 114 leaders 35 jt ['97baf4e4(12)', '97baf5f4(5)']
+  97baf480,97baf490,97baf4a8,97baf4b4,97baf4c8,97baf514,97baf520,97baf528,97baf530,97baf534,97baf540,97baf54c,97baf558,97baf564,97baf570,97baf57c,97baf584,97baf58c,97baf59c,97baf5a8,97baf5b4,97baf5c4,97baf5d8,97baf608,97baf614,97baf620,97baf62c,97baf634,97baf63c,97baf648,97baf64c,97baf654,97baf658,97baf660,97baf664
+__WaitSurface extent 2270..22c8 (88 B) code-span; instrs reached 18 leaders 5 jt -
+  2270,227c,2290,22a0,22c0
+ava_push_reservation_word extent 7760..7848 (232 B) code-span; instrs reached 51 leaders 12 jt -
+  7760,776c,7774,777c,7788,7798,77bc,77e0,77ec,7810,781c,7840
+ava_emit_shader_stage_setup extent 9700..9928 (552 B) code-span; instrs reached 132 leaders 15 jt -
+  9700,9734,9740,9748,9770,9790,9798,9818,983c,9850,9860,9870,98c0,98d0,9924
+_GetChunkAllocationSize extent 97b825bc..97b82668 (172 B, incl 12-entry jump table 97b825f8..97b82628) leaders 9 jt 97b825f8(12) (leader_sets.py; reach_leaders.py misses the table because the cmplwi bound is 15 insns above the bctr)
+  97b825bc,97b825dc,97b82628,97b82634,97b8263c,97b82644,97b8264c,97b82658,97b82660
