@@ -1,0 +1,25 @@
+corpus	type	row	solo_verdict	trials	blocks_hit/total	real_DT	same_copy_DT	stock_normal	rot_DT	rot_both_normal	credit	reason
+GLDriver	gld_rz	gld_resetNotificationSettings	AGREE	150	1/1	0	0	150	142	0	NO	rot both-normal 0<20
+GLDriver	gld_rz	gldUpdateTextureTargetDirtyMask	AGREE	150	5/7	0	0	150	99	0	NO	blocks 5/7; rot both-normal 0<20
+GLDriver	gld_rz	gldResetProgramEntryDefaults	AGREE	150	2/4	0	0	150	148	77	NO	blocks 2/4
+GLDriver	gld_rz	gldRemoveProgramFromList	AGREE	150	2/3	0	0	150	84	2	NO	blocks 2/3; rot both-normal 2<20
+GLDriver	gld_rz	extvsGetSymbolStorageInfo	AGREE	150	1/4	0	0	0	147	18	NO	blocks 1/4; stock-normal 0<20; rot both-normal 18<20
+GLDriver	gld_rz	extvsInitLimits	AGREE	150	1/1	0	0	150	149	149	YES (gld_h7_rz)	all gates
+GLDriver	gld_rz	arbfpInitResourceLimits	AGREE	150	1/1	0	0	150	150	136	YES (gld_h7_rz)	all gates
+GLDriver	gld_rz	gld_transformClipPlanes	AGREE	150	9/10	0	0	150	150	142	NO	blocks 9/10
+GLDriver	gld_rz	WriteMask__fromUsedLanes	AGREE	150	6/6	0	0	150	150	35	YES (gld_h7_rz)	all gates
+GLDriver	gld_rz	KhanVs__vslot22_appendRegisterBindingWithLaneArrays	AGREE	150	5/5	0	0	150	148	8	NO	rot both-normal 8<20
+GLDriver	gld_rz	FudoPs__vslot69_shouldFlattenIf	AGREE	150	1/24	0	0	0	98	0	NO	blocks 1/24; stock-normal 0<20; rot both-normal 0<20
+GLDriver	gld_rz	R520SchedModel__vslot2_reset	AGREE	150	1/1	0	0	150	150	16	NO	rot both-normal 16<20
+GLDriver	gld_rz	DList__pushBack	AGREE	150	1/1	0	0	21	7	0	NO	rot DT 7<20; rot both-normal 0<20
+GLDriver	gld_rz	DList__pushFront	AGREE	150	1/1	0	0	19	43	1	NO	stock-normal 19<20; rot both-normal 1<20
+GLDriver	gld_rz	R300VMachineAssembler__copyControlFlowToOutput	AGREE	149	0/4	0	0	0	141	4	NO	blocks 0/4; stock-normal 0<20; rot both-normal 4<20
+GLDriver	gld_rz	R300VMachineAssembler__transitionState	DIFF	147	11/13	6	0	83	143	41	NO	solo DIFF; blocks 11/13; real/copy DT
+GLDriver	gld_rz	R520MachineAssembler__vslot79_setTexCompareFlags	AGREE	150	6/15	0	0	148	149	138	NO	blocks 6/15
+GLDriver	gld_ctx	gldRemoveProgramFromList	AGREE	150	2/3	0	0	150	91	0	NO	blocks 2/3; rot both-normal 0<20
+GLDriver	gld_ctx	extvsPrepareHardwareProgram	AGREE	150	1/554	0	0	0	53	0	NO	blocks 1/554; stock-normal 0<20; rot both-normal 0<20
+GLDriver	gld_ctx	IRInst__query68AndWord4fNotMasked	AGREE	150	0/7	0	0	0	150	0	NO	blocks 0/7; stock-normal 0<20; rot both-normal 0<20
+GLDriver	gld_ctx	Compiler__initStaticLocals	AGREE	150	1269/1522	0	0	150	150	0	NO	blocks 1269/1522; rot both-normal 0<20
+GLDriver	gld_ctx	R300VMachineAssembler__vslot14_assembleInstruction	AGREE	150	0/38	0	0	0	113	0	NO	blocks 0/38; stock-normal 0<20; rot both-normal 0<20
+GLDriver	gld_imp	Compiler__initStaticLocals	UNCOVERED-mismatch-no-effect	150	1269/1522	0	0	150	0	0	NO	solo UNCOVERED-mismatch-no-effect; blocks 1269/1522; rot DT 0<20; rot both-normal 0<20
+VA	va_rz	ava_clear_list_marker	UNCOVERED-mismatch-no-effect	150	1/1	0	0	14	0	0	NO	solo UNCOVERED-mismatch-no-effect; stock-normal 14<20; rot DT 0<20; rot both-normal 0<20
