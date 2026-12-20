@@ -1,0 +1,8 @@
+#row	head_run	partner
+_glTexGendv_CompExec	gleng_p2_16_b12 (gleng_pt_real fnfuzz_cov, plain env)	_glIndexs_CompExec
+_glTexGendv_CompExec	gleng_p2_16_b12 (gleng_pt_real fnfuzz_cov, plain env)	_glRasterPos3s_CompExec
+_glTexGenfv_CompExec	gleng_p2_16_b12 (gleng_pt_real fnfuzz_cov, plain env)	_glTexGendv_Comp
+_glTexGenfv_CompExec	gleng_p2_16_b12 (gleng_pt_real fnfuzz_cov, plain env)	_glTexGeniv_Exec
+_gleCreateEnableHashTable	gleng_p2_13_b12 (gleng_pt_real fnfuzz_cov, plain env)	_LFSParserCreate
+_gleCreateEnableHashTable	gleng_p2_13_b12 (gleng_pt_real fnfuzz_cov, plain env)	_LFSStreamCreate
+_gleCreateEnableHashTable	gleng_p2_13_b12 (gleng_pt_real fnfuzz_cov, plain env)	_gleInitFuncCache

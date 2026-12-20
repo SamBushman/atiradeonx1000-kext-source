@@ -1,0 +1,1 @@
+addrchk p2_16_b12/ledger.tsv + p2_13_b12/ledger.tsv (head ledgers of the credited rows): 0 mismatch, 0 name-absent (md5 3e00644a); rot ledgers carry partner addresses by design, retchk ok (j58 per-file)

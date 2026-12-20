@@ -1,0 +1,24 @@
+#row	head_run	partner
+_glColor3bv_CompExec	gleng_pt/vcompexec (fnfuzz_cov + F spec fr_gleng_vcompexec.spec)	_glColor3dv_CompExec
+_glColor3dv_CompExec	gleng_pt/vcompexec (fnfuzz_cov + F spec fr_gleng_vcompexec.spec)	_glColor3sv_CompExec
+_glColor3sv_CompExec	gleng_pt/vcompexec (fnfuzz_cov + F spec fr_gleng_vcompexec.spec)	_glColor3uiv_CompExec
+_glColor3usv_CompExec	gleng_pt/vcompexec (fnfuzz_cov + F spec fr_gleng_vcompexec.spec)	_glColor4bv_CompExec
+_glColor4bv_CompExec	gleng_pt/vcompexec (fnfuzz_cov + F spec fr_gleng_vcompexec.spec)	_glColor4dv_CompExec
+_glColor4dv_CompExec	gleng_pt/vcompexec (fnfuzz_cov + F spec fr_gleng_vcompexec.spec)	_glColor4sv_CompExec
+_glColor4sv_CompExec	gleng_pt/vcompexec (fnfuzz_cov + F spec fr_gleng_vcompexec.spec)	_glColor4uiv_CompExec
+_glColor4usv_CompExec	gleng_pt/vcompexec (fnfuzz_cov + F spec fr_gleng_vcompexec.spec)	_glIndexdv_CompExec
+_glIndexubv_CompExec	gleng_pt/vcompexec (fnfuzz_cov + F spec fr_gleng_vcompexec.spec)	_glSecondaryColor3dv_CompExec
+_glMultiTexCoord1sv_CompExec	gleng_pt/vcompexec (fnfuzz_cov + F spec fr_gleng_vcompexec.spec)	_glMultiTexCoord2dv_CompExec
+_glMultiTexCoord2sv_CompExec	gleng_pt/vcompexec (fnfuzz_cov + F spec fr_gleng_vcompexec.spec)	_glMultiTexCoord3fv_CompExec
+_glMultiTexCoord3sv_CompExec	gleng_pt/vcompexec (fnfuzz_cov + F spec fr_gleng_vcompexec.spec)	_glMultiTexCoord4dv_CompExec
+_glMultiTexCoord4dv_CompExec	gleng_pt/vcompexec (fnfuzz_cov + F spec fr_gleng_vcompexec.spec)	_glTexCoord2sv_CompExec
+_glPolygonStipple_CompExec	gleng_pt/vcompexec (fnfuzz_cov + F spec fr_gleng_vcompexec.spec)	_glTexCoord1dv_CompExec
+_glSecondaryColor3fv_CompExec	gleng_pt/vcompexec (fnfuzz_cov + F spec fr_gleng_vcompexec.spec)	_glSecondaryColor3iv_CompExec
+_glSecondaryColor3iv_CompExec	gleng_pt/vcompexec (fnfuzz_cov + F spec fr_gleng_vcompexec.spec)	_glSecondaryColor3sv_CompExec
+_glSecondaryColor3sv_CompExec	gleng_pt/vcompexec (fnfuzz_cov + F spec fr_gleng_vcompexec.spec)	_glSecondaryColor3ubv_CompExec
+_glSecondaryColor3usv_CompExec	gleng_pt/vcompexec (fnfuzz_cov + F spec fr_gleng_vcompexec.spec)	_glPolygonStipple_CompExec
+_glTexCoord1sv_CompExec	gleng_pt/vcompexec (fnfuzz_cov + F spec fr_gleng_vcompexec.spec)	_glTexCoord2dv_CompExec
+_glTexCoord2iv_CompExec	gleng_pt/vcompexec (fnfuzz_cov + F spec fr_gleng_vcompexec.spec)	_glTexCoord3dv_CompExec
+_glTexCoord2sv_CompExec	gleng_pt/vcompexec (fnfuzz_cov + F spec fr_gleng_vcompexec.spec)	_glTexCoord4sv_CompExec
+_glTexCoord3iv_CompExec	gleng_pt/vcompexec (fnfuzz_cov + F spec fr_gleng_vcompexec.spec)	_glTexCoord4dv_CompExec
+_glTexGeniv_CompExec	gleng_pt/vcompexec (fnfuzz_cov + F spec fr_gleng_vcompexec.spec)	_glColor3bv_CompExec
