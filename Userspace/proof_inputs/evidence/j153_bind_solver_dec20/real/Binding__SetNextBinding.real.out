@@ -1,0 +1,12 @@
+AT Binding__SetNextBinding                  trial 0 mode 0: stock st=10 r3=00000000 dg=d82c7f44 | rebuilt st=10 r3=00000000 dg=d82c7f44 | args 0 50001000 99a00ee3 9490e73c 0
+AT Binding__SetNextBinding                  trial 1 mode 0: stock st=10 r3=00000000 dg=c5e8e6da | rebuilt st=10 r3=00000000 dg=c5e8e6da | args 0 50001000 0 0 9
+IMP Binding__SetNextBinding                  live 0/2 trials (2 ended in a fault in both images), 0 calls, imports: -
+UNINF Binding__SetNextBinding                  97bb04d0 (pp->i) every one of 2 trials ended in a signal in both images
+AT Binding__SetNextBindingInHash            trial 0 mode 0: stock st=10 r3=00000000 dg=cf1e53ac | rebuilt st=10 r3=00000000 dg=cf1e53ac | args 0 50001000 bf1444bb d b
+AT Binding__SetNextBindingInHash            trial 1 mode 0: stock st=10 r3=00000000 dg=1cb73c2f | rebuilt st=10 r3=00000000 dg=1cb73c2f | args 0 50001000 fffffff1 0 7
+IMP Binding__SetNextBindingInHash            live 0/2 trials (2 ended in a fault in both images), 0 calls, imports: -
+UNINF Binding__SetNextBindingInHash            97bb04d8 (pp->i) every one of 2 trials ended in a signal in both images
+lazystock2: 4 second stock runs skipped (trials where stock and rebuilt agreed)
+interposer: 0 of 2 functions reached at least one stubbed import in a trial that ended normally in both images
+fnfuzz: 2 functions, 4 trials (each: stock twice + rebuilt); 0 differ, 2 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS

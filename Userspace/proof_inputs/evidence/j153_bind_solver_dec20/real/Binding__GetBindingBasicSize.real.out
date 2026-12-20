@@ -1,0 +1,8 @@
+AT Binding__GetBindingBasicSize             trial 0 mode 0: stock st=10 r3=00000000 dg=6be42717 | rebuilt st=10 r3=00000000 dg=6be42717 | args 0 8 503d32c8 0 3fffff
+AT Binding__GetBindingBasicSize             trial 1 mode 0: stock st=10 r3=00000000 dg=7e56a039 | rebuilt st=10 r3=00000000 dg=7e56a039 | args 0 fffffff7 0 fffff 2cc6be86
+IMP Binding__GetBindingBasicSize             live 0/2 trials (2 ended in a fault in both images), 0 calls, imports: -
+UNINF Binding__GetBindingBasicSize             97bb0490 (p->i) every one of 2 trials ended in a signal in both images
+lazystock2: 2 second stock runs skipped (trials where stock and rebuilt agreed)
+interposer: 0 of 1 functions reached at least one stubbed import in a trial that ended normally in both images
+fnfuzz: 1 functions, 2 trials (each: stock twice + rebuilt); 0 differ, 1 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS

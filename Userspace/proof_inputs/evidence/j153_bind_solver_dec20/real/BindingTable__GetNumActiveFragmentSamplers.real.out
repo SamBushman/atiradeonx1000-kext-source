@@ -1,0 +1,8 @@
+AT BindingTable__GetNumActiveFragmentSamplers trial 0 mode 0: stock st=10 r3=00000000 dg=615cbd0a | rebuilt st=10 r3=00000000 dg=615cbd0a | args 0 10 4 d98 0
+AT BindingTable__GetNumActiveFragmentSamplers trial 1 mode 0: stock st=10 r3=00000000 dg=804baa30 | rebuilt st=10 r3=00000000 dg=804baa30 | args 0 0 831 8 2
+IMP BindingTable__GetNumActiveFragmentSamplers live 0/2 trials (2 ended in a fault in both images), 0 calls, imports: -
+UNINF BindingTable__GetNumActiveFragmentSamplers 97bb1a6c (p->i) every one of 2 trials ended in a signal in both images
+lazystock2: 2 second stock runs skipped (trials where stock and rebuilt agreed)
+interposer: 0 of 1 functions reached at least one stubbed import in a trial that ended normally in both images
+fnfuzz: 1 functions, 2 trials (each: stock twice + rebuilt); 0 differ, 1 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS

@@ -1,0 +1,8 @@
+AT Binding__GetBindingSlots                 trial 0 mode 0: stock st=10 r3=00000000 dg=4accfb06 | rebuilt st=10 r3=00000000 dg=4accfb06 | args 0 fffffffc fffffff3 ffffffff 7
+AT Binding__GetBindingSlots                 trial 1 mode 0: stock st=10 r3=00000000 dg=801f4441 | rebuilt st=10 r3=00000000 dg=801f4441 | args 0 c7415744 fb9f45cf 1 3
+IMP Binding__GetBindingSlots                 live 0/2 trials (2 ended in a fault in both images), 0 calls, imports: -
+UNINF Binding__GetBindingSlots                 97bb0498 (p->i) every one of 2 trials ended in a signal in both images
+lazystock2: 2 second stock runs skipped (trials where stock and rebuilt agreed)
+interposer: 0 of 1 functions reached at least one stubbed import in a trial that ended normally in both images
+fnfuzz: 1 functions, 2 trials (each: stock twice + rebuilt); 0 differ, 1 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS

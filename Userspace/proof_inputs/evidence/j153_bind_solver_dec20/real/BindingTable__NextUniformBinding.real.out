@@ -1,0 +1,7 @@
+AT BindingTable__NextUniformBinding         trial 0 mode 0: stock st=0 r3=4f001434 dg=c8705979 | rebuilt st=0 r3=4f001434 dg=c8705979 | args 0 50001000 8 40 f
+AT BindingTable__NextUniformBinding         trial 1 mode 0: stock st=0 r3=4f000384 dg=e802e448 | rebuilt st=0 r3=4f000384 dg=e802e448 | args 0 50001000 4 fab0224b 0
+IMP BindingTable__NextUniformBinding         live 0/2 trials (0 ended in a fault in both images), 0 calls, imports: -
+lazystock2: 2 second stock runs skipped (trials where stock and rebuilt agreed)
+interposer: 0 of 1 functions reached at least one stubbed import in a trial that ended normally in both images
+fnfuzz: 1 functions, 2 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS

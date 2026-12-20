@@ -1,1 +1,3 @@
 j153 (fork H, G5 Dec 20 09:3x-09:42): glprog Binding + BindingTable families, F spec fam_glp_Binding*.spec (md5s in md5_inputs.txt), 2 real trials GCALLDUMP, no LISTCTX, one solver run per row, binary fnfuzz_stubfn_cov17big2 md5 28e6b90e8f9da7aa0f24ae2b2326579b. out/ = 44 bind_<row>.log from ~/rung3/fnf_F/d_solver/out. Not ingested for credit: F decides.
+
+real/: the actual per-row outputs <row>.real.{out,err,tsv} (44 rows), copied Dec 20 from ~/rung3/fnf_F/d_solver/out (the out/bind_*.log files are only the one-line digest + SPEC line). The GCALLDUMP bootstrap lines are in real/*.err ("[S gcall ...]"); AT/DT lines + RESULT in real/*.out.

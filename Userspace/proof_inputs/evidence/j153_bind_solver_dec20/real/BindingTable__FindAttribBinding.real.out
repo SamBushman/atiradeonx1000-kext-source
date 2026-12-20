@@ -1,0 +1,10 @@
+AT BindingTable__FindAttribBinding          trial 0 mode 0: stock st=0 r3=00000000 dg=924b9c4a | rebuilt st=0 r3=00000000 dg=924b9c4a | args 1b00d80 50001000 d 2 ef3eb266
+AT BindingTable__FindAttribBinding          trial 1 mode 0: stock st=0 r3=00000000 dg=935f73e4 | rebuilt st=0 r3=00000000 dg=935f73e4 | args 1b00d80 50001000 fffffff6 6e7d839a 0
+IMP BindingTable__FindAttribBinding          live 2/2 trials (0 ended in a fault in both images), 8 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+AT BindingTable__FindAttribBindingLocationByName trial 0 mode 0: stock st=0 r3=ffffffff dg=11b66db0 | rebuilt st=0 r3=ffffffff dg=11b66db0 | args 1b00d80 50001000 0 50384608 fffffffe
+AT BindingTable__FindAttribBindingLocationByName trial 1 mode 0: stock st=0 r3=ffffffff dg=b87a5a03 | rebuilt st=0 r3=ffffffff dg=b87a5a03 | args 1b00d80 50001000 89a849d5 504436f4 2
+IMP BindingTable__FindAttribBindingLocationByName live 2/2 trials (0 ended in a fault in both images), 16 calls, imports: free malloc pthread_mutex_unlock pthread_mutex_lock
+lazystock2: 4 second stock runs skipped (trials where stock and rebuilt agreed)
+interposer: 2 of 2 functions reached at least one stubbed import in a trial that ended normally in both images
+fnfuzz: 2 functions, 4 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS

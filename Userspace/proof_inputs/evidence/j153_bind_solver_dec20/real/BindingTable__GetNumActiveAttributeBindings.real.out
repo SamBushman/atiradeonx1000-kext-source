@@ -1,0 +1,8 @@
+AT BindingTable__GetNumActiveAttributeBindings trial 0 mode 0: stock st=10 r3=00000000 dg=d2146dbb | rebuilt st=10 r3=00000000 dg=d2146dbb | args 0 fffffffc 6 5020ca40 fffffff3
+AT BindingTable__GetNumActiveAttributeBindings trial 1 mode 0: stock st=10 r3=00000000 dg=9277064c | rebuilt st=10 r3=00000000 dg=9277064c | args 0 800 5020a064 7 710b9cd1
+IMP BindingTable__GetNumActiveAttributeBindings live 0/2 trials (2 ended in a fault in both images), 0 calls, imports: -
+UNINF BindingTable__GetNumActiveAttributeBindings 97bb1a1c (p->i) every one of 2 trials ended in a signal in both images
+lazystock2: 2 second stock runs skipped (trials where stock and rebuilt agreed)
+interposer: 0 of 1 functions reached at least one stubbed import in a trial that ended normally in both images
+fnfuzz: 1 functions, 2 trials (each: stock twice + rebuilt); 0 differ, 1 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS

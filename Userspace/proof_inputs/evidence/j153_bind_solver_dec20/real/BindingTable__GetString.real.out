@@ -1,0 +1,8 @@
+AT BindingTable__GetString                  trial 0 mode 0: stock st=10 r3=00000000 dg=1350b735 | rebuilt st=10 r3=00000000 dg=1350b735 | args 0 4 0 3 a
+AT BindingTable__GetString                  trial 1 mode 0: stock st=10 r3=00000000 dg=3f7cbf0b | rebuilt st=10 r3=00000000 dg=3f7cbf0b | args 0 1 100 98c7d940 6
+IMP BindingTable__GetString                  live 0/2 trials (2 ended in a fault in both images), 0 calls, imports: -
+UNINF BindingTable__GetString                  97bb1a74 (pi->i) every one of 2 trials ended in a signal in both images
+lazystock2: 2 second stock runs skipped (trials where stock and rebuilt agreed)
+interposer: 0 of 1 functions reached at least one stubbed import in a trial that ended normally in both images
+fnfuzz: 1 functions, 2 trials (each: stock twice + rebuilt); 0 differ, 1 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
