@@ -46,6 +46,12 @@ type FM_PROG 0x4000 share
   set 0x3a0 0
   pick 0x3ac 0
 type FM_COMP 0x800 share
+  ptr 0x3f0 FM_PSET
+  ptr 0x3f4 FM_PSET
+  ptr 0x3e0 FM_HTAB
+  ptr 0x3e4 FM_HTAB
+  ptr 0x3e8 FM_HTAB
+  ptr 0x3d8 FM_VECT
   ptr 0x30c FM_TARGET
   ptr 0x374 FM_ARENA
   ptr 0x378 FM_ARENA
@@ -251,6 +257,18 @@ type FM_VECT 0x20
   set 0x4 0
   ptr 0x8 FM_VDAT
 type FM_VDAT 0x100
+type FM_PSET 0x400
+type FM_HTAB 0x40
+  set 0x0 1
+  ptr 0x8 FM_BKTS
+  fnq 0xc 2 0 1
+  fnq 0x10 3 0 1
+type FM_BKTS 0x10
+  ptr 0x0 FM_BKT 60
+type FM_BKT 0x20
+  set 0x0 4
+  u32 0x4 0 2
+  ptr 0x8 FM_VDAT
 type FM_DLN 0x40
 type FM_PDATA 0x100
 type FM_BITSET 0x100
@@ -264,8 +282,8 @@ type FM_BLOCK 0x400 share
   ptr 0xf8 FM_VECT
 type FM_IRI 0x1c0
   ptr 0x0 FM_VT
-  ptr 0x4 FM_IRIL 70
-  ptr 0x8 FM_IRIL 70
+  ptr 0x4 FM_IRIL
+  ptr 0x8 FM_IRIL
   pick 0x14 0 2 0x200
   pick 0x84 0
   ptr 0x88 FM_OPINFO
@@ -288,6 +306,17 @@ type FM_IRI 0x1c0
 '''
 ptr_names=re.compile(r'^(inst\d?|srcInst|newSource|source|src|use|def|producer|creator|dstInst|other\w*)$')
 out=['# FAMILY spec: GLDriver %s__* (%d open rows), fork F Dec 20 (gen_gld_ir.py). Object model in the generator docstring. NOT G5-run; emulator-measured per member in %s.measure.tsv.'%(C,len(rows),'fam_gld_'+C),T]
+
+def arg0type(name,ps,limit):
+    """first-param object by the largest field offset the body reads: >= limit means the arg is a bigger object (Compiler / Program), chosen by their signature offsets"""
+    b=GD.get(name)
+    if not b or not ps: return None
+    body=b[2]; p=re.escape(ps[0])
+    offs={int(x,16) for x in re.findall(r'\(%s \+ (0x[0-9a-f]+)\)'%p,body)}|{int(x) for x in re.findall(r'\(%s \+ (\d+)\)'%p,body)}
+    if not offs or max(offs)<limit: return None
+    if offs&{0x30c,0x374,0x378,0x6c4,0x658,0x3f0,0x3f4,0x3f8}: return 'FM_COMP'
+    if offs&{0x384,0x388,0x394,0x398,0x3bc,0x37c,0x3a0,0x3ac}: return 'FM_PROG'
+    return None
 tsv=[]
 for c in rows:
     ps,ty=decl.get(c[1],([],{}))
@@ -299,6 +328,7 @@ for c in rows:
             ptype=ty.get(p,'')
             fp=bool(re.match(r'\s*(float|double)\b',ptype))
             if fp: continue
+            if i==0 and C in('IRInst','Inst','ValueKey') and arg0type(c[1],ps,0x240 if C=='ValueKey' else 0x1c0): out.append('  arg 0 ptr %s'%arg0type(c[1],ps,0x240 if C=='ValueKey' else 0x1c0)); continue
             if c[1]=='IRInst__literalForLane': out.append(['  arg 0 pick 0 1 2 3 4 5 6 7','  arg 1 pick 0 1 2 3','  arg 2 ptr FM_BUF','  arg 3 ptr FM_BUF'][i]); continue
             if i==0 and C in('IRInst','Inst'): out.append('  arg 0 ptr FM_IRI')
             elif i==0 and C=='ValueKey': out.append('  arg 0 ptr FM_VKEY')
@@ -322,7 +352,7 @@ for c in rows:
 
 # light IRInst copy for 3rd+ IRInst args (pool): leaves terminal, no recursion
 _m=re.search(r'type FM_IRI 0x1c0\n(?:  .*\n)+',T+'\n')
-_l=_m.group(0).replace('type FM_IRI 0x1c0','type FM_IRIL 0x1c0').replace('FM_VREG','FM_VREG0').replace('FM_LEAF','FM_LEAF0').replace('  ptr 0x4 FM_IRIL 70\n','').replace('  ptr 0x8 FM_IRIL 70\n','')
+_l=_m.group(0).replace('type FM_IRI 0x1c0','type FM_IRIL 0x1c0').replace('FM_VREG','FM_VREG0').replace('FM_LEAF','FM_LEAF0').replace('  ptr 0x4 FM_IRIL\n','').replace('  ptr 0x8 FM_IRIL\n','')
 T=T+'\ntype FM_VREG0 0x200\n  ptr 0x2c FM_VEC\n  ptr 0xb0 FM_LEAF0\n  pick 0x98 0 3 5\n  pick 0x178 0 0xffffffff\n'+_l
 _o=[];_n=0
 for _x in out:

@@ -1,4 +1,4 @@
-# FAMILY spec: GLDriver Compiler__* (48 open rows), fork F Dec 20 (gen_gld_ir.py). Object model in the generator docstring. NOT G5-run; emulator-measured per member in fam_gld_Compiler.measure.tsv.
+# FAMILY spec: GLDriver Compiler__* (46 open rows), fork F Dec 20 (gen_gld_ir.py). Object model in the generator docstring. NOT G5-run; emulator-measured per member in fam_gld_Compiler.measure.tsv.
 type FM_ARENA 0x4000 share
   self 0x8 0x100
   self 0x10 0x3f00
@@ -24,6 +24,12 @@ type FM_PROG 0x4000 share
   set 0x3a0 0
   pick 0x3ac 0
 type FM_COMP 0x800 share
+  ptr 0x3f0 FM_PSET
+  ptr 0x3f4 FM_PSET
+  ptr 0x3e0 FM_HTAB
+  ptr 0x3e4 FM_HTAB
+  ptr 0x3e8 FM_HTAB
+  ptr 0x3d8 FM_VECT
   ptr 0x30c FM_TARGET
   ptr 0x374 FM_ARENA
   ptr 0x378 FM_ARENA
@@ -229,6 +235,18 @@ type FM_VECT 0x20
   set 0x4 0
   ptr 0x8 FM_VDAT
 type FM_VDAT 0x100
+type FM_PSET 0x400
+type FM_HTAB 0x40
+  set 0x0 1
+  ptr 0x8 FM_BKTS
+  fnq 0xc 2 0 1
+  fnq 0x10 3 0 1
+type FM_BKTS 0x10
+  ptr 0x0 FM_BKT 60
+type FM_BKT 0x20
+  set 0x0 4
+  u32 0x4 0 2
+  ptr 0x8 FM_VDAT
 type FM_DLN 0x40
 type FM_PDATA 0x100
 type FM_BITSET 0x100
@@ -242,8 +260,8 @@ type FM_BLOCK 0x400 share
   ptr 0xf8 FM_VECT
 type FM_IRI 0x1c0
   ptr 0x0 FM_VT
-  ptr 0x4 FM_IRIL 70
-  ptr 0x8 FM_IRIL 70
+  ptr 0x4 FM_IRIL
+  ptr 0x8 FM_IRIL
   pick 0x14 0 2 0x200
   pick 0x84 0
   ptr 0x88 FM_OPINFO
@@ -303,10 +321,6 @@ func Compiler__isOptionEnabled
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-func Compiler__applyRequestFlags
-  gcall @IS Compiler__initStaticLocals 0
-  arg 0 ptr FM_COMP
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
 func Compiler__logf
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
@@ -322,9 +336,6 @@ func Compiler__setOption
   arg 0 ptr FM_COMP
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
   arg 2 pick 0 1 2 3 4 0x31 0xffffffff
-func Compiler__timerOutputFileName
-  gcall @IS Compiler__initStaticLocals 0
-  arg 0 ptr FM_COMP
 func Compiler__releaseOutputBuffer
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP

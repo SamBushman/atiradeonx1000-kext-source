@@ -2,11 +2,9 @@
 Compiler__createFromRequest_da0c0	0xda0c0	192	2	outState,request	NO-EVIDENCE
 Compiler__createFromRequest	0xda4b8	192	2	state,request	NO-EVIDENCE
 Compiler__isOptionEnabled	0xe07dc	84	2	compiler,optionId	NOT-ESTABLISHED
-Compiler__applyRequestFlags	0xe0cd0	308	2	compiler,requestFlags	NO-EVIDENCE
 Compiler__logf	0xe0e0c	28	5	unusedArg1,unusedArg2,unusedArg3,unusedArg4,unusedArg5	NO-EVIDENCE
 Compiler__clearOutputChunks	0xe0e28	116	1	compiler	NOT-ESTABLISHED
 Compiler__setOption	0xe0ee8	1184	3	compiler,optionName,value	NO-EVIDENCE
-Compiler__timerOutputFileName	0xe1464	28	1	inst	NO-EVIDENCE
 Compiler__releaseOutputBuffer	0xe1484	80	1	compiler	NOT-ESTABLISHED
 Compiler__setQueriedTableEntry4d4	0xe14e4	80	3	compiler,queryArg,tableIndex	NOT-ESTABLISHED
 Compiler__allocateOrFail	0xe1564	84	2	compiler,size	NOT-ESTABLISHED

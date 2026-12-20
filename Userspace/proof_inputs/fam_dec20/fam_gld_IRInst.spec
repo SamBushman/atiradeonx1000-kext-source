@@ -24,6 +24,12 @@ type FM_PROG 0x4000 share
   set 0x3a0 0
   pick 0x3ac 0
 type FM_COMP 0x800 share
+  ptr 0x3f0 FM_PSET
+  ptr 0x3f4 FM_PSET
+  ptr 0x3e0 FM_HTAB
+  ptr 0x3e4 FM_HTAB
+  ptr 0x3e8 FM_HTAB
+  ptr 0x3d8 FM_VECT
   ptr 0x30c FM_TARGET
   ptr 0x374 FM_ARENA
   ptr 0x378 FM_ARENA
@@ -229,6 +235,18 @@ type FM_VECT 0x20
   set 0x4 0
   ptr 0x8 FM_VDAT
 type FM_VDAT 0x100
+type FM_PSET 0x400
+type FM_HTAB 0x40
+  set 0x0 1
+  ptr 0x8 FM_BKTS
+  fnq 0xc 2 0 1
+  fnq 0x10 3 0 1
+type FM_BKTS 0x10
+  ptr 0x0 FM_BKT 60
+type FM_BKT 0x20
+  set 0x0 4
+  u32 0x4 0 2
+  ptr 0x8 FM_VDAT
 type FM_DLN 0x40
 type FM_PDATA 0x100
 type FM_BITSET 0x100
@@ -242,8 +260,8 @@ type FM_BLOCK 0x400 share
   ptr 0xf8 FM_VECT
 type FM_IRI 0x1c0
   ptr 0x0 FM_VT
-  ptr 0x4 FM_IRIL 70
-  ptr 0x8 FM_IRIL 70
+  ptr 0x4 FM_IRIL
+  ptr 0x8 FM_IRIL
   pick 0x14 0 2 0x200
   pick 0x84 0
   ptr 0x88 FM_OPINFO
@@ -293,8 +311,8 @@ type FM_IRIL 0x1c0
 
 type R1x0_FM_IRI 0x1c0
   ptr 0x0 FM_VT
-  ptr 0x4 FM_IRIL 70
-  ptr 0x8 FM_IRIL 70
+  ptr 0x4 FM_IRIL
+  ptr 0x8 FM_IRIL
   pick 0x14 0 2 0x200
   ptr 0x88 FM_OPINFO
   ptr 0x8c FM_VREG
@@ -319,8 +337,8 @@ type R2x1_FM_OPINFO 0x40
   pick 0x8 0x0 0x11 0x12 0x13
 type R2x1_FM_IRI 0x1c0
   ptr 0x0 FM_VT
-  ptr 0x4 FM_IRIL 70
-  ptr 0x8 FM_IRIL 70
+  ptr 0x4 FM_IRIL
+  ptr 0x8 FM_IRIL
   pick 0x14 0 2 0x200
   pick 0x84 0
   ptr 0x88 R2x1_FM_OPINFO
@@ -342,8 +360,8 @@ type R2x1_FM_IRI 0x1c0
   set 0x14c 0x77
 type R3x5_R3x4_R3x3_FM_IRI 0x1c0
   ptr 0x0 FM_VT
-  ptr 0x4 FM_IRIL 70
-  ptr 0x8 FM_IRIL 70
+  ptr 0x4 FM_IRIL
+  ptr 0x8 FM_IRIL
   pick 0x14 0 2 0x200
   ptr 0x88 FM_OPINFO
   ptr 0x8c FM_VREG
@@ -368,8 +386,8 @@ type R4x6_FM_OPINFO 0x40
   pick 0x8 0x0 0xaa 0xab 0xac
 type R4x6_FM_IRI 0x1c0
   ptr 0x0 FM_VT
-  ptr 0x4 FM_IRIL 70
-  ptr 0x8 FM_IRIL 70
+  ptr 0x4 FM_IRIL
+  ptr 0x8 FM_IRIL
   pick 0x14 0 2 0x200
   pick 0x84 0
   ptr 0x88 R4x6_FM_OPINFO
@@ -391,8 +409,8 @@ type R4x6_FM_IRI 0x1c0
   set 0x14c 0x77
 type R5x8_FM_IRI 0x1c0
   ptr 0x0 FM_VT
-  ptr 0x4 FM_IRIL 70
-  ptr 0x8 FM_IRIL 70
+  ptr 0x4 FM_IRIL
+  ptr 0x8 FM_IRIL
   pick 0x14 0 2 0x200
   ptr 0x88 FM_OPINFO
   ptr 0x8c FM_VREG
@@ -414,8 +432,8 @@ type R5x8_FM_IRI 0x1c0
   pick 0x84 0x0 0x1 0xffffffff
 type R6x9_FM_IRI 0x1c0
   ptr 0x0 FM_VT
-  ptr 0x4 FM_IRIL 70
-  ptr 0x8 FM_IRIL 70
+  ptr 0x4 FM_IRIL
+  ptr 0x8 FM_IRIL
   pick 0x14 0 2 0x200
   ptr 0x88 FM_OPINFO
   ptr 0x8c FM_VREG
@@ -437,8 +455,8 @@ type R6x9_FM_IRI 0x1c0
   pick 0x84 0x0 0x1 0xffffffff
 type R7x11_R7x10_FM_IRI 0x1c0
   ptr 0x0 FM_VT
-  ptr 0x4 FM_IRIL 70
-  ptr 0x8 FM_IRIL 70
+  ptr 0x4 FM_IRIL
+  ptr 0x8 FM_IRIL
   pick 0x14 0 2 0x200
   ptr 0x88 FM_OPINFO
   ptr 0x8c FM_VREG
@@ -463,8 +481,8 @@ type R8x12_FM_OPINFO 0x40
   pick 0x8 0x0 0xa5 0xa6 0xa7
 type R8x12_FM_IRI 0x1c0
   ptr 0x0 FM_VT
-  ptr 0x4 FM_IRIL 70
-  ptr 0x8 FM_IRIL 70
+  ptr 0x4 FM_IRIL
+  ptr 0x8 FM_IRIL
   pick 0x14 0 2 0x200
   pick 0x84 0
   ptr 0x88 R8x12_FM_OPINFO
@@ -525,7 +543,7 @@ func IRInst__isForwardable
   arg 2 ptr FM_COMP
 func IRInst__bindOperandRegisters
   gcall @IS Compiler__initStaticLocals 0
-  arg 0 ptr FM_IRI
+  arg 0 ptr FM_PROG
   arg 1 ptr FM_IRI
 func IRInst__tryFoldOutputScale
   gcall @IS Compiler__initStaticLocals 0
@@ -679,12 +697,12 @@ func IRInst__literalForLane
   arg 3 ptr FM_BUF
 func IRInst__applyDescriptorSelects
   gcall @IS Compiler__initStaticLocals 0
-  arg 0 ptr FM_IRI
+  arg 0 ptr FM_COMP
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
   arg 2 pick 0 1 2 3 4 0x31 0xffffffff
   arg 3 ptr FM_IRI
   arg 4 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 5 ptr FM_IRIL
+  arg 5 ptr FM_IRI
   arg 6 pick 0 1 2 3 4 0x31 0xffffffff
 func IRInst__applyDescriptorSwizzle
   gcall @IS Compiler__initStaticLocals 0

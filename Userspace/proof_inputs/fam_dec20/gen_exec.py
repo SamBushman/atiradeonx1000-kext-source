@@ -6,8 +6,10 @@ decl={}
 for f in sorted(glob.glob(W+'/GLEngine/ppc/part_*.c')):
     t=open(f,errors='replace').read()
     for m in re.finditer(r'^(?:[a-z_0-9 ]+?[ *])(_?\w+)\(([^)\n]*)\)\s*\n((?:  [^\n]*;\n)*)\{',t,re.M):
-        n=m.group(1); ps=[p.strip() for p in m.group(2).split(',') if p.strip()]
+        n=m.group(1); ps=[p.strip().split()[-1].lstrip('*') for p in m.group(2).split(',') if p.strip()]
         ty={}
+        for p_ in m.group(2).split(','):
+            if p_.strip(): ty[p_.strip().split()[-1].lstrip('*')]=p_.strip()
         for d in m.group(3).split(';\n'):
             d=d.strip()
             if d: 
@@ -49,8 +51,8 @@ for l in open(os.path.expanduser('~/g5logs/proof_ledger/wt/Userspace/PROOF_LEDGE
     if c[0]=='GLEngine' and c[5] in('NOT-ESTABLISHED','NO-EVIDENCE') and re.search(r'_(Exec|ListExec)$',c[1]): rows[c[1]]=c
 base=open(W+'/proof_inputs/gleng_carry_dec20/fr_glColor3d_CompExec.spec').read().split('func _glColor3d_CompExec')[0]
 base=re.sub(r'(?m)^#.*\n','',base).replace('C3_CTX','EX_CTX')
-base=base.replace('  u16 0x4a10 0 65535\n','  u16 0x4a10 {A410}\n').replace('  pick 0x7574 0 0x502\n','  pick 0x7574 0 0x501\n  objfill 0x5000 0x400\n  ptr 0x5148 EX_SHP\n')
-out=['# FAMILY spec: GLEngine *_Exec / *_ListExec (%d open rows), fork F Dec 20 (gen_exec.py). ctx = GL context: +0x4a10 short (alt A: >= 0x8000 so `-1 < (short)` fails -> state OK path; alt B: 0..0x7fff), +0x7574 error latch, +0x53e8 list header, +0x4de0/+0x4df8 hook, objfill block at +0x5000. Args typed from decompiled parameter names (pointer-like -> CX_DATA). RUN WITHOUT FNFUZZ_LISTCTX. NOT emulator-verified.'%len(rows),'type EX_SHP 0x8040\n  u8 0x8024 0 1\ntype CX_DATA 0x100\n  randfill 0 0x100 0x40000000\ntype CX_NAMES 0x40\n'+''.join('  pick 0x%x 0 1 2 5\n'%o for o in range(0,0x40,4))]
+base=base.replace('  u16 0x4a10 0 65535\n','  u16 0x4a10 {A410}\n').replace('  pick 0x7574 0 0x502\n','  pick 0x7574 0 0x501\n  objfill 0x5000 0x400\n  ptr 0x5148 EX_SHP\n  ptr 0x468c EX_RINF\n  ptr 0x5430 EX_O5430\n  ptr 0x5420 EX_OBJ4E0\n  ptr 0x4a60 EX_OBJ360\n  ptr 0x4684 EX_OBJ660\n  ptr 0x4dd0 EX_OBJ240\n  ptr 0x4dd4 EX_OBJ240\n  ptr 0x744c EX_OBJF0\n')
+out=['# FAMILY spec: GLEngine *_Exec / *_ListExec (%d open rows), fork F Dec 20 (gen_exec.py). ctx = GL context: +0x4a10 short (alt A: >= 0x8000 so `-1 < (short)` fails -> state OK path; alt B: 0..0x7fff), +0x7574 error latch, +0x53e8 list header, +0x4de0/+0x4df8 hook, objfill block at +0x5000. Args typed from decompiled parameter names (pointer-like -> CX_DATA). RUN WITHOUT FNFUZZ_LISTCTX. NOT emulator-verified.'%len(rows),'type EX_O5430 0x40 share\n  ptr 0x20 EX_OBJ360\ntype EX_OBJ4E0 0x4e0 share\n  randfill 0 0x4e0 0x40\ntype EX_OBJ360 0x360 share\n  randfill 0 0x360 0x40\ntype EX_OBJ660 0x660 share\n  randfill 0 0x660 0x40\ntype EX_OBJ240 0x240 share\n  randfill 0 0x240 0x40\ntype EX_OBJF0 0xf0 share\n  randfill 0 0xf0 0x40\ntype EX_RINF 0x120 share\n  u32 0x44 1 3\n  u8 0x79 0 1\n  randfill 0x80 0x40 0x40000000\ntype EX_SHP 0x8040\n  u8 0x8024 0 1\ntype CX_DATA 0x100\n  randfill 0 0x100 0x40000000\ntype CX_NAMES 0x40\n'+''.join('  pick 0x%x 0 1 2 5\n'%o for o in range(0,0x40,4))]
 shared,_,rest=base.partition('type EX_CTXA ')
 rest='type EX_CTXA '+rest
 out.append(shared)

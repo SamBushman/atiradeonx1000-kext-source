@@ -1,4 +1,20 @@
 # FAMILY spec: GLEngine *_Exec / *_ListExec (594 open rows), fork F Dec 20 (gen_exec.py). ctx = GL context: +0x4a10 short (alt A: >= 0x8000 so `-1 < (short)` fails -> state OK path; alt B: 0..0x7fff), +0x7574 error latch, +0x53e8 list header, +0x4de0/+0x4df8 hook, objfill block at +0x5000. Args typed from decompiled parameter names (pointer-like -> CX_DATA). RUN WITHOUT FNFUZZ_LISTCTX. NOT emulator-verified.
+type EX_O5430 0x40 share
+  ptr 0x20 EX_OBJ360
+type EX_OBJ4E0 0x4e0 share
+  randfill 0 0x4e0 0x40
+type EX_OBJ360 0x360 share
+  randfill 0 0x360 0x40
+type EX_OBJ660 0x660 share
+  randfill 0 0x660 0x40
+type EX_OBJ240 0x240 share
+  randfill 0 0x240 0x40
+type EX_OBJF0 0xf0 share
+  randfill 0 0xf0 0x40
+type EX_RINF 0x120 share
+  u32 0x44 1 3
+  u8 0x79 0 1
+  randfill 0x80 0x40 0x40000000
 type EX_SHP 0x8040
   u8 0x8024 0 1
 type CX_DATA 0x100
@@ -45,6 +61,14 @@ type EX_CTXAa 0x5600
   pick 0x7574 0 0x501
   objfill 0x5000 0x400
   ptr 0x5148 EX_SHP
+  ptr 0x468c EX_RINF
+  ptr 0x5430 EX_O5430
+  ptr 0x5420 EX_OBJ4E0
+  ptr 0x4a60 EX_OBJ360
+  ptr 0x4684 EX_OBJ660
+  ptr 0x4dd0 EX_OBJ240
+  ptr 0x4dd4 EX_OBJ240
+  ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
   set 0x53fc 0x8000
   set 0x5400 0x1c
@@ -65,6 +89,14 @@ type EX_CTXAb 0x5600
   pick 0x7574 0 0x501
   objfill 0x5000 0x400
   ptr 0x5148 EX_SHP
+  ptr 0x468c EX_RINF
+  ptr 0x5430 EX_O5430
+  ptr 0x5420 EX_OBJ4E0
+  ptr 0x4a60 EX_OBJ360
+  ptr 0x4684 EX_OBJ660
+  ptr 0x4dd0 EX_OBJ240
+  ptr 0x4dd4 EX_OBJ240
+  ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
   set 0x53fc 0x8000
   set 0x5400 0x1c
@@ -86,6 +118,14 @@ type EX_CTXBa 0x5600
   pick 0x7574 0 0x501
   objfill 0x5000 0x400
   ptr 0x5148 EX_SHP
+  ptr 0x468c EX_RINF
+  ptr 0x5430 EX_O5430
+  ptr 0x5420 EX_OBJ4E0
+  ptr 0x4a60 EX_OBJ360
+  ptr 0x4684 EX_OBJ660
+  ptr 0x4dd0 EX_OBJ240
+  ptr 0x4dd4 EX_OBJ240
+  ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
   set 0x53fc 0x8000
   set 0x5400 0x1c
@@ -106,6 +146,14 @@ type EX_CTXBb 0x5600
   pick 0x7574 0 0x501
   objfill 0x5000 0x400
   ptr 0x5148 EX_SHP
+  ptr 0x468c EX_RINF
+  ptr 0x5430 EX_O5430
+  ptr 0x5420 EX_OBJ4E0
+  ptr 0x4a60 EX_OBJ360
+  ptr 0x4684 EX_OBJ660
+  ptr 0x4dd0 EX_OBJ240
+  ptr 0x4dd4 EX_OBJ240
+  ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
   set 0x53fc 0x8000
   set 0x5400 0x1c
@@ -210,47 +258,15 @@ func _glUnmapBuffer_Exec
 func _glUseProgramObjectARB_Exec
   arg 0 ptr EX_CTXAa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 ptr CX_DATA
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
-  arg 4 pick 0 1 2 3 4 0x1700 0x1701
-  arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
 func _glUseProgramObjectARB_Exec
   arg 0 ptr EX_CTXBa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 ptr CX_DATA
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
-  arg 4 pick 0 1 2 3 4 0x1700 0x1701
-  arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
 func _glUseProgramObjectARB_ListExec
   arg 0 ptr EX_CTXAa
   arg 1 ptr CX_DATA
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
-  arg 4 pick 0 1 2 3 4 0x1700 0x1701
-  arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
 func _glUseProgramObjectARB_ListExec
   arg 0 ptr EX_CTXBa
   arg 1 ptr CX_DATA
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
-  arg 4 pick 0 1 2 3 4 0x1700 0x1701
-  arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
 func _glValidateProgramARB_Exec
   arg 0 ptr EX_CTXAa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
@@ -268,10 +284,6 @@ func _glVertex2d_Exec
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
 func _glVertex2d_Exec
   arg 0 ptr EX_CTXBa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
@@ -279,32 +291,18 @@ func _glVertex2d_Exec
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
 func _glVertex2dv_Exec
   arg 0 ptr EX_CTXAa
-  arg 1 ptr CX_DATA
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
 func _glVertex2dv_Exec
   arg 0 ptr EX_CTXBa
-  arg 1 ptr CX_DATA
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
 func _glVertex2f_Exec
   arg 0 ptr EX_CTXAa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
@@ -312,10 +310,6 @@ func _glVertex2f_Exec
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
 func _glVertex2f_Exec
   arg 0 ptr EX_CTXBa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
@@ -323,32 +317,18 @@ func _glVertex2f_Exec
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
 func _glVertex2fv_Exec
   arg 0 ptr EX_CTXAa
-  arg 1 ptr CX_DATA
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
 func _glVertex2fv_Exec
   arg 0 ptr EX_CTXBa
-  arg 1 ptr CX_DATA
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
 func _glVertex2i_Exec
   arg 0 ptr EX_CTXAa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
@@ -388,10 +368,6 @@ func _glVertex3d_Exec
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
 func _glVertex3d_Exec
   arg 0 ptr EX_CTXBa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
@@ -399,32 +375,18 @@ func _glVertex3d_Exec
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
 func _glVertex3dv_Exec
   arg 0 ptr EX_CTXAa
-  arg 1 ptr CX_DATA
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
 func _glVertex3dv_Exec
   arg 0 ptr EX_CTXBa
-  arg 1 ptr CX_DATA
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
 func _glVertex3f_Exec
   arg 0 ptr EX_CTXAa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
@@ -432,10 +394,6 @@ func _glVertex3f_Exec
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
 func _glVertex3f_Exec
   arg 0 ptr EX_CTXBa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
@@ -443,32 +401,18 @@ func _glVertex3f_Exec
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
 func _glVertex3fv_Exec
   arg 0 ptr EX_CTXAa
-  arg 1 ptr CX_DATA
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
 func _glVertex3fv_Exec
   arg 0 ptr EX_CTXBa
-  arg 1 ptr CX_DATA
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
 func _glVertex3i_Exec
   arg 0 ptr EX_CTXAa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
@@ -512,10 +456,6 @@ func _glVertex4d_Exec
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
 func _glVertex4d_Exec
   arg 0 ptr EX_CTXBa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
@@ -523,32 +463,18 @@ func _glVertex4d_Exec
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
 func _glVertex4dv_Exec
   arg 0 ptr EX_CTXAa
-  arg 1 ptr CX_DATA
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
 func _glVertex4dv_Exec
   arg 0 ptr EX_CTXBa
-  arg 1 ptr CX_DATA
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
 func _glVertex4f_Exec
   arg 0 ptr EX_CTXAa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
@@ -556,10 +482,6 @@ func _glVertex4f_Exec
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
 func _glVertex4f_Exec
   arg 0 ptr EX_CTXBa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
@@ -567,32 +489,18 @@ func _glVertex4f_Exec
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
 func _glVertex4fv_Exec
   arg 0 ptr EX_CTXAa
-  arg 1 ptr CX_DATA
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
 func _glVertex4fv_Exec
   arg 0 ptr EX_CTXBa
-  arg 1 ptr CX_DATA
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
 func _glVertex4i_Exec
   arg 0 ptr EX_CTXAa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
@@ -647,8 +555,7 @@ func _glVertexArrayRangeEXT_Exec
   arg 2 ptr CX_DATA
 func _glVertexAttrib1dARB_Exec
   arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0x10 0xf
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 pick 0 1 2 3 4 0x1700 0x1701
@@ -661,8 +568,7 @@ func _glVertexAttrib1dARB_Exec
   arg 12 pick 0 1 2 3 4 0x1700 0x1701
 func _glVertexAttrib1dARB_Exec
   arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0x10 0xf
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 pick 0 1 2 3 4 0x1700 0x1701
@@ -699,36 +605,10 @@ func _glVertexAttrib1fvARB_Exec
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
 func _glVertexAttrib2dARB_Exec
   arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
-  arg 4 pick 0 1 2 3 4 0x1700 0x1701
-  arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
-  arg 10 pick 0 1 2 3 4 0x1700 0x1701
-  arg 11 pick 0 1 2 3 4 0x1700 0x1701
-  arg 12 pick 0 1 2 3 4 0x1700 0x1701
-  arg 13 pick 0 1 2 3 4 0x1700 0x1701
-  arg 14 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0x10 0xf
 func _glVertexAttrib2dARB_Exec
   arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
-  arg 4 pick 0 1 2 3 4 0x1700 0x1701
-  arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
-  arg 10 pick 0 1 2 3 4 0x1700 0x1701
-  arg 11 pick 0 1 2 3 4 0x1700 0x1701
-  arg 12 pick 0 1 2 3 4 0x1700 0x1701
-  arg 13 pick 0 1 2 3 4 0x1700 0x1701
-  arg 14 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0x10 0xf
 func _glVertexAttrib2dvARB_Exec
   arg 0 ptr EX_CTXAa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
@@ -747,36 +627,10 @@ func _glVertexAttrib2fvARB_Exec
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
 func _glVertexAttrib3dARB_Exec
   arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
-  arg 4 pick 0 1 2 3 4 0x1700 0x1701
-  arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
-  arg 10 pick 0 1 2 3 4 0x1700 0x1701
-  arg 11 pick 0 1 2 3 4 0x1700 0x1701
-  arg 12 pick 0 1 2 3 4 0x1700 0x1701
-  arg 13 pick 0 1 2 3 4 0x1700 0x1701
-  arg 14 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0x10 0xf
 func _glVertexAttrib3dARB_Exec
   arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
-  arg 4 pick 0 1 2 3 4 0x1700 0x1701
-  arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
-  arg 10 pick 0 1 2 3 4 0x1700 0x1701
-  arg 11 pick 0 1 2 3 4 0x1700 0x1701
-  arg 12 pick 0 1 2 3 4 0x1700 0x1701
-  arg 13 pick 0 1 2 3 4 0x1700 0x1701
-  arg 14 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0x10 0xf
 func _glVertexAttrib3dvARB_Exec
   arg 0 ptr EX_CTXAa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
@@ -796,63 +650,21 @@ func _glVertexAttrib3fvARB_Exec
 func _glVertexAttrib4NubvARB_ListExec
   arg 0 ptr EX_CTXAa
   arg 1 ptr CX_DATA
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
-  arg 4 pick 0 1 2 3 4 0x1700 0x1701
-  arg 5 pick 0 1 2 3 4 0x1700 0x1701
 func _glVertexAttrib4NubvARB_ListExec
   arg 0 ptr EX_CTXBa
   arg 1 ptr CX_DATA
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
-  arg 4 pick 0 1 2 3 4 0x1700 0x1701
-  arg 5 pick 0 1 2 3 4 0x1700 0x1701
 func _glVertexAttrib4NusvARB_ListExec
   arg 0 ptr EX_CTXAa
   arg 1 ptr CX_DATA
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
-  arg 4 pick 0 1 2 3 4 0x1700 0x1701
-  arg 5 pick 0 1 2 3 4 0x1700 0x1701
 func _glVertexAttrib4NusvARB_ListExec
   arg 0 ptr EX_CTXBa
   arg 1 ptr CX_DATA
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
-  arg 4 pick 0 1 2 3 4 0x1700 0x1701
-  arg 5 pick 0 1 2 3 4 0x1700 0x1701
 func _glVertexAttrib4dARB_Exec
   arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
-  arg 4 pick 0 1 2 3 4 0x1700 0x1701
-  arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
-  arg 10 pick 0 1 2 3 4 0x1700 0x1701
-  arg 11 pick 0 1 2 3 4 0x1700 0x1701
-  arg 12 pick 0 1 2 3 4 0x1700 0x1701
-  arg 13 pick 0 1 2 3 4 0x1700 0x1701
-  arg 14 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0x10 0xf
 func _glVertexAttrib4dARB_Exec
   arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
-  arg 4 pick 0 1 2 3 4 0x1700 0x1701
-  arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
-  arg 10 pick 0 1 2 3 4 0x1700 0x1701
-  arg 11 pick 0 1 2 3 4 0x1700 0x1701
-  arg 12 pick 0 1 2 3 4 0x1700 0x1701
-  arg 13 pick 0 1 2 3 4 0x1700 0x1701
-  arg 14 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0x10 0xf
 func _glVertexAttrib4dvARB_Exec
   arg 0 ptr EX_CTXAa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
@@ -877,64 +689,32 @@ func _glVertexAttrib4fvARB_Exec
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
 func _glVertexAttrib4ubvARB_Exec
   arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0x10 0xf
   arg 2 ptr CX_DATA
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
-  arg 4 pick 0 1 2 3 4 0x1700 0x1701
-  arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
 func _glVertexAttrib4ubvARB_Exec
   arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0x10 0xf
   arg 2 ptr CX_DATA
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
-  arg 4 pick 0 1 2 3 4 0x1700 0x1701
-  arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
 func _glVertexAttrib4ubvARB_ListExec
   arg 0 ptr EX_CTXAa
   arg 1 ptr CX_DATA
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
-  arg 4 pick 0 1 2 3 4 0x1700 0x1701
-  arg 5 pick 0 1 2 3 4 0x1700 0x1701
 func _glVertexAttrib4ubvARB_ListExec
   arg 0 ptr EX_CTXBa
   arg 1 ptr CX_DATA
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
-  arg 4 pick 0 1 2 3 4 0x1700 0x1701
-  arg 5 pick 0 1 2 3 4 0x1700 0x1701
 func _glVertexAttrib4usvARB_Exec
   arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0x10 0xf
   arg 2 ptr CX_DATA
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
-  arg 4 pick 0 1 2 3 4 0x1700 0x1701
-  arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
 func _glVertexAttrib4usvARB_Exec
   arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0x10 0xf
   arg 2 ptr CX_DATA
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
-  arg 4 pick 0 1 2 3 4 0x1700 0x1701
-  arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
 func _glVertexAttrib4usvARB_ListExec
   arg 0 ptr EX_CTXAa
   arg 1 ptr CX_DATA
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
-  arg 4 pick 0 1 2 3 4 0x1700 0x1701
-  arg 5 pick 0 1 2 3 4 0x1700 0x1701
 func _glVertexAttrib4usvARB_ListExec
   arg 0 ptr EX_CTXBa
   arg 1 ptr CX_DATA
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
-  arg 4 pick 0 1 2 3 4 0x1700 0x1701
-  arg 5 pick 0 1 2 3 4 0x1700 0x1701
 func _glVertexAttribPointerARB_Exec
   arg 0 ptr EX_CTXAa
   arg 1 pick 0 0x10 0xf 0xe
@@ -973,52 +753,20 @@ func _glViewport_Exec
   arg 0 ptr EX_CTXAa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
-  arg 4 pick 0 1 2 3 4 0x1700 0x1701
-  arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
-  arg 10 pick 0 1 2 3 4 0x1700 0x1701
-  arg 11 pick 0 1 2 3 4 0x1700 0x1701
-  arg 12 pick 0 1 2 3 4 0x1700 0x1701
+  arg 3 pick 0 2
+  arg 4 pick 0 2
 func _glViewport_Exec
   arg 0 ptr EX_CTXBa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
-  arg 4 pick 0 1 2 3 4 0x1700 0x1701
-  arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
-  arg 10 pick 0 1 2 3 4 0x1700 0x1701
-  arg 11 pick 0 1 2 3 4 0x1700 0x1701
-  arg 12 pick 0 1 2 3 4 0x1700 0x1701
+  arg 3 pick 0 2
+  arg 4 pick 0 2
 func _glViewport_ListExec
   arg 0 ptr EX_CTXAa
   arg 1 ptr CX_DATA
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
-  arg 4 pick 0 1 2 3 4 0x1700 0x1701
-  arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
 func _glViewport_ListExec
   arg 0 ptr EX_CTXBa
   arg 1 ptr CX_DATA
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
-  arg 4 pick 0 1 2 3 4 0x1700 0x1701
-  arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
 func _glWeightPointerARB_Exec
   arg 0 ptr EX_CTXAa
   arg 1 pick 0 1 2 0xffffffff
@@ -1063,156 +811,90 @@ func _gleDrawArraysOrElementsOutOfLine_ListExec
   arg 1 ptr CX_DATA
 func _gleDrawArraysOrElements_CVA_Exec
   arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 9 8 0xa
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
+  arg 3 pick 0 1 2 0xffffffff
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 ptr CX_DATA
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
-  arg 10 pick 0 1 2 3 4 0x1700 0x1701
-  arg 11 pick 0 1 2 3 4 0x1700 0x1701
-  arg 12 pick 0 1 2 3 4 0x1700 0x1701
-  arg 13 pick 0 1 2 3 4 0x1700 0x1701
 func _gleDrawArraysOrElements_CVA_Exec
   arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 9 8 0xa
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
+  arg 3 pick 0 1 2 0xffffffff
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 ptr CX_DATA
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
-  arg 10 pick 0 1 2 3 4 0x1700 0x1701
-  arg 11 pick 0 1 2 3 4 0x1700 0x1701
-  arg 12 pick 0 1 2 3 4 0x1700 0x1701
-  arg 13 pick 0 1 2 3 4 0x1700 0x1701
 func _gleDrawArraysOrElements_Exec
   arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 ptr CX_DATA
+  arg 2 ptr CX_DATA
+  arg 3 ptr CX_DATA
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 ptr CX_DATA
-  arg 6 ptr CX_DATA
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
-  arg 10 pick 0 1 2 3 4 0x1700 0x1701
-  arg 11 pick 0 1 2 3 4 0x1700 0x1701
-  arg 12 pick 0 1 2 3 4 0x1700 0x1701
-  arg 13 pick 0 1 2 3 4 0x1700 0x1701
 func _gleDrawArraysOrElements_Exec
   arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 ptr CX_DATA
+  arg 2 ptr CX_DATA
+  arg 3 ptr CX_DATA
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 ptr CX_DATA
-  arg 6 ptr CX_DATA
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
-  arg 10 pick 0 1 2 3 4 0x1700 0x1701
-  arg 11 pick 0 1 2 3 4 0x1700 0x1701
-  arg 12 pick 0 1 2 3 4 0x1700 0x1701
-  arg 13 pick 0 1 2 3 4 0x1700 0x1701
+func _gleDrawArraysOrElements_Exec
+  arg 0 ptr EX_CTXAa
+  arg 1 ptr CX_DATA
+  arg 2 ptr CX_DATA
+  arg 3 ptr CX_DATA
+  arg 4 pick 0 1 2 3 4 0x1700 0x1701
+  arg 5 ptr CX_DATA
 func _gleDrawArraysOrElements_IMM_Exec
   arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 9 8 0xa
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
+  arg 3 pick 0 1 2 0xffffffff
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 ptr CX_DATA
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
-  arg 10 pick 0 1 2 3 4 0x1700 0x1701
-  arg 11 pick 0 1 2 3 4 0x1700 0x1701
-  arg 12 pick 0 1 2 3 4 0x1700 0x1701
-  arg 13 pick 0 1 2 3 4 0x1700 0x1701
 func _gleDrawArraysOrElements_IMM_Exec
   arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 9 8 0xa
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
+  arg 3 pick 0 1 2 0xffffffff
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 ptr CX_DATA
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
-  arg 10 pick 0 1 2 3 4 0x1700 0x1701
-  arg 11 pick 0 1 2 3 4 0x1700 0x1701
-  arg 12 pick 0 1 2 3 4 0x1700 0x1701
-  arg 13 pick 0 1 2 3 4 0x1700 0x1701
 func _gleDrawArraysOrElements_VAR_Exec
   arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 9 8 0xa
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
+  arg 3 pick 0 1 2 0xffffffff
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 ptr CX_DATA
   arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 ptr CX_DATA
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
-  arg 10 pick 0 1 2 3 4 0x1700 0x1701
-  arg 11 pick 0 1 2 3 4 0x1700 0x1701
-  arg 12 pick 0 1 2 3 4 0x1700 0x1701
-  arg 13 pick 0 1 2 3 4 0x1700 0x1701
-  arg 14 pick 0 1 2 3 4 0x1700 0x1701
 func _gleDrawArraysOrElements_VAR_Exec
   arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 9 8 0xa
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
+  arg 3 pick 0 1 2 0xffffffff
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 ptr CX_DATA
   arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 ptr CX_DATA
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
-  arg 10 pick 0 1 2 3 4 0x1700 0x1701
-  arg 11 pick 0 1 2 3 4 0x1700 0x1701
-  arg 12 pick 0 1 2 3 4 0x1700 0x1701
-  arg 13 pick 0 1 2 3 4 0x1700 0x1701
-  arg 14 pick 0 1 2 3 4 0x1700 0x1701
 func _gleDrawArraysOrElements_VBO_Exec
   arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
-  arg 4 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 ptr CX_DATA
+  arg 2 ptr CX_DATA
+  arg 3 ptr CX_DATA
+  arg 4 ptr CX_DATA
   arg 5 ptr CX_DATA
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
-  arg 10 pick 0 1 2 3 4 0x1700 0x1701
-  arg 11 pick 0 1 2 3 4 0x1700 0x1701
-  arg 12 pick 0 1 2 3 4 0x1700 0x1701
-  arg 13 pick 0 1 2 3 4 0x1700 0x1701
 func _gleDrawArraysOrElements_VBO_Exec
   arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
-  arg 4 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 ptr CX_DATA
+  arg 2 ptr CX_DATA
+  arg 3 ptr CX_DATA
+  arg 4 ptr CX_DATA
   arg 5 ptr CX_DATA
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
-  arg 10 pick 0 1 2 3 4 0x1700 0x1701
-  arg 11 pick 0 1 2 3 4 0x1700 0x1701
-  arg 12 pick 0 1 2 3 4 0x1700 0x1701
-  arg 13 pick 0 1 2 3 4 0x1700 0x1701
+func _gleDrawArraysOrElements_VBO_Exec
+  arg 0 ptr EX_CTXAa
+  arg 1 ptr CX_DATA
+  arg 2 ptr CX_DATA
+  arg 3 ptr CX_DATA
+  arg 4 ptr CX_DATA
+  arg 5 ptr CX_DATA
 func _gleEndDrawArraysOrElementsOutOfLine_ListExec
   arg 0 ptr EX_CTXAa
 func _gleEndDrawArraysOrElementsOutOfLine_ListExec
@@ -1221,32 +903,16 @@ func _gleEvalDrawArraysOrElements_Entires_Exec
   arg 0 ptr EX_CTXAa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
+  arg 3 pick 0 1 2 0xffffffff
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 ptr CX_DATA
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
-  arg 10 pick 0 1 2 3 4 0x1700 0x1701
-  arg 11 pick 0 1 2 3 4 0x1700 0x1701
-  arg 12 pick 0 1 2 3 4 0x1700 0x1701
-  arg 13 pick 0 1 2 3 4 0x1700 0x1701
 func _gleEvalDrawArraysOrElements_Entires_Exec
   arg 0 ptr EX_CTXBa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
+  arg 3 pick 0 1 2 0xffffffff
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 ptr CX_DATA
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
-  arg 10 pick 0 1 2 3 4 0x1700 0x1701
-  arg 11 pick 0 1 2 3 4 0x1700 0x1701
-  arg 12 pick 0 1 2 3 4 0x1700 0x1701
-  arg 13 pick 0 1 2 3 4 0x1700 0x1701
 func _gleSetupAndDrawArraysOrElementsOutOfLine_ListExec
   arg 0 ptr EX_CTXAa
   arg 1 ptr CX_DATA

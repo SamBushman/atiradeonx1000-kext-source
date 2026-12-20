@@ -24,6 +24,12 @@ type FM_PROG 0x4000 share
   set 0x3a0 0
   pick 0x3ac 0
 type FM_COMP 0x800 share
+  ptr 0x3f0 FM_PSET
+  ptr 0x3f4 FM_PSET
+  ptr 0x3e0 FM_HTAB
+  ptr 0x3e4 FM_HTAB
+  ptr 0x3e8 FM_HTAB
+  ptr 0x3d8 FM_VECT
   ptr 0x30c FM_TARGET
   ptr 0x374 FM_ARENA
   ptr 0x378 FM_ARENA
@@ -229,6 +235,18 @@ type FM_VECT 0x20
   set 0x4 0
   ptr 0x8 FM_VDAT
 type FM_VDAT 0x100
+type FM_PSET 0x400
+type FM_HTAB 0x40
+  set 0x0 1
+  ptr 0x8 FM_BKTS
+  fnq 0xc 2 0 1
+  fnq 0x10 3 0 1
+type FM_BKTS 0x10
+  ptr 0x0 FM_BKT 60
+type FM_BKT 0x20
+  set 0x0 4
+  u32 0x4 0 2
+  ptr 0x8 FM_VDAT
 type FM_DLN 0x40
 type FM_PDATA 0x100
 type FM_BITSET 0x100
@@ -242,8 +260,8 @@ type FM_BLOCK 0x400 share
   ptr 0xf8 FM_VECT
 type FM_IRI 0x1c0
   ptr 0x0 FM_VT
-  ptr 0x4 FM_IRIL 70
-  ptr 0x8 FM_IRIL 70
+  ptr 0x4 FM_IRIL
+  ptr 0x8 FM_IRIL
   pick 0x14 0 2 0x200
   pick 0x84 0
   ptr 0x88 FM_OPINFO
@@ -713,8 +731,8 @@ type R11x32_FM_VREG 0x200
   pick 0x178 0 0xffffffff
 type R11x32_FM_IRI 0x1c0
   ptr 0x0 FM_VT
-  ptr 0x4 FM_IRIL 70
-  ptr 0x8 FM_IRIL 70
+  ptr 0x4 FM_IRIL
+  ptr 0x8 FM_IRIL
   pick 0x14 0 2 0x200
   pick 0x84 0
   ptr 0x88 FM_OPINFO
@@ -797,7 +815,7 @@ func ValueKey__foldMovSources
   arg 1 ptr FM_PROG
 func ValueKey__createConstantMov
   gcall @IS Compiler__initStaticLocals 0
-  arg 0 ptr FM_VKEY
+  arg 0 ptr FM_PROG
   arg 1 ptr FM_BLOCK
 func ValueKey__anyLaneKeysEqual
   gcall @IS Compiler__initStaticLocals 0
