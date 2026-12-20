@@ -1,0 +1,12 @@
+UNINF _glArrayElement_Exec                     a57ac (iiddddddddddddd->i) every one of 100 trials ended in a signal in both images
+UNINF _glColor3dv_Exec                         5a8ec (np->v) every one of 100 trials ended in a signal in both images
+UNINF _glColor3fv_ColorMat_Exec                5ab3c (np->v) every one of 100 trials ended in a signal in both images
+UNINF _glColor3ubv_Exec                        5b4b4 (np->v) every one of 100 trials ended in a signal in both images
+UNINF _glColor4d_Exec                          52ac0 (idddd->d) every one of 100 trials ended in a signal in both images
+UNINF _glColor4dv_Exec                         5c1b4 (np->v) every one of 100 trials ended in a signal in both images
+UNINF _glColor4f_ColorMat_Exec                 5c238 (idddd->v) every one of 100 trials ended in a signal in both images
+UNINF _glColor4fv_ColorMat_Exec                5c2c0 (np->v) every one of 100 trials ended in a signal in both images
+UNINF _glColor4ub_Exec                         1b708 (nnnnn->v) every one of 100 trials ended in a signal in both images
+UNINF _glColor4ubv_Exec                        5cd0c (np->v) every one of 100 trials ended in a signal in both images
+fnfuzz: 126 functions, 12800 trials (each: stock twice + rebuilt); 0 differ, 10 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
