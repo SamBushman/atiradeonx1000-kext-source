@@ -1,4 +1,4 @@
-IRInst__hasSourceWithKey	3	{'normal': 3}
+IRInst__hasSourceWithKey	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
 IRInst__foldConstantSourceSwizzle	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
 IRInst__redirectDestThroughNewMov	0	{'SELF-MISS(FAULT Unhandled CP': 3}
 IRInst__lastSourceKeyEquals	3	{'normal': 3}
@@ -7,7 +7,7 @@ IRInst__dropAppendedSources	3	{'normal': 3}
 IRInst__isFoldableByOpcodeFlags	3	{'normal': 3}
 IRInst__isForwardable	3	{'normal': 3}
 IRInst__bindOperandRegisters	3	{'normal': 3}
-IRInst__tryFoldOutputScale	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
+IRInst__tryFoldOutputScale	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
 IRInst__clearSourceSelectsOfUnwrittenComponents	3	{'normal': 3}
 IRInst__countWrittenComponents	3	{'normal': 3}
 IRInst__destSelectHasZeroLane	3	{'normal': 3}
@@ -24,7 +24,7 @@ IRInst__sourceLanesAllWritten_f485c	3	{'normal': 3}
 IRInst__sourceLanesAllWritten	3	{'normal': 3}
 IRInst__writeMasksOverlap	3	{'normal': 3}
 IRInst__canFoldConstantSource	3	{'normal': 3}
-IRInst__sourceMatchesConstant	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
+IRInst__sourceMatchesConstant	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
 IRInst__getUniformSourceConstant	0	{'SELF-MISS(FAULT native _mems': 3}
 IRInst__operandIsNonNegativeFloatConst	0	{'SELF-MISS(FAULT Invalid memo': 3}
 IRInst__setConstantOperand	0	{'SELF-MISS(FAULT Invalid memo': 3}
@@ -51,8 +51,8 @@ IRInst__resetFields	3	{'normal': 3}
 IRInst__applyChannelMask	3	{'normal': 3}
 IRInst__switchOpcodeVariant	3	{'normal': 3}
 IRInst__opcodeIsInSet	3	{'normal': 3}
-IRInst__ctor_10502c	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
-IRInst__ctor_1051b0	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
+IRInst__ctor_10502c	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__ctor_1051b0	0	{'SELF-MISS(FAULT Invalid memo': 3}
 IRInst__setOperandSourceRaw	3	{'normal': 3}
 IRInst__isProjectionOfOpcode2a	3	{'normal': 3}
 IRInst__deleteIfUnused	3	{'normal': 3}
@@ -77,14 +77,14 @@ IRInst__isCoalescableMov	3	{'normal': 3}
 IRInst__reinitAsUnary	0	{'SELF-MISS(FAULT Invalid memo': 3}
 IRInst__reinitAsBinary	0	{'SELF-MISS(FAULT Invalid memo': 3}
 IRInst__reinitAsTrinary	0	{'SELF-MISS(FAULT Invalid memo': 3}
-IRInst__reinitAsMov	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__reinitAsMov	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
 IRInst__swapOperands	3	{'normal': 3}
 IRInst__newOpcode8c	3	{'normal': 3}
 IRInst__replaceBodyKeepLinks	3	{'normal': 3}
-IRInst__cloneIfPresub	2	{'normal': 2, 'SELF-MISS(FAULT native _memc': 1}
+IRInst__cloneIfPresub	3	{'normal': 3}
 IRInst__findConstantOperandWithValue	3	{'normal': 3}
 IRInst__createCompareConstInst	0	{'SELF-MISS(FAULT Invalid memo': 3}
-IRInst__isOperandConstZero	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
+IRInst__isOperandConstZero	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
 IRInst__getCompareCondition	3	{'normal': 3}
 IRInst__foldCompareConstResult	0	{'SELF-MISS(FAULT Unhandled CP': 3}
 IRInst__compareResultIsConstant	3	{'normal': 3}
@@ -95,9 +95,9 @@ IRInst__createWithConstantOperands	0	{'SELF-MISS(FAULT Invalid memo': 3}
 IRInst__reduceTernaryToBinary	0	{'SELF-MISS(FAULT Invalid memo': 3}
 IRInst__removeDefaultSelectOperands	3	{'normal': 3}
 IRInst__canFoldConstantCompare	3	{'normal': 3}
-IRInst__foldConstantSourcesIntoClone	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
+IRInst__foldConstantSourcesIntoClone	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
 IRInst__foldCompareResultIntoCopy	0	{'SELF-MISS(FAULT Invalid memo': 3}
-IRInst__foldMovSourceSelect	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
+IRInst__foldMovSourceSelect	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
 IRInst__replaceWithMovOfSource	3	{'normal': 3}
 IRInst__canonicalizeCommutativeOperands	3	{'normal': 3}
 IRInst__convertCompareToBinaryAlu	0	{'SELF-MISS(FAULT Invalid memo': 3}
@@ -115,15 +115,15 @@ IRInst__chainLast	3	{'normal': 3}
 IRInst__chainLastOfPredecessor	3	{'normal': 3}
 IRInst__advanceToChainEnd	3	{'normal': 3}
 IRInst__chainEndNext	3	{'normal': 3}
-IRInst__chainEndSkippingFlag4000000	3	{'normal': 3}
+IRInst__chainEndSkippingFlag4000000	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
 IRInst__findChainNodeById	0	{'SELF-MISS(FAULT Invalid memo': 3}
 IRInst__isQuery28OrOpcode93	3	{'normal': 3}
 IRInst__chainContainsOperandSource	3	{'normal': 3}
 IRInst__laneWrittenInChain	0	{'SELF-MISS(FAULT Invalid memo': 3}
-IRInst__findLaneDefinition	1	{'SELF-MISS(instruction budget': 2, 'normal': 1}
+IRInst__findLaneDefinition	2	{'normal': 2, 'SELF-MISS(instruction budget': 1}
 IRInst__noUseBetween	0	{'SELF-MISS(FAULT Invalid memo': 3}
 IRInst__isOpcodeInSet139344	3	{'normal': 3}
-IRInst__sourceIsSplatConstant	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
+IRInst__sourceIsSplatConstant	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
 IRInst__getUsedComponentMask	0	{'SELF-MISS(FAULT Invalid memo': 3}
 IRInst__countUsersCoveringLanes_0013a774	0	{'SELF-MISS(FAULT Invalid memo': 3}
 IRInst__findCommonUserBlock	0	{'SELF-MISS(FAULT Invalid memo': 3}
@@ -133,7 +133,7 @@ IRInst__isOpcodeInSet147398	3	{'normal': 3}
 IRInst__getOtherOperandIfConstant	3	{'normal': 3}
 IRInst__needsNoSchedulerNode	3	{'normal': 3}
 IRInst__allOperandsSplat	3	{'normal': 3}
-IRInst__foldResultScaleIntoUsers	2	{'normal': 2, 'SELF-MISS(FAULT Unhandled CP': 1}
+IRInst__foldResultScaleIntoUsers	1	{'SELF-MISS(FAULT Unhandled CP': 2, 'normal': 1}
 IRInst__dtor_1cd908	0	{'SELF-MISS(FAULT Invalid memo': 3}
 IRInst__dtor_1cd970	3	{'normal': 3}
 IRInst__dtor_1cd9c4	0	{'SELF-MISS(FAULT Invalid memo': 3}

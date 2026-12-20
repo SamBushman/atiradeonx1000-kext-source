@@ -242,6 +242,214 @@ type FM_IRIL 0x1c0
   ptr 0x158 FM_BLOCK
   set 0x14c 0x77
 
+type R1_OPI 0x40
+  pick 0x8 0x0 0x11 0x12 0x13
+  ptr 0xc FM_COMP
+type R1_FM_IRI 0x1c0
+  ptr 0x0 FM_VT
+  ptr 0x4 FM_IRIL 70
+  ptr 0x8 FM_IRIL 70
+  pick 0x14 0 2 0x200
+  pick 0x84 0
+  ptr 0x88 R1_OPI
+  ptr 0x8c FM_VREG
+  ptr 0x90 FM_LEAF 70
+  pick 0x94 0 0x3039
+  pick 0x98 0 3 5
+  pick 0x9c 0 0x01000000 0x01010101 0x00010000
+  ptr 0xa4 FM_VREG
+  ptr 0xa8 FM_LEAF 70
+  ptr 0xbc FM_VREG
+  ptr 0xc0 FM_LEAF 70
+  ptr 0xd4 FM_VREG
+  pick 0xa0 0 2 1 3
+  pick 0xb8 0 2 1 3
+  pick 0xd0 0 2 1 3
+  pick 0x10 0 0x01010101 0x00010101
+  ptr 0x158 FM_BLOCK
+  set 0x14c 0x77
+type R2_OPI 0x40
+  pick 0x8 0x0 0x11 0x12 0x13
+  ptr 0xc FM_COMP
+type R2_FM_IRI 0x1c0
+  ptr 0x0 FM_VT
+  ptr 0x4 FM_IRIL 70
+  ptr 0x8 FM_IRIL 70
+  pick 0x14 0 2 0x200
+  pick 0x84 0
+  ptr 0x88 R2_OPI
+  ptr 0x8c FM_VREG
+  ptr 0x90 FM_LEAF 70
+  pick 0x94 0 0x3039
+  pick 0x98 0 3 5
+  pick 0x9c 0 0x01000000 0x01010101 0x00010000
+  ptr 0xa4 FM_VREG
+  ptr 0xa8 FM_LEAF 70
+  ptr 0xbc FM_VREG
+  ptr 0xc0 FM_LEAF 70
+  ptr 0xd4 FM_VREG
+  pick 0xa0 0 2 1 3
+  pick 0xb8 0 2 1 3
+  pick 0xd0 0 2 1 3
+  pick 0x10 0 0x01010101 0x00010101
+  ptr 0x158 FM_BLOCK
+  set 0x14c 0x77
+type R3_OPI 0x40
+  pick 0x8 0x0 0x1b 0x1c 0x1d
+  ptr 0xc FM_COMP
+type R3_FM_IRI 0x1c0
+  ptr 0x0 FM_VT
+  ptr 0x4 FM_IRIL 70
+  ptr 0x8 FM_IRIL 70
+  pick 0x14 0 2 0x200
+  pick 0x84 0
+  ptr 0x88 R3_OPI
+  ptr 0x8c FM_VREG
+  ptr 0x90 FM_LEAF 70
+  pick 0x94 0 0x3039
+  pick 0x98 0 3 5
+  pick 0x9c 0 0x01000000 0x01010101 0x00010000
+  ptr 0xa4 FM_VREG
+  ptr 0xa8 FM_LEAF 70
+  ptr 0xbc FM_VREG
+  ptr 0xc0 FM_LEAF 70
+  ptr 0xd4 FM_VREG
+  pick 0xa0 0 2 1 3
+  pick 0xb8 0 2 1 3
+  pick 0xd0 0 2 1 3
+  pick 0x10 0 0x01010101 0x00010101
+  ptr 0x158 FM_BLOCK
+  set 0x14c 0x77
+type R4_OPI 0x40
+  pick 0x8 0x0 0x11 0x12 0x13 0x14
+  ptr 0xc FM_COMP
+type R4_FM_IRI 0x1c0
+  ptr 0x0 FM_VT
+  ptr 0x4 FM_IRIL 70
+  ptr 0x8 FM_IRIL 70
+  pick 0x14 0 2 0x200
+  pick 0x84 0
+  ptr 0x88 R4_OPI
+  ptr 0x8c FM_VREG
+  ptr 0x90 FM_LEAF 70
+  pick 0x94 0 0x3039
+  pick 0x98 0 3 5
+  pick 0x9c 0 0x01000000 0x01010101 0x00010000
+  ptr 0xa4 FM_VREG
+  ptr 0xa8 FM_LEAF 70
+  ptr 0xbc FM_VREG
+  ptr 0xc0 FM_LEAF 70
+  ptr 0xd4 FM_VREG
+  pick 0xa0 0 2 1 3
+  pick 0xb8 0 2 1 3
+  pick 0xd0 0 2 1 3
+  pick 0x10 0 0x01010101 0x00010101
+  ptr 0x158 FM_BLOCK
+  set 0x14c 0x77
+type R5_OPI 0x40
+  pick 0x8 0x0 0x11 0x12 0x13
+  ptr 0xc FM_COMP
+type R5_FM_IRI 0x1c0
+  ptr 0x0 FM_VT
+  ptr 0x4 FM_IRIL 70
+  ptr 0x8 FM_IRIL 70
+  pick 0x14 0 2 0x200
+  pick 0x84 0
+  ptr 0x88 R5_OPI
+  ptr 0x8c FM_VREG
+  ptr 0x90 FM_LEAF 70
+  pick 0x94 0 0x3039
+  pick 0x98 0 3 5
+  pick 0x9c 0 0x01000000 0x01010101 0x00010000
+  ptr 0xa4 FM_VREG
+  ptr 0xa8 FM_LEAF 70
+  ptr 0xbc FM_VREG
+  ptr 0xc0 FM_LEAF 70
+  ptr 0xd4 FM_VREG
+  pick 0xa0 0 2 1 3
+  pick 0xb8 0 2 1 3
+  pick 0xd0 0 2 1 3
+  pick 0x10 0 0x01010101 0x00010101
+  ptr 0x158 FM_BLOCK
+  set 0x14c 0x77
+type R6_OPI 0x40
+  pick 0x8 0x0 0x28 0x29 0x2a
+  ptr 0xc FM_COMP
+type R6_FM_IRI 0x1c0
+  ptr 0x0 FM_VT
+  ptr 0x4 FM_IRIL 70
+  ptr 0x8 FM_IRIL 70
+  pick 0x14 0 2 0x200
+  pick 0x84 0
+  ptr 0x88 R6_OPI
+  ptr 0x8c FM_VREG
+  ptr 0x90 FM_LEAF 70
+  pick 0x94 0 0x3039
+  pick 0x98 0 3 5
+  pick 0x9c 0 0x01000000 0x01010101 0x00010000
+  ptr 0xa4 FM_VREG
+  ptr 0xa8 FM_LEAF 70
+  ptr 0xbc FM_VREG
+  ptr 0xc0 FM_LEAF 70
+  ptr 0xd4 FM_VREG
+  pick 0xa0 0 2 1 3
+  pick 0xb8 0 2 1 3
+  pick 0xd0 0 2 1 3
+  pick 0x10 0 0x01010101 0x00010101
+  ptr 0x158 FM_BLOCK
+  set 0x14c 0x77
+type R7_OPI 0x40
+  pick 0x8 0x0 0x12 0x13 0x14
+  ptr 0xc FM_COMP
+type R7_FM_IRI 0x1c0
+  ptr 0x0 FM_VT
+  ptr 0x4 FM_IRIL 70
+  ptr 0x8 FM_IRIL 70
+  pick 0x14 0 2 0x200
+  pick 0x84 0
+  ptr 0x88 R7_OPI
+  ptr 0x8c FM_VREG
+  ptr 0x90 FM_LEAF 70
+  pick 0x94 0 0x3039
+  pick 0x98 0 3 5
+  pick 0x9c 0 0x01000000 0x01010101 0x00010000
+  ptr 0xa4 FM_VREG
+  ptr 0xa8 FM_LEAF 70
+  ptr 0xbc FM_VREG
+  ptr 0xc0 FM_LEAF 70
+  ptr 0xd4 FM_VREG
+  pick 0xa0 0 2 1 3
+  pick 0xb8 0 2 1 3
+  pick 0xd0 0 2 1 3
+  pick 0x10 0 0x01010101 0x00010101
+  ptr 0x158 FM_BLOCK
+  set 0x14c 0x77
+type R8_OPI 0x40
+  pick 0x8 0x0 0x11 0x12 0x13
+  ptr 0xc FM_COMP
+type R8_FM_IRI 0x1c0
+  ptr 0x0 FM_VT
+  ptr 0x4 FM_IRIL 70
+  ptr 0x8 FM_IRIL 70
+  pick 0x14 0 2 0x200
+  pick 0x84 0
+  ptr 0x88 R8_OPI
+  ptr 0x8c FM_VREG
+  ptr 0x90 FM_LEAF 70
+  pick 0x94 0 0x3039
+  pick 0x98 0 3 5
+  pick 0x9c 0 0x01000000 0x01010101 0x00010000
+  ptr 0xa4 FM_VREG
+  ptr 0xa8 FM_LEAF 70
+  ptr 0xbc FM_VREG
+  ptr 0xc0 FM_LEAF 70
+  ptr 0xd4 FM_VREG
+  pick 0xa0 0 2 1 3
+  pick 0xb8 0 2 1 3
+  pick 0xd0 0 2 1 3
+  pick 0x10 0 0x01010101 0x00010101
+  ptr 0x158 FM_BLOCK
+  set 0x14c 0x77
 func Inst__isBeforeOrSame
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
@@ -252,7 +460,7 @@ func Inst__nearestCommonAncestorBlock
   arg 1 ptr FM_IRI
 func Inst__rewriteClampPattern_001398b4
   gcall @IS Compiler__initStaticLocals 0
-  arg 0 ptr FM_IRI
+  arg 0 ptr R6_FM_IRI
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
   arg 2 pick 0 1 2 3 4 0x31 0xffffffff
   arg 3 ptr FM_PROG
@@ -308,7 +516,7 @@ func Inst__sourcesRelated
   arg 1 ptr FM_IRI
 func Inst__canFuseAddMul
   gcall @IS Compiler__initStaticLocals 0
-  arg 0 ptr FM_IRI
+  arg 0 ptr R1_FM_IRI
   arg 1 ptr FM_PROG
   arg 2 pick 0 1 2 3 4 0x31 0xffffffff
 func Inst__constantLanesAllowFusion
@@ -390,7 +598,7 @@ func Inst__collapseMulSplatByDotOnes
   arg 1 ptr FM_PROG
 func Inst__collapseAddIntoMadMulAddend
   gcall @IS Compiler__initStaticLocals 0
-  arg 0 ptr FM_IRI
+  arg 0 ptr R2_FM_IRI
   arg 1 ptr FM_PROG
 func Inst__collapseAddOfMulToMad
   gcall @IS Compiler__initStaticLocals 0
@@ -431,7 +639,7 @@ func Inst__collapseMadWithDot2AddToDot3
   arg 1 ptr FM_PROG
 func Inst__collapseDot3VectorTimesScaledVector
   gcall @IS Compiler__initStaticLocals 0
-  arg 0 ptr FM_IRI
+  arg 0 ptr R3_FM_IRI
   arg 1 ptr FM_PROG
 func Inst__collapseThreeComponentSumToDot3
   gcall @IS Compiler__initStaticLocals 0
@@ -444,7 +652,7 @@ func Inst__replaceDuplicateInst
   arg 2 ptr FM_IRIL
 func Inst__reassociate_14e6e4
   gcall @IS Compiler__initStaticLocals 0
-  arg 0 ptr FM_IRI
+  arg 0 ptr R4_FM_IRI
   arg 1 ptr FM_PROG
 func Inst__swapSharedTermBetweenUses
   gcall @IS Compiler__initStaticLocals 0
@@ -472,7 +680,7 @@ func Inst__findReassociatePair
   arg 2 ptr FM_PROG
 func Inst__reassociate_150b94
   gcall @IS Compiler__initStaticLocals 0
-  arg 0 ptr FM_IRI
+  arg 0 ptr R5_FM_IRI
   arg 1 ptr FM_IRI
 func Inst__collapseAddOfScaledMov
   gcall @IS Compiler__initStaticLocals 0
@@ -732,11 +940,11 @@ func Inst__isMulDotWithinLimits
   arg 2 ptr FM_IRI
 func Inst__splitAndMerge
   gcall @IS Compiler__initStaticLocals 0
-  arg 0 ptr FM_IRI
+  arg 0 ptr R7_FM_IRI
   arg 1 ptr FM_PROG
 func Inst__tryDp3Add
   gcall @IS Compiler__initStaticLocals 0
-  arg 0 ptr FM_IRI
+  arg 0 ptr R8_FM_IRI
   arg 1 ptr FM_PROG
   arg 2 ptr FM_COMP
 func Inst__foldProducerIntoOperand

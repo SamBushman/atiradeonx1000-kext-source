@@ -242,6 +242,43 @@ type FM_IRIL 0x1c0
   ptr 0x158 FM_BLOCK
   set 0x14c 0x77
 
+type R1_FM_VKEY 0x240
+  ptr 0xb0 FM_IRIL
+  ptr 0x238 FM_COMP
+  pick 0x224 0 0x01010101
+  pick 0x228 0 0x01010101 0x01000000
+  pick 0x22c 0 0x01010101
+  pick 0x230 0 0x01010101
+  pick 0xa0 0 1 4
+  pick 0xa4 0 1 4
+  set 0x170 0xffffffff
+  pick 0x0 0x0 0x1 0xffffffff
+  pick 0x30 0x0 0x1 0xffffffff
+  pick 0x40 0x0 0x1 0xffffffff
+type R2_FM_VKEY 0x240
+  ptr 0xb0 FM_IRIL
+  ptr 0x238 FM_COMP
+  pick 0x224 0 0x01010101
+  pick 0x228 0 0x01010101 0x01000000
+  pick 0x22c 0 0x01010101
+  pick 0x230 0 0x01010101
+  pick 0xa0 0 1 4
+  pick 0xa4 0 1 4
+  set 0x170 0xffffffff
+  pick 0x30 0x0 0x1 0xffffffff
+  pick 0x0 0x0 0x1 0xffffffff
+  pick 0x40 0x0 0x1 0xffffffff
+type R3_FM_VKEY 0x240
+  ptr 0xb0 FM_IRIL
+  ptr 0x238 FM_COMP
+  pick 0x224 0 0x01010101
+  pick 0x228 0 0x01010101 0x01000000
+  pick 0x22c 0 0x01010101
+  pick 0x230 0 0x01010101
+  pick 0xa0 0 1 4
+  pick 0xa4 0 1 4
+  set 0x170 0xffffffff
+  pick 0x178 0x0 0x1 0xffffffff
 func ValueKey__loadSourceDefinitions
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
@@ -405,10 +442,10 @@ func ValueKey__commonLaneValue
   arg 2 ptr FM_IRI
 func ValueKey__computeLaneRangeClasses
   gcall @IS Compiler__initStaticLocals 0
-  arg 0 ptr FM_VKEY
+  arg 0 ptr R2_FM_VKEY
 func ValueKey__computeLaneCompareCodes
   gcall @IS Compiler__initStaticLocals 0
-  arg 0 ptr FM_VKEY
+  arg 0 ptr R1_FM_VKEY
 func ValueKey__sourcesEqualOnWrittenLanes
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
@@ -639,7 +676,7 @@ func ValueKey__foldModifierDifferenceIntoSource2
   arg 0 ptr FM_VKEY
 func ValueKey__foldCompareAgainstZeroToSource
   gcall @IS Compiler__initStaticLocals 0
-  arg 0 ptr FM_VKEY
+  arg 0 ptr R3_FM_VKEY
 func ValueKey__foldMulByPlusMinusOne
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY

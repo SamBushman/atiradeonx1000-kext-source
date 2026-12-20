@@ -6,16 +6,16 @@ Inst__mergeIntoPartner_0013f3d4	3	{'normal': 3}
 Inst__isPlainSingleUse	3	{'normal': 3}
 Inst__noIfHeaderBetweenBlocks	3	{'normal': 3}
 Inst__noBarrierBetween	0	{'SELF-MISS(FAULT Invalid memo': 3}
-Inst__allUsesCounted	3	{'normal': 3}
+Inst__allUsesCounted	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
 Inst__findDeepestChain	3	{'normal': 3}
 Inst__opcodeOrSourcesDiffer	3	{'normal': 3}
 Inst__sameOpcodeAndSources	3	{'normal': 3}
-Inst__sameOrEquivalentSource	1	{'SELF-MISS(FAULT Invalid memo': 1, 'SELF-MISS(FAULT Unhandled CP': 1, 'normal': 1}
+Inst__sameOrEquivalentSource	1	{'normal': 1, 'SELF-MISS(FAULT Invalid memo': 1, 'SELF-MISS(FAULT Unhandled CP': 1}
 Inst__sourcesRelated	3	{'normal': 3}
 Inst__canFuseAddMul	3	{'normal': 3}
 Inst__constantLanesAllowFusion	3	{'normal': 3}
 Inst__hoistToOperandBlock	3	{'normal': 3}
-Inst__deleteMergedSources	2	{'normal': 2, 'SELF-MISS(instruction budget': 1}
+Inst__deleteMergedSources	0	{'SELF-MISS(instruction budget': 3}
 Inst__foldOutputScaleChain	3	{'normal': 3}
 Inst__trySwapOperandSources	0	{'SELF-MISS(FAULT native _mems': 3}
 Inst__foldOutputScaleIntoConstants	3	{'normal': 3}
@@ -24,16 +24,16 @@ Inst__forwardSelectToProducer_001486e8	3	{'normal': 3}
 Inst__cloneSplatProducer_00148980	3	{'normal': 3}
 Inst__mergeLaneProducers_00148d8c	3	{'normal': 3}
 Inst__foldChainedDest_001494dc	3	{'normal': 3}
-Inst__tryComposeSelectWithProducer_00149de4	1	{'SELF-MISS(FAULT Unhandled CP': 2, 'normal': 1}
+Inst__tryComposeSelectWithProducer_00149de4	2	{'normal': 2, 'SELF-MISS(FAULT Unhandled CP': 1}
 Inst__extraSelectCoversDest	3	{'normal': 3}
-Inst__swizzleTextureFetchOutput	0	{'SELF-MISS(FAULT Invalid memo': 3}
-Inst__tryCopyPropagate	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
+Inst__swizzleTextureFetchOutput	3	{'normal': 3}
+Inst__tryCopyPropagate	0	{'SELF-MISS(FAULT Invalid memo': 3}
 Inst__collapseMulSplatByDotOnes	3	{'normal': 3}
 Inst__collapseAddIntoMadMulAddend	3	{'normal': 3}
 Inst__collapseAddOfMulToMad	3	{'normal': 3}
 Inst__collapseMulOfAddWithUnitConstant	3	{'normal': 3}
 Inst__combineOperandSelects	3	{'normal': 3}
-Inst__matchOperandPairs	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Inst__matchOperandPairs	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
 Inst__mergeSelectsFrom	3	{'normal': 3}
 Inst__collapseMadOfMulToDot2Add	3	{'normal': 3}
 Inst__collapseMadWithDot2AddToDot3	3	{'normal': 3}
@@ -41,16 +41,16 @@ Inst__collapseDot3VectorTimesScaledVector	3	{'normal': 3}
 Inst__collapseThreeComponentSumToDot3	3	{'normal': 3}
 Inst__replaceDuplicateInst	3	{'normal': 3}
 Inst__reassociate_14e6e4	3	{'normal': 3}
-Inst__swapSharedTermBetweenUses	3	{'normal': 3}
-Inst__swapMatchedOperandsBetweenUses	0	{'SELF-MISS(FAULT Invalid memo': 3}
-Inst__reassociateUsePair	0	{'SELF-MISS(FAULT Invalid memo': 3}
-Inst__findReassociatePair	3	{'normal': 3}
+Inst__swapSharedTermBetweenUses	0	{'SELF-MISS(instruction budget': 3}
+Inst__swapMatchedOperandsBetweenUses	0	{'SELF-MISS(instruction budget': 3}
+Inst__reassociateUsePair	0	{'SELF-MISS(instruction budget': 3}
+Inst__findReassociatePair	0	{'SELF-MISS(FAULT Invalid memo': 3}
 Inst__reassociate_150b94	3	{'normal': 3}
 Inst__collapseAddOfScaledMov	3	{'normal': 3}
 Inst__sourceOneMatchesConstant	3	{'normal': 3}
 Inst__mergeSplatSourceInsts_00151370	3	{'normal': 3}
 Inst__mergeSplatSourceInsts_00151a74	3	{'normal': 3}
-Inst__mergeSplatSourceInsts_001524b8	3	{'normal': 3}
+Inst__mergeSplatSourceInsts_001524b8	2	{'normal': 2, 'SELF-MISS(FAULT Unhandled CP': 1}
 Inst__mergeAddWithSharedConstant_00152ea8	3	{'normal': 3}
 Inst__mergeMulWithSharedConstant_001541f0	3	{'normal': 3}
 Inst__mergeComponentMovsIntoCnd	3	{'normal': 3}
@@ -59,26 +59,26 @@ Inst__mergeMinMaxWithSource_00155654	3	{'normal': 3}
 Inst__collapseAlgebraic_00155a60	3	{'normal': 3}
 Inst__destSelectsCompatible	3	{'normal': 3}
 Inst__collapseAssociativeChain_00156d48	3	{'normal': 3}
-Inst__distributeSplatOperand_00157b78	1	{'normal': 1, 'SELF-MISS(FAULT Invalid memo': 1, 'SELF-HIT': 1}
+Inst__distributeSplatOperand_00157b78	0	{'SELF-MISS(FAULT Invalid memo': 2, 'SELF-HIT': 1}
 Inst__canShiftTargetField	3	{'normal': 3}
 Inst__collapseAlgebraic_00158264	3	{'normal': 3}
 Inst__shiftTargetField	3	{'normal': 3}
 Inst__shiftTargetFieldFromProducer	3	{'normal': 3}
-Inst__distributeResultScale	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Inst__distributeResultScale	3	{'normal': 3}
 Inst__foldCndWithConstantCondition	3	{'normal': 3}
 Inst__normalizeCompareOpcode	3	{'normal': 3}
-Inst__foldCompareChain_00159b58	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Inst__foldCompareChain_00159b58	3	{'normal': 3}
 Inst__takeOutCommonFactor	0	{'SELF-MISS(FAULT Invalid memo': 3}
 Inst__foldMovIntoProducer	3	{'normal': 3}
 Inst__skipSplatChain	3	{'normal': 3}
 Inst__matchScaledSource	3	{'normal': 3}
-Inst__mergeAddAndMadSharedOperands	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
+Inst__mergeAddAndMadSharedOperands	3	{'normal': 3}
 Inst__collapseAlgebraic_0015c6d4	3	{'normal': 3}
-Inst__collapseAlgebraic_0015ceb0	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
+Inst__collapseAlgebraic_0015ceb0	3	{'normal': 3}
 Inst__collapseMulOfExps	3	{'normal': 3}
-Inst__collapseClampToSaturate	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Inst__collapseClampToSaturate	0	{'SELF-MISS(FAULT Unhandled CP': 3}
 Inst__tryMix	3	{'normal': 3}
-Inst__insertMovForExtraSource_0015f44c	3	{'normal': 3}
+Inst__insertMovForExtraSource_0015f44c	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
 Inst__foldProducerIntoConsumer	3	{'normal': 3}
 Inst__foldPowOfConstant	3	{'normal': 3}
 Inst__mergeSplatSourceInsts_00161748	3	{'normal': 3}
@@ -87,8 +87,8 @@ Inst__collapseIntoExtraSourceDispatch	3	{'normal': 3}
 Inst__collapseWithChainedSource	0	{'SELF-MISS(FAULT Invalid memo': 3}
 Inst__tryCollapseSimilar	0	{'SELF-MISS(FAULT Invalid memo': 3}
 Inst__hoistScalarMulOutOfDot	3	{'normal': 3}
-Inst__mergeMovAndMadByLanes	0	{'SELF-MISS(FAULT Invalid memo': 3}
-Inst__rewriteSourceSelects_00165788	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
+Inst__mergeMovAndMadByLanes	3	{'normal': 3}
+Inst__rewriteSourceSelects_00165788	0	{'SELF-MISS(FAULT Invalid memo': 3}
 Inst__insertMovForOperand	0	{'SELF-MISS(FAULT Unhandled CP': 3}
 Inst__writtenLanesAllMatchValue	0	{'SELF-MISS(FAULT Invalid memo': 3}
 Inst__allWrittenLanesSatisfy	3	{'normal': 3}
@@ -96,7 +96,7 @@ Inst__findLaneProducer	3	{'normal': 3}
 Inst__isFoldableSingleUse	3	{'normal': 3}
 Inst__compareScheduleSlack	3	{'normal': 3}
 Inst__isMulDotWithinLimits	0	{'SELF-MISS(FAULT Invalid memo': 3}
-Inst__splitAndMerge	3	{'normal': 3}
+Inst__splitAndMerge	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
 Inst__tryDp3Add	3	{'normal': 3}
 Inst__foldProducerIntoOperand	0	{'SELF-MISS(FAULT native _mems': 3}
 Inst__mergeSourceInstructions	3	{'normal': 3}
