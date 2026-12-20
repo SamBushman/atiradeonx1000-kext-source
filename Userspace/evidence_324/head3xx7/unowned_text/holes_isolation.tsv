@@ -1,0 +1,167 @@
+name	stock_addr	size	h7_addr	static_class	trials	identical_trials	faulted_both	differences
+unsym_1279c	1279c	8	4b18	identical (12 candidate sites tried, best chosen)	12	12	12	
+unsym_1ed50	1ed50	232	22620	normalised-identical (1 candidate sites tried, best chosen)	12	9	9	LAYOUT-DEP:count,LAYOUT-DEP:kind,LAYOUT-DEP:r2 [trials reading image data/text: 3]
+unsym_1ff94	1ff94	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+_raw_entry_22574	22574	28	15e0	normalised-identical (1 candidate sites tried, best chosen)	12	9	6	LAYOUT-DEP:r0 [trials reading image data/text: 3]
+_raw_entry_22590	22590	4	15fc	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+_raw_entry_22594	22594	28	1600	normalised-identical (1 candidate sites tried, best chosen)	12	9	6	LAYOUT-DEP:r0 [trials reading image data/text: 3]
+_raw_entry_225b0	225b0	4	161c	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_25f34	25f34	144	-	no-match	0	0	0	no h7 location (no static match): not run
+unsym_26f90	26f90	4	15f8	normalised-identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_3033c	3033c	4	15f8	normalised-identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_32094	32094	4	15f8	normalised-identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_327ac	327ac	4	15f8	normalised-identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_3a180	3a180	48	39480	identical (1 candidate sites tried, best chosen)	12	9	9	LAYOUT-DEP:r0 [trials reading image data/text: 3]
+unsym_3aa4c	3aa4c	40	40fa0	identical (1 candidate sites tried, best chosen)	12	9	9	LAYOUT-DEP:r0 [trials reading image data/text: 3]
+unsym_43e18	43e18	4	15f8	normalised-identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_46194	46194	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_48e68	48e68	16	4cb98	normalised-identical (7 candidate sites tried, best chosen)	12	12	0	
+unsym_4caac	4caac	40	4cbac	identical (1 candidate sites tried, best chosen)	12	9	9	LAYOUT-DEP:r0 [trials reading image data/text: 3]
+unsym_4dc9c	4dc9c	56	4cbd8	normalised-identical (4 candidate sites tried, best chosen)	12	9	6	LAYOUT-DEP:r8 [trials reading image data/text: 3]
+unsym_4f728	4f728	112	578f0	normalised-identical (1 candidate sites tried, best chosen)	12	9	9	LAYOUT-DEP:r2 [trials reading image data/text: 3]
+unsym_4fb64	4fb64	56	57964	normalised-identical (4 candidate sites tried, best chosen)	12	9	6	LAYOUT-DEP:r8 [trials reading image data/text: 3]
+unsym_5085c	5085c	16	579a0	normalised-identical (7 candidate sites tried, best chosen)	12	12	0	
+unsym_508fc	508fc	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_51360	51360	4	579bc	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_52e80	52e80	24	-	no-match	0	0	0	no h7 location (no static match): not run
+unsym_54e28	54e28	4	1670	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_58a18	58a18	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+_raw_entry_5a7e4	5a7e4	60	1620	identical (1 candidate sites tried, best chosen)	12	9	9	LAYOUT-DEP:count,LAYOUT-DEP:r0 [trials reading image data/text: 3]
+_raw_entry_5a9e0	5a9e0	24	165c	identical (1 candidate sites tried, best chosen)	12	12	12	 [trials reading image data/text: 3]
+_raw_entry_5a9f8	5a9f8	36	1674	identical (1 candidate sites tried, best chosen)	12	9	9	LAYOUT-DEP:kind,LAYOUT-DEP:r12 [trials reading image data/text: 3]
+_raw_entry_5b3a4	5b3a4	76	1698	identical (1 candidate sites tried, best chosen)	12	9	9	LAYOUT-DEP:r0 [trials reading image data/text: 3]
+_raw_entry_5da00	5da00	72	-	no-match	0	0	0	no h7 location (no static match): not run
+_raw_entry_5dbf0	5dbf0	72	-	no-match	0	0	0	no h7 location (no static match): not run
+unsym_647cc	647cc	4	63eb4	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+_raw_entry_6484c	6484c	8	1774	identical (1 candidate sites tried, best chosen)	12	12	0	
+_raw_entry_649a4	649a4	4	177c	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+_raw_entry_64b10	64b10	12	1780	identical (1 candidate sites tried, best chosen)	12	12	0	
+unsym_64c18	64c18	4	70114	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+_raw_entry_64cb0	64cb0	4	178c	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_65f80	65f80	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_66f48	66f48	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_68e70	68e70	4	15f8	normalised-identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_68f44	68f44	4	15f8	normalised-identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+_raw_entry_78060	78060	28	1790	identical (1 candidate sites tried, best chosen)	12	12	12	
+_raw_entry_7e354	7e354	144	17ac	normalised-identical (1 candidate sites tried, best chosen)	12	9	9	LAYOUT-DEP:count,LAYOUT-DEP:r0 [trials reading image data/text: 3]
+unsym_82f48	82f48	4	15f8	normalised-identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_8774c	8774c	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_9145c	9145c	8	4b18	identical (12 candidate sites tried, best chosen)	12	12	12	
+unsym_91534	91534	8	4b18	identical (12 candidate sites tried, best chosen)	12	12	12	
+_raw_entry_9c214	9c214	36	183c	identical (1 candidate sites tried, best chosen)	12	12	6	 [trials reading image data/text: 3]
+_raw_entry_9c32c	9c32c	20	1860	identical (1 candidate sites tried, best chosen)	12	11	6	LAYOUT-DEP:f4 [trials reading image data/text: 3]
+unsym_9dbf8	9dbf8	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_9e258	9e258	4	15f8	normalised-identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+_raw_entry_9e4cc	9e4cc	4	1874	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+_raw_entry_a857c	a857c	56	1878	normalised-identical (1 candidate sites tried, best chosen)	12	9	6	LAYOUT-DEP:r8 [trials reading image data/text: 3]
+unsym_b3a80	b3a80	4	19294	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_b3c10	b3c10	4	19294	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_b71d4	b71d4	4	cc6d0	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_b7454	b7454	4	cc6d8	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_b7b34	b7b34	4	cc6e0	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_b7dc8	b7dc8	4	cc6d8	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_b84e4	b84e4	4	cc6d8	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_b8798	b8798	4	cc6f8	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_b8f1c	b8f1c	4	cc6d8	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_b91e4	b91e4	4	cc6f8	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_c2050	c2050	4	1670	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_c4660	c4660	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_c54e4	c54e4	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_c583c	c583c	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_c7e34	c7e34	4	1670	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_cb54c	cb54c	8	e59a0	identical (1 candidate sites tried, best chosen)	12	12	12	
+unsym_cb7ec	cb7ec	8	e59ac	identical (1 candidate sites tried, best chosen)	12	12	12	
+_raw_entry_cbdb8	cbdb8	28	18b0	normalised-identical (1 candidate sites tried, best chosen)	12	9	6	LAYOUT-DEP:r0 [trials reading image data/text: 3]
+_raw_entry_cbdd4	cbdd4	4	18cc	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_cc1f8	cc1f8	12	-	no-match	0	0	0	no h7 location (no static match): not run
+unsym_d1390	d1390	4	15f8	normalised-identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_d1ae0	d1ae0	44	ecbd0	normalised-identical (1 candidate sites tried, best chosen)	12	12	12	 [trials reading image data/text: 3]
+unsym_d2140	d2140	8	4b18	identical (12 candidate sites tried, best chosen)	12	12	12	
+unsym_d45e8	d45e8	4	ecc0c	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_d4a88	d4a88	4	ecc0c	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_d7e18	d7e18	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_d8458	d8458	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+_raw_entry_d8800	d8800	36	18d0	identical (1 candidate sites tried, best chosen)	12	9	9	LAYOUT-DEP:r0 [trials reading image data/text: 3]
+unsym_d8af4	d8af4	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_d8dd0	d8dd0	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_d910c	d910c	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_d941c	d941c	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_d9718	d9718	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_d9c10	d9c10	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_d9df8	d9df8	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_dc7ac	dc7ac	12	f4188	identical (1 candidate sites tried, best chosen)	12	0	0	exit ('A', ('_gleInvertMatrix_601_body', 0))/('A', ('_gleInvertMatrix_601', 12))
+unsym_dd9c0	dd9c0	12	f4198	normalised-identical (1 candidate sites tried, best chosen)	12	0	0	exit ('A', ('_gliSwapBuffers', 2136))/('A', ('restFP', 3508))
+unsym_eab24	eab24	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+_raw_entry_eade4	eade4	36	18f4	identical (1 candidate sites tried, best chosen)	12	9	9	LAYOUT-DEP:kind,LAYOUT-DEP:r0 [trials reading image data/text: 3]
+unsym_ebeb0	ebeb0	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_ec30c	ec30c	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_ec80c	ec80c	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_ece18	ece18	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_ed3c4	ed3c4	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_ed93c	ed93c	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_edcfc	edcfc	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+_raw_entry_ee0d8	ee0d8	40	1918	identical (1 candidate sites tried, best chosen)	12	9	9	LAYOUT-DEP:kind,LAYOUT-DEP:r0 [trials reading image data/text: 3]
+unsym_ee578	ee578	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+_raw_entry_eea9c	eea9c	40	1940	identical (1 candidate sites tried, best chosen)	12	9	9	LAYOUT-DEP:kind,LAYOUT-DEP:r0 [trials reading image data/text: 3]
+unsym_ef04c	ef04c	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+_raw_entry_ef5c4	ef5c4	44	1968	identical (1 candidate sites tried, best chosen)	12	9	9	LAYOUT-DEP:kind,LAYOUT-DEP:r0 [trials reading image data/text: 3]
+unsym_efb08	efb08	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_effe8	effe8	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_f0468	f0468	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+_raw_entry_f0994	f0994	40	1994	identical (1 candidate sites tried, best chosen)	12	9	9	LAYOUT-DEP:r0 [trials reading image data/text: 3]
+unsym_f0ea8	f0ea8	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_f13e4	f13e4	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_f1680	f1680	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_f19d4	f19d4	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_f1dbc	f1dbc	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_f211c	f211c	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_f2478	f2478	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_f3c54	f3c54	12	1157f0	identical (1 candidate sites tried, best chosen)	12	0	0	exit ('A', ('_gleSelectLineLoop_body', 0))/('A', ('_gleSelectLineLoop', 12))
+unsym_f67b4	f67b4	4	1670	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_f740c	f740c	4	1670	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+_raw_entry_f79fc	f79fc	60	19bc	normalised-identical (1 candidate sites tried, best chosen)	12	12	12	 [trials reading image data/text: 1]
+_raw_entry_f7a38	f7a38	80	19f8	normalised-identical (1 candidate sites tried, best chosen)	12	12	12	 [trials reading image data/text: 1]
+_raw_entry_f7a88	f7a88	148	1a48	normalised-identical (1 candidate sites tried, best chosen)	12	12	12	 [trials reading image data/text: 1]
+_raw_entry_f7b1c	f7b1c	64	1adc	normalised-identical (1 candidate sites tried, best chosen)	12	12	12	 [trials reading image data/text: 1]
+_raw_entry_f7b5c	f7b5c	92	1b1c	normalised-identical (1 candidate sites tried, best chosen)	12	12	12	 [trials reading image data/text: 1]
+_raw_entry_f7bb8	f7bb8	176	1b78	normalised-identical (1 candidate sites tried, best chosen)	12	12	12	 [trials reading image data/text: 1]
+_raw_entry_f7c68	f7c68	64	1c28	normalised-identical (1 candidate sites tried, best chosen)	12	12	12	 [trials reading image data/text: 1]
+_raw_entry_f7ca8	f7ca8	92	1c68	normalised-identical (1 candidate sites tried, best chosen)	12	12	12	 [trials reading image data/text: 1]
+_raw_entry_f8abc	f8abc	92	1cc4	identical (1 candidate sites tried, best chosen)	12	12	12	 [trials reading image data/text: 1]
+_raw_entry_f8b18	f8b18	176	1d20	identical (1 candidate sites tried, best chosen)	12	12	12	 [trials reading image data/text: 1]
+_raw_entry_f8bc8	f8bc8	328	1dd0	identical (1 candidate sites tried, best chosen)	12	12	12	 [trials reading image data/text: 1]
+_raw_entry_f8d10	f8d10	92	1f18	identical (1 candidate sites tried, best chosen)	12	12	12	 [trials reading image data/text: 1]
+_raw_entry_f8d6c	f8d6c	176	1f74	identical (1 candidate sites tried, best chosen)	12	12	12	 [trials reading image data/text: 1]
+_raw_entry_f8e1c	f8e1c	328	2024	identical (1 candidate sites tried, best chosen)	12	12	12	 [trials reading image data/text: 1]
+_raw_entry_f8f64	f8f64	52	216c	identical (1 candidate sites tried, best chosen)	12	12	12	 [trials reading image data/text: 1]
+_raw_entry_f8f98	f8f98	96	21a0	identical (1 candidate sites tried, best chosen)	12	12	12	 [trials reading image data/text: 1]
+_raw_entry_f8ff8	f8ff8	192	2200	identical (1 candidate sites tried, best chosen)	12	12	12	 [trials reading image data/text: 1]
+_raw_entry_f90b8	f90b8	92	22c0	identical (1 candidate sites tried, best chosen)	12	12	12	 [trials reading image data/text: 1]
+_raw_entry_f9114	f9114	176	231c	identical (1 candidate sites tried, best chosen)	12	12	12	 [trials reading image data/text: 1]
+_raw_entry_f91c4	f91c4	328	23cc	identical (1 candidate sites tried, best chosen)	12	12	12	 [trials reading image data/text: 1]
+_raw_entry_f930c	f930c	92	2514	identical (1 candidate sites tried, best chosen)	12	12	12	 [trials reading image data/text: 1]
+_raw_entry_f9368	f9368	176	2570	identical (1 candidate sites tried, best chosen)	12	12	12	 [trials reading image data/text: 1]
+_raw_entry_f9418	f9418	328	2620	identical (1 candidate sites tried, best chosen)	12	12	12	 [trials reading image data/text: 1]
+_raw_entry_f9560	f9560	88	2768	identical (1 candidate sites tried, best chosen)	12	12	12	 [trials reading image data/text: 1]
+_raw_entry_f95b8	f95b8	140	27c0	identical (1 candidate sites tried, best chosen)	12	12	12	 [trials reading image data/text: 1]
+_raw_entry_f9644	f9644	260	284c	identical (1 candidate sites tried, best chosen)	12	12	12	 [trials reading image data/text: 1]
+_raw_entry_f9748	f9748	108	2950	identical (1 candidate sites tried, best chosen)	12	12	12	 [trials reading image data/text: 1]
+_raw_entry_f97b4	f97b4	208	29bc	identical (1 candidate sites tried, best chosen)	12	12	12	 [trials reading image data/text: 1]
+_raw_entry_f9884	f9884	392	2a8c	identical (1 candidate sites tried, best chosen)	12	12	12	 [trials reading image data/text: 1]
+_raw_entry_f9a0c	f9a0c	100	2c14	identical (1 candidate sites tried, best chosen)	12	12	12	 [trials reading image data/text: 1]
+_raw_entry_f9a70	f9a70	192	2c78	identical (1 candidate sites tried, best chosen)	12	12	12	 [trials reading image data/text: 1]
+_raw_entry_f9b30	f9b30	360	2d38	identical (1 candidate sites tried, best chosen)	12	12	12	 [trials reading image data/text: 1]
+_raw_entry_f9c98	f9c98	100	2ea0	identical (1 candidate sites tried, best chosen)	12	12	12	 [trials reading image data/text: 1]
+_raw_entry_f9cfc	f9cfc	192	2f04	identical (1 candidate sites tried, best chosen)	12	12	12	 [trials reading image data/text: 1]
+_raw_entry_f9dbc	f9dbc	360	2fc4	identical (1 candidate sites tried, best chosen)	12	12	12	 [trials reading image data/text: 1]
+_raw_entry_f9f24	f9f24	108	312c	identical (1 candidate sites tried, best chosen)	12	12	12	 [trials reading image data/text: 1]
+_raw_entry_f9f90	f9f90	208	-	no-match	0	0	0	no h7 location (no static match): not run
+unsym_10385c	10385c	4	579bc	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_10395c	10395c	4	579bc	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_104c0c	104c0c	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_104f7c	104f7c	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_105390	105390	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_10570c	10570c	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_105a84	105a84	4	4b20	identical	0	0	0	single word: a position-free site match, execution not informative (exit target is another function by construction): static compare only
+unsym_107738	107738	8	4b18	identical (12 candidate sites tried, best chosen)	12	12	12	
+unsym_fa060	fa060	392	-	?	0	0	0	no h7 location (no static match): not run
