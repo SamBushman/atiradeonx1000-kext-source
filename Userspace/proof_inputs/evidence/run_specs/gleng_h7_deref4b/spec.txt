@@ -1,0 +1,339 @@
+# Specs for the 31 deref-held GLEngine rows (fork F Dec 20, gen_deref31.py). RUN WITHOUT FNFUZZ_LISTCTX. The dereferenced arg is a real arena object. Not emulator-verified.
+type CX_DATA 0x80
+  randfill 0 0x80 0x40000000
+type VXLIST 0x1000
+type VXLH 0x8000
+  u32 0x10 0 0
+  ptr 0x14 VXLIST
+  set 0x18 0x400
+type VXTAB 0x400
+  randfill 0 0x400 0x40000000
+
+type D_CTX 0x5600
+  fnrecw 0x4884
+  fnrecw 0x28
+  fnrecp 0x4de0
+  fnrec1 0x4a08
+  pick 0x4858 0x1000 0x2000
+  pick 0x485c 0x1000 0x2000
+  rand 0x20
+  rand 0x24
+  rand 0xd8
+  u8 0x4df8 0 1
+  u16 0x4a10 0x8000 0xffff
+  ptr 0x4674 VXTAB
+  pick 0x7574 0 0x502
+  ptr 0x53e8 VXLH
+  set 0x53fc 0x8000
+  set 0x5400 0x1c
+  set 0x4a6c 0
+
+type D_ENUMS 0x20
+  pick 0x0 0 1 2 3 4 0x1700 0x4000 0x1200
+
+type D_REC 0x200
+  pick 0x0 0 1 2 3 4 0x1700 0x4000 0x1200
+  pick 0x4 0 1 2 3 4 0x1201 0x1700 0x2300
+  pick 0x8 0 1 2 3 4 0xde1 0x1700 0x4001
+  pick 0xc 0 1 2 4 0x1700 0xde1
+  randfill 0x10 0x1f0 0x40000000
+
+type D_VTX 0x400
+  randfill 0 0x400 0x40000000
+
+type D_NODE 0x200
+  objfill 0 0x200
+
+type D_CL 0x40
+  ptr 0x0 D_NODE 50
+  ptr 0x4 D_NODE 50
+  u32 0x8 0 5
+type D_PP 0x600
+  u16 0x4ca 0 2
+  objfill 0 0x4c0
+type D_AS 0x400
+  u32 0x300 0 0xffffffff
+  u32 0x304 0 0xffffffff
+  u8 0x31c 0 1
+  pick 0x20 0x14000004 0x14010003 0x14020002 0x14030001 0x14040004 0x14050003 0x14060002 0x140a0001 0x93f80002 0x94000001 0x94050003 0x00010004
+  pick 0x38 0x14000004 0x14010003 0x14020002 0x14030001 0x14040004 0x14050003 0x14060002 0x140a0001 0x93f80002 0x94000001 0x94050003 0x00010004
+  pick 0x50 0x14000004 0x14010003 0x14020002 0x14030001 0x14040004 0x14050003 0x14060002 0x140a0001 0x93f80002 0x94000001 0x94050003 0x00010004
+  pick 0x68 0x14000004 0x14010003 0x14020002 0x14030001 0x14040004 0x14050003 0x14060002 0x140a0001 0x93f80002 0x94000001 0x94050003 0x00010004
+  pick 0x80 0x14000004 0x14010003 0x14020002 0x14030001 0x14040004 0x14050003 0x14060002 0x140a0001 0x93f80002 0x94000001 0x94050003 0x00010004
+  pick 0x98 0x14000004 0x14010003 0x14020002 0x14030001 0x14040004 0x14050003 0x14060002 0x140a0001 0x93f80002 0x94000001 0x94050003 0x00010004
+  pick 0xb0 0x14000004 0x14010003 0x14020002 0x14030001 0x14040004 0x14050003 0x14060002 0x140a0001 0x93f80002 0x94000001 0x94050003 0x00010004
+  pick 0xc8 0x14000004 0x14010003 0x14020002 0x14030001 0x14040004 0x14050003 0x14060002 0x140a0001 0x93f80002 0x94000001 0x94050003 0x00010004
+  pick 0xe0 0x14000004 0x14010003 0x14020002 0x14030001 0x14040004 0x14050003 0x14060002 0x140a0001 0x93f80002 0x94000001 0x94050003 0x00010004
+  pick 0xf8 0x14000004 0x14010003 0x14020002 0x14030001 0x14040004 0x14050003 0x14060002 0x140a0001 0x93f80002 0x94000001 0x94050003 0x00010004
+  pick 0x110 0x14000004 0x14010003 0x14020002 0x14030001 0x14040004 0x14050003 0x14060002 0x140a0001 0x93f80002 0x94000001 0x94050003 0x00010004
+  pick 0x128 0x14000004 0x14010003 0x14020002 0x14030001 0x14040004 0x14050003 0x14060002 0x140a0001 0x93f80002 0x94000001 0x94050003 0x00010004
+  pick 0x140 0x14000004 0x14010003 0x14020002 0x14030001 0x14040004 0x14050003 0x14060002 0x140a0001 0x93f80002 0x94000001 0x94050003 0x00010004
+  pick 0x158 0x14000004 0x14010003 0x14020002 0x14030001 0x14040004 0x14050003 0x14060002 0x140a0001 0x93f80002 0x94000001 0x94050003 0x00010004
+  pick 0x170 0x14000004 0x14010003 0x14020002 0x14030001 0x14040004 0x14050003 0x14060002 0x140a0001 0x93f80002 0x94000001 0x94050003 0x00010004
+  pick 0x188 0x14000004 0x14010003 0x14020002 0x14030001 0x14040004 0x14050003 0x14060002 0x140a0001 0x93f80002 0x94000001 0x94050003 0x00010004
+  pick 0x1a0 0x14000004 0x14010003 0x14020002 0x14030001 0x14040004 0x14050003 0x14060002 0x140a0001 0x93f80002 0x94000001 0x94050003 0x00010004
+  pick 0x1b8 0x14000004 0x14010003 0x14020002 0x14030001 0x14040004 0x14050003 0x14060002 0x140a0001 0x93f80002 0x94000001 0x94050003 0x00010004
+  pick 0x1d0 0x14000004 0x14010003 0x14020002 0x14030001 0x14040004 0x14050003 0x14060002 0x140a0001 0x93f80002 0x94000001 0x94050003 0x00010004
+  pick 0x1e8 0x14000004 0x14010003 0x14020002 0x14030001 0x14040004 0x14050003 0x14060002 0x140a0001 0x93f80002 0x94000001 0x94050003 0x00010004
+  pick 0x200 0x14000004 0x14010003 0x14020002 0x14030001 0x14040004 0x14050003 0x14060002 0x140a0001 0x93f80002 0x94000001 0x94050003 0x00010004
+  pick 0x218 0x14000004 0x14010003 0x14020002 0x14030001 0x14040004 0x14050003 0x14060002 0x140a0001 0x93f80002 0x94000001 0x94050003 0x00010004
+  pick 0x230 0x14000004 0x14010003 0x14020002 0x14030001 0x14040004 0x14050003 0x14060002 0x140a0001 0x93f80002 0x94000001 0x94050003 0x00010004
+  pick 0x248 0x14000004 0x14010003 0x14020002 0x14030001 0x14040004 0x14050003 0x14060002 0x140a0001 0x93f80002 0x94000001 0x94050003 0x00010004
+  pick 0x260 0x14000004 0x14010003 0x14020002 0x14030001 0x14040004 0x14050003 0x14060002 0x140a0001 0x93f80002 0x94000001 0x94050003 0x00010004
+  pick 0x278 0x14000004 0x14010003 0x14020002 0x14030001 0x14040004 0x14050003 0x14060002 0x140a0001 0x93f80002 0x94000001 0x94050003 0x00010004
+  pick 0x290 0x14000004 0x14010003 0x14020002 0x14030001 0x14040004 0x14050003 0x14060002 0x140a0001 0x93f80002 0x94000001 0x94050003 0x00010004
+  pick 0x2a8 0x14000004 0x14010003 0x14020002 0x14030001 0x14040004 0x14050003 0x14060002 0x140a0001 0x93f80002 0x94000001 0x94050003 0x00010004
+  pick 0x2c0 0x14000004 0x14010003 0x14020002 0x14030001 0x14040004 0x14050003 0x14060002 0x140a0001 0x93f80002 0x94000001 0x94050003 0x00010004
+  pick 0x2d8 0x14000004 0x14010003 0x14020002 0x14030001 0x14040004 0x14050003 0x14060002 0x140a0001 0x93f80002 0x94000001 0x94050003 0x00010004
+  pick 0x2f0 0x14000004 0x14010003 0x14020002 0x14030001 0x14040004 0x14050003 0x14060002 0x140a0001 0x93f80002 0x94000001 0x94050003 0x00010004
+type D_FCTX 0x5000
+  pick 0x48dc 0x1400 0x1401 0x1406 0x140a 0x93f8 0x9400 0x9405 0x1500
+
+func _LFSStreamChunkListAddChunk
+  arg 0 ptr D_CL
+  arg 1 ptr D_NODE
+func _LFSStreamChunkListAddChunk
+  arg 0 ptr D_CL
+  arg 1 ptr D_NODE
+func _glCombinerParameteriNV_ListExec
+  arg 0 ptr D_CTX
+  arg 1 ptr D_REC
+func _glCombinerParameteriNV_ListExec
+  arg 0 ptr D_CTX
+  arg 1 ptr D_REC
+func _glCopyColorSubTable_ListExec
+  arg 0 ptr D_CTX
+  arg 1 ptr D_REC
+func _glCopyColorSubTable_ListExec
+  arg 0 ptr D_CTX
+  arg 1 ptr D_REC
+func _glCopyColorTable_ListExec
+  arg 0 ptr D_CTX
+  arg 1 ptr D_REC
+func _glCopyColorTable_ListExec
+  arg 0 ptr D_CTX
+  arg 1 ptr D_REC
+func _glCopyTexImage1D_ListExec
+  arg 0 ptr D_CTX
+  arg 1 ptr D_REC
+func _glCopyTexImage1D_ListExec
+  arg 0 ptr D_CTX
+  arg 1 ptr D_REC
+func _glCopyTexImage2D_ListExec
+  arg 0 ptr D_CTX
+  arg 1 ptr D_REC
+func _glCopyTexImage2D_ListExec
+  arg 0 ptr D_CTX
+  arg 1 ptr D_REC
+func _glCopyTexSubImage1D_ListExec
+  arg 0 ptr D_CTX
+  arg 1 ptr D_REC
+func _glCopyTexSubImage1D_ListExec
+  arg 0 ptr D_CTX
+  arg 1 ptr D_REC
+func _glDepthRange_ListExec
+  arg 0 ptr D_CTX
+  arg 1 ptr D_REC
+func _glDepthRange_ListExec
+  arg 0 ptr D_CTX
+  arg 1 ptr D_REC
+func _glEvalCoord2dv_Exec
+  arg 0 ptr D_CTX
+  arg 1 ptr D_VTX
+func _glEvalCoord2dv_Exec
+  arg 0 ptr D_CTX
+  arg 1 ptr D_VTX
+func _glEvalMesh2_ListExec
+  arg 0 ptr D_CTX
+  arg 1 ptr D_REC
+func _glEvalMesh2_ListExec
+  arg 0 ptr D_CTX
+  arg 1 ptr D_REC
+func _glLightfv_ListExec
+  arg 0 ptr D_CTX
+  arg 1 ptr D_REC
+func _glLightfv_ListExec
+  arg 0 ptr D_CTX
+  arg 1 ptr D_REC
+func _glLighti_ListExec
+  arg 0 ptr D_CTX
+  arg 1 ptr D_REC
+func _glLighti_ListExec
+  arg 0 ptr D_CTX
+  arg 1 ptr D_REC
+func _glLightiv_ListExec
+  arg 0 ptr D_CTX
+  arg 1 ptr D_REC
+func _glLightiv_ListExec
+  arg 0 ptr D_CTX
+  arg 1 ptr D_REC
+func _glMapGrid1_ListExec
+  arg 0 ptr D_CTX
+  arg 1 ptr D_REC
+func _glMapGrid1_ListExec
+  arg 0 ptr D_CTX
+  arg 1 ptr D_REC
+func _glMapGrid2_ListExec
+  arg 0 ptr D_CTX
+  arg 1 ptr D_REC
+func _glMapGrid2_ListExec
+  arg 0 ptr D_CTX
+  arg 1 ptr D_REC
+func _glMateriali_ListExec
+  arg 0 ptr D_CTX
+  arg 1 ptr D_REC
+func _glMateriali_ListExec
+  arg 0 ptr D_CTX
+  arg 1 ptr D_REC
+func _glMaterialiv_ListExec
+  arg 0 ptr D_CTX
+  arg 1 ptr D_REC
+func _glMaterialiv_ListExec
+  arg 0 ptr D_CTX
+  arg 1 ptr D_REC
+func _glNormal3iv_Exec
+  arg 0 ptr D_CTX
+  arg 1 ptr D_VTX
+func _glNormal3iv_Exec
+  arg 0 ptr D_CTX
+  arg 1 ptr D_VTX
+func _glScissor_ListExec
+  arg 0 ptr D_CTX
+  arg 1 ptr D_REC
+func _glScissor_ListExec
+  arg 0 ptr D_CTX
+  arg 1 ptr D_REC
+func _gleClipPoints
+  arg 0 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 ptr D_VTX
+  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 3 pick 0 1 2 3 4 0x1700 0x1701
+func _gleClipPoints
+  arg 0 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 ptr D_VTX
+  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 3 pick 0 1 2 3 4 0x1700 0x1701
+func _gleCreateColorTableLevel
+  arg 0 ptr D_CTX
+  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+  arg 2 ptr D_NODE
+  arg 3 pick 0 1 2 3 4 0x1700 0x1701
+  arg 4 pick 0 1 2 3 4 0x1700 0x1701
+  arg 5 pick 0 1 2 3 4 0x1700 0x1701
+  arg 6 pick 0 1 2 3 4 0x1700 0x1701
+  arg 7 pick 0 1 2 3 4 0x1700 0x1701
+func _gleCreateColorTableLevel
+  arg 0 ptr D_CTX
+  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+  arg 2 ptr D_NODE
+  arg 3 pick 0 1 2 3 4 0x1700 0x1701
+  arg 4 pick 0 1 2 3 4 0x1700 0x1701
+  arg 5 pick 0 1 2 3 4 0x1700 0x1701
+  arg 6 pick 0 1 2 3 4 0x1700 0x1701
+  arg 7 pick 0 1 2 3 4 0x1700 0x1701
+func _gleFloatFilter3
+  arg 0 ptr D_VTX
+  arg 1 ptr D_VTX
+  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 3 pick 0 1 2 3 4 0x1700 0x1701
+  arg 4 pick 0 1 2 3 4 0x1700 0x1701
+  arg 5 pick 0 1 2 3 4 0x1700 0x1701
+  arg 6 pick 0 1 2 3 4 0x1700 0x1701
+  arg 7 pick 0 1 2 3 4 0x1700 0x1701
+func _gleFloatFilter3
+  arg 0 ptr D_VTX
+  arg 1 ptr D_VTX
+  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 3 pick 0 1 2 3 4 0x1700 0x1701
+  arg 4 pick 0 1 2 3 4 0x1700 0x1701
+  arg 5 pick 0 1 2 3 4 0x1700 0x1701
+  arg 6 pick 0 1 2 3 4 0x1700 0x1701
+  arg 7 pick 0 1 2 3 4 0x1700 0x1701
+func _gleMap1Vertex3fLoad
+  arg 0 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 3 pick 1 2 3 4
+  arg 4 pick 1 2 3 4
+  arg 5 ptr D_NODE
+  arg 6 ptr D_NODE
+func _gleMap1Vertex3fLoad
+  arg 0 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 3 pick 1 2 3 4
+  arg 4 pick 1 2 3 4
+  arg 5 ptr D_NODE
+  arg 6 ptr D_NODE
+func _gleMultiVtxTextureCoordGenNormalST
+  arg 0 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 ptr D_VTX
+  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 3 pick 0 1 2 3 4 0x1700 0x1701
+func _gleMultiVtxTextureCoordGenNormalST
+  arg 0 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 ptr D_VTX
+  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 3 pick 0 1 2 3 4 0x1700 0x1701
+func _gleMultiVtxTextureCoordGenNormalSTR
+  arg 0 ptr D_CTX
+  arg 1 ptr D_VTX
+  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 3 pick 0 1 2 3 4 0x1700 0x1701
+func _gleMultiVtxTextureCoordGenNormalSTR
+  arg 0 ptr D_CTX
+  arg 1 ptr D_VTX
+  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 3 pick 0 1 2 3 4 0x1700 0x1701
+func _glePipelineProgramTargetExtactor
+  arg 0 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 ptr D_PP
+func _glePipelineProgramTargetExtactor
+  arg 0 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 ptr D_PP
+func _glePreEvaluateWithDeriv
+  arg 0 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 3 ptr D_VTX
+  arg 4 ptr D_VTX
+  arg 5 ptr D_NODE
+func _glePreEvaluateWithDeriv
+  arg 0 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 3 ptr D_VTX
+  arg 4 ptr D_VTX
+  arg 5 ptr D_NODE
+func _gleSetFunctionIDToList
+  arg 0 ptr D_FCTX
+  arg 1 ptr D_AS
+  arg 2 ptr D_NODE
+func _gleSetFunctionIDToList
+  arg 0 ptr D_FCTX
+  arg 1 ptr D_AS
+  arg 2 ptr D_NODE
+func _gleTransformModelviewBlend
+  arg 0 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 ptr D_VTX
+  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+func _gleTransformModelviewBlend
+  arg 0 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 ptr D_VTX
+  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+func _gleVtxTextureCoordGenNormalST
+  arg 0 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 ptr D_VTX
+  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+func _gleVtxTextureCoordGenNormalST
+  arg 0 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 ptr D_VTX
+  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+func _gleVtxTextureCoordGenNormalSTR
+  arg 0 ptr D_CTX
+  arg 1 ptr D_VTX
+  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+func _gleVtxTextureCoordGenNormalSTR
+  arg 0 ptr D_CTX
+  arg 1 ptr D_VTX
+  arg 2 pick 0 1 2 3 4 0x1700 0x1701

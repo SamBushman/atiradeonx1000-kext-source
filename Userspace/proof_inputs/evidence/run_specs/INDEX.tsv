@@ -1,0 +1,173 @@
+#run	corpus	spec_archive	run_dir_in_proof_inputs	status
+gleng_plain27a	GLEngine	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+gleng_plain27b	GLEngine	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+gleng_ctx30	GLEngine	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+gleng_imp3_rd_a	GLEngine	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+gleng_imp3_rd_b	GLEngine	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+gleng_imp3_rg_a	GLEngine	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+gleng_imp3_rg_b	GLEngine	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+head_ga_rz	GA	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+head_ga_ctx	GA	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+head_ga_imp	GA	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+head_va_rz	VA	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+head_va_ctx	VA	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+head_va_imp	VA	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+head_libgl_rz	libGL	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+head_libgl_ctx	libGL	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+head_libgl_imp	libGL	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+head_ga_hand	GA	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+head_va_hand	VA	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+head_ga_rz_cov	GA	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+head_ga_ctx_cov	GA	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+head_ga_imp_cov	GA	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+head_ga_hand_cov	GA	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+head_va_rz_cov	VA	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+head_va_ctx_cov	VA	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+head_va_imp_cov	VA	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+head_va_hand_cov	VA	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+solo_gldptr_imp_nameid	GLDriver	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+gleng_plain27_all	GLEngine	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+solo_gldptr_ctx	GLDriver	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+gleng_plain60	GLEngine	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+solo_gldptr_rz	GLDriver	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+gleng_jt60	GLEngine	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+gleng_ctx30_60	GLEngine	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+gleng_dir300_plain	GLEngine	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+gleng_dir300_ctx	GLEngine	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+gld_dir300_rz	GLDriver	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+glprog_g1_ctx	libGLProgrammability	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+glprogb7_inproc_rz	libGLProgrammability	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+glprogb7_inproc_ctx	libGLProgrammability	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+glprogb7_inproc_imp	libGLProgrammability	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+glprog_g3_rz	libGLProgrammability	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+glprog_g2_ctx	libGLProgrammability	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+glprog_g2_imp	libGLProgrammability	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+glprog_g2_rz	libGLProgrammability	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+glprog_d230_rz	libGLProgrammability	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+glprog_g2b_ctx	libGLProgrammability	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+glprog_g2b_imp	libGLProgrammability	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+glprog_gcall	libGLProgrammability	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+glprog_lat	libGLProgrammability	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+g11_plain27	GLEngine	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+g11_ctx30	GLEngine	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+gld_gld59	GLDriver	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+gld_gld59_nn	GLDriver	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+gld_gld59_nn2	GLDriver	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+gld_operand_nn	GLDriver	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+gld_dlist_nn	GLDriver	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+gld_dlist2_nn	GLDriver	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+gld_l3739_nn	GLDriver	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+gld_ffvp_nn	GLDriver	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+gld_gld59_init3	GLDriver	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+glp354_rz	libGLProgrammability	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+glp354_ctx	libGLProgrammability	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+glp354_imp	libGLProgrammability	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+g11_all_plain27	GLEngine	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+g11_all_ctx30	GLEngine	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+glprog_solver_p46	libGLProgrammability	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+glprog_solver_cu354	libGLProgrammability	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+g11_imp3_cov2	GLEngine	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+g11_img_valid	GLEngine	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+glp355b_iu	libGLProgrammability	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+glp_trvc	libGLProgrammability	no	yes	RUNDIR-NO-GRAPH-SPEC
+glp_validc	libGLProgrammability	no	yes	RUNDIR-NO-GRAPH-SPEC
+glp_m2c	libGLProgrammability	no	yes	RUNDIR-NO-GRAPH-SPEC
+glp_pctc	libGLProgrammability	no	yes	RUNDIR-NO-GRAPH-SPEC
+glp_h3xxA3	libGLProgrammability	no	yes	RUNDIR-NO-GRAPH-SPEC
+glp_h3xxB3	libGLProgrammability	no	yes	RUNDIR-NO-GRAPH-SPEC
+glp_valid2	libGLProgrammability	no	yes	RUNDIR-NO-GRAPH-SPEC
+glp_trv2	libGLProgrammability	no	yes	RUNDIR-NO-GRAPH-SPEC
+glp_valid2r	libGLProgrammability	no	yes	RUNDIR-NO-GRAPH-SPEC
+glp_valid3	libGLProgrammability	no	yes	RUNDIR-NO-GRAPH-SPEC
+glp_m23d	libGLProgrammability	no	yes	RUNDIR-NO-GRAPH-SPEC
+glp_h3xxP1	libGLProgrammability	no	yes	RUNDIR-NO-GRAPH-SPEC
+glp_h4P2	libGLProgrammability	no	yes	RUNDIR-NO-GRAPH-SPEC
+gleng_p1a_b12	GLEngine	no	yes	RUNDIR-NO-GRAPH-SPEC
+gleng_p1c_b12	GLEngine	no	yes	RUNDIR-NO-GRAPH-SPEC
+gld_fi_dec19	GLDriver	no	yes	RUNDIR-NO-GRAPH-SPEC
+gleng_p1b_b12	GLEngine	no	yes	RUNDIR-NO-GRAPH-SPEC
+gleng_p2_05_b12	GLEngine	no	yes	RUNDIR-NO-GRAPH-SPEC
+gleng_p2_09_b12	GLEngine	no	yes	RUNDIR-NO-GRAPH-SPEC
+gleng_p2_12_b12	GLEngine	no	yes	RUNDIR-NO-GRAPH-SPEC
+gleng_p2_13_b12	GLEngine	no	yes	RUNDIR-NO-GRAPH-SPEC
+gleng_p2_14_b12	GLEngine	no	yes	RUNDIR-NO-GRAPH-SPEC
+gleng_p2_01_b12	GLEngine	no	yes	RUNDIR-NO-GRAPH-SPEC
+gleng_p2_10_b12	GLEngine	no	yes	RUNDIR-NO-GRAPH-SPEC
+gleng_p2_02_b12	GLEngine	no	yes	RUNDIR-NO-GRAPH-SPEC
+gleng_p2_06_b12	GLEngine	no	yes	RUNDIR-NO-GRAPH-SPEC
+gleng_p2_16_b12	GLEngine	no	yes	RUNDIR-NO-GRAPH-SPEC
+gleng_p2_17_b12	GLEngine	no	yes	RUNDIR-NO-GRAPH-SPEC
+gleng_p2_07_b12	GLEngine	no	yes	RUNDIR-NO-GRAPH-SPEC
+gleng_p2_03_b12	GLEngine	no	yes	RUNDIR-NO-GRAPH-SPEC
+gleng_p2_08_b12	GLEngine	no	yes	RUNDIR-NO-GRAPH-SPEC
+gleng_p2_04_b12	GLEngine	no	yes	RUNDIR-NO-GRAPH-SPEC
+gleng_p2_15_b12	GLEngine	no	yes	RUNDIR-NO-GRAPH-SPEC
+gleng_p2_11_b12	GLEngine	no	yes	RUNDIR-NO-GRAPH-SPEC
+glp_h4P2s	libGLProgrammability	no	yes	RUNDIR-NO-GRAPH-SPEC
+gleng_rr_g1_b12	GLEngine	no	yes	RUNDIR-NO-GRAPH-SPEC
+gleng_rr_g2_b12	GLEngine	no	yes	RUNDIR-NO-GRAPH-SPEC
+gleng_rr_g3_b12	GLEngine	no	yes	RUNDIR-NO-GRAPH-SPEC
+gld_init3_h6b	GLDriver	no	yes	RUNDIR-NO-GRAPH-SPEC
+vaga_rt_ga_rz	GA	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+vaga_rt_ga_imp	GA	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+vaga_rt_va_ctx	VA	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+vaga_rt_va_imp	VA	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+glp_rt_a_rz	libGLProgrammability	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+glp_rt_h4r3_rz	libGLProgrammability	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+glp_rt_h4r3_imp	libGLProgrammability	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+gld_rt2_rz	GLDriver	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+gld_rt2_ctx	GLDriver	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+gld_rt2_imp	GLDriver	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+gleng_rr_g4_b12	GLEngine	no	yes	RUNDIR-NO-GRAPH-SPEC
+gleng_lx_sn	GLEngine	no	yes	RUNDIR-NO-GRAPH-SPEC
+vaga_rt2_ga_rz	GA	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+vaga_rt2_va_rz	VA	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+vaga_rt2_va_ctx	VA	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+vaga_rt2_va_imp	VA	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+gleng_rp1_b12	GLEngine	no	yes	RUNDIR-NO-GRAPH-SPEC
+vaga_rt3_va_rz	VA	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+gleng_rp2_b12	GLEngine	no	yes	RUNDIR-NO-GRAPH-SPEC
+gleng_cctl_b12	GLEngine	no	yes	RUNDIR-NO-GRAPH-SPEC
+gld_ks_h6	GLDriver	no	yes	RUNDIR-NO-GRAPH-SPEC
+gleng_vc_b12	GLEngine	no	yes	RUNDIR-NO-GRAPH-SPEC
+gleng_rp3_b12	GLEngine	no	yes	RUNDIR-NO-GRAPH-SPEC
+glp_rt_b_rz	libGLProgrammability	no	no	NO-RUN-DIR (older plain/ctx/imp-class run; no graph spec.txt found on G5 for this tag; evidence ledger under runs.tsv column 3)
+gleng_h7_gle	GLEngine	no	yes	RUNDIR-NO-GRAPH-SPEC
+gld_h7_rz	GLDriver	no	yes	RUNDIR-NO-GRAPH-SPEC
+gld_h7_sp_gld_updatetexturetargetdirtymask	GLDriver	no	yes	RUNDIR-NO-GRAPH-SPEC
+gld_h7_sp_gld_resetprogramentrydefaults	GLDriver	no	yes	RUNDIR-NO-GRAPH-SPEC
+gld_h7_sp_gld_removeprogramfromlist	GLDriver	no	yes	RUNDIR-NO-GRAPH-SPEC
+gld_h7_sp_extvs_getsymbolstorageinfo	GLDriver	no	yes	RUNDIR-NO-GRAPH-SPEC
+gld_h7_sp_gld_transformclipplanes	GLDriver	no	yes	RUNDIR-NO-GRAPH-SPEC
+gld_h7_sp_r300vma_copycontrolflowtooutput	GLDriver	no	yes	RUNDIR-NO-GRAPH-SPEC
+gld_h7_sp_r520ma_settexcompareflags	GLDriver	no	yes	RUNDIR-NO-GRAPH-SPEC
+gld_h7_sp_extvs_preparehardwareprogram	GLDriver	no	yes	RUNDIR-NO-GRAPH-SPEC
+gld_h7_sp_extvs_preparehardwareprogram_b	GLDriver	no	yes	RUNDIR-NO-GRAPH-SPEC
+gld_h7_sp_irinst_query68andword4fnotmasked	GLDriver	no	yes	RUNDIR-NO-GRAPH-SPEC
+gld_h7_sp_r300vma_assembleinstruction	GLDriver	no	yes	RUNDIR-NO-GRAPH-SPEC
+gleng_ov_trueext_dec20	GLEngine	no	yes	RUNDIR-NO-GRAPH-SPEC
+gld_h7_sp2_dlist_pushback	GLDriver	no	yes	RUNDIR-NO-GRAPH-SPEC
+gld_h7_sp2_dlist_pushfront	GLDriver	no	yes	RUNDIR-NO-GRAPH-SPEC
+gld_h7_sp2_r300_setoutputdest	GLDriver	no	yes	RUNDIR-NO-GRAPH-SPEC
+gld_h7_sp2_r300_settempdest	GLDriver	no	yes	RUNDIR-NO-GRAPH-SPEC
+gld_h7_sp2_r520_vslot23	GLDriver	no	yes	RUNDIR-NO-GRAPH-SPEC
+gld_h7_sp2_r520_vslot72	GLDriver	no	yes	RUNDIR-NO-GRAPH-SPEC
+gld_h7_sp2_r520_vslot73	GLDriver	no	yes	RUNDIR-NO-GRAPH-SPEC
+gld_h7_sp2_r520_vslot74	GLDriver	no	yes	RUNDIR-NO-GRAPH-SPEC
+gleng_h7_ov2	GLEngine	no	yes	RUNDIR-NO-GRAPH-SPEC
+gld_h7_sp2_lane_buildselect	GLDriver	no	yes	RUNDIR-NO-GRAPH-SPEC
+gld_h7_sp2_lane_clearset	GLDriver	no	yes	RUNDIR-NO-GRAPH-SPEC
+gld_h7_sp2_laneinfo_10e7b8	GLDriver	no	yes	RUNDIR-NO-GRAPH-SPEC
+gld_h7_sp2_laneinfo_10e814	GLDriver	no	yes	RUNDIR-NO-GRAPH-SPEC
+va_h7_sp_deint_field_quad	VA	no	yes	RUNDIR-NO-GRAPH-SPEC
+va_h7_sp_textured_quad	VA	no	yes	RUNDIR-NO-GRAPH-SPEC
+gleng_h7_c3d	GLEngine	yes	yes	SPEC-ARCHIVED
+gleng_h7_c3ub	GLEngine	no	yes	RUNDIR-NO-GRAPH-SPEC
+va_h7_sp_clear_list_marker	VA	no	yes	RUNDIR-NO-GRAPH-SPEC
+gleng_h7_fam1	GLEngine	yes	yes	SPEC-ARCHIVED
+gleng_h7_bulk0	GLEngine	no	yes	RUNDIR-NO-GRAPH-SPEC
+gleng_h7_deref31	GLEngine	yes	yes	SPEC-ARCHIVED
+gleng_h7_f138	GLEngine	yes	yes	SPEC-ARCHIVED
+gleng_h7_deref4b	GLEngine	yes	yes	SPEC-ARCHIVED
+gleng_h7_deref7a	GLEngine	yes	yes	SPEC-ARCHIVED
+gld_h7_f135_ValueKey	GLDriver	yes	yes	SPEC-ARCHIVED
