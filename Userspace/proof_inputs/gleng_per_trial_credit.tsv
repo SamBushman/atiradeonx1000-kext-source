@@ -980,3 +980,12 @@ GLEngine	_glSamplePass_CompExec	per-trial block credit verified (gleng_p2_04_b12
 GLEngine	_glSamplePass_ListExec	per-trial block credit verified (gleng_p2_04_b12 on head 3e00644a): stock st=0 trials counted per trial, all blocks entered, same-copy 0 differ, rot informative
 GLEngine	_glScissor_Comp	per-trial block credit verified (gleng_p2_04_b12 on head 3e00644a): stock st=0 trials counted per trial, all blocks entered, same-copy 0 differ, rot informative
 GLEngine	_glScissor_CompExec	per-trial block credit verified (gleng_p2_04_b12 on head 3e00644a): stock st=0 trials counted per trial, all blocks entered, same-copy 0 differ, rot informative
+GLEngine	_LFSParserCreate	per-trial block credit verified (gleng_p2_11_b12 on head 3e00644a): stock st=0 trials counted per trial, all blocks entered, same-copy 0 differ, rot informative
+GLEngine	_LFSStreamCreate	per-trial block credit verified (gleng_p2_11_b12 on head 3e00644a): stock st=0 trials counted per trial, all blocks entered, same-copy 0 differ, rot informative
+GLEngine	_glVertexAttrib4NbvARB_Exec	per-trial block credit verified (gleng_p2_11_b12 on head 3e00644a): stock st=0 trials counted per trial, all blocks entered, same-copy 0 differ, rot informative
+GLEngine	_glVertexAttrib4NivARB_Exec	per-trial block credit verified (gleng_p2_11_b12 on head 3e00644a): stock st=0 trials counted per trial, all blocks entered, same-copy 0 differ, rot informative
+GLEngine	_glVertexAttrib4NsvARB_Exec	per-trial block credit verified (gleng_p2_11_b12 on head 3e00644a): stock st=0 trials counted per trial, all blocks entered, same-copy 0 differ, rot informative
+GLEngine	_glVertexAttrib4NuivARB_Exec	per-trial block credit verified (gleng_p2_11_b12 on head 3e00644a): stock st=0 trials counted per trial, all blocks entered, same-copy 0 differ, rot informative
+GLEngine	_glVertexAttrib4uivARB_Exec	per-trial block credit verified (gleng_p2_11_b12 on head 3e00644a): stock st=0 trials counted per trial, all blocks entered, same-copy 0 differ, rot informative
+GLEngine	_gleFreePixelMap	per-trial block credit verified (gleng_p2_11_b12 on head 3e00644a): stock st=0 trials counted per trial, all blocks entered, same-copy 0 differ, rot informative
+GLEngine	_gleGetMapData	per-trial block credit verified (gleng_p2_11_b12 on head 3e00644a): stock st=0 trials counted per trial, all blocks entered, same-copy 0 differ, rot informative

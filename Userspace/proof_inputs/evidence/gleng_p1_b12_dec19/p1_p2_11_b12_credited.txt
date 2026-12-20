@@ -1,0 +1,9 @@
+_LFSParserCreate
+_LFSStreamCreate
+_glVertexAttrib4NbvARB_Exec
+_glVertexAttrib4NivARB_Exec
+_glVertexAttrib4NsvARB_Exec
+_glVertexAttrib4NuivARB_Exec
+_glVertexAttrib4uivARB_Exec
+_gleFreePixelMap
+_gleGetMapData
