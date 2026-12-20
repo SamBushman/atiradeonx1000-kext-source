@@ -1,0 +1,11 @@
+row	func_start	fault_pc	offset	fault_addr	insn_at_pc	context_insns
+ava_clear_list_marker	0xefa800	(no fault: ['Program exited with code 011.'])
+ava_emit_deint_enable_packet	0xefdfc0	0xefe05c	+0x9c	0x0000001a	lwz     r0,16(r9)	88 addi r8,r9,32 ; 8c addi r2,r9,28 ; 90 stw r8,52(r30) ; 94 stw r2,48(r30) ; 98 li r2,0 ; 9c lwz r0,16(r9) ; a0 rlwinm r0,r0,2,0,29 ; a4 add r0,r8,r0
+ava_render_brightness_contrast_pass	0xefc110	0xefc1d4	+0xc4	0x00000013	lwz     r0,16(r9)	b0 addi r8,r9,32 ; b4 addi r2,r9,28 ; b8 stw r8,52(r29) ; bc stw r2,48(r29) ; c0 li r2,0 ; c4 lwz r0,16(r9) ; c8 rlwinm r0,r0,2,0,29 ; cc add r0,r8,r0
+ava_render_convert_frame	0xefc4e0	0xefc9bc	+0x4dc	0x00000015	lwz     r0,16(r9)	4c8 addi r1,r1,128 ; 4cc addi r2,r9,32 ; 4d0 addi r11,r9,28 ; 4d4 stw r2,52(r30) ; 4d8 stw r11,48(r30) ; 4dc lwz r0,16(r9) ; 4e0 rlwinm r0,r0,2,0,29 ; 4e4 add r2,r2,r0
+ava_render_convert_frame_yuv2	0xefca00	0xefce3c	+0x43c	0x0000001a	lwz     r0,16(r9)	428 addi r1,r1,144 ; 42c addi r2,r9,32 ; 430 addi r11,r9,28 ; 434 stw r2,52(r29) ; 438 stw r11,48(r29) ; 43c lwz r0,16(r9) ; 440 rlwinm r0,r0,2,0,29 ; 444 add r2,r2,r0
+ava_render_deinterlace_pass	0xefe4b0	0xefe554	+0xa4	0x00000014	lwz     r0,16(r9)	90 addi r11,r9,32 ; 94 addi r2,r9,28 ; 98 stw r11,52(r28) ; 9c stw r2,48(r28) ; a0 li r2,0 ; a4 lwz r0,16(r9) ; a8 rlwinm r0,r0,2,0,29 ; ac add r0,r11,r0
+ava_render_hue_saturation_pass	0xefbc80	0xefbd40	+0xc0	0x00000019	lwz     r0,16(r9)	ac addi r4,r9,32 ; b0 addi r2,r9,28 ; b4 stw r4,52(r28) ; b8 stw r2,48(r28) ; bc li r2,0 ; c0 lwz r0,16(r9) ; c4 rlwinm r0,r0,2,0,29 ; c8 add r0,r4,r0
+ava_render_pass_47	0xefdbc0	0xefdefc	+0x33c	0x00000014	lwz     r0,16(r9)	328 addi r1,r1,144 ; 32c addi r2,r9,32 ; 330 addi r11,r9,28 ; 334 stw r2,52(r29) ; 338 stw r11,48(r29) ; 33c lwz r0,16(r9) ; 340 rlwinm r0,r0,2,0,29 ; 344 add r2,r2,r0
+ava_render_source_rect_pass	0xefd7f0	0xefd898	+0xa8	0x00000019	lwz     r0,16(r9)	94 addi r10,r9,32 ; 98 addi r2,r9,28 ; 9c stw r10,52(r29) ; a0 stw r2,48(r29) ; a4 li r2,0 ; a8 lwz r0,16(r9) ; ac rlwinm r0,r0,2,0,29 ; b0 add r0,r10,r0
+ava_render_subpicture_pass	0xefeb00	0xefef4c	+0x44c	0x0000001a	lwz     r0,16(r9)	438 addi r1,r1,176 ; 43c addi r2,r9,32 ; 440 addi r11,r9,28 ; 444 stw r2,52(r28) ; 448 stw r11,48(r28) ; 44c lwz r0,16(r9) ; 450 rlwinm r0,r0,2,0,29 ; 454 add r2,r2,r0
