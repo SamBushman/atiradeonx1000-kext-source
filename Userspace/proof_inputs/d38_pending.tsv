@@ -3,3 +3,5 @@ GLEngine	_glColorTableParameterfv_Exec	a head-leg run has real DT trials with re
 GLEngine	_glColorTableParameteriv_Exec	a head-leg run has real DT trials with rebuilt r3 = stock r3 + 0x7574 (evidence/d38_pending_rows_dec20.tsv)
 GLEngine	_glGetHistogramParameteriv_Exec	a head-leg run has real DT trials with rebuilt r3 = stock r3 + 0x7574 (evidence/d38_pending_rows_dec20.tsv)
 GLEngine	_glBindRenderbufferEXT_Exec	a head-leg run has real DT trials (void-callee leftover r3; evidence/d38_wider_apply_dec20.tsv, G callee audit 9d53898b)
+GLEngine	_glBindBuffer_Exec	gleng_h7_f172_00 real DT with r3-only difference (rebuilt r3 = stock+0x7574 class)
+GLEngine	_glBindTexture_Exec	gleng_h7_f172_00 real DT with r3-only difference (rebuilt r3 = stock+0x7574 class)
