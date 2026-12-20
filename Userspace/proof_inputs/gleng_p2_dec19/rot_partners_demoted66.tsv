@@ -36,3 +36,10 @@ _gleAllocVertexMachine	rot both-norma	nn	_glIndexi_Exec:67dc0 _glIndexub_Exec:68
 _gleClipPoints	rot both-norma	innp	_LFSParserFree:e9560 _glLightModeliv_ListExec:7f170 _glRasterPos4sv_Comp:952e0	407
 _gleCullPolygonStack	rot both-norma	npnnp	_LFSParserParseOperation:ea4e0 _gleBeginPointsSelectFeedback:10ae80 _gleExtractPixel_RGBA_1555Rev:101850	320
 _gleSetEnable_CULL_FACE	rot both-norma	nin	_gleSetEnable_TEXTURE_1D:e3170 _gleSetEnable_TEXTURE_CUBE_MAP:e31d0 _gleSetEnable_TEXTURE_GEN_T:e5ab0	11
+_gleSelectLineStrip	rr4b	inn	_gleFeedbackPoints:e68f0 _glRasterPos2i_Comp:8fbe0 _glRasterPos2s_Comp:90160	3
+_gleSelectPoints	rr4b	inn	_gleFeedbackPoints:e68f0 _glRasterPos2i_Comp:8fbe0 _glRasterPos2s_Comp:90160	3
+_gleSelectQuadStrip	rr4b	inn	_gleFeedbackPoints:e68f0 _glRasterPos2i_Comp:8fbe0 _glRasterPos2s_Comp:90160	3
+_gleSelectTriangles	rr4b	inn	_gleFeedbackPoints:e68f0 _glRasterPos2i_Comp:8fbe0 _glRasterPos2s_Comp:90160	3
+_gleSelectLinesPtr	rr4b	ipn	_glAlphaFunc_ListExec:61ad0 _glClearColor_ListExec:63db0 _glFogf_ListExec:72560	relaxed(ip*)
+_gleSelectPointsPtr	rr4b	ipn	_glAlphaFunc_ListExec:61ad0 _glClearColor_ListExec:63db0 _glFogf_ListExec:72560	relaxed(ip*)
+_gleSelectPolygonPtr	rr4b	ipn	_glAlphaFunc_ListExec:61ad0 _glClearColor_ListExec:63db0 _glFogf_ListExec:72560	relaxed(ip*)
