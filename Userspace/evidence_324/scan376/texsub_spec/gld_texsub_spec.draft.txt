@@ -1,0 +1,38 @@
+# gld_texsub_spec.draft.txt - DRAFT, NOT RUN. fnfuzz FNFUZZ_GRAPHSPEC for glTexSubImage_impl (head3xx6 0x3f820 / stock 0x369f0), fork G Dec 19.
+# Offsets from the corpus C (part_005.c:5828..) and GLTEXSUB_SPEC_NOTES.md; unverified by a run. ctx internals are only partly known: the ctx type below is random-filled with the
+# few words the function tests picked; the callee mocks listed in GLTEXSUB_SPEC_NOTES.md (gldTextureFormatEntryForLevel, gldTextureMakeResident, gldTextureFormatCodeFromFormatType,
+# gld_emitSingleUnitBinding, gld_submitRing, pthread mutex, _io_connect_method_scalarI_scalarO, glgProcessPixels) must exist in the harness stub set; this file does not define them.
+type TSSTORE 0x40
+  randfill 0x00 0x40 65536
+  pick 0x15 0x00 0x04 0x08 0x10 0x18 0x1c
+  pick 0x16 0x00 0x01 0x06
+type TSTEXC 0x80
+  randfill 0x00 0x80 65536
+  pick 0x6d 0 1
+type TSTEXSZ 0x20
+  pick 0x0c 0x10 0x40 0x100 0x1000
+type TSTEX 0x60
+  randfill 0x00 0x60 65536
+  ptr 0x00 TSTEXSZ
+  ptr 0x30 TSTEXC
+  ptr 0x34 TSSTORE
+  pick 0x38 0 1 14 0x1e
+  pick 0x39 0 1 7
+type TSCTX 0x4000
+  randfill 0x0000 0x4000 65536
+func glTexSubImage_impl
+  arg 0 ptr TSCTX
+  arg 1 ptr TSTEX
+  arg 2 pick 0 1 2 3 4 5
+  arg 3 pick 0 1 2
+  arg 4 pick 0 1 3 16
+  arg 5 pick 0 1 3 16
+  arg 6 pick 0 1
+  arg 7 pick 1 3 4 8 16 33 64 0x7ff 0x800 0x801 0x1000 0x1001
+  arg 8 pick 1 3 4 8 16 0x1000 0x1001
+  arg 9 pick 1 1 1 2
+  arg 10 pick 0x1906 0x1907 0x1908 0x1909 0x190a 0x80e0 0x80e1
+  arg 11 pick 0x1401 0x1403 0x1406 0x8033 0x8034 0x8035 0x8363 0x8362
+  arg 12 ptr TSTEXSZ
+  arg 13 pick 0 1
+  arg 14 pick 0 0 0 0
