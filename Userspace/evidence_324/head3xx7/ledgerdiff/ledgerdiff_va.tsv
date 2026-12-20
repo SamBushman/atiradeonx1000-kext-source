@@ -1,0 +1,121 @@
+row	class	h6_addr	h7_addr	extent_bytes	note
+dyld_stub_binding_helper	identical	0x1464	0x1464	48	
+__dyld_func_lookup	identical	0x1494	0x1494	32	LUMPED(39 functions): 
+_cxa_atexit_check_2	identical	0x1494	0x1494	32	LUMPED(39 functions): 
+_cxa_atexit_check_1	identical	0x1494	0x1494	32	LUMPED(39 functions): 
+_check_cxa_atexit	identical	0x1494	0x1494	32	LUMPED(39 functions): 
+_find_atexit_10_3	identical	0x1494	0x1494	32	LUMPED(39 functions): 
+pic_jump_strcmp_1424	identical	0x1494	0x1494	32	LUMPED(39 functions): 
+pic_jump_dyld_func_lookup_1444	identical	0x1494	0x1494	32	LUMPED(39 functions): 
+_get_globals	identical	0x1494	0x1494	32	LUMPED(39 functions): 
+pic_jump_keymgr_set_and_unlock_processwide_ptr_1674	identical	0x1494	0x1494	32	LUMPED(39 functions): 
+pic_jump_check_cxa_atexit_1694	identical	0x1494	0x1494	32	LUMPED(39 functions): 
+pic_jump_dlsym_16b4	identical	0x1494	0x1494	32	LUMPED(39 functions): 
+pic_jump_find_atexit_10_3_16d4	identical	0x1494	0x1494	32	LUMPED(39 functions): 
+pic_jump_dlopen_16f4	identical	0x1494	0x1494	32	LUMPED(39 functions): 
+pic_jump_calloc_1714	identical	0x1494	0x1494	32	LUMPED(39 functions): 
+pic_jump_keymgr_get_and_lock_processwide_ptr_1734	identical	0x1494	0x1494	32	LUMPED(39 functions): 
+_add_routine	identical	0x1494	0x1494	32	LUMPED(39 functions): 
+pic_jump_keymgr_set_and_unlock_processwide_ptr_1860	identical	0x1494	0x1494	32	LUMPED(39 functions): 
+pic_jump_malloc_1880	identical	0x1494	0x1494	32	LUMPED(39 functions): 
+_run_routines	identical	0x1494	0x1494	32	LUMPED(39 functions): 
+pic_jump_keymgr_get_and_lock_processwide_ptr_19c4	identical	0x1494	0x1494	32	LUMPED(39 functions): 
+pic_jump_free_19e4	identical	0x1494	0x1494	32	LUMPED(39 functions): 
+pic_jump_keymgr_set_and_unlock_processwide_ptr_1a04	identical	0x1494	0x1494	32	LUMPED(39 functions): 
+_cxa_atexit_wrapper	identical	0x1494	0x1494	32	LUMPED(39 functions): 
+pic_jump_run_routines_1b5c	identical	0x1494	0x1494	32	LUMPED(39 functions): 
+pic_jump_keymgr_set_and_unlock_processwide_ptr_1b7c	identical	0x1494	0x1494	32	LUMPED(39 functions): 
+pic_jump_keymgr_get_and_lock_processwide_ptr_1b9c	identical	0x1494	0x1494	32	LUMPED(39 functions): 
+_our_atexit	identical	0x1494	0x1494	32	LUMPED(39 functions): 
+pic_jump_keymgr_set_and_unlock_processwide_ptr_1c78	identical	0x1494	0x1494	32	LUMPED(39 functions): 
+pic_jump_run_routines_1c98	identical	0x1494	0x1494	32	LUMPED(39 functions): 
+pic_jump_keymgr_get_and_lock_processwide_ptr_1cb8	identical	0x1494	0x1494	32	LUMPED(39 functions): 
+_atexit_common	identical	0x1494	0x1494	32	LUMPED(39 functions): 
+pic_jump_malloc_1f78	identical	0x1494	0x1494	32	LUMPED(39 functions): 
+pic_jump_keymgr_set_and_unlock_processwide_ptr_1f98	identical	0x1494	0x1494	32	LUMPED(39 functions): 
+pic_jump_add_routine_1fb8	identical	0x1494	0x1494	32	LUMPED(39 functions): 
+pic_jump_get_globals_1fd8	identical	0x1494	0x1494	32	LUMPED(39 functions): 
+___cxa_atexit	identical	0x1494	0x1494	32	LUMPED(39 functions): 
+pic_jump_atexit_common_2058	identical	0x1494	0x1494	32	LUMPED(39 functions): 
+_atexit	identical	0x1494	0x1494	32	LUMPED(39 functions): 
+pic_jump_atexit_common_20d4	identical	0x1494	0x1494	32	LUMPED(39 functions): 
+_AVACreateRenderer	identical	0x14b4	0x14b4	1164	
+ava_destroy_renderer	identical	0x1940	0x1940	176	
+_AVACreateRendererDisplayExt	identical	0x19f0	0x19f0	304	
+_AVACreateRendererDVDExt	identical	0x1b20	0x1b20	300	
+_AVAGetRendererInfo	identical	0x1c4c	0x1c4c	176	
+ava_create_context	identical	0x1cfc	0x1cfc	2148	
+ava_delete_image	identical	0x2560	0x2560	216	
+ava_release_image	identical	0x2638	0x2638	992	
+ava_destroy_context	identical	0x2a18	0x2a18	448	
+ava_check_stamps	identical	0x2bd8	0x2bd8	272	
+ava_wait_for_stamps	identical	0x2ce8	0x2ce8	240	
+ava_get_property	identical	0x2dd8	0x2dd8	148	
+ava_set_property	displacement-normalised-identical	0x2e6c	0x2e6c	136	1 branch words
+ava_get_attribute	identical	0x2ef4	0x2ef4	148	
+ava_set_attribute	displacement-normalised-identical	0x2f88	0x2f88	3328	1 branch words
+ava_declare_image	identical	0x3cb4	0x3cb4	1580	
+ava_declare_surface_images	identical	0x42e0	0x42e0	792	
+ava_get_surface_descs	identical	0x45f8	0x45f8	368	
+ava_get_image_descs	identical	0x4768	0x4768	412	
+ava_new_handle	identical	0x4904	0x4904	264	
+ava_decode_picture	displacement-normalised-identical	0x4a0c	0x4a0c	1836	1 branch words
+ava_acquire_image	identical	0x5138	0x5138	1540	
+ava_get_frame	displacement-normalised-identical	0x573c	0x573c	1292	7 branch words
+ava_slot20_enqueue	displacement-normalised-identical	0x5c48	0x5c48	336	1 branch words
+ava_setup_decode	identical	0x5d98	0x5d98	2752	
+ava_render_slot	displacement-normalised-identical	0x6858	0x6858	1472	9 branch words
+ava_noop_49f0	identical	0x6e18	0x6e18	36	
+ava_noop_4a00	identical	0x6e3c	0x6e3c	36	
+ava_queue_display	identical	0x6e60	0x6e60	788	
+ava_display_refresh	identical	0x7174	0x7174	2752	
+ava_setup_subpicture	identical	0x7c34	0x7c34	1264	
+ava_release_subpicture	identical	0x8124	0x8124	200	
+ava_set_macrovision	identical	0x81ec	0x81ec	228	
+ava_display_subpicture	displacement-normalised-identical	0x82d0	0x82d0	2368	3 branch words
+ava_dvd_ext_emit_packet_0d	identical	0x8c10	0x8c10	1236	
+ava_init_context_state	identical	0x90e4	0x90e4	2344	
+ava_noop_5d60	identical	0x9a0c	0x9a0c	36	
+ava_build_block_grid	displacement-normalised-identical	0x9a30	0x9a30	1512	1 branch words
+ava_submit_idct_list	identical	0xa018	0xa018	844	
+ava_submit_idct_list_and_remap	identical	0xa364	0xa364	612	
+ava_build_stage_program	displacement-normalised-identical	0xa5c8	0xa5c8	4436	2 branch words
+ava_build_stage_programs	identical	0xb71c	0xb71c	2344	
+ava_emit_stage_programs	identical	0xc094	0xc094	1168	
+ava_emit_block_table_entries	displacement-normalised-identical	0xc524	0xc524	1520	1 branch words
+ava_emit_block_packet	identical	0xcb14	0xcb14	1176	
+ava_push_reservation_word	identical	0xcfac	0xcfac	436	
+ava_emit_picture_setup_packet	identical	0xd160	0xd160	3524	
+ava_pad_command_lists	identical	0xdf24	0xdf24	760	
+ava_end_picture	displacement-normalised-identical	0xe21c	0xe21c	2504	2 branch words
+ava_reserve_list_words	identical	0xebe4	0xebe4	624	
+ava_emit_macroblock	identical	0xee54	0xee54	748	
+ava_begin_reservation	identical	0xf140	0xf140	856	
+ava_clear_list_marker	changed	0xf498	0xf498	64	different size 64 vs 76
+ava_emit_mb_motion_vectors	identical	0xf4d8	0xf4e4	10628	
+ava_get_driver_name	changed	0x11e5c	0x11e68	52	1 differing words, 1 unnormalised (first at 0x11e7c)
+ava_noop_9690	identical	0x11e90	0x11e9c	36	
+ava_emit_state_preamble	identical	0x11eb4	0x11ec0	164	
+ava_emit_shader_stage_setup	identical	0x11f58	0x11f64	1024	
+ava_emit_register_data	identical	0x12358	0x12364	160	
+ava_emit_us_vector_data	identical	0x123f8	0x12404	128	
+ava_emit_shader_constants	identical	0x12478	0x12484	424	
+ava_emit_textured_quad	changed	0x12620	0x1262c	1036	6 differing words, 4 unnormalised (first at 0x126c4)
+ava_render_hue_saturation_pass	changed	0x12a58	0x12a64	2808	42 differing words, 36 unnormalised (first at 0x12a88)
+ava_render_brightness_contrast_pass	changed	0x1357c	0x13588	2124	27 differing words, 23 unnormalised (first at 0x135a8)
+ava_render_convert_frame	changed	0x13dc8	0x13dd4	2544	10 differing words, 6 unnormalised (first at 0x13df4)
+ava_render_convert_frame_yuv2	changed	0x147b8	0x147c4	2388	9 differing words, 5 unnormalised (first at 0x147e4)
+ava_render_scale_pass	changed	0x1510c	0x15118	7476	90 differing words, 54 unnormalised (first at 0x15428)
+ava_render_source_rect_pass	changed	0x16e40	0x16e4c	2208	16 differing words, 9 unnormalised (first at 0x16edc)
+ava_render_pass_47	changed	0x176e0	0x176ec	1848	9 differing words, 5 unnormalised (first at 0x17718)
+ava_dcache_flush_range	identical	0x17e18	0x17e24	228	
+ava_dcache_flush_range_sync	identical	0x17efc	0x17f08	236	
+ava_emit_deint_enable_packet	changed	0x17fe8	0x17ff4	944	4 differing words, 2 unnormalised (first at 0x1800c)
+ava_emit_deint_field_quad	changed	0x18398	0x183a4	1516	10 differing words, 8 unnormalised (first at 0x18668)
+ava_render_deinterlace_pass	changed	0x18984	0x18990	3088	38 differing words, 36 unnormalised (first at 0x189b4)
+ava_deinterlace_frame	identical	0x19594	0x195a0	168	
+ava_render_subpicture_pass	changed	0x1963c	0x19648	2796	25 differing words, 18 unnormalised (first at 0x196b0)
+_savef24	identical	0x1a128	0x1a134	24	
+_savef27	identical	0x1a140	0x1a14c	24	
+_savef28	identical	0x1a158	0x1a164	24	
+_restf24	displacement-normalised-identical	0x1a170	0x1a17c	4096	0 branch words

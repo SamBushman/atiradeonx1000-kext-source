@@ -1,0 +1,8 @@
+# head3xx6 -> head3xx7 changed set per LEDGER row (Dec 20)
+Replaces changed_gld.tsv (nm extents). One TSV per corpus, one line per PROOF_LEDGER row (all rows of all six corpora).
+Row extent = row's own symbol, or for unsymbolised neighbours (e.g. LaneInfo ctors) the split of the preceding nm extent at function boundaries (prologue/16-align after blr/b); if the split count does not match the row count the rows are LUMPED and inherit the extent's class (conservative: any change marks all lumped rows changed).
+Classes: identical = raw bytes equal AND every relative branch resolves to the same symbol+offset/stub AND every PIC-resolved EA equal; displacement-normalised-identical = differing words are only branches to same symbol+off/same stub name, or memory/addi operands whose flow-sensitive resolved EA has equal symbol+offset (in-text targets may move, data EAs must be equal); changed = anything else incl. size differences.
+Counts (rows): GLDriver 4035 = 2582 identical / 1419 disp-norm / 34 changed; GLEngine 3382 = 3377 / 0 / 5; glprog 1799 = 1006 / 785 / 8; VA 120 = 94 / 12 / 14; GA 80 and libGL 897 all identical (file md5 equal head3xx6==head3xx7).
+Controls (control.py): operand of one differing word bumped in the new-side disassembly for 150 normalised rows (GLDriver, glprog), 11 (VA): all detected changed.
+Notes: IRInst__query68AndWord4fNotMasked etc identical (carried by byte identity); the two LaneInfo ctors are changed rows (register allocation); R520SchedModel__vslot2_reset changed (size 96 vs 100). Different-size rows are classed changed without byte comparison (some may be only extent/padding effects; none promoted).
+GLEngine saveFP_from_f* alias entries use the saveFP nm extent.
