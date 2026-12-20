@@ -205,6 +205,7 @@ def stub_run(mach, name):
     uc.reg_write(R_[3], r)
 
 def call_model(run, name):
+    if name.startswith('gs_'): return host_cb(run, name)
     if Interp.active and name in run.stubset: return stub_run(run, name)
     uc = run.uc; r = lambda k: uc.reg_read(R_[k]); n = name.lstrip('_')
     def ret(v): uc.reg_write(R_[3], v & M32)
@@ -242,7 +243,9 @@ def call_model(run, name):
     elif n == 'malloc': ret(run.heap.alloc(r(3)))
     elif n == 'calloc': ret(run.heap.alloc(r(3) * r(4)))
     elif n == 'realloc':
-        p, ln = r(3), r(4); q = run.heap.alloc(ln)
+        p, ln = r(3), r(4)
+        if p and p not in run.heap.sizes: ret(0); return   # Tiger libc: `pointer being reallocated was not allocated` -> NULL (native fam1: the ctx list buffer is an arena pointer)
+        q = run.heap.alloc(ln)
         if p and q: old = run.heap.sizes.get(p, 0); uc.mem_write(q, bytes(uc.mem_read(p, min(old, ln))) if min(old, ln) else b'')
         ret(q)
     elif n == 'free': pass
@@ -262,7 +265,51 @@ def call_model(run, name):
     else: raise Unsupported('import ' + name)
 
 # ---------------------------------------------------------------- one emulated machine per image (reused)
+HOST_NAMES = ['gs_nop', 'gs_nopd', 'gs_rec', 'gs_recv', 'gs_recw', 'gs_recp', 'gs_rec1', 'gs_rec3', 'gs_rec3a', 'gs_reca', 'gs_out3']
+HOSTADDR = {nm: 0x7a008000 + 16 * i for i, nm in enumerate(HOST_NAMES)}
+def rec_c(v): return 0x1A6E0004 if 0xb0000000 <= v < 0xc0000000 else v
+def host_cb(run, name):
+    uc = run.uc; r = lambda k: uc.reg_read(R_[k]); st = run.gs
+    def fold(v): st['h'] = ((st['h'] * 1000003) & M32) ^ (rec_c(v & M32) & M32)
+    def foldraw(v): st['h'] = ((st['h'] * 1000003) & M32) ^ (v & M32)
+    a, b, c = r(3), r(4), r(5)
+    if name == 'gs_nop': return
+    if name == 'gs_nopd': return
+    if name in ('gs_recv', 'gs_recw'):
+        fold(a); fold(0 if name == 'gs_recw' else b)
+        for k in (1, 2, 3, 4):
+            u = uc.reg_read(F_[k])
+            if (u & 0x7ff0000000000000) == 0x7ff0000000000000 and (u & 0xfffffffffffff) and Cfg.nancanon: u = 0x7ff8000000000000
+            foldraw(u >> 32); foldraw(u & M32)
+        st['n'] += 1; uc.reg_write(R_[3], 0); return
+    if name in ('gs_recp', 'gs_rec1', 'gs_out3'):
+        fold(a); fold(b if name == 'gs_recp' else 0); st['n'] += 1; uc.reg_write(R_[3], 0 if name != 'gs_out3' else a); return
+    if name in ('gs_rec3', 'gs_rec3a'):
+        fold(a); fold(b); fold(c); st['n'] += 1; uc.reg_write(R_[3], 0 if name == 'gs_rec3' else a); return
+    if name in ('gs_rec', 'gs_reca'):
+        fold(a); fold(b); fold(c); fold(r(6)); st['n'] += 1; uc.reg_write(R_[3], 0 if name == 'gs_rec' else a); return
+def fctiw_result(bits_b, rn, trunc):
+    import math
+    d = struct.unpack('>d', struct.pack('>Q', bits_b))[0]
+    if d != d or d in (float('inf'), float('-inf')): v = -2 ** 31 if (d != d or d < 0) else 2 ** 31 - 1
+    else:
+        mode = 1 if trunc else rn
+        f = math.floor(d); fr = d - f
+        if mode == 1: v = int(d)
+        elif mode == 0: v = f + (1 if fr > 0.5 or (fr == 0.5 and f % 2 == 1) else 0)
+        elif mode == 2: v = math.ceil(d)
+        else: v = f
+        v = max(-2 ** 31, min(2 ** 31 - 1, v))
+    return 0xfff8000000000000 | (v & 0xffffffff)
 class Machine:
+    def _ctiw_hook(self, uc, addr, size, ud):
+        d_, b_, tr = self.ctiw[addr]
+        bb = struct.unpack('>Q', struct.pack('>d', uc.reg_read(F_[b_]) if False else 0))[0] if False else None
+        raw = uc.reg_read(F_[b_])
+        bits = raw if isinstance(raw, int) else struct.unpack('>Q', struct.pack('>d', raw))[0]
+        rn = uc.reg_read(UC_PPC_REG_FPSCR) & 3
+        r = fctiw_result(bits, rn, tr)
+        uc.reg_write(F_[d_], r if isinstance(raw, int) else struct.unpack('>d', struct.pack('>Q', r))[0])
     def __init__(self, which, imgpath, otherpath=None, otherwhich=None):
         self.which = which; self.img = Img(imgpath, SLIDE[which]); self.uc = Uc(UC_ARCH_PPC, UC_MODE_PPC32 | UC_MODE_BIG_ENDIAN)
         uc = self.uc; im = self.img; sl = im.slide
@@ -271,6 +318,8 @@ class Machine:
         self.tramp = {}; uc.mem_map(TRAMP, 0x10000)
         blob = bytearray(0x10000)
         for i, nm in enumerate(names): blob[16 * i:16 * i + 4] = b'\x4e\x80\x00\x20'; self.tramp[TRAMP + 16 * i] = nm
+        for i, nm in enumerate(HOST_NAMES):   # graph-spec host callbacks: the same address in every machine (native: one harness function address)
+            blob[0x8000 + 16 * i:0x8000 + 16 * i + 4] = b'\x4e\x80\x00\x20'; self.tramp[TRAMP + 0x8000 + 16 * i] = nm
         uc.mem_write(TRAMP, bytes(blob)); self.tidx = {nm: TRAMP + 16 * i for i, nm in enumerate(names)}
         uc.mem_map(IMPDATA, 0x10000); self.impdata = {}
         mem = im.mem
@@ -287,7 +336,16 @@ class Machine:
             a = (va + sl) & ~0xfff; e = (va + sl + vs + 0xfff) & ~0xfff
             try: uc.mem_map(a, e - a)
             except UcError: pass
+        # fctiw/fctiwz: unicorn's result word differs from the G5 (upper word 0xfff80000, saturation/NaN word): replace each by `fmr frD,frD` and compute the G5 result in a per-address hook
+        self.ctiw = {}
+        for lo, hi in im.ranges[:1]:
+            for a in range(lo - sl, hi - sl, 4):
+                w = struct.unpack('>I', mem[a:a + 4])[0]
+                if w >> 26 == 63 and ((w >> 1) & 0x3ff) in (14, 15):
+                    d_ = (w >> 21) & 31; b_ = (w >> 11) & 31; self.ctiw[a + sl] = (d_, b_, ((w >> 1) & 0x3ff) == 15)
+                    mem[a:a + 4] = struct.pack('>I', (63 << 26) | (d_ << 21) | (d_ << 11) | (72 << 1))
         uc.mem_write(sl, bytes(mem))
+        for a_ in self.ctiw: uc.hook_add(UC_HOOK_CODE, self._ctiw_hook, begin=a_, end=a_)
         if otherpath:   # native process has BOTH images loaded: make the other one readable (its imports bound to the same trampolines is irrelevant: never executed as code from here)
             oi = Img(otherpath, SLIDE[otherwhich])
             for n, va, vs, fo, fs, ip in oi.segs:
@@ -302,6 +360,8 @@ class Machine:
         self.hits = 0; self.cur_name = None; self.err = None
         self.stubset = set(nm for slot, nm in im.stubslots if nm not in im.own and stub_class(nm))
         uc.mem_map(RETBLK, 0x2000)
+        if Cfg.lowmem:   # native: the harness image sits at 0x1000: low reads succeed (same bytes in both images); calibration aid, such rows stay ASU for credit
+            uc.mem_map(0x1000, 0x100000)   # zero-filled (native dumps show the matrix payload read from 0x1700 is zero)
         uc.hook_add(UC_HOOK_CODE, self._tramp_hook, begin=TRAMP, end=TRAMP + 0xffff)
         self.heap = Heap(); self.insns = 0; self.faddr = None; self.hits = set(); self.ranges_world = None
         uc.hook_add(UC_HOOK_MEM_READ_UNMAPPED | UC_HOOK_MEM_WRITE_UNMAPPED | UC_HOOK_MEM_FETCH_UNMAPPED, self._unm)
@@ -324,7 +384,14 @@ class Rng:
     def r32(s): s.s = (s.s * 6364136223846793005 + 1442695040888963407) & (2 ** 64 - 1); return s.s >> 32
 NAN_DBL = [0x7ff8000000000000, 0xfff8000000000000, 0x7ff0000000000000, 0xfff0000000000000, 0x8000000000000000, 1, 0x000fffffffffffff, 0x47efffffe0000000, 0xc7efffffe0000000, 0x7e37e43c8800759c, 0xfe37e43c8800759c]
 NAN_WRD = [0x7fc00000, 0xffc00000, 0x7f800000, 0xff800000, 0x80000000, 1, 0x007fffff, 0x7f7fffff, 0xff7fffff, 0x7fa00000]
+_GS = [None]
+def gspec_get():
+    if _GS[0] is None:
+        import gspec
+        gspec.HOSTADDR.update(HOSTADDR); _GS[0] = gspec.GSpec(Cfg.gspec)
+    return _GS[0]
 class Cfg:
+    gspec = None; graph = False; lowmem = False
     interpose = False; nargs_file = None
     nativedg = False
     leaders_s = None; leaders_h = None; atlines = False; full = False
@@ -384,6 +451,7 @@ def build_trial(cand, seed):
     for i in range(n):
         k = R.r32() % 10
         if Cfg.tiny: v = 0 if k < 6 else (R.r32() % 16 if k < 9 else arena_ptr(R))
+        elif Cfg.graph: v = 0 if k < 2 else (R.r32() % 64 if k < 4 else arena_ptr(R))
         else:
             if k < 3: v = 0
             elif k < 6: v = R.r32() % 64
@@ -424,6 +492,8 @@ def build_trial(cand, seed):
     sa = []
     for q in range(16):
         k4 = R.r32() % 4; sa.append(0 if k4 == 0 else (arena_ptr(R) if k4 < 3 else gen_int(R)))
+    if Cfg.gspec:
+        GS = gspec_get(); GS.apply(name, R, ia, sa, w, ARENA_BASE, Cfg.arena)
     pre = list(ia)
     if Cfg.listctx:
         ctx = ARENA_BASE + 0x1000; H = ARENA_BASE + 0xa000; T = ARENA_BASE + 0x12000
@@ -471,7 +541,7 @@ def run_one(mach, fnaddr, cand, trial, seed, mode, fill):
         uc.mem_write(va + mach.img.slide, dat)
         if vs > len(dat): uc.mem_write(va + mach.img.slide + len(dat), bytes(vs - len(dat)))
     uc.mem_write(STACK_LO, bytes(STACK_SZ)); uc.mem_write(SP0 - 0x8000, struct.pack('>I', fill) * (0x8000 // 4))   # native: 32 KB below the harness frame only
-    mach.heap = Heap(); mach.err = None; mach.faddr = None; mach.hits = set()
+    mach.heap = Heap(); mach.err = None; mach.faddr = None; mach.hits = set(); mach.gs = {'h': 0, 'n': 0}
     if Interp.active:
         global RETBLK_INIT
         if RETBLK_INIT is None: RETBLK_INIT = retblk_init()
@@ -487,7 +557,7 @@ def run_one(mach, fnaddr, cand, trial, seed, mode, fill):
     status = 0
     try: uc.emu_start(fnaddr, RET, 0, 20_000_000)
     except UcError as e:
-        pcnow = uc.reg_read(UC_PPC_REG_PC); en = e.errno
+        pcnow = uc.reg_read(UC_PPC_REG_PC); en = e.errno; mach.finfo = (en, pcnow)
         if en in (UC_ERR_READ_UNMAPPED, UC_ERR_WRITE_UNMAPPED, UC_ERR_FETCH_UNMAPPED, UC_ERR_READ_PROT, UC_ERR_WRITE_PROT, UC_ERR_FETCH_PROT, UC_ERR_READ_UNALIGNED, UC_ERR_WRITE_UNALIGNED): status = 11
         else:
             intext = any(lo <= pcnow < hi for lo, hi in mach.img.text)
@@ -500,6 +570,7 @@ def run_one(mach, fnaddr, cand, trial, seed, mode, fill):
     arena_b = bytes(uc.mem_read(ARENA_BASE, Cfg.arena)); mach.last_arena = None
     if Interp.active:
         rb = np.frombuffer(bytes(uc.mem_read(RETBLK, 0x2000)), dtype='>u4').astype(np.uint32); rb[(rb >= RETBLK) & (rb < RETBLK + 0x2000)] = 0x1A6E0003; arena_b = arena_b + rb.astype('>u4').tobytes()
+    if mach.gs['n']: arena_b = arena_b + struct.pack('>II', mach.gs['h'], mach.gs['n'])
     dg = digest_fast(arena_b, mach) if not Cfg.nativedg else digest(struct.unpack('>%dI' % (Cfg.arena // 4), arena_b), mach.in_image)
     r3 = uc.reg_read(R_[3]); r4 = uc.reg_read(R_[4]); f1 = f2u(fget(uc, 1)) if False else uc.reg_read(F_[1])
     if mach.in_image(r3): r3 = 0x1A6E0002
@@ -658,6 +729,9 @@ def main():
         elif k == 'FILLS3': Cfg.fills3 = True
         elif k == 'NATIVEDG': Cfg.nativedg = True
         elif k == 'INTERPOSE': Cfg.interpose = True
+        elif k == 'GRAPHSPEC': Cfg.gspec = v
+        elif k == 'PROFILE_GRAPH': Cfg.graph = True
+        elif k == 'LOWMEM': Cfg.lowmem = True
         elif k == 'IMPORT_NARGS': Cfg.nargs_file = v
         elif k == 'PROFILE': Cfg.narrow = v in ('narrow', 'tiny'); Cfg.tiny = v == 'tiny'
         elif k == 'SEEDOFF': Cfg.seedoff = int(v)
@@ -671,7 +745,7 @@ def main():
     out = open(a.out, 'w') if a.out else sys.stdout
     if a.full:
         import multiprocessing as mp
-        cfg = {k: getattr(Cfg, k) for k in ('nanmode', 'floatargs', 'tiny', 'narrow', 'listctx', 'nancanon', 'seedoff', 'arena', 'fill1', 'fill2', 'fills3', 'leaders_s', 'leaders_h', 'atlines', 'full', 'nativedg', 'interpose', 'nargs_file')}
+        cfg = {k: getattr(Cfg, k) for k in ('nanmode', 'floatargs', 'tiny', 'narrow', 'listctx', 'nancanon', 'seedoff', 'arena', 'fill1', 'fill2', 'fills3', 'leaders_s', 'leaders_h', 'atlines', 'full', 'nativedg', 'interpose', 'nargs_file', 'gspec', 'graph', 'lowmem')}
         idx = {c[0]: i for i, c in enumerate(allrows)}
         jobs = [(c, allrows[(idx[c[0]] + 1) % len(allrows)], anchor, a.trials) for c in cs]
         t0 = time.time()
@@ -683,7 +757,7 @@ def main():
         out.write('EMU rows %d time %.1fs\n' % (len(results), time.time() - t0)); return
     t0 = time.time()
     if a.jobs > 1:
-        cfg = {k: getattr(Cfg, k) for k in ('nanmode', 'floatargs', 'tiny', 'narrow', 'listctx', 'nancanon', 'seedoff', 'arena', 'fill1', 'fill2', 'fills3', 'leaders_s', 'leaders_h', 'atlines', 'full', 'nativedg', 'interpose', 'nargs_file')}
+        cfg = {k: getattr(Cfg, k) for k in ('nanmode', 'floatargs', 'tiny', 'narrow', 'listctx', 'nancanon', 'seedoff', 'arena', 'fill1', 'fill2', 'fills3', 'leaders_s', 'leaders_h', 'atlines', 'full', 'nativedg', 'interpose', 'nargs_file', 'gspec', 'graph', 'lowmem')}
         with mp.get_context('spawn').Pool(a.jobs, initializer=init_worker, initargs=(a.stock, a.head, cfg)) as pool:
             results = pool.imap(work, [(c, anchor, a.trials) for c in cs], chunksize=2)
             results = list(results)
