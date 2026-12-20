@@ -4,6 +4,10 @@
 import re
 class Unsupported(Exception): pass
 class PoolExhausted(Unsupported): pass
+def _ty(s, n):
+    # native fnfuzz_cov: gfind_type() on an undefined type prints 'graphspec: no type' and exit(2) in the child => native st=99
+    if n not in s.types: raise PoolExhausted('no type ' + n)
+    return s.types[n]
 HOST = {}   # keyword -> host-callback name (the emulator maps a name to a trampoline address)
 KW = {'fn': 'gs_nop', 'fnd': 'gs_nopd', 'fnrec': 'gs_rec', 'fnrecv': 'gs_recv', 'fnrecw': 'gs_recw', 'fnrecp': 'gs_recp', 'fnrec1': 'gs_rec1', 'fnrec3': 'gs_rec3', 'fnrec3a': 'gs_rec3a', 'fnreca': 'gs_reca'}
 HOSTADDR = {}   # name -> trampoline address (filled by emurun)
@@ -94,7 +98,7 @@ class GSpec:
                 k = g['k']; off = a + val(g['off']) if not isinstance(g['off'], tuple) else None
                 off = a + g['off']
                 if k == 'ptr':
-                    if R.r32() % 100 < g['c']: wr(off, build(s.types[g['t']], depth + 1) + g['a'])
+                    if R.r32() % 100 < g['c']: wr(off, build(_ty(s, g['t']), depth + 1) + g['a'])
                 elif k == 'u8':
                     v = grange(g['a'], g['b']) & 0xff; wa = off & ~3; sh = 24 - 8 * (off & 3); wr(wa, (rd(wa) & ~(0xff << sh)) | (v << sh))
                 elif k == 'u16':
@@ -110,7 +114,7 @@ class GSpec:
                 elif k == 'fnq':
                     if g['c'] < 16: qv[g['c']] = val(g['v'][R.r32() % len(g['v'])]); wr(off, HOSTADDR['gs_q%d' % g['c']])
                 elif k == 'fnqp':
-                    if g['c'] < 16: qv[g['c']] = build(s.types[g['t']], depth + 1) if R.r32() % 100 < g['a'] else 0; wr(off, HOSTADDR['gs_q%d' % g['c']])
+                    if g['c'] < 16: qv[g['c']] = build(_ty(s, g['t']), depth + 1) if R.r32() % 100 < g['a'] else 0; wr(off, HOSTADDR['gs_q%d' % g['c']])
                 elif k == 'objfill':
                     for q in range(0, g['a'] - g['a'] % 4, 4): wr(off + q, vt_ptr() if (q // 4) % 16 == 0 else obj_word())
                 elif k in KW: wr(off, HOSTADDR[KW[k]])
@@ -121,7 +125,7 @@ class GSpec:
             if n < 0 or n >= 16: continue
             kind = a['kind']
             if kind == 'unsup': raise Unsupported('arg')
-            if kind == 'ptr': v = build(s.types[a['t']], 0) if R.r32() % 100 < a['pct'] else 0
+            if kind == 'ptr': v = build(_ty(s, a['t']), 0) if R.r32() % 100 < a['pct'] else 0
             elif kind == 'int': v = grange(val(a['a']), val(a['b']))
             elif kind == 'pick': v = val(a['v'][R.r32() % len(a['v'])])
             elif kind == 'rand': v = R.r32()
