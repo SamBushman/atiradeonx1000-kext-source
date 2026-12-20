@@ -1138,3 +1138,14 @@ VA	pic_jump_atexit_common_20d4	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator De
 libGLProgrammability	_dyld_func_lookup_call_97b85470	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
 libGLProgrammability	save_world	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
 libGLProgrammability	eh_rest_world_r10	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
+
+VA	_cxa_atexit_check_2	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator Dec 20 ruling: 10 executed VA crt3 rows, stock vs libSystem baseline
+VA	_cxa_atexit_check_1	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator Dec 20 ruling: 10 executed VA crt3 rows, stock vs libSystem baseline
+VA	_check_cxa_atexit	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator Dec 20 ruling: 10 executed VA crt3 rows, stock vs libSystem baseline
+VA	_get_globals	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator Dec 20 ruling: 10 executed VA crt3 rows, stock vs libSystem baseline
+VA	_add_routine	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator Dec 20 ruling: 10 executed VA crt3 rows, stock vs libSystem baseline
+VA	_run_routines	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator Dec 20 ruling: 10 executed VA crt3 rows, stock vs libSystem baseline
+VA	_cxa_atexit_wrapper	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator Dec 20 ruling: 10 executed VA crt3 rows, stock vs libSystem baseline
+VA	_atexit_common	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator Dec 20 ruling: 10 executed VA crt3 rows, stock vs libSystem baseline
+VA	___cxa_atexit	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator Dec 20 ruling: 10 executed VA crt3 rows, stock vs libSystem baseline
+VA	_atexit	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator Dec 20 ruling: 10 executed VA crt3 rows, stock vs libSystem baseline
