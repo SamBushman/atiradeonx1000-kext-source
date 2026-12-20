@@ -1,0 +1,2 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+214	extvsGetSymbolStorageInfo	13	4	530e0,53120,53130,53134,53138,53144,53148,53150,5317c	-

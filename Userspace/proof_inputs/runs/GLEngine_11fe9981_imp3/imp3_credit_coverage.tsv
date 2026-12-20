@@ -1,0 +1,3 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+5	_gleOptimizeDisplayListCreateHashTable	13	13	-	-
+8	_gliDestroyRendererInfo	4	4	-	-

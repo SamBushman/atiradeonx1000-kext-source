@@ -1,0 +1,46 @@
+DIFF _glePreInitTOC                           1d9c (-->i, 12 trials: 12 differ, 0 agree) trial 0 mode 0: stock st=0 r3=50001000 f1=0000000000000000 dg=0642d567 | rebuilt st=0 r3=80000000 f1=0000000000000000 dg=0642d567 | args 0 fffffffc 500013c8 53c2b94e 324abdf1 | dargs c023900000000000 3fe0000000000000 c00a000000000000 400a000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+UNINF _gleInitializeContext                    3c80 (n->v) every one of 12 trials ended in a signal in both images
+NDSUM _gleAllocVertexMachine                   1 of 12 trials discarded: the stock's two runs of the trial disagreed (status, r3 or arena digest); a real DIFF on such a trial is invisible. FNFUZZ_LISTDIFFS=1 lists them, FNFUZZ_VERBOSE adds the differing arena words
+UNINF _gleInitGLDState                         457c (n->v) every one of 12 trials ended in a signal in both images
+UNINF _gleInitGLIState                         51cc (n->v) every one of 12 trials ended in a signal in both images
+UNINF _gleInitDerivedState                     54d4 (n->v) every one of 12 trials ended in a signal in both images
+UNINF _gleUpdatePrimitiveData                  66d8 (n->v) every one of 12 trials ended in a signal in both images
+UNINF _gleUpdateState                          6e60 (n->v) every one of 12 trials ended in a signal in both images
+UNINF _gleVectorNormalizeNO                    76c0 (iiid->v) every one of 12 trials ended in a signal in both images
+UNINF _gleUpdateLightAttenuation               7b78 (nn->v) every one of 12 trials ended in a signal in both images
+UNINF _gleUpdateDepthRangeData                 8c94 (iddddddddddddd->v) every one of 12 trials ended in a signal in both images
+UNINF _gliInitDispatchTable                    9ff8 (n->v) every one of 12 trials ended in a signal in both images
+UNINF _gliExecDispatchTable                    bf80 (n->v) every one of 12 trials ended in a signal in both images
+UNINF _gliUpdatePluginConfig                   127a4 (iddddddddddddd->v) every one of 12 trials ended in a signal in both images
+UNINF _glViewport_Exec                         15f6c (iiiiidddddddd->v) every one of 12 trials ended in a signal in both images
+UNINF _gleAddHashNameAndObject                 17c54 (iin->v) every one of 12 trials ended in a signal in both images
+UNINF _glePixelPackSettings                    196b4 (iininppppppp->v) every one of 12 trials ended in a signal in both images
+UNINF _gleTextureImagePut_Fast                 19b54 (nnnnninnin->i) every one of 12 trials ended in a signal in both images
+UNINF _gleResetLevels                          1a83c (nnn->v) every one of 12 trials ended in a signal in both images
+UNINF _glColor4ub_Exec                         1b708 (nnnnn->v) every one of 12 trials ended in a signal in both images
+UNINF _gleUpdateDrawArraysFuncs                1cd8c (n->v) every one of 12 trials ended in a signal in both images
+UNINF _glVertex2f_Exec                         1d20c (n->v) every one of 12 trials ended in a signal in both images
+UNINF _gleShrinkFuncCacheElem                  1ecb8 (nn->v) every one of 12 trials ended in a signal in both images
+UNINF _glEndNoMat_Exec                         1ed10 (n->v) every one of 12 trials ended in a signal in both images
+UNINF _checkFastPath                           1f8d8 (nnnnniiiin->v) every one of 12 trials ended in a signal in both images
+UNINF _gleMoveFuncCacheElem                    205f0 (np->v) every one of 12 trials ended in a signal in both images
+UNINF _glVertex4fv_Exec                        225f0 (np->v) every one of 12 trials ended in a signal in both images
+UNINF _gleBindPipelineProgram                  22820 (nnn->v) every one of 12 trials ended in a signal in both images
+UNINF _glePPLogParameters                      2496c (nnnnnn->v) every one of 12 trials ended in a signal in both images
+UNINF _glePPUpdateProgram                      25abc (in->v) every one of 12 trials ended in a signal in both images
+UNINF _gleVPEnable                             25fc4 (idddddddd->v) every one of 12 trials ended in a signal in both images
+UNINF _gleVPChanged                            26044 (idddddddd->v) every one of 12 trials ended in a signal in both images
+UNINF _gleVPDisable                            262cc (n->v) every one of 12 trials ended in a signal in both images
+UNINF _gleTerminateContext                     2fa68 (n->i) every one of 12 trials ended in a signal in both images
+UNINF _gleFreeMaterials                        2fdd0 (n->v) every one of 12 trials ended in a signal in both images
+UNINF _gleFreeFuncCache                        2ff84 (p->v) every one of 12 trials ended in a signal in both images
+UNINF _gleFreePipelineProgramObject            30568 (in->v) every one of 12 trials ended in a signal in both images
+UNINF _glePPUnlogParameters                    31064 (nnnn->v) every one of 12 trials ended in a signal in both images
+UNINF _glVertex4f_Exec                         31200 (n->v) every one of 12 trials ended in a signal in both images
+UNINF _gleLightMaterialRGBAChange_FB_A         32efc (np->v) every one of 12 trials ended in a signal in both images
+UNINF _glePushMaterial                         32fdc (nn->v) every one of 12 trials ended in a signal in both images
+UNINF _gleLightMaterialRGBAChange_FB_D         330e0 (np->v) every one of 12 trials ended in a signal in both images
+UNINF _gleLightMaterialRGBAChange_FB_S         3329c (np->v) every one of 12 trials ended in a signal in both images
+WARNING: 1 trials were discarded as nondeterministic in the stock (NDSUM lines above): this PASS/FAIL does not cover them
+fnfuzz: 199 functions, 2388 trials (each: stock twice + rebuilt); 1 differ, 41 uninformative (always the same signal), 0 nondeterministic in the stock, 1 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL

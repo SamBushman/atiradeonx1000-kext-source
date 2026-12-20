@@ -1,0 +1,5 @@
+7502	_glMultiTexCoord3d_Exec	-	-	-	-	-
+7503	_glMultiTexCoord4d_Exec	-	-	-	-	-
+7500	_gleAllocVertexArrays	-	-	-	-	-
+7505	_gleMap2VertexAttrib4fLoad	-	-	-	-	-
+7504	_gleSetEnable_TEXTURE_SHADER_NV	-	-	-	-	-

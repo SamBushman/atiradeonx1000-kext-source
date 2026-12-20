@@ -1,0 +1,14 @@
+ROTDIFF	gld_gld59	LoopHeader__getKindName
+ROTDIFF	gld_gld59	laneBytes__mapTwoThreeToOne
+ROTDIFF	gld_gld59	laneMask__fromSelectBytes
+ROTDIFF	gld_gld59	laneMask__fromUsedLanes
+ROTDIFF	gld_gld59	LaneStack__topFitsLaneCount
+ROTDIFF	gld_gld59	LoopFooter__getKindName
+ROTDIFF	gld_gld59	LoopHeader__dtor
+ROTDIFF	gld_gld59	LoopFooter__dtor
+ROTDIFF	gld_gld59	LoopRegister__dtor
+ROTDIFF	gld_gld59	LoopIndexedSet__dtor
+ROTDIFF	gld_gld59	LoopIndexedConstSet__dtor
+ROTDIFF	gld_gld59	LoopIndexedInputSet__dtor
+ROTDIFF	gld_gld59	LoopIndexedOutputSet__dtor
+ROTDIFF	gld_gld59	Lane__remapValue

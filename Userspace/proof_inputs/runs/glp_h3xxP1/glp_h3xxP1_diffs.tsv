@@ -1,0 +1,12 @@
+ROTDIFF	glp_h3xxP1	TIntermBranch__indirectNode
+ROTDIFF	glp_h3xxP1	Binding__CatName
+ROTDIFF	glp_h3xxP1	ConstructCompiler
+ROTDIFF	glp_h3xxP1	ParseSymbol__AddDirectIndex
+ROTDIFF	glp_h3xxP1	ParseSymbol__CatName
+ROTDIFF	glp_h3xxP1	ParseSymbolTable__Dump
+ROTDIFF	glp_h3xxP1	ParseWhileLoopStack__pop
+ROTDIFF	glp_h3xxP1	ConstantAllocationList__getConstantUsage
+ROTDIFF	glp_h3xxP1	FunctionTable__setEmpty
+ROTDIFF	glp_h3xxP1	FunctionTable__setFirstOp
+ROTDIFF	glp_h3xxP1	FunctionTable__setReturnVal
+ROTDIFF	glp_h3xxP1	ParseOperand__GetDirectIndex

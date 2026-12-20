@@ -1,0 +1,6 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+2196	_gleMap1ColordLoad	de5bc	fd210	156	iiiiiiiiiddddddddddddd	d
+2206	_gleMap1VertexAttrib4dLoad	deae4	fdaf0	156	iiiiiiiiiddddddddddddd	d
+2581	_gleByteFilter3	f7718	11a4d0	176	nnnnnn	i
+2584	_gleUbyteFilter3	f784c	11a640	144	nnnnnn	i
+2587	_gleShortFilter3	f7968	11a7a0	148	nnnnnn	i

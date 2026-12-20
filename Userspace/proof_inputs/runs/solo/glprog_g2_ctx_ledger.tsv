@@ -1,0 +1,8 @@
+301	TPPStreamCompiler__getPosition	-	-	-	-	-
+300	TPPStreamCompiler__getVertex	-	-	-	-	-
+302	TPPStreamCompiler__getMVP	-	-	-	-	-
+305	TPPStreamCompiler__newAddressTemp	-	-	-	-	-
+306	TPPStreamCompiler__newReturnValue	-	-	-	-	-
+304	TPPStreamCompiler__newTemporary	-	-	-	-	-
+97	TIntermediate__addAssign	-	-	-	-	-
+103	TIntermediate__addLoop	-	-	-	-	-

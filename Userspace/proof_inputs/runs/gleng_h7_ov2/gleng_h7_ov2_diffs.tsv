@@ -1,0 +1,4 @@
+ROTDIFF	gleng_h7_ov2	_glColor3d_CompExec
+ROTDIFF	gleng_h7_ov2	_glIndexiv_CompExec
+ROTDIFF	gleng_h7_ov2	_glIndexsv_CompExec
+ROTDIFF	gleng_h7_ov2	_glNormal3d_CompExec

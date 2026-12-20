@@ -1,0 +1,3 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+0	_AVACreateRendererDVDExt	5	5	-	-
+1	ava_destroy_renderer	8	8	-	-

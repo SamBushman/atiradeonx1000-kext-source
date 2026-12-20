@@ -1,0 +1,4 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+0	_AVACreateRendererDVDExt	5	5	-	-
+1	_AVAGetRendererInfo	3	3	-	-
+2	ava_wait_for_stamps	6	6	-	-

@@ -1,0 +1,4 @@
+ROTDIFF	glp_rt_h4r3_imp	BindingTable__FindUniformBindingByName
+ROTDIFF	glp_rt_h4r3_imp	BindingTable__InsertClientAttribBinding
+ROTDIFF	glp_rt_h4r3_imp	ParseSymbolTable__FindGlobalSymbolByName
+ROTDIFF	glp_rt_h4r3_imp	ParseSymbolTable__FindSymbolByName

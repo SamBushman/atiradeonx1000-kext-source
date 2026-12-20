@@ -1,0 +1,63 @@
+#function	block	kind	detail
+_PPParserMacroSetSearchString	97b7bf7c	SKIP	not a single conditional predecessor (0)
+_PPParserGetInteger	97b80424	SKIP	compare is cmp/reg
+_PPStreamAddOperation_97b82078	97b820f4	SKIP	not a single conditional predecessor (0)
+_PPStreamChunkCreateFromChunk	97b82560	PATCH	0x50001000=0x8 w1 load8 l? r3+0x0 cmp cmp 8 rel 2 want True
+_PPStreamChunkCreateFromChunk	97b82570	SKIP	branch/call between load and compare
+_PPEmulatorProgramInitialiseHandleBanks	97b82e30	SKIP	branch/call between load and compare
+_PPEmulatorProgramInitialiseHandleBanks	97b82e6c	SKIP	counter branch
+_GrowAtomTable	97b85800	SKIP	branch/call between load and compare
+_GrowAtomTable	97b8580c	SKIP	branch/call between load and compare
+_FreeCPP	97b863b8	SKIP	load base r30 (not the ctx r3)
+_FreeCPP	97b863c0	SKIP	not a single conditional predecessor (0)
+_FreeCPPStruct	97b8864c	SKIP	load base r30 (not the ctx r3)
+_FreeCPPStruct	97b88658	SKIP	not a single conditional predecessor (0)
+_NewScopeInPool	97b89fa8	SKIP	load base r11 (not the ctx r3)
+_idstr	97b8a3f4	SKIP	load base r29 (not the ctx r3)
+_ReadFromTokenStream	97b8ac90	SKIP	not a single conditional predecessor (0)
+_reget_token__body	97b8acfc	SKIP	not a single conditional predecessor (0)
+TType__getCompleteString	97b96eb8	SKIP	not a single conditional predecessor (0)
+TType__getCompleteString	97b96ecc	SKIP	not a single conditional predecessor (0)
+TIntermediate__outputTree	97b97d2c	SKIP	no compare
+TParseContext__paramErrorCheck	97b9d478	SKIP	branch/call between load and compare
+TParseContext__paramErrorCheck	97b9d498	SKIP	not a single conditional predecessor (0)
+InitializeGlobalPools	97b9fed0	SKIP	load base r28 (not the ctx r3)
+generateBuiltInSymbolTable	97ba0b1c	SKIP	not a single conditional predecessor (0)
+generateBuiltInSymbolTable	97ba0b34	SKIP	not a single conditional predecessor (0)
+TVariable__dump	97ba2a04	SKIP	load base r29 (not the ctx r3)
+PaReservedWord	97bae0a8	SKIP	not a single conditional predecessor (0)
+BindingTable__FindAttribRequestBindingLocationByName	97bb0b20	SKIP	branch/call between load and compare
+TGenericLinker__InsertClientAttribBinding	97bb4af4	SKIP	branch/call between load and compare
+ConstantAllocationList__addConstant	97bc382c	SKIP	compare is cmp/reg
+fetch	97bc3a84	SKIP	branch/call between load and compare
+TPPStreamCompiler__AddOperation	97bc7d48	SKIP	branch/call between load and compare
+TPPStreamCompiler__getOperandAsDestVar	97bc8b30	SKIP	not a single conditional predecessor (0)
+TPPStreamCompiler__getSymbolTableString	97bc9cec	SKIP	branch/call between load and compare
+TPPStreamCompiler__dumpSymbolTableInfo	97bc9de8	SKIP	no compare
+TPPStreamCompiler__reset	97bc9f1c	SKIP	branch/call between load and compare
+TPPStreamCompiler__getShaderToProgramString	97bca1e0	SKIP	not a single conditional predecessor (0)
+_InterpreterUnpackPixel	97bcd420	SKIP	branch/call between load and compare
+_PPStreamAddLabel	97bf168c	SKIP	not a single conditional predecessor (0)
+_PPStreamAddLabel	97bf16a4	SKIP	not a single conditional predecessor (0)
+_IsParamSampler	97c06638	SKIP	not a single conditional predecessor (0)
+_IsParamSampler	97c06648	SKIP	r3 may be modified before the load
+_HashTableFree	97c08b34	SKIP	compare is cmpl/reg
+_RegistersReInterfere	97c098c0	SKIP	not a single conditional predecessor (0)
+_PPParserScopeCreateFromScope	97c10bd8	SKIP	not a single conditional predecessor (0)
+_PPParserScopeCreateFromScope	97c10be4	SKIP	not a single conditional predecessor (0)
+__ZNSs7replaceEmmRKSsmm	97c15350	SKIP	not a single conditional predecessor (0)
+__ZNKSs13find_first_ofEPKcmm	97c15bf0	SKIP	branch/call between load and compare
+__ZNKSs13find_first_ofEPKcmm	97c15bf8	SKIP	value of r6 not a plain load before compare
+__Z21base_of_encoded_valuehP15_Unwind_Context	97c194a0	SKIP	branch/call between load and compare
+__Z28read_encoded_value_with_basehjPKhPj	97c195b4	SKIP	value of r3 not a plain load before compare
+parse_lsda_header	97c19714	SKIP	no compare
+_base_of_encoded_value	97c1a388	SKIP	branch/call between load and compare
+_read_encoded_value_with_base_97c1a468	97c1a49c	SKIP	value of r3 not a plain load before compare
+_uw_init_context_1	97c1b7e8	SKIP	no compare
+_uw_init_context_1	97c1b808	SKIP	not a single conditional predecessor (0)
+_uw_install_context_1	97c1b870	SKIP	not a single conditional predecessor (2)
+_uw_install_context_1	97c1ba84	SKIP	compare is cmp/reg
+_read_encoded_value_with_base_97c1c498	97c1c4cc	SKIP	value of r3 not a plain load before compare
+_base_from_object	97c1c8dc	SKIP	branch/call between load and compare
+_live_image_destructor	97c1d564	SKIP	no compare
+_live_image_destructor	97c1d58c	SKIP	not a single conditional predecessor (0)

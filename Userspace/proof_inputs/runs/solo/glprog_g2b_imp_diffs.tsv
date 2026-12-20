@@ -1,0 +1,5 @@
+ROTDIFF	glprog_g2b_imp	TVariable__clone
+ROTDIFF	glprog_g2b_imp	TFunction__clone
+ROTDIFF	glprog_g2b_imp	TIntermediate__addConstantUnion
+ROTDIFF	glprog_g2b_imp	TIntermediate__addSwizzle
+ROTDIFF	glprog_g2b_imp	__ZN7TSymbolC4ERKS_

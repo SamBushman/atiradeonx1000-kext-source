@@ -1,0 +1,11 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+265	TPPStreamCompiler__getPosition	11	11	-	-
+264	TPPStreamCompiler__getVertex	11	11	-	-
+266	TPPStreamCompiler__getMVP	11	11	-	-
+268	TPPStreamCompiler__newAddressTemp	13	13	-	-
+269	TPPStreamCompiler__newReturnValue	12	12	-	-
+267	TPPStreamCompiler__newTemporary	15	15	-	-
+95	TIntermediate__addAssign	21	18	97b8d7e0,97b8d7f4,97b8d800	-
+100	TIntermediate__addLoop	5	5	-	-
+94	TIntermediate__addSymbol	9	9	-	-
+97	TIntermediate__makeAggregate	22	19	97b8f854,97b8f85c,97b8f868	-

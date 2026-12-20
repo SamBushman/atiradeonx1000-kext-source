@@ -1,0 +1,3 @@
+ROTDIFF	gleng_rp3_b12	_glTexGendv_CompExec
+ROTDIFF	gleng_rp3_b12	_glTexGenfv_CompExec
+ROTDIFF	gleng_rp3_b12	_gleCreateEnableHashTable

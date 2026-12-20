@@ -1,0 +1,10 @@
+174	_glColor3d_CompExec	-	-	-	-	-
+31	_glTexEnvfv_Exec	-	-	-	-	-
+375	_glVertexAttrib2fARB_Exec	-	-	-	-	-
+378	_glVertexAttrib3fARB_Exec	-	-	-	-	-
+383	_glVertexAttrib4NubARB_Exec	-	-	-	-	-
+404	_glVertexAttrib4NubvARB_Exec	-	-	-	-	-
+405	_glVertexAttrib4NusvARB_Exec	-	-	-	-	-
+381	_glVertexAttrib4fARB_Exec	-	-	-	-	-
+572	_gleMultiVtxTextureCoordGenReflectSTR	-	-	-	-	-
+567	_gleVtxTextureCoordGenReflectSTR	-	-	-	-	-

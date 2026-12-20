@@ -1,0 +1,3 @@
+ROTDIFF	glp_rt_h4r3_rz	BindingTable__FindUniformBindingByIndex
+ROTDIFF	glp_rt_h4r3_rz	BindingTable__GetAttribBindingByIndex
+ROTDIFF	glp_rt_h4r3_rz	BindingTable__GetAttribBindingNameByLocation

@@ -1,0 +1,7 @@
+ROTDIFF	gleng_rp1_b12	_gleSelectLineStrip
+ROTDIFF	gleng_rp1_b12	_gleSelectPoints
+ROTDIFF	gleng_rp1_b12	_gleSelectQuadStrip
+ROTDIFF	gleng_rp1_b12	_gleSelectTriangles
+ROTDIFF	gleng_rp1_b12	_gleSelectLinesPtr
+ROTDIFF	gleng_rp1_b12	_gleSelectPointsPtr
+ROTDIFF	gleng_rp1_b12	_gleSelectPolygonPtr

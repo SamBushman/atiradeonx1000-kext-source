@@ -1,0 +1,9 @@
+#row	head_run(retyped rr)	qualifying_partner
+_gleSelectLineStrip	p1_rr_g4_b12_res.tsv	_gleFeedbackPoints
+_gleSelectPoints	p1_rr_g4_b12_res.tsv	_gleFeedbackPoints
+_gleSelectQuadStrip	p1_rr_g4_b12_res.tsv	_gleFeedbackPoints
+_gleSelectTriangles	p1_rr_g4_b12_res.tsv	_gleFeedbackPoints
+_gleSelectLinesPtr	p1_rr_g4_b12_res.tsv	_glAlphaFunc_ListExec
+_gleSelectPointsPtr	p1_rr_g4_b12_res.tsv	_glAlphaFunc_ListExec
+_gleSelectPolygonPtr	p1_rr_g4_b12_res.tsv	_glAlphaFunc_ListExec
+

@@ -1,0 +1,10 @@
+265	TPPStreamCompiler__getPosition	-	-	-	-	-
+264	TPPStreamCompiler__getVertex	-	-	-	-	-
+266	TPPStreamCompiler__getMVP	-	-	-	-	-
+268	TPPStreamCompiler__newAddressTemp	-	-	-	-	-
+269	TPPStreamCompiler__newReturnValue	-	-	-	-	-
+267	TPPStreamCompiler__newTemporary	-	-	-	-	-
+95	TIntermediate__addAssign	-	-	-	-	-
+100	TIntermediate__addLoop	-	-	-	-	-
+94	TIntermediate__addSymbol	-	-	-	-	-
+97	TIntermediate__makeAggregate	-	-	-	-	-

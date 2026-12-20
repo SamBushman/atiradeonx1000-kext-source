@@ -1,0 +1,9 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+7508	_gleSelectLineStrip	5	5	-	-
+7506	_gleSelectPoints	4	4	-	-
+7512	_gleSelectQuadStrip	7	7	-	-
+7511	_gleSelectTriangles	7	7	-	-
+7509	_gleSelectLinesPtr	5	5	-	-
+7507	_gleSelectPointsPtr	4	4	-	-
+7510	_gleSelectPolygonPtr	4	4	-	-
+

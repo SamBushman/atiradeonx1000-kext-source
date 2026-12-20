@@ -1,0 +1,4 @@
+97bbc480	ParseSymbolTable__AddSymbol	-	-	-	-	-
+97bbd734	ParseSymbolTable__FindSymbol	-	-	-	-	-
+97bb08fc	BindingTable__InsertAttribRequestBinding	-	-	-	-	-
+97bbd7d8	ParseSymbolTable__FirstSymbolInHash	-	-	-	-	-

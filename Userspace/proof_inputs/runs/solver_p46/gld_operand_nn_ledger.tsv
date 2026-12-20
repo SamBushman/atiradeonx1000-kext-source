@@ -1,0 +1,6 @@
+100	IRInst__getOperandRecord	-	-	-	-	-
+101	IRInst__getOperandSource	-	-	-	-	-
+102	Vector__elementRefGrow	-	-	-	-	-
+103	Vector__insertAt	-	-	-	-	-
+104	Arena__free	-	-	-	-	-
+105	Arena__allocZeroed	-	-	-	-	-

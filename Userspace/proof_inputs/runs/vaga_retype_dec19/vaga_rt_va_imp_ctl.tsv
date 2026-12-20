@@ -1,0 +1,3 @@
+ROTDIFF	vaga_rt_va_imp	_AVACreateRendererDVDExt
+ROTDIFF	vaga_rt_va_imp	_AVAGetRendererInfo
+ROTDIFF	vaga_rt_va_imp	ava_wait_for_stamps

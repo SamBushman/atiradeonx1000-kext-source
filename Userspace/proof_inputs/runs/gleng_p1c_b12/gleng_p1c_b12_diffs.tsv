@@ -1,0 +1,5 @@
+ROTDIFF	gleng_p1c_b12	_glColor3d_CompExec
+ROTDIFF	gleng_p1c_b12	_glTexEnvfv_Exec
+ROTDIFF	gleng_p1c_b12	_glVertexAttrib4NusvARB_Exec
+ROTDIFF	gleng_p1c_b12	_glVertexAttrib4fARB_Exec
+ROTDIFF	gleng_p1c_b12	_gleMultiVtxTextureCoordGenReflectSTR

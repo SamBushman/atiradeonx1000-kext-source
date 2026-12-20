@@ -1,0 +1,1 @@
+pairchk: 6 rot ledgers vs head ledger(s) [retyped/va_va_rzR.tsv], 0 unpaired; env signature equal (evidence/ret_type_audit_dec19/env_sigs, 0 differ), trial args equal (argchk 0 differ); trial counts equal (100, same LISTCTX/SEED env, rot ledger derived from the head ledger by rotating column 4 only); G5 Dec 19 21:2x

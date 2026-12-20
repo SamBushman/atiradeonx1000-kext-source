@@ -1,0 +1,6 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+7502	_glMultiTexCoord3d_Exec	1	1	-	-
+7503	_glMultiTexCoord4d_Exec	1	1	-	-
+7500	_gleAllocVertexArrays	6	6	-	-
+7505	_gleMap2VertexAttrib4fLoad	8	8	-	-
+7504	_gleSetEnable_TEXTURE_SHADER_NV	5	5	-	-

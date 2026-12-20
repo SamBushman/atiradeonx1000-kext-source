@@ -1,0 +1,7 @@
+_glTexGendv_CompExec _glIndexs_CompExec DT=100 bothnormal=100
+_glTexGendv_CompExec _glRasterPos3s_CompExec DT=100 bothnormal=100
+_glTexGenfv_CompExec _glTexGendv_Comp DT=100 bothnormal=100
+_glTexGenfv_CompExec _glTexGeniv_Exec DT=100 bothnormal=100
+_gleCreateEnableHashTable _LFSParserCreate DT=100 bothnormal=100
+_gleCreateEnableHashTable _LFSStreamCreate DT=100 bothnormal=100
+_gleCreateEnableHashTable _gleInitFuncCache DT=100 bothnormal=100

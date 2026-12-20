@@ -1,0 +1,12 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+0	_AVACreateRenderer	15	14	2310	-
+1	ava_destroy_renderer	8	8	-	-
+2	_AVACreateRendererDisplayExt	5	5	-	-
+3	_AVACreateRendererDVDExt	5	5	-	-
+4	_AVAGetRendererInfo	3	3	-	-
+5	ava_delete_image	9	9	-	-
+6	ava_check_stamps	6	5	2cd4	-
+7	ava_wait_for_stamps	6	6	-	-
+8	ava_declare_image	43	28	3418,3438,3444,3450,3470,3494,349c,34e4,354c,3554,3560,3590,35f0,35fc,3600	-
+9	ava_set_macrovision	5	5	-	-
+10	ava_submit_idct_list	19	17	6040,6068	-

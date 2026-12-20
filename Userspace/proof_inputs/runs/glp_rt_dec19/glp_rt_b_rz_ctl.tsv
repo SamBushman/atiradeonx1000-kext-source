@@ -1,0 +1,13 @@
+ROTDIFF	glp_rt_b_rz	_BitSetExpandEquals
+ROTDIFF	glp_rt_b_rz	_BitSetNextSetBit
+ROTDIFF	glp_rt_b_rz	__ZNSs12_S_empty_repEv
+ROTDIFF	glp_rt_b_rz	__ZNSsC4ERKSaIcE
+ROTDIFF	glp_rt_b_rz	__ZN10__cxxabiv117__class_type_infoD4Ev
+ROTDIFF	glp_rt_b_rz	__ZN10__cxxabiv120__si_class_type_infoD4Ev
+ROTDIFF	glp_rt_b_rz	__ZN10__cxxabiv121__vmi_class_type_infoD4Ev
+ROTDIFF	glp_rt_b_rz	TType__getInstanceSize
+ROTDIFF	glp_rt_b_rz	TType__isVector
+ROTDIFF	glp_rt_b_rz	TType__getNominalSize
+ROTDIFF	glp_rt_b_rz	TIntermTyped__getNominalSize
+ROTDIFF	glp_rt_b_rz	TIntermTyped__getSize
+ROTDIFF	glp_rt_b_rz	TIntermTyped__isVector

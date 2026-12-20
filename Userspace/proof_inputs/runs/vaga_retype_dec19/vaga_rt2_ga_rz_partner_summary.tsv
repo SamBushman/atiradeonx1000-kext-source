@@ -1,0 +1,7 @@
+VA ava_get_image_descs REFUSED
+VA ava_push_reservation_word REFUSED
+VA ava_get_driver_name REFUSED
+VA ava_emit_register_data REFUSED
+GA __WaitSurface __AddRef DT=100 bothnormal=52
+GA __WaitSurface __GetCapabilities DT=100 bothnormal=52
+GA __WaitSurface __DecodePixelFormat DT=91 bothnormal=52

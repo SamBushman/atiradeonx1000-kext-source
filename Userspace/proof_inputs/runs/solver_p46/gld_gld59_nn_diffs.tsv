@@ -1,0 +1,5 @@
+ROTDIFF	gld_gld59_nn	LoopRegister__deleting_dtor
+ROTDIFF	gld_gld59_nn	LoopIndexedSet__deleting_dtor
+ROTDIFF	gld_gld59_nn	LoopIndexedConstSet__deleting_dtor
+ROTDIFF	gld_gld59_nn	LoopIndexedInputSet__deleting_dtor
+ROTDIFF	gld_gld59_nn	LoopIndexedOutputSet__deleting_dtor

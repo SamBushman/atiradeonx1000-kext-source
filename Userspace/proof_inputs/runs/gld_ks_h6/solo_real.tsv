@@ -1,0 +1,4 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b110
+726	KhanPs__vslot21_appendRegisterBinding	127e48	13cdc0	132	piiiiniiii	v
+730	KhanPs__vslot35_publishLimitsAndBindingTables	12804c	13cf9c	356	ppi	i
+745	KhanPs__vslot96_installHardwareTables	12aa58	13d680	32	p	v

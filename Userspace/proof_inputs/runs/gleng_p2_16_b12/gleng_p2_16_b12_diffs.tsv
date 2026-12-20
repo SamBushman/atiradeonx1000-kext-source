@@ -1,0 +1,7 @@
+ROTDIFF	gleng_p2_16_b12	_glColor3d_CompExec
+ROTDIFF	gleng_p2_16_b12	_glIndexiv_CompExec
+ROTDIFF	gleng_p2_16_b12	_glIndexsv_CompExec
+ROTDIFF	gleng_p2_16_b12	_glNormal3d_CompExec
+ROTDIFF	gleng_p2_16_b12	_glTexParameteriv_CompExec
+ROTDIFF	gleng_p2_16_b12	_gleCompileVertexArray
+ROTDIFF	gleng_p2_16_b12	_gleExecuteVertexArray

@@ -1,0 +1,15 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+0	LoopHeader__getKindName	4	4	-	-
+9	laneBytes__mapTwoThreeToOne	5	5	-	-
+14	laneMask__fromSelectBytes	12	12	-	-
+16	laneMask__fromUsedLanes	8	8	-	-
+32	LaneStack__topFitsLaneCount	12	12	-	-
+35	LoopFooter__getKindName	2	2	-	-
+36	LoopHeader__dtor	2	2	-	-
+38	LoopFooter__dtor	2	2	-	-
+40	LoopRegister__dtor	2	2	-	-
+42	LoopIndexedSet__dtor	2	2	-	-
+44	LoopIndexedConstSet__dtor	2	2	-	-
+46	LoopIndexedInputSet__dtor	2	2	-	-
+48	LoopIndexedOutputSet__dtor	2	2	-	-
+17	Lane__remapValue	10	10	-	-

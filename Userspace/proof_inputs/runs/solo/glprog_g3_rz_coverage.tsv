@@ -1,0 +1,5 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+251	_InterpreterTextureSamplerSampleTexel2D	20	19	97bd3900	-
+255	_InterpreterTextureSamplerCalculateLambda2D	7	7	-	-
+273	_InterpreterRasterOpMachine_DepthTest	13	13	-	SWITCH
+313	_PPCTextureSamplerWrapCoordinates2DRTCAV	17	17	-	-

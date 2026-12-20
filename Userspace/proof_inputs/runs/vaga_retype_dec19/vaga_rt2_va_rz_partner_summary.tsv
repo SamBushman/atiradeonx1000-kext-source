@@ -1,0 +1,15 @@
+VA ava_get_image_descs ava_emit_state_preamble DT=100 bothnormal=31
+VA ava_get_image_descs ava_get_driver_name DT=100 bothnormal=31
+VA ava_get_image_descs ava_emit_textured_quad DT=42 bothnormal=6
+VA ava_push_reservation_word ava_emit_state_preamble DT=100 bothnormal=99
+VA ava_push_reservation_word ava_get_driver_name DT=100 bothnormal=99
+VA ava_push_reservation_word ava_get_property DT=99 bothnormal=8
+VA ava_get_driver_name ava_emit_state_preamble DT=100 bothnormal=13
+VA ava_get_driver_name ava_get_property DT=100 bothnormal=14
+VA ava_get_driver_name ava_push_reservation_word DT=100 bothnormal=94
+VA ava_emit_register_data ava_emit_state_preamble DT=100 bothnormal=72
+VA ava_emit_register_data ava_get_driver_name DT=100 bothnormal=72
+VA ava_emit_register_data ava_emit_textured_quad DT=81 bothnormal=21
+GA __WaitSurface __AddRef DT=100 bothnormal=52
+GA __WaitSurface __GetCapabilities DT=100 bothnormal=52
+GA __WaitSurface __DecodePixelFormat DT=91 bothnormal=52

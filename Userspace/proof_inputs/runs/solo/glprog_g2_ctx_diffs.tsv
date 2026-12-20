@@ -1,0 +1,8 @@
+ROTDIFF	glprog_g2_ctx	TPPStreamCompiler__getPosition
+ROTDIFF	glprog_g2_ctx	TPPStreamCompiler__getVertex
+ROTDIFF	glprog_g2_ctx	TPPStreamCompiler__getMVP
+ROTDIFF	glprog_g2_ctx	TPPStreamCompiler__newAddressTemp
+ROTDIFF	glprog_g2_ctx	TPPStreamCompiler__newReturnValue
+ROTDIFF	glprog_g2_ctx	TPPStreamCompiler__newTemporary
+ROTDIFF	glprog_g2_ctx	TIntermediate__addAssign
+ROTDIFF	glprog_g2_ctx	TIntermediate__addLoop

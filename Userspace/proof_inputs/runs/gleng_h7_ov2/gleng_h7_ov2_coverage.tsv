@@ -1,0 +1,5 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+438	_glColor3d_CompExec	4	3	5a810	-
+519	_glIndexiv_CompExec	4	4	-	-
+524	_glIndexsv_CompExec	4	4	-	-
+949	_glNormal3d_CompExec	3	3	-	-

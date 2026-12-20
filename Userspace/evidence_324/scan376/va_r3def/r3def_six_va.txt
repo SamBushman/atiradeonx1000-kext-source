@@ -1,0 +1,42 @@
+== ava_render_brightness_contrast_pass
+-- stock a110 (audit_dis/stock_va, names from ledger)
+entry a110 reached 241 insns, range a110..a4d0
+  a4d0 blr: r3 <- call _IOConnectMapMemory
+-- head3xx7 13588 (h7/ifd/ifd_va_new.dis + nm_va_new)
+entry 13588 reached 531 insns, range 13588..13dd0
+  13dd0 blr: r3 <- call _IOConnectMapMemory
+== ava_render_hue_saturation_pass
+-- stock 9c80 (audit_dis/stock_va, names from ledger)
+entry 9c80 reached 297 insns, range 9c80..d010
+  d010 blr: r3 <- call _IOConnectMapMemory
+-- head3xx7 12a64 (h7/ifd/ifd_va_new.dis + nm_va_new)
+entry 12a64 reached 702 insns, range 12a64..13558
+  13558 blr: r3 <- call _IOConnectMapMemory
+== ava_render_deinterlace_pass
+-- stock c4b0 (audit_dis/stock_va, names from ledger)
+entry c4b0 reached 377 insns, range c4b0..ca98
+  ca98 blr: r3 <- call _IOConnectMapMemory
+-- head3xx7 18990 (h7/ifd/ifd_va_new.dis + nm_va_new)
+entry 18990 reached 772 insns, range 18990..1959c
+  1959c blr: r3 <- call _IOConnectMapMemory
+== ava_render_subpicture_pass
+-- stock cb00 (audit_dis/stock_va, names from ledger)
+entry cb00 reached 284 insns, range cb00..cf6c
+  cf6c blr: r3 <- call _IOConnectMapMemory
+-- head3xx7 19648 (h7/ifd/ifd_va_new.dis + nm_va_new)
+entry 19648 reached 699 insns, range 19648..1a130
+  1a130 blr: r3 <- call _IOConnectMapMemory
+== ava_emit_deint_enable_packet
+-- stock bfc0 (audit_dis/stock_va, names from ledger)
+entry bfc0 reached 100 insns, range bfc0..c154
+  c154 blr: r3 <- call _IOConnectMapMemory
+-- head3xx7 17ff4 (h7/ifd/ifd_va_new.dis + nm_va_new)
+entry 17ff4 reached 236 insns, range 17ff4..183a0
+  183a0 blr: r3 <- call _IOConnectMapMemory
+== ava_render_pass_47
+-- stock bbc0 (audit_dis/stock_va, names from ledger)
+entry bbc0 reached 216 insns, range bbc0..bf1c
+  bf1c blr: r3 <- call _IOConnectMapMemory
+-- head3xx7 176ec (h7/ifd/ifd_va_new.dis + nm_va_new)
+entry 176ec reached 462 insns, range 176ec..17e20
+  17e20 blr: r3 <- call _IOConnectMapMemory

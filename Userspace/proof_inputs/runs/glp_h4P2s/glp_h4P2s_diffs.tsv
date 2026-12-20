@@ -1,0 +1,4 @@
+ROTDIFF	glp_h4P2s	ParseSymbolTable__AddSymbol
+ROTDIFF	glp_h4P2s	ParseSymbolTable__FindSymbol
+ROTDIFF	glp_h4P2s	BindingTable__InsertAttribRequestBinding
+ROTDIFF	glp_h4P2s	ParseSymbolTable__FirstSymbolInHash

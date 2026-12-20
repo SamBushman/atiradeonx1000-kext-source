@@ -1,0 +1,8 @@
+#id	name	stock_addr	size	nblocks	flags
+49	_CPPelse	97b868b0	740	43	-
+56	_CPPversion	97b876a4	256	19	-
+61	_MacroExpand	97b87ffc	1024	83	-
+73	_ResetPreprocessor	97b884d4	196	5	-
+153	yylex	97bac120	4720	27	INDIRECT
+76	_yylex_CPP	97b89cd0	452	35	-
+62	_InitCPPStruct	97b88444	144	8	-

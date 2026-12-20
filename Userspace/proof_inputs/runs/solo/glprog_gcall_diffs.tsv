@@ -1,0 +1,3 @@
+ROTDIFF	glprog_gcall	TPPStreamCompiler__constructReplicate
+ROTDIFF	glprog_gcall	_CPPif
+ROTDIFF	glprog_gcall	_CPPerror

@@ -1,0 +1,9 @@
+ROTDIFF	gleng_p2_11_b12	_LFSParserCreate
+ROTDIFF	gleng_p2_11_b12	_LFSStreamCreate
+ROTDIFF	gleng_p2_11_b12	_glVertexAttrib4NbvARB_Exec
+ROTDIFF	gleng_p2_11_b12	_glVertexAttrib4NivARB_Exec
+ROTDIFF	gleng_p2_11_b12	_glVertexAttrib4NsvARB_Exec
+ROTDIFF	gleng_p2_11_b12	_glVertexAttrib4NuivARB_Exec
+ROTDIFF	gleng_p2_11_b12	_glVertexAttrib4uivARB_Exec
+ROTDIFF	gleng_p2_11_b12	_gleFreePixelMap
+ROTDIFF	gleng_p2_11_b12	_gleGetMapData
