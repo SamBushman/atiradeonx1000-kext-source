@@ -213,7 +213,7 @@ void _gleByteFilter2(dst, src, count, offsetA, offsetB)
 }
 
 /* _gleByteFilter3 @ 0xf7718 (176 bytes) */
-void _gleByteFilter3(dst, src, count, offsetA, offsetB, offsetC)
+int _gleByteFilter3(dst, src, count, offsetA, offsetB, offsetC)
   int dst;
   int src;
   int count;
@@ -244,7 +244,7 @@ void _gleByteFilter3(dst, src, count, offsetA, offsetB, offsetC)
       count = count + -1;
     } while (count != 0);
   }
-  return;
+  return offsetB;   /* stock: `or r3,r7,r7` at entry, r3 never rewritten (scratch = arg4, indirect callers) (#392) */
 }
 
 /* _gleUbyteFilter1 @ 0xf77c8 (52 bytes) */

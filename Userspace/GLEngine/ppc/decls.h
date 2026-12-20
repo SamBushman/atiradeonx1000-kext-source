@@ -3247,7 +3247,7 @@ extern int _gleNoopFilter2();
 extern int _gleNoopFilter3();
 extern void _gleByteFilter1();
 extern void _gleByteFilter2();
-extern void _gleByteFilter3();
+extern int _gleByteFilter3();
 extern void _gleUbyteFilter1();
 extern void _gleUbyteFilter2();
 extern int _gleUbyteFilter3();
