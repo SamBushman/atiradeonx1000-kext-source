@@ -1,0 +1,26 @@
+#corpus	row	run	trials	realDT	same_DT	rot_DT	rot_both	blocks	ledger_ret	ret_need	a_full_extent	b_sameDT0	c_ret_ok	rot_ok	verdict
+GLEngine	_glAccum_Exec	gleng_h7_f161_00	100	41	0	41	8	6/52	i	i	False	True	True	False	NOT-CREDITED: (a) true-extent blocks 6/52: not every return path hit; rot/stock-normal condition (stock0 41 rotDT 41 rotboth 8)
+GLEngine	_glAttachObjectARB_Exec	gleng_h7_f161_00	100	61	0	51	11	16/31	i	i	False	True	True	False	NOT-CREDITED: (a) true-extent blocks 16/31: not every return path hit; rot/stock-normal condition (stock0 61 rotDT 51 rotboth 11)
+GLEngine	_glBegin_Exec	gleng_h7_f161_00	100	64	0	100	64	12/49	i	i	False	True	True	True	NOT-CREDITED: (a) true-extent blocks 12/49: not every return path hit
+GLEngine	_glBindAttribLocationARB_Exec	gleng_h7_f161_00	100	79	0	100	76	16/25	i	i	False	True	True	True	NOT-CREDITED: (a) true-extent blocks 16/25: not every return path hit
+GLEngine	_glBindBuffer_Exec	gleng_h7_f161_00	100	81	0	100	83	14/15	i	i	False	True	True	True	NOT-CREDITED: (a) true-extent blocks 14/15: not every return path hit
+GLEngine	_glBindFramebufferEXT_Exec	gleng_h7_f161_00	100	76	0	100	76	12/13	i	i	False	True	True	True	NOT-CREDITED: (a) true-extent blocks 12/13: not every return path hit
+GLEngine	_glBindProgramARB_Exec	gleng_h7_f161_00	100	92	0	100	92	18/20	i	i	False	True	True	True	NOT-CREDITED: (a) true-extent blocks 18/20: not every return path hit
+GLEngine	_glBindRenderbufferEXT_Exec	gleng_h7_f161_00	100	82	0	100	85	13/13	i	i	True	True	True	True	NOT-CREDITED: (d) exception row: G callee audit (_gleBindRenderbuffer void, no reader) still owed
+GLEngine	_glBindTexture_Exec	gleng_h7_f161_00	100	64	0	23	0	28/31	i	i	False	True	True	False	NOT-CREDITED: (a) true-extent blocks 28/31: not every return path hit; rot/stock-normal condition (stock0 66 rotDT 23 rotboth 0)
+GLEngine	_glClear_Exec	gleng_h7_f161_00	100	94	0	100	26	9/50	i	i	False	True	True	True	NOT-CREDITED: (a) true-extent blocks 9/50: not every return path hit
+GLEngine	_glCompileShaderARB_Exec	gleng_h7_f161_00	100	8	0	100	65	14/18	i	i	False	True	True	True	NOT-CREDITED: (a) true-extent blocks 14/18: not every return path hit
+GLEngine	_glConvolutionFilter1D_Exec	gleng_h7_f161_00	100	96	0	100	47	17/26	i	i	False	True	True	True	NOT-CREDITED: (a) true-extent blocks 17/26: not every return path hit
+GLEngine	_glConvolutionFilter2D_Exec	gleng_h7_f161_00	100	96	0	100	48	20/29	i	i	False	True	True	True	NOT-CREDITED: (a) true-extent blocks 20/29: not every return path hit
+GLEngine	_glCopyColorTable_Exec	gleng_h7_f161_00	100	56	0	100	100	9/80	i	i	False	True	True	True	NOT-CREDITED: (a) true-extent blocks 9/80: not every return path hit
+GLEngine	_glCopyPixels_Exec	gleng_h7_f161_00	100	100	0	100	100	11/66	i	i	False	True	True	True	NOT-CREDITED: (a) true-extent blocks 11/66: not every return path hit
+GLEngine	_glDeleteBuffers_Exec	gleng_h7_f161_00	100	40	0	100	40	9/45	i	i	False	True	True	True	NOT-CREDITED: (a) true-extent blocks 9/45: not every return path hit
+GLEngine	_glDeleteFencesAPPLE_Exec	gleng_h7_f161_00	100	54	0	86	73	10/12	i	i	False	True	True	True	NOT-CREDITED: (a) true-extent blocks 10/12: not every return path hit
+GLEngine	_glDeleteFramebuffersEXT_Exec	gleng_h7_f161_00	100	54	0	24	2	17/21	i	i	False	True	True	False	NOT-CREDITED: (a) true-extent blocks 17/21: not every return path hit; rot/stock-normal condition (stock0 89 rotDT 24 rotboth 2)
+GLEngine	_glDeleteObjectARB_Exec	gleng_h7_f161_00	100	53	0	62	49	15/24	i	i	False	True	True	True	NOT-CREDITED: (a) true-extent blocks 15/24: not every return path hit
+GLEngine	_glDeleteProgramsARB_Exec	gleng_h7_f161_00	100	51	0	95	68	15/21	i	i	False	True	True	True	NOT-CREDITED: (a) true-extent blocks 15/21: not every return path hit
+GLEngine	_glDeleteQueries_Exec	gleng_h7_f161_00	100	48	0	97	69	11/13	i	i	False	True	True	True	NOT-CREDITED: (a) true-extent blocks 11/13: not every return path hit
+GLEngine	_glDeleteVertexArraysEXT_Exec	gleng_h7_f161_00	100	52	0	48	23	14/19	i	i	False	True	True	True	NOT-CREDITED: (a) true-extent blocks 14/19: not every return path hit
+GLEngine	_glDetachObjectARB_Exec	gleng_h7_f161_00	100	61	0	100	60	17/43	i	i	False	True	True	True	NOT-CREDITED: (a) true-extent blocks 17/43: not every return path hit
+GLDriver	Program__renumberExportInsts	gld_h7_f159_Program	100	27	0	29	3	8/31	i	i	False	True	True	False	NOT-CREDITED: (a) true-extent blocks 8/31: not every return path hit; rot/stock-normal condition (stock0 27 rotDT 29 rotboth 3)
+GLDriver	Program__bindLinkRecordsToSlots	gld_h7_f159_Program	100	27	0	27	0	7/19	i	i	False	True	True	False	NOT-CREDITED: (a) true-extent blocks 7/19: not every return path hit; rot/stock-normal condition (stock0 27 rotDT 27 rotboth 0)
