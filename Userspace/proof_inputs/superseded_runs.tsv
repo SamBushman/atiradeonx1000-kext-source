@@ -14,3 +14,5 @@ GLEngine	_gleImagingUnpackData	gleng_imp3_rg_b	same (superseded by g11_img_valid
 GLEngine	_gleImagingPackData	gleng_ctx30_60	G Dec 19 (8367fb6e): DIFF classified harness artifact (invalid format/type enums, uninitialised glgConvertType output slots, stack residue in both images); superseded by g11_img_valid
 GLEngine	_gleImagingPackData	gleng_ctx30	same (superseded by g11_img_valid)
 GLEngine	_gleImagingPackData	gleng_imp3_rg_b	same (superseded by g11_img_valid)
+GLDriver	extvsInitLimits	solo_gldptr_rz	Dec 20: head3xx6 run; function changed in head3xx7, evidence superseded by gld_h7_rz (image 20782dd9)
+GLDriver	arbfpInitResourceLimits	solo_gldptr_rz	Dec 20: head3xx6 run; function changed in head3xx7, evidence superseded by gld_h7_rz (image 20782dd9)
