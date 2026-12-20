@@ -1,0 +1,64 @@
+#row	unreached_leader	branch	side_needed	compare_imm_or_reg	source	load_width	cmp_op
+_glCallLists_Exec	62b60	62b5c: bgt cr7, 0x62e24	fall		no-compare		
+_glCallLists_Exec	62c14	62c34: bne 0x62c14	taken	r29, r29, -1	other:addic.		
+_glColorMaterial_Exec	5df48	5df44: bgt cr7, 0x5df54	fall	2	add:arg2:-4608	addi	cmplwi
+_glColorMaterial_Exec	5df6c	5df30: beq cr7, 0x5df6c	taken	0x1600	arg2	entry	cmpwi
+_glColorMaterial_Exec	5df6c	5df50: beq cr7, 0x5df6c	taken	0x1602	arg2	entry	cmpwi
+_glCombinerParameterfvNV_Exec	b2cfc	b2cf8: beq cr7, 0xb2e78	fall	r0	arg1	entry	cmpw
+_glCombinerParameterfvNV_Exec	b2d24	b2d20: bge cr7, 0xb2d30	fall	cr7, f11, f0	other:fcmpu		
+_glCombinerParameterfvNV_Exec	b2d58	b2d54: bge cr7, 0xb2d64	fall	cr7, f12, f10	other:fcmpu		
+_glCombinerParameterfvNV_Exec	b2d8c	b2d88: bge cr7, 0xb2d98	fall	cr7, f0, f10	other:fcmpu		
+_glCombinerParameterfvNV_Exec	b2dc0	b2dbc: bge cr7, 0xb2dcc	fall	cr7, f13, f10	other:fcmpu		
+_glCombinerParameterfvNV_Exec	b2e64	b2e48: ble cr7, 0xb2e64	taken	cr7, f12, f0	other:fcmpu		
+_glCombinerParameterivNV_Exec	b3118	b3114: beq cr7, 0xb32bc	fall	r0	add:arg1:-65536	addis	cmpw
+_glCombinerParameterivNV_Exec	b31a0	b319c: bge cr7, 0xb31ac	fall	cr7, f10, f0	other:fcmpu		
+_glCombinerParameterivNV_Exec	b31d4	b31d0: bge cr7, 0xb31e0	fall	cr7, f12, f11	other:fcmpu		
+_glCombinerParameterivNV_Exec	b3208	b3204: bge cr7, 0xb3214	fall	cr7, f13, f11	other:fcmpu		
+_glCombinerParameterivNV_Exec	b323c	b3238: bge cr7, 0xb3248	fall	cr7, f0, f11	other:fcmpu		
+_glConvolutionParameterfv_Exec	69884	69880: beq cr7, 0x69898	fall	r0	arg1	entry	cmpw
+_glConvolutionParameteri_Exec	69518	69514: beq cr7, 0x69530	fall	r0	arg1	entry	cmpw
+_glConvolutionParameteri_Exec	6952c	69528: beq cr7, 0x69540	fall	r0	arg1	entry	cmpw
+_glDrawRangeElements_VAR_Exec	a91d8	a91d4: beq cr7, 0xa91e0	fall	0	arg0+0x4a60+0x35c	lwz	cmpwi
+_glDrawRangeElements_VBO_Exec	a9130	a912c: beq cr7, 0xa9138	fall	0	arg0+0x4a60+0x35c	lwz	cmpwi
+_glEndList_Exec	3add0	3adb4: bne cr7, 0x3add0	taken	0	arg0+0x5408	lwz	cmpwi
+_glEvalPoint1_Exec	65628	65624: bne cr7, 0x65630	fall	r0	other:or. r4, r4, r4	or.	cmpw
+_glEvalPoint2_Exec	65764	65760: bne cr7, 0x6576c	fall	r0	other:or. r4, r4, r4	or.	cmpw
+_glEvalPoint2_Exec	657b8	657b4: bne cr7, 0x657c0	fall	r0	arg2	entry	cmpw
+_glFlushRender_Exec	20fe4	20fc8: blt cr7, 0x20fe4	taken	0	arg0+0x4a10	lha	cmpwi
+_glFrustum_Exec	3132c	31320: bne cr7, 0x3132c	taken	cr7, f6, f0	other:fcmpu		
+_glFrustum_Exec	31350	31334: bge cr7, 0x31350	taken	cr7, f0, f5	other:fcmpu		
+_glGetCombinerStageParameterfvNV_Exec	b37e8	b37e4: blt 0xb3840	fall	r9, r4, 0x7ab0	other:addic.		
+_glGetDoublev_Exec	4c868	4c864: bne cr7, 0x4c8b8	fall	0x1404	other:stwu r1, -0xf0(r1)+0xd8	lwz	cmpwi
+_glGetLightiv_Exec	6c98c	6c988: bgt cr7, 0x6c95c	fall	9	add:arg2:-4608	addi	cmplwi
+_glGetMapdv_Exec	72358	72354: bgt cr7, 0x73214	fall	0x28	add:arg1:-3472	addi	cmplwi
+_glGetMapfv_Exec	73294	73290: bgt cr7, 0x7417c	fall	0x28	add:arg1:-3472	addi	cmplwi
+_glGetMapiv_Exec	741fc	741f8: bgt cr7, 0x75618	fall	0x28	add:arg1:-3472	addi	cmplwi
+_glGetPointerv_Exec	901c0	901bc: beq cr7, 0x90228	fall	r0	arg1	entry	cmpw
+_glGetPointerv_Exec	90240	901fc: beq cr7, 0x90240	taken	r0	arg1	entry	cmpw
+_glGetRenderbufferParameterivEXT_Exec	664ec	664e8: bgt cr7, 0x666ac	fall	0x13	add:arg2:-36162	addi	cmplwi
+_glGetString_Exec	11c6c	11c68: beq cr7, 0x11cf8	fall	0	arg0+0x7585	lbz	cmpwi
+_glGetString_Exec	11d98	11d94: beq 0x122ec	fall	r2, r0, 1	other:andi.		
+_glGetTexParameterPointervAPPLE_Exec	9e564	9e560: beq cr7, 0x9e580	fall	0	call-result	bl	cmpwi
+_glIndexPointer_Exec					no-ledger/lead		
+_glInterleavedArrays_Exec					no-ledger/lead		
+_glLightf_Exec					no-ledger/lead		
+_glLighti_Exec					no-ledger/lead		
+_glLightiv_Exec					no-ledger/lead		
+_glLoadMatrixd_Exec					no-ledger/lead		
+_glMap1d_Exec					no-ledger/lead		
+_glMap1f_Exec					no-ledger/lead		
+_glMapVertexAttrib1dARB_Exec					no-ledger/lead		
+_glMatrixMode_Exec					no-ledger/lead		
+_glMinmax_Exec					no-ledger/lead		
+_glPassThrough_Exec					no-ledger/lead		
+_glResetMinmax_Exec	6af90	6af74: beq cr7, 0x6af90	taken	r0	arg1	entry	cmpw
+_glStencilFuncSeparateATI_Exec	90538	90534: ble cr7, 0x9053c	fall	r2	const:li r6, 0	li	cmplw
+_glStencilFuncSeparate_Exec	90904	90900: ble cr7, 0x90908	fall	r2	const:li r6, 0	li	cmplw
+_glStencilFunc_Exec	3a520	3a51c: ble cr7, 0x3a524	fall	r2	const:li r5, 0	li	cmplw
+_glStencilOpSeparateATI_Exec	90774	90750: beq cr7, 0x90774	taken	0x408	arg1	entry	cmpwi
+_glVertexAttrib1dARB_Exec	ac3f8	ac3f4: bne cr7, 0xac400	fall	r0	arg0+0x4858	lwz	cmpw
+_glVertexAttrib2dARB_Exec	ac830	ac82c: bne cr7, 0xac838	fall	r0	arg0+0x4858	lwz	cmpw
+_glVertexAttrib3dARB_Exec	acce4	acce0: bne cr7, 0xaccec	fall	r0	arg0+0x4858	lwz	cmpw
+_glVertexAttrib4dARB_Exec	ad1e0	ad1dc: bne cr7, 0xad1e8	fall	r0	arg0+0x4858	lwz	cmpw
+_glVertexAttrib4ubvARB_Exec	aebdc	aebd8: bne cr7, 0xaebe4	fall	r0	arg0+0x4858	lwz	cmpw
+_glVertexAttrib4usvARB_Exec	aee40	aee3c: bne cr7, 0xaee48	fall	r0	arg0+0x4858	lwz	cmpw

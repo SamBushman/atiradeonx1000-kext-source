@@ -49,6 +49,16 @@ rows={}
 for l in open(os.path.expanduser('~/g5logs/proof_ledger/wt/Userspace/PROOF_LEDGER.tsv')):
     c=l.rstrip('\n').split('\t')
     if c[0]=='GLEngine' and c[5] in('NOT-ESTABLISHED','NO-EVIDENCE') and re.search(r'_(Exec|ListExec)$',c[1]): rows[c[1]]=c
+# keep the row set stable across ledger-state changes (rows credited since are still in H's ledgers): union with the committed chunk row list
+_pin=os.environ.get('ROWS_PIN')
+if _pin:
+    _all={}
+    for l in open(os.path.expanduser('~/g5logs/proof_ledger/wt/Userspace/PROOF_LEDGER.tsv')):
+        c=l.rstrip('\n').split('\t')
+        if c[0]=='GLEngine': _all[c[1]]=c
+    for l in open(_pin):
+        n=l.rstrip('\n').split('\t')[1]
+        if n not in rows and n in _all: rows[n]=_all[n]
 base=open(W+'/proof_inputs/gleng_carry_dec20/fr_glColor3d_CompExec.spec').read().split('func _glColor3d_CompExec')[0]
 base=re.sub(r'(?m)^#.*\n','',base).replace('C3_CTX','EX_CTX')
 import itertools
@@ -62,6 +72,8 @@ shared,_,rest=base.partition('type EX_CTXA ')
 rest='type EX_CTXA '+rest
 out.append(shared)
 for a,tag in (('0x8000 0xffff','A'),('0 0x7fff','B')): out.append(rest.replace('EX_CTXA','@@A@@').replace('EX_CTXB','@@B@@').replace('@@A@@','EX_CTX%sa'%tag).replace('@@B@@','EX_CTX%sb'%tag).replace('{A410}',a))
+DLINES='  u8 0x4691 1 1\n  u8 0x4664 0 1\n  pick 0x310 0 0x80000000 1\n  pick 0x31c 0 0x15555 0x800000 0x17000000\n  pick 0x50ac 0 1\n  u8 0x2e54 0 1\n  u8 0x3094 0 1\n'   # state-machine ctx (dirty-word walk after the 0x4691 gate): Begin/Accum/Clear/CopyPixels/RasterPos/Readpixels class
+if os.environ.get('EXEC_STATE_ALT'): out.append(rest.replace('EX_CTXA','@@A@@').replace('EX_CTXB','@@B@@').replace('@@A@@','EX_CTXDa').replace('@@B@@','EX_CTXDb').replace('{A410}','0x8000 0xffff').replace('type EX_CTXDa 0x5600\n','type EX_CTXDa 0x5600\n'+DLINES))
 tsv=[]; nfound=0
 for n,c in sorted(rows.items()):
     ps,ty=decl.get(n,([],{})); nfound+=bool(ps)
@@ -69,7 +81,8 @@ for n,c in sorted(rows.items()):
     NAMEP=re.compile(r'^(programs|queries|ids|fences|names|buffers|textures|framebuffers|renderbuffers|objects|lists|arrays|pipelines|shaders|handles)$')
     CNT=re.compile(r'^(n|count|num|number|size|length|range|n[A-Z]\w*)$')
     ncs=max([len(consts(n,p,16)) for p in ps[1:]]+[0])
-    for alt in ('AB' if ncs<=7 else 'ABC'):
+    _sm=bool(os.environ.get('EXEC_STATE_ALT')) and '0x4691' in ((BODY.get(n) or ('','',''))[2])   # tried Dec 20 09:55: did not improve emu coverage (RasterPos/Begin/Accum), off by default
+    for alt in (('AB' if ncs<=7 else 'ABC')+('D' if _sm else '')):
         out.append('func %s\n  arg 0 ptr EX_CTX%sa'%(n,'A' if alt=='C' else alt))
         for i,p in enumerate(ps[1:],1):
             d=ty.get(p,'')
