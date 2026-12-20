@@ -36,7 +36,7 @@ for c,rs in byc.items():
         end=ad+4*len(ws)
         for pc in sorted(seen):
             w=ws[(pc-ad)//4]
-            if (w>>26)==18 and not (w&1):
+            if (w>>26) in (16,18) and not (w&1):
                 kind,tgt,lk=proof_cov.decode_branch(w,pc)
                 if not (ad<=tgt<end):
                     if tgt in ents: cl='ENTRY:'+ents[tgt]

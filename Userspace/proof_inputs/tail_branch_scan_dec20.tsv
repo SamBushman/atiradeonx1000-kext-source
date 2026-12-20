@@ -1,4 +1,4 @@
-#corpus	name	addr	state	b_pc	b_target	target_class (INSIDE:<row> = tail-b into another ledger row mid-extent; UNOWNED = no ledger row owns the target)	section
+#corpus	name	addr	state	b_pc	b_target	target_class	section
 GLEngine	_glOrtho_Exec	0x16190	NOT-ESTABLISHED	0x163f4	0x8b40	INSIDE:restFP	__text
 GLEngine	_glePPUpdateProgram	0x25abc	NO-EVIDENCE	0x25b40	0x25b58	UNOWNED	__text
 GLEngine	_gleTextureImagePut_Slow	0x27448	NOT-ESTABLISHED	0x2e260	0x8b64	INSIDE:restFP	__text
@@ -10,12 +10,12 @@ GLEngine	_gleNewList	0x33a74	NOT-ESTABLISHED	0x33b2c	0x33b30	UNOWNED	__text
 GLEngine	_glSetFenceAPPLE_Exec	0x4fb9c	NOT-ESTABLISHED	0x4fbc0	0x4fbc4	UNOWNED	__text
 GLEngine	_gleTextureMatTrans_body	0x51364	NO-EVIDENCE	0x51448	0x8b58	INSIDE:restFP	__text
 GLEngine	_glFinishObjectAPPLE_Exec	0x52afc	NOT-ESTABLISHED	0x52bf4	0x52bf8	UNOWNED	__text
-GLEngine	_glColor3d_CompExec	0x5a820	VERIFIED-DIFFERENTIAL	0x5a87c	0x5a7e4	UNOWNED	__text
+GLEngine	_glColor3d_CompExec	0x5a820	NO-EVIDENCE	0x5a87c	0x5a7e4	UNOWNED	__text
 GLEngine	_glColor3f_CompExec	0x5aa1c	NOT-ESTABLISHED	0x5aa84	0x5a9f8	UNOWNED	__text
 GLEngine	_glColor3f_CompExec	0x5aa1c	NOT-ESTABLISHED	0x5aab4	0x5a9e0	UNOWNED	__text
 GLEngine	_glColor3ub_CompExec	0x5b3f0	NOT-ESTABLISHED	0x5b434	0x5b3a4	UNOWNED	__text
-GLEngine	_glIndexiv_CompExec	0x5da48	VERIFIED-DIFFERENTIAL	0x5da7c	0x5da00	UNOWNED	__text
-GLEngine	_glIndexsv_CompExec	0x5dc38	VERIFIED-DIFFERENTIAL	0x5dc6c	0x5dbf0	UNOWNED	__text
+GLEngine	_glIndexiv_CompExec	0x5da48	NO-EVIDENCE	0x5da7c	0x5da00	UNOWNED	__text
+GLEngine	_glIndexsv_CompExec	0x5dc38	NO-EVIDENCE	0x5dc6c	0x5dbf0	UNOWNED	__text
 GLEngine	_glCallList_CompExec	0x62a10	NOT-ESTABLISHED	0x62a44	0x43e18	UNOWNED	__text
 GLEngine	_glEvalCoord1d_CompExec	0x64854	NOT-ESTABLISHED	0x64890	0x6484c	UNOWNED	__text
 GLEngine	_glEvalCoord1f_CompExec	0x649a8	NOT-ESTABLISHED	0x649e4	0x649a4	UNOWNED	__text
@@ -25,7 +25,7 @@ GLEngine	_glEvalMesh1_Exec	0x64e30	NOT-ESTABLISHED	0x64f54	0x8b64	INSIDE:restFP	
 GLEngine	_glEvalMesh2_Exec	0x65048	NOT-ESTABLISHED	0x65524	0x8b5c	INSIDE:restFP	__text
 GLEngine	_glFrustum_ListExec	0x68030	COVERED-CONTROLS-PENDING	0x68194	0x8b60	INSIDE:restFP	__text
 GLEngine	_glFrustum_Comp	0x68198	VERIFIED-DIFFERENTIAL	0x6832c	0x8b54	INSIDE:restFP	__text
-GLEngine	_glNormal3d_CompExec	0x7807c	VERIFIED-DIFFERENTIAL	0x780d8	0x78060	UNOWNED	__text
+GLEngine	_glNormal3d_CompExec	0x7807c	NO-EVIDENCE	0x780d8	0x78060	UNOWNED	__text
 GLEngine	_glOrtho_ListExec	0x793f0	COVERED-CONTROLS-PENDING	0x79554	0x8b54	INSIDE:restFP	__text
 GLEngine	_glOrtho_Comp	0x79558	VERIFIED-DIFFERENTIAL	0x796c0	0x8b54	INSIDE:restFP	__text
 GLEngine	_glPNTrianglesfATIX_CompExec	0x7e3e4	NOT-ESTABLISHED	0x7e428	0x7e354	UNOWNED	__text

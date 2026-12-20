@@ -58,3 +58,7 @@ GLEngine	_glNormal3d_CompExec	g11_all_plain27	OVERLAP: true-extent credit in gle
 GLEngine	_glNormal3d_CompExec	gleng_p1a_b12	OVERLAP: true-extent credit in gleng_ov_trueext_dec20
 GLEngine	_glNormal3d_CompExec	gleng_p2_12_b12	OVERLAP: true-extent credit in gleng_ov_trueext_dec20
 GLEngine	_glNormal3d_CompExec	gleng_p2_16_b12	OVERLAP: true-extent credit in gleng_ov_trueext_dec20
+GLEngine	_glColor3d_CompExec	gleng_ov_trueext_dec20	TRUE EXTENT incl unowned b-target chunk (coord Dec 20); chunk blocks unhit-unproven
+GLEngine	_glIndexiv_CompExec	gleng_ov_trueext_dec20	TRUE EXTENT incl unowned b-target chunk (coord Dec 20); chunk blocks unhit-unproven
+GLEngine	_glIndexsv_CompExec	gleng_ov_trueext_dec20	TRUE EXTENT incl unowned b-target chunk (coord Dec 20); chunk blocks unhit-unproven
+GLEngine	_glNormal3d_CompExec	gleng_ov_trueext_dec20	TRUE EXTENT incl unowned b-target chunk (coord Dec 20); chunk blocks unhit-unproven
