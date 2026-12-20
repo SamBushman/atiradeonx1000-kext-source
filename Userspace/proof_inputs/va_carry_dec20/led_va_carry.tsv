@@ -1,0 +1,14 @@
+9190	ava_render_deinterlace_pass	c4b0	18984	1508	ppnn	i
+9191	ava_render_convert_frame	a4e0	13dc8	1304	pnp	i
+9192	ava_render_convert_frame_yuv2	aa00	147b8	1152	pnp	i
+9193	ava_render_pass_47	bbc0	176e0	864	pnnnnn	i
+9194	ava_render_source_rect_pass	b7f0	16e40	964	pnn	i
+9195	ava_render_subpicture_pass	cb00	1963c	1136	pnnnn	i
+9196	ava_render_brightness_contrast_pass	a110	1357c	964	pnn	i
+9197	ava_render_hue_saturation_pass	9c80	12a58	1160	pnn	i
+9198	ava_emit_deint_enable_packet	bfc0	17fe8	400	p	i
+9199	ava_render_scale_pass	ae80	1510c	2380	p	v
+9200	ava_emit_deint_field_quad	c160	18398	848	pppnn	i
+9201	ava_emit_textured_quad	9ac0	12620	424	pppnn	i
+9202	ava_clear_list_marker	8800	f498	28	p	i
+9203	ava_get_driver_name	9670	11e5c	28	-	i
