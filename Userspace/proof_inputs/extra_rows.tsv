@@ -155,7 +155,7 @@ GLEngine	0xf9c98	100	_raw_entry_f9c98	G unowned-text hole class B (evidence_324/
 GLEngine	0xf9cfc	192	_raw_entry_f9cfc	G unowned-text hole class B (evidence_324/head3xx7/unowned_text)
 GLEngine	0xf9dbc	360	_raw_entry_f9dbc	G unowned-text hole class B (evidence_324/head3xx7/unowned_text)
 GLEngine	0xf9f24	108	_raw_entry_f9f24	G unowned-text hole class B (evidence_324/head3xx7/unowned_text)
-GLEngine	0xf9f90	216	_raw_entry_f9f90	G unowned-text hole class B (evidence_324/head3xx7/unowned_text)
+GLEngine	0xf9f90	208	_raw_entry_f9f90	G unowned-text hole class B (evidence_324/head3xx7/unowned_text)
 GLEngine	0x10385c	4	unsym_10385c	G unowned-text hole class C (evidence_324/head3xx7/unowned_text)
 GLEngine	0x10395c	4	unsym_10395c	G unowned-text hole class C (evidence_324/head3xx7/unowned_text)
 GLEngine	0x104c0c	4	unsym_104c0c	G unowned-text hole class C (evidence_324/head3xx7/unowned_text)
@@ -164,3 +164,4 @@ GLEngine	0x105390	4	unsym_105390	G unowned-text hole class C (evidence_324/head3
 GLEngine	0x10570c	4	unsym_10570c	G unowned-text hole class C (evidence_324/head3xx7/unowned_text)
 GLEngine	0x105a84	4	unsym_105a84	G unowned-text hole class C (evidence_324/head3xx7/unowned_text)
 GLEngine	0x107738	8	unsym_107738	G unowned-text hole class C (evidence_324/head3xx7/unowned_text)
+GLEngine	0xfa060	392	unsym_fa060	G unowned-text hole (found by G while decoding _raw_entry_f9f90: trimmed extent 208 B; the function at 0xfa060 had no row) (evidence_324/head3xx7/unowned_text, 7c93f7a4)

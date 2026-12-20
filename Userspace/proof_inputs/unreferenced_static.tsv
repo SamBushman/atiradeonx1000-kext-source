@@ -72,3 +72,5 @@ GLEngine	_raw_entry_f9c98	identical word-for-word vs head3xx7 at h7 0x2ea0, 25 w
 GLEngine	_raw_entry_f9cfc	identical word-for-word vs head3xx7 at h7 0x2f04, 48 words, symbol site(s) (G holes_static_compare.tsv 6d287040)
 GLEngine	_raw_entry_f9dbc	identical word-for-word vs head3xx7 at h7 0x2fc4, 90 words, symbol site(s) (G holes_static_compare.tsv 6d287040)
 GLEngine	_raw_entry_f9f24	identical word-for-word vs head3xx7 at h7 0x312c, 27 words, symbol site(s) (G holes_static_compare.tsv 6d287040)
+GLEngine	_raw_entry_f9f90	identical word-for-word vs head3xx7 symbol _raw_entry_f9f90 over the corrected 208 B extent (52 words; the last 2 words of the earlier 216 B extent belong to the function at 0xfa060) (G 7c93f7a4)
+GLEngine	unsym_fa060	identical word-for-word, 98 words, exactly 1 site in head3xx7 (0x119fbc) (G 7c93f7a4)
