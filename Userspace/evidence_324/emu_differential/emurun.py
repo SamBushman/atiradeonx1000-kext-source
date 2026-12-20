@@ -302,7 +302,9 @@ def fctiw_result(bits_b, rn, trunc):
         v = max(-2 ** 31, min(2 ** 31 - 1, v))
     return 0xfff8000000000000 | (v & 0xffffffff)
 class Machine:
-    def _ctiw_hook(self, uc, addr, size, ud):
+    def _ctiw_intr(self, uc, no, ud):
+        addr = uc.reg_read(UC_PPC_REG_PC) - 4
+        if addr not in self.ctiw: return
         d_, b_, tr = self.ctiw[addr]
         bb = struct.unpack('>Q', struct.pack('>d', uc.reg_read(F_[b_]) if False else 0))[0] if False else None
         raw = uc.reg_read(F_[b_])
@@ -343,9 +345,9 @@ class Machine:
                 w = struct.unpack('>I', mem[a:a + 4])[0]
                 if w >> 26 == 63 and ((w >> 1) & 0x3ff) in (14, 15):
                     d_ = (w >> 21) & 31; b_ = (w >> 11) & 31; self.ctiw[a + sl] = (d_, b_, ((w >> 1) & 0x3ff) == 15)
-                    mem[a:a + 4] = struct.pack('>I', (63 << 26) | (d_ << 21) | (d_ << 11) | (72 << 1))
+                    mem[a:a + 4] = struct.pack('>I', 0x44000002)   # sc: UC_HOOK_INTR computes the G5 result (one hook, no per-instruction cost)
         uc.mem_write(sl, bytes(mem))
-        for a_ in self.ctiw: uc.hook_add(UC_HOOK_CODE, self._ctiw_hook, begin=a_, end=a_)
+        if self.ctiw: uc.hook_add(UC_HOOK_INTR, self._ctiw_intr)
         if otherpath:   # native process has BOTH images loaded: make the other one readable (its imports bound to the same trampolines is irrelevant: never executed as code from here)
             oi = Img(otherpath, SLIDE[otherwhich])
             for n, va, vs, fo, fs, ip in oi.segs:
