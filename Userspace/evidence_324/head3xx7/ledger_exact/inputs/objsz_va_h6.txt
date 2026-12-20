@@ -1,0 +1,4 @@
+obj/code.o 0x00000000 2^2
+obj/data.o 0x00000000 2^0
+obj/part_000.o 0x00003558 2^2
+obj/part_001.o 0x0001577c 2^2

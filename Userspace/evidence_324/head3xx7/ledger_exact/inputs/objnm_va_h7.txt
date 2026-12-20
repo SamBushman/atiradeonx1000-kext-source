@@ -1,0 +1,362 @@
+obj/data.o          U ___keymgr_global
+obj/data.o          U __cpu_capabilities
+obj/data.o          U __keymgr_get_and_lock_processwide_ptr
+obj/data.o          U __keymgr_set_and_unlock_processwide_ptr
+obj/data.o          U __mh_bundle_header
+obj/data.o          U _calloc
+obj/data.o          U _dlopen
+obj/data.o          U _dlsym
+obj/data.o          U _free
+obj/data.o          U _mach_task_self_
+obj/data.o          U _malloc
+obj/data.o          U ava_check_stamps
+obj/data.o          U ava_create_context
+obj/data.o          U ava_declare_surface_images
+obj/data.o          U ava_decode_picture
+obj/data.o          U ava_destroy_context
+obj/data.o          U ava_display_refresh
+obj/data.o          U ava_display_subpicture
+obj/data.o          U ava_dvd_ext_emit_packet_0d
+obj/data.o          U ava_get_attribute
+obj/data.o          U ava_get_frame
+obj/data.o          U ava_get_image_descs
+obj/data.o          U ava_get_property
+obj/data.o          U ava_get_surface_descs
+obj/data.o          U ava_new_handle
+obj/data.o          U ava_noop_49f0
+obj/data.o          U ava_noop_4a00
+obj/data.o          U ava_queue_display
+obj/data.o          U ava_release_subpicture
+obj/data.o          U ava_render_slot
+obj/data.o          U ava_set_attribute
+obj/data.o          U ava_set_macrovision
+obj/data.o          U ava_set_property
+obj/data.o          U ava_setup_decode
+obj/data.o          U ava_setup_subpicture
+obj/data.o          U ava_slot20_enqueue
+obj/data.o          U ava_wait_for_stamps
+obj/data.o 00000010 S DOUBLE_0000d418
+obj/data.o 00000028 S FLOAT_0000d430
+obj/data.o 00000030 S FLOAT_0000d438
+obj/data.o 00000034 S FLOAT_0000d43c
+obj/data.o 0000003c S FLOAT_0000d444
+obj/data.o 00000040 S FLOAT_0000d448
+obj/data.o 00000044 S FLOAT_0000d44c
+obj/data.o 00000048 S FLOAT_0000d450
+obj/data.o 0000004c S FLOAT_0000d454
+obj/data.o 00000050 S FLOAT_0000d458
+obj/data.o 0000006c S UNK_0000d474
+obj/data.o 000000e4 S UNK_0000d4ec
+obj/data.o 000001bc S UNK_0000d5c4
+obj/data.o 000003e4 S UNK_0000d7ec
+obj/data.o 000008f8 S UNK_0000dd00
+obj/data.o 00000d3c S UNK_0000e144
+obj/data.o 00001250 S UNK_0000e658
+obj/data.o 00001694 S hueSaturationShaderProgram_0000ea9c
+obj/data.o 000016f4 S brightnessContrastShaderProgram_0000eafc
+obj/data.o 00001724 S convertAndSourceRectShaderConstants_0000eb2c
+obj/data.o 00001774 S convertAndSourceRectShaderProgram_0000eb7c
+obj/data.o 0000181c S convertFrameYuv2ShaderProgram_0000ec24
+obj/data.o 0000187c S scalePassShaderProgram_0000ec84
+obj/data.o 000018ac S renderPass47ShaderProgram_0000ecb4
+obj/data.o 000018dc S deinterlaceShaderProgram_0000ece4
+obj/data.o 00001aec S subpictureShaderProgram_0000eef4
+obj/data.o 00001bc8 D hueSaturationConstReg0X_0000f004
+obj/data.o 00001bcc D hueSaturationConstReg0Y_0000f008
+obj/data.o 00001bd0 D hueSaturationConstReg0Z_0000f00c
+obj/data.o 00001bd4 D hueSaturationConstReg0W_0000f010
+obj/data.o 00001bd8 D hueSaturationConstReg1X_0000f014
+obj/data.o 00001bdc D hueSaturationConstReg1Y_0000f018
+obj/data.o 00001be0 D hueSaturationConstReg1Z_0000f01c
+obj/data.o 00001be4 D hueSaturationConstReg1W_0000f020
+obj/data.o 00001be8 D hueSaturationConstReg2X_0000f024
+obj/data.o 00001bec D hueSaturationConstReg2Y_0000f028
+obj/data.o 00001bf0 D hueSaturationConstReg2Z_0000f02c
+obj/data.o 00001bf4 D hueSaturationConstReg2W_0000f030
+obj/data.o 00001bf8 D brightnessContrastConstReg0X_0000f034
+obj/data.o 00001bfc D brightnessContrastConstReg0Y_0000f038
+obj/data.o 00001c00 D brightnessContrastConstReg0Z_0000f03c
+obj/data.o 00001c04 D brightnessContrastConstReg0W_0000f040
+obj/data.o 00001c08 D brightnessContrastConstReg1X_0000f044
+obj/data.o 00001c0c D brightnessContrastConstReg1Y_0000f048
+obj/data.o 00001c10 D brightnessContrastConstReg1Z_0000f04c
+obj/data.o 00001c14 D brightnessContrastConstReg1W_0000f050
+obj/data.o 00001c18 D deinterlaceConstReg0X_0000f054
+obj/data.o 00001c1c D deinterlaceConstReg0Y_0000f058
+obj/data.o 00001c20 D deinterlaceConstReg0Z_0000f05c
+obj/data.o 00001c24 D deinterlaceConstReg0W_0000f060
+obj/data.o 00001c28 D deinterlaceConstReg1X_0000f064
+obj/data.o 00001c2c D deinterlaceConstReg1Y_0000f068
+obj/data.o 00001c30 D deinterlaceConstReg1Z_0000f06c
+obj/data.o 00001c34 D deinterlaceConstReg1W_0000f070
+obj/data.o 00001c38 D deinterlaceConstReg2X_0000f074
+obj/data.o 00001c3c D deinterlaceConstReg2Y_0000f078
+obj/data.o 00001c40 D deinterlaceConstReg2Z_0000f07c
+obj/data.o 00001c44 D deinterlaceConstReg2W_0000f080
+obj/data.o 00001c48 D deinterlaceConstReg3X_0000f084
+obj/data.o 00001c4c D deinterlaceConstReg3Y_0000f088
+obj/data.o 00001c50 D deinterlaceConstReg3Z_0000f08c
+obj/data.o 00001c54 D deinterlaceConstReg3W_0000f090
+obj/data.o 00001c78 D subpictureConstReg0X_0000f0b4
+obj/data.o 00001c7c D subpictureConstReg0Y_0000f0b8
+obj/data.o 00001c80 D subpictureConstReg0Z_0000f0bc
+obj/data.o 00001c84 D subpictureConstReg0W_0000f0c0
+obj/data.o 00001c88 D lazyPtrTo_dlopen_0000f0cc
+obj/data.o 00001c8c D lazyPtrTo_malloc_0000f0d0
+obj/data.o 00001c90 D lazyPtrTo_keymgrGetAndLockProcesswidePtr_0000f0d4
+obj/data.o 00001c94 D lazyPtrTo_free_0000f0d8
+obj/data.o 00001c98 D lazyPtrTo_keymgrSetAndUnlockProcesswidePtr_0000f0dc
+obj/data.o 00001c9c D lazyPtrTo_dlsym_0000f0e0
+obj/data.o 00001ca0 D lazyPtrTo_calloc_0000f0e4
+obj/data.o 00001ca4 D ptrTo_keymgrGlobal_0000f124
+obj/data.o 00001ca8 D atexitDsoHandle_0000f128
+obj/data.o 00001cac D ptrTo_ava_render_slot_0000f12c
+obj/data.o 00001cb0 D ptrTo_ava_set_property_0000f130
+obj/data.o 00001cb4 D ptrTo_ava_new_handle_0000f134
+obj/data.o 00001cb8 D ptrTo_ava_setup_decode_0000f138
+obj/data.o 00001cbc D ptrTo_dvdExtGlobal_0000f13c
+obj/data.o 00001cc0 D ptrTo_ava_display_subpicture_0000f140
+obj/data.o 00001cc4 D ptrTo_ava_decode_picture_0000f144
+obj/data.o 00001cc8 D ptrTo_ava_noop_4a00_0000f148
+obj/data.o 00001ccc D ptrTo_ava_get_surface_descs_0000f14c
+obj/data.o 00001cd0 D ptrTo_ava_release_subpicture_0000f150
+obj/data.o 00001cd4 D ptrTo_ava_noop_49f0_0000f154
+obj/data.o 00001cd8 D ptrTo_ava_declare_surface_images_0000f158
+obj/data.o 00001cdc D ptrTo_ava_wait_for_stamps_0000f15c
+obj/data.o 00001ce0 D ptrTo_ava_display_refresh_0000f160
+obj/data.o 00001ce4 D ptrTo_ava_set_macrovision_0000f164
+obj/data.o 00001ce8 D ptrTo_ava_destroy_context_0000f168
+obj/data.o 00001cec D ptrTo_ava_dvd_ext_emit_packet_0d_0000f16c
+obj/data.o 00001cf0 D ptrTo_ava_get_image_descs_0000f170
+obj/data.o 00001cf4 D ptrTo_ava_queue_display_0000f174
+obj/data.o 00001cf8 D ptrTo_ava_get_attribute_0000f178
+obj/data.o 00001cfc D ptrTo_ava_slot20_enqueue_0000f17c
+obj/data.o 00001d00 D ptrTo_ava_check_stamps_0000f180
+obj/data.o 00001d04 D ptrTo_displayExtGlobal_0000f184
+obj/data.o 00001d08 D ptrTo_ava_set_attribute_0000f188
+obj/data.o 00001d0c D ptrTo_ava_get_frame_0000f18c
+obj/data.o 00001d10 D ptrTo_ava_create_context_0000f190
+obj/data.o 00001d14 D ptrTo_ava_setup_subpicture_0000f194
+obj/data.o 00001d18 D ptrTo_ava_get_property_0000f198
+obj/data.o 00001d1c D ptrTo_cpuCapabilities_0000f19c
+obj/data.o 00001d20 D ptrTo_machTaskSelf_0000f1a0
+obj/data.o 00001d24 B lastDecodeHeight_0000f1a4
+obj/data.o 00001d28 B lastDecodeWidth_0000f1a8
+obj/data.o 00001d2c B subpictureSlotIndex_0000f1ac
+obj/data.o 00001d30 S lbl_LD_f1b0
+obj/data.o 00001d34 S lbl_LD_f1b4
+obj/part_000.o 00000000 T _AVACreateRenderer
+obj/part_000.o          U _CGDisplayIDToOpenGLDisplayMask
+obj/part_000.o          U _IOConnectMapMemory
+obj/part_000.o          U _IOServiceClose
+obj/part_000.o          U _IOServiceOpen
+obj/part_000.o          U _calloc
+obj/part_000.o          U _free
+obj/part_000.o          U _io_connect_method_scalarI_scalarO
+obj/part_000.o          U _io_connect_method_scalarI_structureI
+obj/part_000.o          U _io_connect_method_scalarI_structureO
+obj/part_000.o          U _malloc
+obj/part_000.o          U _memset
+obj/part_000.o          U _strlcpy
+obj/part_000.o          U ava_emit_deint_enable_packet
+obj/part_000.o          U ava_init_context_state
+obj/part_000.o          U ava_render_slot
+obj/part_000.o          U dyld_stub_binding_helper
+obj/part_000.o          U ptrTo_ava_check_stamps_0000f180
+obj/part_000.o          U ptrTo_ava_create_context_0000f190
+obj/part_000.o          U ptrTo_ava_declare_surface_images_0000f158
+obj/part_000.o          U ptrTo_ava_decode_picture_0000f144
+obj/part_000.o          U ptrTo_ava_destroy_context_0000f168
+obj/part_000.o          U ptrTo_ava_display_refresh_0000f160
+obj/part_000.o          U ptrTo_ava_display_subpicture_0000f140
+obj/part_000.o          U ptrTo_ava_dvd_ext_emit_packet_0d_0000f16c
+obj/part_000.o          U ptrTo_ava_get_attribute_0000f178
+obj/part_000.o          U ptrTo_ava_get_frame_0000f18c
+obj/part_000.o          U ptrTo_ava_get_image_descs_0000f170
+obj/part_000.o          U ptrTo_ava_get_property_0000f198
+obj/part_000.o          U ptrTo_ava_get_surface_descs_0000f14c
+obj/part_000.o          U ptrTo_ava_new_handle_0000f134
+obj/part_000.o          U ptrTo_ava_noop_49f0_0000f154
+obj/part_000.o          U ptrTo_ava_noop_4a00_0000f148
+obj/part_000.o          U ptrTo_ava_queue_display_0000f174
+obj/part_000.o          U ptrTo_ava_release_subpicture_0000f150
+obj/part_000.o          U ptrTo_ava_render_slot_0000f12c
+obj/part_000.o          U ptrTo_ava_set_attribute_0000f188
+obj/part_000.o          U ptrTo_ava_set_macrovision_0000f164
+obj/part_000.o          U ptrTo_ava_set_property_0000f130
+obj/part_000.o          U ptrTo_ava_setup_decode_0000f138
+obj/part_000.o          U ptrTo_ava_setup_subpicture_0000f194
+obj/part_000.o          U ptrTo_ava_slot20_enqueue_0000f17c
+obj/part_000.o          U ptrTo_ava_wait_for_stamps_0000f15c
+obj/part_000.o          U ptrTo_cpuCapabilities_0000f19c
+obj/part_000.o          U ptrTo_displayExtGlobal_0000f184
+obj/part_000.o          U ptrTo_dvdExtGlobal_0000f13c
+obj/part_000.o          U ptrTo_machTaskSelf_0000f1a0
+obj/part_000.o 0000048c T ava_destroy_renderer
+obj/part_000.o 0000053c T _AVACreateRendererDisplayExt
+obj/part_000.o 0000066c T _AVACreateRendererDVDExt
+obj/part_000.o 00000798 T _AVAGetRendererInfo
+obj/part_000.o 00000848 T ava_create_context
+obj/part_000.o 000010ac T ava_delete_image
+obj/part_000.o 00001184 T ava_release_image
+obj/part_000.o 00001564 T ava_destroy_context
+obj/part_000.o 00001724 T ava_check_stamps
+obj/part_000.o 00001834 T ava_wait_for_stamps
+obj/part_000.o 00001924 T ava_get_property
+obj/part_000.o 000019b8 T ava_set_property
+obj/part_000.o 00001a40 T ava_get_attribute
+obj/part_000.o 00001ad4 T ava_set_attribute
+obj/part_000.o 000027d4 t _GH_F2U
+obj/part_000.o 00002800 T ava_declare_image
+obj/part_000.o 00002e2c T ava_declare_surface_images
+obj/part_000.o 00003144 T ava_get_surface_descs
+obj/part_000.o 000032b4 T ava_get_image_descs
+obj/part_000.o 00003450 T ava_new_handle
+obj/part_001.o          U DOUBLE_0000d418
+obj/part_001.o          U FLOAT_0000d430
+obj/part_001.o          U FLOAT_0000d438
+obj/part_001.o          U FLOAT_0000d43c
+obj/part_001.o          U FLOAT_0000d444
+obj/part_001.o          U FLOAT_0000d448
+obj/part_001.o          U FLOAT_0000d44c
+obj/part_001.o          U FLOAT_0000d450
+obj/part_001.o          U FLOAT_0000d454
+obj/part_001.o          U FLOAT_0000d458
+obj/part_001.o          U UNK_0000d474
+obj/part_001.o          U UNK_0000d4ec
+obj/part_001.o          U UNK_0000d5c4
+obj/part_001.o          U UNK_0000d7ec
+obj/part_001.o          U UNK_0000dd00
+obj/part_001.o          U UNK_0000e144
+obj/part_001.o          U UNK_0000e658
+obj/part_001.o          U _IOConnectMapMemory
+obj/part_001.o          U _cos
+obj/part_001.o          U _free
+obj/part_001.o          U _io_connect_method_scalarI_scalarO
+obj/part_001.o          U _io_connect_method_scalarI_structureI
+obj/part_001.o          U _io_connect_method_structureI_structureO
+obj/part_001.o          U _malloc
+obj/part_001.o          U _memcpy
+obj/part_001.o          U _puts
+obj/part_001.o          U _sin
+obj/part_001.o          U ava_declare_image
+obj/part_001.o 00000000 T ava_decode_picture
+obj/part_001.o          U ava_delete_image
+obj/part_001.o          U ava_release_image
+obj/part_001.o          U ava_wait_for_stamps
+obj/part_001.o          U brightnessContrastConstReg0W_0000f040
+obj/part_001.o          U brightnessContrastConstReg0X_0000f034
+obj/part_001.o          U brightnessContrastConstReg0Y_0000f038
+obj/part_001.o          U brightnessContrastConstReg0Z_0000f03c
+obj/part_001.o          U brightnessContrastConstReg1W_0000f050
+obj/part_001.o          U brightnessContrastConstReg1X_0000f044
+obj/part_001.o          U brightnessContrastConstReg1Y_0000f048
+obj/part_001.o          U brightnessContrastConstReg1Z_0000f04c
+obj/part_001.o          U brightnessContrastShaderProgram_0000eafc
+obj/part_001.o          U convertAndSourceRectShaderConstants_0000eb2c
+obj/part_001.o          U convertAndSourceRectShaderProgram_0000eb7c
+obj/part_001.o          U convertFrameYuv2ShaderProgram_0000ec24
+obj/part_001.o          U deinterlaceConstReg0W_0000f060
+obj/part_001.o          U deinterlaceConstReg0X_0000f054
+obj/part_001.o          U deinterlaceConstReg0Y_0000f058
+obj/part_001.o          U deinterlaceConstReg0Z_0000f05c
+obj/part_001.o          U deinterlaceConstReg1W_0000f070
+obj/part_001.o          U deinterlaceConstReg1X_0000f064
+obj/part_001.o          U deinterlaceConstReg1Y_0000f068
+obj/part_001.o          U deinterlaceConstReg1Z_0000f06c
+obj/part_001.o          U deinterlaceConstReg2W_0000f080
+obj/part_001.o          U deinterlaceConstReg2X_0000f074
+obj/part_001.o          U deinterlaceConstReg2Y_0000f078
+obj/part_001.o          U deinterlaceConstReg2Z_0000f07c
+obj/part_001.o          U deinterlaceConstReg3W_0000f090
+obj/part_001.o          U deinterlaceConstReg3X_0000f084
+obj/part_001.o          U deinterlaceConstReg3Y_0000f088
+obj/part_001.o          U deinterlaceConstReg3Z_0000f08c
+obj/part_001.o          U deinterlaceShaderProgram_0000ece4
+obj/part_001.o          U dyld_stub_binding_helper
+obj/part_001.o          U hueSaturationConstReg0W_0000f010
+obj/part_001.o          U hueSaturationConstReg0X_0000f004
+obj/part_001.o          U hueSaturationConstReg0Y_0000f008
+obj/part_001.o          U hueSaturationConstReg0Z_0000f00c
+obj/part_001.o          U hueSaturationConstReg1W_0000f020
+obj/part_001.o          U hueSaturationConstReg1X_0000f014
+obj/part_001.o          U hueSaturationConstReg1Y_0000f018
+obj/part_001.o          U hueSaturationConstReg1Z_0000f01c
+obj/part_001.o          U hueSaturationConstReg2W_0000f030
+obj/part_001.o          U hueSaturationConstReg2X_0000f024
+obj/part_001.o          U hueSaturationConstReg2Y_0000f028
+obj/part_001.o          U hueSaturationConstReg2Z_0000f02c
+obj/part_001.o          U hueSaturationShaderProgram_0000ea9c
+obj/part_001.o          U lastDecodeHeight_0000f1a4
+obj/part_001.o          U lastDecodeWidth_0000f1a8
+obj/part_001.o          U ptrTo_machTaskSelf_0000f1a0
+obj/part_001.o          U renderPass47ShaderProgram_0000ecb4
+obj/part_001.o          U scalePassShaderProgram_0000ec84
+obj/part_001.o          U subpictureConstReg0W_0000f0c0
+obj/part_001.o          U subpictureConstReg0X_0000f0b4
+obj/part_001.o          U subpictureConstReg0Y_0000f0b8
+obj/part_001.o          U subpictureConstReg0Z_0000f0bc
+obj/part_001.o          U subpictureShaderProgram_0000eef4
+obj/part_001.o          U subpictureSlotIndex_0000f1ac
+obj/part_001.o 0000072c T ava_acquire_image
+obj/part_001.o 00000d30 T ava_get_frame
+obj/part_001.o 0000123c T ava_slot20_enqueue
+obj/part_001.o 0000138c T ava_setup_decode
+obj/part_001.o 00001e4c T ava_render_slot
+obj/part_001.o 0000240c T ava_noop_49f0
+obj/part_001.o 00002430 T ava_noop_4a00
+obj/part_001.o 00002454 T ava_queue_display
+obj/part_001.o 00002768 T ava_display_refresh
+obj/part_001.o 00003228 T ava_setup_subpicture
+obj/part_001.o 00003718 T ava_release_subpicture
+obj/part_001.o 000037e0 T ava_set_macrovision
+obj/part_001.o 000038c4 T ava_display_subpicture
+obj/part_001.o 00004204 T ava_dvd_ext_emit_packet_0d
+obj/part_001.o 000046d8 T ava_init_context_state
+obj/part_001.o 00005000 T ava_noop_5d60
+obj/part_001.o 00005024 T ava_build_block_grid
+obj/part_001.o 0000560c T ava_submit_idct_list
+obj/part_001.o 00005958 T ava_submit_idct_list_and_remap
+obj/part_001.o 00005bbc T ava_build_stage_program
+obj/part_001.o 00006d10 T ava_build_stage_programs
+obj/part_001.o 00007638 t _GH_BITS_D
+obj/part_001.o 00007688 T ava_emit_stage_programs
+obj/part_001.o 00007b18 T ava_emit_block_table_entries
+obj/part_001.o 00008108 T ava_emit_block_packet
+obj/part_001.o 000085a0 T ava_push_reservation_word
+obj/part_001.o 00008754 T ava_emit_picture_setup_packet
+obj/part_001.o 00009518 T ava_pad_command_lists
+obj/part_001.o 00009810 T ava_end_picture
+obj/part_001.o 0000a1d8 T ava_reserve_list_words
+obj/part_001.o 0000a448 T ava_emit_macroblock
+obj/part_001.o 0000a734 T ava_begin_reservation
+obj/part_001.o 0000aa8c T ava_clear_list_marker
+obj/part_001.o 0000aad8 T ava_emit_mb_motion_vectors
+obj/part_001.o 0000d45c T ava_get_driver_name
+obj/part_001.o 0000d490 T ava_noop_9690
+obj/part_001.o 0000d4b4 T ava_emit_state_preamble
+obj/part_001.o 0000d558 T ava_emit_shader_stage_setup
+obj/part_001.o 0000d958 T ava_emit_register_data
+obj/part_001.o 0000d9f8 T ava_emit_us_vector_data
+obj/part_001.o 0000da78 T ava_emit_shader_constants
+obj/part_001.o 0000dc20 T ava_emit_textured_quad
+obj/part_001.o 0000e02c t _GH_F2U
+obj/part_001.o 0000e058 T ava_render_hue_saturation_pass
+obj/part_001.o 0000eb50 t _GH_BITS_F
+obj/part_001.o 0000eb7c T ava_render_brightness_contrast_pass
+obj/part_001.o 0000f3c8 T ava_render_convert_frame
+obj/part_001.o 0000fdb8 T ava_render_convert_frame_yuv2
+obj/part_001.o 0001070c T ava_render_scale_pass
+obj/part_001.o 00012440 T ava_render_source_rect_pass
+obj/part_001.o 00012ce0 T ava_render_pass_47
+obj/part_001.o 00013418 T ava_dcache_flush_range
+obj/part_001.o 000134fc T ava_dcache_flush_range_sync
+obj/part_001.o 000135e8 T ava_emit_deint_enable_packet
+obj/part_001.o 00013998 T ava_emit_deint_field_quad
+obj/part_001.o 00013f84 T ava_render_deinterlace_pass
+obj/part_001.o 00014b94 T ava_deinterlace_frame
+obj/part_001.o 00014c3c T ava_render_subpicture_pass
+obj/part_001.o 00015728 T _savef24
+obj/part_001.o 00015740 T _savef27
+obj/part_001.o 00015758 T _savef28
+obj/part_001.o 00015770 T _restf24

@@ -1,0 +1,11 @@
+extent	ledger_row	h6_addr	class(exact)	note
+RegAlloc__emitSpillStore	LoopInfo__matchCounterInit	0x1457bc	displacement-normalised-identical	6 branch words [exact: obj part_040.o]
+RegAlloc__emitSpillStore	LoopInfo__matchCounterStep	0x1459e0	displacement-normalised-identical	5 branch words [exact: obj part_040.o]
+RegAlloc__emitSpillStore	RegAlloc__emitSpillStore	0x145614	changed	1 branch(es) retargeted though word may be equal (first at 0x1456bc) [exact: obj part_040.o]
+_byte_scan	_byte_scan	0x11b70	changed	9 differing words, 3 unnormalised (first at 0x12290) [exact: obj part_003.o]
+constructorErrorCheck	TParseContext__constructorErrorCheck	0x20b10	changed	37 differing words, 1 unnormalised (first at 0x2108c) [exact: obj part_004.o]
+fold	TIntermConstantUnion__fold	0x215c0	changed	246 differing words, 24 unnormalised (first at 0x2222c) [exact: obj part_004.o]
+yylex	yylex	0x30570	changed	96 differing words, 1 unnormalised (first at 0x30ab4) [exact: obj part_006.o]
+yyparse	yyparse	0x316e0	changed	519 differing words, 8 unnormalised (first at 0x378a4) [exact: obj part_006.o]
+compileNode	TIntermAggregate__compileNode	0x528b0	changed	32 differing words, 3 unnormalised (first at 0x52c4c) [exact: obj part_011.o]
+_InterpreterEmulateOp	_InterpreterEmulateOp	0x63e00	changed	278 differing words, 19 unnormalised (first at 0x669e0) [exact: obj part_013.o]
