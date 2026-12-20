@@ -222,11 +222,9 @@ GLDriver	Vector__removeAt	PROVEN-SEMANTIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	_gldCreateTextureLevel	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	_gldDestroyFramebuffer	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	_gldDestroyQuery	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
-GLDriver	_gldFinishObject	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	_gldFreeVertexBuffer	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	_gldGetError	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	_gldGetMemoryPluginData	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
-GLDriver	_gldGetTextureLevel	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	_gldIsTextureResident	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	_gldModifyPipelineProgram	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	_gldModifyTexture	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
