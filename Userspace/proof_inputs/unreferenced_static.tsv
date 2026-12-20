@@ -17,7 +17,6 @@ GLEngine	_raw_entry_649a4	identical word-for-word vs head3xx7 at h7 0x177c, 1 wo
 GLEngine	_raw_entry_64b10	identical word-for-word vs head3xx7 at h7 0x1780, 3 words, symbol site(s) (G holes_static_compare.tsv 6d287040)
 GLEngine	_raw_entry_64cb0	identical word-for-word vs head3xx7 at h7 0x178c, 1 words, symbol site(s) (G holes_static_compare.tsv 6d287040)
 GLEngine	_raw_entry_78060	identical word-for-word vs head3xx7 at h7 0x1790, 7 words, symbol site(s) (G holes_static_compare.tsv 6d287040)
-GLEngine	_raw_entry_7e354	normalised-identical word-for-word vs head3xx7 at h7 0x17ac, 36 words, symbol site(s) (G holes_static_compare.tsv 6d287040)
 GLEngine	_raw_entry_9c214	identical word-for-word vs head3xx7 at h7 0x183c, 9 words, symbol site(s) (G holes_static_compare.tsv 6d287040)
 GLEngine	_raw_entry_9c32c	identical word-for-word vs head3xx7 at h7 0x1860, 5 words, symbol site(s) (G holes_static_compare.tsv 6d287040)
 GLEngine	_raw_entry_9e4cc	identical word-for-word vs head3xx7 at h7 0x1874, 1 words, symbol site(s) (G holes_static_compare.tsv 6d287040)
