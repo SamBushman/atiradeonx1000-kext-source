@@ -43,6 +43,8 @@ for a in sorted(ins):
     elif i.ops and i.ops[0] in alias and i.m not in('stw','sth','stb','cmpwi','cmplwi','cmpw','cmplw'): del alias[i.ops[0]]
 # a field is a pointer if something loads through it
 for po in ptrs: fields.setdefault(po,set()).add('lwz')
+PTRF={int(k,16):v for k,v in (x.split('=') for x in os.environ.get('PTRF','').split(',') if x)}
+for o in PTRF: fields.pop(o,None)
 print('ctx fields',len(fields),'pointer fields',len(ptrs),file=sys.stderr)
 VALS=[0,1,2,3,4,5,7,8,0x10,0x20,0x40,0xff,0x100,0x1000,0xffff,0x10000,0x7fffffff,0x80000000,0xffffffff,0x501,0x4,0x1c00,0x20000,0x90000]
 for a in sorted(ins):
@@ -90,6 +92,7 @@ def render(st,fnstubs):
     for off in sorted(fields):
         if off in ptrs: t.append('  ptr 0x%x PB%x'%(off,off))
     for off,v in fnstubs.items(): t.append('  set 0x%x 0x%x'%(off,v))
+    for off,ty in PTRF.items(): t.append('  ptr 0x%x %s'%(off,ty))
     return '\n'.join(t)
 # function-pointer fields: indirect calls through ctx fields (lwz rX,off(ctx); mtctr rX)
 fnoffs={o for o in fnoffs if o in fields}
