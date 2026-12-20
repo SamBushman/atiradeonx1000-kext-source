@@ -1,0 +1,6 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+8	_glepGetPlugins	2124	3470	28	-	i
+106	_glTexCoord2f_Exec	1d1c8	1f6e0	28	idd	v
+693	_glSetFenceAPPLE_Comp	65a68	70770	76	ii	i
+696	_glSetFenceAPPLE_CompExec	65b54	70870	56	ii	v
+786	_glConvolutionParameteri_CompExec	6b154	77180	72	iiii	v

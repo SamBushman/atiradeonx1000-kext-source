@@ -1,0 +1,5 @@
+ROTDIFF	gleng_h7_bulk0	_glConvolutionParameteri_CompExec
+ROTDIFF	gleng_h7_bulk0	_glSetFenceAPPLE_Comp
+ROTDIFF	gleng_h7_bulk0	_glSetFenceAPPLE_CompExec
+ROTDIFF	gleng_h7_bulk0	_glTexCoord2f_Exec
+ROTDIFF	gleng_h7_bulk0	_glepGetPlugins
