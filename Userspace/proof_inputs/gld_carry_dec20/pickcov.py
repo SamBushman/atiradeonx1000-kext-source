@@ -8,7 +8,10 @@ def samples(t,R):
         vs=m.group(3).split(); return '%sset %s %s'%(m.group(1),m.group(2),R.choice(vs))
     t=re.sub(r'(?m)^(\s*)pick (\S+) (.*)$',f,t)
     def g(m): return '%sarg %s pick %s'%(m.group(1),m.group(2),R.choice(m.group(3).split()))
-    return re.sub(r'(?m)^(\s*)arg (\S+) pick (.*)$',g,t)
+    t=re.sub(r'(?m)^(\s*)arg (\S+) pick (.*)$',g,t)
+    def h(m):
+        vs=m.group(4).split(); v=R.choice(vs); return '%sfnq %s %s %s'%(m.group(1),m.group(2),m.group(3),v)
+    return re.sub(r'(?m)^(\s*)fnq (\S+) (\S+) (.*)$',h,t)
 def ledger_unhit(name):
     for l in open(os.path.expanduser('~/g5logs/proof_ledger/wt/Userspace/PROOF_LEDGER.tsv')):
         c=l.rstrip('\n').split('\t')

@@ -296,6 +296,14 @@ def run(spec, cmd, img, entry, target, datafile):
             if a[0] == 'cell' and k < 8: regs[3 + k] = (gcells.get(a[1], 0) + (int(a[2], 0) if len(a) > 2 else 0)) & 0xffffffff
         for k, v in regs.items(): uc.reg_write(getattr(pc_, 'UC_PPC_REG_%d' % k), v)
         uc.reg_write(pc_.UC_PPC_REG_1, sr.STACK_TOP); uc.reg_write(pc_.UC_PPC_REG_LR, 0xdead0000)
+    if os.environ.get('SC_PRE'):      # emulator only: run the no-argument functions SC_PRE=hexaddr[,hexaddr] (e.g. the image's static initialiser) before the entry; their coverage/instruction count is discarded
+        for pre_ in os.environ['SC_PRE'].split(','):
+            uc.reg_write(pc_.UC_PPC_REG_1, sr.STACK_TOP); uc.reg_write(pc_.UC_PPC_REG_LR, 0xdead0000); st['returned'] = False
+            try: uc.emu_start(int(pre_, 16), 0xdead0000, count=3000000)
+            except Exception as e: return 'SELF-MISS(SC_PRE %s FAULT %s at %x)' % (pre_, str(e)[:30], uc.reg_read(pc_.UC_PPC_REG_PC))
+            st['n'] = 0; st['returned'] = False; st.pop('seen', None)
+        for k, v in regs.items(): uc.reg_write(getattr(pc_, 'UC_PPC_REG_%d' % k), v)
+        uc.reg_write(pc_.UC_PPC_REG_1, sr.STACK_TOP); uc.reg_write(pc_.UC_PPC_REG_LR, 0xdead0000)
     try:
         uc.emu_start(entry, 0xdead0000, count=int(os.environ.get('SC_MAXINS', '300000')) + 100000)
         if uc.reg_read(pc_.UC_PPC_REG_PC) == 0xdead0000: st['returned'] = True
