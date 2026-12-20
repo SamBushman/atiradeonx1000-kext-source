@@ -1,0 +1,5 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+438	_glColor3d_CompExec	5a820	64600	156	iddd	v
+519	_glIndexiv_CompExec	5da48	67ed0	128	np	v
+524	_glIndexsv_CompExec	5dc38	680e0	128	np	v
+949	_glNormal3d_CompExec	7807c	86560	124	iddd	v

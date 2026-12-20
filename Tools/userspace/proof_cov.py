@@ -110,6 +110,46 @@ def cfg(words, start, want_seen=False):
     return sorted(l for l in leaders if l in seen), flags
 
 
+def unowned_chunk_leaders(img, own_lo, own_hi, seen, rows):
+    """Dec 20 (coordinator): code reached from a row by an UNCONDITIONAL non-link branch (b) to a target in __text that lies outside the row's own extent and
+    inside NO other ledger row's extent is CODE OF THAT ROW (nobody else owns it): it belongs to the row's true extent. rows = sorted [(addr, end)] of all
+    ledger rows of the corpus (end = addr + gap to the next function start). Follows b chains transitively (a chunk may itself branch to another unowned chunk)
+    and returns (leaders, chunks) where chunks = [(start, nwords)]. A target that is another row's ENTRY or lies inside another row's extent is not own code."""
+    import bisect
+    starts = [r[0] for r in rows]
+    def owner(t):
+        i = bisect.bisect_right(starts, t) - 1
+        return i >= 0 and rows[i][0] <= t < rows[i][1] and not (own_lo <= t < own_hi)
+    leaders = set(); chunks = []; done = set(); work = [(own_lo, own_hi, seen, img_words)] if False else []
+    def scan(lo, hi, seen_set):
+        out = []
+        for pc in sorted(seen_set):
+            w = struct.unpack('>I', img.read(pc, 4))[0]
+            if (w >> 26) == 18 and not (w & 1):
+                kind, tgt, lk = decode_branch(w, pc)
+                if lk or lo <= tgt < hi or tgt in done: continue
+                sec = img.sec_at(tgt)
+                if not sec or sec['name'] != '__text': continue
+                if owner(tgt): continue
+                out.append(tgt)
+        return out
+    todo = scan(own_lo, own_hi, seen)
+    while todo:
+        t = todo.pop()
+        if t in done: continue
+        done.add(t)
+        i = bisect.bisect_right(starts, t)
+        end = rows[i][0] if i < len(rows) else t + 4096
+        end = min(end, t + 4096)
+        n = (end - t) // 4
+        if n <= 0: continue
+        ws = list(struct.unpack('>%dI' % n, img.read(t, n * 4)))
+        L, fl, sn = cfg(ws, t, True)
+        leaders |= set(L); chunks.append((t, len(sn)))
+        todo += scan(t, t + 4 * n, sn)
+    return sorted(leaders), chunks
+
+
 def main():
     ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest='cmd')
     b = sp.add_parser('blocks'); b.add_argument('--ledger', required=True); b.add_argument('--stock', required=True); b.add_argument('--out', required=True); b.add_argument('--rows'); b.add_argument('--extent', help='extent_check.tsv: use the stock gap to the next function start as the extent (true extent = CFG-reachable blocks from the entry, not the ledger size)'); b.add_argument('--corpus')
@@ -123,6 +163,7 @@ def main():
                 if not l.startswith('#') and q[0] == a.corpus:
                     known.add(int(q[1], 16))
                     if q[5] in ('TRUNCATED', 'PAD'): gaps[int(q[1], 16)] = int(q[4])
+        ROWS = sorted((int(q[1], 16), int(q[1], 16) + int(q[4])) for q in (l.rstrip('\n').split('\t') for l in open(a.extent)) if a.extent and not l.startswith('#') and len(q) >= 6 and q[0] == a.corpus) if a.extent else []
         img = machoutil.load(a.stock); want = set(a.rows.split(',')) if a.rows else None
         out = open(a.out, 'w'); meta = open(os.path.splitext(a.out)[0] + '_meta.tsv', 'w'); meta.write('#id\tname\tstock_addr\tsize\tnblocks\tflags\n')
         for ln in open(a.ledger):
@@ -137,7 +178,10 @@ def main():
                 meta.write('%s\t%s\t%x\t%d\t0\tNOBYTES\n' % (p[0], p[1], ad, sz)); continue
             ws = struct.unpack('>%dI' % (sz // 4), raw[:sz - sz % 4])
             while ws and ws[-1] == 0x60000000: ws = ws[:-1]
-            L, fl = cfg(ws, ad)
+            L, fl, _sn = cfg(ws, ad, True)
+            if a.extent:
+                _ch, _chunks = unowned_chunk_leaders(img, ad, ad + 4 * len(ws), _sn, ROWS)
+                if _ch: L = sorted(set(L) | set(_ch)); fl = set(fl) | {'TAILCHUNK'}
             out.write('%s\t%s\n' % (p[0], ','.join('%x' % x for x in L)))
             meta.write('%s\t%s\t%x\t%d\t%d\t%s\n' % (p[0], p[1], ad, sz, len(L), ','.join(sorted(fl)) or '-'))
     elif a.cmd == 'merge':
