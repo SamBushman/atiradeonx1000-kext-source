@@ -878,11 +878,13 @@ int _PushScope(scope)
 /* _PopScope @ 0x97b8a078 (48 bytes) */
 int _PopScope()
 {
-  if (_CurrentScope == 0) {
-    return;
+  int poppedScope = _CurrentScope;   /* stock r3 = the scope that was on top (0 when none) (#389) */
+
+  if (poppedScope == 0) {
+    return poppedScope;
   }
-  _CurrentScope = *(undefined4 *)(_CurrentScope + 8);
-  return;
+  _CurrentScope = *(undefined4 *)(poppedScope + 8);
+  return poppedScope;
 }
 
 /* _NewSymbol @ 0x97b8a0a8 (116 bytes) */
