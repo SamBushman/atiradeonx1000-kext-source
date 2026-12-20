@@ -1,0 +1,13 @@
+ROTDIFF	gleng_lx_sn	_glCombinerParameteriNV_ListExec
+ROTDIFF	gleng_lx_sn	_glCopyColorSubTable_ListExec
+ROTDIFF	gleng_lx_sn	_glCopyTexImage1D_ListExec
+ROTDIFF	gleng_lx_sn	_glCopyTexImage2D_ListExec
+ROTDIFF	gleng_lx_sn	_glCopyTexSubImage1D_ListExec
+ROTDIFF	gleng_lx_sn	_glDepthRange_ListExec
+ROTDIFF	gleng_lx_sn	_glLightfv_ListExec
+ROTDIFF	gleng_lx_sn	_glLighti_ListExec
+ROTDIFF	gleng_lx_sn	_glLightiv_ListExec
+ROTDIFF	gleng_lx_sn	_glMapGrid1_ListExec
+ROTDIFF	gleng_lx_sn	_glMateriali_ListExec
+ROTDIFF	gleng_lx_sn	_glMaterialiv_ListExec
+ROTDIFF	gleng_lx_sn	_glScissor_ListExec

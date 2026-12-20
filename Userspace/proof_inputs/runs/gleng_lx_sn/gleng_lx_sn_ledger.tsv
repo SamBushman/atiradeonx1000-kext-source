@@ -1,0 +1,13 @@
+1900	_glCombinerParameteriNV_ListExec	-	-	-	-	-
+595	_glCopyColorSubTable_ListExec	-	-	-	-	-
+1525	_glCopyTexImage1D_ListExec	-	-	-	-	-
+1528	_glCopyTexImage2D_ListExec	-	-	-	-	-
+1478	_glCopyTexSubImage1D_ListExec	-	-	-	-	-
+613	_glDepthRange_ListExec	-	-	-	-	-
+799	_glLightfv_ListExec	-	-	-	-	-
+802	_glLighti_ListExec	-	-	-	-	-
+806	_glLightiv_ListExec	-	-	-	-	-
+875	_glMapGrid1_ListExec	-	-	-	-	-
+902	_glMateriali_ListExec	-	-	-	-	-
+906	_glMaterialiv_ListExec	-	-	-	-	-
+1152	_glScissor_ListExec	-	-	-	-	-
