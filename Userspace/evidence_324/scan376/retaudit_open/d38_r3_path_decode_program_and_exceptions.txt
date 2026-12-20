@@ -1,0 +1,48 @@
+== Program__assignExportSlotsByKind 0x10fb54 0x123a00
+  stock @10fb54: reach=77 unknown(tail/bctr)=False
+    blr 10fc84: ['OTHER:CALL']
+  head @123a00: reach=89 unknown(tail/bctr)=False
+== Program__assignOutputExportSlots 0x10fc88 0x123b80
+  stock @10fc88: reach=68 unknown(tail/bctr)=False
+    blr 10fd94: ['OTHER:CALL']
+  head @123b80: reach=78 unknown(tail/bctr)=False
+== Program__assignSharedExportSlots 0x10fd98 0x123ce0
+  stock @10fd98: reach=99 unknown(tail/bctr)=False
+    blr 10ff20: ['OTHER:CALL']
+  head @123ce0: reach=115 unknown(tail/bctr)=False
+== _glBindRenderbufferEXT_Exec 0x6613c 0x70ef0
+  stock @6613c: reach=52 unknown(tail/bctr)=False
+    blr 66208: ['ENTRY']
+  head @70ef0: reach=53 unknown(tail/bctr)=False
+    blr 70fc8: ['CTX+0x7574']
+== _glConvolutionFilter1D_Exec 0x69188 0x754f0
+  stock @69188: reach=94 unknown(tail/bctr)=False
+    blr 692fc: ['OTHER:CALL', 'OTHER:lwz r3, 0x44(r1)']
+  head @754f0: reach=105 unknown(tail/bctr)=False
+    blr 75698: ['CTX+0x7574']
+== _glConvolutionFilter2D_Exec 0x69300 0x756a0
+  stock @69300: reach=102 unknown(tail/bctr)=False
+    blr 69494: ['OTHER:CALL', 'OTHER:lwz r3, 0x44(r1)']
+  head @756a0: reach=112 unknown(tail/bctr)=False
+    blr 75868: ['CTX+0x7574']
+== assignExportSlotsByKind 0x10fb54 0x123a00
+  stock @10fb54 size 134: blr {'0x10fc84': ['OTHER:CALL']} ; out-of-range b: []
+  head @123a00 size 174: blr {} ; out-of-range b: []
+== assignOutputExportSlots 0x10fc88 0x123b80
+  stock @10fc88 size 110: blr {'0x10fd94': ['OTHER:CALL']} ; out-of-range b: []
+  head @123b80 size 150: blr {} ; out-of-range b: []
+== assignSharedExportSlots 0x10fd98 0x123ce0
+  stock @10fd98 size 18c: blr {'0x10ff20': ['OTHER:CALL']} ; out-of-range b: []
+  head @123ce0 size 1cc: blr {} ; out-of-range b: []
+head assignExportSlotsByKind 0x123a00 size 0x180 blr {'0x123b74': ['OTHER:CALL']} out-of-range b []
+head assignOutputExportSlots 0x123b80 size 0x160 blr {'0x123cd4': ['OTHER:CALL']} out-of-range b []
+head assignSharedExportSlots 0x123ce0 size 0x370 blr {'0x123eb0': ['OTHER:CALL']} out-of-range b []
+== _gleBindRenderbuffer
+  stock @cd4bc: blr {'0xcd5c4': ['OTHER:CALL']} ; out-of-range b []
+  head @e7410: blr {} ; out-of-range b []
+== _gleConvolutionFilter1D
+  stock @d3be8: blr {'0xd3c4c': ['OTHER:CALL', 'OTHER:lwz r3, 0x34(r30)']} ; out-of-range b [('0xd3cc4', '0xd2998')]
+  head @ee320: blr {'0xee38c': ['OTHER:CALL', 'OTHER:lwz r3, 0x32cc(r3)']} ; out-of-range b [('0xee404', '0xedf40')]
+== _gleConvolutionFilter2D
+  stock @d3cc8: blr {'0xd3d38': ['OTHER:CALL', 'OTHER:lwz r3, 0x34(r30)']} ; out-of-range b [('0xd3db4', '0xd2998')]
+  head @ee410: blr {'0xee508': ['OTHER:CALL', 'OTHER:lwz r3, 0x330c(r3)']} ; out-of-range b [('0xee4e0', '0xedf40')]
