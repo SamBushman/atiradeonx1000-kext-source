@@ -1,0 +1,231 @@
+DIFF Compiler__isOptionEnabled                e07dc (pn->i, 100 trials: 14 differ, 86 agree) trial 0 mode 0: stock st=0 r3=00000000 f1=0000000000000000 dg=da246441 | rebuilt st=0 r3=50001000 f1=0000000000000000 dg=77896098 | args 50001000 ffffffff 0 3 7fffffff | dargs 4006200000000000 3fe0000000000000 4026d00000000000 3fe0000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DT Compiler__applyRequestFlags              trial 0 mode 0: stock st=0 r3=00000000 dg=2c438073 | rebuilt st=0 r3=50001000 dg=2c438073 | args 50001000 3 8afcb0b5 0 a
+DT Compiler__applyRequestFlags              trial 1 mode 0: stock st=0 r3=00000000 dg=5dd572a3 | rebuilt st=0 r3=50001000 dg=5dd572a3 | args 50001000 3 769147d 7f 0
+DT Compiler__applyRequestFlags              trial 2 mode 0: stock st=0 r3=00000000 dg=4d7a5011 | rebuilt st=0 r3=50001000 dg=4d7a5011 | args 50001000 0 0 fffffffb fffffff2
+DT Compiler__applyRequestFlags              trial 3 mode 0: stock st=0 r3=00000000 dg=3adf42cd | rebuilt st=0 r3=50001000 dg=3adf42cd | args 50001000 4 c4c9bf13 0 e
+DT Compiler__applyRequestFlags              trial 4 mode 0: stock st=0 r3=00000000 dg=843c8303 | rebuilt st=0 r3=50001000 dg=843c8303 | args 50001000 3 960d686 8000000 0
+DT Compiler__applyRequestFlags              trial 5 mode 0: stock st=0 r3=00000000 dg=9359fb64 | rebuilt st=0 r3=50001000 dg=9359fb64 | args 50001000 0 80 80000 0
+DT Compiler__applyRequestFlags              trial 6 mode 0: stock st=0 r3=00000000 dg=9979efb7 | rebuilt st=0 r3=50001000 dg=9979efb7 | args 50001000 1 f 8 0
+DT Compiler__applyRequestFlags              trial 7 mode 0: stock st=0 r3=00000000 dg=6b926e24 | rebuilt st=0 r3=50001000 dg=6b926e24 | args 50001000 0 10 0 100000
+DT Compiler__applyRequestFlags              trial 8 mode 0: stock st=0 r3=00000000 dg=6ccf1d50 | rebuilt st=0 r3=50001000 dg=6ccf1d50 | args 50001000 31 40000000 8 5916e0b7
+DT Compiler__applyRequestFlags              trial 9 mode 0: stock st=0 r3=50001000 dg=86570b13 | rebuilt st=0 r3=50001000 dg=e1301ad4 | args 50001000 ffffffff f2b30b0 fffffff5 40000000
+DT Compiler__applyRequestFlags              trial 10 mode 0: stock st=0 r3=00000000 dg=c8c32fc0 | rebuilt st=0 r3=50001000 dg=c8c32fc0 | args 50001000 1 4 da1a71a6 5001e6d0
+DT Compiler__applyRequestFlags              trial 11 mode 0: stock st=0 r3=00000000 dg=4c4d0d3e | rebuilt st=0 r3=50001000 dg=4c4d0d3e | args 50001000 1 f8392d65 2 5002621c
+DT Compiler__applyRequestFlags              trial 12 mode 0: stock st=0 r3=00000000 dg=fe62ae14 | rebuilt st=0 r3=50001000 dg=fe62ae14 | args 50001000 2 84e28010 0 6e0f2918
+DT Compiler__applyRequestFlags              trial 13 mode 0: stock st=0 r3=00000000 dg=0e6465ff | rebuilt st=0 r3=50001000 dg=0e6465ff | args 50001000 2 5d2b0b84 b c
+DT Compiler__applyRequestFlags              trial 14 mode 0: stock st=0 r3=00000000 dg=206a1bfc | rebuilt st=0 r3=50001000 dg=206a1bfc | args 50001000 3 40 8490c9d3 66189eb9
+DT Compiler__applyRequestFlags              trial 15 mode 0: stock st=0 r3=50001000 dg=60a90c58 | rebuilt st=0 r3=50001000 dg=87f1e0a5 | args 50001000 ffffffff 7fffffff 0 86c
+DT Compiler__applyRequestFlags              trial 16 mode 0: stock st=0 r3=00000000 dg=61129b13 | rebuilt st=0 r3=50001000 dg=61129b13 | args 50001000 3 0 0 100000
+DT Compiler__applyRequestFlags              trial 17 mode 0: stock st=0 r3=00000000 dg=3daacb50 | rebuilt st=0 r3=50001000 dg=3daacb50 | args 50001000 1 3 bfdee30b ffffffff
+DT Compiler__applyRequestFlags              trial 18 mode 0: stock st=0 r3=00000000 dg=32f2c28c | rebuilt st=0 r3=50001000 dg=32f2c28c | args 50001000 31 0 fffffff3 8f27fe4d
+DT Compiler__applyRequestFlags              trial 19 mode 0: stock st=0 r3=00000000 dg=b03069bf | rebuilt st=0 r3=50001000 dg=b03069bf | args 50001000 0 0 7962b6c3 e
+DT Compiler__applyRequestFlags              trial 20 mode 0: stock st=0 r3=00000000 dg=3f4b513f | rebuilt st=0 r3=50001000 dg=3f4b513f | args 50001000 0 2000000 64f4d508 0
+DT Compiler__applyRequestFlags              trial 21 mode 0: stock st=0 r3=00000000 dg=fda204e3 | rebuilt st=0 r3=50001000 dg=fda204e3 | args 50001000 4 0 1 40000000
+DT Compiler__applyRequestFlags              trial 22 mode 0: stock st=0 r3=00000000 dg=8e6052cb | rebuilt st=0 r3=50001000 dg=8e6052cb | args 50001000 3 50024b98 5 0
+DT Compiler__applyRequestFlags              trial 23 mode 0: stock st=0 r3=00000000 dg=a9f79d95 | rebuilt st=0 r3=50001000 dg=a9f79d95 | args 50001000 4 50003e48 0 c8d8e961
+DT Compiler__applyRequestFlags              trial 24 mode 0: stock st=0 r3=00000000 dg=e90e6ce0 | rebuilt st=0 r3=50001000 dg=e90e6ce0 | args 50001000 2 d8eda3c2 c8356efb fffff
+DT Compiler__applyRequestFlags              trial 25 mode 0: stock st=0 r3=00000000 dg=58ebdec0 | rebuilt st=0 r3=50001000 dg=58ebdec0 | args 50001000 31 0 29f99688 2
+DT Compiler__applyRequestFlags              trial 26 mode 0: stock st=0 r3=00000000 dg=a466edcf | rebuilt st=0 r3=50001000 dg=a466edcf | args 50001000 0 a fffffffd 68d4c47c
+DT Compiler__applyRequestFlags              trial 27 mode 0: stock st=0 r3=00000000 dg=842c323c | rebuilt st=0 r3=50001000 dg=842c323c | args 50001000 3 3 5001313c 7
+DT Compiler__applyRequestFlags              trial 28 mode 0: stock st=0 r3=00000000 dg=7d6c9ecb | rebuilt st=0 r3=50001000 dg=7d6c9ecb | args 50001000 3 0 712804ad 7
+DT Compiler__applyRequestFlags              trial 29 mode 0: stock st=0 r3=00000000 dg=c8f9f29b | rebuilt st=0 r3=50001000 dg=c8f9f29b | args 50001000 2 0 0 fffffff4
+DT Compiler__applyRequestFlags              trial 30 mode 0: stock st=0 r3=00000000 dg=12e44522 | rebuilt st=0 r3=50001000 dg=12e44522 | args 50001000 1 0 c 0
+DT Compiler__applyRequestFlags              trial 31 mode 0: stock st=0 r3=00000000 dg=ead1ce33 | rebuilt st=0 r3=50001000 dg=ead1ce33 | args 50001000 1 5 ff 8000
+DT Compiler__applyRequestFlags              trial 32 mode 0: stock st=0 r3=00000000 dg=a1279230 | rebuilt st=0 r3=50001000 dg=a1279230 | args 50001000 4 e2732635 2000000 50012a58
+DT Compiler__applyRequestFlags              trial 33 mode 0: stock st=0 r3=00000000 dg=d6f6fcf9 | rebuilt st=0 r3=50001000 dg=d6f6fcf9 | args 50001000 3 0 2ae4d0e5 5000e868
+DT Compiler__applyRequestFlags              trial 34 mode 0: stock st=0 r3=00000000 dg=fee879c0 | rebuilt st=0 r3=50001000 dg=fee879c0 | args 50001000 31 b293ecec 5 273acbca
+DT Compiler__applyRequestFlags              trial 35 mode 0: stock st=0 r3=00000000 dg=be9ab62a | rebuilt st=0 r3=50001000 dg=be9ab62a | args 50001000 1 1 ef913238 fffffff4
+DT Compiler__applyRequestFlags              trial 36 mode 0: stock st=0 r3=50001000 dg=fd99ddb2 | rebuilt st=0 r3=50001000 dg=5c99c63b | args 50001000 ffffffff 6 0 0
+DT Compiler__applyRequestFlags              trial 37 mode 0: stock st=0 r3=50001000 dg=f1a4e842 | rebuilt st=0 r3=50001000 dg=841b97fe | args 50001000 ffffffff 0 e 7fff
+DT Compiler__applyRequestFlags              trial 38 mode 0: stock st=0 r3=00000000 dg=836c3cbb | rebuilt st=0 r3=50001000 dg=836c3cbb | args 50001000 4 0 ed2f13c8 fffffffd
+DT Compiler__applyRequestFlags              trial 39 mode 0: stock st=0 r3=00000000 dg=69b4577c | rebuilt st=0 r3=50001000 dg=69b4577c | args 50001000 1 aca7da0 8 5001f738
+DT Compiler__applyRequestFlags              trial 40 mode 0: stock st=0 r3=00000000 dg=c96aaae1 | rebuilt st=0 r3=50001000 dg=c96aaae1 | args 50001000 31 800 2000000 7
+DT Compiler__applyRequestFlags              trial 41 mode 0: stock st=0 r3=00000000 dg=698f4a19 | rebuilt st=0 r3=50001000 dg=698f4a19 | args 50001000 31 4000 0 d
+DT Compiler__applyRequestFlags              trial 42 mode 0: stock st=0 r3=00000000 dg=3ef889d5 | rebuilt st=0 r3=50001000 dg=3ef889d5 | args 50001000 31 a 0 7fffff
+DT Compiler__applyRequestFlags              trial 43 mode 0: stock st=0 r3=00000000 dg=fe2bcb7f | rebuilt st=0 r3=50001000 dg=fe2bcb7f | args 50001000 4 d06 50007b0c 0
+DT Compiler__applyRequestFlags              trial 44 mode 0: stock st=0 r3=00000000 dg=141c298c | rebuilt st=0 r3=50001000 dg=141c298c | args 50001000 4 2000000 4 80000000
+DT Compiler__applyRequestFlags              trial 45 mode 0: stock st=0 r3=50001000 dg=2e30a4ec | rebuilt st=0 r3=50001000 dg=5d2b7f3f | args 50001000 ffffffff 3f2dbb2e 400 2000000
+DT Compiler__applyRequestFlags              trial 46 mode 0: stock st=0 r3=00000000 dg=b4d96899 | rebuilt st=0 r3=50001000 dg=b4d96899 | args 50001000 4 558f95a6 3d7ceb76 ac6051e1
+DT Compiler__applyRequestFlags              trial 47 mode 0: stock st=0 r3=00000000 dg=73fd79bf | rebuilt st=0 r3=50001000 dg=73fd79bf | args 50001000 2 8e059b53 0 800000
+DT Compiler__applyRequestFlags              trial 48 mode 0: stock st=0 r3=00000000 dg=5c4b6423 | rebuilt st=0 r3=50001000 dg=5c4b6423 | args 50001000 3 3fffffff 0 0
+DT Compiler__applyRequestFlags              trial 49 mode 0: stock st=0 r3=00000000 dg=648a057b | rebuilt st=0 r3=50001000 dg=648a057b | args 50001000 0 1ff 0 b5a61873
+DT Compiler__applyRequestFlags              trial 50 mode 0: stock st=0 r3=50001000 dg=2c25fde1 | rebuilt st=0 r3=50001000 dg=c3392652 | args 50001000 ffffffff b c34876d5 7
+DT Compiler__applyRequestFlags              trial 51 mode 0: stock st=0 r3=00000000 dg=8dc5dbd0 | rebuilt st=0 r3=50001000 dg=8dc5dbd0 | args 50001000 2 5 0 4
+DT Compiler__applyRequestFlags              trial 52 mode 0: stock st=0 r3=00000000 dg=287ce884 | rebuilt st=0 r3=50001000 dg=287ce884 | args 50001000 3 0 fffffffa 0
+DT Compiler__applyRequestFlags              trial 53 mode 0: stock st=0 r3=00000000 dg=7a3a2667 | rebuilt st=0 r3=50001000 dg=7a3a2667 | args 50001000 31 fffffff7 c4cc7d91 0
+DT Compiler__applyRequestFlags              trial 54 mode 0: stock st=0 r3=00000000 dg=47f3ba51 | rebuilt st=0 r3=50001000 dg=47f3ba51 | args 50001000 1 80 f9395015 2000000
+DT Compiler__applyRequestFlags              trial 55 mode 0: stock st=0 r3=00000000 dg=de30bebc | rebuilt st=0 r3=50001000 dg=de30bebc | args 50001000 2 0 6 f7491c75
+DT Compiler__applyRequestFlags              trial 56 mode 0: stock st=0 r3=00000000 dg=6abf19fb | rebuilt st=0 r3=50001000 dg=6abf19fb | args 50001000 2 0 7 2
+DT Compiler__applyRequestFlags              trial 57 mode 0: stock st=0 r3=00000000 dg=b36bca47 | rebuilt st=0 r3=50001000 dg=b36bca47 | args 50001000 3 85d8fd59 0 7
+DT Compiler__applyRequestFlags              trial 58 mode 0: stock st=0 r3=50001000 dg=86cf1ae3 | rebuilt st=0 r3=50001000 dg=3d3dd74a | args 50001000 ffffffff 0 9 ce3162db
+DT Compiler__applyRequestFlags              trial 59 mode 0: stock st=0 r3=50001000 dg=4e271286 | rebuilt st=0 r3=50001000 dg=046b7238 | args 50001000 ffffffff 2c8764a0 b4d28496 0
+DT Compiler__applyRequestFlags              trial 60 mode 0: stock st=0 r3=00000000 dg=70745213 | rebuilt st=0 r3=50001000 dg=70745213 | args 50001000 2 2e840abd 3 0
+DT Compiler__applyRequestFlags              trial 61 mode 0: stock st=0 r3=50001000 dg=185cc059 | rebuilt st=0 r3=50001000 dg=9e427fe5 | args 50001000 ffffffff 0 0 b0060baa
+DT Compiler__applyRequestFlags              trial 62 mode 0: stock st=0 r3=50001000 dg=e1135da7 | rebuilt st=0 r3=50001000 dg=a3e4f0af | args 50001000 ffffffff 40000 fffffff7 0
+DT Compiler__applyRequestFlags              trial 63 mode 0: stock st=0 r3=00000000 dg=8a02885d | rebuilt st=0 r3=50001000 dg=8a02885d | args 50001000 4 dda33aa6 e30e7973 fffffffd
+DT Compiler__applyRequestFlags              trial 64 mode 0: stock st=0 r3=00000000 dg=7bbe86f9 | rebuilt st=0 r3=50001000 dg=7bbe86f9 | args 50001000 3 9575cdf fffffff6 5001fa08
+DT Compiler__applyRequestFlags              trial 65 mode 0: stock st=0 r3=00000000 dg=0c844474 | rebuilt st=0 r3=50001000 dg=0c844474 | args 50001000 2 0 80000000 a057a65f
+DT Compiler__applyRequestFlags              trial 66 mode 0: stock st=0 r3=00000000 dg=33b41a3c | rebuilt st=0 r3=50001000 dg=33b41a3c | args 50001000 31 75d9b453 10 919
+DT Compiler__applyRequestFlags              trial 67 mode 0: stock st=0 r3=00000000 dg=d891c864 | rebuilt st=0 r3=50001000 dg=d891c864 | args 50001000 31 e 6 800
+DT Compiler__applyRequestFlags              trial 68 mode 0: stock st=0 r3=50001000 dg=c4ac5f85 | rebuilt st=0 r3=50001000 dg=a6965e86 | args 50001000 ffffffff 8 fffffffe 0
+DT Compiler__applyRequestFlags              trial 69 mode 0: stock st=0 r3=00000000 dg=3e014c87 | rebuilt st=0 r3=50001000 dg=3e014c87 | args 50001000 0 50009c38 0 fffffff8
+DT Compiler__applyRequestFlags              trial 70 mode 0: stock st=0 r3=50001000 dg=e5cd3905 | rebuilt st=0 r3=50001000 dg=437333c8 | args 50001000 ffffffff f 0 d
+DT Compiler__applyRequestFlags              trial 71 mode 0: stock st=0 r3=00000000 dg=77150cc2 | rebuilt st=0 r3=50001000 dg=77150cc2 | args 50001000 1 61081f5 7 b
+DT Compiler__applyRequestFlags              trial 72 mode 0: stock st=0 r3=00000000 dg=64d7df26 | rebuilt st=0 r3=50001000 dg=64d7df26 | args 50001000 1 50008ba0 fffffff5 d
+DT Compiler__applyRequestFlags              trial 73 mode 0: stock st=0 r3=00000000 dg=a7ce33d7 | rebuilt st=0 r3=50001000 dg=a7ce33d7 | args 50001000 4 80 2 af1e7f59
+DT Compiler__applyRequestFlags              trial 74 mode 0: stock st=0 r3=00000000 dg=f2451b27 | rebuilt st=0 r3=50001000 dg=f2451b27 | args 50001000 1 7582a393 100000 0
+DT Compiler__applyRequestFlags              trial 75 mode 0: stock st=0 r3=50001000 dg=b245a35c | rebuilt st=0 r3=50001000 dg=26acf048 | args 50001000 ffffffff 0 fffffffc 50017908
+DT Compiler__applyRequestFlags              trial 76 mode 0: stock st=0 r3=00000000 dg=928476af | rebuilt st=0 r3=50001000 dg=928476af | args 50001000 2 6d 0 fffffff2
+DT Compiler__applyRequestFlags              trial 77 mode 0: stock st=0 r3=00000000 dg=e88e47b0 | rebuilt st=0 r3=50001000 dg=e88e47b0 | args 50001000 1 8f7625d 6 fffffff8
+DT Compiler__applyRequestFlags              trial 78 mode 0: stock st=0 r3=00000000 dg=5d911de5 | rebuilt st=0 r3=50001000 dg=5d911de5 | args 50001000 0 0 0 0
+DT Compiler__applyRequestFlags              trial 79 mode 0: stock st=0 r3=00000000 dg=967aaa97 | rebuilt st=0 r3=50001000 dg=967aaa97 | args 50001000 1 8000 fffffff6 a
+DT Compiler__applyRequestFlags              trial 80 mode 0: stock st=0 r3=00000000 dg=dc698515 | rebuilt st=0 r3=50001000 dg=dc698515 | args 50001000 4 92d43c5e 0 10
+DT Compiler__applyRequestFlags              trial 81 mode 0: stock st=0 r3=00000000 dg=99066a57 | rebuilt st=0 r3=50001000 dg=99066a57 | args 50001000 3 40 20 659598d2
+DT Compiler__applyRequestFlags              trial 82 mode 0: stock st=0 r3=00000000 dg=26a8d776 | rebuilt st=0 r3=50001000 dg=26a8d776 | args 50001000 3 0 1a7 ffffffff
+DT Compiler__applyRequestFlags              trial 83 mode 0: stock st=0 r3=00000000 dg=9dee8bb5 | rebuilt st=0 r3=50001000 dg=9dee8bb5 | args 50001000 4 fffffffd 81c7c312 87cd66a
+DT Compiler__applyRequestFlags              trial 84 mode 0: stock st=0 r3=00000000 dg=1e1715e0 | rebuilt st=0 r3=50001000 dg=1e1715e0 | args 50001000 4 40 0 3cd
+DT Compiler__applyRequestFlags              trial 85 mode 0: stock st=0 r3=00000000 dg=40139c62 | rebuilt st=0 r3=50001000 dg=40139c62 | args 50001000 4 80000000 6551bbed 50003e08
+DT Compiler__applyRequestFlags              trial 86 mode 0: stock st=0 r3=50001000 dg=ace1bd4f | rebuilt st=0 r3=50001000 dg=b0f0e185 | args 50001000 ffffffff 2 50010350 23bdb742
+DT Compiler__applyRequestFlags              trial 87 mode 0: stock st=0 r3=00000000 dg=a326dd40 | rebuilt st=0 r3=50001000 dg=a326dd40 | args 50001000 1 fffffff2 8f952c29 0
+DT Compiler__applyRequestFlags              trial 88 mode 0: stock st=0 r3=00000000 dg=e704fac6 | rebuilt st=0 r3=50001000 dg=e704fac6 | args 50001000 1 fffff 5 0
+DT Compiler__applyRequestFlags              trial 89 mode 0: stock st=0 r3=00000000 dg=6fd56f2b | rebuilt st=0 r3=50001000 dg=6fd56f2b | args 50001000 1 e aef1e0ed 5001a4b4
+DT Compiler__applyRequestFlags              trial 90 mode 0: stock st=0 r3=00000000 dg=534fca9f | rebuilt st=0 r3=50001000 dg=534fca9f | args 50001000 1 0 e 500122c4
+DT Compiler__applyRequestFlags              trial 91 mode 0: stock st=0 r3=00000000 dg=d37e196b | rebuilt st=0 r3=50001000 dg=d37e196b | args 50001000 3 61d fffffff0 6
+DT Compiler__applyRequestFlags              trial 92 mode 0: stock st=0 r3=00000000 dg=c22343f1 | rebuilt st=0 r3=50001000 dg=c22343f1 | args 50001000 31 b cdbfe71 fffffff6
+DT Compiler__applyRequestFlags              trial 93 mode 0: stock st=0 r3=00000000 dg=5a34c6c0 | rebuilt st=0 r3=50001000 dg=5a34c6c0 | args 50001000 2 0 c f
+DT Compiler__applyRequestFlags              trial 94 mode 0: stock st=0 r3=00000000 dg=240b1166 | rebuilt st=0 r3=50001000 dg=240b1166 | args 50001000 31 500031b0 f cae
+DT Compiler__applyRequestFlags              trial 95 mode 0: stock st=0 r3=00000000 dg=5c0a6af4 | rebuilt st=0 r3=50001000 dg=5c0a6af4 | args 50001000 2 50009624 5001d280 c
+DT Compiler__applyRequestFlags              trial 96 mode 0: stock st=0 r3=00000000 dg=bd84fcec | rebuilt st=0 r3=50001000 dg=bd84fcec | args 50001000 2 fffffff7 d0d 3fff
+DT Compiler__applyRequestFlags              trial 97 mode 0: stock st=0 r3=00000000 dg=3447a8cd | rebuilt st=0 r3=50001000 dg=3447a8cd | args 50001000 3 0 20000 5000b9b0
+DT Compiler__applyRequestFlags              trial 98 mode 0: stock st=0 r3=50001000 dg=f52cc748 | rebuilt st=0 r3=50001000 dg=c268b8a4 | args 50001000 ffffffff d 6b5 fffffff2
+DT Compiler__applyRequestFlags              trial 99 mode 0: stock st=0 r3=00000000 dg=5191d8a3 | rebuilt st=0 r3=50001000 dg=5191d8a3 | args 50001000 3 5 fffffff0 0
+DIFF Compiler__applyRequestFlags              e0cd0 (in->i, 100 trials: 100 differ, 0 agree) trial 0 mode 0: stock st=0 r3=00000000 f1=0000000000000000 dg=2c438073 | rebuilt st=0 r3=50001000 f1=0000000000000000 dg=2c438073 | args 50001000 3 8afcb0b5 0 a | dargs c0c0e31249249249 c027780000000000 3f3c1d6cf850df15 0000000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DIFF Compiler__clearOutputChunks              e0e28 (p->v, 100 trials: 88 differ, 12 agree) trial 0 mode 0: stock st=0 r3=50001000 f1=0000000000000000 dg=726dde83 | rebuilt st=10 r3=00000000 f1=0000000000000000 dg=726dde83 | args 50001000 3 fffffffb 0 50002a88 | dargs c02dc00000000000 c0c269a492492492 3ff0000000000000 0000000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DIFF Compiler__setOption                      e0ee8 (nin->v, 100 trials: 100 differ, 0 agree) trial 0 mode 0: stock st=10 r3=00000000 f1=0000000000000000 dg=9c30d82d | rebuilt st=0 r3=1a6e0002 f1=0000000000000000 dg=9c30d82d | args 50001000 3 2 0 0 | dargs 0000000000000000 c073100000000000 bf90000000000000 3fef800000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DT Compiler__timerOutputFileName            trial 0 mode 0: stock st=0 r3=1a6e0002 dg=d3bb52ae | rebuilt st=0 r3=00000000 dg=d3bb52ae | args 50001000 0 d 50026918 fffffffd
+DT Compiler__timerOutputFileName            trial 1 mode 0: stock st=0 r3=1a6e0002 dg=f34e0bfa | rebuilt st=0 r3=00000000 dg=f34e0bfa | args 50001000 20 0 0 0
+DT Compiler__timerOutputFileName            trial 2 mode 0: stock st=0 r3=1a6e0002 dg=337b2dfb | rebuilt st=0 r3=00000000 dg=337b2dfb | args 50001000 fffffff9 0 c1b59387 fffffff1
+DT Compiler__timerOutputFileName            trial 3 mode 0: stock st=0 r3=1a6e0002 dg=7e535774 | rebuilt st=0 r3=00000000 dg=7e535774 | args 50001000 fffffff3 8 fffffff8 0
+DT Compiler__timerOutputFileName            trial 4 mode 0: stock st=0 r3=1a6e0002 dg=096cd6e1 | rebuilt st=0 r3=00000000 dg=096cd6e1 | args 50001000 c51a06db fffffff8 af6 fffffffb
+DT Compiler__timerOutputFileName            trial 5 mode 0: stock st=0 r3=1a6e0002 dg=9ff53126 | rebuilt st=0 r3=00000000 dg=9ff53126 | args 50001000 8000 fffffff2 a9941f09 8
+DT Compiler__timerOutputFileName            trial 6 mode 0: stock st=0 r3=1a6e0002 dg=e58bfbae | rebuilt st=0 r3=00000000 dg=e58bfbae | args 50001000 fff 0 d 0
+DT Compiler__timerOutputFileName            trial 7 mode 0: stock st=0 r3=1a6e0002 dg=f4fd2b26 | rebuilt st=0 r3=00000000 dg=f4fd2b26 | args 50001000 fffffff2 4000000 0 0
+DT Compiler__timerOutputFileName            trial 8 mode 0: stock st=0 r3=1a6e0002 dg=1fecc783 | rebuilt st=0 r3=00000000 dg=1fecc783 | args 50001000 e034b449 3647eb81 fffffff2 10
+DT Compiler__timerOutputFileName            trial 9 mode 0: stock st=0 r3=1a6e0002 dg=292f5bf3 | rebuilt st=0 r3=00000000 dg=292f5bf3 | args 50001000 d9d 10 50023398 50008ebc
+DT Compiler__timerOutputFileName            trial 10 mode 0: stock st=0 r3=1a6e0002 dg=20fb4aa9 | rebuilt st=0 r3=00000000 dg=20fb4aa9 | args 50001000 f2285531 1f 25 8
+DT Compiler__timerOutputFileName            trial 11 mode 0: stock st=0 r3=1a6e0002 dg=8a4dbd18 | rebuilt st=0 r3=00000000 dg=8a4dbd18 | args 50001000 2 9 0 80
+DT Compiler__timerOutputFileName            trial 12 mode 0: stock st=0 r3=1a6e0002 dg=7940e76c | rebuilt st=0 r3=00000000 dg=7940e76c | args 50001000 53b752a4 9 fffffff7 8
+DT Compiler__timerOutputFileName            trial 13 mode 0: stock st=0 r3=1a6e0002 dg=7ccaa19b | rebuilt st=0 r3=00000000 dg=7ccaa19b | args 50001000 d 8000 80 212afa5e
+DT Compiler__timerOutputFileName            trial 14 mode 0: stock st=0 r3=1a6e0002 dg=ed2fd860 | rebuilt st=0 r3=00000000 dg=ed2fd860 | args 50001000 1fff 0 fffffff0 0
+DT Compiler__timerOutputFileName            trial 15 mode 0: stock st=0 r3=1a6e0002 dg=d9b308ad | rebuilt st=0 r3=00000000 dg=d9b308ad | args 50001000 50022e30 0 f9 c373775d
+DT Compiler__timerOutputFileName            trial 16 mode 0: stock st=0 r3=1a6e0002 dg=85e569ba | rebuilt st=0 r3=00000000 dg=85e569ba | args 50001000 fffffffc 0 0 0
+DT Compiler__timerOutputFileName            trial 17 mode 0: stock st=0 r3=1a6e0002 dg=a51b3490 | rebuilt st=0 r3=00000000 dg=a51b3490 | args 50001000 ed837634 6dda5e44 0 400
+DT Compiler__timerOutputFileName            trial 18 mode 0: stock st=0 r3=1a6e0002 dg=dcf0f51e | rebuilt st=0 r3=00000000 dg=dcf0f51e | args 50001000 0 b 0 2000000
+DT Compiler__timerOutputFileName            trial 19 mode 0: stock st=0 r3=1a6e0002 dg=4720a729 | rebuilt st=0 r3=00000000 dg=4720a729 | args 50001000 5001047c 0 0 0
+DT Compiler__timerOutputFileName            trial 20 mode 0: stock st=0 r3=1a6e0002 dg=1d132ef9 | rebuilt st=0 r3=00000000 dg=1d132ef9 | args 50001000 4d5abff4 3 0 53f71b3
+DT Compiler__timerOutputFileName            trial 21 mode 0: stock st=0 r3=1a6e0002 dg=becc0bd5 | rebuilt st=0 r3=00000000 dg=becc0bd5 | args 50001000 0 4 1b8c5cc1 6f72ee6d
+DT Compiler__timerOutputFileName            trial 22 mode 0: stock st=0 r3=1a6e0002 dg=baf6f647 | rebuilt st=0 r3=00000000 dg=baf6f647 | args 50001000 754 0 5000bb98 200
+DT Compiler__timerOutputFileName            trial 23 mode 0: stock st=0 r3=1a6e0002 dg=db00d2f8 | rebuilt st=0 r3=00000000 dg=db00d2f8 | args 50001000 3 0 0 50023bbc
+DT Compiler__timerOutputFileName            trial 24 mode 0: stock st=0 r3=1a6e0002 dg=7c97b8eb | rebuilt st=0 r3=00000000 dg=7c97b8eb | args 50001000 9 48c2269c fffffff4 0
+DT Compiler__timerOutputFileName            trial 25 mode 0: stock st=0 r3=1a6e0002 dg=8ebb235a | rebuilt st=0 r3=00000000 dg=8ebb235a | args 50001000 5001e308 100000 0 4000
+DT Compiler__timerOutputFileName            trial 26 mode 0: stock st=0 r3=1a6e0002 dg=5a8a44df | rebuilt st=0 r3=00000000 dg=5a8a44df | args 50001000 c 0 ffffffff 0
+DT Compiler__timerOutputFileName            trial 27 mode 0: stock st=0 r3=1a6e0002 dg=24c85092 | rebuilt st=0 r3=00000000 dg=24c85092 | args 50001000 1ffffff 4 0 2cc00509
+DT Compiler__timerOutputFileName            trial 28 mode 0: stock st=0 r3=1a6e0002 dg=42e66f7b | rebuilt st=0 r3=00000000 dg=42e66f7b | args 50001000 0 fffffffc fffffff7 fffffff3
+DT Compiler__timerOutputFileName            trial 29 mode 0: stock st=0 r3=1a6e0002 dg=5e7cbb39 | rebuilt st=0 r3=00000000 dg=5e7cbb39 | args 50001000 50012180 0 a6264353 c8dd777a
+DT Compiler__timerOutputFileName            trial 30 mode 0: stock st=0 r3=1a6e0002 dg=3b0f64c8 | rebuilt st=0 r3=00000000 dg=3b0f64c8 | args 50001000 bf4ed15b 1 fffffff3 ff
+DT Compiler__timerOutputFileName            trial 31 mode 0: stock st=0 r3=1a6e0002 dg=59d16c57 | rebuilt st=0 r3=00000000 dg=59d16c57 | args 50001000 ad3036c 0 800000 0
+DT Compiler__timerOutputFileName            trial 32 mode 0: stock st=0 r3=1a6e0002 dg=22e2f3c1 | rebuilt st=0 r3=00000000 dg=22e2f3c1 | args 50001000 0 0 0 fffffffa
+DT Compiler__timerOutputFileName            trial 33 mode 0: stock st=0 r3=1a6e0002 dg=f10ffb5c | rebuilt st=0 r3=00000000 dg=f10ffb5c | args 50001000 1c1c87ab 1 0 fffffff6
+DT Compiler__timerOutputFileName            trial 34 mode 0: stock st=0 r3=1a6e0002 dg=2091cf14 | rebuilt st=0 r3=00000000 dg=2091cf14 | args 50001000 0 0 2 ac41b92f
+DT Compiler__timerOutputFileName            trial 35 mode 0: stock st=0 r3=1a6e0002 dg=4145641b | rebuilt st=0 r3=00000000 dg=4145641b | args 50001000 0 0 a03 b
+DT Compiler__timerOutputFileName            trial 36 mode 0: stock st=0 r3=1a6e0002 dg=66676f27 | rebuilt st=0 r3=00000000 dg=66676f27 | args 50001000 6ec15499 ffffffff 96693822 0
+DT Compiler__timerOutputFileName            trial 37 mode 0: stock st=0 r3=1a6e0002 dg=c8b9851e | rebuilt st=0 r3=00000000 dg=c8b9851e | args 50001000 50017734 b6f 6e9356ed 2000000
+DT Compiler__timerOutputFileName            trial 38 mode 0: stock st=0 r3=1a6e0002 dg=29002c06 | rebuilt st=0 r3=00000000 dg=29002c06 | args 50001000 827 f 0 0
+DT Compiler__timerOutputFileName            trial 39 mode 0: stock st=0 r3=1a6e0002 dg=ad208234 | rebuilt st=0 r3=00000000 dg=ad208234 | args 50001000 50014100 fffffff4 2 fffffff0
+DT Compiler__timerOutputFileName            trial 40 mode 0: stock st=0 r3=1a6e0002 dg=38f9d6e5 | rebuilt st=0 r3=00000000 dg=38f9d6e5 | args 50001000 0 0 50002318 5000dc74
+DT Compiler__timerOutputFileName            trial 41 mode 0: stock st=0 r3=1a6e0002 dg=ed024632 | rebuilt st=0 r3=00000000 dg=ed024632 | args 50001000 a5050657 0 20000 fffffff5
+DT Compiler__timerOutputFileName            trial 42 mode 0: stock st=0 r3=1a6e0002 dg=2fd47187 | rebuilt st=0 r3=00000000 dg=2fd47187 | args 50001000 0 4 9 fffffff2
+DT Compiler__timerOutputFileName            trial 43 mode 0: stock st=0 r3=1a6e0002 dg=56b6d3fb | rebuilt st=0 r3=00000000 dg=56b6d3fb | args 50001000 100 500104d0 c 40000
+DT Compiler__timerOutputFileName            trial 44 mode 0: stock st=0 r3=1a6e0002 dg=fe28f777 | rebuilt st=0 r3=00000000 dg=fe28f777 | args 50001000 f 0 0 f
+DT Compiler__timerOutputFileName            trial 45 mode 0: stock st=0 r3=1a6e0002 dg=25474a75 | rebuilt st=0 r3=00000000 dg=25474a75 | args 50001000 0 0 0 0
+DT Compiler__timerOutputFileName            trial 46 mode 0: stock st=0 r3=1a6e0002 dg=2c9060a2 | rebuilt st=0 r3=00000000 dg=2c9060a2 | args 50001000 626a8e79 6af 500219f4 0
+DT Compiler__timerOutputFileName            trial 47 mode 0: stock st=0 r3=1a6e0002 dg=8c34c963 | rebuilt st=0 r3=00000000 dg=8c34c963 | args 50001000 4000000 50015838 0 8
+DT Compiler__timerOutputFileName            trial 48 mode 0: stock st=0 r3=1a6e0002 dg=80565c88 | rebuilt st=0 r3=00000000 dg=80565c88 | args 50001000 10 8 7 f
+DT Compiler__timerOutputFileName            trial 49 mode 0: stock st=0 r3=1a6e0002 dg=314fc94d | rebuilt st=0 r3=00000000 dg=314fc94d | args 50001000 d585d2b 1ff fffffff6 80
+DT Compiler__timerOutputFileName            trial 50 mode 0: stock st=0 r3=1a6e0002 dg=27ac457a | rebuilt st=0 r3=00000000 dg=27ac457a | args 50001000 0 a91bf3aa 0 c13a4499
+DT Compiler__timerOutputFileName            trial 51 mode 0: stock st=0 r3=1a6e0002 dg=f4f63294 | rebuilt st=0 r3=00000000 dg=f4f63294 | args 50001000 d db7a6756 ffffffff 3
+DT Compiler__timerOutputFileName            trial 52 mode 0: stock st=0 r3=1a6e0002 dg=95c45229 | rebuilt st=0 r3=00000001 dg=e3acd1a6 | args 50001000 4 1d47c30 2 1
+DT Compiler__timerOutputFileName            trial 53 mode 0: stock st=0 r3=1a6e0002 dg=1b5293cd | rebuilt st=0 r3=00000000 dg=1b5293cd | args 50001000 0 5000acf8 0 f
+DT Compiler__timerOutputFileName            trial 54 mode 0: stock st=0 r3=1a6e0002 dg=896ec91b | rebuilt st=0 r3=00000000 dg=896ec91b | args 50001000 7 7 a fffffff6
+DT Compiler__timerOutputFileName            trial 55 mode 0: stock st=0 r3=1a6e0002 dg=1a1c8f57 | rebuilt st=0 r3=00000000 dg=1a1c8f57 | args 50001000 0 0 8d91251f 70aba382
+DT Compiler__timerOutputFileName            trial 56 mode 0: stock st=0 r3=1a6e0002 dg=1e3032aa | rebuilt st=0 r3=00000000 dg=1e3032aa | args 50001000 a25f47e2 73bb062a a5a ffffffff
+DT Compiler__timerOutputFileName            trial 57 mode 0: stock st=0 r3=1a6e0002 dg=d3310da7 | rebuilt st=0 r3=00000000 dg=d3310da7 | args 50001000 10 b fffffffa 5002590c
+DT Compiler__timerOutputFileName            trial 58 mode 0: stock st=0 r3=1a6e0002 dg=0e30acd3 | rebuilt st=0 r3=00000000 dg=0e30acd3 | args 50001000 ce1a5b7c 80 964b364c fffffffb
+DT Compiler__timerOutputFileName            trial 59 mode 0: stock st=0 r3=1a6e0002 dg=ab025c89 | rebuilt st=0 r3=00000000 dg=ab025c89 | args 50001000 20000000 6ed4276f d 0
+DT Compiler__timerOutputFileName            trial 60 mode 0: stock st=0 r3=1a6e0002 dg=6f505b4e | rebuilt st=0 r3=00000000 dg=6f505b4e | args 50001000 711 fffffff2 0 4000
+DT Compiler__timerOutputFileName            trial 61 mode 0: stock st=0 r3=1a6e0002 dg=2bbd6432 | rebuilt st=0 r3=00000000 dg=2bbd6432 | args 50001000 fffffff1 77e6009c 1455e107 8a74310c
+DT Compiler__timerOutputFileName            trial 62 mode 0: stock st=0 r3=1a6e0002 dg=d5289289 | rebuilt st=0 r3=00000000 dg=d5289289 | args 50001000 81115d70 4d290365 5 50017c24
+DT Compiler__timerOutputFileName            trial 63 mode 0: stock st=0 r3=1a6e0002 dg=b6c5a80b | rebuilt st=0 r3=00000000 dg=b6c5a80b | args 50001000 0 40000 598 0
+DT Compiler__timerOutputFileName            trial 64 mode 0: stock st=0 r3=1a6e0002 dg=0c164e83 | rebuilt st=0 r3=00000000 dg=0c164e83 | args 50001000 fffffff9 0 8fb1919d 0
+DT Compiler__timerOutputFileName            trial 65 mode 0: stock st=0 r3=1a6e0002 dg=4c8b63e3 | rebuilt st=0 r3=00000000 dg=4c8b63e3 | args 50001000 100 c a 0
+DT Compiler__timerOutputFileName            trial 66 mode 0: stock st=0 r3=1a6e0002 dg=0c6be803 | rebuilt st=0 r3=00000000 dg=0c6be803 | args 50001000 0 400 f3d fffffff1
+DT Compiler__timerOutputFileName            trial 67 mode 0: stock st=0 r3=1a6e0002 dg=31db9ca4 | rebuilt st=0 r3=00000000 dg=31db9ca4 | args 50001000 2ea512c3 0 ae6e8ed2 5001964c
+DT Compiler__timerOutputFileName            trial 68 mode 0: stock st=0 r3=1a6e0002 dg=b432d981 | rebuilt st=0 r3=00000000 dg=b432d981 | args 50001000 bae 7 fffffff3 fffffff6
+DT Compiler__timerOutputFileName            trial 69 mode 0: stock st=0 r3=1a6e0002 dg=c22e15ec | rebuilt st=0 r3=00000000 dg=c22e15ec | args 50001000 c fffffffd 604dfa85 e
+DT Compiler__timerOutputFileName            trial 70 mode 0: stock st=0 r3=1a6e0002 dg=7cc3dc8b | rebuilt st=0 r3=00000000 dg=7cc3dc8b | args 50001000 0 0 1ffff c
+DT Compiler__timerOutputFileName            trial 71 mode 0: stock st=0 r3=1a6e0002 dg=03f357f0 | rebuilt st=0 r3=00000000 dg=03f357f0 | args 50001000 0 70b2b6b9 6 7e1d97dc
+DT Compiler__timerOutputFileName            trial 72 mode 0: stock st=0 r3=1a6e0002 dg=14be9507 | rebuilt st=0 r3=00000000 dg=14be9507 | args 50001000 d 355e49a5 f 9fb3e478
+DT Compiler__timerOutputFileName            trial 73 mode 0: stock st=0 r3=1a6e0002 dg=f0d7ef28 | rebuilt st=0 r3=00000000 dg=f0d7ef28 | args 50001000 50008c80 0 a5e146b1 50004178
+DT Compiler__timerOutputFileName            trial 74 mode 0: stock st=0 r3=1a6e0002 dg=7eb033fe | rebuilt st=0 r3=00000000 dg=7eb033fe | args 50001000 3ff 1 3edaa776 b
+DT Compiler__timerOutputFileName            trial 75 mode 0: stock st=0 r3=1a6e0002 dg=8048dfd0 | rebuilt st=0 r3=00000000 dg=8048dfd0 | args 50001000 e fffffff1 0 fffffffb
+DT Compiler__timerOutputFileName            trial 76 mode 0: stock st=0 r3=1a6e0002 dg=2c553e36 | rebuilt st=0 r3=00000000 dg=2c553e36 | args 50001000 d 50006504 b4ccdf3d 9
+DT Compiler__timerOutputFileName            trial 77 mode 0: stock st=0 r3=1a6e0002 dg=8b70c2f1 | rebuilt st=0 r3=00000000 dg=8b70c2f1 | args 50001000 fffffff5 0 10 7
+DT Compiler__timerOutputFileName            trial 78 mode 0: stock st=0 r3=1a6e0002 dg=f84fd78f | rebuilt st=0 r3=00000000 dg=f84fd78f | args 50001000 0 ca234861 d 9ab
+DT Compiler__timerOutputFileName            trial 79 mode 0: stock st=0 r3=1a6e0002 dg=bcfbbabf | rebuilt st=0 r3=00000000 dg=bcfbbabf | args 50001000 fffffffa 3fffffff fffffffc 0
+DT Compiler__timerOutputFileName            trial 80 mode 0: stock st=0 r3=1a6e0002 dg=ae103e92 | rebuilt st=0 r3=00000000 dg=ae103e92 | args 50001000 a34c331b 3ffff 80000000 341
+DT Compiler__timerOutputFileName            trial 81 mode 0: stock st=0 r3=1a6e0002 dg=5574515f | rebuilt st=0 r3=00000000 dg=5574515f | args 50001000 3 458b5168 0 fffffff0
+DT Compiler__timerOutputFileName            trial 82 mode 0: stock st=0 r3=1a6e0002 dg=bf93fe97 | rebuilt st=0 r3=00000000 dg=bf93fe97 | args 50001000 0 0 0 b
+DT Compiler__timerOutputFileName            trial 83 mode 0: stock st=0 r3=1a6e0002 dg=c71a2ceb | rebuilt st=0 r3=00000000 dg=c71a2ceb | args 50001000 0 7fff 5d5 20
+DT Compiler__timerOutputFileName            trial 84 mode 0: stock st=0 r3=1a6e0002 dg=c648bf81 | rebuilt st=0 r3=00000000 dg=c648bf81 | args 50001000 0 1 fffffff9 fffffff5
+DT Compiler__timerOutputFileName            trial 85 mode 0: stock st=0 r3=1a6e0002 dg=0b4afd55 | rebuilt st=0 r3=00000000 dg=0b4afd55 | args 50001000 b fffffff6 f35 fffffff5
+DT Compiler__timerOutputFileName            trial 86 mode 0: stock st=0 r3=1a6e0002 dg=449ecf6d | rebuilt st=0 r3=00000000 dg=449ecf6d | args 50001000 1 3 5000c010 a
+DT Compiler__timerOutputFileName            trial 87 mode 0: stock st=0 r3=1a6e0002 dg=b2d8835f | rebuilt st=0 r3=00000000 dg=b2d8835f | args 50001000 0 0 800000 6
+DT Compiler__timerOutputFileName            trial 88 mode 0: stock st=0 r3=1a6e0002 dg=9bb9bcee | rebuilt st=0 r3=00000000 dg=9bb9bcee | args 50001000 0 400 0 0
+DT Compiler__timerOutputFileName            trial 89 mode 0: stock st=0 r3=1a6e0002 dg=6d36b5a7 | rebuilt st=0 r3=00000000 dg=6d36b5a7 | args 50001000 e1146feb 0 0 2000
+DT Compiler__timerOutputFileName            trial 90 mode 0: stock st=0 r3=1a6e0002 dg=1a816133 | rebuilt st=0 r3=00000000 dg=1a816133 | args 50001000 0 40000000 fffffff 7
+DT Compiler__timerOutputFileName            trial 91 mode 0: stock st=0 r3=1a6e0002 dg=f545fc8d | rebuilt st=0 r3=00000000 dg=f545fc8d | args 50001000 7 b 50004248 d
+DT Compiler__timerOutputFileName            trial 92 mode 0: stock st=0 r3=1a6e0002 dg=4ce2952d | rebuilt st=0 r3=00000000 dg=4ce2952d | args 50001000 0 af5 2 b
+DT Compiler__timerOutputFileName            trial 93 mode 0: stock st=0 r3=1a6e0002 dg=a7d9a343 | rebuilt st=0 r3=00000000 dg=a7d9a343 | args 50001000 200 b1268204 5000c948 0
+DT Compiler__timerOutputFileName            trial 94 mode 0: stock st=0 r3=1a6e0002 dg=839c9136 | rebuilt st=0 r3=00000000 dg=839c9136 | args 50001000 fffffff1 8 0 382e0f3b
+DT Compiler__timerOutputFileName            trial 95 mode 0: stock st=0 r3=1a6e0002 dg=81429d53 | rebuilt st=0 r3=00000000 dg=81429d53 | args 50001000 8b11bbf2 fffffff6 f 0
+DT Compiler__timerOutputFileName            trial 96 mode 0: stock st=0 r3=1a6e0002 dg=17404a3c | rebuilt st=0 r3=00000000 dg=17404a3c | args 50001000 0 0 0 fffffffa
+DT Compiler__timerOutputFileName            trial 97 mode 0: stock st=0 r3=1a6e0002 dg=bbe03392 | rebuilt st=0 r3=00000000 dg=bbe03392 | args 50001000 0 1 3 b7c
+DT Compiler__timerOutputFileName            trial 98 mode 0: stock st=0 r3=1a6e0002 dg=d1e51762 | rebuilt st=0 r3=00000000 dg=d1e51762 | args 50001000 800 50014998 4b0a4dc0 ffffff
+DT Compiler__timerOutputFileName            trial 99 mode 0: stock st=0 r3=1a6e0002 dg=b780a8b9 | rebuilt st=0 r3=00000000 dg=b780a8b9 | args 50001000 fffffff1 e 7ff 4
+DIFF Compiler__timerOutputFileName            e1464 (-->i, 100 trials: 100 differ, 0 agree) trial 0 mode 0: stock st=0 r3=1a6e0002 f1=0000000000000000 dg=d3bb52ae | rebuilt st=0 r3=00000000 f1=0000000000000000 dg=d3bb52ae | args 50001000 0 d 50026918 fffffffd | dargs 40b8736db6db6db7 c02e880000000000 401b000000000000 3ff0000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DIFF Compiler__tryRetryAfterFailure           e161c (pn->i, 100 trials: 100 differ, 0 agree) trial 0 mode 0: stock st=0 r3=00000000 f1=0000000000000000 dg=d5fa6e36 | rebuilt st=10 r3=00000000 f1=0000000000000000 dg=d5fa6e36 | args 50001000 ffffffff ffffffff 6 6 | dargs 0000000000000000 0000000000000000 0000000000000000 0000000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+UNINF Compiler__setBitInSelectedBlockB8        e1704 (in->i) every one of 100 trials ended in a signal in both images
+UNINF Compiler__setBitInSelectedBlockD8        e175c (in->i) every one of 100 trials ended in a signal in both images
+DIFF Compiler__setBitInSelectedBlock98        e17b4 (in->i, 100 trials: 100 differ, 0 agree) trial 0 mode 0: stock st=11 r3=00000000 f1=0000000000000000 dg=af4b8436 | rebuilt st=0 r3=50001000 f1=0000000000000000 dg=af4b8436 | args 50001000 5000a080 50016d28 500192b8 0 | dargs 3fe0000000000000 4023680000000000 bff0000000000000 3ff0000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DIFF Compiler__getOrCreateSlotObject          e180c (pn->i, 100 trials: 19 differ, 81 agree) trial 2 mode 0: stock st=0 r3=50001000 f1=0000000000000000 dg=19c928a0 | rebuilt st=31 r3=00000000 f1=0000000000000000 dg=19c928a0 | args 50001000 1 50022724 5001818c 0 | dargs bff0000000000000 c026580000000000 c01b000000000000 3ff0000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+UNINF Compiler__getOrCreateLoadConst4          f5248 (iiiiiiii->i) every one of 100 trials ended in a signal in both images
+UNINF Compiler__getOrCreateLoadConst3          f53c0 (iiiiiiii->i) every one of 100 trials ended in a signal in both images
+UNINF Compiler__getOrCreateLoadConst2          f554c (iiiiiiii->i) every one of 100 trials ended in a signal in both images
+UNINF Compiler__getOrCreateLoadConst1          f56ac (iiiiiii->i) every one of 100 trials ended in a signal in both images
+UNINF Compiler__getOrCreateConstVectorN        f6248 (iiiiiiii->i) every one of 100 trials ended in a signal in both images
+UNINF Compiler__getOrCreateConstVector4        f645c (iiiiiiii->i) every one of 100 trials ended in a signal in both images
+UNINF Compiler__getOrCreateConstVector3        f65d4 (iiiiiiii->i) every one of 100 trials ended in a signal in both images
+UNINF Compiler__getOrCreateConstVector2        f6760 (iiiiiiii->i) every one of 100 trials ended in a signal in both images
+UNINF Compiler__getOrCreateConstVector1        f68c0 (iiiiiii->i) every one of 100 trials ended in a signal in both images
+UNINF Compiler__findInPtrSet                   173330 (pi->i) every one of 100 trials ended in a signal in both images
+UNINF Compiler__exprRecordForValueNumber       173360 (pi->i) every one of 100 trials ended in a signal in both images
+UNINF Compiler__valueNumberForExpr             173e10 (pi->i) every one of 100 trials ended in a signal in both images
+DIFF Compiler__internPointer                  1746c8 (pi->i, 100 trials: 5 differ, 95 agree) trial 30 mode 0: stock st=10 r3=00000000 f1=0000000000000000 dg=d45b926c | rebuilt st=0 r3=00000000 f1=0000000000000000 dg=d45b926c | args 50001000 5000a080 5002062c 50018fe0 200000 | dargs 3f3c0ca600b02928 0000000000000000 0000000000000000 3ff0000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DIFF Compiler__findInScopes408                174888 (innp->i, 100 trials: 100 differ, 0 agree) trial 0 mode 0: stock st=0 r3=00000000 f1=0000000000000000 dg=1f208f34 | rebuilt st=10 r3=00000000 f1=0000000000000000 dg=1f208f34 | args 50001000 5000a080 5000eec0 50001000 fffffffc | dargs c0c4a62492492492 4021d80000000000 bff0000000000000 4014000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+UNINF Compiler__findInScopes404                1758d8 (pnnp->i) every one of 100 trials ended in a signal in both images
+UNINF Compiler__internFloatConstant            175a3c (iiid->i) every one of 100 trials ended in a signal in both images
+DIFF Compiler__internLaneExprs1to3            1762c0 (i->i, 100 trials: 48 differ, 52 agree) trial 0 mode 0: stock st=10 r3=00000000 f1=0000000000000000 dg=c210c095 | rebuilt st=0 r3=00000000 f1=0000000000000000 dg=c210c095 | args 50001000 0 1e78c692 2 14a | dargs 0000000000000000 0000000000000000 4023f80000000000 4006200000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DIFF Compiler__valueNumbersRelatedByFields28  176e20 (nni->i, 100 trials: 27 differ, 73 agree) trial 0 mode 0: stock st=0 r3=00000000 f1=0000000000000000 dg=888f7c89 | rebuilt st=10 r3=00000000 f1=0000000000000000 dg=888f7c89 | args 50001000 ffffffff 50001000 0 40000 | dargs 3fe0000000000000 3fe0000000000000 0000000000000000 4018600000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+lazystock2: 2599 second stock runs skipped (trials where stock and rebuilt agreed)
+fnfuzz: 34 functions, 3400 trials (each: stock twice + rebuilt); 12 differ, 16 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL

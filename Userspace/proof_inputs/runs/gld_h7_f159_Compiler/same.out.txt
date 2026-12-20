@@ -1,0 +1,26 @@
+UNINF Compiler__setOption                      e0ee8 (nin->v) every one of 100 trials ended in a signal in both images
+UNINF Compiler__setBitInSelectedBlockB8        e1704 (in->i) every one of 100 trials ended in a signal in both images
+UNINF Compiler__setBitInSelectedBlockD8        e175c (in->i) every one of 100 trials ended in a signal in both images
+UNINF Compiler__setBitInSelectedBlock98        e17b4 (in->i) every one of 100 trials ended in a signal in both images
+UNINF Compiler__resetState                     e1888 (p->v) every one of 100 trials ended in a signal in both images
+UNINF Compiler__getOrCreateLoadConst4          f5248 (iiiiiiii->i) every one of 100 trials ended in a signal in both images
+UNINF Compiler__getOrCreateLoadConst3          f53c0 (iiiiiiii->i) every one of 100 trials ended in a signal in both images
+UNINF Compiler__getOrCreateLoadConst2          f554c (iiiiiiii->i) every one of 100 trials ended in a signal in both images
+UNINF Compiler__getOrCreateLoadConst1          f56ac (iiiiiii->i) every one of 100 trials ended in a signal in both images
+UNINF Compiler__getOrCreateConstVectorN        f6248 (iiiiiiii->i) every one of 100 trials ended in a signal in both images
+UNINF Compiler__getOrCreateConstVector4        f645c (iiiiiiii->i) every one of 100 trials ended in a signal in both images
+UNINF Compiler__getOrCreateConstVector3        f65d4 (iiiiiiii->i) every one of 100 trials ended in a signal in both images
+UNINF Compiler__getOrCreateConstVector2        f6760 (iiiiiiii->i) every one of 100 trials ended in a signal in both images
+UNINF Compiler__getOrCreateConstVector1        f68c0 (iiiiiii->i) every one of 100 trials ended in a signal in both images
+UNINF Compiler__findInPtrSet                   173330 (pi->i) every one of 100 trials ended in a signal in both images
+UNINF Compiler__exprRecordForValueNumber       173360 (pi->i) every one of 100 trials ended in a signal in both images
+UNINF Compiler__valueNumberForExpr             173e10 (pi->i) every one of 100 trials ended in a signal in both images
+UNINF Compiler__internPointer                  1746c8 (pi->i) every one of 100 trials ended in a signal in both images
+UNINF Compiler__internLaneExpr                 174ce0 (pii->i) every one of 100 trials ended in a signal in both images
+UNINF Compiler__findInScopes404                1758d8 (pnnp->i) every one of 100 trials ended in a signal in both images
+UNINF Compiler__internFloatConstant            175a3c (iiid->i) every one of 100 trials ended in a signal in both images
+UNINF Compiler__internLaneExprs1to3            1762c0 (i->i) every one of 100 trials ended in a signal in both images
+UNINF Compiler__selectLimitsForShaderKind      19ee74 (pp->v) every one of 100 trials ended in a signal in both images
+lazystock2: 3400 second stock runs skipped (trials where stock and rebuilt agreed)
+fnfuzz: 34 functions, 3400 trials (each: stock twice + rebuilt); 0 differ, 23 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
