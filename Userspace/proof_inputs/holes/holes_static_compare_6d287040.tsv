@@ -1,0 +1,166 @@
+#corpus	name	match_class	h7_addr	size	nwords	sites	note
+GLEngine	unsym_1279c	identical	4b18	8	2	32	
+GLEngine	unsym_1ed50	normalised-identical	22620	232	58	1	
+GLEngine	unsym_1ff94	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	_raw_entry_22574	normalised-identical	15e0	28	7	symbol	
+GLEngine	_raw_entry_22590	identical	15fc	4	1	symbol	single-word hole: weak evidence
+GLEngine	_raw_entry_22594	normalised-identical	1600	28	7	symbol	
+GLEngine	_raw_entry_225b0	identical	161c	4	1	symbol	single-word hole: weak evidence
+GLEngine	unsym_25f34	no-match	-	144	36	0	tail of _glePPUpdateProgram: credit through owner row
+GLEngine	unsym_26f90	normalised-identical	15f8	4	1	8999	single-word hole: weak evidence
+GLEngine	unsym_3033c	normalised-identical	15f8	4	1	8999	single-word hole: weak evidence
+GLEngine	unsym_32094	normalised-identical	15f8	4	1	8999	single-word hole: weak evidence
+GLEngine	unsym_327ac	normalised-identical	15f8	4	1	8999	single-word hole: weak evidence
+GLEngine	unsym_3a180	identical	39480	48	12	1	
+GLEngine	unsym_3aa4c	identical	40fa0	40	10	1	
+GLEngine	unsym_43e18	normalised-identical	15f8	4	1	8999	single-word hole: weak evidence
+GLEngine	unsym_46194	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	unsym_48e68	normalised-identical	1850	16	4	7	
+GLEngine	unsym_4caac	identical	4cbac	40	10	1	
+GLEngine	unsym_4dc9c	normalised-identical	1878	56	14	4	
+GLEngine	unsym_4f728	normalised-identical	578f0	112	28	1	
+GLEngine	unsym_4fb64	normalised-identical	1878	56	14	4	
+GLEngine	unsym_5085c	normalised-identical	1850	16	4	7	
+GLEngine	unsym_508fc	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	unsym_51360	identical	579bc	4	1	33	single-word hole: weak evidence
+GLEngine	unsym_52e80	no-match	-	24	6	0	tail of _glFinishObjectAPPLE_Exec: credit through owner row
+GLEngine	unsym_54e28	identical	1670	4	1	3323	single-word hole: weak evidence
+GLEngine	unsym_58a18	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	_raw_entry_5a7e4	identical	1620	60	15	symbol	
+GLEngine	_raw_entry_5a9e0	identical	165c	24	6	symbol	
+GLEngine	_raw_entry_5a9f8	identical	1674	36	9	symbol	
+GLEngine	_raw_entry_5b3a4	identical	1698	76	19	symbol	
+GLEngine	_raw_entry_5da00	no-match	16e4	72	18	symbol	words 2,11,13 differ: bcl target and PIC constant displacement (addis/lfd to a different literal address); 15 of 18 words identical; constant VALUE not yet compared
+GLEngine	_raw_entry_5dbf0	no-match	172c	72	18	symbol	same as 5da00 (PIC constant displacement); constant value not yet compared
+GLEngine	unsym_647cc	identical	63eb4	4	1	12	single-word hole: weak evidence
+GLEngine	_raw_entry_6484c	identical	1774	8	2	symbol	
+GLEngine	_raw_entry_649a4	identical	177c	4	1	symbol	single-word hole: weak evidence
+GLEngine	_raw_entry_64b10	identical	1780	12	3	symbol	
+GLEngine	unsym_64c18	identical	70114	4	1	9	single-word hole: weak evidence
+GLEngine	_raw_entry_64cb0	identical	178c	4	1	symbol	single-word hole: weak evidence
+GLEngine	unsym_65f80	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	unsym_66f48	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	unsym_68e70	normalised-identical	15f8	4	1	8999	single-word hole: weak evidence
+GLEngine	unsym_68f44	normalised-identical	15f8	4	1	8999	single-word hole: weak evidence
+GLEngine	_raw_entry_78060	identical	1790	28	7	symbol	
+GLEngine	_raw_entry_7e354	normalised-identical	17ac	144	36	symbol	
+GLEngine	unsym_82f48	normalised-identical	15f8	4	1	8999	single-word hole: weak evidence
+GLEngine	unsym_8774c	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	unsym_9145c	identical	4b18	8	2	32	
+GLEngine	unsym_91534	identical	4b18	8	2	32	
+GLEngine	_raw_entry_9c214	identical	183c	36	9	symbol	
+GLEngine	_raw_entry_9c32c	identical	1860	20	5	symbol	
+GLEngine	unsym_9dbf8	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	unsym_9e258	normalised-identical	15f8	4	1	8999	single-word hole: weak evidence
+GLEngine	_raw_entry_9e4cc	identical	1874	4	1	symbol	single-word hole: weak evidence
+GLEngine	_raw_entry_a857c	normalised-identical	1878	56	14	symbol	
+GLEngine	unsym_b3a80	identical	19294	4	1	12	single-word hole: weak evidence
+GLEngine	unsym_b3c10	identical	19294	4	1	12	single-word hole: weak evidence
+GLEngine	unsym_b71d4	identical	cc6d0	4	1	1	single-word hole: weak evidence
+GLEngine	unsym_b7454	identical	cc6d8	4	1	4	single-word hole: weak evidence
+GLEngine	unsym_b7b34	identical	cc6e0	4	1	1	single-word hole: weak evidence
+GLEngine	unsym_b7dc8	identical	cc6d8	4	1	4	single-word hole: weak evidence
+GLEngine	unsym_b84e4	identical	cc6d8	4	1	4	single-word hole: weak evidence
+GLEngine	unsym_b8798	identical	cc6f8	4	1	2	single-word hole: weak evidence
+GLEngine	unsym_b8f1c	identical	cc6d8	4	1	4	single-word hole: weak evidence
+GLEngine	unsym_b91e4	identical	cc6f8	4	1	2	single-word hole: weak evidence
+GLEngine	unsym_c2050	identical	1670	4	1	3323	single-word hole: weak evidence
+GLEngine	unsym_c4660	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	unsym_c54e4	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	unsym_c583c	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	unsym_c7e34	identical	1670	4	1	3323	single-word hole: weak evidence
+GLEngine	unsym_cb54c	identical	e59a0	8	2	1	
+GLEngine	unsym_cb7ec	identical	e59ac	8	2	1	
+GLEngine	_raw_entry_cbdb8	normalised-identical	18b0	28	7	symbol	
+GLEngine	_raw_entry_cbdd4	identical	18cc	4	1	symbol	single-word hole: weak evidence
+GLEngine	unsym_cc1f8	no-match	-	12	3	0	12 B, not matched anywhere in head3xx7 (no-match)
+GLEngine	unsym_d1390	normalised-identical	15f8	4	1	8999	single-word hole: weak evidence
+GLEngine	unsym_d1ae0	normalised-identical	ecbd0	44	11	1	
+GLEngine	unsym_d2140	identical	4b18	8	2	32	
+GLEngine	unsym_d45e8	identical	ecc0c	4	1	2	single-word hole: weak evidence
+GLEngine	unsym_d4a88	identical	ecc0c	4	1	2	single-word hole: weak evidence
+GLEngine	unsym_d7e18	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	unsym_d8458	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	_raw_entry_d8800	identical	18d0	36	9	symbol	
+GLEngine	unsym_d8af4	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	unsym_d8dd0	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	unsym_d910c	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	unsym_d941c	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	unsym_d9718	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	unsym_d9c10	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	unsym_d9df8	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	unsym_dc7ac	identical	f4188	12	3	1	
+GLEngine	unsym_dd9c0	normalised-identical	f4198	12	3	1	
+GLEngine	unsym_eab24	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	_raw_entry_eade4	identical	18f4	36	9	symbol	
+GLEngine	unsym_ebeb0	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	unsym_ec30c	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	unsym_ec80c	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	unsym_ece18	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	unsym_ed3c4	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	unsym_ed93c	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	unsym_edcfc	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	_raw_entry_ee0d8	identical	1918	40	10	symbol	
+GLEngine	unsym_ee578	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	_raw_entry_eea9c	identical	1940	40	10	symbol	
+GLEngine	unsym_ef04c	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	_raw_entry_ef5c4	identical	1968	44	11	symbol	
+GLEngine	unsym_efb08	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	unsym_effe8	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	unsym_f0468	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	_raw_entry_f0994	identical	1994	40	10	symbol	
+GLEngine	unsym_f0ea8	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	unsym_f13e4	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	unsym_f1680	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	unsym_f19d4	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	unsym_f1dbc	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	unsym_f211c	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	unsym_f2478	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	unsym_f3c54	identical	1157f0	12	3	1	
+GLEngine	unsym_f67b4	identical	1670	4	1	3323	single-word hole: weak evidence
+GLEngine	unsym_f740c	identical	1670	4	1	3323	single-word hole: weak evidence
+GLEngine	_raw_entry_f79fc	normalised-identical	19bc	60	15	symbol	
+GLEngine	_raw_entry_f7a38	normalised-identical	19f8	80	20	symbol	
+GLEngine	_raw_entry_f7a88	normalised-identical	1a48	148	37	symbol	
+GLEngine	_raw_entry_f7b1c	normalised-identical	1adc	64	16	symbol	
+GLEngine	_raw_entry_f7b5c	normalised-identical	1b1c	92	23	symbol	
+GLEngine	_raw_entry_f7bb8	normalised-identical	1b78	176	44	symbol	
+GLEngine	_raw_entry_f7c68	normalised-identical	1c28	64	16	symbol	
+GLEngine	_raw_entry_f7ca8	normalised-identical	1c68	92	23	symbol	
+GLEngine	_raw_entry_f8abc	identical	1cc4	92	23	symbol	
+GLEngine	_raw_entry_f8b18	identical	1d20	176	44	symbol	
+GLEngine	_raw_entry_f8bc8	identical	1dd0	328	82	symbol	
+GLEngine	_raw_entry_f8d10	identical	1f18	92	23	symbol	
+GLEngine	_raw_entry_f8d6c	identical	1f74	176	44	symbol	
+GLEngine	_raw_entry_f8e1c	identical	2024	328	82	symbol	
+GLEngine	_raw_entry_f8f64	identical	216c	52	13	symbol	
+GLEngine	_raw_entry_f8f98	identical	21a0	96	24	symbol	
+GLEngine	_raw_entry_f8ff8	identical	2200	192	48	symbol	
+GLEngine	_raw_entry_f90b8	identical	22c0	92	23	symbol	
+GLEngine	_raw_entry_f9114	identical	231c	176	44	symbol	
+GLEngine	_raw_entry_f91c4	identical	23cc	328	82	symbol	
+GLEngine	_raw_entry_f930c	identical	2514	92	23	symbol	
+GLEngine	_raw_entry_f9368	identical	2570	176	44	symbol	
+GLEngine	_raw_entry_f9418	identical	2620	328	82	symbol	
+GLEngine	_raw_entry_f9560	identical	2768	88	22	symbol	
+GLEngine	_raw_entry_f95b8	identical	27c0	140	35	symbol	
+GLEngine	_raw_entry_f9644	identical	284c	260	65	symbol	
+GLEngine	_raw_entry_f9748	identical	2950	108	27	symbol	
+GLEngine	_raw_entry_f97b4	identical	29bc	208	52	symbol	
+GLEngine	_raw_entry_f9884	identical	2a8c	392	98	symbol	
+GLEngine	_raw_entry_f9a0c	identical	2c14	100	25	symbol	
+GLEngine	_raw_entry_f9a70	identical	2c78	192	48	symbol	
+GLEngine	_raw_entry_f9b30	identical	2d38	360	90	symbol	
+GLEngine	_raw_entry_f9c98	identical	2ea0	100	25	symbol	
+GLEngine	_raw_entry_f9cfc	identical	2f04	192	48	symbol	
+GLEngine	_raw_entry_f9dbc	identical	2fc4	360	90	symbol	
+GLEngine	_raw_entry_f9f24	identical	312c	108	27	symbol	
+GLEngine	_raw_entry_f9f90	no-match	3198	216	54	symbol	52 of 54 words identical; last 2 words (stmw r13 / lwz mh_bundle_header) are the NEXT stock function's first words (extent from h7_size overlaps); real extent 52 words = identical
+GLEngine	unsym_10385c	identical	579bc	4	1	33	single-word hole: weak evidence
+GLEngine	unsym_10395c	identical	579bc	4	1	33	single-word hole: weak evidence
+GLEngine	unsym_104c0c	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	unsym_104f7c	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	unsym_105390	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	unsym_10570c	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	unsym_105a84	identical	4b20	4	1	214	single-word hole: weak evidence
+GLEngine	unsym_107738	identical	4b18	8	2	32	
