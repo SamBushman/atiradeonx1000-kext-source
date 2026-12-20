@@ -10594,6 +10594,7 @@ useIdentityLaneOffsets:
 int gldUpdateTextureTargetDirtyMask(ctx)
   int ctx;
 {
+  int stockRetArg0 = (int)ctx;   /* stock r3 at exit = arg0 (#388) */
   uint unitIndex;
   uint targetKind;
   uint dirtyMask;
@@ -10622,7 +10623,7 @@ int gldUpdateTextureTargetDirtyMask(ctx)
     unitSlotPtr = unitSlotPtr + 4;
     unitsLeft = unitsLeft + -1;
   } while (unitsLeft != 0);
-  return;
+  return stockRetArg0;
 }
 
 /* gld_updateUnitKindTable @ 0x3e250 (188 bytes) */
