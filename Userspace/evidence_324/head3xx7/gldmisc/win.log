@@ -1,0 +1,19 @@
+22:36:21 start; installed before: SET=gl2
+22:36:21 swap -> head3xx7
+22:36:22 ran state fill 00000000 rc=0
+22:36:22 ran lists fill 00000000 rc=0
+22:36:23 ran texenv fill 00000000 rc=0
+22:36:24 ran bitmap fill 00000000 rc=0
+22:36:24 ran query fill 00000000 rc=0
+22:36:24 ran fence fill 00000000 rc=0
+22:36:25 ran state fill 5a5a5a5a rc=0
+22:36:25 ran lists fill 5a5a5a5a rc=0
+22:36:26 ran texenv fill 5a5a5a5a rc=0
+22:36:26 ran bitmap fill 5a5a5a5a rc=0
+22:36:27 ran query fill 5a5a5a5a rc=0
+22:36:27 ran fence fill 5a5a5a5a rc=0
+22:36:29 ran pixels fill 0 rc=0
+22:36:29 swap -> gl2
+22:36:30 RESTORE VERIFIED (gl2)
+22:36:31 installed after: SET=gl2
+GM7DONE

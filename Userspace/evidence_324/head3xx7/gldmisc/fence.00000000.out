@@ -1,0 +1,8 @@
+renderer ATI Radeon X1900 OpenGL Engine
+fence i=0 test=1 test2=1 is=1 px=14a969c5 err=0000
+fence i=1 test=1 test2=1 is=1 px=69bdb5c5 err=0000
+fence i=2 test=1 test2=1 is=1 px=ad1e81c5 err=0000
+fence i=3 test=1 test2=1 is=1 px=1c83cdc5 err=0000
+fence i=4 test=1 test2=1 is=1 px=d8c599c5 err=0000
+fence i=5 test=1 test2=1 is=1 px=eb3be5c5 err=0000
+done
