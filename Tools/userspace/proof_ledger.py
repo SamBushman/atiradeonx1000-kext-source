@@ -134,7 +134,7 @@ def _load_two(R, fn, dst):
             q = l.rstrip('\n').split('\t')
             if len(q) >= 3 and not l.startswith('#'): dst[(q[0], q[1])] = q[2]
 CLOSED = ('PROVEN-STATIC', 'PROVEN-SEMANTIC', 'VERIFIED-DIFFERENTIAL', 'DOCUMENTED-DEVIATION', 'INTEGRATION-COVERED')
-STATES = CLOSED + ('COVERED-CONTROL-TRIAL-EXCLUDED', 'COVERED-CONTROLS-PENDING', 'DEVIATION-TESTED', 'DEVIATION-PARTIAL', 'PROVEN-STATIC-UNREFERENCED', 'CARRIED-WITH-OWNER', 'FAULT-PATH-TESTED', 'CONSTANT-FOLDED-UNREACHABLE', 'FORCED-ARM-DATA-POKE', 'COVERED-LOW-TRIALS', 'COVERED-SHORT-EXTENT', 'TRACE-EQUIVALENT', 'UNCOVERED', 'NOT-ESTABLISHED', 'NO-EVIDENCE')
+STATES = CLOSED + ('COVERED-CONTROL-TRIAL-EXCLUDED', 'COVERED-CONTROLS-PENDING', 'DEVIATION-TESTED', 'DEVIATION-PARTIAL', 'PROVEN-STATIC-UNREFERENCED', 'ISOLATION-TESTED-HOLE', 'CARRIED-WITH-OWNER', 'FAULT-PATH-TESTED', 'CONSTANT-FOLDED-UNREACHABLE', 'FORCED-ARM-DATA-POKE', 'COVERED-LOW-TRIALS', 'COVERED-SHORT-EXTENT', 'TRACE-EQUIVALENT', 'UNCOVERED', 'NOT-ESTABLISHED', 'NO-EVIDENCE')
 
 
 def git(repo, *a):
@@ -547,6 +547,11 @@ def main():
     if os.path.exists(_np):
         for _p in read_tsv(_np):
             if len(_p) >= 3: NEROWS[(_p[0], _p[1])] = _p[2]
+    ISOH = {}
+    _ip = os.path.join(PI, 'isolation_tested_holes.tsv')
+    if os.path.exists(_ip):
+        for _p in read_tsv(_ip):
+            if len(_p) >= 3: ISOH[(_p[0], _p[1])] = _p[2]
     UNREF = {}   # coordinator Dec 20: unreferenced code proved identical statically only
     _up = os.path.join(PI, 'unreferenced_static.tsv')
     if os.path.exists(_up):
@@ -642,9 +647,11 @@ def main():
             else:
                 f['notes'].append('DEVIATION-TESTED: the deviation test passes, but no differential/static evidence for the non-deviated part (was %s)' % st)
                 st = 'DEVIATION-TESTED'
-        if (f['corpus'], f['name']) in PARTIAL and st not in CLOSED + ('DEVIATION-TESTED',):
+        if (f['corpus'], f['name']) in PARTIAL and st not in CLOSED:
             f['notes'].append('DEVIATION-PARTIAL (coordinator Dec 20): ' + PARTIAL[(f['corpus'], f['name'])]); f['evid'].append('Userspace/proof_inputs/deviations_partial.tsv'); st = 'DEVIATION-PARTIAL'
-        if (f['corpus'], f['name']) in UNREF and st not in CLOSED:
+        if (f['corpus'], f['name']) in ISOH and st not in CLOSED:
+            f['notes'].append('ISOLATION-TESTED-HOLE (coordinator Dec 20): ' + ISOH[(f['corpus'], f['name'])]); f['evid'].append('Userspace/proof_inputs/isolation_tested_holes.tsv'); st = 'ISOLATION-TESTED-HOLE'
+        elif (f['corpus'], f['name']) in UNREF and st not in CLOSED:
             f['notes'].append('PROVEN-STATIC-UNREFERENCED (coordinator Dec 20): word-for-word displacement-normalised identical to head3xx7, but no caller reaches it; own line, not strict, not in the headline until run in isolation stock vs rebuilt: ' + UNREF[(f['corpus'], f['name'])]); f['evid'].append('Userspace/proof_inputs/unreferenced_static.tsv'); st = 'PROVEN-STATIC-UNREFERENCED'
         if (f['corpus'], f['name']) in NEROWS and st == 'NO-EVIDENCE':
             f['notes'].append('NOT-ESTABLISHED: ' + NEROWS[(f['corpus'], f['name'])]); f['evid'].append('Userspace/proof_inputs/not_established_rows.tsv'); st = 'NOT-ESTABLISHED'
@@ -823,7 +830,7 @@ def main():
                 changed = True
 
     # ---- self-check (Dec 17): previous vs new row count per state; a row may not end in a LOWER-ranked state than in the previous ledger unless Userspace/proof_inputs/state_moves.tsv lists it (corpus, function, old, new, reason)
-    RANK = {'NO-EVIDENCE': 0, 'NOT-ESTABLISHED': 1, 'UNCOVERED': 1, 'TRACE-EQUIVALENT': 2, 'COVERED-CONTROLS-PENDING': 3, 'COVERED-LOW-TRIALS': 3, 'COVERED-SHORT-EXTENT': 3, 'COVERED-CONTROL-TRIAL-EXCLUDED': 3, 'DEVIATION-TESTED': 4, 'DEVIATION-PARTIAL': 3, 'PROVEN-STATIC-UNREFERENCED': 3, 'CARRIED-WITH-OWNER': 3, 'FAULT-PATH-TESTED': 4, 'CONSTANT-FOLDED-UNREACHABLE': 4, 'FORCED-ARM-DATA-POKE': 4}
+    RANK = {'NO-EVIDENCE': 0, 'NOT-ESTABLISHED': 1, 'UNCOVERED': 1, 'TRACE-EQUIVALENT': 2, 'COVERED-CONTROLS-PENDING': 3, 'COVERED-LOW-TRIALS': 3, 'COVERED-SHORT-EXTENT': 3, 'COVERED-CONTROL-TRIAL-EXCLUDED': 3, 'DEVIATION-TESTED': 4, 'DEVIATION-PARTIAL': 3, 'PROVEN-STATIC-UNREFERENCED': 3, 'ISOLATION-TESTED-HOLE': 3, 'CARRIED-WITH-OWNER': 3, 'FAULT-PATH-TESTED': 4, 'CONSTANT-FOLDED-UNREACHABLE': 4, 'FORCED-ARM-DATA-POKE': 4}
     rk = lambda s_: 5 if s_ in CLOSED else RANK.get(s_, 0)
     oldst = {}; oldp = os.path.join(R, a.out)
     if os.path.exists(oldp):
@@ -850,6 +857,7 @@ def main():
     print('  DEVIATION-PARTIAL (deviation test observes only the rebuilt side; stock-side half pending; own line, NOT in strict, NOT in DEVIATION-TESTED, NOT in the headline): %d' % nc.get('DEVIATION-PARTIAL', 0))
     print('  PROVEN-STATIC-UNREFERENCED (identical by static compare, unreferenced code; own line, NOT strict, NOT in the headline): %d' % nc.get('PROVEN-STATIC-UNREFERENCED', 0))
     print('  CARRIED-WITH-OWNER (reachable chunk of an owner row; static support recorded, owner credit is per-trial hits; own line, NOT strict, NOT in the headline): %d' % nc.get('CARRIED-WITH-OWNER', 0))
+    print('  ISOLATION-TESTED-HOLE (unowned text hole executed stock vs head3xx7 in isolation; own line, NOT strict, NOT in the headline): %d' % nc.get('ISOLATION-TESTED-HOLE', 0))
     print('  strict %d + DEVIATION-TESTED %d = %d' % (sum(1 for f in fn.values() if f['state'] in CLOSED), nc.get('DEVIATION-TESTED', 0), sum(1 for f in fn.values() if f['state'] in CLOSED) + nc.get('DEVIATION-TESTED', 0)))
 
     # ---- write ledger
@@ -877,6 +885,7 @@ def main():
     for f in fn.values():
         if f['state'] in CLOSED and f.get('spec'): nspec[f['spec']] = nspec.get(f['spec'], 0) + 1
     L.append('**Counted in the strict count but run mode unverified (plain rerun pending, coordinator Dec 19; demoted if the rerun differs): %d (%s).**\n' % (sum(1 for f in fn.values() if (f['corpus'], f['name']) in RMU and f['state'] in CLOSED), ', '.join(sorted(k[1] for k in RMU if fn.get(k) is not None and fn[k]['state'] in CLOSED))))
+    L.append('**ISOLATION-TESTED-HOLE (unowned text hole executed in isolation stock vs head3xx7; own line, not strict, not in the headline): %d rows.**\n' % sum(1 for f in fn.values() if f['state'] == 'ISOLATION-TESTED-HOLE'))
     L.append('**PROVEN-STATIC-UNREFERENCED (identical by word-for-word compare against head3xx7, but unreferenced code: own line, not strict, not in the headline until run in isolation): %d rows.**\n' % sum(1 for f in fn.values() if f['state'] == 'PROVEN-STATIC-UNREFERENCED'))
     L.append('**CARRIED-WITH-OWNER (reachable chunk of an owner row, static support recorded; owner credit is its per-trial hits; own line, not strict, not in the headline): %d rows.**\n' % sum(1 for f in fn.values() if f['state'] == 'CARRIED-WITH-OWNER'))
     L.append('**DEVIATION-PARTIAL (deviation test observes only the rebuilt side; stock-side half pending; own line, not strict, not in DEVIATION-TESTED): %d rows.**\n' % sum(1 for f in fn.values() if f['state'] == 'DEVIATION-PARTIAL'))

@@ -1,1 +1,2 @@
 #function	corpus	test	note
+_gleTexLevelStorage	GLEngine	MISSING	coordinator Dec 20: D05 sRGB (OpenGL2 #16) tested at block level only (G cmpimm decode); the whole-function row is outstanding and needs a ctx fnfuzz row on the G5 slot with F spec; DEVIATION-TESTED withdrawn until then

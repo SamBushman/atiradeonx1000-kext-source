@@ -1186,3 +1186,4 @@ libGLProgrammability	eh_rest_world_r10	DEVIATION-TESTED	DEVIATION-PARTIAL	coordi
 libGLProgrammability	_dyld_func_lookup_call_97b85470	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator Dec 20 ruling: dyld stub vs head3xx7 __dyld_func_lookup compared
 libGLProgrammability	save_world	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator Dec 20 condition: Resume + handler tests stock vs head3xx7 done (G 415022b0)
 libGLProgrammability	eh_rest_world_r10	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator Dec 20 condition: Resume + handler tests stock vs head3xx7 done (G 415022b0)
+GLEngine	_gleTexLevelStorage	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: D05 test is block-level only; whole-function ctx row outstanding
