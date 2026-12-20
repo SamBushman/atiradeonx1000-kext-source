@@ -50,6 +50,39 @@ type EX_CTXAa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -67,6 +100,7 @@ type EX_CTXAa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -78,6 +112,39 @@ type EX_CTXAb 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -95,6 +162,7 @@ type EX_CTXAb 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -107,6 +175,39 @@ type EX_CTXBa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -124,6 +225,7 @@ type EX_CTXBa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -135,6 +237,39 @@ type EX_CTXBb 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -152,6 +287,7 @@ type EX_CTXBb 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -168,6 +304,39 @@ type R1x2_R1x0_EX_CTXAa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -185,6 +354,7 @@ type R1x2_R1x0_EX_CTXAa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -201,6 +371,39 @@ type R1x5_R1x3_EX_CTXBa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -218,6 +421,7 @@ type R1x5_R1x3_EX_CTXBa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -236,6 +440,38 @@ type R3x9_R3x8_EX_CTXAa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -253,6 +489,7 @@ type R3x9_R3x8_EX_CTXAa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -266,6 +503,38 @@ type R3x11_R3x10_EX_CTXBa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -283,6 +552,7 @@ type R3x11_R3x10_EX_CTXBa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -296,6 +566,39 @@ type R4x12_EX_CTXAa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -313,6 +616,7 @@ type R4x12_EX_CTXAa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -325,6 +629,39 @@ type R4x13_EX_CTXBa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -342,6 +679,7 @@ type R4x13_EX_CTXBa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -354,6 +692,39 @@ type R5x15_R5x14_EX_CTXAa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -371,6 +742,7 @@ type R5x15_R5x14_EX_CTXAa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -384,6 +756,39 @@ type R5x17_R5x16_EX_CTXBa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -401,6 +806,7 @@ type R5x17_R5x16_EX_CTXBa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -414,6 +820,39 @@ type R6x19_R6x18_EX_CTXAa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -431,6 +870,7 @@ type R6x19_R6x18_EX_CTXAa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -444,6 +884,39 @@ type R6x21_R6x20_EX_CTXBa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -461,6 +934,7 @@ type R6x21_R6x20_EX_CTXBa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -474,6 +948,39 @@ type R7x22_EX_CTXAa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -491,6 +998,7 @@ type R7x22_EX_CTXAa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -503,6 +1011,39 @@ type R7x23_EX_CTXBa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -520,6 +1061,7 @@ type R7x23_EX_CTXBa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -532,6 +1074,39 @@ type R8x26_R8x25_R8x24_EX_CTXAa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -549,6 +1124,7 @@ type R8x26_R8x25_R8x24_EX_CTXAa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -563,6 +1139,39 @@ type R8x29_R8x28_R8x27_EX_CTXBa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -580,6 +1189,7 @@ type R8x29_R8x28_R8x27_EX_CTXBa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -594,6 +1204,39 @@ type R9x30_EX_CTXAa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -611,6 +1254,7 @@ type R9x30_EX_CTXAa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -622,6 +1266,39 @@ type R9x31_EX_CTXBa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -639,6 +1316,7 @@ type R9x31_EX_CTXBa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -650,6 +1328,39 @@ type R10x33_R10x32_EX_CTXAa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -667,6 +1378,7 @@ type R10x33_R10x32_EX_CTXAa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -680,6 +1392,39 @@ type R10x35_R10x34_EX_CTXBa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -697,6 +1442,7 @@ type R10x35_R10x34_EX_CTXBa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -710,6 +1456,39 @@ type R11x36_EX_CTXAa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -727,6 +1506,7 @@ type R11x36_EX_CTXAa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -739,6 +1519,39 @@ type R11x37_EX_CTXBa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -756,6 +1569,7 @@ type R11x37_EX_CTXBa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -768,6 +1582,39 @@ type R12x38_EX_CTXAa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -785,6 +1632,7 @@ type R12x38_EX_CTXAa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -796,6 +1644,39 @@ type R12x39_EX_CTXBa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -813,6 +1694,7 @@ type R12x39_EX_CTXBa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -824,6 +1706,39 @@ type R13x40_EX_CTXAa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -841,6 +1756,7 @@ type R13x40_EX_CTXAa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -852,6 +1768,39 @@ type R13x41_EX_CTXBa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -869,6 +1818,7 @@ type R13x41_EX_CTXBa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -880,6 +1830,39 @@ type R14x42_EX_CTXAa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -897,6 +1880,7 @@ type R14x42_EX_CTXAa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -908,6 +1892,39 @@ type R14x43_EX_CTXBa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -925,6 +1942,7 @@ type R14x43_EX_CTXBa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -936,6 +1954,39 @@ type R15x44_EX_CTXAa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -953,6 +2004,7 @@ type R15x44_EX_CTXAa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -964,6 +2016,39 @@ type R15x45_EX_CTXBa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -981,6 +2066,7 @@ type R15x45_EX_CTXBa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -992,6 +2078,39 @@ type R16x46_EX_CTXAa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -1009,6 +2128,7 @@ type R16x46_EX_CTXAa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -1020,6 +2140,39 @@ type R16x47_EX_CTXBa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -1037,6 +2190,7 @@ type R16x47_EX_CTXBa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -1048,6 +2202,39 @@ type R17x48_EX_CTXAa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -1065,6 +2252,7 @@ type R17x48_EX_CTXAa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -1076,6 +2264,39 @@ type R17x49_EX_CTXBa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -1093,6 +2314,7 @@ type R17x49_EX_CTXBa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -1104,6 +2326,39 @@ type R18x50_EX_CTXAa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -1121,6 +2376,7 @@ type R18x50_EX_CTXAa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -1132,6 +2388,39 @@ type R18x51_EX_CTXBa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -1149,6 +2438,7 @@ type R18x51_EX_CTXBa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -1160,6 +2450,39 @@ type R19x52_EX_CTXAa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -1177,6 +2500,7 @@ type R19x52_EX_CTXAa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -1188,6 +2512,39 @@ type R19x53_EX_CTXBa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -1205,6 +2562,7 @@ type R19x53_EX_CTXBa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -1216,6 +2574,39 @@ type R20x54_EX_CTXAa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -1233,6 +2624,7 @@ type R20x54_EX_CTXAa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -1245,6 +2637,39 @@ type R20x55_EX_CTXBa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -1262,6 +2687,7 @@ type R20x55_EX_CTXBa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -1274,6 +2700,39 @@ type R21x56_EX_CTXAa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -1291,6 +2750,7 @@ type R21x56_EX_CTXAa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -1303,6 +2763,39 @@ type R21x57_EX_CTXBa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -1320,6 +2813,7 @@ type R21x57_EX_CTXBa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -1332,6 +2826,39 @@ type R22x58_EX_CTXAa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -1349,6 +2876,7 @@ type R22x58_EX_CTXAa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -1361,6 +2889,39 @@ type R22x59_EX_CTXBa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -1378,6 +2939,7 @@ type R22x59_EX_CTXBa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -1390,6 +2952,39 @@ type R23x60_EX_CTXAa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -1407,6 +3002,7 @@ type R23x60_EX_CTXAa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -1419,6 +3015,39 @@ type R23x61_EX_CTXBa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -1436,6 +3065,7 @@ type R23x61_EX_CTXBa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -1448,6 +3078,39 @@ type R24x65_R24x64_R24x63_5e0a4ddd 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -1465,6 +3128,7 @@ type R24x65_R24x64_R24x63_5e0a4ddd 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -1479,6 +3143,39 @@ type R24x69_R24x68_R24x67_58933fa3 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -1496,6 +3193,7 @@ type R24x69_R24x68_R24x67_58933fa3 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -1510,6 +3208,39 @@ type R25x71_R25x70_EX_CTXAa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -1527,6 +3258,7 @@ type R25x71_R25x70_EX_CTXAa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -1540,6 +3272,39 @@ type R25x73_R25x72_EX_CTXBa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -1557,6 +3322,7 @@ type R25x73_R25x72_EX_CTXBa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -1570,6 +3336,39 @@ type R26x74_EX_CTXAa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -1587,6 +3386,7 @@ type R26x74_EX_CTXAa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -1599,6 +3399,39 @@ type R26x75_EX_CTXBa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -1616,6 +3449,7 @@ type R26x75_EX_CTXBa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -1628,6 +3462,39 @@ type R27x77_R27x76_EX_CTXAa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -1645,6 +3512,7 @@ type R27x77_R27x76_EX_CTXAa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -1658,6 +3526,39 @@ type R27x79_R27x78_EX_CTXBa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -1675,6 +3576,7 @@ type R27x79_R27x78_EX_CTXBa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -1688,6 +3590,39 @@ type R28x80_EX_CTXAa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -1705,6 +3640,7 @@ type R28x80_EX_CTXAa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -1717,6 +3653,39 @@ type R28x81_EX_CTXBa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -1734,6 +3703,7 @@ type R28x81_EX_CTXBa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -1746,6 +3716,39 @@ type R29x83_R29x82_EX_CTXAa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -1763,6 +3766,7 @@ type R29x83_R29x82_EX_CTXAa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -1776,6 +3780,39 @@ type R29x85_R29x84_EX_CTXBa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -1793,6 +3830,7 @@ type R29x85_R29x84_EX_CTXBa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -1874,6 +3912,39 @@ type R33x90_EX_CTXAa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -1891,6 +3962,7 @@ type R33x90_EX_CTXAa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -1903,6 +3975,39 @@ type R33x91_EX_CTXBa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -1920,6 +4025,7 @@ type R33x91_EX_CTXBa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH

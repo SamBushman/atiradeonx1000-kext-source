@@ -50,6 +50,39 @@ type EX_CTXAa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -67,6 +100,7 @@ type EX_CTXAa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -78,6 +112,39 @@ type EX_CTXAb 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -95,6 +162,7 @@ type EX_CTXAb 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -107,6 +175,39 @@ type EX_CTXBa 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -124,6 +225,7 @@ type EX_CTXBa 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
@@ -135,6 +237,39 @@ type EX_CTXBb 0x5600
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
   fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
   pick 0x4858 0x1000 0x2000
   pick 0x485c 0x1000 0x2000
   rand 0x20
@@ -152,6 +287,7 @@ type EX_CTXBb 0x5600
   ptr 0x4a60 EX_OBJ360
   ptr 0x4684 EX_OBJ660
   ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
   ptr 0x4dd4 EX_OBJ240
   ptr 0x744c EX_OBJF0
   ptr 0x53e8 VXLH
