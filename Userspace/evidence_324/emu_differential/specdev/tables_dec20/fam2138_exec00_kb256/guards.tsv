@@ -1,0 +1,478 @@
+row	unreached_leader	guard_branch	side	compare	guard_block_unreached
+_glActiveStencilFace_ListExec	90340	90324: ble cr7,0x90340	taken	90320: cmplwi cr7,r4,0x1	no
+_glActiveTexture_Exec	1666c	16668: blt cr7,0x16688	fall	16664: cmpwi cr7,r4,__mh_bundle_header	no
+_glActiveTexture_Exec	1667c	16678: blt cr7,0x166a0	fall	16674: cmpw cr7,r4,r0	yes
+_glActiveTexture_Exec	166a0	16678: blt cr7,0x166a0	taken	16674: cmpw cr7,r4,r0	yes
+_glActiveTexture_Exec	166a0	16684: blt cr7,0x166a0	taken	16680: cmpw cr7,r4,r0	yes
+_glActiveTexture_Exec	166b4	166b0: bgtlr cr7	fall	-	yes
+_glAlphaFunc_Exec	164c8	164ac: ble cr7,0x164c8	taken	164a8: cmplwi cr7,r0,0x7	no
+_glAlphaFunc_Exec	164d4	164d0: bgt cr7,0x164e0	fall	164cc: fcmpu cr7,f1,f0	yes
+_glAlphaFunc_Exec	164e0	164dc: bge cr7,0x164e4	fall	164d8: fcmpu cr7,f1,f0	yes
+_glAlphaFunc_Exec	164e0	164d0: bgt cr7,0x164e0	taken	164cc: fcmpu cr7,f1,f0	yes
+_glAlphaFunc_Exec	164e4	164e0: fmr f1,f0	fall	-	yes
+_glAlphaFunc_Exec	164e4	164dc: bge cr7,0x164e4	taken	164d8: fcmpu cr7,f1,f0	yes
+_glArrayElement_ListExec	a50fc	a50e0: bne cr7,0xa50fc	taken	a50dc: cmpwi cr7,r0,__mh_bundle_header	no
+_glArrayElement_ListExec	a510c	a5108: beq cr7,0xa5128	fall	a5104: cmpwi cr7,r30,__mh_bundle_header	yes
+_glArrayElement_ListExec	a5128	a5124: stfs f0,0x2b8(r3)	fall	-	yes
+_glArrayElement_ListExec	a5128	a5108: beq cr7,0xa5128	taken	a5104: cmpwi cr7,r30,__mh_bundle_header	yes
+_glArrayElement_ListExec	a5134	a5130: beq cr7,0xa518c	fall	a512c: cmpwi cr7,r30,__mh_bundle_header	yes
+_glArrayElement_ListExec	a5154	a5150: bne cr7,0xa5160	fall	a5138: cmpwi cr7,r30,0x10	yes
+_glArrayElement_ListExec	a5160	a5150: bne cr7,0xa5160	taken	a5138: cmpwi cr7,r30,0x10	yes
+_glArrayElement_ListExec	a5168	a5164: stw r0,0x2ac(r28)	fall	-	yes
+_glArrayElement_ListExec	a5168	a515c: b 0xa5168	taken	-	yes
+_glArrayElement_ListExec	a5174	a5170: beq cr7,0xa5188	fall	a516c: cmpwi cr7,r0,__mh_bundle_header	yes
+_glArrayElement_ListExec	a5188	a5184: bctrl 	fall	-	yes
+_glArrayElement_ListExec	a5188	a5170: beq cr7,0xa5188	taken	a516c: cmpwi cr7,r0,__mh_bundle_header	yes
+_glArrayElement_ListExec	a518c	a5188: add r29,r29,r30	fall	-	yes
+_glArrayElement_ListExec	a518c	a5130: beq cr7,0xa518c	taken	a512c: cmpwi cr7,r30,__mh_bundle_header	yes
+_glArrayElement_ListExec	a5198	a5194: beq cr7,0xa51a4	fall	a5190: cmpwi cr7,r30,__mh_bundle_header	yes
+_glArrayElement_ListExec	a51a4	a51a0: stfs f0,0x2cc(r28)	fall	-	yes
+_glArrayElement_ListExec	a51a4	a5194: beq cr7,0xa51a4	taken	a5190: cmpwi cr7,r30,__mh_bundle_header	yes
+_glBeginQuery_Exec	78a88	78b68: bne cr7,0x78a88	taken	78b64: cmpwi cr7,r0,__mh_bundle_header	no
+_glBeginQuery_Exec	78a98	78a70: beq cr7,0x78a98	taken	78a6c: cmpw cr7,r4,r0	no
+_glBeginQuery_Exec	78aa8	78aa4: bl _gleLookupHashObject	fall	-	yes
+_glBeginQuery_Exec	78ab0	78aac: bne 0x78ad0	fall	78aa8: or. r27,r3,r3	yes
+_glBeginQuery_Exec	78abc	78ab8: bl _gleCreateQueryObject	fall	-	yes
+_glBeginQuery_Exec	78ad0	78acc: bl _gleAddHashNameAndObject	fall	-	yes
+_glBeginQuery_Exec	78ad0	78aac: bne 0x78ad0	taken	78aa8: or. r27,r3,r3	yes
+_glBeginQuery_Exec	78ae8	78ae4: beq 0x78af0	fall	78ae0: or. r2,r9,r0	yes
+_glBeginQuery_Exec	78af0	78aec: bl _gleUpdateMatrixFunc	fall	-	yes
+_glBeginQuery_Exec	78af0	78ae4: beq 0x78af0	taken	78ae0: or. r2,r9,r0	yes
+_glBeginQuery_Exec	78b00	78afc: beq cr7,0x78cf8	fall	78af8: cmpwi cr7,r0,__mh_bundle_header	yes
+_glBeginQuery_Exec	78b18	78b14: beq cr7,0x78b3c	fall	78b0c: cmpwi cr7,r4,__mh_bundle_header	yes
+_glBeginQuery_Exec	78b24	78b20: beq cr7,0x78b3c	fall	78b1c: cmpwi cr7,r0,__mh_bundle_header	yes
+_glBeginQuery_Exec	78b30	78b2c: bl _gleUpdateFramebufferCompleteness	fall	-	yes
+_glBegin_ListExec	44034	44018: bne cr7,0x44034	taken	44014: cmpwi cr7,r0,__mh_bundle_header	no
+_glBitmap_Exec	54e88	54e84: bge cr3,0x54e9c	fall	54e80: cmpwi cr3,r5,__mh_bundle_header	no
+_glBitmap_Exec	54e88	54e7c: blt cr4,0x54e88	taken	54e78: cmpwi cr4,r4,__mh_bundle_header	no
+_glBitmap_Exec	54e94	54e90: bne cr7,0x551f0	fall	54e8c: cmpwi cr7,r0,__mh_bundle_header	yes
+_glBitmap_Exec	54ea8	54ea4: beq cr7,0x54f0c	fall	54ea0: cmpwi cr7,r29,__mh_bundle_header	no
+_glBitmap_Exec	54ebc	54eb8: bl _gleOffsetLimitImage	fall	-	yes
+_glBitmap_Exec	54edc	54fc0: bne cr7,0x54edc	taken	54fbc: cmpwi cr7,r0,__mh_bundle_header	no
+_glBitmap_Exec	54eec	54ec4: ble cr7,0x54eec	taken	54ec0: cmpw cr7,r3,r0	yes
+_glBitmap_Exec	54ef8	54ef4: beq cr7,0x54f04	fall	54ef0: cmpwi cr7,r0,__mh_bundle_header	yes
+_glBitmap_Exec	54f04	54f00: bl _gleSynchronizePluginBuffer	fall	-	yes
+_glBitmap_Exec	54f04	54ef4: beq cr7,0x54f04	taken	54ef0: cmpwi cr7,r0,__mh_bundle_header	yes
+_glBitmap_Exec	54f18	54f14: beq cr7,0x551f0	fall	54f10: cmpwi cr7,r0,__mh_bundle_header	yes
+_glBitmap_Exec	54f24	54f20: bne cr7,0x551ac	fall	54f1c: cmpwi cr7,r0,0x1c00	yes
+_glBitmap_Exec	54f28	54f24: ble cr4,0x551d8	fall	?	yes
+_glBitmap_Exec	54f2c	54f28: ble cr3,0x551d8	fall	?	yes
+_glBufferSubData_Exec	58dfc	58dd0: beq cr7,0x58dfc	taken	58dcc: cmpw cr7,r4,r0	no
+_glBufferSubData_Exec	58e08	58db8: beq cr7,0x58e08	taken	58db4: cmpw cr7,r4,r0	no
+_glBufferSubData_Exec	58e40	58e3c: beq cr7,0x58e4c	fall	58e38: cmpwi cr7,r26,__mh_bundle_header	no
+_glBufferSubData_Exec	58e60	58e48: beq cr7,0x58e60	taken	58e44: cmpwi cr7,r0,__mh_bundle_header	yes
+_glBufferSubData_Exec	58e6c	58e68: beq cr7,0x590ac	fall	58e64: cmpwi cr7,r28,__mh_bundle_header	yes
+_glBufferSubData_Exec	58e7c	58e78: bne cr7,0x58f60	fall	58e70: cmpwi cr7,r0,__mh_bundle_header	yes
+_glBufferSubData_Exec	58e98	58e94: bl 0x107d78	fall	-	yes
+_glBufferSubData_Exec	58ea4	58ea0: bne cr7,0x58ebc	fall	58e9c: cmpwi cr7,r0,__mh_bundle_header	yes
+_glBufferSubData_Exec	58eb0	58eac: bne cr7,0x590ac	fall	58ea8: cmpwi cr7,r0,__mh_bundle_header	yes
+_glBufferSubData_Exec	58ebc	58ea0: bne cr7,0x58ebc	taken	58e9c: cmpwi cr7,r0,__mh_bundle_header	yes
+_glBufferSubData_Exec	58ed4	58ed0: bgt cr7,0x58f10	fall	58ecc: cmplwi cr7,r2,0x1	yes
+_glBufferSubData_Exec	58ee0	58edc: ble cr7,0x58f10	fall	58ed8: cmpwi cr7,r0,0x1	yes
+_glCallLists_Exec	62b60	62b5c: bgt cr7,0x62e24	fall	?	no
+_glCallLists_Exec	62ba4	62ba0: .long 0x0000024c 	fall	-	no
+_glCallLists_Exec	62bb0	62bac: bge cr7,0x62e38	fall	62ba8: cmpw cr7,r29,r4	no
+_glCallLists_Exec	62bb0	62bd0: blt cr7,0x62bb0	taken	62bcc: cmpw cr7,r29,r28	yes
+_glCallLists_Exec	62bcc	62bc8: bl _gleCallList	fall	-	yes
+_glCallLists_Exec	62bd4	62bd0: blt cr7,0x62bb0	fall	62bcc: cmpw cr7,r29,r28	yes
+_glCallLists_Exec	62bd8	no-predecessor-found	-	-	-
+_glCallLists_Exec	62be4	62be0: bge cr7,0x62e38	fall	62bdc: cmpw cr7,r29,r4	yes
+_glCallLists_Exec	62be4	62c00: blt cr7,0x62be4	taken	62bfc: cmpw cr7,r29,r28	yes
+_glCallLists_Exec	62bfc	62bf8: bl _gleCallList	fall	-	yes
+_glCallLists_Exec	62c04	62c00: blt cr7,0x62be4	fall	62bfc: cmpw cr7,r29,r28	yes
+_glCallLists_Exec	62c08	no-predecessor-found	-	-	-
+_glCallLists_Exec	62c10	62c0c: ble cr7,0x62e38	fall	62c08: cmpwi cr7,r4,__mh_bundle_header	yes
+_glCallLists_Exec	62c14	62c10: or r29,r4,r4	fall	-	yes
+_glCallLists_Exec	62c14	62c34: bne 0x62c14	taken	62c30: addic. r29,r29,0xffff	yes
+_glCheckFramebufferStatusEXT_Exec	671f4	671d4: beq cr7,0x671f4	taken	671d0: cmpw cr7,r4,r0	no
+_glCheckFramebufferStatusEXT_Exec	67208	67204: beq cr7,0x67258	fall	67200: cmpwi cr7,r4,__mh_bundle_header	yes
+_glCheckFramebufferStatusEXT_Exec	6721c	67218: beq cr7,0x67228	fall	67214: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCheckFramebufferStatusEXT_Exec	67224	67220: bl 0x107dd8	fall	-	yes
+_glCheckFramebufferStatusEXT_Exec	67228	67224: lwz r4,0x744c(r30)	fall	-	yes
+_glCheckFramebufferStatusEXT_Exec	67228	67218: beq cr7,0x67228	taken	67214: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCheckFramebufferStatusEXT_Exec	67234	67230: bl _gleCheckFramebufferStatus	fall	-	yes
+_glCheckFramebufferStatusEXT_Exec	6724c	67248: beq cr7,0x67254	fall	67244: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCheckFramebufferStatusEXT_Exec	67254	67250: bl 0x107db8	fall	-	yes
+_glCheckFramebufferStatusEXT_Exec	67254	67248: beq cr7,0x67254	taken	67244: cmpwi cr7,r0,__mh_bundle_header	yes
+_glClipPlane_Exec	5a104	5a0e8: ble cr7,0x5a104	taken	5a0e4: cmplwi cr7,r27,0x5	no
+_glClipPlane_Exec	5a14c	5a148: beq 0x5a150	fall	5a144: andi. r2,r0,0x10	yes
+_glClipPlane_Exec	5a150	5a14c: bl _gleModelMatInvert	fall	-	yes
+_glClipPlane_Exec	5a150	5a148: beq 0x5a150	taken	5a144: andi. r2,r0,0x10	yes
+_glClipPlane_Exec	5a1fc	5a1f8: beq cr7,0x5a210	fall	5a1f4: cmpwi cr7,r0,__mh_bundle_header	yes
+_glClipPlane_Exec	5a210	5a1f8: beq cr7,0x5a210	taken	5a1f4: cmpwi cr7,r0,__mh_bundle_header	yes
+_glClipPlane_Exec	5a21c	5a218: lbz r0,0x31c(r2)	fall	-	yes
+_glClipPlane_Exec	5a21c	5a20c: b 0x5a21c	taken	-	yes
+_glColorMaterial_Exec	5df48	5df44: bgt cr7,0x5df54	fall	5df40: cmplwi cr7,r0,0x2	no
+_glColorMaterial_Exec	5df6c	5df30: beq cr7,0x5df6c	taken	5df2c: cmpwi cr7,r5,0x1600	no
+_glColorMaterial_Exec	5df6c	5df48: b 0x5df6c	taken	-	yes
+_glColorMaterial_Exec	5df6c	5df50: beq cr7,0x5df6c	taken	5df4c: cmpwi cr7,r5,0x1602	no
+_glColorMaterial_Exec	5df7c	5df78: bl _gleUpdateLightColorChangeFunc	fall	-	yes
+_glColorSubTable_Exec	60458	60454: beq cr7,0x604f4	fall	60450: cmpwi cr7,r27,__mh_bundle_header	no
+_glColorSubTable_Exec	60474	60470: bl _gleOffsetLimitImage	fall	-	yes
+_glColorSubTable_Exec	60484	60480: bl _gleBytesPerElement	fall	-	yes
+_glColorSubTable_Exec	60498	60494: bgt cr7,0x604bc	fall	60484: cmpw cr7,r28,r29	yes
+_glColorSubTable_Exec	604a0	6049c: bne cr7,0x604ac	fall	60498: cmpwi cr7,r3,__mh_bundle_header	yes
+_glColorSubTable_Exec	604ac	604a8: bl _glePixelBytes	fall	-	yes
+_glColorSubTable_Exec	604ac	6049c: bne cr7,0x604ac	taken	60498: cmpwi cr7,r3,__mh_bundle_header	yes
+_glColorSubTable_Exec	604d4	604b8: beq cr7,0x604d4	taken	604b4: cmpw cr7,r26,r0	yes
+_glColorSubTable_Exec	604e0	604dc: beq cr7,0x604ec	fall	604d8: cmpwi cr7,r0,__mh_bundle_header	yes
+_glColorSubTable_Exec	604ec	604e8: bl _gleSynchronizePluginBuffer	fall	-	yes
+_glColorSubTable_Exec	604ec	604dc: beq cr7,0x604ec	taken	604d8: cmpwi cr7,r0,__mh_bundle_header	yes
+_glColorSubTable_Exec	60520	6051c: beq 0x6068c	fall	60518: or. r29,r3,r3	no
+_glColorSubTable_Exec	60530	6052c: bne 0x60584	fall	60528: andi. r9,r2,0x10	yes
+_glColorSubTable_Exec	60538	60534: beq 0x6055c	fall	60530: andi. r9,r2,0x40	yes
+_glColorSubTable_ListExec	5fff0	5ffec: beq 0x6016c	fall	5ffe8: or. r28,r3,r3	no
+_glColorSubTable_ListExec	60004	60000: bne 0x60058	fall	5fffc: andi. r9,r2,0x10	yes
+_glColorSubTable_ListExec	6000c	60008: beq 0x60030	fall	60004: andi. r9,r2,0x40	yes
+_glColorSubTable_ListExec	6002c	60028: bl _gleUploadPluginTextureLevel	fall	-	yes
+_glColorSubTable_ListExec	60030	60008: beq 0x60030	taken	60004: andi. r9,r2,0x40	yes
+_glColorSubTable_ListExec	6003c	60038: bne cr7,0x60050	fall	60034: cmpwi cr7,r0,__mh_bundle_header	yes
+_glColorSubTable_ListExec	6004c	60048: bl _gleAllocateTextureLevel	fall	-	yes
+_glColorSubTable_ListExec	60050	6004c: lbz r2,0xb(r26)	fall	-	yes
+_glColorSubTable_ListExec	60050	60038: bne cr7,0x60050	taken	60034: cmpwi cr7,r0,__mh_bundle_header	yes
+_glColorSubTable_ListExec	60058	60054: stb r0,0xb(r26)	fall	-	yes
+_glColorSubTable_ListExec	60058	60000: bne 0x60058	taken	5fffc: andi. r9,r2,0x10	yes
+_glColorSubTable_ListExec	60058	6002c: b 0x60058	taken	-	yes
+_glColorSubTable_ListExec	60090	6008c: bl _gleModifyPluginTextureLevel	fall	-	yes
+_glColorSubTable_ListExec	600a8	600a4: beq cr7,0x600d8	fall	600a0: cmpw cr7,r2,r0	yes
+_glColorSubTable_ListExec	600b0	600ac: bgt cr7,0x600c0	fall	600a8: cmplwi cr7,r2,0x80d1	yes
+_glColorTable_Exec	5fc10	5fc0c: beq cr7,0x5fc94	fall	5fc00: cmpwi cr7,r30,__mh_bundle_header	no
+_glColorTable_Exec	5fc2c	5fc28: bl _gleOffsetLimitImage	fall	-	yes
+_glColorTable_Exec	5fc3c	5fc38: bl _gleBytesPerElement	fall	-	yes
+_glColorTable_Exec	5fc50	5fc4c: bgt cr7,0x5fd1c	fall	5fc3c: cmpw cr7,r28,r29	yes
+_glColorTable_Exec	5fc58	5fc54: bne cr7,0x5fc64	fall	5fc50: cmpwi cr7,r3,__mh_bundle_header	yes
+_glColorTable_Exec	5fc64	5fc60: bl _glePixelBytes	fall	-	yes
+_glColorTable_Exec	5fc64	5fc54: bne cr7,0x5fc64	taken	5fc50: cmpwi cr7,r3,__mh_bundle_header	yes
+_glColorTable_Exec	5fc74	5fc70: bne cr7,0x5fd1c	fall	5fc6c: cmpw cr7,r26,r0	yes
+_glColorTable_Exec	5fc80	5fc7c: beq cr7,0x5fc8c	fall	5fc78: cmpwi cr7,r0,__mh_bundle_header	yes
+_glColorTable_Exec	5fc8c	5fc88: bl _gleSynchronizePluginBuffer	fall	-	yes
+_glColorTable_Exec	5fc8c	5fc7c: beq cr7,0x5fc8c	taken	5fc78: cmpwi cr7,r0,__mh_bundle_header	yes
+_glColorTable_Exec	5fca8	5fca4: bne cr4,0x5fcc8	fall	5fca0: cmpwi cr4,r26,__mh_bundle_header	no
+_glColorTable_Exec	5fcb4	5fcb0: beq cr7,0x5fcc8	fall	5fcac: cmpwi cr7,r0,__mh_bundle_header	yes
+_glColorTable_Exec	5fcc0	5fcbc: bne cr7,0x5ff10	fall	5fcb8: cmpwi cr7,r0,__mh_bundle_header	yes
+_glColorTable_ListExec	5f644	5f640: beq 0x5f870	fall	5f63c: or. r28,r3,r3	no
+_glColorTable_ListExec	5f658	5f654: beq cr7,0x5f68c	fall	5f650: cmpwi cr7,r2,0x1000	yes
+_glColorTable_ListExec	5f660	5f65c: bne cr7,0x5f66c	fall	5f658: cmpwi cr7,r2,__mh_bundle_header	yes
+_glColorTable_ListExec	5f66c	5f65c: bne cr7,0x5f66c	taken	5f658: cmpwi cr7,r2,__mh_bundle_header	yes
+_glColorTable_ListExec	5f674	5f670: beq 0x5f68c	fall	5f66c: andi. r0,r9,0xc00	yes
+_glColorTable_ListExec	5f680	5f67c: bne cr7,0x5f870	fall	5f678: cmpwi cr7,r0,__mh_bundle_header	yes
+_glColorTable_ListExec	5f68c	5f654: beq cr7,0x5f68c	taken	5f650: cmpwi cr7,r2,0x1000	yes
+_glColorTable_ListExec	5f68c	5f668: b 0x5f68c	taken	-	yes
+_glColorTable_ListExec	5f68c	5f670: beq 0x5f68c	taken	5f66c: andi. r0,r9,0xc00	yes
+_glColorTable_ListExec	5f69c	5f698: beq 0x5f700	fall	5f694: andi. r2,r0,0x20	yes
+_glColorTable_ListExec	5f6b4	5f6b0: bl _gleDeletePluginTextureLevel	fall	-	yes
+_glColorTable_ListExec	5f6c0	5f6bc: beq cr7,0x5f6f4	fall	5f6b8: cmpwi cr7,r0,__mh_bundle_header	yes
+_glColorTable_ListExec	5f6cc	5f6c8: bne 0x5f6e4	fall	5f6c4: andi. r0,r2,0x1	yes
+_glColorTable_ListExec	5f6dc	5f6d8: bl _gleFreeTextureLevel	fall	-	yes
+_glCombinerInputNV_Exec	b3368	b3364: blt cr7,0xb3378	fall	b3360: cmpwi cr7,r4,__mh_bundle_header	no
+_glCombinerInputNV_Exec	b3390	b3374: blt cr7,0xb3390	taken	b3370: cmpw cr7,r4,r0	yes
+_glCombinerInputNV_Exec	b3398	b3394: beq cr6,0xb33a8	fall	b3390: cmpwi cr6,r5,0x1906	yes
+_glCombinerInputNV_Exec	b33a4	b33a0: beq cr7,0xb33ac	fall	b3398: cmpwi cr7,r5,0x1907	yes
+_glCombinerInputNV_Exec	b33a8	b3394: beq cr6,0xb33a8	taken	b3390: cmpwi cr6,r5,0x1906	yes
+_glCombinerInputNV_Exec	b33ac	b33a8: li r0,__mh_bundle_header	fall	-	yes
+_glCombinerInputNV_Exec	b33ac	b33a0: beq cr7,0xb33ac	taken	b3398: cmpwi cr7,r5,0x1907	yes
+_glCombinerInputNV_Exec	b33b4	b33b0: bgt cr7,0xb3378	fall	b33ac: cmplwi cr7,r6,0x3	yes
+_glCombinerInputNV_Exec	b33bc	b33b8: ble cr7,0xb33d0	fall	b33b4: cmplwi cr7,r7,0x84bf	yes
+_glCombinerInputNV_Exec	b33d0	b33cc: blt cr7,0xb33fc	fall	b33c8: cmplw cr7,r7,r2	yes
+_glCombinerInputNV_Exec	b33d0	b33b8: ble cr7,0xb33d0	taken	b33b4: cmplwi cr7,r7,0x84bf	yes
+_glCombinerInputNV_Exec	b33d8	b33d4: beq cr7,0xb33fc	fall	b33d0: cmpwi cr7,r7,0xb60	yes
+_glCombinerInputNV_Exec	b33e0	b33dc: bgt cr7,0xb33ec	fall	b33d8: cmplwi cr7,r7,0xb60	yes
+_glCombinerInputNV_Exec	b33e8	b33e4: beq cr7,0xb33fc	fall	b33e0: cmpwi cr7,r7,__mh_bundle_header	yes
+_glCombinerOutputNV_Exec	b34c8	b34c4: blt cr7,0xb35d0	fall	b34c0: cmpwi cr7,r4,__mh_bundle_header	no
+_glCombinerOutputNV_Exec	b34d8	b34d4: bge cr7,0xb35d0	fall	b34d0: cmpw cr7,r4,r0	yes
+_glCombinerOutputNV_Exec	b34e0	b34dc: beq cr7,0xb34f0	fall	b34d8: cmpwi cr7,r5,0x1906	yes
+_glCombinerOutputNV_Exec	b34ec	b34e8: beq cr7,0xb3504	fall	b34e0: cmpwi cr7,r5,0x1907	yes
+_glCombinerOutputNV_Exec	b34f0	b34dc: beq cr7,0xb34f0	taken	b34d8: cmpwi cr7,r5,0x1906	yes
+_glCombinerOutputNV_Exec	b34fc	b34f8: bne cr7,0xb362c	fall	b34f0: cmpwi cr7,r9,__mh_bundle_header	yes
+_glCombinerOutputNV_Exec	b3504	b3500: bne cr7,0xb362c	fall	b34fc: cmpwi cr7,r29,__mh_bundle_header	yes
+_glCombinerOutputNV_Exec	b3504	b34e8: beq cr7,0xb3504	taken	b34e0: cmpwi cr7,r5,0x1907	yes
+_glCombinerOutputNV_Exec	b350c	b3508: beq cr6,0xb351c	fall	b3504: cmpwi cr6,r10,__mh_bundle_header	yes
+_glCombinerOutputNV_Exec	b351c	b3518: bne cr7,0xb35d0	fall	b3514: cmpw cr7,r10,r0	yes
+_glCombinerOutputNV_Exec	b351c	b3508: beq cr6,0xb351c	taken	b3504: cmpwi cr6,r10,__mh_bundle_header	yes
+_glCombinerOutputNV_Exec	b352c	b3528: beq cr7,0xb354c	fall	b3524: cmpw cr7,r6,r0	yes
+_glCombinerOutputNV_Exec	b3534	b3530: bgt cr7,0xb3540	fall	b352c: cmplwi cr7,r6,0x853e	yes
+_glCombinerOutputNV_Exec	b353c	b3538: beq cr7,0xb354c	fall	b3534: cmpwi cr7,r6,__mh_bundle_header	yes
+_glCombinerParameterfNV_Exec	b3074	b3070: bgt cr7,0xb3080	fall	b3064: cmplwi cr7,r2,0x1	no
+_glCombinerParameterfNV_Exec	b307c	b3078: bl _glCombinerParameterfvNV_Exec	fall	-	yes
+_glCombinerParameterfvNV_Exec	b2cfc	b2cf8: beq cr7,0xb2e78	fall	b2cf4: cmpw cr7,r4,r0	no
+_glCombinerParameterfvNV_Exec	b2d24	b2d20: bge cr7,0xb2d30	fall	b2d14: fcmpu cr7,f11,f0	no
+_glCombinerParameterfvNV_Exec	b2d58	b2d54: bge cr7,0xb2d64	fall	b2d50: fcmpu cr7,f12,f10	no
+_glCombinerParameterfvNV_Exec	b2d8c	b2d88: bge cr7,0xb2d98	fall	b2d84: fcmpu cr7,f0,f10	no
+_glCombinerParameterfvNV_Exec	b2dc0	b2dbc: bge cr7,0xb2dcc	fall	b2db8: fcmpu cr7,f13,f10	no
+_glCombinerParameterfvNV_Exec	b2e18	b2e14: blt cr7,0xb2e4c	fall	b2e10: fcmpu cr7,f12,f0	no
+_glCombinerParameterfvNV_Exec	b2e64	b2e48: ble cr7,0xb2e64	taken	b2e44: fcmpu cr7,f12,f0	yes
+_glCombinerParameteriNV_Exec	b3314	b3310: bgt cr7,0xb3320	fall	b3304: cmplwi cr7,r2,0x1	no
+_glCombinerParameteriNV_Exec	b331c	b3318: bl _glCombinerParameterivNV_Exec	fall	-	yes
+_glCombinerParameterivNV_Exec	b3104	b3100: bgt cr7,0xb32d0	fall	b30fc: cmplwi cr7,r0,0x1	no
+_glCombinerParameterivNV_Exec	b3118	b3114: beq cr7,0xb32bc	fall	b3110: cmpw cr7,r4,r0	no
+_glCombinerParameterivNV_Exec	b311c	b3104: b 0xb311c	taken	-	yes
+_glCombinerParameterivNV_Exec	b31a0	b319c: bge cr7,0xb31ac	fall	b3180: fcmpu cr7,f10,f0	yes
+_glCombinerParameterivNV_Exec	b31ac	b319c: bge cr7,0xb31ac	taken	b3180: fcmpu cr7,f10,f0	yes
+_glCombinerParameterivNV_Exec	b31bc	b31b8: ble cr7,0xb31c4	fall	b31b4: fcmpu cr7,f10,f11	yes
+_glCombinerParameterivNV_Exec	b31c4	b31c0: lfs f10,0x5da8(r2)	fall	-	yes
+_glCombinerParameterivNV_Exec	b31c4	b31a8: b 0xb31c4	taken	-	yes
+_glCombinerParameterivNV_Exec	b31c4	b31b8: ble cr7,0xb31c4	taken	b31b4: fcmpu cr7,f10,f11	yes
+_glCombinerParameterivNV_Exec	b31d4	b31d0: bge cr7,0xb31e0	fall	b31cc: fcmpu cr7,f12,f11	yes
+_glCombinerParameterivNV_Exec	b31e0	b31d0: bge cr7,0xb31e0	taken	b31cc: fcmpu cr7,f12,f11	yes
+_glCombinerParameterivNV_Exec	b31f0	b31ec: ble cr7,0xb31f8	fall	b31e8: fcmpu cr7,f12,f11	yes
+_glCombinerParameterivNV_Exec	b31f8	b31f4: lfs f12,0x5da8(r2)	fall	-	yes
+_glCombinerParameterivNV_Exec	b31f8	b31dc: b 0xb31f8	taken	-	yes
+_glCombinerParameterivNV_Exec	b31f8	b31ec: ble cr7,0xb31f8	taken	b31e8: fcmpu cr7,f12,f11	yes
+_glCombinerParameterivNV_Exec	b3208	b3204: bge cr7,0xb3214	fall	b3200: fcmpu cr7,f13,f11	yes
+_glCombinerStageParameterfvNV_Exec	b2f08	b2f04: blt cr7,0xb2f18	fall	b2f00: cmpwi cr7,r4,__mh_bundle_header	no
+_glCombinerStageParameterfvNV_Exec	b2f30	b2f14: blt cr7,0xb2f30	taken	b2f10: cmpw cr7,r4,r0	yes
+_glCombinerStageParameterfvNV_Exec	b2f40	b2f3c: bgt cr7,0xb2f18	fall	b2f38: cmplwi cr7,r5,0x1	yes
+_glCombinerStageParameterfvNV_Exec	b2f60	b2f5c: bge cr7,0xb2f6c	fall	b2f50: fcmpu cr7,f11,f0	yes
+_glCombinerStageParameterfvNV_Exec	b2f6c	b2f5c: bge cr7,0xb2f6c	taken	b2f50: fcmpu cr7,f11,f0	yes
+_glCombinerStageParameterfvNV_Exec	b2f7c	b2f78: ble cr7,0xb2f84	fall	b2f74: fcmpu cr7,f11,f10	yes
+_glCombinerStageParameterfvNV_Exec	b2f84	b2f80: lfs f11,0x5f8c(r2)	fall	-	yes
+_glCombinerStageParameterfvNV_Exec	b2f84	b2f68: b 0xb2f84	taken	-	yes
+_glCombinerStageParameterfvNV_Exec	b2f84	b2f78: ble cr7,0xb2f84	taken	b2f74: fcmpu cr7,f11,f10	yes
+_glCombinerStageParameterfvNV_Exec	b2f94	b2f90: bge cr7,0xb2fa0	fall	b2f8c: fcmpu cr7,f0,f10	yes
+_glCombinerStageParameterfvNV_Exec	b2fa0	b2f90: bge cr7,0xb2fa0	taken	b2f8c: fcmpu cr7,f0,f10	yes
+_glCombinerStageParameterfvNV_Exec	b2fb0	b2fac: ble cr7,0xb2fb8	fall	b2fa8: fcmpu cr7,f0,f10	yes
+_glCombinerStageParameterfvNV_Exec	b2fb8	b2fb4: lfs f0,0x5f8c(r2)	fall	-	yes
+_glCombinerStageParameterfvNV_Exec	b2fb8	b2f9c: b 0xb2fb8	taken	-	yes
+_glCombinerStageParameterfvNV_Exec	b2fb8	b2fac: ble cr7,0xb2fb8	taken	b2fa8: fcmpu cr7,f0,f10	yes
+_glCombinerStageParameterfvNV_Exec	b2fc8	b2fc4: bge cr7,0xb2fd4	fall	b2fc0: fcmpu cr7,f13,f10	yes
+_glCompressedTexImage2D_Exec	91ecc	91ec8: bne cr7,0x91eec	fall	91ec4: cmpwi cr7,r28,__mh_bundle_header	no
+_glCompressedTexImage2D_Exec	91ed8	91ed4: beq cr7,0x91eec	fall	91ed0: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCompressedTexImage2D_Exec	91ee4	91ee0: bne cr7,0x92124	fall	91edc: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCompressedTexImage2D_Exec	91ef8	91ef4: beq cr7,0x91f28	fall	91ef0: cmpwi cr7,r30,__mh_bundle_header	no
+_glCompressedTexImage2D_Exec	91f08	91f04: bgt cr7,0x91f84	fall	91f00: cmpw cr7,r2,r0	yes
+_glCompressedTexImage2D_Exec	91f14	91f10: beq cr7,0x91f20	fall	91f0c: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCompressedTexImage2D_Exec	91f20	91f1c: bl _gleSynchronizePluginBuffer	fall	-	yes
+_glCompressedTexImage2D_Exec	91f20	91f10: beq cr7,0x91f20	taken	91f0c: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCompressedTexImage2D_Exec	91f54	91f50: beq 0x92124	fall	91f4c: or. r27,r3,r3	yes
+_glCompressedTexImage2D_Exec	91f68	91f64: beq cr7,0x91f9c	fall	91f60: cmpwi cr7,r2,0x1000	yes
+_glCompressedTexImage2D_Exec	91f70	91f6c: bne cr7,0x91f7c	fall	91f68: cmpwi cr7,r2,__mh_bundle_header	yes
+_glCompressedTexImage2D_Exec	91f7c	91f6c: bne cr7,0x91f7c	taken	91f68: cmpwi cr7,r2,__mh_bundle_header	yes
+_glCompressedTexImage2D_Exec	91f9c	91f64: beq cr7,0x91f9c	taken	91f60: cmpwi cr7,r2,0x1000	yes
+_glCompressedTexImage2D_Exec	91f9c	91f78: b 0x91f9c	taken	-	yes
+_glCompressedTexImage2D_Exec	91f9c	91f80: beq 0x91f9c	taken	91f7c: andi. r0,r9,0xc00	yes
+_glCompressedTexImage3D_Exec	91c14	91c10: bne cr7,0x91c34	fall	91c0c: cmpwi cr7,r28,__mh_bundle_header	no
+_glCompressedTexImage3D_Exec	91c20	91c1c: beq cr7,0x91c34	fall	91c18: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCompressedTexImage3D_Exec	91c2c	91c28: bne cr7,0x91e70	fall	91c24: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCompressedTexImage3D_Exec	91c40	91c3c: beq cr7,0x91c70	fall	91c38: cmpwi cr7,r30,__mh_bundle_header	no
+_glCompressedTexImage3D_Exec	91c50	91c4c: bgt cr7,0x91cd0	fall	91c48: cmpw cr7,r2,r0	yes
+_glCompressedTexImage3D_Exec	91c5c	91c58: beq cr7,0x91c68	fall	91c54: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCompressedTexImage3D_Exec	91c68	91c64: bl _gleSynchronizePluginBuffer	fall	-	yes
+_glCompressedTexImage3D_Exec	91c68	91c58: beq cr7,0x91c68	taken	91c54: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCompressedTexImage3D_Exec	91ca0	91c9c: beq 0x91e70	fall	91c98: or. r27,r3,r3	yes
+_glCompressedTexImage3D_Exec	91cb4	91cb0: beq cr7,0x91ce8	fall	91cac: cmpwi cr7,r2,0x1000	yes
+_glCompressedTexImage3D_Exec	91cbc	91cb8: bne cr7,0x91cc8	fall	91cb4: cmpwi cr7,r2,__mh_bundle_header	yes
+_glCompressedTexImage3D_Exec	91cc8	91cb8: bne cr7,0x91cc8	taken	91cb4: cmpwi cr7,r2,__mh_bundle_header	yes
+_glCompressedTexImage3D_Exec	91ce8	91cb0: beq cr7,0x91ce8	taken	91cac: cmpwi cr7,r2,0x1000	yes
+_glCompressedTexImage3D_Exec	91ce8	91cc4: b 0x91ce8	taken	-	yes
+_glCompressedTexImage3D_Exec	91ce8	91ccc: beq 0x91ce8	taken	91cc8: andi. r0,r9,0xc00	yes
+_glCompressedTexSubImage2D_Exec	92794	92790: beq cr4,0x927c4	fall	9278c: cmpwi cr4,r28,__mh_bundle_header	no
+_glCompressedTexSubImage2D_Exec	927bc	927a0: ble cr7,0x927bc	taken	9279c: cmpw cr7,r2,r0	yes
+_glCompressedTexSubImage2D_Exec	92804	92800: beq 0x92d30	fall	927fc: or. r19,r3,r3	no
+_glCompressedTexSubImage2D_Exec	92818	92814: ble cr7,0x9281c	fall	9280c: cmplwi cr7,r2,0x5	yes
+_glCompressedTexSubImage2D_Exec	9281c	92818: li r18,__mh_bundle_header	fall	-	yes
+_glCompressedTexSubImage2D_Exec	9281c	92814: ble cr7,0x9281c	taken	9280c: cmplwi cr7,r2,0x5	yes
+_glCompressedTexSubImage2D_Exec	92834	92830: beq cr4,0x92a30	fall	?	yes
+_glCompressedTexSubImage2D_Exec	92840	9283c: blt cr7,0x92a18	fall	92838: cmpw cr7,r27,r0	yes
+_glCompressedTexSubImage2D_Exec	9284c	92848: bgt cr7,0x92a18	fall	92844: cmpw cr7,r27,r0	yes
+_glCompressedTexSubImage2D_Exec	92864	92860: beq 0x92a18	fall	9285c: andi. r2,r0,0x1	yes
+_glCompressedTexSubImage2D_Exec	928c4	928c0: bctrl 	fall	-	yes
+_glCompressedTexSubImage2D_Exec	928cc	928c8: beq cr7,0x92a18	fall	928c4: cmpwi cr7,r3,__mh_bundle_header	yes
+_glCompressedTexSubImage2D_Exec	928f4	928f0: beq cr7,0x9294c	fall	928ec: cmpwi cr7,r2,__mh_bundle_header	yes
+_glCompressedTexSubImage3D_Exec	921e0	921dc: beq cr4,0x92210	fall	921d8: cmpwi cr4,r28,__mh_bundle_header	no
+_glCompressedTexSubImage3D_Exec	92208	921ec: ble cr7,0x92208	taken	921e8: cmpw cr7,r2,r0	yes
+_glCompressedTexSubImage3D_Exec	92254	92250: beq 0x92720	fall	9224c: or. r18,r3,r3	no
+_glCompressedTexSubImage3D_Exec	92264	92260: beq cr4,0x92444	fall	?	yes
+_glCompressedTexSubImage3D_Exec	92270	9226c: blt cr7,0x9242c	fall	92268: cmpw cr7,r27,r0	yes
+_glCompressedTexSubImage3D_Exec	9227c	92278: bgt cr7,0x9242c	fall	92274: cmpw cr7,r27,r0	yes
+_glCompressedTexSubImage3D_Exec	9228c	92288: beq 0x9242c	fall	92284: andi. r2,r0,0x1	yes
+_glCompressedTexSubImage3D_Exec	922ec	922e8: bctrl 	fall	-	yes
+_glCompressedTexSubImage3D_Exec	922f4	922f0: beq cr7,0x9242c	fall	922ec: cmpwi cr7,r3,__mh_bundle_header	yes
+_glCompressedTexSubImage3D_Exec	9231c	92318: beq cr7,0x9236c	fall	92314: cmpwi cr7,r2,__mh_bundle_header	yes
+_glCompressedTexSubImage3D_Exec	92328	92324: bne 0x92350	fall	92320: andi. r0,r9,0x1	yes
+_glCompressedTexSubImage3D_Exec	9233c	92338: bne cr7,0x92350	fall	92334: cmpw cr7,r0,r2	yes
+_glConvolutionParameterfv_Exec	69884	69880: beq cr7,0x69898	fall	6987c: cmpw cr7,r4,r0	no
+_glConvolutionParameteri_Exec	69518	69514: beq cr7,0x69530	fall	69510: cmpw cr7,r4,r0	no
+_glConvolutionParameteri_Exec	6952c	69528: beq cr7,0x69540	fall	69524: cmpw cr7,r4,r0	no
+_glConvolutionParameteriv_Exec	695bc	695b8: beq cr7,0x695d0	fall	695b4: cmpw cr7,r4,r0	no
+_glCopyColorSubTable_Exec	60db8	60db4: bge cr7,0x60fdc	fall	60db0: cmpwi cr7,r0,__mh_bundle_header	no
+_glCopyColorSubTable_Exec	60db8	60da8: bne cr7,0x60db8	taken	60da0: cmpwi cr7,r0,__mh_bundle_header	no
+_glCopyColorSubTable_Exec	60dd0	60dcc: beq 0x60dd4	fall	60dc8: or. r2,r9,r0	yes
+_glCopyColorSubTable_Exec	60dd4	60dd0: bl _gleUpdateMatrixFunc	fall	-	yes
+_glCopyColorSubTable_Exec	60dd4	60dcc: beq 0x60dd4	taken	60dc8: or. r2,r9,r0	yes
+_glCopyColorSubTable_Exec	60de0	60ddc: beq cr7,0x60fdc	fall	60dd8: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyColorSubTable_Exec	60df8	60df4: beq cr7,0x60e1c	fall	60dec: cmpwi cr7,r4,__mh_bundle_header	yes
+_glCopyColorSubTable_Exec	60e04	60e00: beq cr7,0x60e1c	fall	60dfc: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyColorSubTable_Exec	60e10	60e0c: bl _gleUpdateFramebufferCompleteness	fall	-	yes
+_glCopyColorSubTable_Exec	60e1c	60e18: stw r0,0x310(r30)	fall	-	yes
+_glCopyColorSubTable_Exec	60e1c	60df4: beq cr7,0x60e1c	taken	60dec: cmpwi cr7,r4,__mh_bundle_header	yes
+_glCopyColorSubTable_Exec	60e1c	60e00: beq cr7,0x60e1c	taken	60dfc: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyColorSubTable_Exec	60e28	60e24: bne cr7,0x60e34	fall	60e20: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyColorSubTable_Exec	60e34	60e30: beq cr7,0x60eb8	fall	60e2c: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyColorSubTable_Exec	60e34	60e24: bne cr7,0x60e34	taken	60e20: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyColorSubTable_Exec	60e3c	60e38: addi r2,r29,0x14	fall	-	yes
+_glCopyColorSubTable_Exec	60e3c	60e54: ble cr7,0x60e3c	taken	60e50: cmpwi cr7,r9,0x8	yes
+_glCopyColorSubTable_Exec	60e4c	60e48: bne cr7,0x60ea8	fall	60e44: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyConvolutionFilter1D_Exec	699b4	699b0: bge cr7,0x69bdc	fall	699ac: cmpwi cr7,r0,__mh_bundle_header	no
+_glCopyConvolutionFilter1D_Exec	699b4	699a4: bne cr7,0x699b4	taken	699a0: cmpwi cr7,r0,__mh_bundle_header	no
+_glCopyConvolutionFilter1D_Exec	699cc	699c8: beq 0x699d4	fall	699c4: or. r2,r9,r0	yes
+_glCopyConvolutionFilter1D_Exec	699d4	699d0: bl _gleUpdateMatrixFunc	fall	-	yes
+_glCopyConvolutionFilter1D_Exec	699d4	699c8: beq 0x699d4	taken	699c4: or. r2,r9,r0	yes
+_glCopyConvolutionFilter1D_Exec	699e0	699dc: beq cr7,0x69bdc	fall	699d8: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyConvolutionFilter1D_Exec	699f8	699f4: beq cr7,0x69a1c	fall	699ec: cmpwi cr7,r4,__mh_bundle_header	yes
+_glCopyConvolutionFilter1D_Exec	69a04	69a00: beq cr7,0x69a1c	fall	699fc: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyConvolutionFilter1D_Exec	69a10	69a0c: bl _gleUpdateFramebufferCompleteness	fall	-	yes
+_glCopyConvolutionFilter1D_Exec	69a1c	69a18: stw r0,0x310(r30)	fall	-	yes
+_glCopyConvolutionFilter1D_Exec	69a1c	699f4: beq cr7,0x69a1c	taken	699ec: cmpwi cr7,r4,__mh_bundle_header	yes
+_glCopyConvolutionFilter1D_Exec	69a1c	69a00: beq cr7,0x69a1c	taken	699fc: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyConvolutionFilter1D_Exec	69a28	69a24: bne cr7,0x69a34	fall	69a20: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyConvolutionFilter1D_Exec	69a34	69a30: beq cr7,0x69ab8	fall	69a2c: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyConvolutionFilter1D_Exec	69a34	69a24: bne cr7,0x69a34	taken	69a20: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyConvolutionFilter1D_Exec	69a3c	69a38: addi r2,r29,0x14	fall	-	yes
+_glCopyConvolutionFilter1D_Exec	69a3c	69a54: ble cr7,0x69a3c	taken	69a50: cmpwi cr7,r9,0x8	yes
+_glCopyConvolutionFilter1D_Exec	69a4c	69a48: bne cr7,0x69aa8	fall	69a44: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyConvolutionFilter2D_Exec	69cf0	69cec: bge cr7,0x69f18	fall	69ce8: cmpwi cr7,r0,__mh_bundle_header	no
+_glCopyConvolutionFilter2D_Exec	69cf0	69ce0: bne cr7,0x69cf0	taken	69cdc: cmpwi cr7,r0,__mh_bundle_header	no
+_glCopyConvolutionFilter2D_Exec	69d08	69d04: beq 0x69d10	fall	69d00: or. r2,r9,r0	yes
+_glCopyConvolutionFilter2D_Exec	69d10	69d0c: bl _gleUpdateMatrixFunc	fall	-	yes
+_glCopyConvolutionFilter2D_Exec	69d10	69d04: beq 0x69d10	taken	69d00: or. r2,r9,r0	yes
+_glCopyConvolutionFilter2D_Exec	69d1c	69d18: beq cr7,0x69f18	fall	69d14: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyConvolutionFilter2D_Exec	69d34	69d30: beq cr7,0x69d58	fall	69d28: cmpwi cr7,r4,__mh_bundle_header	yes
+_glCopyConvolutionFilter2D_Exec	69d40	69d3c: beq cr7,0x69d58	fall	69d38: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyConvolutionFilter2D_Exec	69d4c	69d48: bl _gleUpdateFramebufferCompleteness	fall	-	yes
+_glCopyConvolutionFilter2D_Exec	69d58	69d54: stw r0,0x310(r30)	fall	-	yes
+_glCopyConvolutionFilter2D_Exec	69d58	69d30: beq cr7,0x69d58	taken	69d28: cmpwi cr7,r4,__mh_bundle_header	yes
+_glCopyConvolutionFilter2D_Exec	69d58	69d3c: beq cr7,0x69d58	taken	69d38: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyConvolutionFilter2D_Exec	69d64	69d60: bne cr7,0x69d70	fall	69d5c: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyConvolutionFilter2D_Exec	69d70	69d6c: beq cr7,0x69df4	fall	69d68: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyConvolutionFilter2D_Exec	69d70	69d60: bne cr7,0x69d70	taken	69d5c: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyConvolutionFilter2D_Exec	69d78	69d74: addi r2,r29,0x14	fall	-	yes
+_glCopyConvolutionFilter2D_Exec	69d78	69d90: ble cr7,0x69d78	taken	69d8c: cmpwi cr7,r9,0x8	yes
+_glCopyConvolutionFilter2D_Exec	69d88	69d84: bne cr7,0x69de4	fall	69d80: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyPixels_ListExec	61e14	61e10: beq cr7,0x62134	fall	61e08: cmpwi cr7,r0,__mh_bundle_header	no
+_glCopyPixels_ListExec	61e20	61e1c: beq cr7,0x620fc	fall	61e18: cmpwi cr7,r0,0x1c01	yes
+_glCopyPixels_ListExec	61e28	61e24: bgt cr7,0x61e34	fall	61e20: cmplwi cr7,r0,0x1c01	yes
+_glCopyPixels_ListExec	61e30	61e2c: beq cr7,0x61e50	fall	61e28: cmpwi cr7,r0,0x1c00	yes
+_glCopyPixels_ListExec	61e34	61e24: bgt cr7,0x61e34	taken	61e20: cmplwi cr7,r0,0x1c01	yes
+_glCopyPixels_ListExec	61e3c	61e38: beq cr7,0x62134	fall	61e34: cmpwi cr7,r0,0x1c02	yes
+_glCopyPixels_ListExec	61e40	61f18: bne cr7,0x61e40	taken	61f14: cmpwi cr7,r0,__mh_bundle_header	no
+_glCopyPixels_ListExec	61e50	61e2c: beq cr7,0x61e50	taken	61e28: cmpwi cr7,r0,0x1c00	yes
+_glCopyPixels_ListExec	61e64	61e60: beq cr7,0x62134	fall	61e5c: fcmpu cr7,f0,f13	yes
+_glCopyPixels_ListExec	61e70	61e6c: beq cr7,0x62134	fall	61e68: fcmpu cr7,f0,f13	yes
+_glCopyPixels_ListExec	61e7c	61e78: beq cr7,0x62134	fall	61e74: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyPixels_ListExec	61e88	61e84: beq cr7,0x62134	fall	61e80: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyTexImage1D_Exec	9cef4	9cef0: bge cr7,0x9d118	fall	9ceec: cmpwi cr7,r0,__mh_bundle_header	no
+_glCopyTexImage1D_Exec	9cef4	9cee4: bne cr7,0x9cef4	taken	9ced4: cmpwi cr7,r0,__mh_bundle_header	no
+_glCopyTexImage1D_Exec	9cf0c	9cf08: beq 0x9cf10	fall	9cf04: or. r2,r9,r0	yes
+_glCopyTexImage1D_Exec	9cf10	9cf0c: bl _gleUpdateMatrixFunc	fall	-	yes
+_glCopyTexImage1D_Exec	9cf10	9cf08: beq 0x9cf10	taken	9cf04: or. r2,r9,r0	yes
+_glCopyTexImage1D_Exec	9cf1c	9cf18: beq cr7,0x9d118	fall	9cf14: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyTexImage1D_Exec	9cf34	9cf30: beq cr7,0x9cf58	fall	9cf28: cmpwi cr7,r4,__mh_bundle_header	yes
+_glCopyTexImage1D_Exec	9cf40	9cf3c: beq cr7,0x9cf58	fall	9cf38: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyTexImage1D_Exec	9cf4c	9cf48: bl _gleUpdateFramebufferCompleteness	fall	-	yes
+_glCopyTexImage1D_Exec	9cf58	9cf54: stw r0,0x310(r29)	fall	-	yes
+_glCopyTexImage1D_Exec	9cf58	9cf30: beq cr7,0x9cf58	taken	9cf28: cmpwi cr7,r4,__mh_bundle_header	yes
+_glCopyTexImage1D_Exec	9cf58	9cf3c: beq cr7,0x9cf58	taken	9cf38: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyTexImage1D_Exec	9cf64	9cf60: bne cr7,0x9cf70	fall	9cf5c: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyTexImage1D_Exec	9cf70	9cf6c: beq cr7,0x9cff4	fall	9cf68: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyTexImage1D_Exec	9cf70	9cf60: bne cr7,0x9cf70	taken	9cf5c: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyTexImage1D_Exec	9cf78	9cf74: addi r2,r30,0x14	fall	-	yes
+_glCopyTexImage1D_Exec	9cf78	9cf90: ble cr7,0x9cf78	taken	9cf8c: cmpwi cr7,r9,0x8	yes
+_glCopyTexImage1D_Exec	9cf88	9cf84: bne cr7,0x9cfe4	fall	9cf80: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyTexImage2D_Exec	53a9c	53a98: bge cr7,0x53cc0	fall	53a94: cmpwi cr7,r0,__mh_bundle_header	no
+_glCopyTexImage2D_Exec	53a9c	53a8c: bne cr7,0x53a9c	taken	53a70: cmpwi cr7,r0,__mh_bundle_header	no
+_glCopyTexImage2D_Exec	53ab4	53ab0: beq 0x53ab8	fall	53aac: or. r2,r9,r0	yes
+_glCopyTexImage2D_Exec	53ab8	53ab4: bl _gleUpdateMatrixFunc	fall	-	yes
+_glCopyTexImage2D_Exec	53ab8	53ab0: beq 0x53ab8	taken	53aac: or. r2,r9,r0	yes
+_glCopyTexImage2D_Exec	53ac4	53ac0: beq cr7,0x53cc0	fall	53abc: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyTexImage2D_Exec	53adc	53ad8: beq cr7,0x53b00	fall	53ad0: cmpwi cr7,r4,__mh_bundle_header	yes
+_glCopyTexImage2D_Exec	53ae8	53ae4: beq cr7,0x53b00	fall	53ae0: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyTexImage2D_Exec	53af4	53af0: bl _gleUpdateFramebufferCompleteness	fall	-	yes
+_glCopyTexImage2D_Exec	53b00	53afc: stw r0,0x310(r29)	fall	-	yes
+_glCopyTexImage2D_Exec	53b00	53ad8: beq cr7,0x53b00	taken	53ad0: cmpwi cr7,r4,__mh_bundle_header	yes
+_glCopyTexImage2D_Exec	53b00	53ae4: beq cr7,0x53b00	taken	53ae0: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyTexImage2D_Exec	53b0c	53b08: bne cr7,0x53b18	fall	53b04: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyTexImage2D_Exec	53b18	53b14: beq cr7,0x53b9c	fall	53b10: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyTexImage2D_Exec	53b18	53b08: bne cr7,0x53b18	taken	53b04: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyTexImage2D_Exec	53b20	53b1c: addi r2,r30,0x14	fall	-	yes
+_glCopyTexImage2D_Exec	53b20	53b38: ble cr7,0x53b20	taken	53b34: cmpwi cr7,r9,0x8	yes
+_glCopyTexImage2D_Exec	53b30	53b2c: bne cr7,0x53b8c	fall	53b28: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyTexSubImage1D_Exec	97d7c	97d78: bge cr7,0x97fa0	fall	97d74: cmpwi cr7,r0,__mh_bundle_header	no
+_glCopyTexSubImage1D_Exec	97d7c	97d6c: bne cr7,0x97d7c	taken	97d60: cmpwi cr7,r0,__mh_bundle_header	no
+_glCopyTexSubImage1D_Exec	97d94	97d90: beq 0x97d98	fall	97d8c: or. r2,r9,r0	yes
+_glCopyTexSubImage1D_Exec	97d98	97d94: bl _gleUpdateMatrixFunc	fall	-	yes
+_glCopyTexSubImage1D_Exec	97d98	97d90: beq 0x97d98	taken	97d8c: or. r2,r9,r0	yes
+_glCopyTexSubImage1D_Exec	97da4	97da0: beq cr7,0x97fa0	fall	97d9c: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyTexSubImage1D_Exec	97dbc	97db8: beq cr7,0x97de0	fall	97db0: cmpwi cr7,r4,__mh_bundle_header	yes
+_glCopyTexSubImage1D_Exec	97dc8	97dc4: beq cr7,0x97de0	fall	97dc0: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyTexSubImage1D_Exec	97dd4	97dd0: bl _gleUpdateFramebufferCompleteness	fall	-	yes
+_glCopyTexSubImage1D_Exec	97de0	97ddc: stw r0,0x310(r30)	fall	-	yes
+_glCopyTexSubImage1D_Exec	97de0	97db8: beq cr7,0x97de0	taken	97db0: cmpwi cr7,r4,__mh_bundle_header	yes
+_glCopyTexSubImage1D_Exec	97de0	97dc4: beq cr7,0x97de0	taken	97dc0: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyTexSubImage1D_Exec	97dec	97de8: bne cr7,0x97df8	fall	97de4: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyTexSubImage1D_Exec	97df8	97df4: beq cr7,0x97e7c	fall	97df0: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyTexSubImage1D_Exec	97df8	97de8: bne cr7,0x97df8	taken	97de4: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyTexSubImage1D_Exec	97e00	97dfc: addi r2,r29,0x14	fall	-	yes
+_glCopyTexSubImage1D_Exec	97e00	97e18: ble cr7,0x97e00	taken	97e14: cmpwi cr7,r9,0x8	yes
+_glCopyTexSubImage1D_Exec	97e10	97e0c: bne cr7,0x97e6c	fall	97e08: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyTexSubImage2D_Exec	986f0	986ec: bge cr7,0x98914	fall	986e8: cmpwi cr7,r0,__mh_bundle_header	no
+_glCopyTexSubImage2D_Exec	986f0	986e0: bne cr7,0x986f0	taken	986cc: cmpwi cr7,r0,__mh_bundle_header	no
+_glCopyTexSubImage2D_Exec	98708	98704: beq 0x9870c	fall	98700: or. r2,r9,r0	yes
+_glCopyTexSubImage2D_Exec	9870c	98708: bl _gleUpdateMatrixFunc	fall	-	yes
+_glCopyTexSubImage2D_Exec	9870c	98704: beq 0x9870c	taken	98700: or. r2,r9,r0	yes
+_glCopyTexSubImage2D_Exec	98718	98714: beq cr7,0x98914	fall	98710: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyTexSubImage2D_Exec	98730	9872c: beq cr7,0x98754	fall	98724: cmpwi cr7,r4,__mh_bundle_header	yes
+_glCopyTexSubImage2D_Exec	9873c	98738: beq cr7,0x98754	fall	98734: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyTexSubImage2D_Exec	98748	98744: bl _gleUpdateFramebufferCompleteness	fall	-	yes
+_glCopyTexSubImage2D_Exec	98754	98750: stw r0,0x310(r29)	fall	-	yes
+_glCopyTexSubImage2D_Exec	98754	9872c: beq cr7,0x98754	taken	98724: cmpwi cr7,r4,__mh_bundle_header	yes
+_glCopyTexSubImage2D_Exec	98754	98738: beq cr7,0x98754	taken	98734: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyTexSubImage2D_Exec	98760	9875c: bne cr7,0x9876c	fall	98758: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyTexSubImage2D_Exec	9876c	98768: beq cr7,0x987f0	fall	98764: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyTexSubImage2D_Exec	9876c	9875c: bne cr7,0x9876c	taken	98758: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyTexSubImage2D_Exec	98774	98770: addi r2,r30,0x14	fall	-	yes
+_glCopyTexSubImage2D_Exec	98774	9878c: ble cr7,0x98774	taken	98788: cmpwi cr7,r9,0x8	yes
+_glCopyTexSubImage2D_Exec	98784	98780: bne cr7,0x987e0	fall	9877c: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyTexSubImage3D_Exec	990dc	990d8: bge cr7,0x99300	fall	990d4: cmpwi cr7,r0,__mh_bundle_header	no
+_glCopyTexSubImage3D_Exec	990dc	990cc: bne cr7,0x990dc	taken	990b4: cmpwi cr7,r0,__mh_bundle_header	no
+_glCopyTexSubImage3D_Exec	990f4	990f0: beq 0x990f8	fall	990ec: or. r2,r9,r0	yes
+_glCopyTexSubImage3D_Exec	990f8	990f4: bl _gleUpdateMatrixFunc	fall	-	yes
+_glCopyTexSubImage3D_Exec	990f8	990f0: beq 0x990f8	taken	990ec: or. r2,r9,r0	yes
+_glCopyTexSubImage3D_Exec	99104	99100: beq cr7,0x99300	fall	990fc: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyTexSubImage3D_Exec	9911c	99118: beq cr7,0x99140	fall	99110: cmpwi cr7,r4,__mh_bundle_header	yes
+_glCopyTexSubImage3D_Exec	99128	99124: beq cr7,0x99140	fall	99120: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyTexSubImage3D_Exec	99134	99130: bl _gleUpdateFramebufferCompleteness	fall	-	yes
+_glCopyTexSubImage3D_Exec	99140	9913c: stw r0,0x310(r29)	fall	-	yes
+_glCopyTexSubImage3D_Exec	99140	99118: beq cr7,0x99140	taken	99110: cmpwi cr7,r4,__mh_bundle_header	yes
+_glCopyTexSubImage3D_Exec	99140	99124: beq cr7,0x99140	taken	99120: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyTexSubImage3D_Exec	9914c	99148: bne cr7,0x99158	fall	99144: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyTexSubImage3D_Exec	99158	99154: beq cr7,0x991dc	fall	99150: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyTexSubImage3D_Exec	99158	99148: bne cr7,0x99158	taken	99144: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCopyTexSubImage3D_Exec	99160	9915c: addi r2,r30,0x14	fall	-	yes
+_glCopyTexSubImage3D_Exec	99160	99178: ble cr7,0x99160	taken	99174: cmpwi cr7,r9,0x8	yes
+_glCopyTexSubImage3D_Exec	99170	9916c: bne cr7,0x991cc	fall	99168: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCreateShaderObjectARB_Exec	86e7c	86e60: beq cr7,0x86e7c	taken	86e5c: cmpw cr7,r4,r0	no
+_glCreateShaderObjectARB_Exec	86ea0	86e74: beq cr7,0x86ea0	taken	86e70: cmpw cr7,r4,r0	no
+_glCreateShaderObjectARB_Exec	86ea0	86e80: b 0x86ea0	taken	-	yes
+_glCreateShaderObjectARB_Exec	86eb0	86eac: bl _gleVecAlloc	fall	-	yes
+_glCreateShaderObjectARB_Exec	86ec4	86ec0: bl _gleGenHashNames	fall	-	yes
+_glCreateShaderObjectARB_Exec	86f28	86f24: beq cr7,0x86f30	fall	86f20: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCreateShaderObjectARB_Exec	86f30	86f2c: bl 0x107dd8	fall	-	yes
+_glCreateShaderObjectARB_Exec	86f30	86f24: beq cr7,0x86f30	taken	86f20: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCreateShaderObjectARB_Exec	86f34	86f30: bl 0x1082b8	fall	-	yes
+_glCreateShaderObjectARB_Exec	86f44	86f40: beq cr7,0x86f64	fall	86f3c: cmpw cr7,r27,r0	yes
+_glCreateShaderObjectARB_Exec	86f54	86f50: bne cr7,0x86f70	fall	86f4c: cmpw cr7,r27,r0	yes
+_glCreateShaderObjectARB_Exec	86f5c	86f58: beq 0x86f70	fall	86f54: addic. r2,r30,0x34	yes
+_glCreateShaderObjectARB_Exec	86f64	86f40: beq cr7,0x86f64	taken	86f3c: cmpw cr7,r27,r0	yes
+_glCreateShaderObjectARB_Exec	86f6c	86f68: beq cr7,0x86f70	fall	86f64: cmpwi cr7,r30,0xffcc	yes
+_glCreateShaderObjectARB_Exec	86f6c	86f60: b 0x86f6c	taken	-	yes
+_glCullFace_Exec	39448	3942c: blt cr7,0x39448	taken	39428: cmpwi cr7,r0,__mh_bundle_header	no
+_glCullFace_Exec	39450	3944c: blt cr7,0x39460	fall	39448: cmplwi cr7,r4,0x404	yes
+_glCullFace_Exec	39458	39454: ble cr7,0x39474	fall	39450: cmplwi cr7,r4,0x405	yes
+_glCullFace_Exec	39460	3945c: beq cr7,0x39474	fall	39458: cmpwi cr7,r4,0x408	yes
+_glCullFace_Exec	39460	3944c: blt cr7,0x39460	taken	39448: cmplwi cr7,r4,0x404	yes
+_glCullFace_Exec	3946c	39468: bne cr7,0x39474	fall	39464: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCullFace_Exec	39474	39470: stw r0,0x7574(r30)	fall	-	yes
+_glCullFace_Exec	39474	39454: ble cr7,0x39474	taken	39450: cmplwi cr7,r4,0x405	yes
+_glCullFace_Exec	39474	3945c: beq cr7,0x39474	taken	39458: cmpwi cr7,r4,0x408	yes
+_glCullFace_Exec	39474	39468: bne cr7,0x39474	taken	39464: cmpwi cr7,r0,__mh_bundle_header	yes
+_glCullFace_Exec	39480	3947c: bl _gleUpdatePolyMode	fall	-	yes

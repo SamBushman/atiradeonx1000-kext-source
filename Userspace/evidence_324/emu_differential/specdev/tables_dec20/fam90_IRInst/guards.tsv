@@ -1,0 +1,95 @@
+row	unreached_leader	guard_branch	side	compare	guard_block_unreached
+IRInst__dropAppendedSources	e3b20	e3b1c: beq 0xe3b58	fall	e3b18: andi. r0,r9,0x1	no
+IRInst__dropAppendedSources	e3b28	e3b24: beq 0xe3b58	fall	e3b20: andi. r0,r9,0x200	yes
+IRInst__dropAppendedSources	e3b40	e3b3c: bl 0x106004	fall	-	yes
+IRInst__operandReadsXYZ	f3b4c	f3b40: bgt cr7,0xf3b4c	taken	f3b3c: cmplwi cr7,r0,0x2	no
+IRInst__operandReadsXYZ	f3b54	f3b50: bdnz 0xf3b38	fall	?	yes
+IRInst__operandReadsW	f3b9c	f3b98: bne cr7,0xf3ba4	fall	f3b94: cmpwi cr7,r0,0x3	no
+IRInst__hasNoUses	1049d4	1049d0: bge 0x1049dc	fall	1049cc: subf. r9,r0,r2	no
+IRInst__switchOpcodeVariant	104f78	104f74: bne cr7,0x104fbc	fall	104f70: cmpwi cr7,r0,0x64	no
+IRInst__switchOpcodeVariant	104f80	104f7c: bl 0x112f54	fall	-	yes
+IRInst__switchOpcodeVariant	104f98	104f94: bne cr7,0x104fa8	fall	104f90: cmpwi cr7,r0,0x2b	no
+IRInst__switchOpcodeVariant	104fa0	104f9c: bl 0x112f54	fall	-	yes
+IRInst__switchOpcodeVariant	104fb0	104fac: bne cr7,0x104fbc	fall	104fa8: cmpwi cr7,r0,0x63	no
+IRInst__switchOpcodeVariant	104fb8	104fb4: bl 0x112f54	fall	-	yes
+IRInst__opcodeIsInSet	105008	104fdc: bgt cr7,0x105008	taken	104fd8: cmpwi cr7,r2,0xad	no
+IRInst__opcodeIsInSet	105010	10500c: blt cr7,0x105000	fall	105008: cmpwi cr7,r2,0xec	yes
+IRInst__opcodeIsInSet	105018	105014: ble cr7,0x105024	fall	105010: cmpwi cr7,r2,0xee	yes
+IRInst__decrementSourceUseCounts	1058cc	105904: bge cr7,0x1058cc	taken	105900: cmpw cr7,r0,r30	yes
+IRInst__decrementSourceUseCounts	1058cc	105918: bgt cr7,0x1058cc	taken	105914: cmpwi cr7,r0,0x0	yes
+IRInst__decrementSourceUseCounts	1058d8	1058d4: bl 0x105594	fall	-	yes
+IRInst__decrementSourceUseCounts	1058e0	1058dc: beq cr7,0x1058f8	fall	1058d8: cmpwi cr7,r3,0x0	yes
+IRInst__decrementSourceUseCounts	1058ec	1058e8: bl 0x105594	fall	-	yes
+IRInst__decrementSourceUseCounts	1058f8	1058f4: stw r2,0x160(r3)	fall	-	yes
+IRInst__decrementSourceUseCounts	1058f8	1058dc: beq cr7,0x1058f8	taken	1058d8: cmpwi cr7,r3,0x0	yes
+IRInst__decrementSourceUseCounts	105908	105904: bge cr7,0x1058cc	fall	105900: cmpw cr7,r0,r30	yes
+IRInst__decrementSourceUseCounts	10590c	1058c4: bne 0x10590c	taken	1058c0: andi. r2,r0,0x80	no
+IRInst__removeFromSourceUserLists	105954	105a18: ble cr7,0x105954	taken	105a14: cmpw cr7,r28,r0	no
+IRInst__removeFromSourceUserLists	105954	105a2c: bgt cr7,0x105954	taken	105a28: cmpwi cr7,r0,0x0	no
+IRInst__removeFromSourceUserLists	105960	10595c: bl 0x105594	fall	-	yes
+IRInst__removeFromSourceUserLists	105968	105964: beq cr7,0x105a0c	fall	105960: cmpwi cr7,r3,0x0	yes
+IRInst__removeFromSourceUserLists	105974	105970: bl 0x105594	fall	-	yes
+IRInst__removeFromSourceUserLists	105984	105980: ble cr7,0x105a0c	fall	10597c: cmpwi cr7,r3,0x0	yes
+IRInst__removeFromSourceUserLists	105988	105984: li r29,0x0	fall	-	yes
+IRInst__removeFromSourceUserLists	105988	105a08: bgt cr7,0x105988	taken	105a04: cmpw cr7,r3,r29	no
+IRInst__removeFromSourceUserLists	105994	105990: ble cr7,0x1059d4	fall	10598c: cmplw cr7,r0,r29	yes
+IRInst__removeFromSourceUserLists	10599c	105998: bgt cr7,0x1059c4	fall	105994: cmplw cr7,r3,r29	yes
+IRInst__removeFromSourceUserLists	1059bc	1059b8: bl 0x1a3760	fall	-	yes
+IRInst__removeFromSourceUserLists	1059c4	1059c0: stw r3,0x4(r30)	fall	-	yes
+IRInst__removeFromSourceUserLists	1059c4	105998: bgt cr7,0x1059c4	taken	105994: cmplw cr7,r3,r29	yes
+IRInst__removeFromSourceUserLists	1059d4	105990: ble cr7,0x1059d4	taken	10598c: cmplw cr7,r0,r29	yes
+IRInst__removeFromSourceUserLists	1059e0	1059dc: bl 0x19423c	fall	-	yes
+IRInst__removeFromSourceUserLists	1059e0	1059d0: b 0x1059e0	taken	-	yes
+IRInst__detachWhenTracking	105b48	105b44: beq 0x105b68	fall	105b40: andi. r2,r0,0x80	no
+IRInst__detachWhenTracking	105b4c	105b48: bl 0x105930	fall	-	yes
+IRInst__addToUseLists	105f2c	105fd8: ble cr7,0x105f2c	taken	105fd4: cmpw cr7,r27,r0	yes
+IRInst__addToUseLists	105f2c	105fec: bgt cr7,0x105f2c	taken	105fe8: cmpwi cr7,r0,0x0	no
+IRInst__addToUseLists	105f38	105f34: bl 0x105594	fall	-	yes
+IRInst__addToUseLists	105f40	105f3c: beq cr7,0x105fcc	fall	105f38: cmpwi cr7,r3,0x0	yes
+IRInst__addToUseLists	105f4c	105f48: bl 0x105594	fall	-	yes
+IRInst__addToUseLists	105f60	105f5c: bge cr7,0x105f8c	fall	105f58: cmplw cr7,r28,r0	yes
+IRInst__addToUseLists	105f78	105f74: bl 0x1a3760	fall	-	yes
+IRInst__addToUseLists	105f8c	105f5c: bge cr7,0x105f8c	taken	105f58: cmplw cr7,r28,r0	yes
+IRInst__addToUseLists	105f98	105f94: bl 0x19423c	fall	-	yes
+IRInst__addToUseLists	105f98	105f88: b 0x105f98	taken	-	yes
+IRInst__addToUseLists	105fa8	105fa4: bl 0x105594	fall	-	yes
+IRInst__addToUseLists	105fb8	105fb4: blt cr7,0x105fc4	fall	105fb0: cmpw cr7,r9,r2	yes
+IRInst__addToUseLists	105fc4	105fb4: blt cr7,0x105fc4	taken	105fb0: cmpw cr7,r9,r2	yes
+IRInst__addToUseLists	105fcc	105fc8: stw r0,0x160(r3)	fall	-	yes
+IRInst__addToUseLists	105fcc	105f3c: beq cr7,0x105fcc	taken	105f38: cmpwi cr7,r3,0x0	yes
+IRInst__addToUseLists	105fcc	105fc0: b 0x105fcc	taken	-	yes
+IRInst__replaceOperandsReferencing	1061f0	1061ec: bne cr7,0x10620c	fall	1061e8: cmpw cr7,r28,r0	no
+IRInst__replaceOperandsReferencing	106208	106204: bl 0x106004	fall	-	yes
+IRInst__insertSourceBeforeLast	106a34	106a30: beq 0x106a54	fall	106a2c: andi. r2,r0,0x8	no
+IRInst__insertSourceBeforeLast	106a3c	106a38: bl 0x105594	fall	-	yes
+IRInst__insertSourceBeforeLast	106a50	106a4c: bl 0x106804	fall	-	yes
+IRInst__removeDefaultSelectOperands	10c3cc	10c3c8: bne cr7,0x10c45c	fall	10c3c4: cmpw cr7,r2,r0	no
+IRInst__removeDefaultSelectOperands	10c3d0	10c3cc: or r30,r26,r26	fall	-	yes
+IRInst__removeDefaultSelectOperands	10c3d0	10c44c: b 0x10c3d0	taken	-	yes
+IRInst__removeDefaultSelectOperands	10c3d8	10c3d4: ble cr7,0x10c418	fall	10c3d0: cmpw cr7,r28,r30	yes
+IRInst__removeDefaultSelectOperands	10c3f0	10c3ec: bl 0x105e54	fall	-	yes
+IRInst__removeDefaultSelectOperands	10c3fc	10c3f8: bl 0x105594	fall	-	yes
+IRInst__removeDefaultSelectOperands	10c414	10c410: bl 0x106004	fall	-	yes
+IRInst__removeDefaultSelectOperands	10c418	10c3d4: ble cr7,0x10c418	taken	10c3d0: cmpw cr7,r28,r30	yes
+IRInst__removeDefaultSelectOperands	10c424	10c420: bl 0x104be8	fall	-	yes
+IRInst__removeDefaultSelectOperands	10c43c	10c438: bl 0x106004	fall	-	yes
+IRInst__removeDefaultSelectOperands	10c440	10c43c: addi r29,r30,0x1	fall	-	yes
+IRInst__removeDefaultSelectOperands	10c440	10c414: b 0x10c440	taken	-	yes
+IRInst__removeDefaultSelectOperands	10c448	10c444: blt cr7,0x10c450	fall	10c440: cmpw cr7,r28,r29	yes
+IRInst__removeDefaultSelectOperands	10c450	10c444: blt cr7,0x10c450	taken	10c440: cmpw cr7,r28,r29	yes
+IRInst__sourcesAreSameValue	11e864	11e860: beq cr7,0x11e87c	fall	11e85c: cmpwi cr7,r3,0x0	no
+IRInst__chainContainsOperandSource	137ec8	137ec4: beq 0x137ed0	fall	137ec0: andi. r2,r0,0x1	no
+IRInst__chainContainsOperandSource	137ef4	137ecc: beq cr7,0x137ef4	taken	137ec8: cmpw cr7,r5,r3	yes
+IRInst__isOpcodeInSet139344	139368	139364: bgt cr7,0x1394a8	fall	139360: cmplwi cr7,r0,0x46	no
+IRInst__getOtherOperandIfConstant	15e364	15e360: bne cr7,0x15e444	fall	15e35c: cmpw cr7,r0,r4	no
+IRInst__getOtherOperandIfConstant	15e36c	15e368: bl 0x1054ec	fall	-	yes
+IRInst__getOtherOperandIfConstant	15e380	15e37c: bl 0xf5cf0	fall	-	yes
+IRInst__getOtherOperandIfConstant	15e388	15e384: beq cr7,0x15e44c	fall	15e380: cmpwi cr7,r3,0x0	yes
+IRInst__getOtherOperandIfConstant	15e394	15e390: bne cr7,0x15e44c	fall	15e38c: fcmpu cr7,f31,f0	yes
+IRInst__getOtherOperandIfConstant	15e3a0	15e39c: bl 0x105594	fall	-	yes
+IRInst__getOtherOperandIfConstant	15e3b0	15e3ac: bl 0x1054ec	fall	-	yes
+IRInst__getOtherOperandIfConstant	15e3c0	15e3bc: bl 0x105594	fall	-	yes
+IRInst__getOtherOperandIfConstant	15e3d8	15e3d4: bl 0x106004	fall	-	yes
+IRInst__getOtherOperandIfConstant	15e3e4	15e3e0: bl 0x1054ec	fall	-	yes
+IRInst__getOtherOperandIfConstant	15e3f4	15e3f0: bl 0x1054ec	fall	-	yes
+IRInst__getOtherOperandIfConstant	15e410	15e40c: bl 0x106004	fall	-	yes

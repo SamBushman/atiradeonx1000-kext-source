@@ -1,0 +1,7 @@
+spec ../fam90/fam_gld_IRInst.spec md5 a1a4aca9d1459bfb5b0a869d807b386c
+rows 154 trials 100 elapsed 51s
+    82 EMU-CREDITABLE
+    36 LOW-INFORMATIVE
+    19 ROT-WEAK
+    17 COVERAGE-GAP
+cmd /usr/bin/python3 /home/sam/g5logs/g181/emu/emurun.py ../sd_out/fam90_IRInst/ledger_sel.tsv /home/sam/g5logs/g181/emu/gld/stock_gld /home/sam/g5logs/g181/emu/gld/h7_gld 100 --full --jobs 14 --leaders-s ../sd_out/fam90_IRInst/lead_s.tsv --leaders-h ../sd_out/fam90_IRInst/lead_h.tsv --env FLOATARGS NANCANON PROFILE_GRAPH ARENA_KB=160 GRAPHSPEC=/home/sam/g5logs/g181/emu/fam90/fam_gld_IRInst.spec FPEXACT  --out ../sd_out/fam90_IRInst/raw.txt

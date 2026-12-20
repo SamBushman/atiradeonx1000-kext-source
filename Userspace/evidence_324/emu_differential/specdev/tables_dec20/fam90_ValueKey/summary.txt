@@ -1,0 +1,6 @@
+spec ../fam90/fam_gld_ValueKey.spec md5 4e9e051128498f86e7987e4e4131f287
+rows 88 trials 100 elapsed 29s
+    51 LOW-INFORMATIVE
+    35 COVERAGE-GAP
+     2 ROT-WEAK
+cmd /usr/bin/python3 /home/sam/g5logs/g181/emu/emurun.py ../sd_out/fam90_ValueKey/ledger_sel.tsv /home/sam/g5logs/g181/emu/gld/stock_gld /home/sam/g5logs/g181/emu/gld/h7_gld 100 --full --jobs 14 --leaders-s ../sd_out/fam90_ValueKey/lead_s.tsv --leaders-h ../sd_out/fam90_ValueKey/lead_h.tsv --env FLOATARGS NANCANON PROFILE_GRAPH ARENA_KB=160 GRAPHSPEC=/home/sam/g5logs/g181/emu/fam90/fam_gld_ValueKey.spec FPEXACT  --out ../sd_out/fam90_ValueKey/raw.txt

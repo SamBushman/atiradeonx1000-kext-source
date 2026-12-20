@@ -695,11 +695,13 @@ def run_row2(cand, partner, anchor, trials):
             sa_ = [run_one(S, fs, cand, t, seed, mode, f) for f in F]; rb_ = [run_one(R, fr, cand, t, seed, mode, f) for f in F]
             res['trials'] += 1
             if 'ff' not in res and sa_[0]['status'] == 11 and sa_[0].get('fpc'):   # first stock fault per row (spec-dev aid): pc (image offset), address, instruction
-                _pc = sa_[0]['fpc']; _w = struct.unpack('>I', bytes(S.uc.mem_read(_pc, 4)))[0]
+                _pc = sa_[0]['fpc']
+                try: _w = struct.unpack('>I', bytes(S.uc.mem_read(_pc, 4)))[0]
+                except Exception: _w = None
                 try:
                     from capstone import Cs, CS_ARCH_PPC, CS_MODE_32, CS_MODE_BIG_ENDIAN
                     _i = next(Cs(CS_ARCH_PPC, CS_MODE_32 | CS_MODE_BIG_ENDIAN).disasm(struct.pack('>I', _w), _pc)); _t = '%s %s' % (_i.mnemonic, _i.op_str)
-                except Exception: _t = '%08x' % _w
+                except Exception: _t = 'unmapped pc (fetch fault)' if _w is None else '%08x' % _w
                 res['ff'] = 1; res['lines'].append('FAULT %s trial %d pc_off %x addr %s insn %s' % (name, t, _pc - SLIDE['S'], 'None' if sa_[0].get('faddr') is None else '%x' % sa_[0]['faddr'], _t))
             hit_raw |= (sa_[0]['hits'] & {SLIDE['S'] + l for l in ls})
             if any(x['status'] == 99 for x in sa_ + rb_): res['unsup'] += 1; res['lines'].append('UNSUP %s trial %d mode %d: %s' % (name, t, mode, [x['err'] for x in sa_ + rb_ if x['err']][:1])); continue

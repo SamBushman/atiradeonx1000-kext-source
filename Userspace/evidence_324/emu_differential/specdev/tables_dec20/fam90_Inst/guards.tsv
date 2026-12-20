@@ -1,0 +1,141 @@
+row	unreached_leader	guard_branch	side	compare	guard_block_unreached
+Inst__isBeforeOrSame	104814	104810: beq cr7,0x104840	fall	10480c: cmpw cr7,r3,r0	no
+Inst__isBeforeOrSame	104830	10482c: bne cr7,0x10481c	fall	104828: cmpw cr7,r2,r4	no
+Inst__isBeforeOrSame	104830	104844: beq cr7,0x104830	taken	104840: cmpw cr7,r2,r4	no
+Inst__rewriteClampPattern_001398b4	1398e4	1398e0: bne cr7,0x139c60	fall	1398dc: cmpwi cr7,r0,0x29	no
+Inst__rewriteClampPattern_001398b4	1398f4	1398f0: bl 0x139838	fall	-	yes
+Inst__rewriteClampPattern_001398b4	1398fc	1398f8: beq cr7,0x139c60	fall	1398f4: cmpwi cr7,r3,0x0	yes
+Inst__rewriteClampPattern_001398b4	139908	139904: bl 0x105594	fall	-	yes
+Inst__rewriteClampPattern_001398b4	13991c	139918: bne cr7,0x139c2c	fall	139914: cmpwi cr7,r0,0x24	yes
+Inst__rewriteClampPattern_001398b4	139928	139924: bne 0x139c2c	fall	139920: andi. r9,r0,0x200	yes
+Inst__rewriteClampPattern_001398b4	139938	139934: bl 0x139838	fall	-	yes
+Inst__rewriteClampPattern_001398b4	139940	13993c: beq cr7,0x139c28	fall	139938: cmpwi cr7,r3,0x0	yes
+Inst__rewriteClampPattern_001398b4	139954	139950: bl 0x139838	fall	-	yes
+Inst__rewriteClampPattern_001398b4	13995c	139958: beq cr7,0x139c28	fall	139954: cmpwi cr7,r3,0x0	yes
+Inst__rewriteClampPattern_001398b4	139968	139964: bne 0x139c28	fall	139960: andi. r2,r0,0x1	yes
+Inst__rewriteClampPattern_001398b4	139970	13996c: bne 0x139c28	fall	139968: andi. r9,r0,0x2	yes
+Inst__rewriteClampPattern_001398b4	139970	139a84: b 0x139970	taken	-	no
+Inst__isPlainSingleUse	1467a8	1467a4: beq cr7,0x1467d0	fall	1467a0: cmpwi cr7,r3,0x0	no
+Inst__isPlainSingleUse	1467b4	1467b0: bne cr7,0x1467d0	fall	1467ac: cmpwi cr7,r0,0x0	yes
+Inst__isPlainSingleUse	1467c0	1467bc: bne cr7,0x1467d0	fall	1467b8: cmpwi cr7,r0,0x0	yes
+Inst__findDeepestChain	146b60	146b5c: bne cr7,0x146b64	fall	146b58: cmpwi cr7,r26,0x14	no
+Inst__findDeepestChain	146b80	146b7c: bne cr7,0x146cbc	fall	146b78: cmpw cr7,r0,r26	no
+Inst__findDeepestChain	146b8c	146b88: bl 0x146788	fall	-	yes
+Inst__findDeepestChain	146b94	146b90: beq cr7,0x146cbc	fall	146b8c: cmpwi cr7,r3,0x0	yes
+Inst__findDeepestChain	146ba0	146b9c: bne 0x146cbc	fall	146b98: andi. r2,r0,0x1	yes
+Inst__findDeepestChain	146ba8	146ba4: bne 0x146cbc	fall	146ba0: andi. r2,r0,0x2	yes
+Inst__findDeepestChain	146bb4	146bb0: bl 0x105c5c	fall	-	yes
+Inst__findDeepestChain	146bbc	146bb8: bne cr7,0x146cbc	fall	146bb4: cmpwi cr7,r3,0x0	yes
+Inst__findDeepestChain	146bcc	146bc8: bne cr7,0x146cbc	fall	146bc4: cmpw cr7,r0,r2	yes
+Inst__findDeepestChain	146be8	146be4: bl 0x146b0c	fall	-	yes
+Inst__findDeepestChain	146bfc	146bf8: bne cr7,0x146c68	fall	146bf4: cmpw cr7,r0,r26	yes
+Inst__findDeepestChain	146c08	146c04: bl 0x146788	fall	-	yes
+Inst__canFuseAddMul	147140	14713c: bne cr7,0x14719c	fall	147138: cmpwi cr7,r0,0x13	no
+Inst__canFuseAddMul	14714c	147148: bne 0x14719c	fall	147144: andi. r2,r0,0x2	yes
+Inst__canFuseAddMul	147158	147154: bl 0xf48ec	fall	-	yes
+Inst__canFuseAddMul	147160	14715c: beq cr7,0x14719c	fall	147158: cmpwi cr7,r3,0x0	yes
+Inst__canFuseAddMul	14716c	147168: bne cr7,0x14719c	fall	147164: cmpwi cr7,r0,0x0	yes
+Inst__canFuseAddMul	147178	147174: bne cr7,0x14719c	fall	147170: cmpwi cr7,r0,0x0	yes
+Inst__canFuseAddMul	147180	14717c: beq cr7,0x147194	fall	147178: cmpwi cr7,r26,0x0	yes
+Inst__canFuseAddMul	14718c	147188: bl 0x10497c	fall	-	yes
+Inst__canFuseAddMul	147194	147190: beq cr7,0x14719c	fall	14718c: cmpwi cr7,r3,0x0	yes
+Inst__canFuseAddMul	147194	14717c: beq cr7,0x147194	taken	147178: cmpwi cr7,r26,0x0	yes
+Inst__canFuseAddMul	1471a8	1471a4: bne cr7,0x147204	fall	1471a0: cmpwi cr7,r27,0x13	no
+Inst__canFuseAddMul	1471b4	1471b0: bne 0x147204	fall	1471ac: andi. r2,r0,0x2	yes
+Inst__canFuseAddMul	1471c0	1471bc: bl 0xf48ec	fall	-	yes
+Inst__extraSelectCoversDest	14a8ec	14a8e8: bne cr7,0x14a8f4	fall	14a8e4: cmpwi cr7,r0,0x4	no
+Inst__collapseAddIntoMadMulAddend	14b208	14b204: bne cr7,0x14b2ac	fall	14b200: cmpwi cr7,r27,0x14	no
+Inst__collapseAddIntoMadMulAddend	14b214	14b210: bl 0x10497c	fall	-	yes
+Inst__collapseAddIntoMadMulAddend	14b21c	14b218: beq cr7,0x14b2ac	fall	14b214: cmpwi cr7,r3,0x0	yes
+Inst__collapseAddIntoMadMulAddend	14b228	14b224: bne cr7,0x14b2ac	fall	14b220: cmpwi cr7,r0,0x0	yes
+Inst__collapseAddIntoMadMulAddend	14b234	14b230: bne cr7,0x14b2ac	fall	14b22c: cmpwi cr7,r0,0x0	yes
+Inst__collapseAddIntoMadMulAddend	14b240	14b23c: bne 0x14b2ac	fall	14b238: andi. r2,r0,0x2	yes
+Inst__collapseAddIntoMadMulAddend	14b24c	14b248: bl 0xf48ec	fall	-	yes
+Inst__collapseAddIntoMadMulAddend	14b254	14b250: beq cr7,0x14b2ac	fall	14b24c: cmpwi cr7,r3,0x0	yes
+Inst__collapseAddIntoMadMulAddend	14b264	14b260: bne cr7,0x14b2ac	fall	14b25c: cmpwi cr7,r0,0x13	yes
+Inst__collapseAddIntoMadMulAddend	14b270	14b26c: bl 0x10497c	fall	-	yes
+Inst__collapseAddIntoMadMulAddend	14b278	14b274: beq cr7,0x14b2ac	fall	14b270: cmpwi cr7,r3,0x0	yes
+Inst__collapseAddIntoMadMulAddend	14b284	14b280: bne cr7,0x14b2ac	fall	14b27c: cmpwi cr7,r0,0x0	yes
+Inst__collapseAddOfMulToMad	14b86c	14b868: beq cr7,0x14b954	fall	14b864: cmpwi cr7,r3,0x0	no
+Inst__collapseAddOfMulToMad	14b878	14b874: bl 0x105594	fall	-	yes
+Inst__collapseAddOfMulToMad	14b888	14b884: bl 0x105594	fall	-	yes
+Inst__collapseAddOfMulToMad	14b8a4	14b8a0: bne cr7,0x14b8f8	fall	14b89c: cmpwi cr7,r0,0x13	yes
+Inst__collapseAddOfMulToMad	14b8b0	14b8ac: bne 0x14b8f8	fall	14b8a8: andi. r2,r0,0x2	yes
+Inst__collapseAddOfMulToMad	14b8bc	14b8b8: bl 0xf48ec	fall	-	yes
+Inst__collapseAddOfMulToMad	14b8c4	14b8c0: beq cr7,0x14b8f8	fall	14b8bc: cmpwi cr7,r3,0x0	yes
+Inst__collapseAddOfMulToMad	14b8d0	14b8cc: bne cr7,0x14b8f8	fall	14b8c8: cmpwi cr7,r0,0x0	yes
+Inst__collapseAddOfMulToMad	14b8dc	14b8d8: bne cr7,0x14b8f8	fall	14b8d4: cmpwi cr7,r0,0x0	yes
+Inst__collapseAddOfMulToMad	14b8e4	14b8e0: beq cr7,0x14b95c	fall	14b8dc: cmpwi cr7,r27,0x0	yes
+Inst__collapseAddOfMulToMad	14b8f0	14b8ec: bl 0x10497c	fall	-	yes
+Inst__collapseAddOfMulToMad	14b8f8	14b8f4: bne cr7,0x14b95c	fall	14b8f0: cmpwi cr7,r3,0x0	yes
+Inst__collapseAddOfMulToMad	14b8f8	14b8a0: bne cr7,0x14b8f8	taken	14b89c: cmpwi cr7,r0,0x13	yes
+Inst__collapseAddOfMulToMad	14b8f8	14b8ac: bne 0x14b8f8	taken	14b8a8: andi. r2,r0,0x2	yes
+Inst__collapseAddOfMulToMad	14b8f8	14b8c0: beq cr7,0x14b8f8	taken	14b8bc: cmpwi cr7,r3,0x0	yes
+Inst__collapseAddOfMulToMad	14b8f8	14b8cc: bne cr7,0x14b8f8	taken	14b8c8: cmpwi cr7,r0,0x0	yes
+Inst__collapseAddOfMulToMad	14b8f8	14b8d8: bne cr7,0x14b8f8	taken	14b8d4: cmpwi cr7,r0,0x0	yes
+Inst__combineOperandSelects	14c5cc	14c5c8: bgt cr7,0x14c5e0	fall	14c5bc: cmpwi cr7,r29,0x3	no
+Inst__combineOperandSelects	14c5d8	14c5d4: beq cr7,0x14c5e0	fall	14c5d0: cmpwi cr7,r0,0x4	yes
+Inst__collapseMadWithDot2AddToDot3	14cefc	14cef8: bne cr7,0x14d25c	fall	14cef4: cmpwi cr7,r0,0x14	no
+Inst__collapseMadWithDot2AddToDot3	14cf20	14cf1c: bne cr7,0x14d25c	fall	14cf18: cmpwi cr7,r0,0x1	yes
+Inst__collapseMadWithDot2AddToDot3	14cf2c	14cf28: bne 0x14d25c	fall	14cf24: andi. r2,r0,0x1	yes
+Inst__collapseMadWithDot2AddToDot3	14cf34	14cf30: bne 0x14d25c	fall	14cf2c: andi. r2,r0,0x2	yes
+Inst__collapseMadWithDot2AddToDot3	14cf3c	14cf38: bl 0x105594	fall	-	yes
+Inst__collapseMadWithDot2AddToDot3	14cf50	14cf4c: bne cr7,0x14d25c	fall	14cf48: cmpwi cr7,r0,0x1e	yes
+Inst__collapseMadWithDot2AddToDot3	14cf74	14cf70: bne cr7,0x14d25c	fall	14cf6c: cmpwi cr7,r0,0x1	yes
+Inst__collapseMadWithDot2AddToDot3	14cf80	14cf7c: bne cr7,0x14d25c	fall	14cf78: cmpwi cr7,r0,0x0	yes
+Inst__collapseMadWithDot2AddToDot3	14cf8c	14cf88: bne cr7,0x14d25c	fall	14cf84: cmpwi cr7,r29,0x0	yes
+Inst__collapseMadWithDot2AddToDot3	14cf94	14cf90: bl 0x1054ec	fall	-	yes
+Inst__collapseMadWithDot2AddToDot3	14cfa8	14cfa4: bl 0xf5cf0	fall	-	yes
+Inst__collapseMadWithDot2AddToDot3	14cfb0	14cfac: beq cr7,0x14d25c	fall	14cfa8: cmpwi cr7,r3,0x0	yes
+Inst__collapseDot3VectorTimesScaledVector	14d2dc	14d2d8: beq cr7,0x14d8b8	fall	14d2d4: cmpwi cr7,r3,0x0	no
+Inst__collapseDot3VectorTimesScaledVector	14d2e8	14d2e4: bl 0xf31e8	fall	-	yes
+Inst__collapseDot3VectorTimesScaledVector	14d2f0	14d2ec: beq cr7,0x14d8b8	fall	14d2e8: cmpwi cr7,r3,0x0	yes
+Inst__collapseDot3VectorTimesScaledVector	14d2fc	14d2f8: bl 0x105594	fall	-	yes
+Inst__collapseDot3VectorTimesScaledVector	14d30c	14d308: bl 0x105594	fall	-	yes
+Inst__collapseDot3VectorTimesScaledVector	14d320	14d31c: bne cr7,0x14d3a0	fall	14d318: cmpwi cr7,r0,0x13	yes
+Inst__collapseDot3VectorTimesScaledVector	14d32c	14d328: bne cr7,0x14d3a0	fall	14d324: cmpwi cr7,r0,0x0	yes
+Inst__collapseDot3VectorTimesScaledVector	14d338	14d334: bne cr7,0x14d3a0	fall	14d330: cmpwi cr7,r0,0x0	yes
+Inst__collapseDot3VectorTimesScaledVector	14d344	14d340: bne 0x14d3a0	fall	14d33c: andi. r9,r0,0x200	yes
+Inst__collapseDot3VectorTimesScaledVector	14d350	14d34c: bne 0x14d3a0	fall	14d348: andi. r9,r0,0x1	yes
+Inst__collapseDot3VectorTimesScaledVector	14d358	14d354: bne 0x14d3a0	fall	14d350: andi. r9,r0,0x2	yes
+Inst__collapseDot3VectorTimesScaledVector	14d364	14d360: bne 0x14d3a0	fall	14d35c: andi. r9,r0,0x1	yes
+Inst__reassociate_150b94	150be0	150bdc: bne cr7,0x150c10	fall	150bd8: cmpwi cr7,r0,0x12	no
+Inst__reassociate_150b94	150c04	150c00: bne cr7,0x150c10	fall	150bfc: cmpwi cr7,r0,0x13	no
+Inst__reassociate_150b94	150c04	150be0: b 0x150c04	taken	-	yes
+Inst__reassociate_150b94	150c28	150c24: beq cr7,0x150c38	fall	150c1c: cmpwi cr7,r2,0x0	yes
+Inst__reassociate_150b94	150c48	150c44: beq cr7,0x150c68	fall	150c40: cmpwi cr7,r0,0x0	yes
+Inst__reassociate_150b94	150c9c	150c98: bne cr7,0x150cd0	fall	150c94: cmpwi cr7,r0,0x12	no
+Inst__reassociate_150b94	150cc4	150cc0: bne cr7,0x150cd0	fall	150cbc: cmpwi cr7,r0,0x13	no
+Inst__reassociate_150b94	150cc4	150c9c: b 0x150cc4	taken	-	yes
+Inst__reassociate_150b94	150cdc	150cd8: beq cr7,0x150cf0	fall	150cd4: cmpwi cr7,r0,0x0	yes
+Inst__reassociate_150b94	150cec	150ce8: bl 0x1507d0	fall	-	yes
+Inst__reassociate_150b94	150d04	150d00: beq cr7,0x150d24	fall	150cfc: cmpwi cr7,r0,0x0	no
+Inst__reassociate_150b94	150d20	150d1c: bl 0x1506d0	fall	-	yes
+Inst__splitAndMerge	184da4	184da0: bne cr7,0x184edc	fall	184d9c: cmpwi cr7,r0,0x13	no
+Inst__splitAndMerge	184db4	184db0: ble cr7,0x184e3c	fall	184dac: cmpwi cr7,r3,0x0	yes
+Inst__splitAndMerge	184db8	184e38: bgt cr7,0x184db8	taken	184e34: cmpw cr7,r3,r29	yes
+Inst__splitAndMerge	184db8	184ed8: b 0x184db8	taken	-	no
+Inst__splitAndMerge	184dc4	184dc0: ble cr7,0x184e04	fall	184dbc: cmplw cr7,r0,r29	yes
+Inst__splitAndMerge	184dcc	184dc8: bgt cr7,0x184df4	fall	184dc4: cmplw cr7,r3,r29	yes
+Inst__splitAndMerge	184dec	184de8: bl 0x1a3760	fall	-	yes
+Inst__splitAndMerge	184df4	184df0: stw r3,0x4(r30)	fall	-	yes
+Inst__splitAndMerge	184df4	184dc8: bgt cr7,0x184df4	taken	184dc4: cmplw cr7,r3,r29	yes
+Inst__splitAndMerge	184e04	184dc0: ble cr7,0x184e04	taken	184dbc: cmplw cr7,r0,r29	yes
+Inst__splitAndMerge	184e10	184e0c: bl 0x19423c	fall	-	yes
+Inst__splitAndMerge	184e10	184e00: b 0x184e10	taken	-	yes
+Inst__splitAndMerge	184e20	184e1c: bl 0x1470dc	fall	-	yes
+Inst__splitAndMerge	184e28	184e24: beq cr7,0x184edc	fall	184e20: cmpwi cr7,r3,0x0	yes
+Inst__splitAndMerge	184e3c	184e38: bgt cr7,0x184db8	fall	184e34: cmpw cr7,r3,r29	yes
+Inst__splitAndMerge	184e3c	184db0: ble cr7,0x184e3c	taken	184dac: cmpwi cr7,r3,0x0	yes
+Inst__tryDp3Add	185a64	185a60: bne cr7,0x185aa4	fall	185a5c: cmpwi cr7,r0,0x1c	no
+Inst__tryDp3Add	185a70	185a6c: bl 0x10497c	fall	-	yes
+Inst__tryDp3Add	185a78	185a74: beq cr7,0x185aa4	fall	185a70: cmpwi cr7,r3,0x0	yes
+Inst__tryDp3Add	185a84	185a80: bne 0x185aa4	fall	185a7c: andi. r2,r0,0x1	yes
+Inst__tryDp3Add	185a8c	185a88: bne 0x185aa4	fall	185a84: andi. r2,r0,0x2	yes
+Inst__tryDp3Add	185a98	185a94: bl 0x146788	fall	-	yes
+Inst__tryDp3Add	185ab4	185ab0: bne cr7,0x185d90	fall	185aac: cmpwi cr7,r0,0x1c	no
+Inst__tryDp3Add	185ac0	185abc: bl 0x10497c	fall	-	yes
+Inst__tryDp3Add	185ac8	185ac4: beq cr7,0x185d90	fall	185ac0: cmpwi cr7,r3,0x0	yes
+Inst__tryDp3Add	185ad4	185ad0: bne 0x185d90	fall	185acc: andi. r2,r0,0x1	yes
+Inst__tryDp3Add	185adc	185ad8: bne 0x185d90	fall	185ad4: andi. r2,r0,0x2	yes
+Inst__tryDp3Add	185ae8	185ae4: bl 0x146788	fall	-	yes

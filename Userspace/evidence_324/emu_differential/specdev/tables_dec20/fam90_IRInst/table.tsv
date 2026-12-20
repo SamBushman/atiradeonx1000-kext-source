@@ -1,0 +1,155 @@
+row	verdict	trials	informative	diffs	same_dt	rot_dt	rot_both_normal	blocks_hit	blocks_total	missing_blocks	first_stock_fault	note
+IRInst__lastSourceKeyEquals	LOW-INFORMATIVE	100	0	0	0/34	34	0	0	3	0xe2f8c,0xe2fac,0xe2fb8	trial 0 pc_off 782eb020 addr 7a008020: unmapped pc (fetch fault)	stock runs normally in only 0/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+IRInst__dropAppendedSources	COVERAGE-GAP	100	100	0	0/100	0	0	6	9	0xe3b20,0xe3b28,0xe3b40		missing leaders are behind guards on args/fields: see gld_gap_sources.tsv (F gap tool) for the compare source
+IRInst__isFoldableByOpcodeFlags	LOW-INFORMATIVE	100	0	0	0/0	0	0	0	10	0xecb90,0xecbb4,0xecbbc,0xecbd0,0xecbd8,0xecbe4,0xecbec,0xecbf8,0xecc04,0xecc08	trial 0 pc_off 782eb030 addr 7a008030: unmapped pc (fetch fault)	stock runs normally in only 0/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+IRInst__countWrittenComponents	EMU-CREDITABLE	100	100	0	0/100	70	100	6	6	-		
+IRInst__destSelectHasZeroLane	ROT-WEAK	100	100	0	0/100	0	100	6	6	-		rot partner gives too few both-normal DT trials: choose another partner
+IRInst__destSelectLane3IsX	EMU-CREDITABLE	100	100	0	0/100	68	43	2	2	-		
+IRInst__operandReadsXYZ	COVERAGE-GAP	100	81	0	0/100	81	81	5	7	0xf3b4c,0xf3b54	trial 1 pc_off 105520 addr 0: lwz r0, 0(r30)	missing leaders are behind guards on args/fields: see gld_gap_sources.tsv (F gap tool) for the compare source
+IRInst__operandReadsW	COVERAGE-GAP	100	88	0	0/100	85	88	6	7	0xf3b9c	trial 0 pc_off 105520 addr 0: lwz r0, 0(r30)	missing leaders are behind guards on args/fields: see gld_gap_sources.tsv (F gap tool) for the compare source
+IRInst__operandSelectIsNotDefault	ROT-WEAK	100	87	0	0/100	0	0	7	7	-	trial 0 pc_off 105520 addr 0: lwz r0, 0(r30)	rot partner gives too few both-normal DT trials: choose another partner
+IRInst__sourceReadMaskAvoidsDestKind1	LOW-INFORMATIVE	100	0	0	0/0	0	0	0	10	0xf45f8,0xf4600,0xf4638,0xf4644,0xf4650,0xf465c,0xf466c,0xf4674,0xf4680,0xf4684	trial 0 pc_off 782eb010 addr 7a008010: unmapped pc (fetch fault)	stock runs normally in only 0/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+IRInst__maskUnusedLanesOfOperand	LOW-INFORMATIVE	100	0	0	0/0	0	0	0	9	0xf4698,0xf46bc,0xf46d4,0xf46e4,0xf46f4,0xf4700,0xf4708,0xf4714,0xf4718	trial 0 pc_off 782eb010 addr 7a008010: unmapped pc (fetch fault)	stock runs normally in only 0/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+IRInst__mergeDestMasksIntoFirst	ROT-WEAK	100	100	0	0/100	100	0	11	11	-		rot partner gives too few both-normal DT trials: choose another partner
+IRInst__sourceLanesAllWritten_f485c	LOW-INFORMATIVE	100	30	0	0/100	30	30	8	10	0xf48c8,0xf48d4	trial 2 pc_off f48b4 addr 9c: lbz r0, 0x10(r3)	stock runs normally in only 30/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+IRInst__sourceLanesAllWritten	LOW-INFORMATIVE	100	27	0	0/100	27	0	9	10	0xf4950	trial 0 pc_off 105520 addr 0: lwz r0, 0(r30)	stock runs normally in only 27/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+IRInst__writeMasksOverlap	LOW-INFORMATIVE	100	0	0	0/0	0	0	0	12	0xf497c,0xf4984,0xf49a0,0xf49ac,0xf49b8,0xf49c0,0xf49cc,0xf49d8,0xf49e0,0xf49ec,0xf4a00,0xf4a04	trial 0 pc_off 782eb020 addr 7a008020: unmapped pc (fetch fault)	stock runs normally in only 0/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+IRInst__setConstantOperand	LOW-INFORMATIVE	100	0	0	0/100	0	0	0	94	0xf6d14,0xf6d24,0xf6d58,0xf6d64,0xf6d70,0xf6d7c,0xf6d94,0xf6da0,0xf6dd0,0xf6dd8,0xf6de4,0xf6dfc	trial 0 pc_off f6260 addr 8: lwz r0, 8(r3)	stock runs normally in only 0/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+IRInst__makeLiteralVec4Int	LOW-INFORMATIVE	100	0	0	0/100	0	0	0	2	0xf771c,0xf785c	trial 0 pc_off f6260 addr 8: lwz r0, 8(r3)	stock runs normally in only 0/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+IRInst__setIntConstantOperand4	LOW-INFORMATIVE	100	0	0	0/100	0	0	0	2	0xf7870,0xf79b0	trial 0 pc_off f6260 addr 8: lwz r0, 8(r3)	stock runs normally in only 0/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+IRInst__makeLiteralVec4Float	LOW-INFORMATIVE	100	0	0	0/100	0	0	0	2	0xf79c4,0xf7afc	trial 0 pc_off f6d50 addr 39: lwz r14, 8(r4)	stock runs normally in only 0/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+IRInst__literalForLane	ROT-WEAK	200	200	0	0/200	200	0	6	6	-		rot partner gives too few both-normal DT trials: choose another partner
+IRInst__copyBodyFrom	ROT-WEAK	100	100	0	0/100	100	0	4	4	-		rot partner gives too few both-normal DT trials: choose another partner
+IRInst__clone	ROT-WEAK	100	100	0	0/100	100	0	5	5	-		rot partner gives too few both-normal DT trials: choose another partner
+IRInst__setExtraFixed3_4_1048d4	LOW-INFORMATIVE	100	0	0	0/100	0	0	0	2	0x1048d4,0x1048f4	trial 0 pc_off 1048f8 addr 18: sth r3, 0x18(r29)	stock runs normally in only 0/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+IRInst__setExtraFixed3_4_10490c	LOW-INFORMATIVE	100	0	0	0/100	0	0	0	2	0x10490c,0x10492c	trial 0 pc_off 104930 addr 18: sth r3, 0x18(r29)	stock runs normally in only 0/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+IRInst__setExtraFixed3_4_104944	LOW-INFORMATIVE	100	0	0	0/100	0	0	0	2	0x104944,0x104964	trial 0 pc_off 104968 addr 18: sth r3, 0x18(r29)	stock runs normally in only 0/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+IRInst__hasNoUses	COVERAGE-GAP	100	100	0	0/100	100	0	2	3	0x1049d4		missing leaders are behind guards on args/fields: see gld_gap_sources.tsv (F gap tool) for the compare source
+IRInst__resetFields	LOW-INFORMATIVE	100	0	0	0/0	0	0	0	14	0x104bf8,0x104c00,0x104c38,0x104c64,0x104c70,0x104c84,0x104c90,0x104c98,0x104ca0,0x104ca4,0x104cac,0x104cbc	trial 0 pc_off 782eb030 addr 7a008030: unmapped pc (fetch fault)	stock runs normally in only 0/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+IRInst__switchOpcodeVariant	COVERAGE-GAP	100	100	0	0/100	100	100	8	14	0x104f78,0x104f80,0x104f98,0x104fa0,0x104fb0,0x104fb8		missing leaders are behind guards on args/fields: see gld_gap_sources.tsv (F gap tool) for the compare source
+IRInst__opcodeIsInSet	COVERAGE-GAP	100	100	0	0/100	84	46	7	10	0x105008,0x105010,0x105018		missing leaders are behind guards on args/fields: see gld_gap_sources.tsv (F gap tool) for the compare source
+IRInst__setOperandSourceRaw	LOW-INFORMATIVE	100	0	0	0/0	0	0	0	21	0x105334,0x10535c,0x10536c,0x105378,0x105388,0x1053ac,0x1053b8,0x1053c8,0x1053ec,0x1053fc,0x105428,0x105440	trial 0 pc_off 1054d0 addr 9003e264: lwz r2, 0(r3)	stock runs normally in only 0/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+IRInst__decrementSourceUseCounts	COVERAGE-GAP	100	100	0	0/100	0	100	3	10	0x1058cc,0x1058d8,0x1058e0,0x1058ec,0x1058f8,0x105908,0x10590c		missing leaders are behind guards on args/fields: see gld_gap_sources.tsv (F gap tool) for the compare source
+IRInst__removeFromSourceUserLists	COVERAGE-GAP	100	100	0	0/100	0	100	3	21	0x105954,0x105960,0x105968,0x105974,0x105984,0x105988,0x105994,0x10599c,0x1059bc,0x1059c4,0x1059d4,0x1059e0		missing leaders are behind guards on args/fields: see gld_gap_sources.tsv (F gap tool) for the compare source
+IRInst__detachWhenTracking	COVERAGE-GAP	100	100	0	0/100	100	0	2	4	0x105b48,0x105b4c		missing leaders are behind guards on args/fields: see gld_gap_sources.tsv (F gap tool) for the compare source
+IRInst__operandKindClass	ROT-WEAK	100	90	0	0/100	56	1	11	11	-	trial 0 pc_off 105520 addr 0: lwz r0, 0(r30)	rot partner gives too few both-normal DT trials: choose another partner
+IRInst__copyOperandFrom	LOW-INFORMATIVE	100	0	0	0/100	99	0	0	2	0x105e54,0x105e7c	trial 0 pc_off 105520 addr 0: lwz r0, 0(r30)	stock runs normally in only 0/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+IRInst__addToUseLists	COVERAGE-GAP	100	100	0	0/100	76	0	3	17	0x105f2c,0x105f38,0x105f40,0x105f4c,0x105f60,0x105f78,0x105f8c,0x105f98,0x105fa8,0x105fb8,0x105fc4,0x105fcc		missing leaders are behind guards on args/fields: see gld_gap_sources.tsv (F gap tool) for the compare source
+IRInst__setOperandSource	LOW-INFORMATIVE	100	15	0	0/73	15	0	4	28	0x106038,0x10603c,0x106044,0x106050,0x106060,0x106064,0x106070,0x106078,0x106098,0x1060a0,0x1060b0,0x1060bc	trial 0 pc_off 1060fc addr 10105: lwz r28, 4(r30)	stock runs normally in only 15/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+IRInst__replaceOperandsReferencing	COVERAGE-GAP	100	100	0	0/100	77	0	5	7	0x1061f0,0x106208		missing leaders are behind guards on args/fields: see gld_gap_sources.tsv (F gap tool) for the compare source
+IRInst__getOrCreateOperandRecord	LOW-INFORMATIVE	100	0	0	0/0	0	0	0	21	0x1062c0,0x1062e8,0x1062fc,0x106308,0x106318,0x10633c,0x106348,0x106358,0x10637c,0x10638c,0x1063b8,0x1063d0	trial 0 pc_off 106460 addr 9003c664: lwz r3, 0(r3)	stock runs normally in only 0/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+IRInst__setExtraOperandSource	LOW-INFORMATIVE	100	18	0	0/66	18	0	9	33	0x10683c,0x106848,0x106850,0x106858,0x106868,0x10686c,0x106878,0x106880,0x1068a0,0x1068a8,0x1068b8,0x1068c4	trial 0 pc_off 10695c addr 10105: lwz r28, 4(r30)	stock runs normally in only 18/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+IRInst__insertSourceBeforeLast	COVERAGE-GAP	100	100	0	0/100	67	2	21	24	0x106a34,0x106a3c,0x106a50		missing leaders are behind guards on args/fields: see gld_gap_sources.tsv (F gap tool) for the compare source
+IRInst__setLastOperandFromRecord	LOW-INFORMATIVE	100	33	0	0/65	33	0	6	6	-	trial 0 pc_off 10695c addr 4: lwz r28, 4(r30)	stock runs normally in only 33/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+IRInst__reinitAsUnary	LOW-INFORMATIVE	100	0	0	0/0	0	0	0	3	0x107da8,0x107db0,0x107dc8	trial 0 pc_off 782eb030 addr 7a008030: unmapped pc (fetch fault)	stock runs normally in only 0/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+IRInst__reinitAsBinary	LOW-INFORMATIVE	100	0	0	0/0	0	0	0	3	0x108174,0x10817c,0x108194	trial 0 pc_off 782eb030 addr 7a008030: unmapped pc (fetch fault)	stock runs normally in only 0/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+IRInst__reinitAsTrinary	LOW-INFORMATIVE	100	0	0	0/0	0	0	0	3	0x108304,0x10830c,0x108324	trial 0 pc_off 782eb030 addr 7a008030: unmapped pc (fetch fault)	stock runs normally in only 0/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+IRInst__reinitAsMov	LOW-INFORMATIVE	100	0	0	0/0	0	0	0	5	0x108448,0x108450,0x108468,0x10848c,0x1084a4	trial 0 pc_off 782eb030 addr 7a008030: unmapped pc (fetch fault)	stock runs normally in only 0/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+IRInst__newOpcode8c	LOW-INFORMATIVE	100	0	0	0/0	0	0	0	6	0x10ad68,0x10ad74,0x10ad98,0x10adb0,0x10add4,0x10ade0	trial 0 pc_off 782eb030 addr 7a008030: unmapped pc (fetch fault)	stock runs normally in only 0/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+IRInst__createCompareConstInst	LOW-INFORMATIVE	100	0	0	0/100	100	0	0	18	0x10b32c,0x10b33c,0x10b368,0x10b39c,0x10b3a8,0x10b3b4,0x10b3c0,0x10b3cc,0x10b3d8,0x10b3e4,0x10b3ec,0x10b3fc	trial 0 pc_off 10b3f4 addr 6c3: lwz r29, 0x6c4(r28)	stock runs normally in only 0/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+IRInst__getCompareCondition	EMU-CREDITABLE	100	100	0	0/100	100	100	3	3	-		
+IRInst__compareResultIsConstant	ROT-WEAK	100	100	0	0/100	76	0	11	11	-		rot partner gives too few both-normal DT trials: choose another partner
+IRInst__setLiteralOperandAndSource	LOW-INFORMATIVE	100	0	0	0/100	0	0	0	20	0x10bd50,0x10bd5c,0x10bd8c,0x10bd9c,0x10bda4,0x10bdb0,0x10bdb4,0x10bdc4,0x10bde0,0x10bdec,0x10bdfc,0x10be04	trial 0 pc_off 10bd80 addr 6c4: lwz r4, 0x6c4(r6)	stock runs normally in only 0/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+IRInst__createWithConstantOperands	LOW-INFORMATIVE	100	0	0	0/100	0	0	0	13	0x10bed0,0x10bee0,0x10bf1c,0x10bf54,0x10bf64,0x10bf88,0x10bf94,0x10bfa0,0x10bfb0,0x10bfb8,0x10bfd4,0x10bfe4	trial 0 pc_off 10bef8 addr 228: lwz r2, 0x228(r6)	stock runs normally in only 0/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+IRInst__reduceTernaryToBinary	LOW-INFORMATIVE	100	0	0	0/53	53	0	0	46	0x10c010,0x10c038,0x10c054,0x10c064,0x10c088,0x10c09c,0x10c0bc,0x10c0e0,0x10c0f8,0x10c108,0x10c114,0x10c118	trial 0 pc_off 105520 addr 0: lwz r0, 0(r30)	stock runs normally in only 0/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+IRInst__removeDefaultSelectOperands	COVERAGE-GAP	100	100	0	0/100	0	0	8	20	0x10c3cc,0x10c3d0,0x10c3d8,0x10c3f0,0x10c3fc,0x10c414,0x10c418,0x10c424,0x10c43c,0x10c440,0x10c448,0x10c450		missing leaders are behind guards on args/fields: see gld_gap_sources.tsv (F gap tool) for the compare source
+IRInst__canonicalizeCommutativeOperands	LOW-INFORMATIVE	100	0	0	0/0	0	0	0	25	0x10d358,0x10d364,0x10d384,0x10d38c,0x10d398,0x10d3b0,0x10d3c8,0x10d3d0,0x10d3d8,0x10d3ec,0x10d3fc,0x10d40c	trial 0 pc_off 782eb030 addr 7a008030: unmapped pc (fetch fault)	stock runs normally in only 0/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+IRInst__destMaskHasGap	EMU-CREDITABLE	100	100	0	0/100	47	100	12	12	-		
+IRInst__allSourcesDefined	EMU-CREDITABLE	100	100	0	0/100	17	100	9	9	-		
+IRInst__sourcesAreSameValue	COVERAGE-GAP	100	100	0	0/100	74	15	13	14	0x11e864		missing leaders are behind guards on args/fields: see gld_gap_sources.tsv (F gap tool) for the compare source
+IRInst__swapCompareOperands	ROT-WEAK	100	100	0	0/100	0	0	3	3	-		rot partner gives too few both-normal DT trials: choose another partner
+IRInst__chainLastOfPredecessor	LOW-INFORMATIVE	100	0	0	0/0	0	0	0	2	0x1307cc,0x1307e0	trial 0 pc_off 782eb020 addr 7a008020: unmapped pc (fetch fault)	stock runs normally in only 0/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+IRInst__chainEndNext	LOW-INFORMATIVE	100	0	0	0/0	0	0	0	2	0x1308e0,0x1308f0	trial 0 pc_off 782eb020 addr 7a008020: unmapped pc (fetch fault)	stock runs normally in only 0/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+IRInst__chainEndSkippingFlag4000000	LOW-INFORMATIVE	100	0	0	0/0	0	0	0	4	0x130904,0x13091c,0x130928,0x130930	trial 0 pc_off 782eb020 addr 7a008020: unmapped pc (fetch fault)	stock runs normally in only 0/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+IRInst__chainContainsOperandSource	COVERAGE-GAP	100	57	0	0/100	82	57	9	11	0x137ec8,0x137ef4	trial 2 pc_off 137ed8 addr 14: lwz r0, 0x14(r2)	missing leaders are behind guards on args/fields: see gld_gap_sources.tsv (F gap tool) for the compare source
+IRInst__laneWrittenInChain	LOW-INFORMATIVE	100	0	0	0/0	0	0	0	10	0x138240,0x138258,0x138264,0x138274,0x138280,0x13828c,0x138294,0x138298,0x1382a0,0x1382a4	trial 0 pc_off 138268 addr a0010c1c: lbz r0, 0x10(r3)	stock runs normally in only 0/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+IRInst__isOpcodeInSet139344	COVERAGE-GAP	100	100	0	0/100	70	0	2	3	0x139368		missing leaders are behind guards on args/fields: see gld_gap_sources.tsv (F gap tool) for the compare source
+IRInst__sourceIsSplatConstant	LOW-INFORMATIVE	100	0	0	0/69	69	0	0	7	0x139838,0x139860,0x139874,0x13987c,0x139888,0x139898,0x13989c	trial 0 pc_off 782eb020 addr 7a008020: unmapped pc (fetch fault)	stock runs normally in only 0/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+IRInst__isOpcodeInSet147398	EMU-CREDITABLE	100	100	0	0/100	15	100	5	5	-		
+IRInst__getOtherOperandIfConstant	COVERAGE-GAP	100	100	0	0/100	100	51	9	29	0x15e364,0x15e36c,0x15e380,0x15e388,0x15e394,0x15e3a0,0x15e3b0,0x15e3c0,0x15e3d8,0x15e3e4,0x15e3f4,0x15e410		missing leaders are behind guards on args/fields: see gld_gap_sources.tsv (F gap tool) for the compare source
+IRInst__dtor_1cd908	EMU-CREDITABLE	100	56	0	0/100	44	56	3	3	-	trial 3 pc_off 193cd4 addr 62: lwz r0, 0x28(r3)	
+IRInst__dtor_1cd970	EMU-CREDITABLE	100	100	0	0/100	45	55	2	2	-		
+IRInst__dtor_1cd9c4	EMU-CREDITABLE	100	55	0	0/100	45	55	3	3	-	trial 1 pc_off 193cd4 addr 30: lwz r0, 0x28(r3)	
+IRInst__dtor_1cda2c	EMU-CREDITABLE	100	100	0	0/100	32	68	2	2	-		
+IRInst__dtor_1cda80	EMU-CREDITABLE	100	57	0	0/100	43	57	3	3	-	trial 1 pc_off 193cd4 addr 55: lwz r0, 0x28(r3)	
+IRInst__dtor_1cdae8	EMU-CREDITABLE	100	100	0	0/100	41	59	2	2	-		
+IRInst__dtor_1cdb3c	EMU-CREDITABLE	100	57	0	0/100	43	57	3	3	-	trial 3 pc_off 193cd4 addr 28: lwz r0, 0x28(r3)	
+IRInst__dtor_1cdba4	ROT-WEAK	100	100	0	0/100	0	100	2	2	-		rot partner gives too few both-normal DT trials: choose another partner
+IRInst__dtor_1cecc0	EMU-CREDITABLE	100	100	0	0/100	41	59	2	2	-		
+IRInst__dtor_1cecf4	EMU-CREDITABLE	100	54	0	0/100	46	54	3	3	-	trial 2 pc_off 193cd4 addr 31: lwz r0, 0x28(r3)	
+IRInst__dtor_1ced3c	EMU-CREDITABLE	100	100	0	0/100	44	56	2	2	-		
+IRInst__deleting_dtor	EMU-CREDITABLE	100	61	0	0/100	39	61	3	3	-	trial 0 pc_off 193cd4 addr 28: lwz r0, 0x28(r3)	
+IRInst__dtor_1cedb8	EMU-CREDITABLE	100	100	0	0/100	41	59	2	2	-		
+IRInst__dtor_1cedec	ROT-WEAK	100	63	0	0/100	0	63	3	3	-	trial 1 pc_off 193cd4 addr 28: lwz r0, 0x28(r3)	rot partner gives too few both-normal DT trials: choose another partner
+IRInst__dtor_1cee34	ROT-WEAK	100	65	0	0/100	0	65	3	3	-	trial 3 pc_off 193cd4 addr 5f: lwz r0, 0x28(r3)	rot partner gives too few both-normal DT trials: choose another partner
+IRInst__dtor_1cee7c	ROT-WEAK	100	59	0	0/100	0	59	3	3	-	trial 0 pc_off 193cd4 addr 3d: lwz r0, 0x28(r3)	rot partner gives too few both-normal DT trials: choose another partner
+IRInst__dtor_1ceec4	EMU-CREDITABLE	100	57	0	0/100	43	57	3	3	-	trial 1 pc_off 193cd4 addr 43: lwz r0, 0x28(r3)	
+IRInst__dtor_1cef0c	ROT-WEAK	100	100	0	0/100	0	100	2	2	-		rot partner gives too few both-normal DT trials: choose another partner
+IRInst__dtor_1cef40	EMU-CREDITABLE	100	100	0	0/100	44	56	2	2	-		
+IRInst__dtor_1cef74	EMU-CREDITABLE	100	58	0	0/100	42	58	3	3	-	trial 0 pc_off 193cd4 addr 28: lwz r0, 0x28(r3)	
+IRInst__dtor_1cefbc	EMU-CREDITABLE	100	100	0	0/100	41	59	2	2	-		
+IRInst__dtor_1ceff0	EMU-CREDITABLE	100	51	0	0/100	49	51	3	3	-	trial 0 pc_off 193cd4 addr 28: lwz r0, 0x28(r3)	
+IRInst__dtor_1cf038	EMU-CREDITABLE	100	100	0	0/100	32	68	2	2	-		
+IRInst__dtor_1cf06c	EMU-CREDITABLE	100	63	0	0/100	37	63	3	3	-	trial 6 pc_off 193cd4 addr 62: lwz r0, 0x28(r3)	
+IRInst__dtor_1cf0b4	EMU-CREDITABLE	100	100	0	0/100	53	47	2	2	-		
+IRInst__dtor_1cf0e8	ROT-WEAK	100	57	0	0/100	0	57	3	3	-	trial 0 pc_off 193cd4 addr 28: lwz r0, 0x28(r3)	rot partner gives too few both-normal DT trials: choose another partner
+IRInst__dtor_1cf130	EMU-CREDITABLE	100	66	0	0/100	34	66	3	3	-	trial 1 pc_off 193cd4 addr 28: lwz r0, 0x28(r3)	
+IRInst__dtor_1cf178	EMU-CREDITABLE	100	100	0	0/100	38	62	2	2	-		
+IRInst__dtor_1cf1ac	EMU-CREDITABLE	100	58	0	0/100	42	58	3	3	-	trial 0 pc_off 193cd4 addr 28: lwz r0, 0x28(r3)	
+IRInst__dtor_1cf1f4	EMU-CREDITABLE	100	100	0	0/100	40	60	2	2	-		
+IRInst__dtor_1cf228	EMU-CREDITABLE	100	56	0	0/100	44	56	3	3	-	trial 0 pc_off 193cd4 addr 28: lwz r0, 0x28(r3)	
+IRInst__dtor_1cf270	EMU-CREDITABLE	100	100	0	0/100	40	60	2	2	-		
+IRInst__dtor_1cf2a4	EMU-CREDITABLE	100	63	0	0/100	37	63	3	3	-	trial 0 pc_off 193cd4 addr 67: lwz r0, 0x28(r3)	
+IRInst__dtor_1cf2ec	EMU-CREDITABLE	100	100	0	0/100	31	69	2	2	-		
+IRInst__dtor_1cf320	EMU-CREDITABLE	100	59	0	0/100	41	59	3	3	-	trial 1 pc_off 193cd4 addr 38: lwz r0, 0x28(r3)	
+IRInst__dtor_1cf368	EMU-CREDITABLE	100	100	0	0/100	43	57	2	2	-		
+IRInst__dtor_1cf39c	EMU-CREDITABLE	100	65	0	0/100	35	65	3	3	-	trial 10 pc_off 193cd4 addr 60: lwz r0, 0x28(r3)	
+IRInst__dtor_1cf3e4	ROT-WEAK	100	100	0	0/100	0	100	2	2	-		rot partner gives too few both-normal DT trials: choose another partner
+IRInst__dtor_1cf418	EMU-CREDITABLE	100	100	0	0/100	47	53	2	2	-		
+IRInst__dtor_1cf44c	EMU-CREDITABLE	100	62	0	0/100	38	62	3	3	-	trial 2 pc_off 193cd4 addr 28: lwz r0, 0x28(r3)	
+IRInst__dtor_1cf494	EMU-CREDITABLE	100	100	0	0/100	37	63	2	2	-		
+IRInst__dtor_1cf4c8	EMU-CREDITABLE	100	69	0	0/100	31	69	3	3	-	trial 1 pc_off 193cd4 addr 28: lwz r0, 0x28(r3)	
+IRInst__dtor_1cf510	EMU-CREDITABLE	100	100	0	0/100	42	58	2	2	-		
+IRInst__dtor_1cf544	EMU-CREDITABLE	100	66	0	0/100	34	66	3	3	-	trial 0 pc_off 193cd4 addr 46: lwz r0, 0x28(r3)	
+IRInst__dtor_1cf58c	EMU-CREDITABLE	100	100	0	0/100	40	60	2	2	-		
+IRInst__dtor_1cf5c0	EMU-CREDITABLE	100	68	0	0/100	32	68	3	3	-	trial 5 pc_off 193cd4 addr 28: lwz r0, 0x28(r3)	
+IRInst__dtor_1cf608	ROT-WEAK	100	100	0	0/100	0	100	2	2	-		rot partner gives too few both-normal DT trials: choose another partner
+IRInst__dtor_1cf63c	EMU-CREDITABLE	100	100	0	0/100	48	52	2	2	-		
+IRInst__dtor_1cf670	EMU-CREDITABLE	100	57	0	0/100	43	57	3	3	-	trial 0 pc_off 193cd4 addr 28: lwz r0, 0x28(r3)	
+IRInst__dtor_1cf6b8	EMU-CREDITABLE	100	100	0	0/100	31	69	2	2	-		
+IRInst__dtor_1cf6ec	EMU-CREDITABLE	100	68	0	0/100	32	68	3	3	-	trial 0 pc_off 193cd4 addr 36: lwz r0, 0x28(r3)	
+IRInst__dtor_1cf734	EMU-CREDITABLE	100	100	0	0/100	35	65	2	2	-		
+IRInst__dtor_1cf768	EMU-CREDITABLE	100	59	0	0/100	41	59	3	3	-	trial 0 pc_off 193cd4 addr 5a: lwz r0, 0x28(r3)	
+IRInst__dtor_1cf7b0	EMU-CREDITABLE	100	100	0	0/100	43	57	2	2	-		
+IRInst__dtor_1cf7e4	EMU-CREDITABLE	100	55	0	0/100	45	55	3	3	-	trial 1 pc_off 193cd4 addr 49: lwz r0, 0x28(r3)	
+IRInst__dtor_1cf82c	EMU-CREDITABLE	100	100	0	0/100	37	63	2	2	-		
+IRInst__dtor_1cf860	EMU-CREDITABLE	100	58	0	0/100	42	58	3	3	-	trial 2 pc_off 193cd4 addr 28: lwz r0, 0x28(r3)	
+IRInst__dtor_1cf8a8	EMU-CREDITABLE	100	100	0	0/100	36	64	2	2	-		
+IRInst__dtor_1cf8dc	EMU-CREDITABLE	100	65	0	0/100	35	65	3	3	-	trial 0 pc_off 193cd4 addr 28: lwz r0, 0x28(r3)	
+IRInst__dtor_1cf924	ROT-WEAK	100	100	0	0/100	0	100	2	2	-		rot partner gives too few both-normal DT trials: choose another partner
+IRInst__dtor_1cf958	EMU-CREDITABLE	100	100	0	0/100	35	65	2	2	-		
+IRInst__dtor_1cf98c	EMU-CREDITABLE	100	66	0	0/100	34	66	3	3	-	trial 1 pc_off 193cd4 addr 28: lwz r0, 0x28(r3)	
+IRInst__dtor_1cf9d4	EMU-CREDITABLE	100	100	0	0/100	38	62	2	2	-		
+IRInst__dtor_1cfa08	EMU-CREDITABLE	100	70	0	0/100	30	70	3	3	-	trial 0 pc_off 193cd4 addr 38: lwz r0, 0x28(r3)	
+IRInst__dtor_1cfa50	EMU-CREDITABLE	100	100	0	0/100	48	52	2	2	-		
+IRInst__dtor_1cfa84	EMU-CREDITABLE	100	62	0	0/100	38	62	3	3	-	trial 3 pc_off 193cd4 addr 28: lwz r0, 0x28(r3)	
+IRInst__dtor_1cfacc	EMU-CREDITABLE	100	100	0	0/100	43	57	2	2	-		
+IRInst__dtor_1cfb00	EMU-CREDITABLE	100	62	0	0/100	38	62	3	3	-	trial 4 pc_off 193cd4 addr 58: lwz r0, 0x28(r3)	
+IRInst__dtor_1cfb48	EMU-CREDITABLE	100	100	0	0/100	32	68	2	2	-		
+IRInst__dtor_1cfb7c	EMU-CREDITABLE	100	61	0	0/100	39	61	3	3	-	trial 1 pc_off 193cd4 addr 28: lwz r0, 0x28(r3)	
+IRInst__dtor_1cfbc4	EMU-CREDITABLE	100	100	0	0/100	33	67	2	2	-		
+IRInst__dtor_1cfbf8	EMU-CREDITABLE	100	50	0	0/100	50	50	3	3	-	trial 2 pc_off 193cd4 addr 43: lwz r0, 0x28(r3)	
+IRInst__dtor_1cfc40	EMU-CREDITABLE	100	100	0	0/100	40	60	2	2	-		
+IRInst__dtor_1cfc74	EMU-CREDITABLE	100	61	0	0/100	39	61	3	3	-	trial 6 pc_off 193cd4 addr 28: lwz r0, 0x28(r3)	
+IRInst__dtor_1cfcbc	EMU-CREDITABLE	100	100	0	0/100	33	67	2	2	-		
+IRInst__dtor_1cfcf0	EMU-CREDITABLE	100	55	0	0/100	45	55	3	3	-	trial 0 pc_off 193cd4 addr 28: lwz r0, 0x28(r3)	
+IRInst__dtor_1cfd38	EMU-CREDITABLE	100	100	0	0/100	41	59	2	2	-		
+IRInst__dtor_1cfd6c	EMU-CREDITABLE	100	63	0	0/100	37	63	3	3	-	trial 3 pc_off 193cd4 addr 46: lwz r0, 0x28(r3)	
+IRInst__dtor_1cfdb4	EMU-CREDITABLE	100	100	0	0/100	30	70	2	2	-		
+IRInst__dtor_1cfde8	EMU-CREDITABLE	100	59	0	0/100	41	59	3	3	-	trial 1 pc_off 193cd4 addr 4b: lwz r0, 0x28(r3)	
+IRInst__dtor_1cfe30	EMU-CREDITABLE	100	100	0	0/100	33	67	2	2	-		
+IRInst__dtor_1cfe64	EMU-CREDITABLE	100	57	0	0/100	43	57	3	3	-	trial 3 pc_off 193cd4 addr 28: lwz r0, 0x28(r3)	
+IRInst__dtor_1cfeac	EMU-CREDITABLE	100	100	0	0/100	36	64	2	2	-		
+IRInst__dtor_1cfee0	EMU-CREDITABLE	100	56	0	0/100	44	56	3	3	-	trial 0 pc_off 193cd4 addr 4f: lwz r0, 0x28(r3)	
+IRInst__dtor_1cff28	EMU-CREDITABLE	100	100	0	0/100	45	55	2	2	-		
+IRInst__dtor_1cff5c	ROT-WEAK	100	57	0	0/100	31	0	3	3	-	trial 1 pc_off 193cd4 addr 28: lwz r0, 0x28(r3)	rot partner gives too few both-normal DT trials: choose another partner
