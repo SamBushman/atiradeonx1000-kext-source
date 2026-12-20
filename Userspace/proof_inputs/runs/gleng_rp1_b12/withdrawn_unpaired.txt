@@ -1,0 +1,34 @@
+# withdrawn Dec 19 21:2x: rot ledger row id != head ledger row id (seed = f(id) in fnfuzz_F.c:791), rot not paired; re-run with head ids (j50) pending
+_LFSStreamChunkCreateFromChunk
+_glActiveTexture_ListExec
+_glBlendEquationSeparateEXT_ListExec
+_glBlendFuncSeparate_ListExec
+_glDepthFunc_ListExec
+_glFogi_Comp
+_glInitNames_ListExec
+_glListBase_ListExec
+_glLoadMatrixd_ListExec
+_glLoadMatrixf_ListExec
+_glLoadTransposeMatrixd_ListExec
+_glMap1VertexAttrib1ARB_ListExec
+_glMap2Vertex3_ListExec
+_glMap2Vertex4_ListExec
+_glMultMatrixf_ListExec
+_glMultTransposeMatrixd_ListExec
+_glMultTransposeMatrixf_ListExec
+_glMultiTexCoord2d_Exec
+_glPixelZoom_ListExec
+_glPointSize_ListExec
+_glPopName_ListExec
+_glPushMatrix_ListExec
+_glTexEnvfv_ListExec
+_glTexEnviv_ListExec
+_glVertexArrayParameteriEXT_ListExec
+_glVertexAttrib4fvARB_ListExec
+_glWeightARB_ListExec
+_gleAddListItemWithFree
+_gleAllocVertexMachine
+_gleClipPoints
+_gleCullPolygonStack
+_gleSetEnable_CULL_FACE
+# not ingested (non-retyped head data only): _glBegin_ListExec _glIsFenceAPPLE_Exec
