@@ -303,7 +303,7 @@ void _gleUbyteFilter2(dst, src, count, offsetA, offsetB)
 }
 
 /* _gleUbyteFilter3 @ 0xf784c (144 bytes) */
-void _gleUbyteFilter3(dst, src, count, offsetA, offsetB, offsetC)
+int _gleUbyteFilter3(dst, src, count, offsetA, offsetB, offsetC)
   int dst;
   int src;
   int count;
@@ -336,7 +336,7 @@ void _gleUbyteFilter3(dst, src, count, offsetA, offsetB, offsetC)
       count = count + -1;
     } while (count != 0);
   }
-  return;
+  return src;   /* stock leaves its src argument (copied into r3 at entry, never rewritten) in r3: a scratch value, matched because the callers dispatch through a function pointer (#392) */
 }
 
 /* _gleShortFilter1 @ 0xf78dc (60 bytes) */
@@ -394,7 +394,7 @@ void _gleShortFilter2(dst, src, count, offsetA, offsetB)
 }
 
 /* _gleShortFilter3 @ 0xf7968 (148 bytes) */
-void _gleShortFilter3(dst, src, count, offsetA, offsetB, offsetC)
+int _gleShortFilter3(dst, src, count, offsetA, offsetB, offsetC)
   int dst;
   int src;
   uint count;
@@ -427,7 +427,7 @@ void _gleShortFilter3(dst, src, count, offsetA, offsetB, offsetC)
       remaining = remaining - 1;
     } while (remaining != 0);
   }
-  return;
+  return src;   /* stock leaves its src argument (copied into r3 at entry, never rewritten) in r3: a scratch value, matched because the callers dispatch through a function pointer (#392) */
 }
 
 /* _gleFloatFilter1 @ 0xf7db4 (84 bytes) */
