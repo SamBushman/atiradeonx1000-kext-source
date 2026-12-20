@@ -1,0 +1,7 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+154	_glFogCoordfv_Exec	67e6c	73a00	12	ii	d
+309	_glMap2d_Exec	70914	7db10	1140	iiiiiiiiiiiiiiidddd	v
+310	_glMap2f_Exec	713f8	7e870	1140	iiiiiiiiiiiffff	v
+318	_glMapVertexAttrib2dARB_Exec	7201c	7fae0	572	iiiiiiiiiiiiiiiidddd	v
+411	_glRectd_Exec	4c978	52f50	196	idddddddd	v
+413	_glRectf_Exec	84728	928a0	196	idddddddd	v
