@@ -1,0 +1,1 @@
+pairchk: 2 rot ledgers vs head ledger(s) [gld6/va_specs/led_*.tsv], 0 unpaired; trial counts equal (100, same LISTCTX/SEED env, rot ledger derived from the head ledger by rotating column 4 only); G5 Dec 19 21:2x
