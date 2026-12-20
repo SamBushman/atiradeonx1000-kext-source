@@ -4,13 +4,18 @@ usage: gld_gap.py B2DIR(with b2_*.txt, batch2_verdicts.tsv, lead_s.tsv)"""
 import sys,os,re,collections
 sys.path.insert(0,os.path.expanduser('~/wt_perf_p2/Tools/userspace/emu')); import solve_reach as sr
 D=sys.argv[1]
-img=sr.Image(os.path.expanduser('~/g5logs/proof_ledger/ca/img/stock_gld_ATIRadeonX1000GLDriver'))
+img=sr.Image(os.path.expanduser('~/g5logs/proof_ledger/ca/img/'+os.environ.get('GAPIMG','stock_gld_ATIRadeonX1000GLDriver')))
 led={}
 for l in open(os.path.expanduser('~/g5logs/proof_ledger/wt/Userspace/PROOF_LEDGER.tsv')):
     c=l.rstrip('\n').split('\t')
-    if c[0]=='GLDriver': led[c[1]]=int(c[2],16)
+    if c[0]==os.environ.get('GAPCORP','GLDriver'): led[c[1]]=int(c[2],16)
 leaders={}
-for l in open(D+'/lead_s.tsv'):
+if os.environ.get('GAPB'):
+    idn={l.split('\t')[0]:l.split('\t')[1] for l in open(os.environ['GAPL'])}
+    for l in open(os.environ['GAPB']):
+        c=l.rstrip('\n').split('\t')
+        if c[0] in idn: leaders[idn[c[0]]]=sorted(int(x,16) for x in c[1].split(',') if x)
+for l in ([] if os.environ.get('GAPB') else open(D+'/lead_s.tsv')):
     c=l.rstrip('\n').split('\t')
     if len(c)>=5: leaders[c[1]]=sorted(int(x,16) for x in c[4].split(',') if x)
 uncov={}

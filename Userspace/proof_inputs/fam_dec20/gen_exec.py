@@ -18,7 +18,12 @@ PTRN=re.compile(r'^(v|m|value|values|params|pointer|ptr|data|array|points|matrix
 PTR=re.compile(r'(pixels|data|params|param|ptr|array|textures|buffers|names|values|value|v$|coords|string|bitmap|table|indices|list|lists|image|equation|points|matrix|m$|src|dst|out|result|ids|fences|programs|objects)',re.I)
 import famlib
 BODY=famlib.load(W+'/GLEngine/ppc')
-def consts(n,p):
+EXTRA={}
+if os.path.exists('gleng_gap_x161.tsv'):
+    for l in open('gleng_gap_x161.tsv'):
+        c=l.rstrip('\n').split('\t')
+        if len(c)>5 and re.fullmatch(r'arg\d+',c[5]) and re.fullmatch(r'-?(0x[0-9a-f]+|\d+)',c[4]): EXTRA.setdefault((c[0],int(c[5][3:])),[]).append(int(c[4],0))
+def consts(n,p,cap=7):
     """constants the body compares/offsets the parameter p with (enum domains): values C from `p == C`, `p < C`, `p - C`, `C < p`, `p != C`, plus C-1/C+1 for ordering compares; most-used first, <= 6 values."""
     b=BODY.get(n) or BODY.get(n.lstrip('_'))
     if not b: return []
@@ -32,15 +37,20 @@ def consts(n,p):
         if op in('<=','>','-'): add(v+1,2)
     for m in re.finditer(r'%s\s*(==|!=|<=|>=|<|>)\s*\(?(?:u?int\))?\b%s\b'%(N,re.escape(p)),body):
         v=int(m.group(1),0); add(v,3); add(v-1,2); add(v+1,2)
-    return [v for v,_ in sorted(cnt.items(),key=lambda x:(-x[1],x[0]))][:7]
+    try: idx=DECLP.get(n,[]).index(p)
+    except ValueError: idx=-1
+    for imm in EXTRA.get((n,idx),[]):
+        for v in (imm-1,imm,imm+1): add(v&0xffffffff if v<0 else v,6)
+    return [v for v,_ in sorted(cnt.items(),key=lambda x:(-x[1],x[0]))][:cap]
+DECLP={k:v[0] for k,v in decl.items()}
 rows={}
 for l in open(os.path.expanduser('~/g5logs/proof_ledger/wt/Userspace/PROOF_LEDGER.tsv')):
     c=l.rstrip('\n').split('\t')
     if c[0]=='GLEngine' and c[5] in('NOT-ESTABLISHED','NO-EVIDENCE') and re.search(r'_(Exec|ListExec)$',c[1]): rows[c[1]]=c
 base=open(W+'/proof_inputs/gleng_carry_dec20/fr_glColor3d_CompExec.spec').read().split('func _glColor3d_CompExec')[0]
 base=re.sub(r'(?m)^#.*\n','',base).replace('C3_CTX','EX_CTX')
-base=base.replace('  u16 0x4a10 0 65535\n','  u16 0x4a10 {A410}\n').replace('  pick 0x7574 0 0x502\n','  pick 0x7574 0 0x501\n  objfill 0x5000 0x400\n')
-out=['# FAMILY spec: GLEngine *_Exec / *_ListExec (%d open rows), fork F Dec 20 (gen_exec.py). ctx = GL context: +0x4a10 short (alt A: >= 0x8000 so `-1 < (short)` fails -> state OK path; alt B: 0..0x7fff), +0x7574 error latch, +0x53e8 list header, +0x4de0/+0x4df8 hook, objfill block at +0x5000. Args typed from decompiled parameter names (pointer-like -> CX_DATA). RUN WITHOUT FNFUZZ_LISTCTX. NOT emulator-verified.'%len(rows),'type CX_DATA 0x100\n  randfill 0 0x100 0x40000000']
+base=base.replace('  u16 0x4a10 0 65535\n','  u16 0x4a10 {A410}\n').replace('  pick 0x7574 0 0x502\n','  pick 0x7574 0 0x501\n  objfill 0x5000 0x400\n  ptr 0x5148 EX_SHP\n')
+out=['# FAMILY spec: GLEngine *_Exec / *_ListExec (%d open rows), fork F Dec 20 (gen_exec.py). ctx = GL context: +0x4a10 short (alt A: >= 0x8000 so `-1 < (short)` fails -> state OK path; alt B: 0..0x7fff), +0x7574 error latch, +0x53e8 list header, +0x4de0/+0x4df8 hook, objfill block at +0x5000. Args typed from decompiled parameter names (pointer-like -> CX_DATA). RUN WITHOUT FNFUZZ_LISTCTX. NOT emulator-verified.'%len(rows),'type EX_SHP 0x8040\n  u8 0x8024 0 1\ntype CX_DATA 0x100\n  randfill 0 0x100 0x40000000\ntype CX_NAMES 0x40\n'+''.join('  pick 0x%x 0 1 2 5\n'%o for o in range(0,0x40,4))]
 shared,_,rest=base.partition('type EX_CTXA ')
 rest='type EX_CTXA '+rest
 out.append(shared)
@@ -49,15 +59,24 @@ tsv=[]; nfound=0
 for n,c in sorted(rows.items()):
     ps,ty=decl.get(n,([],{})); nfound+=bool(ps)
     if not ps: ps=['ctx','a','b']
-    for alt in 'AB':
-        out.append('func %s\n  arg 0 ptr EX_CTX%sa'%(n,alt))
+    NAMEP=re.compile(r'^(programs|queries|ids|fences|names|buffers|textures|framebuffers|renderbuffers|objects|lists|arrays|pipelines|shaders|handles)$')
+    CNT=re.compile(r'^(n|count|num|number|size|length|range|n[A-Z]\w*)$')
+    ncs=max([len(consts(n,p,16)) for p in ps[1:]]+[0])
+    for alt in ('AB' if ncs<=7 else 'ABC'):
+        out.append('func %s\n  arg 0 ptr EX_CTX%sa'%(n,'A' if alt=='C' else alt))
         for i,p in enumerate(ps[1:],1):
             d=ty.get(p,'')
             fp=bool(re.match(r'\s*(double|float)\b',d))
             if fp: continue
-            if '*' in d or PTR.search(p) or PTRN.match(p) or (p in('v1','v2') and re.match(r'_glRect[dfis]v_',n)): out.append('  arg %d ptr CX_DATA'%i)
+            if '*' in d and NAMEP.match(p): out.append('  arg %d ptr CX_NAMES'%i)
+            elif '*' in d or PTR.search(p) or PTRN.match(p) or (p in('v1','v2') and re.match(r'_glRect[dfis]v_',n)):
+                out.append('  arg %d ptr %s'%(i,'CX_NAMES' if NAMEP.match(p) else 'CX_DATA'))
             else:
-                cs=consts(n,p); vals=([0]+cs) if cs else [0,1,2,3,4,0x1700,0x1701]
+                cs=consts(n,p,16)
+                if alt=='C': cs=cs[7:14]
+                else: cs=cs[:7]
+                vals=([0]+cs) if cs else [0,1,2,3,4,0x1700,0x1701]
+                if CNT.match(p) and alt!='C': vals=[0,1,2,0xffffffff]+cs[:4]
                 out.append('  arg %d pick %s'%(i,' '.join(hex(v) if v>9 else str(v) for v in dict.fromkeys(vals))))
     tsv.append('\t'.join([n,c[2],str(len(ps)),'decl' if n in decl else 'nodecl',c[5]]))
 open('fam_gleng_exec.spec','w').write('\n'.join(out)+'\n'); open('fam_gleng_exec.rows.tsv','w').write('#name\tstock_addr\tnparams\tsrc\tstate\n'+'\n'.join(tsv)+'\n')
