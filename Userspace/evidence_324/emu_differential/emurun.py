@@ -5,6 +5,7 @@ Each trial = stock run (stack fill 0), stock run 2 (fill 0x5a5a5a5a), head run (
 status (0 ok, 11 fault, 14 hang/instruction limit, 99 EMU-UNSUPPORTED = unicorn/model could not execute: NEVER credited), r3, f1 and the FNV arena digest (words that point into either image
 or the stack are replaced by a marker, as native).  Output lines: AT/DT per trial (like FNFUZZ_LISTDIFFS=2) and one DIFF/ND/SAME summary per row."""
 import sys, os, struct, math, re, collections, time
+import numpy as np, zlib
 from unicorn import *
 from unicorn.ppc_const import *
 M32 = 0xffffffff
@@ -12,7 +13,7 @@ ARENA_BASE = 0x50000000; ARENA_PTR_LO = 0x1000
 RET = 0xdead0000
 STACK_LO = 0xbffa0000; STACK_SZ = 0x60000; SP0 = 0xbfff0000 - 0x1000
 TRAMP = 0x7d000000; IMPDATA = 0x7e000000; HEAP = 0x60000000; HEAPSZ = 0x400000
-SLIDE = {'S': 0x01d1d000, 'R': 0x02808000}   # native dyld load addresses of the stock copy and the h7/head3xx7 GLEngine in the fnfuzz process (FNFUZZ_RANGES, identical across runs)
+SLIDE = {'C': 0x05240000, 'S': 0x01d1d000, 'R': 0x02808000}   # native dyld load addresses of the stock copy and the h7/head3xx7 GLEngine in the fnfuzz process (FNFUZZ_RANGES, identical across runs)
 R_ = [globals()['UC_PPC_REG_%d' % i] for i in range(32)]
 F_ = [globals()['UC_PPC_REG_FPR%d' % i] for i in range(32)]
 class Unsupported(Exception): pass
@@ -20,7 +21,12 @@ class Unsupported(Exception): pass
 # ---------------------------------------------------------------- Mach-O image
 class Img:
     def __init__(self, path, slide):
-        b = open(path, 'rb').read(); self.b = b; self.slide = slide
+        b = open(path, 'rb').read()
+        if struct.unpack('>I', b[:4])[0] == 0xcafebabe:   # fat: take the ppc (cputype 18) slice
+            for q in range(struct.unpack('>I', b[4:8])[0]):
+                ct, cs_, off, sz_, al = struct.unpack('>5I', b[8 + 20 * q:28 + 20 * q])
+                if ct == 18: b = b[off:off + sz_]; break
+        self.b = b; self.slide = slide
         magic, ct, cs, ft, nc, sz, fl = struct.unpack('>7I', b[:28]); assert magic == 0xfeedface
         o = 28; self.segs = []; self.sects = []; self.symtab = None; self.dysym = None
         for _ in range(nc):
@@ -40,6 +46,8 @@ class Img:
             self.mem[va:va + fs] = b[fo:fo + fs]
         self.syms = self._syms()
         self.imports = {}   # slot va (unslid) -> name
+        self.own = {n: v for n, t, v in self.syms if (t & 0xe) == 0xe and (t & 1)}
+        self.stubslots = []   # (slot, name) in section/slot order, import-class only (native collect_slots order)
         self._relocs(); self._bind()
         self.ranges = [(va + slide, va + slide + vs) for n, va, vs, fo, fs, ip in self.segs if n != '__PAGEZERO']   # native image_ranges(): every segment incl. __LINKEDIT
         self.text = [(va + slide, va + slide + vs) for n, va, vs, fo, fs, ip in self.segs if n == '__TEXT']
@@ -92,7 +100,7 @@ class Img:
                         if t == 6:
                             q = a + 4 * i; self.mem[q:q + 4] = struct.pack('>I', (struct.unpack('>I', self.mem[q:q + 4])[0] + self.slide) & M32)
                         continue
-                    self.imports[a + 4 * i] = ('L' if t == 7 else 'N', self.syms[ix][0])
+                    nm_ = self.syms[ix][0]; self.imports[a + 4 * i] = ('L' if t == 7 else 'N', nm_); self.stubslots.append((a + 4 * i, nm_))
     def rebased(self):
         return self.mem
 
@@ -115,7 +123,89 @@ def cstr(uc, p, lim=1 << 16):
         if c == 0: break
         out.append(c)
     return bytes(out)
+
+class Interp:
+    active = False; names = []; nargs = {}; ret_state = 0; ncalls = 0; trace = 0; mask = [0] * 5
+RETBLK = 0x7a000000
+def stub_class(n):
+    if n.startswith('_'): n = n[1:]
+    if n and n[-1] == '_': return False
+    for sk in (os.environ.get('FNFUZZ_INTERPOSE_SKIP') or '').split(','):
+        if sk and n.startswith(sk): return False
+    for p in ('NSIsSymbol', 'NSLookup', 'NSAddressOf', 'NSModule', 'NSLink', 'NSUnLink', 'NSCreateObjectFile', 'NSDestroyObjectFile'):
+        if n.startswith(p): return False
+    if spawn_import(n): return True
+    return n.startswith(('Sh', 'PP', 'glg', 'glp', 'NS', 'CF', 'IO', 'host_', 'mach_', 'sysctl', 'scandir', 'pthread_mutex_'))
+def spawn_import(n):
+    if n.startswith('_'): n = n[1:]
+    return n in ('popen', 'pclose', 'system', 'fork', 'vfork', 'execve', 'execv', 'execvp', 'execl', 'execlp', 'execle', 'posix_spawn', 'posix_spawnp', 'kill', 'killpg', 'wait', 'wait3', 'wait4', 'waitpid')
+def interp_setup(imgs, nargs_file=None):
+    """stock slots first, then the rebuilt ones (native collect_slots order); idx = order of first sight of the NAME (leading underscore stripped)"""
+    Interp.names = []; seen = {}
+    for im in imgs:
+        for slot, nm in im.stubslots:
+            if nm in im.own or not stub_class(nm): continue
+            b = nm[1:] if nm.startswith('_') else nm
+            if b not in seen: seen[b] = len(Interp.names); Interp.names.append(b)
+    Interp.nargs = {i: 8 for i in range(len(Interp.names))}
+    if nargs_file:
+        for l in open(nargs_file):
+            p = l.split()
+            if len(p) >= 2 and p[0] in seen:
+                try: Interp.nargs[seen[p[0]]] = min(int(p[1]), 8)
+                except ValueError: pass
+    for nm, k in (('malloc', 1), ('free', 1), ('calloc', 2), ('realloc', 2)):
+        if nm in seen: Interp.nargs[seen[nm]] = k
+    Interp.idx = seen
+def retblk_init():
+    x = 88172645463325252; w = []
+    for i in range(0x2000 // 4):
+        x ^= (x << 13) & (2 ** 64 - 1); x ^= x >> 7; x ^= (x << 17) & (2 ** 64 - 1)
+        k = ((x >> 32) & M32) % 8
+        w.append(0 if k < 2 else ((x >> 40) & M32) % 64 if k < 6 else (RETBLK + ((((x >> 36) & M32) % 0x1ff0) & ~3)) & M32)
+    return struct.pack('>%dI' % len(w), *w)
+RETBLK_INIT = None
+def stub_run(mach, name):
+    uc = mach.uc; b = name[1:] if name.startswith('_') else name; idx = Interp.idx[b]
+    a = [uc.reg_read(R_[3 + i]) for i in range(8)]
+    FNV32 = 16777619
+    h = Interp.trace or 2166136261; h = ((h ^ idx) * FNV32) & M32
+    Interp.ncalls += 1; Interp.mask[idx >> 5] |= 1 << (idx & 31)
+    for i in range(Interp.nargs[idx]):
+        v = a[i]
+        if ARENA_BASE <= v <= ARENA_BASE + Cfg.arena - 16:
+            h = ((h ^ 0xA7E4A000) * FNV32) & M32
+            blk = bytes(uc.mem_read(v, 16))
+            if v & 3 == 0:
+                for k in range(4):
+                    w4 = struct.unpack('>I', blk[4 * k:4 * k + 4])[0]
+                    if mach.in_image(w4): w4 = 0x1A6E0001
+                    for kb in range(4): h = ((h ^ ((w4 >> (8 * kb)) & 0xff)) * FNV32) & M32
+            else:
+                for byte in blk: h = ((h ^ byte) * FNV32) & M32
+        else:
+            if mach.in_image(v): v = 0x1A6E0001
+            elif 0xbf000000 <= v < 0xc0000000: v = 0x57AC0001
+            h = ((h ^ v) * FNV32) & M32
+    Interp.trace = h
+    Interp.ret_state = (Interp.ret_state * 6364136223846793005 + 1442695040888963407 + (idx * 2654435761 & M32) + Interp.ncalls) & (2 ** 64 - 1)
+    rs = Interp.ret_state; k = ((rs >> 40) & M32) % 20
+    if k < 5: r = 0
+    elif k < 7: r = 1
+    elif k < 9: r = 2 + ((rs >> 20) & M32) % 15
+    elif k < 10: r = M32
+    else: r = (RETBLK + ((((rs >> 16) & M32) % 0x1000) & ~3)) & M32
+    if 'InfoLog' in b: r = (RETBLK + ((((rs >> 16) & M32) % 0x1000) & ~3)) & M32
+    if spawn_import(b): r = 0 if b == 'popen' else M32; uc.reg_write(R_[3], r); return
+    for i in range(Interp.nargs[idx]):
+        v = a[i]
+        if v & 3 == 0 and ((0xbf000000 <= v < 0xbffffff0) or (ARENA_BASE <= v <= ARENA_BASE + Cfg.arena - 4)):
+            Interp.ret_state = (Interp.ret_state * 6364136223846793005 + 1442695040888963407) & (2 ** 64 - 1)
+            w = ((Interp.ret_state >> 44) & M32) % 12; uc.mem_write(v, struct.pack('>I', w))
+    uc.reg_write(R_[3], r)
+
 def call_model(run, name):
+    if Interp.active and name in run.stubset: return stub_run(run, name)
     uc = run.uc; r = lambda k: uc.reg_read(R_[k]); n = name.lstrip('_')
     def ret(v): uc.reg_write(R_[3], v & M32)
     if n in ('memcpy', 'memmove', 'bcopy'):
@@ -187,6 +277,7 @@ class Machine:
         for slot, (kind, nm) in im.imports.items():
             if kind == 'X' or (kind == 'N' and nm.lstrip('_') in ('stderrp', 'stdoutp', 'stdinp', 'DefaultRuneLocale', 'mach_task_self_', 'environ', 'NXArgv', 'errno', '_DefaultRuneLocale', 'mach_task_self')):
                 a = self.impdata.setdefault(nm, IMPDATA + 0x100 * len(self.impdata)); v = a
+            elif nm in im.own: v = (im.own[nm] + sl) & M32   # the image defines it itself (stock calls its own exports through lazy stubs)
             else: v = self.tidx[nm]
             if kind == 'X': v = (v + struct.unpack('>I', mem[slot:slot + 4])[0]) & M32 if False else v
             mem[slot:slot + 4] = struct.pack('>I', v)
@@ -209,8 +300,10 @@ class Machine:
         for va, vs, fs in im.datasegs: self.data0[va] = (bytes(mem[va:va + fs]), vs)
         uc.mem_map(ARENA_BASE, 0x20000); uc.mem_map(STACK_LO, STACK_SZ); uc.mem_map(HEAP, HEAPSZ)
         self.hits = 0; self.cur_name = None; self.err = None
+        self.stubset = set(nm for slot, nm in im.stubslots if nm not in im.own and stub_class(nm))
+        uc.mem_map(RETBLK, 0x2000)
         uc.hook_add(UC_HOOK_CODE, self._tramp_hook, begin=TRAMP, end=TRAMP + 0xffff)
-        self.heap = Heap(); self.insns = 0; self.faddr = None
+        self.heap = Heap(); self.insns = 0; self.faddr = None; self.hits = set(); self.ranges_world = None
         uc.hook_add(UC_HOOK_MEM_READ_UNMAPPED | UC_HOOK_MEM_WRITE_UNMAPPED | UC_HOOK_MEM_FETCH_UNMAPPED, self._unm)
     def _unm(self, uc, acc, addr, sz, val, ud):
         if self.faddr is None: self.faddr = addr
@@ -221,7 +314,7 @@ class Machine:
         try: call_model(self, nm)
         except Unsupported as e: self.err = 'UNSUP ' + str(e); uc.emu_stop()
         except UcError as e: self.err = 'MEMFAULT'; uc.emu_stop()
-    def in_image(self, v): return 0xbf000000 <= v < 0xc0000000 or any(lo <= v < hi for lo, hi in SLRANGES)
+    def in_image(self, v): return 0xbf000000 <= v < 0xc0000000 or any(lo <= v < hi for lo, hi in (self.ranges_world or SLRANGES))
 
 SLRANGES = []
 
@@ -232,6 +325,9 @@ class Rng:
 NAN_DBL = [0x7ff8000000000000, 0xfff8000000000000, 0x7ff0000000000000, 0xfff0000000000000, 0x8000000000000000, 1, 0x000fffffffffffff, 0x47efffffe0000000, 0xc7efffffe0000000, 0x7e37e43c8800759c, 0xfe37e43c8800759c]
 NAN_WRD = [0x7fc00000, 0xffc00000, 0x7f800000, 0xff800000, 0x80000000, 1, 0x007fffff, 0x7f7fffff, 0xff7fffff, 0x7fa00000]
 class Cfg:
+    interpose = False; nargs_file = None
+    nativedg = False
+    leaders_s = None; leaders_h = None; atlines = False; full = False
     fills3 = False
     fill1 = 0; fill2 = 0   # FNFUZZ_STACKFILL / STACKFILL2: unset natively in the plain27 runs => no fill (stack residue modelled as zero)
     nanmode = False; floatargs = False; tiny = False; narrow = False; listctx = False; nancanon = False; seedoff = 0; arena = 0x20000
@@ -346,6 +442,14 @@ def fnv_words(vals, h):
             h ^= (v >> (24 - sh)) & 0xff; h = (h * 1099511628211) & (2 ** 64 - 1)
     return h
 HINIT = 1469598103934665603
+def digest_fast(arena_bytes, mach):
+    a = np.frombuffer(arena_bytes[:Cfg.arena], dtype='>u4').astype(np.uint32)
+    rest = arena_bytes[Cfg.arena:]
+    m = (a >= 0xbf000000) & (a < 0xc0000000)
+    for lo, hi in (mach.ranges_world or SLRANGES): m |= (a >= lo) & (a < hi)
+    a[m] = 0x1A6E0001
+    if Cfg.nancanon: a[((a & 0x7f800000) == 0x7f800000) & ((a & 0x7fffff) != 0)] = 0x7fc00000
+    return zlib.crc32(a.astype('>u4').tobytes() + rest) & M32
 def digest(arena_words, inimg):
     h = HINIT; out = []
     for v in arena_words:
@@ -354,15 +458,24 @@ def digest(arena_words, inimg):
         out.append(v)
     h = fnv_words(out, h); return (h ^ (h >> 32)) & M32
 
+_BT = (None, None)
+def _bt_make(cand, seed):
+    r = build_trial(cand, seed); return ((cand[0], seed), r + (struct.pack('>%dI' % (Cfg.arena // 4), *r[0]),))
 def run_one(mach, fnaddr, cand, trial, seed, mode, fill):
     uc = mach.uc; cid, name, saddr, roff, size, pc, rc = cand
-    w, ia, da, sa, pre = build_trial(cand, seed)
-    uc.mem_write(ARENA_BASE, struct.pack('>%dI' % (Cfg.arena // 4), *w))
+    global _BT
+    if _BT[0] != (cand[0], seed): _BT = _bt_make(cand, seed)
+    w, ia, da, sa, pre, wbytes = _BT[1]
+    uc.mem_write(ARENA_BASE, wbytes)
     for va, (dat, vs) in mach.data0.items():
         uc.mem_write(va + mach.img.slide, dat)
         if vs > len(dat): uc.mem_write(va + mach.img.slide + len(dat), bytes(vs - len(dat)))
     uc.mem_write(STACK_LO, bytes(STACK_SZ)); uc.mem_write(SP0 - 0x8000, struct.pack('>I', fill) * (0x8000 // 4))   # native: 32 KB below the harness frame only
-    mach.heap = Heap(); mach.err = None; mach.faddr = None
+    mach.heap = Heap(); mach.err = None; mach.faddr = None; mach.hits = set()
+    if Interp.active:
+        global RETBLK_INIT
+        if RETBLK_INIT is None: RETBLK_INIT = retblk_init()
+        uc.mem_write(RETBLK, RETBLK_INIT); Interp.ncalls = 0; Interp.trace = 0; Interp.mask = [0] * 5; Interp.ret_state = (seed * 0x9E3779B97F4A7C15 + cid) & (2 ** 64 - 1)
     sp = SP0
     uc.mem_write(sp + 0x38, struct.pack('>16I', *sa))
     for i in range(32): uc.reg_write(R_[i], 0)
@@ -384,19 +497,22 @@ def run_one(mach, fnaddr, cand, trial, seed, mode, fill):
         pcnow = uc.reg_read(UC_PPC_REG_PC)
         if mach.err: status = 99
         elif pcnow != RET: status = 14
-    arena = struct.unpack('>%dI' % (Cfg.arena // 4), bytes(uc.mem_read(ARENA_BASE, Cfg.arena)))
-    mach.last_arena = arena
-    dg = digest(arena, mach.in_image)
+    arena_b = bytes(uc.mem_read(ARENA_BASE, Cfg.arena)); mach.last_arena = None
+    if Interp.active:
+        rb = np.frombuffer(bytes(uc.mem_read(RETBLK, 0x2000)), dtype='>u4').astype(np.uint32); rb[(rb >= RETBLK) & (rb < RETBLK + 0x2000)] = 0x1A6E0003; arena_b = arena_b + rb.astype('>u4').tobytes()
+    dg = digest_fast(arena_b, mach) if not Cfg.nativedg else digest(struct.unpack('>%dI' % (Cfg.arena // 4), arena_b), mach.in_image)
     r3 = uc.reg_read(R_[3]); r4 = uc.reg_read(R_[4]); f1 = f2u(fget(uc, 1)) if False else uc.reg_read(F_[1])
     if mach.in_image(r3): r3 = 0x1A6E0002
     if Cfg.nancanon and (f1 & 0x7ff0000000000000) == 0x7ff0000000000000 and (f1 & 0xfffffffffffff): f1 = 0x7ff8000000000000
     if status or mode == 1: r3 = 0
     if status: f1 = 0
     unc = status == 11 and mach.faddr is not None and 0x1000 <= mach.faddr < 0xfffff000   # native: page zero and the top page are certainly unmapped; anything else may be the harness image/heap/libSystem/dyld
-    return dict(unc=unc, status=status, r3=r3, f1=f1, dg=dg, args=pre, err=mach.err)
+    ic = (Interp.ncalls, Interp.trace, tuple(Interp.mask)) if Interp.active else None
+    return dict(ic=ic, hits=frozenset(mach.hits), unc=unc, status=status, r3=r3, f1=f1, dg=dg, args=pre, err=mach.err)
 def same(a, b, rc):
     if (a['status'] != 0) != (b['status'] != 0): return False
     if a['status']: return True
+    if a.get('ic') != b.get('ic'): return False
     if a['dg'] != b['dg']: return False
     if rc == 'i': return a['r3'] == b['r3']
     if rc == 'd':
@@ -439,6 +555,68 @@ def run_row(S, R, cand, anchor, trials, out):
             if d: res['diffs'] += 1
             else: res['good'] += 1
     return res
+
+def run_row2(cand, partner, anchor, trials):
+    """full EMU-DIFFERENTIAL row: head leg (3 stack fills in both images), same-copy leg, rotated-partner leg, block coverage of the stock-reachable leaders"""
+    S, R, S2, C = MS, MR, MS2, MC
+    cid, name, saddr, roff, size, pc, rc = cand
+    fs = SLIDE['S'] + saddr; fr = SLIDE['R'] + roff; fc = SLIDE['C'] + saddr; frot = SLIDE['R'] + partner[3]
+    res = dict(name=name, diffs=0, good=0, nd=0, unsup=0, trials=0, lines=[], uninf=0, ud=0, asu=0, inf=0, same_dt=0, same_n=0, rot_dt=0, rot_bn=0, stock_normal=0, partner=partner[1])
+    ls = LEAD_S.get(name, set()); lh = LEAD_H.get(name, set())
+    ext = lambda L, sl: (sl + min(L), sl + max(L) + 64) if L else (1, 0)
+    hS = S.uc.hook_add(UC_HOOK_CODE, lambda uc_, a, sz, ud: S.hits.add(a), begin=ext(ls, SLIDE['S'])[0], end=ext(ls, SLIDE['S'])[1])
+    hR = R.uc.hook_add(UC_HOOK_CODE, lambda uc_, a, sz, ud: R.hits.add(a), begin=ext(lh, SLIDE['R'])[0], end=ext(lh, SLIDE['R'])[1])
+    hit_s = set(); hit_h = set(); hit_all = set(); hit_raw = set()
+    F = (0, 0x5a5a5a5a, 0xa5a5a5a5)
+    for t in range(trials):
+        seed = (0x9e3779b1 * (t + 1 + Cfg.seedoff) + cid * 7919) & M32
+        for mode in range(2 if rc == 'd' else 1):
+            rcm = 'v' if (rc == 'd' and mode == 0) else ('d' if mode else rc)
+            sa_ = [run_one(S, fs, cand, t, seed, mode, f) for f in F]; rb_ = [run_one(R, fr, cand, t, seed, mode, f) for f in F]
+            res['trials'] += 1
+            hit_raw |= (sa_[0]['hits'] & {SLIDE['S'] + l for l in ls})
+            if any(x['status'] == 99 for x in sa_ + rb_): res['unsup'] += 1; res['lines'].append('UNSUP %s trial %d mode %d: %s' % (name, t, mode, [x['err'] for x in sa_ + rb_ if x['err']][:1])); continue
+            if any(x['unc'] for x in sa_ + rb_): res['asu'] += 1; res['lines'].append('ASU %-40s trial %d mode %d' % (name, t, mode)); continue
+            if not all(same(sa_[0], x, rcm) for x in sa_[1:]) or not all(same(rb_[0], x, rcm) for x in rb_[1:]): res['ud'] += 1; res['lines'].append('UD %-40s trial %d mode %d' % (name, t, mode)); continue
+            a, b = sa_[0], rb_[0]
+            hit_all |= (a['hits'] & {SLIDE['S'] + l for l in ls})
+            if a['status'] == 0: res['stock_normal'] += 1
+            # same-copy leg
+            x = run_one(S2, fs, cand, t, seed, mode, 0); y = run_one(C, fc, cand, t, seed, mode, 0)
+            if x['status'] != 99 and y['status'] != 99 and not x['unc'] and not y['unc']:
+                res['same_n'] += 1
+                if not same(x, y, rcm): res['same_dt'] += 1; res['lines'].append('SAMEDT %-40s trial %d mode %d' % (name, t, mode))
+            # rotated-partner leg: stock vs the next row's rebuilt function with this row's arguments
+            z = run_one(R, frot, cand, t, seed, mode, 0)
+            if z['status'] != 99 and not z['unc']:
+                if not same(a, z, rcm): res['rot_dt'] += 1
+                if a['status'] == 0 and z['status'] == 0: res['rot_bn'] += 1
+            d = not same(a, b, rcm)
+            if a['status'] == 0 and b['status'] == 0 and not d: res['inf'] += 1; hit_s |= (a['hits'] & {SLIDE['S'] + l for l in ls}); hit_h |= (b['hits'] & {SLIDE['R'] + l for l in lh})
+            if a['status'] and b['status']: res['uninf'] += 1
+            if d: res['diffs'] += 1; res['lines'].append('DT %-40s trial %d mode %d: stock st=%d r3=%08x dg=%08x | rebuilt st=%d r3=%08x dg=%08x | args %x %x %x %x %x' % (name, t, mode, a['status'], a['r3'], a['dg'], b['status'], b['r3'], b['dg'], *a['args'][:5]))
+            else:
+                res['good'] += 1
+                if Cfg.atlines: res['lines'].append('AT %-40s trial %d mode %d: stock st=%d r3=%08x dg=%08x | rebuilt st=%d r3=%08x dg=%08x | args %x %x %x %x %x' % (name, t, mode, a['status'], a['r3'], a['dg'], b['status'], b['r3'], b['dg'], *a['args'][:5]))
+    S.uc.hook_del(hS); R.uc.hook_del(hR)
+    res['cov_raw'] = (len(hit_raw), len(ls)); res['cov_all'] = (len(hit_all), len(ls)); res['cov_s'] = (len(hit_s), len(ls)); res['cov_h'] = (len(hit_h), len(lh))
+    res['uncov_s'] = sorted(hex(l) for l in ls if SLIDE['S'] + l not in hit_s)
+    return res
+def work2(args):
+    cand, partner, anchor, trials = args
+    try: return run_row2(cand, partner, anchor, trials)
+    except Exception as e: return dict(name=cand[1], diffs=0, good=0, nd=0, unsup=1, trials=0, lines=['EMUERR %s %r' % (cand[1], e)], ud=0, asu=0, inf=0, same_dt=0, same_n=0, rot_dt=0, rot_bn=0, stock_normal=0, cov_s=(0, 0), cov_h=(0, 0), uncov_s=[], partner='-')
+def row_verdict(r):
+    if r['unsup'] or r['trials'] == 0: return 'UNSUPPORTED'
+    if r['ud']: return 'UNINIT-DEP'
+    if r['diffs']: return 'DIFF'
+    if r['inf'] < 50: return 'LOW-INFORMATIVE'
+    if r['same_dt']: return 'SAMECOPY-DT'
+    cs, ls = r['cov_s']
+    if ls == 0: return 'NO-LEADERS'
+    if cs < ls: return 'COVERAGE-GAP'
+    if r['rot_dt'] < 1 or r['rot_bn'] < 20: return 'ROT-WEAK'
+    return 'EMU-CREDITABLE' + ('' if not r['asu'] else '+ASU-DROPPED')
 def init_worker(spath, hpath, cfg=None):
     try: _init_worker(spath, hpath, cfg)
     except BaseException:
@@ -450,7 +628,17 @@ def _init_worker(spath, hpath, cfg=None):
     MS = Machine('S', spath, hpath, 'R'); MR = Machine('R', hpath, spath, 'S')
     global SLRANGES
     SLRANGES[:] = MS.img.ranges + MR.img.ranges
-    MS.in_image = MR.in_image = (lambda v, rg=SLRANGES: 0xbf000000 <= v < 0xc0000000 or any(lo <= v < hi for lo, hi in rg))
+    MS.ranges_world = MR.ranges_world = list(SLRANGES)
+    if Cfg.interpose: Interp.active = True; interp_setup([MS.img, MR.img], Cfg.nargs_file)
+    global MS2, MC, LEAD_S, LEAD_H
+    MS2 = Machine('S', spath, spath, 'C'); MC = Machine('C', spath, spath, 'S')
+    MS2.ranges_world = MC.ranges_world = MS2.img.ranges + MC.img.ranges
+    LEAD_S, LEAD_H = {}, {}
+    for var, f in ((LEAD_S, Cfg.leaders_s), (LEAD_H, Cfg.leaders_h)):
+        if f:
+            for l in open(f):
+                p = l.rstrip('\n').split('\t')
+                if len(p) >= 5 and p[4]: var[p[1]] = set(int(x, 16) for x in p[4].split(','))
 def work(args):
     cand, anchor, trials = args
     try: return run_row(MS, MR, cand, anchor, trials, None)
@@ -458,7 +646,7 @@ def work(args):
 def main():
     import argparse, multiprocessing as mp
     ap = argparse.ArgumentParser(); ap.add_argument('ledger'); ap.add_argument('stock'); ap.add_argument('head'); ap.add_argument('trials', nargs='?', type=int, default=12)
-    ap.add_argument('flt', nargs='?', default=None); ap.add_argument('--out'); ap.add_argument('--jobs', type=int, default=1)
+    ap.add_argument('flt', nargs='?', default=None); ap.add_argument('--out'); ap.add_argument('--jobs', type=int, default=1); ap.add_argument('--full', action='store_true'); ap.add_argument('--leaders-s'); ap.add_argument('--leaders-h'); ap.add_argument('--atlines', action='store_true')
     ap.add_argument('--env', default='', help='FNFUZZ_* env words: NANMODE FLOATARGS LISTCTX NANCANON PROFILE=narrow|tiny SEEDOFF=n')
     a = ap.parse_args()
     for e in a.env.split():
@@ -468,17 +656,34 @@ def main():
         elif k == 'LISTCTX': Cfg.listctx = True
         elif k == 'NANCANON': Cfg.nancanon = True
         elif k == 'FILLS3': Cfg.fills3 = True
+        elif k == 'NATIVEDG': Cfg.nativedg = True
+        elif k == 'INTERPOSE': Cfg.interpose = True
+        elif k == 'IMPORT_NARGS': Cfg.nargs_file = v
         elif k == 'PROFILE': Cfg.narrow = v in ('narrow', 'tiny'); Cfg.tiny = v == 'tiny'
         elif k == 'SEEDOFF': Cfg.seedoff = int(v)
         elif k == 'STACKFILL': Cfg.fill1 = int(v, 16)
         elif k == 'STACKFILL2': Cfg.fill2 = int(v, 16)
+    Cfg.leaders_s = a.leaders_s; Cfg.leaders_h = a.leaders_h; Cfg.atlines = a.atlines; Cfg.full = a.full
     anchor, cs = read_ledger(a.ledger)
+    allrows = list(cs)
     if a.flt and a.flt.startswith('@'): f0, cnt = map(int, a.flt[1:].split(',')); cs = cs[f0:f0 + cnt]
     elif a.flt: cs = [c for c in cs if a.flt in c[1]]
     out = open(a.out, 'w') if a.out else sys.stdout
+    if a.full:
+        import multiprocessing as mp
+        cfg = {k: getattr(Cfg, k) for k in ('nanmode', 'floatargs', 'tiny', 'narrow', 'listctx', 'nancanon', 'seedoff', 'arena', 'fill1', 'fill2', 'fills3', 'leaders_s', 'leaders_h', 'atlines', 'full', 'nativedg', 'interpose', 'nargs_file')}
+        idx = {c[0]: i for i, c in enumerate(allrows)}
+        jobs = [(c, allrows[(idx[c[0]] + 1) % len(allrows)], anchor, a.trials) for c in cs]
+        t0 = time.time()
+        with mp.get_context('spawn').Pool(max(a.jobs, 1), initializer=init_worker, initargs=(a.stock, a.head, cfg)) as pool:
+            results = list(pool.imap(work2, jobs, chunksize=1))
+        for r in results:
+            for l in r['lines']: out.write(l + '\n')
+            out.write('ROW %s %s trials %d inf %d diffs %d same_dt %d/%d rot_dt %d rot_bn %d stock_normal %d ud %d asu %d unsup %d cov_s %d/%d cov_all %d/%d cov_raw %d/%d cov_h %d/%d partner %s uncov %s\n' % (r['name'], row_verdict(r), r['trials'], r['inf'], r['diffs'], r['same_dt'], r['same_n'], r['rot_dt'], r['rot_bn'], r['stock_normal'], r['ud'], r['asu'], r['unsup'], r['cov_s'][0], r['cov_s'][1], r.get('cov_all', (0, 0))[0], r.get('cov_all', (0, 0))[1], r.get('cov_raw', (0, 0))[0], r.get('cov_raw', (0, 0))[1], r['cov_h'][0], r['cov_h'][1], r.get('partner', '-'), ','.join(r['uncov_s'][:12]) or '-'))
+        out.write('EMU rows %d time %.1fs\n' % (len(results), time.time() - t0)); return
     t0 = time.time()
     if a.jobs > 1:
-        cfg = {k: getattr(Cfg, k) for k in ('nanmode', 'floatargs', 'tiny', 'narrow', 'listctx', 'nancanon', 'seedoff', 'arena', 'fill1', 'fill2', 'fills3')}
+        cfg = {k: getattr(Cfg, k) for k in ('nanmode', 'floatargs', 'tiny', 'narrow', 'listctx', 'nancanon', 'seedoff', 'arena', 'fill1', 'fill2', 'fills3', 'leaders_s', 'leaders_h', 'atlines', 'full', 'nativedg', 'interpose', 'nargs_file')}
         with mp.get_context('spawn').Pool(a.jobs, initializer=init_worker, initargs=(a.stock, a.head, cfg)) as pool:
             results = pool.imap(work, [(c, anchor, a.trials) for c in cs], chunksize=2)
             results = list(results)
