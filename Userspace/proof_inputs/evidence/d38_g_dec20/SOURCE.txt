@@ -1,2 +1,3 @@
 G branch gld-sched-selectnext-uninit-376 commit 81d02816, Userspace/evidence_324/scan376/retaudit_open/ (copied Dec 20 by fork H); D38 text and consumer audit: Userspace/DEVIATIONS.tsv D38 on that branch
 Commit ids: all copied from origin/gld-sched-selectnext-uninit-376 at 81d02816 (DEVIATIONS.tsv last changed in 81d02816; audit files in evidence_324/scan376/retaudit_open/, audit dated Dec 19). D38_DEVIATIONS_header_and_row.tsv = header + D38 row verbatim.
+d21_native/* and d38_broader_entries.md copied from origin/gld-sched-selectnext-uninit-376 (G cited commit 3e07d448), Dec 20
