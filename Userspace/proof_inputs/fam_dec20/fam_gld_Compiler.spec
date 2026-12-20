@@ -14,6 +14,7 @@ type FM_TARGET 0x80 share
   ptr 0x0 FM_TVT
   pick 0x2c 1 100
 type FM_PROG 0x4000 share
+  ptr 0x8 FM_COMP
   pick 0xa8 0 1 100
   set 0x3a0 0
   pick 0x3ac 0
@@ -155,6 +156,8 @@ type FM_VT 0x400 share
   fnq 0x1f4 2 0 1
   fnq 0x1f8 2 0 1
   fnq 0x1fc 2 0 1
+type FM_BUF 0x40
+  objfill 0 0x40
 type FM_VEC 0x40
   set 0x0 4
   set 0x4 2
@@ -190,6 +193,8 @@ type FM_BLOCK 0x400 share
   ptr 0x0 FM_VT
 type FM_IRI 0x600
   ptr 0x0 FM_VT
+  ptr 0x4 FM_IRIL 70
+  ptr 0x8 FM_IRIL 70
   pick 0x14 0 2 0x200
   pick 0x84 0
   ptr 0x88 FM_OPINFO

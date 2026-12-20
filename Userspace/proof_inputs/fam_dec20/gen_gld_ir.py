@@ -36,6 +36,7 @@ type FM_TARGET 0x80 share
   ptr 0x0 FM_TVT
   pick 0x2c 1 100
 type FM_PROG 0x4000 share
+  ptr 0x8 FM_COMP
   pick 0xa8 0 1 100
   set 0x3a0 0
   pick 0x3ac 0
@@ -177,6 +178,8 @@ type FM_VT 0x400 share
   fnq 0x1f4 2 0 1
   fnq 0x1f8 2 0 1
   fnq 0x1fc 2 0 1
+type FM_BUF 0x40
+  objfill 0 0x40
 type FM_VEC 0x40
   set 0x0 4
   set 0x4 2
@@ -212,6 +215,8 @@ type FM_BLOCK 0x400 share
   ptr 0x0 FM_VT
 type FM_IRI 0x600
   ptr 0x0 FM_VT
+  ptr 0x4 FM_IRIL 70
+  ptr 0x8 FM_IRIL 70
   pick 0x14 0 2 0x200
   pick 0x84 0
   ptr 0x88 FM_OPINFO
@@ -245,6 +250,7 @@ for c in rows:
             ptype=ty.get(p,'')
             fp=bool(re.match(r'\s*(float|double)\b',ptype))
             if fp: continue
+            if c[1]=='IRInst__literalForLane': out.append(['  arg 0 pick 0 1 2 3 4 5 6 7','  arg 1 pick 0 1 2 3','  arg 2 ptr FM_BUF','  arg 3 ptr FM_BUF'][i]); continue
             if i==0 and C in('IRInst','Inst'): out.append('  arg 0 ptr FM_IRI')
             elif i==0 and C=='ValueKey': out.append('  arg 0 ptr FM_VKEY')
             elif i==0 and C=='Block': out.append('  arg 0 ptr FM_BLOCK')
@@ -260,7 +266,7 @@ for c in rows:
 
 # light IRInst copy for 3rd+ IRInst args (pool): leaves terminal, no recursion
 _m=re.search(r'type FM_IRI 0x600\n(?:  .*\n)+',T+'\n')
-_l=_m.group(0).replace('type FM_IRI 0x600','type FM_IRIL 0x600').replace('FM_VREG','FM_VREG0').replace('FM_LEAF','FM_LEAF0')
+_l=_m.group(0).replace('type FM_IRI 0x600','type FM_IRIL 0x600').replace('FM_VREG','FM_VREG0').replace('FM_LEAF','FM_LEAF0').replace('  ptr 0x4 FM_IRIL 70\n','').replace('  ptr 0x8 FM_IRIL 70\n','')
 T=T+'\ntype FM_VREG0 0x300\n  ptr 0x2c FM_VEC\n  ptr 0xb0 FM_LEAF0\n  pick 0x98 0 3 5\n  pick 0x178 0 0xffffffff\n'+_l
 _o=[];_n=0
 for _x in out:

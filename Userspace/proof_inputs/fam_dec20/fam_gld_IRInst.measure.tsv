@@ -23,7 +23,7 @@ IRInst__mergeDestMasksIntoFirst	3	{'normal': 3}
 IRInst__sourceLanesAllWritten_f485c	3	{'normal': 3}
 IRInst__sourceLanesAllWritten	3	{'normal': 3}
 IRInst__writeMasksOverlap	3	{'normal': 3}
-IRInst__canFoldConstantSource	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__canFoldConstantSource	3	{'normal': 3}
 IRInst__sourceMatchesConstant	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
 IRInst__getUniformSourceConstant	0	{'SELF-MISS(FAULT native _mems': 3}
 IRInst__operandIsNonNegativeFloatConst	0	{'SELF-MISS(FAULT Invalid memo': 3}
@@ -31,7 +31,7 @@ IRInst__setConstantOperand	0	{'SELF-MISS(FAULT Invalid memo': 3}
 IRInst__makeLiteralVec4Int	0	{'SELF-MISS(FAULT Invalid memo': 3}
 IRInst__setIntConstantOperand4	0	{'SELF-MISS(FAULT Invalid memo': 3}
 IRInst__makeLiteralVec4Float	0	{'SELF-MISS(FAULT Invalid memo': 3}
-IRInst__literalForLane	3	{'normal': 3}
+IRInst__literalForLane	0	{'SELF-UNSUPPORTED(field objfi': 3}
 IRInst__applyDescriptorSelects	3	{'normal': 3}
 IRInst__applyDescriptorSwizzle	3	{'normal': 3}
 IRInst__copyBodyFrom	3	{'normal': 3}
@@ -72,7 +72,7 @@ IRInst__getOrCreateOperandRecord	3	{'normal': 3}
 IRInst__validate	3	{'normal': 3}
 IRInst__setExtraOperandSource	0	{'SELF-MISS(FAULT Invalid memo': 3}
 IRInst__insertSourceBeforeLast	3	{'normal': 3}
-IRInst__setLastOperandFromRecord	3	{'normal': 3}
+IRInst__setLastOperandFromRecord	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
 IRInst__isCoalescableMov	3	{'normal': 3}
 IRInst__reinitAsUnary	0	{'SELF-MISS(FAULT Invalid memo': 3}
 IRInst__reinitAsBinary	0	{'SELF-MISS(FAULT Invalid memo': 3}
@@ -81,7 +81,7 @@ IRInst__reinitAsMov	0	{'SELF-MISS(FAULT Invalid memo': 3}
 IRInst__swapOperands	3	{'normal': 3}
 IRInst__newOpcode8c	3	{'normal': 3}
 IRInst__replaceBodyKeepLinks	3	{'normal': 3}
-IRInst__cloneIfPresub	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
+IRInst__cloneIfPresub	2	{'normal': 2, 'SELF-MISS(FAULT native _memc': 1}
 IRInst__findConstantOperandWithValue	3	{'normal': 3}
 IRInst__createCompareConstInst	0	{'SELF-MISS(FAULT Invalid memo': 3}
 IRInst__isOperandConstZero	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
@@ -98,7 +98,7 @@ IRInst__canFoldConstantCompare	3	{'normal': 3}
 IRInst__foldConstantSourcesIntoClone	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
 IRInst__foldCompareResultIntoCopy	0	{'SELF-MISS(FAULT Invalid memo': 3}
 IRInst__foldMovSourceSelect	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
-IRInst__replaceWithMovOfSource	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__replaceWithMovOfSource	3	{'normal': 3}
 IRInst__canonicalizeCommutativeOperands	3	{'normal': 3}
 IRInst__convertCompareToBinaryAlu	0	{'SELF-MISS(FAULT Invalid memo': 3}
 IRInst__foldConstantFactor	3	{'normal': 3}
@@ -111,11 +111,11 @@ IRInst__sourcesAreSameValue	3	{'normal': 3}
 IRInst__bindSourceFromValue	3	{'normal': 3}
 IRInst__hasOperandKindClass1	3	{'normal': 3}
 IRInst__swapCompareOperands	3	{'normal': 3}
-IRInst__chainLast	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
-IRInst__chainLastOfPredecessor	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__chainLast	3	{'normal': 3}
+IRInst__chainLastOfPredecessor	3	{'normal': 3}
 IRInst__advanceToChainEnd	3	{'normal': 3}
 IRInst__chainEndNext	3	{'normal': 3}
-IRInst__chainEndSkippingFlag4000000	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__chainEndSkippingFlag4000000	3	{'normal': 3}
 IRInst__findChainNodeById	0	{'SELF-MISS(FAULT Invalid memo': 3}
 IRInst__isQuery28OrOpcode93	3	{'normal': 3}
 IRInst__chainContainsOperandSource	3	{'normal': 3}
@@ -133,7 +133,7 @@ IRInst__isOpcodeInSet147398	3	{'normal': 3}
 IRInst__getOtherOperandIfConstant	3	{'normal': 3}
 IRInst__needsNoSchedulerNode	3	{'normal': 3}
 IRInst__allOperandsSplat	3	{'normal': 3}
-IRInst__foldResultScaleIntoUsers	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
+IRInst__foldResultScaleIntoUsers	2	{'normal': 2, 'SELF-MISS(FAULT Unhandled CP': 1}
 IRInst__dtor_1cd908	0	{'SELF-MISS(FAULT Invalid memo': 3}
 IRInst__dtor_1cd970	3	{'normal': 3}
 IRInst__dtor_1cd9c4	0	{'SELF-MISS(FAULT Invalid memo': 3}
