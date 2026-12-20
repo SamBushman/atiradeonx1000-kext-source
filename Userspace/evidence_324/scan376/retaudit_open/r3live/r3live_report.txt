@@ -1,0 +1,94 @@
+== stock _gleBindRenderbuffer 0xcd4bc direct call sites: 3 live/unknown findings: 1
+    ('_gleBindRenderbuffer', '0x661c4', '_glBindRenderbufferEXT_Exec', 'b', ['TOP: _glBindRenderbufferEXT_Exec forwarded to table/indirect entry (no direct callers)'])
+== stock _gleConvolutionFilter1D 0xd3be8 direct call sites: 1 live/unknown findings: 2
+    ('_gleConvolutionFilter1D>_glConvolutionFilter1D_Exec>_glCopyConvolutionFilter1D_Exec', '0x6b238', '_glCopyConvolutionFilter1D_CompExec', 'b', ['TOP: _glCopyConvolutionFilter1D_CompExec forwarded to table/indirect entry (no direct callers)'])
+    ('_gleConvolutionFilter1D>_glConvolutionFilter1D_Exec', '0x6b050', '_glConvolutionFilter1D_CompExec', 'b', ['TOP: _glConvolutionFilter1D_CompExec forwarded to table/indirect entry (no direct callers)'])
+== stock _gleConvolutionFilter2D 0xd3cc8 direct call sites: 1 live/unknown findings: 2
+    ('_gleConvolutionFilter2D>_glConvolutionFilter2D_Exec>_glCopyConvolutionFilter2D_Exec', '0x6b298', '_glCopyConvolutionFilter2D_CompExec', 'b', ['TOP: _glCopyConvolutionFilter2D_CompExec forwarded to table/indirect entry (no direct callers)'])
+    ('_gleConvolutionFilter2D>_glConvolutionFilter2D_Exec', '0x6b0b8', '_glConvolutionFilter2D_CompExec', 'b', ['TOP: _glConvolutionFilter2D_CompExec forwarded to table/indirect entry (no direct callers)'])
+== head _gleBindRenderbuffer 0xe7410 direct call sites: 3 live/unknown findings: 1
+    ('_gleBindRenderbuffer', '0x70f7c', '70ef0', 'b', ['TOP: 70ef0 forwarded to table/indirect entry (no direct callers)'])
+== head _gleConvolutionFilter1D 0xee320 direct call sites: 1 live/unknown findings: 2
+    ('_gleConvolutionFilter1D>754f0>75aa0', '0x77224', '771d0', 'b', ['TOP: 771d0 forwarded to table/indirect entry (no direct callers)'])
+    ('_gleConvolutionFilter1D>754f0', '0x7706c', '77010', 'b', ['TOP: 77010 forwarded to table/indirect entry (no direct callers)'])
+== head _gleConvolutionFilter2D 0xee410 direct call sites: 1 live/unknown findings: 2
+    ('_gleConvolutionFilter2D>756a0>75ee0', '0x7728c', '77230', 'b', ['TOP: 77230 forwarded to table/indirect entry (no direct callers)'])
+    ('_gleConvolutionFilter2D>756a0', '0x770d4', '77070', 'b', ['TOP: 77070 forwarded to table/indirect entry (no direct callers)'])
+== stock _glAccum_Exec 0x56958 direct call sites: 2 findings: 1
+    ('_glAccum_Exec', '0x56c88', '_glAccum_CompExec', 'b', ['TOP: _glAccum_CompExec forwarded to table/indirect entry (no direct callers)'])
+== stock _glAttachObjectARB_Exec 0x872dc direct call sites: 0 findings: 0
+== stock _glBegin_Exec 0x1cacc direct call sites: 17 findings: 2
+    ('_glBegin_Exec', '0x39958', '_glBegin_CompExec', 'b', ['TOP: _glBegin_CompExec forwarded to table/indirect entry (no direct callers)'])
+    ('_glBegin_Exec', '0x57538', '_glBegin_NoopExec', 'b', ['TOP: _glBegin_NoopExec forwarded to table/indirect entry (no direct callers)'])
+== stock _glBindAttribLocationARB_Exec 0x8fd14 direct call sites: 0 findings: 0
+== stock _glBindBuffer_Exec 0x58520 direct call sites: 13 findings: 0
+== stock _glBindFramebufferEXT_Exec 0x668d4 direct call sites: 0 findings: 0
+== stock _glBindProgramARB_Exec 0x2270c direct call sites: 2 findings: 1
+    ('_glBindProgramARB_Exec', '0x797cc', '_glBindProgramARB_CompExec', 'b', ['TOP: _glBindProgramARB_CompExec forwarded to table/indirect entry (no direct callers)'])
+== stock _glBindRenderbufferEXT_Exec 0x6613c direct call sites: 0 findings: 0
+== stock _glBindTexture_Exec 0x178b4 direct call sites: 2 findings: 1
+    ('_glBindTexture_Exec', '0x91280', '_glBindTexture_CompExec', 'b', ['TOP: _glBindTexture_CompExec forwarded to table/indirect entry (no direct callers)'])
+== stock _glClear_Exec 0x31dcc direct call sites: 3 findings: 2
+    ('_glClear_Exec', '0x3a380', '_glClear_CompExec', 'b', ['TOP: _glClear_CompExec forwarded to table/indirect entry (no direct callers)'])
+    ('_glClear_Exec', '0x59a4c', '_glClear_NoopExec', 'b', ['TOP: _glClear_NoopExec forwarded to table/indirect entry (no direct callers)'])
+== stock _glCompileShaderARB_Exec 0x87a1c direct call sites: 0 findings: 0
+== stock _glConvolutionFilter1D_Exec 0x69188 direct call sites: 3 findings: 2
+    ('_glConvolutionFilter1D_Exec>_glCopyConvolutionFilter1D_Exec', '0x6b238', '_glCopyConvolutionFilter1D_CompExec', 'b', ['TOP: _glCopyConvolutionFilter1D_CompExec forwarded to table/indirect entry (no direct callers)'])
+    ('_glConvolutionFilter1D_Exec', '0x6b050', '_glConvolutionFilter1D_CompExec', 'b', ['TOP: _glConvolutionFilter1D_CompExec forwarded to table/indirect entry (no direct callers)'])
+== stock _glConvolutionFilter2D_Exec 0x69300 direct call sites: 3 findings: 2
+    ('_glConvolutionFilter2D_Exec>_glCopyConvolutionFilter2D_Exec', '0x6b298', '_glCopyConvolutionFilter2D_CompExec', 'b', ['TOP: _glCopyConvolutionFilter2D_CompExec forwarded to table/indirect entry (no direct callers)'])
+    ('_glConvolutionFilter2D_Exec', '0x6b0b8', '_glConvolutionFilter2D_CompExec', 'b', ['TOP: _glConvolutionFilter2D_CompExec forwarded to table/indirect entry (no direct callers)'])
+== stock _glCopyColorTable_Exec 0x607a8 direct call sites: 2 findings: 1
+    ('_glCopyColorTable_Exec', '0x60ccc', '_glCopyColorTable_CompExec', 'b', ['TOP: _glCopyColorTable_CompExec forwarded to table/indirect entry (no direct callers)'])
+== stock _glCopyPixels_Exec 0x55204 direct call sites: 2 findings: 2
+    ('_glCopyPixels_Exec', '0x62278', '_glCopyPixels_CompExec', 'b', ['TOP: _glCopyPixels_CompExec forwarded to table/indirect entry (no direct callers)'])
+    ('_glCopyPixels_Exec', '0x62504', '_glCopyPixels_NoopExec', 'b', ['TOP: _glCopyPixels_NoopExec forwarded to table/indirect entry (no direct callers)'])
+== stock _glDeleteBuffers_Exec 0x58610 direct call sites: 0 findings: 0
+== stock _glDeleteFencesAPPLE_Exec 0x65904 direct call sites: 0 findings: 0
+== stock _glDeleteFramebuffersEXT_Exec 0x667bc direct call sites: 0 findings: 0
+== stock _glDeleteObjectARB_Exec 0x8719c direct call sites: 0 findings: 0
+== stock _glDeleteProgramsARB_Exec 0x30dcc direct call sites: 0 findings: 0
+== stock _glDeleteQueries_Exec 0x78974 direct call sites: 0 findings: 0
+== stock _glDeleteVertexArraysEXT_Exec 0xabe30 direct call sites: 0 findings: 0
+== stock _glDetachObjectARB_Exec 0x874c4 direct call sites: 0 findings: 0
+== stock _glDisableVertexAttribArrayARB_Exec 0xb05c4 direct call sites: 0 findings: 0
+TOTAL stock void Exec entries audited: 24 call sites 49 findings 14
+== head _glAccum_Exec 0x60190 direct call sites: 2 findings: 1
+    ('_glAccum_Exec', '0x61bbc', '61b70', 'bl', ['TOP: 61b70 forwarded to table/indirect entry (no direct callers)'])
+== head _glAttachObjectARB_Exec 0x986c0 direct call sites: 0 findings: 0
+== head _glBegin_Exec 0x1ef30 direct call sites: 17 findings: 2
+    ('_glBegin_Exec', '0x3ffac', '3ff40', 'bl', ['TOP: 3ff40 forwarded to table/indirect entry (no direct callers)'])
+    ('_glBegin_Exec', '0x60bf0', '60b00', 'b', ['TOP: 60b00 forwarded to table/indirect entry (no direct callers)'])
+== head _glBindAttribLocationARB_Exec 0xa1050 direct call sites: 0 findings: 0
+== head _glBindBuffer_Exec 0x62460 direct call sites: 13 findings: 0
+== head _glBindFramebufferEXT_Exec 0x71770 direct call sites: 0 findings: 0
+== head _glBindProgramARB_Exec 0x29170 direct call sites: 2 findings: 1
+    ('_glBindProgramARB_Exec', '0x884bc', '88480', 'b', ['TOP: 88480 forwarded to table/indirect entry (no direct callers)'])
+== head _glBindRenderbufferEXT_Exec 0x70ef0 direct call sites: 0 findings: 0
+== head _glBindTexture_Exec 0x1a9f0 direct call sites: 2 findings: 1
+    ('_glBindTexture_Exec', '0xa3c0c', 'a3bd0', 'b', ['TOP: a3bd0 forwarded to table/indirect entry (no direct callers)'])
+== head _glClear_Exec 0x37a40 direct call sites: 3 findings: 2
+    ('_glClear_Exec', '0x40a28', '409e0', 'bl', ['TOP: 409e0 forwarded to table/indirect entry (no direct callers)'])
+    ('_glClear_Exec', '0x63b40', '63810', 'b', ['TOP: 63810 forwarded to table/indirect entry (no direct callers)'])
+== head _glCompileShaderARB_Exec 0x98ec0 direct call sites: 0 findings: 0
+== head _glConvolutionFilter1D_Exec 0x754f0 direct call sites: 3 findings: 2
+    ('_glConvolutionFilter1D_Exec>75aa0', '0x77224', '771d0', 'b', ['TOP: 771d0 forwarded to table/indirect entry (no direct callers)'])
+    ('_glConvolutionFilter1D_Exec', '0x7706c', '77010', 'b', ['TOP: 77010 forwarded to table/indirect entry (no direct callers)'])
+== head _glConvolutionFilter2D_Exec 0x756a0 direct call sites: 3 findings: 2
+    ('_glConvolutionFilter2D_Exec>75ee0', '0x7728c', '77230', 'b', ['TOP: 77230 forwarded to table/indirect entry (no direct callers)'])
+    ('_glConvolutionFilter2D_Exec', '0x770d4', '77070', 'b', ['TOP: 77070 forwarded to table/indirect entry (no direct callers)'])
+== head _glCopyColorTable_Exec 0x6a9b0 direct call sites: 2 findings: 1
+    ('_glCopyColorTable_Exec', '0x6afd8', '6af70', 'bl', ['TOP: 6af70 forwarded to table/indirect entry (no direct callers)'])
+== head _glCopyPixels_Exec 0x5d440 direct call sites: 2 findings: 2
+    ('_glCopyPixels_Exec', '0x6c5f8', '6c590', 'bl', ['TOP: 6c590 forwarded to table/indirect entry (no direct callers)'])
+    ('_glCopyPixels_Exec', '0x6d5e0', '6d290', 'b', ['TOP: 6d290 forwarded to table/indirect entry (no direct callers)'])
+== head _glDeleteBuffers_Exec 0x62560 direct call sites: 0 findings: 0
+== head _glDeleteFencesAPPLE_Exec 0x70600 direct call sites: 0 findings: 0
+== head _glDeleteFramebuffersEXT_Exec 0x71640 direct call sites: 0 findings: 0
+== head _glDeleteObjectARB_Exec 0x98570 direct call sites: 0 findings: 0
+== head _glDeleteProgramsARB_Exec 0x36ee0 direct call sites: 0 findings: 0
+== head _glDeleteQueries_Exec 0x86830 direct call sites: 0 findings: 0
+== head _glDeleteVertexArraysEXT_Exec 0xc2950 direct call sites: 0 findings: 0
+== head _glDetachObjectARB_Exec 0x988d0 direct call sites: 0 findings: 0
+== head _glDisableVertexAttribArrayARB_Exec 0xc74f0 direct call sites: 0 findings: 0
+TOTAL head void Exec entries audited: 24 call sites 49 findings 14
