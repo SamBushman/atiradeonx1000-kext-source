@@ -1,0 +1,7 @@
+glDrawPixels_impl
+glReadPixels_entry
+glReadPixels_impl
+glTexSubImage_impl
+gldTextureMakeResident
+gld_readbackTextureLevel
+gld_uploadTextureLevel
