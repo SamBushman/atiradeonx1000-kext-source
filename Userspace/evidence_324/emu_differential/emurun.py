@@ -265,7 +265,7 @@ def call_model(run, name):
     else: raise Unsupported('import ' + name)
 
 # ---------------------------------------------------------------- one emulated machine per image (reused)
-HOST_NAMES = ['gs_nop', 'gs_nopd', 'gs_rec', 'gs_recv', 'gs_recw', 'gs_recp', 'gs_rec1', 'gs_rec3', 'gs_rec3a', 'gs_reca', 'gs_out3']
+HOST_NAMES = ['gs_q%d' % i for i in range(16)] + ['gs_nop', 'gs_nopd', 'gs_rec', 'gs_recv', 'gs_recw', 'gs_recp', 'gs_rec1', 'gs_rec3', 'gs_rec3a', 'gs_reca', 'gs_out3']
 HOSTADDR = {nm: 0x7a008000 + 16 * i for i, nm in enumerate(HOST_NAMES)}
 def rec_c(v): return 0x1A6E0004 if 0xb0000000 <= v < 0xc0000000 else v
 def host_cb(run, name):
@@ -273,6 +273,8 @@ def host_cb(run, name):
     def fold(v): st['h'] = ((st['h'] * 1000003) & M32) ^ (rec_c(v & M32) & M32)
     def foldraw(v): st['h'] = ((st['h'] * 1000003) & M32) ^ (v & M32)
     a, b, c = r(3), r(4), r(5)
+    if name.startswith('gs_q') and name[4:].isdigit():
+        fold(a); fold(0); st['n'] += 1; uc.reg_write(R_[3], run.qv[int(name[4:])] & M32); return
     if name == 'gs_nop': return
     if name == 'gs_nopd': return
     if name in ('gs_recv', 'gs_recw'):
@@ -358,7 +360,7 @@ class Machine:
             uc.mem_write(oi.slide, bytes(oi.mem))
         self.data0 = {}
         for va, vs, fs in im.datasegs: self.data0[va] = (bytes(mem[va:va + fs]), vs)
-        uc.mem_map(ARENA_BASE, 0x20000); uc.mem_map(STACK_LO, STACK_SZ); uc.mem_map(HEAP, HEAPSZ)
+        uc.mem_map(ARENA_BASE, (Cfg.arena + 0xfff) & ~0xfff); uc.mem_map(STACK_LO, STACK_SZ); uc.mem_map(HEAP, HEAPSZ)
         self.hits = 0; self.cur_name = None; self.err = None
         self.stubset = set(nm for slot, nm in im.stubslots if nm not in im.own and stub_class(nm))
         uc.mem_map(RETBLK, 0x2000)
@@ -393,7 +395,7 @@ def gspec_get():
         gspec.HOSTADDR.update(HOSTADDR); _GS[0] = gspec.GSpec(Cfg.gspec)
     return _GS[0]
 class Cfg:
-    gspec = None; graph = False; lowmem = False
+    _qv = [0] * 16; gspec = None; graph = False; lowmem = False
     interpose = False; nargs_file = None
     nativedg = False
     leaders_s = None; leaders_h = None; atlines = False; full = False
@@ -495,7 +497,7 @@ def build_trial(cand, seed):
     for q in range(16):
         k4 = R.r32() % 4; sa.append(0 if k4 == 0 else (arena_ptr(R) if k4 < 3 else gen_int(R)))
     if Cfg.gspec:
-        GS = gspec_get(); GS.apply(name, R, ia, sa, w, ARENA_BASE, Cfg.arena)
+        GS = gspec_get(); GS.apply(name, R, ia, sa, w, ARENA_BASE, Cfg.arena, Cfg._qv)
     pre = list(ia)
     if Cfg.listctx:
         ctx = ARENA_BASE + 0x1000; H = ARENA_BASE + 0xa000; T = ARENA_BASE + 0x12000
@@ -532,12 +534,19 @@ def digest(arena_words, inimg):
 
 _BT = (None, None)
 def _bt_make(cand, seed):
-    r = build_trial(cand, seed); return ((cand[0], seed), r + (struct.pack('>%dI' % (Cfg.arena // 4), *r[0]),))
+    Cfg._qv = [0] * 16
+    try: r = build_trial(cand, seed)
+    except Exception as ex:
+        if type(ex).__name__ == 'PoolExhausted': return ((cand[0], seed), None)   # native: the graph pool overflows -> child _exit(9) before the call (st=99 in the ledger output)
+        raise
+    return ((cand[0], seed), r + (struct.pack('>%dI' % (Cfg.arena // 4), *r[0]), list(Cfg._qv)))
 def run_one(mach, fnaddr, cand, trial, seed, mode, fill):
     uc = mach.uc; cid, name, saddr, roff, size, pc, rc = cand
     global _BT
     if _BT[0] != (cand[0], seed): _BT = _bt_make(cand, seed)
-    w, ia, da, sa, pre, wbytes = _BT[1]
+    if _BT[1] is None:
+        return dict(ic=None, hits=frozenset(), unc=False, status=9, r3=0, f1=0.0, dg=0, args=[0] * 8, err=None, faddr=None)
+    w, ia, da, sa, pre, wbytes, qv = _BT[1]; mach.qv = qv
     uc.mem_write(ARENA_BASE, wbytes)
     for va, (dat, vs) in mach.data0.items():
         uc.mem_write(va + mach.img.slide, dat)
@@ -737,6 +746,7 @@ def main():
         elif k == 'IMPORT_NARGS': Cfg.nargs_file = v
         elif k == 'PROFILE': Cfg.narrow = v in ('narrow', 'tiny'); Cfg.tiny = v == 'tiny'
         elif k == 'SEEDOFF': Cfg.seedoff = int(v)
+        elif k == 'ARENA_KB': Cfg.arena = int(v) * 1024
         elif k == 'STACKFILL': Cfg.fill1 = int(v, 16)
         elif k == 'STACKFILL2': Cfg.fill2 = int(v, 16)
     Cfg.leaders_s = a.leaders_s; Cfg.leaders_h = a.leaders_h; Cfg.atlines = a.atlines; Cfg.full = a.full

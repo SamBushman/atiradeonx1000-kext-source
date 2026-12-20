@@ -3,6 +3,7 @@
  func NAME ; arg N ptr|int|pick|rand|null (alternatives = several `func` blocks of one name)."""
 import re
 class Unsupported(Exception): pass
+class PoolExhausted(Unsupported): pass
 HOST = {}   # keyword -> host-callback name (the emulator maps a name to a trampoline address)
 KW = {'fn': 'gs_nop', 'fnd': 'gs_nopd', 'fnrec': 'gs_rec', 'fnrecv': 'gs_recv', 'fnrecw': 'gs_recw', 'fnrecp': 'gs_recp', 'fnrec1': 'gs_rec1', 'fnrec3': 'gs_rec3', 'fnrec3a': 'gs_rec3a', 'fnreca': 'gs_reca'}
 HOSTADDR = {}   # name -> trampoline address (filled by emurun)
@@ -47,10 +48,13 @@ class GSpec:
                 elif t0 == 'randfill' and len(tok) >= 3: g['a'] = num(tok[2]); g['b'] = num(tok[3]) if len(tok) >= 4 else 4096
                 elif t0 == 'bits' and len(tok) >= 3: g['a'] = num(tok[2])
                 elif t0 == 'self' and len(tok) >= 3: g['a'] = num(tok[2])
+                elif t0 == 'fnq' and len(tok) >= 4: g['c'] = num(tok[2]); g['v'] = [num(x) for x in tok[3:11]]
+                elif t0 == 'fnqp' and len(tok) >= 4: g['c'] = num(tok[2]); g['t'] = tok[3]; g['a'] = num(tok[4]) if len(tok) >= 5 else 100
+                elif t0 == 'objfill' and len(tok) >= 3: g['a'] = num(tok[2])
                 elif t0 in KW: pass
                 else: s.unsup.add(t0); g['k'] = 'unsup'
                 ct.f.append(g)
-    def apply(s, name, R, ia, sa, w, base, size):
+    def apply(s, name, R, ia, sa, w, base, size, qv=None):
         """mirror apply_graph for the func blocks of `name`; mutates ia/sa and the arena word list w. returns True when the function has a spec"""
         alts = [f for f in s.funcs if f['name'] == name]
         if not alts: return False
@@ -68,11 +72,18 @@ class GSpec:
         def wr(a, v): w[(a - base) >> 2] = v & 0xffffffff
         def alloc(sz):
             a = st['next']; st['next'] += (sz + 15) & ~15
-            if st['next'] > lo_lim: raise Unsupported('object pool exhausted')
+            if st['next'] > lo_lim: raise PoolExhausted('object pool exhausted')
             for o in range(0, sz, 4): wr(a + o, 0)
             if sz & 3:                       # partial last word: C memset zeroes only sz bytes
                 pass
             return a
+        def arena_ptr(): return base + 0x1000 + ((R.r32() % (size - 2 * 0x1000)) & ~3)
+        def vt_ptr(): return 0x4f000000 + 4 * (R.r32() % 0x800)
+        def obj_word():
+            r = R.r32() % 100
+            if r < 40: return arena_ptr()
+            r = R.r32() % 6
+            return 0 if r < 2 else (R.r32() % 16 if r < 5 else R.r32() % 4096)
         def grange(lo, hi): return lo if hi <= lo else lo + R.r32() % (hi - lo + 1)
         def build(t, depth):
             if t.share and t.inst: return t.inst
@@ -96,6 +107,12 @@ class GSpec:
                     for q in range(0, g['a'] - g['a'] % 4, 4): wr(off + q, R.r32() % g['b'])
                 elif k == 'bits': wr(off, R.r32() & g['a'])
                 elif k == 'self': wr(off, a + g['a'])
+                elif k == 'fnq':
+                    if g['c'] < 16: qv[g['c']] = val(g['v'][R.r32() % len(g['v'])]); wr(off, HOSTADDR['gs_q%d' % g['c']])
+                elif k == 'fnqp':
+                    if g['c'] < 16: qv[g['c']] = build(s.types[g['t']], depth + 1) if R.r32() % 100 < g['a'] else 0; wr(off, HOSTADDR['gs_q%d' % g['c']])
+                elif k == 'objfill':
+                    for q in range(0, g['a'] - g['a'] % 4, 4): wr(off + q, vt_ptr() if (q // 4) % 16 == 0 else obj_word())
                 elif k in KW: wr(off, HOSTADDR[KW[k]])
                 else: raise Unsupported(k)
             return a
