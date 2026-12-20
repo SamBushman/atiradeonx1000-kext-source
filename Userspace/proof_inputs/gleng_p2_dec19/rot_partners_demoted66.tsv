@@ -1,0 +1,38 @@
+name	category	sig	partner:head_b12a5097 x3	n_candidates
+_LFSStreamChunkCreateFromChunk	rot both-norma	i	_LFSParserFree:e9560 _glPopAttrib_CompExec:60910 _glPopName_ListExec:976b0	13
+_glActiveTexture_ListExec	rot DT 0 (part	ip	_glAlphaFunc_ListExec:61ad0 _glLightModelfv_ListExec:77f20 _glRasterPos3dv_Comp:90a70	84
+_glBegin_ListExec	rot both-norma	iidddddddd	_LFSParserFree:e9560 _glLightf_CompExec:79bc0 _glRasterPos4sv_Comp:952e0	406
+_glBlendEquationSeparateEXT_ListExec	rot DT 0 (part	ip	_glActiveTexture_ListExec:60520 _glLightModelfv_ListExec:77f20 _glRasterPos3dv_Comp:90a70	84
+_glBlendFuncSeparate_ListExec	rot DT 0 (part	ip	_glActiveTexture_ListExec:60520 _glLightModelfv_ListExec:77f20 _glRasterPos3dv_Comp:90a70	84
+_glCombinerParameterivNV_ListExec	rot both-norma	iidddddddddd	_LFSParserFree:e9560 _glLightModeliv_ListExec:7f170 _glRasterPos4sv_Comp:952e0	407
+_glCopyTexSubImage3D_ListExec	rot both-norma	iidddddddd	_glBegin_ListExec:48070 _glLightf_CompExec:79bc0 _glRasterPos4sv_Comp:952e0	406
+_glDepthFunc_ListExec	rot DT 0 (part	ip	_glActiveTexture_ListExec:60520 _glLightModelfv_ListExec:77f20 _glRasterPos3dv_Comp:90a70	84
+_glEvalMesh1_ListExec	rot DT 0 (part	iidddddddd	_glBegin_ListExec:48070 _glLightf_CompExec:79bc0 _glRasterPos4sv_Comp:952e0	406
+_glFogi_Comp	rot both-norma	iii	_glBeginQuery_CompExec:87140 _glHint_CompExec:74020 _glPolygonMode_CompExec:8e320	30
+_glInitNames_ListExec	rot both-norma	i	_LFSParserFree:e9560 _glPopAttrib_ListExec:608d0 _glPushMatrix_CompExec:411c0	12
+_glIsFenceAPPLE_Exec	rot both-norma	ni	_glBegin_CompExec:3ff40 _glFinishFenceAPPLE_Exec:706f0 _gleCreateBufferObject:e0a90	5
+_glListBase_ListExec	rot DT 0 (part	ip	_glActiveTexture_ListExec:60520 _glLightModelf_ListExec:77e90 _glRasterPos3dv_Comp:90a70	84
+_glLoadMatrixd_ListExec	rot DT 0 (part	ii	_glActiveStencilFace_CompExec:a1800 _glFinishFenceAPPLE_CompExec:708b0 _glMultTransposeMatrixd_ListExec:86300	43
+_glLoadMatrixf_ListExec	rot DT 0 (part	ii	_glActiveStencilFace_CompExec:a1800 _glFinishFenceAPPLE_CompExec:708b0 _glMultTransposeMatrixd_ListExec:86300	43
+_glLoadTransposeMatrixd_ListExec	rot DT 0 (part	ii	_glActiveStencilFace_CompExec:a1800 _glFinishFenceAPPLE_CompExec:708b0 _glMultTransposeMatrixd_ListExec:86300	43
+_glMap1VertexAttrib1ARB_ListExec	rot both-norma	ip	_glActiveTexture_ListExec:60520 _glLightModelf_ListExec:77e90 _glRasterPos2sv_Comp:905e0	85
+_glMap2Vertex3_ListExec	rot both-norma	ip	_glActiveTexture_ListExec:60520 _glLightModelf_ListExec:77e90 _glRasterPos2sv_Comp:905e0	85
+_glMap2Vertex4_ListExec	rot DT 0 (part	ip	_glActiveTexture_ListExec:60520 _glLightModelf_ListExec:77e90 _glRasterPos2sv_Comp:905e0	85
+_glMultMatrixf_ListExec	rot both-norma	ii	_glActiveStencilFace_CompExec:a1800 _glFinishFenceAPPLE_CompExec:708b0 _glMultTransposeMatrixd_ListExec:86300	43
+_glMultTransposeMatrixd_ListExec	rot both-norma	ii	_glActiveStencilFace_CompExec:a1800 _glFinishFenceAPPLE_CompExec:708b0 _glMultMatrixf_ListExec:86100	43
+_glMultTransposeMatrixf_ListExec	rot both-norma	ii	_glActiveStencilFace_CompExec:a1800 _glFinishFenceAPPLE_CompExec:708b0 _glMultMatrixf_ListExec:86100	43
+_glMultiTexCoord2d_Exec	rot both-norma	iidd	_glMapGrid1d_CompExec:85970 _glMultiTexCoord2f_CompExec:a94e0 _glMultiTexCoord2f_Exec:1f700	4
+_glPixelZoom_ListExec	rot DT 0 (part	ip	_glActiveTexture_ListExec:60520 _glLightModelf_ListExec:77e90 _glRasterPos3dv_Comp:90a70	84
+_glPointSize_ListExec	rot DT 0 (part	ip	_glActiveTexture_ListExec:60520 _glLightModelf_ListExec:77e90 _glRasterPos3dv_Comp:90a70	84
+_glPopName_ListExec	rot both-norma	i	_LFSParserFree:e9560 _glLoadIdentity_CompExec:80b10 _glPushMatrix_CompExec:411c0	12
+_glPushMatrix_ListExec	rot both-norma	i	_LFSParserFree:e9560 _glLoadIdentity_CompExec:80b10 _glPopName_CompExec:976f0	12
+_glTexEnvfv_ListExec	rot DT 0 (part	ip	_glActiveTexture_ListExec:60520 _glLightModelf_ListExec:77e90 _glRasterPos2sv_Comp:905e0	84
+_glTexEnviv_ListExec	rot DT 0 (part	ip	_glActiveTexture_ListExec:60520 _glLightModelf_ListExec:77e90 _glRasterPos2sv_Comp:905e0	84
+_glVertexArrayParameteriEXT_ListExec	rot DT 0 (part	ip	_glActiveTexture_ListExec:60520 _glLightModelf_ListExec:77e90 _glRasterPos2sv_Comp:905e0	84
+_glVertexAttrib4fvARB_ListExec	rot both-norma	ip	_glActiveTexture_ListExec:60520 _glLightModelf_ListExec:77e90 _glRasterPos2sv_Comp:905e0	85
+_glWeightARB_ListExec	rot both-norma	np	_glFogCoord_ListExec:738a0 _gleExtractPixel_BGRA_EXT_Ubyte:1038d0 _gleExtractPixel_L_Short:104290	205
+_gleAddListItemWithFree	rot both-norma	niiin	_LFSParserParseOperation:ea4e0 _gleBeginPointsSelectFeedback:10ae80 _gleExtractPixel_RGBA_1555Rev:101850	320
+_gleAllocVertexMachine	rot both-norma	nn	_glIndexi_Exec:67dc0 _glIndexub_Exec:681e0 _glTexCoord1s_Exec:a7a30	6
+_gleClipPoints	rot both-norma	innp	_LFSParserFree:e9560 _glLightModeliv_ListExec:7f170 _glRasterPos4sv_Comp:952e0	407
+_gleCullPolygonStack	rot both-norma	npnnp	_LFSParserParseOperation:ea4e0 _gleBeginPointsSelectFeedback:10ae80 _gleExtractPixel_RGBA_1555Rev:101850	320
+_gleSetEnable_CULL_FACE	rot both-norma	nin	_gleSetEnable_TEXTURE_1D:e3170 _gleSetEnable_TEXTURE_CUBE_MAP:e31d0 _gleSetEnable_TEXTURE_GEN_T:e5ab0	11

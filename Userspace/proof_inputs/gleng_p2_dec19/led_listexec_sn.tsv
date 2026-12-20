@@ -1,0 +1,20 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+1900	_glCombinerParameteriNV_ListExec	b45ec	ccad0	44	ip	v
+595	_glCopyColorSubTable_ListExec	60cd0	6b520	60	ip	v
+1525	_glCopyTexImage1D_ListExec	9cdec	afe80	68	ip	v
+1528	_glCopyTexImage2D_ListExec	9d7fc	b0300	76	ip	v
+1478	_glCopyTexSubImage1D_ListExec	97c84	a9720	64	ip	v
+613	_glDepthRange_ListExec	625c8	70110	44	ip	v
+799	_glLightfv_ListExec	6b7e8	77430	52	ip	v
+802	_glLighti_ListExec	6b954	78ae0	52	ip	v
+806	_glLightiv_ListExec	6bd34	79660	52	ip	v
+875	_glMapGrid1_ListExec	75640	84790	48	ip	v
+899	_glMaterialf_ListExec	761f8	80260	52	ip	v
+902	_glMateriali_ListExec	762e0	84ca0	52	ip	v
+906	_glMaterialiv_ListExec	7651c	85670	52	ip	v
+1152	_glScissor_ListExec	86074	972d0	56	ip	v
+1175	_glUseProgramObjectARB_ListExec	86dec	98140	40	ip	v
+1790	_glVertexAttrib4NubvARB_ListExec	aff9c	c9b00	48	ip	v
+1793	_glVertexAttrib4NusvARB_ListExec	b0230	c9d50	48	ip	v
+1764	_glVertexAttrib4ubvARB_ListExec	aed24	c6bb0	48	ip	v
+1767	_glVertexAttrib4usvARB_ListExec	aef88	c6dd0	48	ip	v
