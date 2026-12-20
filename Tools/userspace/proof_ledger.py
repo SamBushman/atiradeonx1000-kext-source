@@ -396,6 +396,7 @@ def main():
         return (nc[0], nc[1] + len(cred), ','.join(keep) or '-', nc[3])
     RETNEED = {}
     RETREFUSED = []
+    SIGREFUSED = []
     _rn = os.path.join(PI, 'evidence', 'ret_type_audit_dec19', 'ret_need.tsv')
     if os.path.exists(_rn):
         for ln in open(_rn):
@@ -428,6 +429,16 @@ def main():
                     retref.add(x[1])
             if retref:
                 RETREFUSED.append((run_id, corpus, sorted(retref)))
+            # signature ingest gate (coordinator Dec 20, fork H sigdecl.py): a ledger row whose pc does not type a corpus-declared float/double parameter as f/d cannot credit (the harness fed integer words where the function reads FP registers)
+            sigref = set()
+            if not os.environ.get('PROOF_SIGCHECK_OFF'):
+                import sigdecl
+                _dd = sigdecl.decl_sigs(R, corpus); _lv = sigdecl.livein(R, corpus)
+                for x in sl:
+                    if len(x) >= 6 and sigdecl.sig_mismatch(_dd.get(x[1], ''), x[5], _lv.get(x[1]), x[1]):
+                        sigref.add(x[1])
+            if sigref:
+                SIGREFUSED.append((run_id, corpus, sorted(sigref)))
             diffs = set()
             uninf = set()
             for ln in open(os.path.join(PI, 'runs', diffsrc)):
@@ -452,6 +463,9 @@ def main():
             for pos, nm in enumerate(names):
                 f = fn.get((corpus, nm))
                 if f is None:
+                    continue
+                if nm in sigref:
+                    f['notes'].append('run %s: ledger pc does not type a declared float/double parameter of the corpus declaration (sigdecl.py gate, coordinator Dec 20): run row NOT credited (retype the pc from the declaration and rerun)' % run_id)
                     continue
                 if nm in retref and not os.environ.get('PROOF_RETCHECK_OFF'):
                     f['notes'].append('run %s: ledger row typed v but the stock audit (ret_need.tsv) says r3/f1 is defined: run row NOT credited (retype and rerun)' % run_id)
@@ -937,6 +951,9 @@ def main():
     L.append('')
     L.append('## Evidence classes behind the not-closed states\n')
     de = collections.Counter((f['corpus'], f['diffev']) for f in fn.values())
+    if SIGREFUSED:
+        sys.stderr.write('proof_ledger: signature gate REFUSED %d run row(s) in %d run(s) (declared float/double parameter not typed f/d in the ledger pc):\n' % (sum(len(x[2]) for x in SIGREFUSED), len(SIGREFUSED)))
+        for _rid, _co, _nms in SIGREFUSED: sys.stderr.write('  %s %s: %d rows (first: %s)\n' % (_rid, _co, len(_nms), ', '.join(_nms[:4])))
     if RETREFUSED:
         _nr = sum(len(x[2]) for x in RETREFUSED)
         sys.stderr.write('proof_ledger: ret-type check REFUSED %d run row(s) in %d run(s) (ledger typed v, stock audit says r3/f1 defined):\n' % (_nr, len(RETREFUSED)))
