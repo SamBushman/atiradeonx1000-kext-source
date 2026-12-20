@@ -1,0 +1,101 @@
+start	end	bytes	class	prev_last_insn	hole_first_insn	hole_last_insn
+0x1279c	0x127a4	8	prev-terminated/hole-ends-in-terminator	blr 	li r3,__mh_bundle_header	blr 
+0x1ed50	0x1ee38	232	prev-terminated/hole-ends-in-terminator	bctr 	lha r9,0x487c(r3)	bctr 
+0x1ff94	0x1ff98	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0x25f34	0x25fc4	144	prev-terminated/hole-ends-in-terminator	b 0x25f90	rlwinm r2,r11,2,0,29	b 0x25b74
+0x26f90	0x26f94	4	prev-terminated/hole-ends-in-terminator	blr 	b _glTexParameterF_Exec	b _glTexParameterF_Exec
+0x3033c	0x30340	4	prev-terminated/hole-ends-in-terminator	blr 	b 0x107e58	b 0x107e58
+0x32094	0x32098	4	prev-terminated/hole-ends-in-terminator	blr 	b _glTranslate_Exec	b _glTranslate_Exec
+0x327ac	0x327b0	4	prev-terminated/hole-ends-in-terminator	blr 	b _glScale_Exec	b _glScale_Exec
+0x3a180	0x3a1b0	48	prev-terminated/hole-ends-in-terminator	blr 	lwz r4,0x4854(r3)	bctr 
+0x3aa4c	0x3aa74	40	prev-terminated/hole-ends-in-terminator	bctr 	lwz r4,0x4854(r3)	bctr 
+0x43e18	0x43e1c	4	prev-terminated/hole-ends-in-terminator	blr 	b _gleCallList	b _gleCallList
+0x46194	0x46198	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0x48e68	0x48e78	16	prev-terminated/hole-ends-in-terminator	blr 	frsp f1,f1	b _glTranslate_Exec
+0x4caac	0x4cad4	40	prev-terminated/hole-ends-in-terminator	bctr 	lwz r4,0x4854(r3)	bctr 
+0x4dc9c	0x4dcd4	56	prev-terminated/hole-ends-in-terminator	blr 	lwz r0,0x48dc(r3)	b _gleDrawArraysOrElements_IMM_Exec
+0x4f728	0x4f798	112	prev-terminated/hole-ends-in-terminator	blr 	lwz r2,0x4a60(r3)	b _gleFlushPluginVertexArray
+0x4fb64	0x4fb9c	56	prev-terminated/hole-ends-in-terminator	blr 	lwz r0,0x48dc(r3)	b _gleDrawArraysOrElements_VAR_Exec
+0x5085c	0x5086c	16	prev-terminated/hole-ends-in-terminator	blr 	frsp f1,f1	b _glScale_Exec
+0x508fc	0x50900	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0x51360	0x51364	4	prev-terminated/hole-no-terminator	blr 	rlwinm r5,r5,8,0,23	rlwinm r5,r5,8,0,23
+0x52e80	0x52e98	24	prev-falls-through/hole-ends-in-terminator	li r0,0x500	stw r0,0x7574(r30)	blr 
+0x54e28	0x54e2c	4	prev-terminated/hole-ends-in-terminator	b 0x8b68	blr 	blr 
+0x58a18	0x58a1c	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0x647cc	0x647d0	4	prev-terminated/hole-no-terminator	b _glEdgeFlagv_Exec	lfd f1,__mh_bundle_header(r4)	lfd f1,__mh_bundle_header(r4)
+0x64c18	0x64c1c	4	prev-terminated/hole-no-terminator	b _glEvalCoord2dv_Exec	lfd f2,0x8(r4)	lfd f2,0x8(r4)
+0x65f80	0x65f84	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0x66f48	0x66f4c	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0x68e70	0x68e74	4	prev-terminated/hole-ends-in-terminator	blr 	b _glConvolutionParameterF_Comp	b _glConvolutionParameterF_Comp
+0x68f44	0x68f48	4	prev-terminated/hole-ends-in-terminator	blr 	b _glConvolutionParameterI_Comp	b _glConvolutionParameterI_Comp
+0x82f48	0x82f4c	4	prev-terminated/hole-ends-in-terminator	b _glRasterPos4dv_Exec	b _glSetRasterPos_Comp	b _glSetRasterPos_Comp
+0x8774c	0x87750	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0x9145c	0x91464	8	prev-terminated/hole-ends-in-terminator	blr 	li r3,__mh_bundle_header	blr 
+0x91534	0x9153c	8	prev-terminated/hole-ends-in-terminator	blr 	li r3,__mh_bundle_header	blr 
+0x9dbf8	0x9dbfc	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0x9e258	0x9e25c	4	prev-terminated/hole-ends-in-terminator	b _glTexParameterf_Exec	b _glTexParameterF_Comp	b _glTexParameterF_Comp
+0xb3a80	0xb3a84	4	prev-terminated/hole-no-terminator	blr 	addis r4,r4,0xffff	addis r4,r4,0xffff
+0xb3c10	0xb3c14	4	prev-terminated/hole-no-terminator	blr 	addis r4,r4,0xffff	addis r4,r4,0xffff
+0xb71d4	0xb71d8	4	prev-terminated/hole-no-terminator	blr 	lfs f6,0x2c(r4)	lfs f6,0x2c(r4)
+0xb7454	0xb7458	4	prev-terminated/hole-no-terminator	blr 	lfs f4,0x2c(r4)	lfs f4,0x2c(r4)
+0xb7b34	0xb7b38	4	prev-terminated/hole-no-terminator	blr 	lfs f5,0x2c(r4)	lfs f5,0x2c(r4)
+0xb7dc8	0xb7dcc	4	prev-terminated/hole-no-terminator	blr 	lfs f4,0x2c(r4)	lfs f4,0x2c(r4)
+0xb84e4	0xb84e8	4	prev-terminated/hole-no-terminator	blr 	lfs f4,0x2c(r4)	lfs f4,0x2c(r4)
+0xb8798	0xb879c	4	prev-terminated/hole-no-terminator	b 0xb86c8	lfs f3,0x2c(r4)	lfs f3,0x2c(r4)
+0xb8f1c	0xb8f20	4	prev-terminated/hole-no-terminator	blr 	lfs f4,0x2c(r4)	lfs f4,0x2c(r4)
+0xb91e4	0xb91e8	4	prev-terminated/hole-no-terminator	b 0xb9114	lfs f3,0x2c(r4)	lfs f3,0x2c(r4)
+0xc2050	0xc2054	4	prev-terminated/hole-ends-in-terminator	bctr 	blr 	blr 
+0xc4660	0xc4664	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0xc54e4	0xc54e8	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0xc583c	0xc5840	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0xc7e34	0xc7e38	4	prev-terminated/hole-ends-in-terminator	b _OffsetLimitImage3D	blr 	blr 
+0xcb54c	0xcb554	8	prev-terminated/hole-ends-in-terminator	blr 	stb r5,0x74e3(r3)	blr 
+0xcb7ec	0xcb7f4	8	prev-terminated/hole-ends-in-terminator	blr 	stb r5,0x74ec(r3)	blr 
+0xcc1f8	0xcc204	12	prev-terminated/hole-no-terminator	blr 	rlwinm r5,r5,8,0,23	add r5,r4,r5
+0xd1390	0xd1394	4	prev-terminated/hole-ends-in-terminator	blr 	b 0x107e58	b 0x107e58
+0xd1ae0	0xd1b0c	44	prev-terminated/hole-ends-in-terminator	blr 	lwz r3,__mh_bundle_header(r3)	b 0xd1af0
+0xd2140	0xd2148	8	prev-terminated/hole-ends-in-terminator	blr 	li r3,__mh_bundle_header	blr 
+0xd45e8	0xd45ec	4	prev-terminated/hole-no-terminator	blr 	stmw r13,0xff6c(r1)	stmw r13,0xff6c(r1)
+0xd4a88	0xd4a8c	4	prev-terminated/hole-no-terminator	b 0x8b54	stmw r13,0xff6c(r1)	stmw r13,0xff6c(r1)
+0xd7e18	0xd7e1c	4	prev-terminated/hole-no-terminator	b 0x8b64	mfcr r2	mfcr r2
+0xd8458	0xd845c	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0xd8af4	0xd8af8	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0xd8dd0	0xd8dd4	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0xd910c	0xd9110	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0xd941c	0xd9420	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0xd9718	0xd971c	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0xd9c10	0xd9c14	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0xd9df8	0xd9dfc	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0xdc7ac	0xdc7b8	12	prev-terminated/hole-no-terminator	blr 	rlwinm r4,r4,6,0,25	add r3,r3,r4
+0xdd9c0	0xdd9cc	12	prev-terminated/hole-ends-in-terminator	blr 	addi r4,r4,0xf	b 0x108338
+0xeab24	0xeab28	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0xebeb0	0xebeb4	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0xec30c	0xec310	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0xec80c	0xec810	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0xece18	0xece1c	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0xed3c4	0xed3c8	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0xed93c	0xed940	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0xedcfc	0xedd00	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0xee578	0xee57c	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0xef04c	0xef050	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0xefb08	0xefb0c	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0xeffe8	0xeffec	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0xf0468	0xf046c	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0xf0ea8	0xf0eac	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0xf13e4	0xf13e8	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0xf1680	0xf1684	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0xf19d4	0xf19d8	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0xf1dbc	0xf1dc0	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0xf211c	0xf2120	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0xf2478	0xf247c	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0xf3c54	0xf3c60	12	prev-terminated/hole-no-terminator	blr 	rlwinm r5,r5,8,0,23	add r5,r4,r5
+0xf67b4	0xf67b8	4	prev-terminated/hole-ends-in-terminator	blr 	blr 	blr 
+0xf740c	0xf7410	4	prev-terminated/hole-ends-in-terminator	blr 	blr 	blr 
+0x10385c	0x103860	4	prev-terminated/hole-no-terminator	blr 	rlwinm r5,r5,8,0,23	rlwinm r5,r5,8,0,23
+0x10395c	0x103960	4	prev-terminated/hole-no-terminator	b 0x8b54	rlwinm r5,r5,8,0,23	rlwinm r5,r5,8,0,23
+0x104c0c	0x104c10	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0x104f7c	0x104f80	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0x105390	0x105394	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0x10570c	0x105710	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0x105a84	0x105a88	4	prev-terminated/hole-no-terminator	blr 	mfcr r2	mfcr r2
+0x107738	0x107740	8	prev-terminated/hole-ends-in-terminator	blr 	li r3,__mh_bundle_header	blr 
