@@ -1097,3 +1097,44 @@ VA	pic_jump_atexit_common_20d4	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator De
 libGLProgrammability	_dyld_func_lookup_call_97b85470	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator Dec 20 condition met: G delivered the stock-side atexit observation (d556bef1)
 libGLProgrammability	save_world	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator Dec 20 condition met: G delivered the stock-side atexit observation (d556bef1)
 libGLProgrammability	eh_rest_world_r10	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator Dec 20 condition met: G delivered the stock-side atexit observation (d556bef1)
+VA	_cxa_atexit_check_2	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
+VA	_cxa_atexit_check_1	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
+VA	_check_cxa_atexit	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
+VA	_find_atexit_10_3	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
+VA	pic_jump_strcmp_1424	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
+VA	pic_jump_dyld_func_lookup_1444	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
+VA	_get_globals	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
+VA	pic_jump_keymgr_set_and_unlock_processwide_ptr_1674	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
+VA	pic_jump_check_cxa_atexit_1694	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
+VA	pic_jump_dlsym_16b4	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
+VA	pic_jump_find_atexit_10_3_16d4	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
+VA	pic_jump_dlopen_16f4	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
+VA	pic_jump_calloc_1714	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
+VA	pic_jump_keymgr_get_and_lock_processwide_ptr_1734	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
+VA	_add_routine	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
+VA	pic_jump_keymgr_set_and_unlock_processwide_ptr_1860	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
+VA	pic_jump_malloc_1880	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
+VA	_run_routines	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
+VA	pic_jump_keymgr_get_and_lock_processwide_ptr_19c4	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
+VA	pic_jump_free_19e4	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
+VA	pic_jump_keymgr_set_and_unlock_processwide_ptr_1a04	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
+VA	_cxa_atexit_wrapper	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
+VA	pic_jump_run_routines_1b5c	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
+VA	pic_jump_keymgr_set_and_unlock_processwide_ptr_1b7c	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
+VA	pic_jump_keymgr_get_and_lock_processwide_ptr_1b9c	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
+VA	_our_atexit	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
+VA	pic_jump_keymgr_set_and_unlock_processwide_ptr_1c78	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
+VA	pic_jump_run_routines_1c98	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
+VA	pic_jump_keymgr_get_and_lock_processwide_ptr_1cb8	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
+VA	_atexit_common	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
+VA	pic_jump_malloc_1f78	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
+VA	pic_jump_keymgr_set_and_unlock_processwide_ptr_1f98	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
+VA	pic_jump_add_routine_1fb8	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
+VA	pic_jump_get_globals_1fd8	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
+VA	___cxa_atexit	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
+VA	pic_jump_atexit_common_2058	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
+VA	_atexit	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
+VA	pic_jump_atexit_common_20d4	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
+libGLProgrammability	_dyld_func_lookup_call_97b85470	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
+libGLProgrammability	save_world	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
+libGLProgrammability	eh_rest_world_r10	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: crt3 atexit code unexercised in VA/glprog
