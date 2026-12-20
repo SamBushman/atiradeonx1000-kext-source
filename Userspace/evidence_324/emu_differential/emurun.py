@@ -4,6 +4,7 @@ usage: emurun.py LEDGER.tsv STOCK_MACHO HEAD_MACHO [trials] [name-substring|@fir
 Each trial = stock run (stack fill 0), stock run 2 (fill 0x5a5a5a5a), head run (fill 0) with the SAME seed-derived arguments and arena as the native harness.  Result per run:
 status (0 ok, 11 fault, 14 hang/instruction limit, 99 EMU-UNSUPPORTED = unicorn/model could not execute: NEVER credited), r3, f1 and the FNV arena digest (words that point into either image
 or the stack are replaced by a marker, as native).  Output lines: AT/DT per trial (like FNFUZZ_LISTDIFFS=2) and one DIFF/ND/SAME summary per row."""
+import fpexact
 import sys, os, struct, math, re, collections, time
 import numpy as np, zlib
 from unicorn import *
@@ -294,6 +295,9 @@ def host_cb(run, name):
         fold(a); fold(b); fold(c); st['n'] += 1; uc.reg_write(R_[3], 0 if name == 'gs_rec3' else a); return
     if name in ('gs_rec', 'gs_reca'):
         fold(a); fold(b); fold(c); fold(r(6)); st['n'] += 1; uc.reg_write(R_[3], 0 if name == 'gs_rec' else a); return
+FPX_OPS = {(59, 18): 'fdivs', (59, 20): 'fsubs', (59, 21): 'fadds', (59, 22): 'fsqrts', (59, 25): 'fmuls', (59, 28): 'fmsubs', (59, 29): 'fmadds', (59, 30): 'fnmsubs', (59, 31): 'fnmadds', (59, 24): 'fres', (63, 26): 'frsqrte',
+           (63, 18): 'fdiv', (63, 20): 'fsub', (63, 21): 'fadd', (63, 22): 'fsqrt', (63, 25): 'fmul', (63, 28): 'fmsub', (63, 29): 'fmadd', (63, 30): 'fnmsub', (63, 31): 'fnmadd'}
+def rd_raw(uc, r): return uc.reg_read(F_[r])
 def fctiw_result(bits_b, rn, trunc):
     import math
     d = struct.unpack('>d', struct.pack('>Q', bits_b))[0]
@@ -308,10 +312,25 @@ def fctiw_result(bits_b, rn, trunc):
         v = max(-2 ** 31, min(2 ** 31 - 1, v))
     return 0xfff8000000000000 | (v & 0xffffffff)
 class Machine:
+    def _fpx(self, uc, ent):
+        _, op, d_, a_, b_, c_ = ent
+        def rd(r):
+            raw = uc.reg_read(F_[r]); return raw if isinstance(raw, int) else struct.unpack('>Q', struct.pack('>d', raw))[0]
+        rn = uc.reg_read(UC_PPC_REG_FPSCR) & 3
+        A, B, C = rd(a_), rd(b_), rd(c_)
+        if op in ('fadd', 'fsub', 'fadds', 'fsubs', 'fdiv', 'fdivs'): ops = [A, B, 0]
+        elif op in ('fmul', 'fmuls'): ops = [A, C, 0]
+        elif op in ('fsqrt', 'fsqrts', 'frsp', 'fres', 'frsqrte'): ops = [0, B, 0]
+        else: ops = [A, C, B]      # fmadd family: A*C +/- B
+        r = fpexact.model(op, rn, ops)
+        if r is None: return
+        uc.reg_write(F_[d_], r if isinstance(rd_raw(uc, d_), int) else struct.unpack('>d', struct.pack('>Q', r))[0])
     def _ctiw_intr(self, uc, no, ud):
         addr = uc.reg_read(UC_PPC_REG_PC) - 4
         if addr not in self.ctiw: return
-        d_, b_, tr = self.ctiw[addr]
+        ent = self.ctiw[addr]
+        if ent[0] == 'X': return self._fpx(uc, ent)
+        d_, b_, tr = ent
         bb = struct.unpack('>Q', struct.pack('>d', uc.reg_read(F_[b_]) if False else 0))[0] if False else None
         raw = uc.reg_read(F_[b_])
         bits = raw if isinstance(raw, int) else struct.unpack('>Q', struct.pack('>d', raw))[0]
@@ -349,6 +368,11 @@ class Machine:
         for lo, hi in im.ranges[:1]:
             for a in range(lo - sl, hi - sl, 4):
                 w = struct.unpack('>I', mem[a:a + 4])[0]
+                if Cfg.fpexact and (w >> 26) in (59, 63) and not (w & 1):
+                    op = FPX_OPS.get((w >> 26, (w >> 1) & 0x1f)) if not ((w >> 26) == 63 and ((w >> 1) & 0x3ff) == 12) else 'frsp'
+                    if op:
+                        self.ctiw[a + sl] = ('X', op, (w >> 21) & 31, (w >> 16) & 31, (w >> 11) & 31, (w >> 6) & 31)
+                        mem[a:a + 4] = struct.pack('>I', 0x44000002); continue
                 if w >> 26 == 63 and ((w >> 1) & 0x3ff) in (14, 15):
                     d_ = (w >> 21) & 31; b_ = (w >> 11) & 31; self.ctiw[a + sl] = (d_, b_, ((w >> 1) & 0x3ff) == 15)
                     mem[a:a + 4] = struct.pack('>I', 0x44000002)   # sc: UC_HOOK_INTR computes the G5 result (one hook, no per-instruction cost)
@@ -399,13 +423,13 @@ def gspec_get():
         gspec.HOSTADDR.update(HOSTADDR); _GS[0] = gspec.GSpec(Cfg.gspec)
     return _GS[0]
 class Cfg:
-    _qv = [0] * 16; gspec = None; graph = False; lowmem = False
+    fpexact = False; _qv = [0] * 16; gspec = None; graph = False; lowmem = False
     interpose = False; nargs_file = None
     nativedg = False
     leaders_s = None; leaders_h = None; atlines = False; full = False
     fills3 = False
     fill1 = 0; fill2 = 0   # FNFUZZ_STACKFILL / STACKFILL2: unset natively in the plain27 runs => no fill (stack residue modelled as zero)
-    nanmode = False; floatargs = False; tiny = False; narrow = False; listctx = False; nancanon = False; seedoff = 0; arena = 0x20000
+    fpexact = False; nanmode = False; floatargs = False; tiny = False; narrow = False; listctx = False; nancanon = False; seedoff = 0; arena = 0x20000
 def f2u(d): return struct.unpack('>Q', struct.pack('>d', d))[0]
 def s32(v): return v - (1 << 32) if v & 0x80000000 else v
 def arena_ptr(R): return ARENA_BASE + ARENA_PTR_LO + ((R.r32() % (Cfg.arena - 2 * ARENA_PTR_LO)) & ~3)
@@ -760,6 +784,7 @@ def main():
         elif k == 'IMPORT_NARGS': Cfg.nargs_file = v
         elif k == 'PROFILE': Cfg.narrow = v in ('narrow', 'tiny'); Cfg.tiny = v == 'tiny'
         elif k == 'SEEDOFF': Cfg.seedoff = int(v)
+        elif k == 'FPEXACT': Cfg.fpexact = True
         elif k == 'ARENA_KB': Cfg.arena = int(v) * 1024
         elif k == 'STACKFILL': Cfg.fill1 = int(v, 16)
         elif k == 'STACKFILL2': Cfg.fill2 = int(v, 16)
@@ -771,7 +796,7 @@ def main():
     out = open(a.out, 'w') if a.out else sys.stdout
     if a.full:
         import multiprocessing as mp
-        cfg = {k: getattr(Cfg, k) for k in ('nanmode', 'floatargs', 'tiny', 'narrow', 'listctx', 'nancanon', 'seedoff', 'arena', 'fill1', 'fill2', 'fills3', 'leaders_s', 'leaders_h', 'atlines', 'full', 'nativedg', 'interpose', 'nargs_file', 'gspec', 'graph', 'lowmem')}
+        cfg = {k: getattr(Cfg, k) for k in ('fpexact', 'nanmode', 'floatargs', 'tiny', 'narrow', 'listctx', 'nancanon', 'seedoff', 'arena', 'fill1', 'fill2', 'fills3', 'leaders_s', 'leaders_h', 'atlines', 'full', 'nativedg', 'interpose', 'nargs_file', 'gspec', 'graph', 'lowmem')}
         idx = {c[0]: i for i, c in enumerate(allrows)}
         jobs = [(c, allrows[(idx[c[0]] + 1) % len(allrows)], anchor, a.trials) for c in cs]
         t0 = time.time()
@@ -783,7 +808,7 @@ def main():
         out.write('EMU rows %d time %.1fs\n' % (len(results), time.time() - t0)); return
     t0 = time.time()
     if a.jobs > 1:
-        cfg = {k: getattr(Cfg, k) for k in ('nanmode', 'floatargs', 'tiny', 'narrow', 'listctx', 'nancanon', 'seedoff', 'arena', 'fill1', 'fill2', 'fills3', 'leaders_s', 'leaders_h', 'atlines', 'full', 'nativedg', 'interpose', 'nargs_file', 'gspec', 'graph', 'lowmem')}
+        cfg = {k: getattr(Cfg, k) for k in ('fpexact', 'nanmode', 'floatargs', 'tiny', 'narrow', 'listctx', 'nancanon', 'seedoff', 'arena', 'fill1', 'fill2', 'fills3', 'leaders_s', 'leaders_h', 'atlines', 'full', 'nativedg', 'interpose', 'nargs_file', 'gspec', 'graph', 'lowmem')}
         with mp.get_context('spawn').Pool(a.jobs, initializer=init_worker, initargs=(a.stock, a.head, cfg)) as pool:
             results = pool.imap(work, [(c, anchor, a.trials) for c in cs], chunksize=2)
             results = list(results)
