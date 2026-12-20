@@ -3743,8 +3743,7 @@ int ResourceModel__vslot29(this, node, bundleRecord)
   int slotsLeft;
   
   if (*(int *)(node + 0x58) == 0) {
-    DList__pushBack(bundleRecord + 5,node);
-    return;
+    return DList__pushBack(bundleRecord + 5,node);   /* stock returns pushBack's r3 = node (#390) */
   }
   slotsLeft = 5;
   slotIndex = 0;

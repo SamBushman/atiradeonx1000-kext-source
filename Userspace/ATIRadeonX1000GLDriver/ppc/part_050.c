@@ -1569,7 +1569,8 @@ int DList__pushBack(list, node)
   int list;
   undefined4 node;
 {
-  return ((int (*)())DList__insertBefore)(node,list + 0xc);
+  ((int (*)())DList__insertBefore)(node,list + 0xc);
+  return node;   /* stock tail-jumps into insertBefore with r3 = node and returns it; the rebuilt inlined the void body and returned list (#390) */
 }
 
 /* DList__insertAfter @ 0x193f74 (32 bytes) */
