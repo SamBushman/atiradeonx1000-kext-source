@@ -1,0 +1,60 @@
+# gld_triage_specs.draft.txt - DRAFT, NOT RUN (fork G, Dec 20). Syntax of Tests/userspace/gld_cov_spec.txt; offsets from the corpus C (see ARG_SHAPES.md).
+# ---- row 1: extvsGetSymbolStorageInfo (ctx, symbolId, outInfo) ----
+type SSENT 0x180
+  randfill 0x00 0x180 65536
+  pick 0x08 1 2 3
+  pick 0x84 1 2 3
+  pick 0x100 1 2 3
+type SSTBL 0x20
+  randfill 0x00 0x20 65536
+  pick 0x04 0 1 2 3
+  ptr 0x0c SSENT
+type SSREC 0x80
+  randfill 0x00 0x80 65536
+  pick 0x08 1 2 3
+type SSCTX 0x1200
+  randfill 0x0000 0x1200 65536
+  ptr 0x1168 SSREC 50
+  ptr 0x116c SSTBL
+type SSOUT 0x20
+func extvsGetSymbolStorageInfo
+  arg 0 ptr SSCTX
+  arg 1 pick 1 2 3 4
+  arg 2 ptr SSOUT
+# ---- row 4: IRInst__query68AndWord4fNotMasked (inst): vtable slot 0x68 returns nonzero (fnreca) or 0 (fn) ----
+type QVT 0x80
+  fnreca 0x68
+type QVT0 0x80
+  fn 0x68
+type QINST 0x200
+  randfill 0x00 0x200 65536
+  ptr 0x00 QVT
+  pick 0x13c 0 5 6 7 8 22 23 24 25 100
+type QINST0 0x200
+  randfill 0x00 0x200 65536
+  ptr 0x00 QVT0
+  pick 0x13c 0 6 100
+func IRInst__query68AndWord4fNotMasked
+  arg 0 ptr QINST 80
+# (the second type QINST0 would be a second stanza/run: ptr to QINST0 for the q==0 path)
+# ---- row 5, first stage: R300VMachineAssembler__vslot14_assembleInstruction, helpers stubbed ----
+type VOPREC 0x10
+  pick 0x08 0 1 2 3 4 5 6 7 8 9 10 11 12
+type VINSTVT 0x80
+  fn 0x14
+type VINST 0x200
+  randfill 0x00 0x200 65536
+  ptr 0x00 VINSTVT
+  ptr 0x88 VOPREC
+  pick 0x11c 0 2 3
+type VSLOTS 0x80
+type VWORDS 0x80
+type VTHIS 0x100
+  randfill 0x00 0x100 65536
+  ptr 0x08 VSLOTS
+  ptr 0x44 VWORDS
+  pick 0x58 0 1 2
+  pick 0x7c 0 1
+func R300VMachineAssembler__vslot14_assembleInstruction
+  arg 0 ptr VTHIS
+  arg 1 ptr VINST
