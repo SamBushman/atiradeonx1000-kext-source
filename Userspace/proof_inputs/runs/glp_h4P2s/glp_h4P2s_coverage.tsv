@@ -1,0 +1,5 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+97bbc480	ParseSymbolTable__AddSymbol	7	7		-
+97bbd734	ParseSymbolTable__FindSymbol	6	6		-
+97bb08fc	BindingTable__InsertAttribRequestBinding	21	21		-
+97bbd7d8	ParseSymbolTable__FirstSymbolInHash	1	1		-

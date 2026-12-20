@@ -1,0 +1,6 @@
+BindingTable__GetAttribBindingByIndex	none
+BindingTable__GetAttribBindingNameByLocation	none
+BindingTable__InsertAttribRequestBinding	none
+ParseSymbolTable__FindGlobalSymbolByName	none
+ParseSymbolTable__FindSymbolByName	none
+ParseSymbolTable__FirstSymbolInHash	none

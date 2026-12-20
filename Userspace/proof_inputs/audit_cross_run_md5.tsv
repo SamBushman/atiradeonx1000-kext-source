@@ -898,7 +898,6 @@ libGLProgrammability	BindingTable__GetAttribBindingNameByLocation	VERIFIED-DIFFE
 libGLProgrammability	BindingTable__GetMaxAttributeLength	VERIFIED-DIFFERENTIAL	tier2-stream-identical	e548fc14:0	0
 libGLProgrammability	BindingTable__GetMaxUniformLength	VERIFIED-DIFFERENTIAL	tier2-stream-identical	e548fc14:0	0
 libGLProgrammability	BindingTable__GetSizeActiveUserUniforms	VERIFIED-DIFFERENTIAL	tier2-stream-identical	e548fc14:0	0
-libGLProgrammability	BindingTable__InsertAttribRequestBinding	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0,M
 libGLProgrammability	BindingTable__InsertClientAttribBinding	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0,M
 libGLProgrammability	Binding__CatName	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
 libGLProgrammability	Binding__ClearName	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
@@ -959,14 +958,11 @@ libGLProgrammability	ParseOperand__RemoveDirectIndex	VERIFIED-DIFFERENTIAL	tier2
 libGLProgrammability	ParseOperand__RemoveSwizzle	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
 libGLProgrammability	ParseOperand__isWriteable	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
 libGLProgrammability	ParseOperand__operator_	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
-libGLProgrammability	ParseSymbolTable__AddSymbol	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0,M
 libGLProgrammability	ParseSymbolTable__ClearCompilerTempData	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
 libGLProgrammability	ParseSymbolTable__CopySymbolTable	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
 libGLProgrammability	ParseSymbolTable__Dump	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
 libGLProgrammability	ParseSymbolTable__FindGlobalSymbolByName	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0,M
-libGLProgrammability	ParseSymbolTable__FindSymbol	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0,M
 libGLProgrammability	ParseSymbolTable__FindSymbolByName	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0,M
-libGLProgrammability	ParseSymbolTable__FirstSymbolInHash	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0,M
 libGLProgrammability	ParseSymbolTable__NextSymbolInHash	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
 libGLProgrammability	ParseSymbol__AddDirectIndex	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
 libGLProgrammability	ParseSymbol__CatName	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
