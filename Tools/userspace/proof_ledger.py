@@ -110,6 +110,23 @@ def _legs_gate(d):
     if _LEGS_PROVEN[0] is None: _LEGS_PROVEN[0] = legenv.load_proven(pf)
     sr = os.path.join(CURPI[0], 'fam_dec20')   # repo-pinned graph specs (spec md5 gate, Dec 20)
     return legenv.legs_status(d, _LEGS_PROVEN[0], sr if os.path.isdir(sr) else None)
+_PROV = [None]
+def _prov_gate(ledger):
+    """None while evidence/run_specs/LEDGER_INDEX.tsv does not exist; else True when runs/<ledger> md5 == the archived md5, False if the run is unindexed or the md5 differs."""
+    import hashlib
+    pf = os.path.join(CURPI[0], 'evidence', 'run_specs', 'LEDGER_INDEX.tsv')
+    if not os.path.exists(pf): return None
+    if _PROV[0] is None:
+        _PROV[0] = {}
+        for _l in open(pf):
+            q = _l.rstrip('\n').split('\t')
+            if _l.startswith('#') or len(q) < 5: continue
+            _PROV[0][q[3]] = q[4]
+    key = 'runs/' + ledger
+    if key not in _PROV[0]: return False
+    fp = os.path.join(CURPI[0], key)
+    try: return hashlib.md5(open(fp, 'rb').read()).hexdigest() == _PROV[0][key]
+    except OSError: return False
 def run_cur_ok(corpus, ledger, nm=None):
     """True when the run's evidence dir records an image_md5 equal to the CURRENT head md5 of the corpus (current_heads.tsv), a stock md5, head.rc 0 and an addrchk with 0 mismatches.
     The md5 is the run's own recorded gate file (written by gleng_pt*.sh), never hand-entered. PROOF_CHG_EXEMPT=0 disables."""
@@ -124,6 +141,8 @@ def run_cur_ok(corpus, ledger, nm=None):
         ac = open(os.path.join(d, 'addrchk.txt')).read()
     except OSError:
         return False
+    _pv0 = _prov_gate(ledger)
+    if _pv0 is not None and not _pv0: return False   # provenance gate (coordinator Dec 20): the run ledger md5 must equal the archived copy in evidence/run_specs/LEDGER_INDEX.tsv; unindexed runs are refused
     _lg = _legs_gate(d)
     if _lg is not None and _lg[0] != 'ok': return False   # leg-env gate (Dec 20): head/same/rot legs must have run identical trial inputs
     _pv = PREVHEAD.get(corpus)
