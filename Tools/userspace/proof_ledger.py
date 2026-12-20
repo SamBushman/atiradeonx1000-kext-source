@@ -425,7 +425,7 @@ def main():
             retref = set()
             for x in sl:
                 nd = RETNEED.get((corpus, x[1]))
-                if nd in ('i', 'd') and x[-1] == 'v':
+                if (nd in ('i', 'd') and x[-1] == 'v') or (nd == 'd' and x[-1] == 'i'):   # reverse check (coordinator Dec 20): typed i where stock returns a double in f1
                     retref.add(x[1])
             if retref:
                 RETREFUSED.append((run_id, corpus, sorted(retref)))
