@@ -26,7 +26,7 @@ build_one() {
     # the two dylibs also get a copy under a DIFFERENT install name (sbs/): the side-by-side tests of Tests/userspace dlopen stock and rebuilt in one process, and a dlopen of a
     # copy that keeps the stock name returns the already-loaded system image
     case $n in libgl|glprog) ssh $H "cd rung3/us_$SHA && mkdir -p sbs && cd $n && PATH=/usr/local/opt/ld64/bin:\$PATH INSTALL=\$HOME/rung3/us_$SHA/sbs/$out sh build.sh ../sbs/$out > ../$n.sbs.log 2>&1" </dev/null || { echo "$n: side-by-side build FAILED"; rc=1; } ;; esac
-    if [ "$(ssh $H cat rung3/us_$SHA/$n.build.rc)" = 0 ] && ssh $H "test -s rung3/us_$SHA/$n/$out"; then echo "BUILT $n: ~/rung3/us_$SHA/$n/$out"; else echo "$n: host build FAILED"; ssh $H "tail -8 rung3/us_$SHA/$n.build.log"; rc=1; fi
+    if [ "$(ssh $H cat rung3/us_$SHA/$n.build.rc)" = 0 ] && ssh $H "test -s rung3/us_$SHA/$n/$out"; then sh Tools/userspace/warn_gate.sh $H rung3/us_$SHA/$n.build.log || rc=1; echo "BUILT $n: ~/rung3/us_$SHA/$n/$out"; else echo "$n: host build FAILED"; ssh $H "tail -8 rung3/us_$SHA/$n.build.log"; rc=1; fi
 }
 build_one libgl libGL libGL.dylib libgl_data.tsv libGL.json libGL.dylib
 build_one glprog libGLProgrammability libGLProgrammability.dylib glprog_data.tsv glprog.json libGLProgrammability.dylib

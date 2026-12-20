@@ -12,4 +12,4 @@ python3 Tools/userspace/link_corpus.py Userspace/libGLProgrammability/ppc "$TIGE
 python3 Tools/userspace/fix_link_tree.py "$d" >> "$EV/$n.link.log" 2>&1 || { echo "fix_link_tree FAILED"; tail -5 "$EV/$n.link.log"; exit 1; }
 tar czf "$EV/$n.tgz" -C "$EV" "${n}_link" && scp -q "$EV/$n.tgz" $H:rung3/us_$SHA.$n.tgz || { echo "ship FAILED"; exit 1; }
 ssh $H "cd rung3 && mkdir -p us_$SHA && cd us_$SHA && rm -rf $n ${n}_link && tar xzf ../us_$SHA.$n.tgz && mv ${n}_link $n && cd $n && (PATH=/usr/local/opt/ld64/bin:\$PATH sh build.sh $out > ../$n.build.log 2>&1; echo \$? > ../$n.build.rc) </dev/null"
-if [ "$(ssh $H cat rung3/us_$SHA/$n.build.rc)" = 0 ] && ssh $H "test -s rung3/us_$SHA/$n/$out"; then echo "BUILT $n: ~/rung3/us_$SHA/$n/$out"; else echo "$n: host build FAILED"; ssh $H "tail -8 rung3/us_$SHA/$n.build.log"; exit 1; fi
+if [ "$(ssh $H cat rung3/us_$SHA/$n.build.rc)" = 0 ] && ssh $H "test -s rung3/us_$SHA/$n/$out"; then sh Tools/userspace/warn_gate.sh $H rung3/us_$SHA/$n.build.log || exit 1; echo "BUILT $n: ~/rung3/us_$SHA/$n/$out"; else echo "$n: host build FAILED"; ssh $H "tail -8 rung3/us_$SHA/$n.build.log"; exit 1; fi
