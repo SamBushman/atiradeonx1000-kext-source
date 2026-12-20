@@ -1,0 +1,1 @@
+atlog_run.sh: line 27: python3: command not found

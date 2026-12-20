@@ -1,0 +1,10 @@
+
+warning: --arch option not supported in this gdb.
+Reading symbols for shared libraries .. done
+Breakpoint 1 at 0x26d4: file vatest.c, line 15.
+Reading symbols for shared libraries . done
+dlopen failed
+
+Program exited with code 02.
+va_cov.gdb:5: Error in sourced command file:
+No registers.

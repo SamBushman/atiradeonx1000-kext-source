@@ -1,0 +1,4 @@
+source branch origin/gld-sched-selectnext-uninit-376 at 0382516c56e4160824d40a986965996bbf6bee2b
+source path Userspace/evidence_324/head3xx7/atexit (77 files, copied verbatim)
+cited commits (G): 539e01a9 2ad6c397; both contained in the source branch
+copied by fork H Dec 20 so the ledger is self-contained (coordinator ruling)

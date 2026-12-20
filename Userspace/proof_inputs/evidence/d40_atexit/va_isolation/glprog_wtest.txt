@@ -1,0 +1,8 @@
+image header 0x97b7b000 slide 0
+stock save_world 0x97c1dd00 eh_rest_world_r10 0x97c1de10; libSystem 0x901925dc 0x901926ec
+stock   frame md5-ish: edd7c301  regs: 66dc7691  r3-r6 a5a50054 a5a50055 a5a50056 a5a50057 vrsave fffff00f cr 4a3c96e1
+libSys  frame md5-ish: edd7c301  regs: 66dc7691  r3-r6 a5a50054 a5a50055 a5a50056 a5a50057 vrsave fffff00f cr 4a3c96e1
+frame equal, restored regs equal, r3-r6/vrsave/cr/r1 equal
+stock restores GPR yes FPR yes VR yes VRsave yes CR NO
+dyld_func_lookup_call stub: rc 1 fn 0x8fe063e8, calls fn -> 4 (dyld_image_count 4)
+bad=0

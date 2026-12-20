@@ -1,0 +1,6 @@
+REG 1 via=atexit fn=ABS8fe072a4 arg=0 dso=NULL
+BASE_RELATIVE anchor=PPEmulatorCreate anchor_off=2e00
+REGISTRATIONS_DURING_DLOPEN 1
+SUMMARY regs=1 entrycopies=0
+exiting (close)
+RUN 1 fn=ABS8fe072a4 phase=exit

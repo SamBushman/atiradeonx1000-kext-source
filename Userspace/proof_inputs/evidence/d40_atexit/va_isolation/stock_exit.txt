@@ -1,0 +1,93 @@
+
+warning: --arch option not supported in this gdb.
+Reading symbols for shared libraries .. done
+Breakpoint 1 at 0x26d4: file vatest.c, line 15.
+Reading symbols for shared libraries . done
+Reading symbols for shared libraries .................................................... done
+
+Breakpoint 1, probe_ready (base=0x11000 "ώνϊΞ") at vatest.c:15
+15	void __attribute__((noinline)) probe_ready(char *base) { __asm__ volatile(""); }
+BASE 11000
+Breakpoint 2 at 0x26ec: file vatest.c, line 16.
+Breakpoint 3 at 0x2704: file vatest.c, line 17.
+Breakpoint 4 at 0x271c: file vatest.c, line 18.
+Breakpoint 5 at 0x90101fa0
+Breakpoint 6 at 0x120c0
+Breakpoint 7 at 0x120e8
+Breakpoint 8 at 0x12160
+Breakpoint 9 at 0x1222c
+Breakpoint 10 at 0x12424
+Breakpoint 11 at 0x12444
+Breakpoint 12 at 0x12464
+Breakpoint 13 at 0x12674
+Breakpoint 14 at 0x12694
+Breakpoint 15 at 0x126b4
+Breakpoint 16 at 0x126d4
+Breakpoint 17 at 0x126f4
+Breakpoint 18 at 0x12714
+Breakpoint 19 at 0x12734
+Breakpoint 20 at 0x12754
+Breakpoint 21 at 0x12860
+Breakpoint 22 at 0x12880
+Breakpoint 23 at 0x128a0
+Breakpoint 24 at 0x129c4
+Breakpoint 25 at 0x129e4
+Breakpoint 26 at 0x12a04
+Breakpoint 27 at 0x12a24
+Breakpoint 28 at 0x12b5c
+Breakpoint 29 at 0x12b7c
+Breakpoint 30 at 0x12b9c
+Breakpoint 31 at 0x12bbc
+Breakpoint 32 at 0x12c78
+Breakpoint 33 at 0x12c98
+Breakpoint 34 at 0x12cb8
+Breakpoint 35 at 0x12cd8
+Breakpoint 36 at 0x12f78
+Breakpoint 37 at 0x12f98
+Breakpoint 38 at 0x12fb8
+Breakpoint 39 at 0x12fd8
+Breakpoint 40 at 0x12ff8
+Breakpoint 41 at 0x13058
+Breakpoint 42 at 0x13078
+Breakpoint 43 at 0x130d4
+ROW _atexit
+ROW _atexit_common
+ROW _get_globals
+ROW _check_cxa_atexit
+CXA wrapper=120e8 entry=bffff8b8 dso=bffff8b8
+ROW _cxa_atexit_check_1
+CXA wrapper=120c0 entry=bffff8b8 dso=bffff8b8
+ROW _cxa_atexit_check_2
+CXA wrapper=12a24 entry=301360 dso=11000
+ROW _atexit
+ROW _atexit_common
+ROW _get_globals
+CXA wrapper=12a24 entry=3013b0 dso=11000
+ROW ___cxa_atexit
+ROW _atexit_common
+ROW _get_globals
+CXA wrapper=12a24 entry=3013c0 dso=11000
+ROW ___cxa_atexit
+ROW _atexit_common
+ROW _get_globals
+CXA wrapper=12a24 entry=3013d0 dso=0
+atexit rc 0
+atexit rc 0
+cxa rc 0
+cxa rc 0
+PHASE registered
+exiting
+ROW _cxa_atexit_wrapper
+RUN c4(cxa dso=NULL) arg=4 exit
+ROW _run_routines
+ROW _cxa_atexit_wrapper
+RUN c3(cxa dso=image) arg=3 exit
+ROW _run_routines
+ROW _cxa_atexit_wrapper
+RUN h2(atexit) exit
+ROW _run_routines
+ROW _cxa_atexit_wrapper
+RUN h1(atexit) exit
+ROW _run_routines
+
+Program exited normally.

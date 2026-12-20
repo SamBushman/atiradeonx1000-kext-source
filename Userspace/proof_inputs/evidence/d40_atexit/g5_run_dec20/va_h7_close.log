@@ -1,0 +1,8 @@
+REG 1 via=atexit fn=ABS8fe072a4 arg=0 dso=NULL
+BASE_RELATIVE anchor=AVACreateRenderer anchor_off=14b4
+REGISTRATIONS_DURING_DLOPEN 1
+ENTRYCOPY 1 w0=ABSa07bb678 w1=2078c w2=12b0000
+ENTRYCOPY 2 w0=ABS53616d20 w1=42757368 w2=ABS6d616e00
+SUMMARY regs=1 entrycopies=2
+exiting (close)
+RUN 1 fn=ABS8fe072a4 phase=exit

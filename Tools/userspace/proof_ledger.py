@@ -654,7 +654,7 @@ def main():
             if len(p) >= 3 and p[2].strip() and p[2].strip().upper() != 'MISSING':
                 f = fn.get((p[1], p[0]))
                 if f is not None:
-                    f['tags'].add('DOCUMENTED-DEVIATION'); f['evid'].append('Userspace/proof_inputs/deviations_credited.tsv'); f['ctl'].append(p[2].split(';')[0]); f['evid'].extend(x for x in p[2].split(';') if x.startswith('Userspace/')); f['notes'].append(p[3] if len(p) > 3 else ''); ndev += 1
+                    f['tags'].add('DOCUMENTED-DEVIATION'); f['evid'].append('Userspace/proof_inputs/deviations_credited.tsv'); f['ctl'].append(p[2].split(';')[0]); f['evid'].extend(x for x in p[2].split(';') if x.startswith('Userspace/')); f['notes'].append(('ENTRY-LEVEL EVIDENCE (dev_g summary maps the D-entry, no per-function test): ' if 'dev_g/SUMMARY' in p[2] else '') + (p[3] if len(p) > 3 else '')); ndev += 1
 
     # ---- why-not-in-ledger reasons (proof_reasons.py output) -> notes and UNCOVERED for stock-only toolchain code
     TOOLCH = re.compile(r'(cxa_atexit|check_cxa|find_atexit|get_globals|_island|pic_jump|dyld_stub_binding|dyld_func_lookup|keymgr|^_?(save|rest)[fg]\d+|add_routine|our_atexit|__stub_getrealaddr|_strcmp_stub)')
