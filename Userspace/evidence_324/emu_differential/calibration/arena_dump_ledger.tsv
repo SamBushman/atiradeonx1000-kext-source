@@ -1,0 +1,10 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+0	_gliInitializeLibrary	13c4	3270	48	iiiii	v
+50	_gleUpdatePolyMode	9404	a090	408	n	v
+63	_glOrtho_Exec	16190	14600	616	iddddddddddddd	v
+165	_glGetBooleanv_Exec	30cbc	36c00	272	nin	v
+314	_glColorPointer_Exec	4cad4	530e0	868	nnpnn	v
+325	_glLoadMatrixf_Exec	4f108	57ad0	128	ni	i
+514	_glIndexfv_CompExec	5d858	67b30	56	ii	v
+797	_glLightf_Exec	6b4b0	783e0	724	iiid	v
+872	_glGetMapdv_Exec	72300	82510	3736	ninp	v
