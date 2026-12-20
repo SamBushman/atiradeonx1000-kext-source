@@ -1,0 +1,3 @@
+source branch origin/gld-sched-selectnext-uninit-376 at 897a2563ec473667aee4534f2e47b65345b85015
+source path Userspace/evidence_324/head3xx7/pointcoord; G commit 897a2563e (G5 pointcoord_probe on head3xx7 20782dd9 set, Dec 20 ~08:35: 7 checks, 0 wrong)
+copied by fork H (coordinator ruling: restore the 2 GLDriver D06 rows as DEVIATION-TESTED entry-level evidence if 7/7 0 wrong)

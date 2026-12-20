@@ -1488,3 +1488,5 @@ GLDriver	get_globals_stub_000026a8	NO-EVIDENCE	DEVIATION-TESTED	coordinator ruli
 GLDriver	atexit_common_stub_00002728	NO-EVIDENCE	DEVIATION-TESTED	coordinator ruling Dec 20: G per-row decode of the 26 jump islands (0db9848ac/2fdba4bd9) copied to evidence/d40_jump_stubs; inclusive line only
 GLDriver	atexit_common_stub_000027a4	NO-EVIDENCE	DEVIATION-TESTED	coordinator ruling Dec 20: G per-row decode of the 26 jump islands (0db9848ac/2fdba4bd9) copied to evidence/d40_jump_stubs; inclusive line only
 libGLProgrammability	yylex	NO-EVIDENCE	DEVIATION-TESTED	coordinator ruling Dec 20: yylex is D13 (glsl_probe 6/6 PASS, stock 6 FAIL; dev_g/deviation_ledger_names.tsv D13 yylex), not D06; the D06 row is _yylex_CPP
+GLDriver	gld_setPrimitiveInputRegisters	NO-EVIDENCE	DEVIATION-TESTED	coordinator ruling: pointcoord_probe rerun on head3xx7 7/7 0 wrong (G 897a2563e), entry-level evidence
+GLDriver	gld_updatePointState	NO-EVIDENCE	DEVIATION-TESTED	coordinator ruling: pointcoord_probe rerun on head3xx7 7/7 0 wrong (G 897a2563e), entry-level evidence
