@@ -1,0 +1,12 @@
+#name	trials	realDT	r3onlyDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict
+_glRasterPos2d_Exec	100	0	50	50	0	100	50	11/49	7f4b4,7f4d0,7f504,7f51c,7f528,7f534	fail
+_glRasterPos2f_Exec	100	0	51	51	0	100	51	11/49	7fb38,7fb54,7fb88,7fba0,7fbac,7fbb8	fail
+_glRasterPos3d_Exec	100	0	50	50	0	100	50	11/49	80d4c,80d68,80d9c,80db4,80dc0,80dcc	fail
+_glRasterPos3f_Exec	100	0	51	51	0	100	51	11/49	813e4,81400,81434,8144c,81458,81464	fail
+_glReadPixels_Exec	100	0	91	91	0	93	30	74/109	45d14,45de8,45df8,45e04,45e14,45e20	fail
+_glRenderbufferStorageEXT_Exec	100	0	100	100	0	100	40	14/36	6628c,662ac,662b4,662bc,662c4,662cc	fail
+_glSeparableFilter2D_Exec	100	0	98	100	0	100	57	20/32	6a774,6a794,6a7b4,6a7c4,6a7d8,6a7e0	fail
+_glTextureRangeAPPLE_Exec	100	0	100	100	0	100	30	9/13	17e54,17e5c,17e68,17e74	fail
+_glUniform1fARB_Exec	100	0	100	100	0	100	31	8/28	89664,89678,89680,8968c,896b4,896bc	fail
+_glUniform2fARB_Exec	100	0	100	100	0	100	28	8/30	893d0,893e4,893ec,89400,89428,89438	fail
+_glUniform3fARB_Exec	100	0	100	100	0	100	32	8/32	89110,89124,8912c,89140,89168,89178	fail
