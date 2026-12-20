@@ -18,8 +18,5 @@
 9061	_glTexParameteriv_CompExec	3	3	-	-
 9070	_glColor4ub_CompExec	2	2	-	-
 9086	_glDrawRangeElementArrayAPPLE_CompExec	2	2	-	-
-9097	_glCompressedTexImage2D_CompExec	2	2	-	-
-9100	_glCompressedTexSubImage2D_CompExec	2	2	-	-
-9103	_glCompressedTexSubImage3D_CompExec	2	2	-	-
 9111	_glTexGenfv_CompExec	3	3	-	-
 9113	_glColor3fv_CompExec	4	4	-	-

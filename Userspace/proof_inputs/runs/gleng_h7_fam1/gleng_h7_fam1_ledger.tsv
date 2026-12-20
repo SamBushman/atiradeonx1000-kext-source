@@ -18,8 +18,5 @@
 9061	_glTexParameteriv_CompExec	9e4d4	b2c10	72	iiii	v
 9070	_glColor4ub_CompExec	5cc30	65860	80	iiiii	v
 9086	_glDrawRangeElementArrayAPPLE_CompExec	a96c4	bfc30	88	iiiiii	v
-9097	_glCompressedTexImage2D_CompExec	930ac	a5d60	116	iiiiiiiii	v
-9100	_glCompressedTexSubImage2D_CompExec	93220	a5ed0	128	iiiiiiiiii	v
-9103	_glCompressedTexSubImage3D_CompExec	93188	a5e30	152	iiiiiiiiiiii	v
 9111	_glTexGenfv_CompExec	9c340	b1fc0	92	iiip	v
 9113	_glColor3fv_CompExec	5ab6c	649b0	96	ni	v
