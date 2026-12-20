@@ -172,6 +172,16 @@ type FM_LEAF 0x300
   ptr 0x88 FM_OPINFO
   ptr 0x8c FM_VREG 60
   set 0x14 0
+type FM_VKEY 0x300
+  ptr 0xb0 FM_IRI
+  ptr 0x238 FM_COMP
+  pick 0x224 0 0x01010101
+  pick 0x228 0 0x01010101 0x01000000
+  pick 0x22c 0 0x01010101
+  pick 0x230 0 0x01010101
+  pick 0xa0 0 1 4
+  pick 0xa4 0 1 4
+  set 0x170 0xffffffff
 type FM_BLOCK 0x400 share
   ptr 0x0 FM_VT
 type FM_IRI 0x600
@@ -208,8 +218,8 @@ func Block__materializePendingMovs
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_BLOCK
   arg 1 ptr FM_BLOCK
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 3 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
+  arg 3 ptr FM_IRI
 func Block__appendInst
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_BLOCK
@@ -236,7 +246,7 @@ func Block__isAncestorOf
 func Block__nearestCommonAncestor
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_BLOCK
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Block__popDefinitions
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_BLOCK
@@ -255,7 +265,7 @@ func Block__getLoopFooterRegister
 func Block__isInVectorD4Of
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_BLOCK
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Block__findSimplePredecessor
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_BLOCK
@@ -322,7 +332,7 @@ func Block__connect
 func Block__replaceRegionEdges
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_BLOCK
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
   arg 2 pick 0 1 2 3 4 0x31 0xffffffff
 func Block__addDominanceFrontier
   gcall @IS Compiler__initStaticLocals 0
@@ -331,26 +341,26 @@ func Block__addDominanceFrontier
 func Block__getPredecessor
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_BLOCK
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Block__getSuccessor
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_BLOCK
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Block__bypass
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_BLOCK
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
+  arg 2 ptr FM_IRI
 func Block__bypassAndDetach
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_BLOCK
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
 func Block__splitOutgoingEdge
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_BLOCK
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
+  arg 2 ptr FM_IRI
 func Block__splitEdgeAndConnect
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_BLOCK
@@ -360,12 +370,12 @@ func Block__splitEdgeAndConnect
 func Block__splitIncomingEdge
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_BLOCK
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
+  arg 2 ptr FM_IRI
 func Block__splitEdge
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_BLOCK
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
   arg 2 pick 0 1 2 3 4 0x31 0xffffffff
 func Block__recordDefinition
   gcall @IS Compiler__initStaticLocals 0
@@ -378,14 +388,14 @@ func Block__loopBodyHasAllLaneFlags
 func Block__ctor_e9d68
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_BLOCK
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Block__clone
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_BLOCK
 func Block__ctor_e9f00
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_BLOCK
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Block__ctor_ea020
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_BLOCK
@@ -404,14 +414,14 @@ func Block__appendCopyForDest
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_BLOCK
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
   arg 3 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 4 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 4 ptr FM_IRI
   arg 5 ptr FM_BLOCK
   arg 6 ptr FM_COMP
   arg 7 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 8 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 9 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 8 ptr FM_IRI
+  arg 9 ptr FM_IRI
 func Block__findLoopEntryPredecessor
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_BLOCK
@@ -427,7 +437,7 @@ func Block__walkToLoopFooter
   arg 0 ptr FM_BLOCK
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
   arg 2 ptr FM_BLOCK
-  arg 3 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 3 ptr FM_IRI
 func Block__findRegionHeader
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_BLOCK
@@ -437,11 +447,11 @@ func Block__bridgePredecessorToSuccessor
 func Block__findEnclosingIfHeader
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_BLOCK
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Block__scanBranchConeForFetchAndInterp
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_BLOCK
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
   arg 2 pick 0 1 2 3 4 0x31 0xffffffff
 func Block__flattenAndRebuildAddMulTree
   gcall @IS Compiler__initStaticLocals 0
@@ -456,13 +466,13 @@ func Block__rebuildAddMulTreesWhereProfitable
   arg 3 pick 0 1 2 3 4 0x31 0xffffffff
   arg 4 pick 0 1 2 3 4 0x31 0xffffffff
   arg 5 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 6 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 6 ptr FM_IRI
 func Block__moveProducersBefore
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_BLOCK
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
   arg 2 ptr FM_BLOCK
-  arg 3 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 3 ptr FM_IRI
 func Block__getKindName
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_BLOCK

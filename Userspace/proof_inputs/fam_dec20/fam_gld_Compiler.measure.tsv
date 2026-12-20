@@ -4,16 +4,16 @@ Compiler__isOptionEnabled	3	{'normal': 3}
 Compiler__applyRequestFlags	3	{'normal': 3}
 Compiler__logf	3	{'normal': 3}
 Compiler__clearOutputChunks	3	{'normal': 3}
-Compiler__setOption	3	{'normal': 3}
+Compiler__setOption	2	{'normal': 2, 'SELF-MISS(FAULT native _strl': 1}
 Compiler__timerOutputFileName	3	{'normal': 3}
 Compiler__releaseOutputBuffer	3	{'normal': 3}
 Compiler__setQueriedTableEntry4d4	0	{'SELF-MISS(FAULT Unhandled CP': 3}
 Compiler__allocateOrFail	0	{'SELF-MISS(FAULT Unhandled CP': 3}
 Compiler__tryRetryAfterFailure	3	{'normal': 3}
-Compiler__setBitInSelectedBlockB8	3	{'normal': 3}
-Compiler__setBitInSelectedBlockD8	3	{'normal': 3}
-Compiler__setBitInSelectedBlock98	3	{'normal': 3}
-Compiler__getOrCreateSlotObject	1	{'SELF-MISS(FAULT Unhandled CP': 2, 'normal': 1}
+Compiler__setBitInSelectedBlockB8	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Compiler__setBitInSelectedBlockD8	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Compiler__setBitInSelectedBlock98	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Compiler__getOrCreateSlotObject	0	{'SELF-MISS(FAULT Unhandled CP': 3}
 Compiler__resetState	0	{'SELF-MISS(FAULT Unhandled CP': 3}
 Compiler__init_e1920	0	{'SELF-MISS(FAULT Unhandled CP': 3}
 Compiler__init_e1a48	0	{'SELF-MISS(FAULT Unhandled CP': 3}
@@ -22,7 +22,7 @@ Compiler__releaseChipAndPools	0	{'SELF-MISS(FAULT Unhandled CP': 3}
 Compiler__compileStages	3	{'normal': 3}
 Compiler__compileWithRetry	0	{'SELF-MISS(FAULT Unhandled CP': 3}
 Compiler__compile	0	{'SELF-MISS(FAULT Unhandled CP': 3}
-Compiler__getOrCreateLoadConstN	0	{'SELF-MISS(FAULT Unhandled CP': 2, 'SELF-MISS(FAULT Invalid memo': 1}
+Compiler__getOrCreateLoadConstN	0	{'SELF-MISS(FAULT Invalid memo': 2, 'SELF-MISS(FAULT Unhandled CP': 1}
 Compiler__getOrCreateLoadConst4	0	{'SELF-MISS(FAULT Unhandled CP': 3}
 Compiler__getOrCreateLoadConst3	0	{'SELF-MISS(FAULT Unhandled CP': 3}
 Compiler__getOrCreateLoadConst2	0	{'SELF-MISS(FAULT Unhandled CP': 3}
@@ -37,12 +37,12 @@ Compiler__findInPtrSet	0	{'SELF-MISS(FAULT Unhandled CP': 3}
 Compiler__exprRecordForValueNumber	0	{'SELF-MISS(FAULT Unhandled CP': 3}
 Compiler__valueNumberForExpr	0	{'SELF-MISS(FAULT Unhandled CP': 3}
 Compiler__internPointer	0	{'SELF-MISS(FAULT Unhandled CP': 3}
-Compiler__findInScopes40c	1	{'SELF-MISS(FAULT Unhandled CP': 1, 'normal': 1, 'SELF-MISS(FAULT Invalid memo': 1}
-Compiler__findInScopes408	1	{'SELF-MISS(FAULT Unhandled CP': 2, 'normal': 1}
+Compiler__findInScopes40c	3	{'normal': 3}
+Compiler__findInScopes408	3	{'normal': 3}
 Compiler__internLaneExpr	0	{'SELF-MISS(FAULT Unhandled CP': 3}
-Compiler__findInScopes404	0	{'SELF-MISS(FAULT Unhandled CP': 2, 'SELF-MISS(FAULT Invalid memo': 1}
+Compiler__findInScopes404	0	{'SELF-MISS(FAULT native _mems': 3}
 Compiler__internFloatConstant	0	{'SELF-MISS(FAULT Unhandled CP': 3}
 Compiler__internLaneExprs1to3	0	{'SELF-MISS(FAULT Unhandled CP': 3}
-Compiler__valueNumbersRelatedByFields20	1	{'SELF-MISS(FAULT Unhandled CP': 2, 'normal': 1}
+Compiler__valueNumbersRelatedByFields20	2	{'normal': 2, 'SELF-MISS(FAULT Unhandled CP': 1}
 Compiler__valueNumbersRelatedByFields28	1	{'SELF-MISS(FAULT Unhandled CP': 2, 'normal': 1}
 Compiler__selectLimitsForShaderKind	0	{'SELF-MISS(FAULT Invalid memo': 3}

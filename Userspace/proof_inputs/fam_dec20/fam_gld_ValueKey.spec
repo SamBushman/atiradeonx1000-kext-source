@@ -236,7 +236,7 @@ func ValueKey__rewriteDuplicateLanesAsMov
 func ValueKey__computeSwizzleTo
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
   arg 2 ptr FM_IRI
 func ValueKey__propagateLaneValues
   gcall @IS Compiler__initStaticLocals 0
@@ -274,7 +274,7 @@ func ValueKey__initCopy
 func ValueKey__laneFlagsAllowDest
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func ValueKey__rewriteAsSwizzleMov
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
@@ -307,18 +307,18 @@ func ValueKey__initSourceLaneKinds
 func ValueKey__rowLanesAllEqual
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func ValueKey__findOrInsertLiteral
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
   arg 2 pick 0 1 2 3 4 0x31 0xffffffff
   arg 3 pick 0 1 2 3 4 0x31 0xffffffff
 func ValueKey__setRowLiteral
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
 func ValueKey__markUnsetLanesUnknown
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
@@ -331,7 +331,7 @@ func ValueKey__allRowsKnown
 func ValueKey__rowKnown
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func ValueKey__findKnownRowRecord
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
@@ -339,22 +339,22 @@ func ValueKey__findKnownRowRecord
 func ValueKey__foldCompareLiterals
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func ValueKey__getRowLaneValue
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
   arg 2 pick 0 1 2 3 4 0x31 0xffffffff
 func ValueKey__evaluateConstantInst
   gcall @IS Compiler__initStaticLocals 0
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
+  arg 2 ptr FM_IRI
 func ValueKey__evaluateConstantLane
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 3 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
+  arg 2 ptr FM_IRI
+  arg 3 ptr FM_IRI
 func ValueKey__compareClassForValueNumber
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
@@ -366,18 +366,18 @@ func ValueKey__rangeClassForValueNumber
 func ValueKey__laneRelationHoldsOnWrittenLanes_176f44
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
+  arg 2 ptr FM_IRI
 func ValueKey__laneRelationHoldsOnWrittenLanes_176fd4
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
+  arg 2 ptr FM_IRI
 func ValueKey__commonLaneValue
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
   arg 1 ptr FM_COMP
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
 func ValueKey__computeLaneRangeClasses
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
@@ -387,8 +387,8 @@ func ValueKey__computeLaneCompareCodes
 func ValueKey__sourcesEqualOnWrittenLanes
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
+  arg 2 ptr FM_IRI
 func ValueKey__sourceIsSplatOfConstant
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
@@ -419,35 +419,35 @@ func ValueKey__cancelNegatedSourcePair
 func ValueKey__insertMovOfOperandLane_177b4c
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
+  arg 2 ptr FM_IRI
 func ValueKey__insertMovOfReplacementLane
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
+  arg 2 ptr FM_IRI
 func ValueKey__insertBinaryOfOperandsLane
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 3 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 4 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
+  arg 3 ptr FM_IRI
+  arg 4 ptr FM_IRI
 func ValueKey__insertMovOfOperandLane
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 3 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
+  arg 2 ptr FM_IRI
+  arg 3 ptr FM_IRI
 func ValueKey__evaluateConstantInstruction
   gcall @IS Compiler__initStaticLocals 0
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
+  arg 2 ptr FM_IRI
 func ValueKey__classifyLaneRangeClass
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
 func ValueKey__classifyLaneCompareClass
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
@@ -470,20 +470,20 @@ func ValueKey__singleLaneValueNumber
 func ValueKey__dotOperandSplatValue
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
+  arg 2 ptr FM_IRI
 func ValueKey__evalLitLane
   gcall @IS Compiler__initStaticLocals 0
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
   arg 2 pick 0 1 2 3 4 0x31 0xffffffff
 func ValueKey__refreshExprRecordForOperand
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func ValueKey__insertTempCopyOfOperand
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func ValueKey__operandDefinitionIsFlagBit8
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
@@ -491,14 +491,14 @@ func ValueKey__operandDefinitionIsFlagBit8
 func ValueKey__findLaneWithSameValue
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
   arg 2 pick 0 1 2 3 4 0x31 0xffffffff
 func ValueKey__operandLanesEqual
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 3 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
+  arg 2 ptr FM_IRI
+  arg 3 ptr FM_IRI
 func ValueKey__forwardSource3LaneIfEqual
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
@@ -506,7 +506,7 @@ func ValueKey__forwardSource3LaneIfEqual
 func ValueKey__foldCompareSameSourcesValueNumber
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func ValueKey__forwardSelectedSourceBySign
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
@@ -514,11 +514,11 @@ func ValueKey__forwardSelectedSourceBySign
 func ValueKey__forwardSelectedSourceByPositive
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func ValueKey__foldLaneToZeroIfOppositeNegates
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func ValueKey__allOperandLanesEqual
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
@@ -568,12 +568,12 @@ func ValueKey__insertSplatMov
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
 func ValueKey__setOperandFromValueKey
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
   arg 3 pick 0 1 2 3 4 0x31 0xffffffff
   arg 4 pick 0 1 2 3 4 0x31 0xffffffff
   arg 5 pick 0 1 2 3 4 0x31 0xffffffff
@@ -582,11 +582,11 @@ func ValueKey__commonLaneValue_17af58
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
   arg 1 ptr FM_COMP
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
 func ValueKey__sourceDefinedByUniformSelect
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func ValueKey__mixLiteralSources
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
@@ -596,9 +596,9 @@ func ValueKey__rewriteUniformSwizzle
 func ValueKey__rewriteAsMovOfOperandLane
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 3 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
+  arg 2 ptr FM_IRI
+  arg 3 ptr FM_IRI
 func ValueKey__foldDot3SingleLaneSource
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
@@ -608,7 +608,7 @@ func ValueKey__foldDot4UnitVectorSource
 func ValueKey__rewriteAsMovOfOperand
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func ValueKey__replaceWithSource2IfSourcesEqual23
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
@@ -639,12 +639,12 @@ func ValueKey__foldAddOfZeroSource
 func ValueKey__rewriteAsMovOfReplacement
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func ValueKey__rewriteAsMovOfValueKey
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
+  arg 2 ptr FM_IRI
   arg 3 pick 0 1 2 3 4 0x31 0xffffffff
 func ValueKey__rewriteAsMovOfVec4Constant
   gcall @IS Compiler__initStaticLocals 0
@@ -671,12 +671,12 @@ func ValueKey__foldCompareOfConstants
 func ValueKey__evaluateLaneConstants
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func ValueKey__rewriteAsMovOfOperandWithScale
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
+  arg 2 ptr FM_IRI
 func ValueKey__foldMulPowerOfTwoIntoOutputScale
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
@@ -687,8 +687,8 @@ func ValueKey__rewriteAsBinaryOfOperands
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 3 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
+  arg 3 ptr FM_IRI
 func ValueKey__foldMadZeroAddend
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
@@ -701,8 +701,8 @@ func ValueKey__splitMadIntoMulAdd
 func ValueKey__rewriteAsAdd
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
+  arg 2 ptr FM_IRI
   arg 3 pick 0 1 2 3 4 0x31 0xffffffff
 func ValueKey__foldDotOfSplatsIntoAdd
   gcall @IS Compiler__initStaticLocals 0

@@ -172,6 +172,16 @@ type FM_LEAF 0x300
   ptr 0x88 FM_OPINFO
   ptr 0x8c FM_VREG 60
   set 0x14 0
+type FM_VKEY 0x300
+  ptr 0xb0 FM_IRI
+  ptr 0x238 FM_COMP
+  pick 0x224 0 0x01010101
+  pick 0x228 0 0x01010101 0x01000000
+  pick 0x22c 0 0x01010101
+  pick 0x230 0 0x01010101
+  pick 0xa0 0 1 4
+  pick 0xa4 0 1 4
+  set 0x170 0xffffffff
 type FM_BLOCK 0x400 share
   ptr 0x0 FM_VT
 type FM_IRI 0x600
@@ -199,8 +209,8 @@ type FM_IRI 0x600
 func Scheduler__compareNodes
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
+  arg 2 ptr FM_IRI
   arg 3 pick 0 1 2 3 4 0x31 0xffffffff
 func Scheduler__updateFetchBatchMode
   gcall @IS Compiler__initStaticLocals 0
@@ -216,8 +226,8 @@ func Scheduler__findFreeHwRegister
 func Scheduler__getDependencyLatency
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
+  arg 2 ptr FM_IRI
   arg 3 pick 0 1 2 3 4 0x31 0xffffffff
   arg 4 pick 0 1 2 3 4 0x31 0xffffffff
   arg 5 pick 0 1 2 3 4 0x31 0xffffffff
@@ -227,12 +237,12 @@ func Scheduler__computeBlockRegisterSets
 func Scheduler__assignFreshVirtualRegister
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Scheduler__addDataDependencyEdge
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
+  arg 2 ptr FM_IRI
   arg 3 pick 0 1 2 3 4 0x31 0xffffffff
   arg 4 pick 0 1 2 3 4 0x31 0xffffffff
   arg 5 pick 0 1 2 3 4 0x31 0xffffffff
@@ -241,7 +251,7 @@ func Scheduler__createNode
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
   arg 1 ptr FM_IRI
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
   arg 3 pick 0 1 2 3 4 0x31 0xffffffff
 func Scheduler__findOrCreateExternalNode
   gcall @IS Compiler__initStaticLocals 0
@@ -253,16 +263,16 @@ func Scheduler__expandPresubToAdd
 func Scheduler__copyFetchInEdge
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
+  arg 2 ptr FM_IRI
 func Scheduler__hasOtherFlaggedProducer
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Scheduler__isNodeReady
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Scheduler__freeNodes
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
@@ -277,25 +287,25 @@ func Scheduler__findFreeTempRegister
 func Scheduler__createCopyNode
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
   arg 2 pick 0 1 2 3 4 0x31 0xffffffff
   arg 3 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 4 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 4 ptr FM_IRI
 func Scheduler__insertOperandCopy
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Scheduler__addOperandDependencyEdges
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
   arg 2 ptr FM_IRI
   arg 3 pick 0 1 2 3 4 0x31 0xffffffff
   arg 4 pick 0 1 2 3 4 0x31 0xffffffff
 func Scheduler__transformDotProduct
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Scheduler__packDotProductCandidates
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
@@ -318,27 +328,27 @@ func Scheduler__commitBundle
 func Scheduler__allocateRegisterForNode
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Scheduler__releaseOperandsOfIssuedNode
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Scheduler__issueNode
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Scheduler__tryReuseAddressRegister
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Scheduler__tryReuseLoopIndexLoad
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Scheduler__enqueueReadyNode
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Scheduler__splitAddressRegisterUses
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
@@ -348,7 +358,7 @@ func Scheduler__advanceCycle
 func Scheduler__onNodeReady
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Scheduler__selectNextNode
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
@@ -359,11 +369,11 @@ func Scheduler__scheduleCycle
 func Scheduler__updateSuccessorsAfterIssue
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Scheduler__issueDeadNode
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Scheduler__scheduleBlock
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP

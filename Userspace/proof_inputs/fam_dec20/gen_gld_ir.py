@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """gen_gld_ir.py CLASS (fork F, Dec 20): ONE graph spec for all open GLDriver rows named CLASS__* (IRInst, Inst, ...). Object model = the IRInst/Compiler graph of fr_valuekey_simplify.spec + fr_regalloc_emitspillstore_gcall.spec: IRInst (+0 vtable slots 0x14 operand count, 0x40, 0x50, 0x74; +0x14 flags; +0x88 opcode info (+8 opcode); +0x8c.. operand records stride 0x18 {+0 vreg, +4 source inst, +0xc kind, +0x10 lanes}; +0x98/0x9c/0x94; +0x158 block), VReg, Compiler (+0x30c target (vtable slot 0x16c -> opcode table), +0x374/+0x378 arenas, +0x6c4 program). Params mapped by decompiled NAME. gcall Compiler__initStaticLocals first. Prints nothing; writes fam_gld_<class>.spec + .rows.tsv."""
 import os,re,sys,glob
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import famlib
+GD=famlib.load(os.path.expanduser('~/wt_perf_p2/Userspace/ATIRadeonX1000GLDriver/ppc'))
+PCAND=re.compile(r'(out|Out|ptr|Ptr|vec|Vec|array|Array|table|Table|buf|Buf|record|Record|key|Key|node|Node|info|Info)$|^(out|dst|src|data|result|ref)')
 C=sys.argv[1]; W=os.path.expanduser('~/wt_perf_p2/Userspace')
 decl={}
 for f in sorted(glob.glob(W+'/ATIRadeonX1000GLDriver/ppc/part_*.c')):
@@ -247,6 +251,7 @@ for c in rows:
             elif p=='program': out.append('  arg %d ptr FM_PROG'%i)
             elif p in('block','blockPtr'): out.append('  arg %d ptr FM_BLOCK'%i)
             elif re.search(r'(Reg|reg|vreg|operandRef|ref)$',p) and '*' in ptype: out.append('  arg %d ptr FM_VREG'%i)
+            elif '*' in ptype or PCAND.search(p) or (c[1] in GD and famlib.deref(GD[c[1]][2],p)): out.append('  arg %d ptr FM_IRI'%i)
             else: out.append('  arg %d pick 0 1 2 3 4 0x31 0xffffffff'%i)
 open('fam_gld_%s.spec'%C,'w').write('\n'.join(out)+'\n'); open('fam_gld_%s.rows.tsv'%C,'w').write('#name\tstock_addr\tsize\tnparams\tparams\tstate\n'+'\n'.join(tsv)+'\n')
 print(C,len(rows),'rows',sum(1 for c in rows if c[1] in decl),'decl')

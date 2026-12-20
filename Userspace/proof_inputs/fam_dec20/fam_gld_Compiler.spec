@@ -172,6 +172,16 @@ type FM_LEAF 0x300
   ptr 0x88 FM_OPINFO
   ptr 0x8c FM_VREG 60
   set 0x14 0
+type FM_VKEY 0x300
+  ptr 0xb0 FM_IRI
+  ptr 0x238 FM_COMP
+  pick 0x224 0 0x01010101
+  pick 0x228 0 0x01010101 0x01000000
+  pick 0x22c 0 0x01010101
+  pick 0x230 0 0x01010101
+  pick 0xa0 0 1 4
+  pick 0xa4 0 1 4
+  set 0x170 0xffffffff
 type FM_BLOCK 0x400 share
   ptr 0x0 FM_VT
 type FM_IRI 0x600
@@ -199,11 +209,11 @@ type FM_IRI 0x600
 func Compiler__createFromRequest_da0c0
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Compiler__createFromRequest
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Compiler__isOptionEnabled
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
@@ -237,7 +247,7 @@ func Compiler__setQueriedTableEntry4d4
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
 func Compiler__allocateOrFail
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
@@ -249,15 +259,15 @@ func Compiler__tryRetryAfterFailure
 func Compiler__setBitInSelectedBlockB8
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Compiler__setBitInSelectedBlockD8
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Compiler__setBitInSelectedBlock98
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Compiler__getOrCreateSlotObject
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
@@ -269,7 +279,7 @@ func Compiler__init_e1920
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
   arg 3 pick 0 1 2 3 4 0x31 0xffffffff
   arg 4 pick 0 1 2 3 4 0x31 0xffffffff
   arg 5 pick 0 1 2 3 4 0x31 0xffffffff
@@ -283,7 +293,7 @@ func Compiler__init_e1a48
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
   arg 3 pick 0 1 2 3 4 0x31 0xffffffff
   arg 4 pick 0 1 2 3 4 0x31 0xffffffff
   arg 5 pick 0 1 2 3 4 0x31 0xffffffff
@@ -304,11 +314,11 @@ func Compiler__releaseChipAndPools
 func Compiler__compileStages
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Compiler__compileWithRetry
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
   arg 2 pick 0 1 2 3 4 0x31 0xffffffff
   arg 3 pick 0 1 2 3 4 0x31 0xffffffff
   arg 4 pick 0 1 2 3 4 0x31 0xffffffff
@@ -377,22 +387,22 @@ func Compiler__exprRecordForValueNumber
 func Compiler__valueNumberForExpr
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Compiler__internPointer
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Compiler__findInScopes40c
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
+  arg 2 ptr FM_IRI
   arg 3 ptr FM_COMP
 func Compiler__findInScopes408
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
+  arg 2 ptr FM_IRI
   arg 3 ptr FM_COMP
 func Compiler__internLaneExpr
   gcall @IS Compiler__initStaticLocals 0
@@ -402,7 +412,7 @@ func Compiler__internLaneExpr
 func Compiler__findInScopes404
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
   arg 2 pick 0 1 2 3 4 0x31 0xffffffff
   arg 3 ptr FM_PROG
 func Compiler__internFloatConstant

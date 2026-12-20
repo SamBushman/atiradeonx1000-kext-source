@@ -172,6 +172,16 @@ type FM_LEAF 0x300
   ptr 0x88 FM_OPINFO
   ptr 0x8c FM_VREG 60
   set 0x14 0
+type FM_VKEY 0x300
+  ptr 0xb0 FM_IRI
+  ptr 0x238 FM_COMP
+  pick 0x224 0 0x01010101
+  pick 0x228 0 0x01010101 0x01000000
+  pick 0x22c 0 0x01010101
+  pick 0x230 0 0x01010101
+  pick 0xa0 0 1 4
+  pick 0xa4 0 1 4
+  set 0x170 0xffffffff
 type FM_BLOCK 0x400 share
   ptr 0x0 FM_VT
 type FM_IRI 0x600
@@ -199,11 +209,11 @@ type FM_IRI 0x600
 func Inst__isBeforeOrSame
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Inst__nearestCommonAncestorBlock
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Inst__rewriteClampPattern_001398b4
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
@@ -213,7 +223,7 @@ func Inst__rewriteClampPattern_001398b4
 func Inst__swizzleThroughProducer_0013d820
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Inst__mergeIntoPartner_0013f3d4
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
@@ -229,7 +239,7 @@ func Inst__noIfHeaderBetweenBlocks
 func Inst__noBarrierBetween
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
   arg 2 ptr FM_PROG
 func Inst__allUsesCounted
   gcall @IS Compiler__initStaticLocals 0
@@ -242,8 +252,8 @@ func Inst__findDeepestChain
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
   arg 2 pick 0 1 2 3 4 0x31 0xffffffff
   arg 3 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 4 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 5 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 4 ptr FM_IRI
+  arg 5 ptr FM_IRI
 func Inst__opcodeOrSourcesDiffer
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
@@ -259,7 +269,7 @@ func Inst__sameOrEquivalentSource
 func Inst__sourcesRelated
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Inst__canFuseAddMul
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
@@ -278,7 +288,7 @@ func Inst__deleteMergedSources
   arg 0 ptr FM_IRI
   arg 1 ptr FM_IRI
   arg 2 ptr FM_IRI
-  arg 3 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 3 ptr FM_IRI
 func Inst__foldOutputScaleChain
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
@@ -286,12 +296,12 @@ func Inst__foldOutputScaleChain
 func Inst__trySwapOperandSources
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
   arg 2 ptr FM_IRI
-  arg 3 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 4 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 3 ptr FM_IRI
+  arg 4 ptr FM_IRI
   arg 5 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 6 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 6 ptr FM_IRI
 func Inst__foldOutputScaleIntoConstants
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
@@ -299,11 +309,11 @@ func Inst__foldOutputScaleIntoConstants
 func Inst__forwardSelectToProducer_0014846c
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Inst__forwardSelectToProducer_001486e8
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Inst__cloneSplatProducer_00148980
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
@@ -316,13 +326,13 @@ func Inst__foldChainedDest_001494dc
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
   arg 1 ptr FM_PROG
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
 func Inst__tryComposeSelectWithProducer_00149de4
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
   arg 2 ptr FM_IRI
-  arg 3 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 3 ptr FM_IRI
   arg 4 ptr FM_COMP
 func Inst__extraSelectCoversDest
   gcall @IS Compiler__initStaticLocals 0
@@ -367,10 +377,10 @@ func Inst__matchOperandPairs
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
   arg 1 ptr FM_IRI
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 3 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 4 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 5 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
+  arg 3 ptr FM_IRI
+  arg 4 ptr FM_IRI
+  arg 5 ptr FM_IRI
 func Inst__mergeSelectsFrom
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
@@ -390,12 +400,12 @@ func Inst__collapseDot3VectorTimesScaledVector
 func Inst__collapseThreeComponentSumToDot3
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Inst__replaceDuplicateInst
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
   arg 1 ptr FM_IRI
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
 func Inst__reassociate_14e6e4
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
@@ -403,14 +413,14 @@ func Inst__reassociate_14e6e4
 func Inst__swapSharedTermBetweenUses
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
+  arg 2 ptr FM_IRI
   arg 3 pick 0 1 2 3 4 0x31 0xffffffff
   arg 4 pick 0 1 2 3 4 0x31 0xffffffff
 func Inst__swapMatchedOperandsBetweenUses
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
   arg 2 pick 0 1 2 3 4 0x31 0xffffffff
   arg 3 pick 0 1 2 3 4 0x31 0xffffffff
   arg 4 pick 0 1 2 3 4 0x31 0xffffffff
@@ -422,12 +432,12 @@ func Inst__reassociateUsePair
 func Inst__findReassociatePair
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
   arg 2 ptr FM_PROG
 func Inst__reassociate_150b94
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Inst__collapseAddOfScaledMov
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
@@ -459,7 +469,7 @@ func Inst__mergeMulWithSharedConstant_001541f0
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
   arg 1 ptr FM_IRI
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
 func Inst__mergeComponentMovsIntoCnd
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
@@ -475,26 +485,26 @@ func Inst__mergeMinMaxWithSource_00155654
   arg 0 ptr FM_IRI
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
   arg 2 ptr FM_IRI
-  arg 3 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 3 ptr FM_IRI
 func Inst__collapseAlgebraic_00155a60
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Inst__destSelectsCompatible
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
   arg 1 ptr FM_IRI
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
 func Inst__collapseAssociativeChain_00156d48
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
   arg 2 pick 0 1 2 3 4 0x31 0xffffffff
 func Inst__distributeSplatOperand_00157b78
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
 func Inst__canShiftTargetField
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
@@ -516,7 +526,7 @@ func Inst__shiftTargetField
   arg 2 pick 0 1 2 3 4 0x31 0xffffffff
   arg 3 pick 0 1 2 3 4 0x31 0xffffffff
   arg 4 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 5 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 5 ptr FM_IRI
 func Inst__shiftTargetFieldFromProducer
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
@@ -537,20 +547,20 @@ func Inst__normalizeCompareOpcode
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
 func Inst__foldCompareChain_00159b58
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
 func Inst__takeOutCommonFactor
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Inst__foldMovIntoProducer
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Inst__skipSplatChain
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
@@ -558,14 +568,14 @@ func Inst__skipSplatChain
 func Inst__matchScaledSource
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 3 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 4 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
+  arg 2 ptr FM_IRI
+  arg 3 ptr FM_IRI
+  arg 4 ptr FM_IRI
 func Inst__mergeAddAndMadSharedOperands
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Inst__collapseAlgebraic_0015c6d4
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
@@ -573,7 +583,7 @@ func Inst__collapseAlgebraic_0015c6d4
 func Inst__collapseAlgebraic_0015ceb0
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Inst__collapseMulOfExps
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
@@ -586,21 +596,21 @@ func Inst__tryMix
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 3 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
+  arg 3 ptr FM_IRI
 func Inst__insertMovForExtraSource_0015f44c
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 3 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
+  arg 3 ptr FM_IRI
 func Inst__foldProducerIntoConsumer
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
   arg 2 ptr FM_IRI
-  arg 3 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 4 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 3 ptr FM_IRI
+  arg 4 ptr FM_IRI
 func Inst__foldPowOfConstant
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
@@ -611,12 +621,12 @@ func Inst__mergeSplatSourceInsts_00161748
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
   arg 1 ptr FM_IRI
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
 func Inst__mergeSplatSourceInsts_001621c8
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
   arg 1 ptr FM_IRI
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
 func Inst__collapseIntoExtraSourceDispatch
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
@@ -625,11 +635,11 @@ func Inst__collapseWithChainedSource
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
 func Inst__tryCollapseSimilar
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
   arg 2 pick 0 1 2 3 4 0x31 0xffffffff
   arg 3 pick 0 1 2 3 4 0x31 0xffffffff
   arg 4 pick 0 1 2 3 4 0x31 0xffffffff
@@ -644,7 +654,7 @@ func Inst__hoistScalarMulOutOfDot
 func Inst__mergeMovAndMadByLanes
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Inst__rewriteSourceSelects_00165788
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
@@ -658,7 +668,7 @@ func Inst__writtenLanesAllMatchValue
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
 func Inst__allWrittenLanesSatisfy
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
@@ -683,7 +693,7 @@ func Inst__isMulDotWithinLimits
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
 func Inst__splitAndMerge
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
@@ -703,13 +713,13 @@ func Inst__foldProducerIntoOperand
   arg 5 ptr FM_PROG
   arg 6 pick 0 1 2 3 4 0x31 0xffffffff
   arg 7 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 8 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 9 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 8 ptr FM_IRI
+  arg 9 ptr FM_IRI
 func Inst__mergeSourceInstructions
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
+  arg 2 ptr FM_IRI
   arg 3 ptr FM_COMP
 func Inst__foldSourceProducerIntoConsumer
   gcall @IS Compiler__initStaticLocals 0
@@ -719,11 +729,11 @@ func Inst__foldSourceProducerIntoConsumer
   arg 3 ptr FM_PROG
   arg 4 pick 0 1 2 3 4 0x31 0xffffffff
   arg 5 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 6 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 6 ptr FM_IRI
 func Inst__r300ReassociateAddPair
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
   arg 2 ptr FM_IRI
   arg 3 ptr FM_PROG
 func Inst__foldSelectIntoUsers

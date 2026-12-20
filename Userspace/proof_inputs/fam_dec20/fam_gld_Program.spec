@@ -172,6 +172,16 @@ type FM_LEAF 0x300
   ptr 0x88 FM_OPINFO
   ptr 0x8c FM_VREG 60
   set 0x14 0
+type FM_VKEY 0x300
+  ptr 0xb0 FM_IRI
+  ptr 0x238 FM_COMP
+  pick 0x224 0 0x01010101
+  pick 0x228 0 0x01010101 0x01000000
+  pick 0x22c 0 0x01010101
+  pick 0x230 0 0x01010101
+  pick 0xa0 0 1 4
+  pick 0xa4 0 1 4
+  set 0x170 0xffffffff
 type FM_BLOCK 0x400 share
   ptr 0x0 FM_VT
 type FM_IRI 0x600
@@ -208,7 +218,7 @@ func Program__ensureVRegType13
 func Program__registerFileOfIlType
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_PROG
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Program__interpSlotOfIlType
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_PROG
@@ -227,7 +237,7 @@ func Program__freeWorkArrays
 func Program__storeDominatorOrder
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_PROG
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
   arg 2 pick 0 1 2 3 4 0x31 0xffffffff
 func Program__getDominatorInfo
   gcall @IS Compiler__initStaticLocals 0
@@ -254,7 +264,7 @@ func Program__insertMovAfter
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_PROG
   arg 1 ptr FM_IRI
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
   arg 3 pick 0 1 2 3 4 0x31 0xffffffff
   arg 4 pick 0 1 2 3 4 0x31 0xffffffff
   arg 5 pick 0 1 2 3 4 0x31 0xffffffff
@@ -352,8 +362,8 @@ func Program__computeDominators
 func Program__applySourceTokenToOperand
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_PROG
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
+  arg 2 ptr FM_IRI
   arg 3 pick 0 1 2 3 4 0x31 0xffffffff
   arg 4 ptr FM_IRI
 func Program__emitClampPair
@@ -364,7 +374,7 @@ func Program__emitClampPair
 func Program__createInstForIlOpcode
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_PROG
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
   arg 2 pick 0 1 2 3 4 0x31 0xffffffff
 func Program__appendInst
   gcall @IS Compiler__initStaticLocals 0
@@ -375,7 +385,7 @@ func Program__emitInputMerge
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_PROG
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
   arg 3 pick 0 1 2 3 4 0x31 0xffffffff
   arg 4 pick 0 1 2 3 4 0x31 0xffffffff
   arg 5 pick 0 1 2 3 4 0x31 0xffffffff
@@ -384,17 +394,17 @@ func Program__lowerDestinationToken
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_PROG
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
   arg 3 pick 0 1 2 3 4 0x31 0xffffffff
   arg 4 pick 0 1 2 3 4 0x31 0xffffffff
 func Program__createIfBlock
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_PROG
   arg 1 ptr FM_IRI
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
   arg 3 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 4 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 5 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 4 ptr FM_IRI
+  arg 5 ptr FM_IRI
   arg 6 pick 0 1 2 3 4 0x31 0xffffffff
 func Program__createConstantVReg
   gcall @IS Compiler__initStaticLocals 0
@@ -402,7 +412,7 @@ func Program__createConstantVReg
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
   arg 2 pick 0 1 2 3 4 0x31 0xffffffff
   arg 3 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 4 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 4 ptr FM_IRI
 func Program__loadDefaultConstants
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_PROG
@@ -411,21 +421,21 @@ func Program__translateILInstruction
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_PROG
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 3 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 4 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 5 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 6 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
+  arg 3 ptr FM_IRI
+  arg 4 ptr FM_IRI
+  arg 5 ptr FM_IRI
+  arg 6 ptr FM_IRI
 func Program__translateILStream
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_PROG
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Program__emitLoadVertexAttr
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_PROG
   arg 1 ptr FM_PROG
   arg 2 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 3 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 3 ptr FM_IRI
   arg 4 pick 0 1 2 3 4 0x31 0xffffffff
   arg 5 pick 0 1 2 3 4 0x31 0xffffffff
 func Program__assignHwRegsToVertexLoads
@@ -441,29 +451,29 @@ func Program__classifyExportInsts
 func Program__countUsedInterpolatorSlots
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_PROG
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
   arg 2 ptr FM_COMP
 func Program__renumberExportInsts
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_PROG
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
 func Program__bindLinkRecordsToSlots
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_PROG
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
   arg 2 pick 0 1 2 3 4 0x31 0xffffffff
   arg 3 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 4 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 4 ptr FM_IRI
 func Program__collectExportEntry
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_PROG
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func Program__packInterpolatorEntries
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_PROG
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
 func Program__packPsInputs
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_PROG
@@ -492,12 +502,12 @@ func Program__sequentializeParallelCopies
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_PROG
   arg 1 ptr FM_BLOCK
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 3 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 4 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 5 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 6 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 7 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
+  arg 3 ptr FM_IRI
+  arg 4 ptr FM_IRI
+  arg 5 ptr FM_IRI
+  arg 6 ptr FM_IRI
+  arg 7 ptr FM_IRI
 func Program__eliminatePhiCopies
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_PROG
@@ -512,8 +522,8 @@ func Program__decodeRegisterKey
   arg 0 ptr FM_PROG
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
   arg 2 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 3 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 4 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 3 ptr FM_IRI
+  arg 4 ptr FM_IRI
 func Program__mergeBlockWithSuccessor
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_PROG
@@ -552,21 +562,21 @@ func Program__rebaseInstRegisters
 func Program__removeDeadRegion
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_PROG
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
   arg 2 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 3 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 3 ptr FM_IRI
 func Program__detachRegion
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_PROG
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
   arg 2 pick 0 1 2 3 4 0x31 0xffffffff
 func Program__foldConstantIfRegion
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_PROG
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 3 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 4 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
+  arg 2 ptr FM_IRI
+  arg 3 ptr FM_IRI
+  arg 4 ptr FM_IRI
 func Program__getOrCreateLandingBlock
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_PROG
@@ -575,7 +585,7 @@ func Program__splitCriticalEdges
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_PROG
   arg 1 ptr FM_BLOCK
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
 func Program__predicatePendingIfs
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_PROG
@@ -584,14 +594,14 @@ func Program__unrollLoop
   arg 0 ptr FM_PROG
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
   arg 2 ptr FM_BLOCK
-  arg 3 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 4 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 5 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 3 ptr FM_IRI
+  arg 4 ptr FM_IRI
+  arg 5 ptr FM_IRI
 func Program__isRegionTrivial
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_PROG
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
+  arg 2 ptr FM_IRI
 func Program__appendLoadFa
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_PROG
@@ -608,7 +618,7 @@ func Program__insertMemLoadFbAfter
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
   arg 2 ptr FM_IRI
   arg 3 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 4 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 4 ptr FM_IRI
   arg 5 ptr FM_COMP
 func Program__freeBlockBitsets
   gcall @IS Compiler__initStaticLocals 0
@@ -659,11 +669,11 @@ func Program__eliminateRedundantInst
   arg 0 ptr FM_PROG
   arg 1 ptr FM_IRI
   arg 2 ptr FM_BLOCK
-  arg 3 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 3 ptr FM_IRI
 func Program__valueNumberInst
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_PROG
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 3 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
+  arg 2 ptr FM_IRI
+  arg 3 ptr FM_IRI
   arg 4 ptr FM_BLOCK

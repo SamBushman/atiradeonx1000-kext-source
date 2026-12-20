@@ -172,6 +172,16 @@ type FM_LEAF 0x300
   ptr 0x88 FM_OPINFO
   ptr 0x8c FM_VREG 60
   set 0x14 0
+type FM_VKEY 0x300
+  ptr 0xb0 FM_IRI
+  ptr 0x238 FM_COMP
+  pick 0x224 0 0x01010101
+  pick 0x228 0 0x01010101 0x01000000
+  pick 0x22c 0 0x01010101
+  pick 0x230 0 0x01010101
+  pick 0xa0 0 1 4
+  pick 0xa4 0 1 4
+  set 0x170 0xffffffff
 type FM_BLOCK 0x400 share
   ptr 0x0 FM_VT
 type FM_IRI 0x600
@@ -199,7 +209,7 @@ type FM_IRI 0x600
 func IRInst__hasSourceWithKey
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
   arg 2 ptr FM_COMP
 func IRInst__foldConstantSourceSwizzle
   gcall @IS Compiler__initStaticLocals 0
@@ -215,7 +225,7 @@ func IRInst__redirectDestThroughNewMov
 func IRInst__lastSourceKeyEquals
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
   arg 2 ptr FM_COMP
 func IRInst__createMovForDest
   gcall @IS Compiler__initStaticLocals 0
@@ -278,7 +288,7 @@ func IRInst__computeSourceReadMask
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
   arg 1 ptr FM_IRI
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
   arg 3 pick 0 1 2 3 4 0x31 0xffffffff
   arg 4 ptr FM_PROG
 func IRInst__sourceReadMaskAvoidsDestKind1
@@ -312,7 +322,7 @@ func IRInst__writeMasksOverlap
 func IRInst__canFoldConstantSource
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
   arg 2 ptr FM_IRI
   arg 3 ptr FM_PROG
 func IRInst__sourceMatchesConstant
@@ -320,13 +330,13 @@ func IRInst__sourceMatchesConstant
   arg 0 ptr FM_IRI
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
   arg 2 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 3 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 3 ptr FM_IRI
 func IRInst__getUniformSourceConstant
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
   arg 2 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 3 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 3 ptr FM_IRI
 func IRInst__operandIsNonNegativeFloatConst
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
@@ -337,25 +347,25 @@ func IRInst__setConstantOperand
   arg 1 ptr FM_PROG
   arg 2 pick 0 1 2 3 4 0x31 0xffffffff
   arg 3 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 4 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 4 ptr FM_IRI
   arg 5 pick 0 1 2 3 4 0x31 0xffffffff
   arg 6 pick 0 1 2 3 4 0x31 0xffffffff
   arg 7 pick 0 1 2 3 4 0x31 0xffffffff
   arg 8 pick 0 1 2 3 4 0x31 0xffffffff
   arg 9 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 10 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 10 ptr FM_IRI
   arg 11 pick 0 1 2 3 4 0x31 0xffffffff
   arg 12 pick 0 1 2 3 4 0x31 0xffffffff
   arg 13 pick 0 1 2 3 4 0x31 0xffffffff
   arg 14 pick 0 1 2 3 4 0x31 0xffffffff
   arg 15 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 16 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 16 ptr FM_IRI
   arg 17 pick 0 1 2 3 4 0x31 0xffffffff
   arg 18 pick 0 1 2 3 4 0x31 0xffffffff
   arg 19 pick 0 1 2 3 4 0x31 0xffffffff
   arg 20 pick 0 1 2 3 4 0x31 0xffffffff
   arg 21 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 22 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 22 ptr FM_IRI
 func IRInst__makeLiteralVec4Int
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
@@ -394,7 +404,7 @@ func IRInst__applyDescriptorSelects
   arg 0 ptr FM_IRI
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
   arg 2 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 3 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 3 ptr FM_IRI
   arg 4 pick 0 1 2 3 4 0x31 0xffffffff
   arg 5 ptr FM_IRI
   arg 6 pick 0 1 2 3 4 0x31 0xffffffff
@@ -465,7 +475,7 @@ func IRInst__resetFields
 func IRInst__applyChannelMask
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func IRInst__switchOpcodeVariant
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
@@ -486,7 +496,7 @@ func IRInst__ctor_1051b0
 func IRInst__setOperandSourceRaw
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
   arg 2 ptr FM_IRI
   arg 3 ptr FM_COMP
 func IRInst__isProjectionOfOpcode2a
@@ -529,9 +539,9 @@ func IRInst__operandKindClass
 func IRInst__copyOperandFrom
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
   arg 2 ptr FM_IRI
-  arg 3 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 3 ptr FM_IRI
 func IRInst__addToUseLists
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
@@ -546,7 +556,7 @@ func IRInst__setOperandSource
 func IRInst__replaceOperandsReferencing
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
   arg 2 ptr FM_COMP
 func IRInst__setOperandSourceIfLegal
   gcall @IS Compiler__initStaticLocals 0
@@ -559,8 +569,8 @@ func IRInst__setOperandSourceIfLegal
 func IRInst__getOrCreateOperandRecord
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
+  arg 2 ptr FM_IRI
   arg 3 ptr FM_COMP
 func IRInst__validate
   gcall @IS Compiler__initStaticLocals 0
@@ -580,7 +590,7 @@ func IRInst__insertSourceBeforeLast
 func IRInst__setLastOperandFromRecord
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
   arg 2 pick 0 1 2 3 4 0x31 0xffffffff
   arg 3 ptr FM_COMP
 func IRInst__isCoalescableMov
@@ -696,16 +706,16 @@ func IRInst__removeDefaultSelectOperands
 func IRInst__canFoldConstantCompare
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func IRInst__foldConstantSourcesIntoClone
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
   arg 1 ptr FM_IRI
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
 func IRInst__foldCompareResultIntoCopy
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func IRInst__foldMovSourceSelect
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
@@ -788,16 +798,16 @@ func IRInst__chainContainsOperandSource
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
 func IRInst__laneWrittenInChain
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 1 ptr FM_IRI
 func IRInst__findLaneDefinition
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-  arg 2 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 2 ptr FM_IRI
 func IRInst__noUseBetween
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_IRI

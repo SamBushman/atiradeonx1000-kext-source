@@ -6,7 +6,7 @@ Program__interpSlotOfIlType	3	{'normal': 3}
 Program__laneKindOfIlType	3	{'normal': 3}
 Program__laneKindOfInterpSlot	3	{'normal': 3}
 Program__freeWorkArrays	3	{'normal': 3}
-Program__storeDominatorOrder	0	{'SELF-MISS(FAULT Invalid memo': 2, 'SELF-MISS(instruction budget': 1}
+Program__storeDominatorOrder	2	{'normal': 2, 'SELF-MISS(instruction budget': 1}
 Program__getDominatorInfo	0	{'SELF-MISS(FAULT Invalid memo': 3}
 Program__getBlocksArray	0	{'SELF-MISS(instruction budget': 3}
 Program__countInstructions	3	{'normal': 3}
@@ -43,20 +43,20 @@ Program__computeDominators	0	{'SELF-MISS(FAULT Invalid memo': 3}
 Program__applySourceTokenToOperand	3	{'normal': 3}
 Program__emitClampPair	0	{'SELF-MISS(FAULT Invalid memo': 3}
 Program__createInstForIlOpcode	0	{'SELF-MISS(FAULT Invalid memo': 3}
-Program__appendInst	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
+Program__appendInst	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
 Program__emitInputMerge	0	{'SELF-MISS(FAULT Invalid memo': 3}
-Program__lowerDestinationToken	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
+Program__lowerDestinationToken	3	{'normal': 3}
 Program__createIfBlock	0	{'SELF-MISS(FAULT Invalid memo': 3}
 Program__createConstantVReg	0	{'SELF-MISS(FAULT Invalid memo': 3}
 Program__loadDefaultConstants	0	{'SELF-MISS(FAULT Invalid memo': 3}
-Program__translateILInstruction	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
+Program__translateILInstruction	3	{'normal': 3}
 Program__translateILStream	0	{'SELF-MISS(FAULT Invalid memo': 3}
 Program__emitLoadVertexAttr	0	{'SELF-MISS(FAULT Invalid memo': 3}
 Program__assignHwRegsToVertexLoads	0	{'SELF-MISS(FAULT Invalid memo': 3}
 Program__callBackendFinish	0	{'SELF-MISS(FAULT Invalid memo': 3}
 Program__classifyExportInsts	0	{'SELF-MISS(FAULT Invalid memo': 3}
-Program__countUsedInterpolatorSlots	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
-Program__renumberExportInsts	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
+Program__countUsedInterpolatorSlots	3	{'normal': 3}
+Program__renumberExportInsts	3	{'normal': 3}
 Program__bindLinkRecordsToSlots	3	{'normal': 3}
 Program__collectExportEntry	0	{'SELF-MISS(FAULT Invalid memo': 3}
 Program__packInterpolatorEntries	0	{'SELF-MISS(FAULT Invalid memo': 3}
@@ -67,12 +67,12 @@ Program__insertPhiNodes	0	{'SELF-MISS(FAULT Invalid memo': 3}
 Program__tryEliminateRedundantCopy	0	{'SELF-MISS(FAULT Invalid memo': 3}
 Program__computeHoistWeights	0	{'SELF-MISS(FAULT Invalid memo': 3}
 Program__foldUselessPhis	0	{'SELF-MISS(FAULT Invalid memo': 3}
-Program__sequentializeParallelCopies	3	{'normal': 3}
+Program__sequentializeParallelCopies	0	{'SELF-MISS(FAULT Invalid memo': 3}
 Program__eliminatePhiCopies	0	{'SELF-MISS(FAULT Invalid memo': 3}
 Program__hoistInstructions	0	{'SELF-MISS(FAULT Invalid memo': 3}
 Program__runSsaPipeline	0	{'SELF-MISS(FAULT Invalid memo': 3}
 Program__decodeRegisterKey	3	{'normal': 3}
-Program__mergeBlockWithSuccessor	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__mergeBlockWithSuccessor	0	{'SELF-MISS(FAULT Invalid memo': 2, 'SELF-MISS(FAULT Unhandled CP': 1}
 Program__emitMovFromField8c	0	{'SELF-MISS(FAULT Invalid memo': 3}
 Program__emitMovFromFieldA4	0	{'SELF-MISS(FAULT Invalid memo': 3}
 Program__removeUnreachableBlocks	3	{'normal': 3}
@@ -87,10 +87,10 @@ Program__getOrCreateLandingBlock	0	{'SELF-MISS(FAULT Invalid memo': 3}
 Program__splitCriticalEdges	0	{'SELF-MISS(FAULT Invalid memo': 3}
 Program__predicatePendingIfs	0	{'SELF-MISS(FAULT Invalid memo': 3}
 Program__unrollLoop	3	{'normal': 3}
-Program__isRegionTrivial	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__isRegionTrivial	0	{'SELF-MISS(FAULT Invalid memo': 2, 'SELF-MISS(instruction budget': 1}
 Program__appendLoadFa	3	{'normal': 3}
 Program__prependLoad79	3	{'normal': 3}
-Program__insertMemLoadFbAfter	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
+Program__insertMemLoadFbAfter	3	{'normal': 3}
 Program__freeBlockBitsets	0	{'SELF-MISS(instruction budget': 3}
 Program__finishUsevectorChain	0	{'SELF-MISS(FAULT Invalid memo': 3}
 Program__moveInterpFetchesOutOfIfs	3	{'normal': 3}
