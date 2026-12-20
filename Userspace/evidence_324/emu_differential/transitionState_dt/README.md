@@ -19,3 +19,21 @@ Stock image run twice with identical inputs: S2 = stock as loaded; C = the stock
 Correction to the earlier text: natively the rebuilt OOB read in trial 14 did NOT fault (native rebuilt dump ctx+0x1c = 0x1d: the OOB tabA word 0x1d was read and stored; stock read 0); the SIGBUS came later in the rebuilt loop (`stb r10,3(r2)` through a state-dependent garbage pointer). The emulator faults at the load itself because it does not map the neighbouring memory: model gap, same direction. The emulator's earlier "13,855 differing arena words" for trial 15 was my mistake (I compared against the first-differing-trial dump, which is trial 14); against the per-trial dump trial 15 differs in 18 words and ctx+0x1c matches native after the run. The remaining +0x101c difference for trial 14 rebuilt is the same effect (emulator never executes the store).
 Caller audit completed (stock 0x19a568): 10 `bl` + 1 tail `b`, all `li r4,{2,3,4}`; no data words equal to the address (absolute or slid), no addis/addi or addi-only PIC materialisation of it from the nearest preceding pic base (2138 bases scanned), no jump-table-style relative word (18 isolated hits are instruction/constant words). bctr/bctrl sites exist (4783) but none of them is reached through a pointer built from this address by any scanned form. Residual: a pointer computed arithmetically at run time cannot be excluded statically.
 Trial 127: emulator shows the flow (stock OOB tabA word 0x70 -> ctx+0x1c; huge count loop, st=14; shifted layout reads 0). Native per-trial dumps for 127 (and 16 19 23 39 84 112 119 132 144) are queued with H (j152).
+
+## Native per-trial dumps (j152, ts_oob2; Dec 20) — trial 127 and the state-word flow
+Per-function dumps (S = stock, R = rebuilt), ctx = arena+0x1000, word = ctx+0x1c (stored `tabA[idx]`), ctx+0x58 (loop counter):
+| trial | stock ctx+0x1c | rebuilt ctx+0x1c | stock ctx+0x58 | rebuilt ctx+0x58 | arena words S!=R |
+|---|---|---|---|---|---|
+| 14 | 0 | 0x1d | 0 | 0 | 1 (ctx+0x1c) |
+| 16 | 0 | 0x15e24 | 0 | 0 | 1 |
+| 23 | 0x15400 | 0 | 0 | 0 | 1 |
+| 39 | 0x1a6e0001 | 0 | 0 | 0 | 1 |
+| 84 | 0 | 0x445 | 0 | 0 | 1 |
+| 112 | 0x1a6e0001 | 0 | 0 | 0 | 1 |
+| 119 | 0x7c000000 | 0 | 0 | 0 | 1 |
+| 127 | 0x70 | 0 | 0xff032700 | 0 | 2 (ctx+0x1c, ctx+0x58) |
+| 132 | 0 | 0x346 | 0 | 0 | 1 |
+| 19 | (stock faulted at its load; arena S == R) | | | | 0 |
+- In 9 of 10 dumped trials the ONLY native arena difference is the state word ctx+0x1c = the out-of-bounds word each image read from the memory after its own table (different words: 0x70, 0x1d, 0x15e24, ...). The out-of-bounds value therefore flows straight into persistent state, which is what the digest sees.
+- Trial 127 (both complete, digests differ): stock read tabA[idx]=0x70 into ctx+0x1c and a negative count from tabB[idx]; the `neg r29; mtctr; addi r2,r2,-1; bdnz` loop then ran ~16.6M iterations (0x00fcd900) and left ctx+0x58 = 0xff032700 (= 0 - 0x00fcd900); the rebuilt read 0 and 0 and left both words 0. Arena words differ exactly at ctx+0x1c and ctx+0x58, nothing else. The line therefore covers 127: same out-of-bounds read, the out-of-bounds value reaches state, no code difference. (The emulator reached the instruction limit on this loop: st=14 vs native st=0.)
+- Trial 19: stock faults at its out-of-bounds load (unmapped), rebuilt reads mapped memory (0): arena identical.
