@@ -1,0 +1,7 @@
+# gleng: old head3xx6 md5 3e00644a9c24ee17bd2b94c38f72f0c8 -> head3xx7 md5 6a22a35c55f91e4cd1e4fb8a4831b442 ; counts {'source-edit': 5} ; new trap insns (tw*) in changed code: 0
+#function	stream_class	category	part	new_trap_insns	note
+_gleByteFilter3	STREAM	source-edit	part_054.c	0	source changed in this function
+_gleMap1ColordLoad	STREAM	source-edit	part_046.c	0	source changed in this function
+_gleMap1VertexAttrib4dLoad	STREAM	source-edit	part_046.c	0	source changed in this function
+_gleShortFilter3	STREAM	source-edit	part_054.c	0	source changed in this function
+_gleUbyteFilter3	STREAM	source-edit	part_054.c	0	source changed in this function

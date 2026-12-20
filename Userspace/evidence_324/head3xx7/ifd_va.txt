@@ -1,0 +1,5 @@
+functions: old 86, new 86, only in old 1, only in new 1, instruction sequence differs in 1
+  ava_clear_list_marker
+      lwz r1,__mh_bundle_header(r1)   ->   lwz r2,0x48(r30)
+  only in old: swap_head/head3xx6/va_ATIRadeonX1000VADriver
+  only in new: us_858efb14/va/ATIRadeonX1000VADriver

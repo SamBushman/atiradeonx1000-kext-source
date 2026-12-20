@@ -1,0 +1,13 @@
+functions: old 1931, new 1931, only in old 1, only in new 1, instruction sequence differs in 5
+  _PopScope
+      lwz r9,0x4f34(r2)   ->   lwz r2,0x4f44(r2)
+  __ZN13TParseContext12unaryOpErrorEiPcSbIcSt11char_traitsIcE14pool_allocatorIcEE
+      addis r2,r31,0xc   ->   addis r2,r31,0xd
+  __ZN13TIntermediate20promoteConstantUnionE10TBasicTypeP20TIntermConstantUnion
+      lfd f13,0x9c(r2)   ->   lfd f13,0xac(r2)
+  _PPCRuntimeCompilerWriteEpilogAV
+      lwz r0,__mh_dylib_header(r30)   ->   lwz r2,__mh_dylib_header(r30)
+  _PPEmulatorVariableSwizzleFromMask
+      li r0,0x1   ->   li r0,0x3
+  only in old: swap_head/head3xx6/libGLProgrammability.dylib
+  only in new: us_f7e3be71/glprog/libGLProgrammability.dylib

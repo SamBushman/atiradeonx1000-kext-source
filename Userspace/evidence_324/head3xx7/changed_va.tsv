@@ -1,0 +1,3 @@
+# va: old head3xx6 md5 76ef8913c42097a402cbe7a4896743c3 -> head3xx7 md5 9765732e375f10ca29ea04a1dac46381 ; counts {'source-edit': 1} ; new trap insns (tw*) in changed code: 0
+#function	stream_class	category	part	new_trap_insns	note
+ava_clear_list_marker	SIZE	source-edit	part_001.c	0	source changed in this function

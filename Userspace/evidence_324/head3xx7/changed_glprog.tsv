@@ -1,0 +1,25 @@
+# glprog: old head3xx6 md5 cc02624b4ffecd211007a251baea073b -> head3xx7 md5 076704cfcf75f51640eee95f7fe2d8c8 ; counts {'displacement-only': 19, 'source-edit': 3, 'data-symbol-rename': 1} ; new trap insns (tw*) in changed code: 0
+#function	stream_class	category	part	new_trap_insns	note
+_InterpreterPackPixel	STREAM	displacement-only	part_013.c	0	immediates only; deltas 0x10
+_PPCRuntimeCompilerWriteEpilogAV	STREAM	source-edit	part_015.c	0	source changed in this function
+_PPEmulatorVariableSwizzleFromMask	SIZE	source-edit	part_016.c	0	source changed in this function
+_PopScope	STREAM	source-edit	part_003.c	0	source changed in this function
+__Z14ParseAggregatebP16TIntermAggregateP16TIntermTraverser	STREAM	displacement-only	-	0	immediates only; deltas 0x10
+__Z5yylexP7YYSTYPEPv	STREAM	displacement-only	-	0	immediates only; deltas 0x10
+__ZN11TIntermLoop11compileNodeEP17TPPStreamCompiler	STREAM	displacement-only	-	0	immediates only; deltas 0x10
+__ZN12BindingTable38FindClientUniformBindingLocationByNameEPKc	STREAM	displacement-only	-	0	immediates only; deltas 0x10
+__ZN12ParseOperand9GetStringEv	STREAM	displacement-only	-	0	immediates only; deltas 
+__ZN13TIntermBinary11compileNodeEP17TPPStreamCompiler	STREAM	displacement-only	-	0	immediates only; deltas -0xa
+__ZN13TIntermediate13addConversionE9TOperatorRK5TTypeP12TIntermTyped	STREAM	displacement-only	-	0	immediates only; deltas 0x10
+__ZN13TParseContext15arrayErrorCheckEiRSbIcSt11char_traitsIcE14pool_allocatorIcEE11TPublicTypeP12TIntermTyped	STREAM	displacement-only	-	0	immediates only; deltas 0x10
+__ZN13TParseContext17samplerErrorCheckEiRK11TPublicTypePKc	STREAM	displacement-only	-	0	immediates only; deltas 
+__ZN13TParseContext18executeInitializerEiRSbIcSt11char_traitsIcE14pool_allocatorIcEER11TPublicTypeP12TIntermTypedRP11TIntermNode	STREAM	displacement-only	-	0	immediates only; deltas 0x10
+__ZN14TGenericLinker14MergeCompilersEi	STREAM	displacement-only	-	0	immediates only; deltas 0x10
+__ZN14TGenericLinker18OptimizeFunctionIOEv	STREAM	displacement-only	-	0	immediates only; deltas 0x10
+__ZN14TGenericLinker30CollectClientAttributeBindingsEv	STREAM	data-symbol-rename	-	0	same instruction shape, data operand resolved to a different symbol name (content check: data_ptr_compare)
+__ZN14TGenericLinker31AllocateTextureUnitsForVaryingsEv	STREAM	displacement-only	-	0	immediates only; deltas 0x14
+__ZN16TIntermAggregate11compileNodeEP17TPPStreamCompiler	STREAM	displacement-only	-	0	immediates only; deltas 0x10
+__ZN17TPPStreamCompiler13equalOperandsEP5TTypePP12ParseOperandS4_b	STREAM	displacement-only	-	0	immediates only; deltas 0x10
+__ZN17TPPStreamCompiler14assignOperandsEPP12ParseOperandS2_b	STREAM	displacement-only	-	0	immediates only; deltas 0x10
+_eval	STREAM	displacement-only	part_002.c	0	immediates only; deltas 0x10
+dyld_stub_binding_helper	STREAM	displacement-only	part_000.c	0	linker stub: layout

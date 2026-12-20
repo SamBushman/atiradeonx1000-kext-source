@@ -1,0 +1,12 @@
+MD5 (gld_ATIRadeonX1000GLDriver) = 20782dd9f79c8d4312cc3d0e5a267a35
+MD5 (ga_ATIRadeonX1000GA) = 82bb02313825fcbdada4cb72bccb5d6c
+MD5 (va_ATIRadeonX1000VADriver) = 9765732e375f10ca29ea04a1dac46381
+MD5 (libGLProgrammability.dylib) = 076704cfcf75f51640eee95f7fe2d8c8
+MD5 (libGL.dylib) = 6b3df3d64ef030118eefdd23db4f2a9d
+MD5 (gleng_GLEngine) = 6a22a35c55f91e4cd1e4fb8a4831b442
+ga_ATIRadeonX1000GA 82bb02313825fcbdada4cb72bccb5d6c
+gld_ATIRadeonX1000GLDriver 20782dd9f79c8d4312cc3d0e5a267a35
+gleng_GLEngine 6a22a35c55f91e4cd1e4fb8a4831b442
+libGL.dylib 6b3df3d64ef030118eefdd23db4f2a9d
+libGLProgrammability.dylib 076704cfcf75f51640eee95f7fe2d8c8
+va_ATIRadeonX1000VADriver 9765732e375f10ca29ea04a1dac46381

@@ -1,0 +1,41 @@
+# gld: old head3xx6 md5 1d30c6ac1285b5eb519e320d51bb53b2 -> head3xx7 md5 20782dd9f79c8d4312cc3d0e5a267a35 ; counts {'displacement-only': 18, 'source-edit': 16, 'padding-nop': 3, 'compiler-effect': 2} ; new trap insns (tw*) in changed code: 0
+#function	stream_class	category	part	new_trap_insns	note
+Block__moveProducersBefore	STREAM	displacement-only	part_048.c	0	immediates only; deltas -0x10
+Compiler__initStaticLocals	STREAM	displacement-only	part_036.c	0	immediates only; deltas -0x10,-0x1,0xfff0
+DList__pushBack	SIZE	source-edit	part_050.c	0	source changed in this function
+DList__pushFront	SIZE	source-edit	part_050.c	0	source changed in this function
+FudoPs__vslot69_shouldFlattenIf	SIZE	padding-nop	part_040.c	0	only trailing/alignment nop count differs
+IRInst__foldResultScaleIntoUsers	STREAM	displacement-only	part_048.c	0	immediates only; deltas -0x10
+IRInst__query68AndWord4fNotMasked	STREAM	compiler-effect	part_031.c	0	no source edit in this function; same translation unit part_031.c contains a source edit; code generation (register allocation / scheduling) differs; semantics not proven equal -> needs rerun evidence
+KhanVs__vslot22_appendRegisterBindingWithLaneArrays	SIZE	source-edit	part_039.c	0	source changed in this function
+KhanVs__vslot88_assignOutputBindings	STREAM	displacement-only	part_032.c	0	immediates only; deltas -0x10
+Program__packPsInputs	STREAM	displacement-only	part_032.c	0	immediates only; deltas -0x10
+R300SchedModel__vslot28	STREAM	displacement-only	part_049.c	0	immediates only; deltas -0x10
+R300VMachineAssembler__copyControlFlowToOutput	STREAM	source-edit	part_052.c	0	source changed in this function
+R300VMachineAssembler__transitionState	STREAM	source-edit	part_052.c	0	source changed in this function
+R300VMachineAssembler__vslot14_assembleInstruction	SIZE	padding-nop	part_052.c	0	only trailing/alignment nop count differs
+R520MachineAssembler__vslot79_setTexCompareFlags	STREAM	source-edit	part_053.c	0	source changed in this function
+R520SchedModel__vslot2_reset	SIZE	source-edit	part_049.c	0	source changed in this function
+Scheduler__buildDependencyGraph	STREAM	displacement-only	part_044.c	0	immediates only; deltas -0x10
+VRegInfo__new_127994	STREAM	displacement-only	part_038.c	0	immediates only; deltas -0x10
+WriteMask__fromUsedLanes	SIZE	source-edit	part_025.c	0	source changed in this function
+_gldUpdateDispatch	STREAM	displacement-only	part_003.c	0	immediates only; deltas -0x70
+arbfpInitResourceLimits	STREAM	source-edit	part_012.c	0	source changed in this function
+atifsInit	STREAM	displacement-only	part_014.c	0	immediates only; deltas -0x60
+dyld_stub_binding_helper	STREAM	displacement-only	part_000.c	0	linker stub: layout
+extvsGetSymbolStorageInfo	STREAM	source-edit	part_007.c	0	source changed in this function
+extvsInitLimits	SIZE	source-edit	part_009.c	0	source changed in this function
+extvsPrepareHardwareProgram	SIZE	padding-nop	part_009.c	0	only trailing/alignment nop count differs
+ffvpCreateBuilder	STREAM	displacement-only	part_013.c	0	immediates only; deltas -0x60
+ffvpInitContextState	STREAM	displacement-only	part_014.c	0	immediates only; deltas -0x60
+gldRemoveProgramFromList	STREAM	source-edit	part_006.c	0	source changed in this function
+gldResetProgramEntryDefaults	STREAM	source-edit	part_006.c	0	source changed in this function
+gldUpdateTextureTargetDirtyMask	STREAM	source-edit	part_005.c	0	source changed in this function
+gldValidateState	STREAM	displacement-only	part_013.c	0	immediates only; deltas -0x60
+gld_buildHardwareStateBuffer	STREAM	displacement-only	part_004.c	0	immediates only; deltas -0x70
+gld_initContextDispatch	STREAM	displacement-only	part_015.c	0	immediates only; deltas -0x60
+gld_readbackTextureLevel	SIZE	compiler-effect	part_005.c	0	no source edit in this function; same translation unit part_005.c contains a source edit; code generation (register allocation / scheduling) differs; semantics not proven equal -> needs rerun evidence
+gld_resetNotificationSettings	SIZE	source-edit	part_003.c	0	source changed in this function
+gld_transformClipPlanes	SIZE	source-edit	part_016.c	0	source changed in this function
+scCreateForContext	STREAM	displacement-only	part_017.c	0	immediates only; deltas -0x50
+vpStateApplyParameters	STREAM	displacement-only	part_010.c	0	immediates only; deltas -0x60
