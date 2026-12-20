@@ -12,6 +12,8 @@ for f in sorted(glob.glob(W+'/GLEngine/ppc/part_*.c')):
     t=open(f,errors='replace').read()
     for m in re.finditer(r'^[a-z_ ]*?\**(\w+)\(([^)]*)\)\s*\n',t,re.M):
         n=m.group(1); a=m.group(2).strip(); src.setdefault(n,len([x for x in a.split(',') if x.strip()]))
+OVR={'_glFogCoordfv_CompExec':'pp','_glMap2f_CompExec':'pi'+'i'*8+'pffff','_glMap2d_CompExec':'pi'+'i'*12+'pdddd','_glMapVertexAttrib2dARB_CompExec':'pii'+'i'*12+'pdddd','_glRectd_CompExec':'pdddd','_glRectf_CompExec':'pffff'}   # corpus decls (Dec 20): glContext p, 'undefined4' shadow words/enums i, points/data p, float f, double d (census sigs write every FP param as d)
+S.update(OVR)
 rows=[]
 for l in open(os.path.expanduser('~/g5logs/proof_ledger/wt/Userspace/PROOF_LEDGER.tsv')):
     c=l.rstrip('\n').split('\t')
@@ -28,7 +30,8 @@ for c in rows:
         for i,ch in enumerate(sig[1:],1):
             if ch in 'df': continue
             last_int=(i==len(sig)-1) or all(x in 'df' for x in sig[i+1:])
-            if n.endswith('v_CompExec') and last_int: out.append('  arg %d ptr CX_DATA'%i)
+            if ch=='p': out.append('  arg %d ptr CX_DATA'%i)
+            elif n.endswith('v_CompExec') and last_int and ch!='p' and n not in OVR: out.append('  arg %d ptr CX_DATA'%i)
             else: out.append('  arg %d pick 0 1 2 3 0x1700'%i)
     led.append('\t'.join([n,c[2],sig,c[5]]))
 open('fam_gleng_compexec.spec','w').write('\n'.join(out)+'\n'); open('fam_gleng_compexec.rows.tsv','w').write('#name\tstock_addr\tsig\tstate\n'+'\n'.join(led)+'\n')

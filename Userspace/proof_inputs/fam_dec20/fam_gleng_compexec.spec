@@ -1,4 +1,4 @@
-# FAMILY spec: GLEngine *_CompExec (116 open rows), fork F Dec 20. gen_compexec.py. ctx = display-list ctx (as fr_glColor3d_CompExec.spec v2); alt A hook byte 1, alt B hook byte 0. RUN WITHOUT FNFUZZ_LISTCTX (it overwrites arg 0). FNFUZZ_FLOATARGS=1 for the fp args.
+# FAMILY spec: GLEngine *_CompExec (90 open rows), fork F Dec 20. gen_compexec.py. ctx = display-list ctx (as fr_glColor3d_CompExec.spec v2); alt A hook byte 1, alt B hook byte 0. RUN WITHOUT FNFUZZ_LISTCTX (it overwrites arg 0). FNFUZZ_FLOATARGS=1 for the fp args.
 type CX_DATA 0x80
   randfill 0 0x80 0x40000000
 type VXLIST 0x1000
@@ -45,16 +45,6 @@ type CX_CTXB 0x5600
   set 0x5400 0x1c
   set 0x4a6c 0
 
-func _glMaterialfv_CompExec
-  arg 0 ptr CX_CTXA
-  arg 1 pick 0 1 2 3 0x1700
-  arg 2 pick 0 1 2 3 0x1700
-  arg 3 ptr CX_DATA
-func _glMaterialfv_CompExec
-  arg 0 ptr CX_CTXB
-  arg 1 pick 0 1 2 3 0x1700
-  arg 2 pick 0 1 2 3 0x1700
-  arg 3 ptr CX_DATA
 func _glColor4f_CompExec
   arg 0 ptr CX_CTXA
   arg 1 pick 0 1 2 3 0x1700
@@ -67,19 +57,9 @@ func _glColor4f_CompExec
   arg 2 pick 0 1 2 3 0x1700
   arg 3 pick 0 1 2 3 0x1700
   arg 4 pick 0 1 2 3 0x1700
-func _glBegin_CompExec
-  arg 0 ptr CX_CTXA
-  arg 1 pick 0 1 2 3 0x1700
-func _glBegin_CompExec
-  arg 0 ptr CX_CTXB
-  arg 1 pick 0 1 2 3 0x1700
 func _glVertex3d_CompExec
   arg 0 ptr CX_CTXA
 func _glVertex3d_CompExec
-  arg 0 ptr CX_CTXB
-func _glEnd_CompExec
-  arg 0 ptr CX_CTXA
-func _glEnd_CompExec
   arg 0 ptr CX_CTXB
 func _glVertex3f_CompExec
   arg 0 ptr CX_CTXA
@@ -163,18 +143,6 @@ func _glColor3f_CompExec
   arg 0 ptr CX_CTXA
 func _glColor3f_CompExec
   arg 0 ptr CX_CTXB
-func _glColor3fv_CompExec
-  arg 0 ptr CX_CTXA
-  arg 1 ptr CX_DATA
-func _glColor3fv_CompExec
-  arg 0 ptr CX_CTXB
-  arg 1 ptr CX_DATA
-func _glColor3ubv_CompExec
-  arg 0 ptr CX_CTXA
-  arg 1 ptr CX_DATA
-func _glColor3ubv_CompExec
-  arg 0 ptr CX_CTXB
-  arg 1 ptr CX_DATA
 func _glColor4d_CompExec
   arg 0 ptr CX_CTXA
   arg 1 pick 0 1 2 3 0x1700
@@ -193,76 +161,20 @@ func _glColor4fv_CompExec
 func _glColor4fv_CompExec
   arg 0 ptr CX_CTXB
   arg 1 ptr CX_DATA
-func _glColor4ub_CompExec
-  arg 0 ptr CX_CTXA
-  arg 1 pick 0 1 2 3 0x1700
-  arg 2 pick 0 1 2 3 0x1700
-  arg 3 pick 0 1 2 3 0x1700
-  arg 4 pick 0 1 2 3 0x1700
-func _glColor4ub_CompExec
-  arg 0 ptr CX_CTXB
-  arg 1 pick 0 1 2 3 0x1700
-  arg 2 pick 0 1 2 3 0x1700
-  arg 3 pick 0 1 2 3 0x1700
-  arg 4 pick 0 1 2 3 0x1700
-func _glColor4ubv_CompExec
-  arg 0 ptr CX_CTXA
-  arg 1 ptr CX_DATA
-func _glColor4ubv_CompExec
-  arg 0 ptr CX_CTXB
-  arg 1 ptr CX_DATA
-func _glIndexfv_CompExec
-  arg 0 ptr CX_CTXA
-  arg 1 ptr CX_DATA
-func _glIndexfv_CompExec
-  arg 0 ptr CX_CTXB
-  arg 1 ptr CX_DATA
 func _glCallList_CompExec
   arg 0 ptr CX_CTXA
   arg 1 pick 0 1 2 3 0x1700
 func _glCallList_CompExec
   arg 0 ptr CX_CTXB
   arg 1 pick 0 1 2 3 0x1700
-func _glEvalCoord1d_CompExec
-  arg 0 ptr CX_CTXA
-func _glEvalCoord1d_CompExec
-  arg 0 ptr CX_CTXB
-func _glEvalCoord1dv_CompExec
-  arg 0 ptr CX_CTXA
-  arg 1 ptr CX_DATA
-func _glEvalCoord1dv_CompExec
-  arg 0 ptr CX_CTXB
-  arg 1 ptr CX_DATA
 func _glEvalCoord1f_CompExec
   arg 0 ptr CX_CTXA
 func _glEvalCoord1f_CompExec
   arg 0 ptr CX_CTXB
-func _glEvalCoord1fv_CompExec
-  arg 0 ptr CX_CTXA
-  arg 1 ptr CX_DATA
-func _glEvalCoord1fv_CompExec
-  arg 0 ptr CX_CTXB
-  arg 1 ptr CX_DATA
-func _glEvalCoord2d_CompExec
-  arg 0 ptr CX_CTXA
-func _glEvalCoord2d_CompExec
-  arg 0 ptr CX_CTXB
-func _glEvalCoord2dv_CompExec
-  arg 0 ptr CX_CTXA
-  arg 1 ptr CX_DATA
-func _glEvalCoord2dv_CompExec
-  arg 0 ptr CX_CTXB
-  arg 1 ptr CX_DATA
 func _glEvalCoord2f_CompExec
   arg 0 ptr CX_CTXA
 func _glEvalCoord2f_CompExec
   arg 0 ptr CX_CTXB
-func _glEvalCoord2fv_CompExec
-  arg 0 ptr CX_CTXA
-  arg 1 ptr CX_DATA
-func _glEvalCoord2fv_CompExec
-  arg 0 ptr CX_CTXB
-  arg 1 ptr CX_DATA
 func _glEvalPoint1_CompExec
   arg 0 ptr CX_CTXA
   arg 1 pick 0 1 2 3 0x1700
@@ -277,12 +189,6 @@ func _glEvalPoint2_CompExec
   arg 0 ptr CX_CTXB
   arg 1 pick 0 1 2 3 0x1700
   arg 2 pick 0 1 2 3 0x1700
-func _glSetFenceAPPLE_CompExec
-  arg 0 ptr CX_CTXA
-  arg 1 pick 0 1 2 3 0x1700
-func _glSetFenceAPPLE_CompExec
-  arg 0 ptr CX_CTXB
-  arg 1 pick 0 1 2 3 0x1700
 func _glFrustum_CompExec
   arg 0 ptr CX_CTXA
   arg 1 pick 0 1 2 3 0x1700
@@ -331,16 +237,6 @@ func _glConvolutionParameterfv_CompExec
   arg 1 pick 0 1 2 3 0x1700
   arg 2 pick 0 1 2 3 0x1700
   arg 3 ptr CX_DATA
-func _glConvolutionParameteri_CompExec
-  arg 0 ptr CX_CTXA
-  arg 1 pick 0 1 2 3 0x1700
-  arg 2 pick 0 1 2 3 0x1700
-  arg 3 pick 0 1 2 3 0x1700
-func _glConvolutionParameteri_CompExec
-  arg 0 ptr CX_CTXB
-  arg 1 pick 0 1 2 3 0x1700
-  arg 2 pick 0 1 2 3 0x1700
-  arg 3 pick 0 1 2 3 0x1700
 func _glMap2d_CompExec
   arg 0 ptr CX_CTXA
   arg 1 pick 0 1 2 3 0x1700
@@ -356,11 +252,7 @@ func _glMap2d_CompExec
   arg 11 pick 0 1 2 3 0x1700
   arg 12 pick 0 1 2 3 0x1700
   arg 13 pick 0 1 2 3 0x1700
-  arg 14 pick 0 1 2 3 0x1700
-  arg 15 pick 0 1 2 3 0x1700
-  arg 16 pick 0 1 2 3 0x1700
-  arg 17 pick 0 1 2 3 0x1700
-  arg 18 pick 0 1 2 3 0x1700
+  arg 14 ptr CX_DATA
 func _glMap2d_CompExec
   arg 0 ptr CX_CTXB
   arg 1 pick 0 1 2 3 0x1700
@@ -376,11 +268,7 @@ func _glMap2d_CompExec
   arg 11 pick 0 1 2 3 0x1700
   arg 12 pick 0 1 2 3 0x1700
   arg 13 pick 0 1 2 3 0x1700
-  arg 14 pick 0 1 2 3 0x1700
-  arg 15 pick 0 1 2 3 0x1700
-  arg 16 pick 0 1 2 3 0x1700
-  arg 17 pick 0 1 2 3 0x1700
-  arg 18 pick 0 1 2 3 0x1700
+  arg 14 ptr CX_DATA
 func _glMap2f_CompExec
   arg 0 ptr CX_CTXA
   arg 1 pick 0 1 2 3 0x1700
@@ -392,11 +280,7 @@ func _glMap2f_CompExec
   arg 7 pick 0 1 2 3 0x1700
   arg 8 pick 0 1 2 3 0x1700
   arg 9 pick 0 1 2 3 0x1700
-  arg 10 pick 0 1 2 3 0x1700
-  arg 11 pick 0 1 2 3 0x1700
-  arg 12 pick 0 1 2 3 0x1700
-  arg 13 pick 0 1 2 3 0x1700
-  arg 14 pick 0 1 2 3 0x1700
+  arg 10 ptr CX_DATA
 func _glMap2f_CompExec
   arg 0 ptr CX_CTXB
   arg 1 pick 0 1 2 3 0x1700
@@ -408,11 +292,7 @@ func _glMap2f_CompExec
   arg 7 pick 0 1 2 3 0x1700
   arg 8 pick 0 1 2 3 0x1700
   arg 9 pick 0 1 2 3 0x1700
-  arg 10 pick 0 1 2 3 0x1700
-  arg 11 pick 0 1 2 3 0x1700
-  arg 12 pick 0 1 2 3 0x1700
-  arg 13 pick 0 1 2 3 0x1700
-  arg 14 pick 0 1 2 3 0x1700
+  arg 10 ptr CX_DATA
 func _glMapVertexAttrib2fARB_CompExec
   arg 0 ptr CX_CTXA
   arg 1 pick 0 1 2 3 0x1700
@@ -463,11 +343,7 @@ func _glMapVertexAttrib2dARB_CompExec
   arg 12 pick 0 1 2 3 0x1700
   arg 13 pick 0 1 2 3 0x1700
   arg 14 pick 0 1 2 3 0x1700
-  arg 15 pick 0 1 2 3 0x1700
-  arg 16 pick 0 1 2 3 0x1700
-  arg 17 pick 0 1 2 3 0x1700
-  arg 18 pick 0 1 2 3 0x1700
-  arg 19 pick 0 1 2 3 0x1700
+  arg 15 ptr CX_DATA
 func _glMapVertexAttrib2dARB_CompExec
   arg 0 ptr CX_CTXB
   arg 1 pick 0 1 2 3 0x1700
@@ -484,17 +360,7 @@ func _glMapVertexAttrib2dARB_CompExec
   arg 12 pick 0 1 2 3 0x1700
   arg 13 pick 0 1 2 3 0x1700
   arg 14 pick 0 1 2 3 0x1700
-  arg 15 pick 0 1 2 3 0x1700
-  arg 16 pick 0 1 2 3 0x1700
-  arg 17 pick 0 1 2 3 0x1700
-  arg 18 pick 0 1 2 3 0x1700
-  arg 19 pick 0 1 2 3 0x1700
-func _glMapGrid1f_CompExec
-  arg 0 ptr CX_CTXA
-  arg 1 pick 0 1 2 3 0x1700
-func _glMapGrid1f_CompExec
-  arg 0 ptr CX_CTXB
-  arg 1 pick 0 1 2 3 0x1700
+  arg 15 ptr CX_DATA
 func _glMapGrid2f_CompExec
   arg 0 ptr CX_CTXA
   arg 1 pick 0 1 2 3 0x1700
@@ -685,28 +551,12 @@ func _glRasterPos4f_CompExec
   arg 4 pick 0 1 2 3 0x1700
 func _glRectd_CompExec
   arg 0 ptr CX_CTXA
-  arg 1 pick 0 1 2 3 0x1700
-  arg 2 pick 0 1 2 3 0x1700
-  arg 3 pick 0 1 2 3 0x1700
-  arg 4 pick 0 1 2 3 0x1700
 func _glRectd_CompExec
   arg 0 ptr CX_CTXB
-  arg 1 pick 0 1 2 3 0x1700
-  arg 2 pick 0 1 2 3 0x1700
-  arg 3 pick 0 1 2 3 0x1700
-  arg 4 pick 0 1 2 3 0x1700
 func _glRectf_CompExec
   arg 0 ptr CX_CTXA
-  arg 1 pick 0 1 2 3 0x1700
-  arg 2 pick 0 1 2 3 0x1700
-  arg 3 pick 0 1 2 3 0x1700
-  arg 4 pick 0 1 2 3 0x1700
 func _glRectf_CompExec
   arg 0 ptr CX_CTXB
-  arg 1 pick 0 1 2 3 0x1700
-  arg 2 pick 0 1 2 3 0x1700
-  arg 3 pick 0 1 2 3 0x1700
-  arg 4 pick 0 1 2 3 0x1700
 func _glRectdv_CompExec
   arg 0 ptr CX_CTXA
   arg 1 pick 0 1 2 3 0x1700
@@ -779,18 +629,6 @@ func _glUniformMatrix3fvARB_CompExec
   arg 2 pick 0 1 2 3 0x1700
   arg 3 pick 0 1 2 3 0x1700
   arg 4 pick 0 1 2 3 0x1700
-func _glUniformMatrix4fvARB_CompExec
-  arg 0 ptr CX_CTXA
-  arg 1 pick 0 1 2 3 0x1700
-  arg 2 pick 0 1 2 3 0x1700
-  arg 3 pick 0 1 2 3 0x1700
-  arg 4 pick 0 1 2 3 0x1700
-func _glUniformMatrix4fvARB_CompExec
-  arg 0 ptr CX_CTXB
-  arg 1 pick 0 1 2 3 0x1700
-  arg 2 pick 0 1 2 3 0x1700
-  arg 3 pick 0 1 2 3 0x1700
-  arg 4 pick 0 1 2 3 0x1700
 func _glCompressedTexImage3D_CompExec
   arg 0 ptr CX_CTXA
   arg 1 pick 0 1 2 3 0x1700
@@ -813,26 +651,6 @@ func _glCompressedTexImage3D_CompExec
   arg 7 pick 0 1 2 3 0x1700
   arg 8 pick 0 1 2 3 0x1700
   arg 9 pick 0 1 2 3 0x1700
-func _glCompressedTexImage2D_CompExec
-  arg 0 ptr CX_CTXA
-  arg 1 pick 0 1 2 3 0x1700
-  arg 2 pick 0 1 2 3 0x1700
-  arg 3 pick 0 1 2 3 0x1700
-  arg 4 pick 0 1 2 3 0x1700
-  arg 5 pick 0 1 2 3 0x1700
-  arg 6 pick 0 1 2 3 0x1700
-  arg 7 pick 0 1 2 3 0x1700
-  arg 8 pick 0 1 2 3 0x1700
-func _glCompressedTexImage2D_CompExec
-  arg 0 ptr CX_CTXB
-  arg 1 pick 0 1 2 3 0x1700
-  arg 2 pick 0 1 2 3 0x1700
-  arg 3 pick 0 1 2 3 0x1700
-  arg 4 pick 0 1 2 3 0x1700
-  arg 5 pick 0 1 2 3 0x1700
-  arg 6 pick 0 1 2 3 0x1700
-  arg 7 pick 0 1 2 3 0x1700
-  arg 8 pick 0 1 2 3 0x1700
 func _glCompressedTexImage1D_CompExec
   arg 0 ptr CX_CTXA
   arg 1 pick 0 1 2 3 0x1700
@@ -851,54 +669,6 @@ func _glCompressedTexImage1D_CompExec
   arg 5 pick 0 1 2 3 0x1700
   arg 6 pick 0 1 2 3 0x1700
   arg 7 pick 0 1 2 3 0x1700
-func _glCompressedTexSubImage3D_CompExec
-  arg 0 ptr CX_CTXA
-  arg 1 pick 0 1 2 3 0x1700
-  arg 2 pick 0 1 2 3 0x1700
-  arg 3 pick 0 1 2 3 0x1700
-  arg 4 pick 0 1 2 3 0x1700
-  arg 5 pick 0 1 2 3 0x1700
-  arg 6 pick 0 1 2 3 0x1700
-  arg 7 pick 0 1 2 3 0x1700
-  arg 8 pick 0 1 2 3 0x1700
-  arg 9 pick 0 1 2 3 0x1700
-  arg 10 pick 0 1 2 3 0x1700
-  arg 11 pick 0 1 2 3 0x1700
-func _glCompressedTexSubImage3D_CompExec
-  arg 0 ptr CX_CTXB
-  arg 1 pick 0 1 2 3 0x1700
-  arg 2 pick 0 1 2 3 0x1700
-  arg 3 pick 0 1 2 3 0x1700
-  arg 4 pick 0 1 2 3 0x1700
-  arg 5 pick 0 1 2 3 0x1700
-  arg 6 pick 0 1 2 3 0x1700
-  arg 7 pick 0 1 2 3 0x1700
-  arg 8 pick 0 1 2 3 0x1700
-  arg 9 pick 0 1 2 3 0x1700
-  arg 10 pick 0 1 2 3 0x1700
-  arg 11 pick 0 1 2 3 0x1700
-func _glCompressedTexSubImage2D_CompExec
-  arg 0 ptr CX_CTXA
-  arg 1 pick 0 1 2 3 0x1700
-  arg 2 pick 0 1 2 3 0x1700
-  arg 3 pick 0 1 2 3 0x1700
-  arg 4 pick 0 1 2 3 0x1700
-  arg 5 pick 0 1 2 3 0x1700
-  arg 6 pick 0 1 2 3 0x1700
-  arg 7 pick 0 1 2 3 0x1700
-  arg 8 pick 0 1 2 3 0x1700
-  arg 9 pick 0 1 2 3 0x1700
-func _glCompressedTexSubImage2D_CompExec
-  arg 0 ptr CX_CTXB
-  arg 1 pick 0 1 2 3 0x1700
-  arg 2 pick 0 1 2 3 0x1700
-  arg 3 pick 0 1 2 3 0x1700
-  arg 4 pick 0 1 2 3 0x1700
-  arg 5 pick 0 1 2 3 0x1700
-  arg 6 pick 0 1 2 3 0x1700
-  arg 7 pick 0 1 2 3 0x1700
-  arg 8 pick 0 1 2 3 0x1700
-  arg 9 pick 0 1 2 3 0x1700
 func _glTexCoord4d_CompExec
   arg 0 ptr CX_CTXA
   arg 1 pick 0 1 2 3 0x1700
@@ -911,12 +681,6 @@ func _glTexCoord4d_CompExec
   arg 2 pick 0 1 2 3 0x1700
   arg 3 pick 0 1 2 3 0x1700
   arg 4 pick 0 1 2 3 0x1700
-func _glTexCoord1fv_CompExec
-  arg 0 ptr CX_CTXA
-  arg 1 ptr CX_DATA
-func _glTexCoord1fv_CompExec
-  arg 0 ptr CX_CTXB
-  arg 1 ptr CX_DATA
 func _glTexCoord4f_CompExec
   arg 0 ptr CX_CTXA
   arg 1 pick 0 1 2 3 0x1700
@@ -1201,20 +965,6 @@ func _glDrawArrays_CompExec
   arg 1 pick 0 1 2 3 0x1700
   arg 2 pick 0 1 2 3 0x1700
   arg 3 pick 0 1 2 3 0x1700
-func _glDrawRangeElementArrayAPPLE_CompExec
-  arg 0 ptr CX_CTXA
-  arg 1 pick 0 1 2 3 0x1700
-  arg 2 pick 0 1 2 3 0x1700
-  arg 3 pick 0 1 2 3 0x1700
-  arg 4 pick 0 1 2 3 0x1700
-  arg 5 pick 0 1 2 3 0x1700
-func _glDrawRangeElementArrayAPPLE_CompExec
-  arg 0 ptr CX_CTXB
-  arg 1 pick 0 1 2 3 0x1700
-  arg 2 pick 0 1 2 3 0x1700
-  arg 3 pick 0 1 2 3 0x1700
-  arg 4 pick 0 1 2 3 0x1700
-  arg 5 pick 0 1 2 3 0x1700
 func _glDrawElementArrayAPPLE_CompExec
   arg 0 ptr CX_CTXA
   arg 1 pick 0 1 2 3 0x1700
@@ -1309,21 +1059,3 @@ func _glViewport_CompExec
   arg 2 pick 0 1 2 3 0x1700
   arg 3 pick 0 1 2 3 0x1700
   arg 4 pick 0 1 2 3 0x1700
-func _glWindowPos2dv_CompExec
-  arg 0 ptr CX_CTXA
-  arg 1 ptr CX_DATA
-func _glWindowPos2dv_CompExec
-  arg 0 ptr CX_CTXB
-  arg 1 ptr CX_DATA
-func _glWindowPos2iv_CompExec
-  arg 0 ptr CX_CTXA
-  arg 1 ptr CX_DATA
-func _glWindowPos2iv_CompExec
-  arg 0 ptr CX_CTXB
-  arg 1 ptr CX_DATA
-func _glWindowPos2sv_CompExec
-  arg 0 ptr CX_CTXA
-  arg 1 ptr CX_DATA
-func _glWindowPos2sv_CompExec
-  arg 0 ptr CX_CTXB
-  arg 1 ptr CX_DATA

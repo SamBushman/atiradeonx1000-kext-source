@@ -1,0 +1,8 @@
+# Corpus prototypes (Userspace/GLEngine/ppc/part_*.c decls, Dec 20, fork F) for the 6 rows without a census sig. ret v (CompExec). Letters: p = pointer/context, i = int/undefined4/enum/shadow word, f = float, d = double (every FP param is typed by its declared width; the census collapses both to d).
+name	ret	sig	decl
+_glFogCoordfv_CompExec	v	pp	(glContext, coord*)
+_glMap2f_CompExec	v	piiiiiiiiipffff	(ctx, target, u1Shadow,u2Shadow,ustride,uorder,v1Shadow,v2Shadow,vstride,vorder, points*, float u1,u2,v1,v2)
+_glMap2d_CompExec	v	piiiiiiiiiiiiipdddd	(ctx, target, u1Hi,u1Lo,u2Hi,u2Lo,ustride,uorder,v1Hi,v1Lo,v2Hi,v2Lo,vstride,vorder, points*, double u1,u2,v1,v2)
+_glMapVertexAttrib2dARB_CompExec	v	piiiiiiiiiiiiiipdddd	(ctx, index, size, u1Hi,u1Lo,u2Hi,u2Lo,ustride,uorder,v1Hi,v1Lo,v2Hi,v2Lo,vstride,vorder, points*, double u1,u2,v1,v2)
+_glRectd_CompExec	v	pdddd	(ctx, double x1,y1,x2,y2)
+_glRectf_CompExec	v	pffff	(ctx, float x1,y1,x2,y2)
