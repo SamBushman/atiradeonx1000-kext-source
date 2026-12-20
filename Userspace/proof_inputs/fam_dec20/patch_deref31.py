@@ -3,6 +3,7 @@
  _LFSStreamChunkListAddChunk d191c = chunkList[0]==0 arm: arg0 list head ptr 50% NULL (D_CL), chunkList[1] a real node 50%.
  _glePipelineProgramTargetExtactor e1d4c/e1d5c = short at +0x4ca ==0 / ==1 / other: D_PP with u16 0x4ca 0..2.
  _gleSetFunctionIDToList b5020 = loopIndex==6 arm (enabled bit 22 in arrayState+0x304) / glType classes: D_AS (random masks, 31 record words +8 from GL type pairs), D_FCTX +0x48dc type pick.
+ _glePreEvaluateWithDeriv: decl (3 ints, coefficients*, derivatives*, float u, 12 doubles) sig iiippfdddddddddddd; order pick 1..8 for the order==1/==2/loop arms; arg5 is FP (not an arg).
  _gleMap1Vertex3fLoad (31/100 normal): stride/order are ints, points (arg5) and mapData (arg6) are dereferenced -> sig iiiiippff, strides 1..4, order 1..4, both pointers real nodes."""
 import re
 s=open('fam_deref31.spec').read()
@@ -21,9 +22,11 @@ types.append('type D_AS 0x400\n  u32 0x300 0 0xffffffff\n  u32 0x304 0 0xfffffff
 types.append('type D_FCTX 0x5000\n  pick 0x48dc 0x1400 0x1401 0x1406 0x140a 0x93f8 0x9400 0x9405 0x1500\n')
 rep('_gleSetFunctionIDToList','  arg 0 ptr D_FCTX\n  arg 1 ptr D_AS\n  arg 2 ptr D_NODE')
 rep('_gleMap1Vertex3fLoad','  arg 0 pick 0 1 2 3 4 0x1700 0x1701\n  arg 1 pick 0 1 2 3 4 0x1700 0x1701\n  arg 2 pick 0 1 2 3 4 0x1700 0x1701\n  arg 3 pick 1 2 3 4\n  arg 4 pick 1 2 3 4\n  arg 5 ptr D_NODE\n  arg 6 ptr D_NODE')
+rep('_glePreEvaluateWithDeriv','  arg 0 pick 0 1 2 3 4 0x1700 0x1701\n  arg 1 pick 1 2 3 4 5 6 8\n  arg 2 pick 0 1 2 3 4 0x1700 0x1701\n  arg 3 ptr D_VTX\n  arg 4 ptr D_VTX')
 i=s.index('\nfunc ')
 s=s[:i]+'\n'+''.join(types)+s[i:]
 open('fam_deref31.spec','w').write(s)
 t=open('fam_deref31.rows.tsv').read()
 t=re.sub(r'(?m)^(_gleMap1Vertex3fLoad\t\w+\t)iiiiiipip',r'\1iiiiippff',t)
+t=re.sub(r'(?m)^(_glePreEvaluateWithDeriv\t\w+\t)iiippp',r'\1iiippfdddddddddddd',t)
 open('fam_deref31.rows.tsv','w').write(t)

@@ -25,7 +25,7 @@ _gleMap1Vertex3fLoad	v	iiiiippff	0xdeb80	mapData,u2
 _gleMultiVtxTextureCoordGenNormalST	v	ipii	0xf7370	vertexCursor
 _gleMultiVtxTextureCoordGenNormalSTR	v	ppii	0xf73b4	vertexCursor
 _glePipelineProgramTargetExtactor	v	ip	0xe1d34	pipelineProgram
-_glePreEvaluateWithDeriv	v	iiippp	0xdda70	coefficients,derivatives,floatArg1
+_glePreEvaluateWithDeriv	v	iiippfdddddddddddd	0xdda70	coefficients,derivatives,floatArg1
 _gleSetFunctionIDToList	v	ppp	0xb4eac	arrayState,functionIdOut
 _gleTransformModelviewBlend	v	ipi	0xc4614	vertexCursor
 _gleVtxTextureCoordGenNormalST	v	ipi	0xf6728	vertexCursor
