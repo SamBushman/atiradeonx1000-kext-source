@@ -1,0 +1,9 @@
+entry	decl_return	call_sites	site_kinds	sites(first 6)
+_glDisableVertexAttribArrayARB_Exec	void	0	{}	
+_glDisable_Exec	double	5	{'bare call': 5}	part_005.c:2745:bare call;part_006.c:4689:bare call;part_041.c:2133:bare call;part_041.c:2137:bare call;part_041.c:2373:bare call
+_glDrawPixels_Exec	void	0	{}	
+_glEdgeFlagPointer_Exec	void	1	{'bare call': 1}	part_041.c:1245:bare call
+_glElementPointerAPPLE_Exec	void	1	{'bare call': 1}	part_041.c:1253:bare call
+_glEnableVertexAttribARB_Exec	void	0	{}	
+_glEnableVertexAttribArrayARB_Exec	void	0	{}	
+_glEnable_Exec	double	3	{'bare call': 3}	part_005.c:2595:bare call;part_006.c:4663:bare call;part_041.c:2366:bare call
