@@ -17,7 +17,7 @@ src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'argreg_live
 cut = src.index('def ledger(')
 sys.argv = ['x', sdis, sled, rdis, rnm] + extra
 exec(compile(src[:cut], 'argreg_core', 'exec'))
-E_, X_, C_ = 1, 2, 4
+E_, X_, C_, P_ = 1, 2, 4, 8   # P = last r3 write is a pointer bump `addi r3,rN,k` (k != 0), counted as X too
 R3, F1 = 0, 8          # TRK bit indexes: r3 -> 0, f1 -> 8
 
 def tables(s, lo, hi):
@@ -81,8 +81,20 @@ def retstates(s, lo, hi):
         if kind == 'call' or tail:
             n3, nf = (C_, C_)
         else:
-            n3 = X_ if d >> R3 & 1 else s3
+            n3 = (X_ | (P_ if re.match(r'r3,r\d+,(0x[0-9a-f]+|-?[1-9]\d*)$', s.ins[a][1]) and op in ('addi', 'addis') and not re.match(r'r3,r\d+,0x0$', s.ins[a][1]) else 0)) if d >> R3 & 1 else s3
             nf = X_ if d >> F1 & 1 else sf
+        if tail and t is not None and t in s.ins and t not in s.funcs:
+            # tail jump into a shared epilogue block that is not a function start (common `addi r3,r3,4; blr` tails): walk it and apply its r3 / f1 writes
+            q = t; n = 0; c3, cf = s3, sf; okb = False
+            while q in s.ins and n < 24:
+                u2, d2, k2 = s.sem[q]; b2, t2 = s.branches(q)
+                if k2 == 'call': break
+                if b2 == 'blr': okb = True; break
+                if b2.startswith('b'): break
+                if d2 >> R3 & 1: c3 = X_ | (P_ if s.ins[q][0] in ('addi', 'addis') and re.match(r'r3,r\d+,(0x[0-9a-f]*[1-9a-f][0-9a-f]*|-?[1-9]\d*)$', s.ins[q][1]) else 0)
+                if d2 >> F1 & 1: cf = X_
+                q += 4; n += 1
+            if okb: n3, nf = c3, cf; tail = False; base = 'blr'; s3, sf = c3, cf
         if base == 'blr' or tail:
             exits += 1; out3 |= n3 if base != 'blr' else s3; outf |= nf if base != 'blr' else sf
             if tail: continue
@@ -230,6 +242,8 @@ for name, (sa, ssz) in sorted(led.items(), key=lambda x: x[1][0]):
     if su[1] > 0 and ru[0] > 0 and ru[1] == 0: row('USEDROP_R3' if not (su[3] or ru[3]) else 'UNKNOWN_USEDROP_R3')
     if su[2] > 0 and ru[0] > 0 and ru[2] == 0: row('USEDROP_F1' if not (su[4] or ru[4]) else 'UNKNOWN_USEDROP_F1')
     if (su[3] or ru[3]) and not su[1] and not ru[1] and (sr[0] & X_ or rr[0] & X_ or su[0] or ru[0]): row('UNKNOWN_CONSUMER_R3')
+    if rr[0] & P_ and not sr[0] & P_ and not (sr[0] & X_ and sr[0] & ~(X_|P_) == 0 and False): row('RETCURSOR_R3')
+    if sr[0] & P_ and not rr[0] & P_ and rr[0] & E_ and not rr[0] & (X_ | C_): row('RETCURSOR_REV_R3')   # stock bumps r3, rebuilt returns the entry r3 unchanged (reverse of #386)
     if os.environ.get('RETREG_ALL'): print('ALL\t%s\t%x\t%x\t%s' % (name, sa, ra, det))
 # per (caller, callee) pairs present in both images (matched by name): stock caller uses the result, rebuilt caller calls the same callee but never uses it
 sname = {v[0]: k for k, v in led.items()}
