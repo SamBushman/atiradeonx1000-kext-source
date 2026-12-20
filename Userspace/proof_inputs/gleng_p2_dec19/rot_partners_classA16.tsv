@@ -1,0 +1,15 @@
+name	sig	ret	own_stock_normal	partner:head x3	n_cand
+_glEvalMesh1_ListExec	iidddddddd	v	19	_glBegin_ListExec:48090 _glLightModelfv_CompExec:7a010 _glReadBuffer_CompExec:926d0	226
+_glPNTrianglesfATIX_CompExec	iid	v	300	_glAccum_CompExec:61b90 _glLightModelf_CompExec:77ef0 _glMultiTexCoord1f_Exec:a7e60	12
+_glTexEnvf_Exec	iiid	v	100	_glLightf_CompExec:79be0 _glSampleCoverage_Exec:97090 _glTexGend_Exec:aeea0	10
+_glCombinerParameterivNV_ListExec	iidddddddddd	v	12	_glAccum_CompExec:61b90 _glLightModelf_CompExec:77ef0 _glReadBuffer_CompExec:926d0	227
+_glCopyTexSubImage3D_ListExec	iidddddddd	v	15	_glBegin_ListExec:48090 _glLightModelfv_CompExec:7a010 _glReadBuffer_CompExec:926d0	226
+_glEndList_Exec	n	v	200	_LFSParserParseOperation:ea4e0 _gleBeginPointsSelectFeedback:10ae80 _gleFeedbackLinesFunc_body:f46f0	26
+_glFinishFenceAPPLE_Exec	ni	v	200	_glBegin_CompExec:3ff60 _glIsFenceAPPLE_Exec:70750 _gleCreateBufferObject:e0a90	5
+_glTexGendv_CompExec	iiip	v	200	_glTexGenfv_CompExec:b1fc0 _glIndexs_CompExec:68040 _glRasterPos3s_CompExec:93ea0	225
+_glTexGenfv_CompExec	iiip	v	200	_glTexGendv_Comp:b2090 _glTexGendv_CompExec:b20c0 _glTexGeniv_Exec:b1630	3
+_glTexParameterfv_CompExec	iiii	v	200	_glColor3b_CompExec:64c10 _glMateriali_CompExec:84c40 _glSecondaryColor3ub_CompExec:6c770	37
+_gleCreateEnableHashTable	-	i	100	_LFSParserCreate:e90c0 _LFSStreamCreate:ed050 _gleInitFuncCache:5fb0	3
+_glColor3f_CompExec	iddd	v	200	_glColor3d_CompExec:64620 _glRasterPos3f_CompExec:91200 _glTexCoord3d_Exec:a63b0	21
+_gleFeedbackLinesFunc_body	n	v	100	_LFSParserParseOperation:ea4e0 _gleBeginLineStripRenderTCL:3fff0 _gleFPDisable:ed800	26
+_gliAttachDrawable	nnnn	v	100	_glMultiTexCoord2i_Exec:a98b0 _glNormal3s_Exec:87df0 _glSecondaryColor3ub_Exec:6c640	11
