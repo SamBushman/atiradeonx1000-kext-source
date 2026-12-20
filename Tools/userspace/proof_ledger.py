@@ -991,6 +991,7 @@ def main():
         stl = {(f['corpus'], f['name']): f['state'] for f in fn.values()}
         L.append('\n## Final image set (pending fix branches)\n')
         L.append('The ledger measures the HEAD set (GLEngine 39c99603, GLDriver bb5744bd, ...). Head is not final: the branches below change GLEngine code. '
+                 'NOTE (coordinator Dec 20): head3xx6->head3xx7 identical means CARRY between two rebuilt heads only, NOT identity with the stock binary; libGL stock (ac62ab01) vs head (6b3df3d6): 0 identical, 896 changed, 1 absent (Userspace/proof_inputs/evidence/libgl_stock_vs_head6b3df3d6_dec20.tsv). '
                  'Rows whose function words are byte-identical between head and the final image (modulo the uniform layout shift, see `proof_imgdiff.py`) keep their evidence; '
                  'the rows listed here must be re-measured on the final set. `_glUniformMatrix4fvARB_Comp` is closed on image 6c78c0d6 only (see its note).\n')
         L.append('| branch | sha | function | state on head | how determined |\n|---|---|---|---|---|')
