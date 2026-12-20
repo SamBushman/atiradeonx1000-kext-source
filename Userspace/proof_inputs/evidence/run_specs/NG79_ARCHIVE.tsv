@@ -1,0 +1,490 @@
+#run	status	g5_dir	file	md5	bytes
+glp_trvc	NAME-MATCHED-UNVERIFIED	fnf_F/d_trvc	-	dir candidate by name only; its ledger names are not a superset of the repo run ledger or it has no ledger.tsv (solo/sbs layout)	-
+glp_validc	NAME-MATCHED-UNVERIFIED	fnf_F/d_validc	-	dir candidate by name only; its ledger names are not a superset of the repo run ledger or it has no ledger.tsv (solo/sbs layout)	-
+glp_m2c	NAME-MATCHED-UNVERIFIED	fnf_F/d_m2c	-	dir candidate by name only; its ledger names are not a superset of the repo run ledger or it has no ledger.tsv (solo/sbs layout)	-
+glp_pctc	NAME-MATCHED-UNVERIFIED	fnf_F/d_pctc	-	dir candidate by name only; its ledger names are not a superset of the repo run ledger or it has no ledger.tsv (solo/sbs layout)	-
+glp_h3xxA3	NO-DIR-FOUND	-	-	no run directory found by name to depth 3 under ~/rung3	-
+glp_h3xxB3	NO-DIR-FOUND	-	-	no run directory found by name to depth 3 under ~/rung3	-
+glp_valid2	NAME-MATCHED-UNVERIFIED	fnf_F/d_valid2	-	dir candidate by name only; its ledger names are not a superset of the repo run ledger or it has no ledger.tsv (solo/sbs layout)	-
+glp_trv2	NAME-MATCHED-UNVERIFIED	fnf_F/d_trv2	-	dir candidate by name only; its ledger names are not a superset of the repo run ledger or it has no ledger.tsv (solo/sbs layout)	-
+glp_valid2r	NO-DIR-FOUND	-	-	no run directory found by name to depth 3 under ~/rung3	-
+glp_valid3	NO-DIR-FOUND	-	-	no run directory found by name to depth 3 under ~/rung3	-
+glp_m23d	NAME-MATCHED-UNVERIFIED	fnf_F/d_m23d	-	dir candidate by name only; its ledger names are not a superset of the repo run ledger or it has no ledger.tsv (solo/sbs layout)	-
+glp_h3xxP1	NO-DIR-FOUND	-	-	no run directory found by name to depth 3 under ~/rung3	-
+glp_h4P2	NO-DIR-FOUND	-	-	no run directory found by name to depth 3 under ~/rung3	-
+gleng_p1a_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1a_b12	ledger.tsv	8fe7b66888b4a1be383492f02d70954b	5968
+gleng_p1a_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1a_b12	head.out	0d43821f1b6a9c5b0abcce40fe722c59	2065518
+gleng_p1a_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1a_b12	covout.txt	85a3d9e8ecd511983579fe83d37092f8	1902996
+gleng_p1a_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1a_b12	head.err	0f2c14fbab8521f864c728672568d03c	3132
+gleng_p1a_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1a_b12	head.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p1a_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1a_b12	same.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p1a_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1a_b12	rot.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p1a_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1a_b12	same.out	807229bf3014e49b1bfe609a3c74fa97	216
+gleng_p1a_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1a_b12	rot.out	8a4be4e1e750da4ff68ea948d90ce319	1826657
+gleng_p1a_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1a_b12	same.tsv	cd282a419779cd9fc094ad36f33cebb4	5968
+gleng_p1a_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1a_b12	rot.tsv	23aec8ce806f191397f24c7727bbc135	5968
+gleng_p1a_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1a_b12	image_md5.txt	0a5cc9619395bf9d28dd8e752522b2ce	33
+gleng_p1a_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1a_b12	stock_md5.txt	09f048295868b7394b95014232af65e8	33
+gleng_p1a_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1a_b12	DONE	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_p1a_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1a_b12	NOTE	driver gleng_pt_real.sh md5 e58abc5a8b78ca4f15982a89a41d5225 (Dec 19 18:53) + gleng_pt_real_nolc.sh d458cadf4a36c826d5c32ef5d05fba9d; run dir holds no legs/env file (pre-legrun era); env is whatever the driver script exported	-
+gleng_p1c_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1c_b12	ledger.tsv	88ce60a8856e3df4a7bcb2613ccad5ed	656
+gleng_p1c_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1c_b12	head.out	4b5ca2728d6ca2f4dd7a1a892b8ce0d1	169424
+gleng_p1c_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1c_b12	covout.txt	407ad1fba07e6eb052f23ae196328d43	192334
+gleng_p1c_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1c_b12	head.err	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_p1c_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1c_b12	head.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p1c_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1c_b12	same.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p1c_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1c_b12	rot.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p1c_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1c_b12	same.out	fbecce7de04b3190074204ccbb4adfe5	214
+gleng_p1c_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1c_b12	rot.out	95ef21bcd6476fc69389ae66dfa411d6	80052
+gleng_p1c_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1c_b12	same.tsv	e9c668aab6909cf57b162e700eb365ac	654
+gleng_p1c_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1c_b12	rot.tsv	f053f96084067a041308fa34bffd6b6d	656
+gleng_p1c_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1c_b12	image_md5.txt	0a5cc9619395bf9d28dd8e752522b2ce	33
+gleng_p1c_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1c_b12	stock_md5.txt	09f048295868b7394b95014232af65e8	33
+gleng_p1c_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1c_b12	DONE	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_p1c_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1c_b12	NOTE	driver gleng_pt_real.sh md5 e58abc5a8b78ca4f15982a89a41d5225 (Dec 19 18:53) + gleng_pt_real_nolc.sh d458cadf4a36c826d5c32ef5d05fba9d; run dir holds no legs/env file (pre-legrun era); env is whatever the driver script exported	-
+gld_fi_dec19	NAME-MATCHED-UNVERIFIED	fnf_F/gld_fi_dec19	-	dir candidate by name only; its ledger names are not a superset of the repo run ledger or it has no ledger.tsv (solo/sbs layout)	-
+gleng_p1b_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1b_b12	ledger.tsv	765a87ebddfa7549094b3560c1b21e7d	6398
+gleng_p1b_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1b_b12	head.out	28dfe698ba99c3fdc842b71cc9b94aaf	2076338
+gleng_p1b_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1b_b12	covout.txt	4d83658ed70d37df90fa37a428238b8a	1828304
+gleng_p1b_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1b_b12	head.err	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_p1b_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1b_b12	head.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p1b_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1b_b12	same.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p1b_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1b_b12	rot.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p1b_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1b_b12	same.out	c7700974d349c214e46f7014c767efb6	216
+gleng_p1b_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1b_b12	rot.out	60fd572d7d7cff45f00ff9e1d71ee99d	1880497
+gleng_p1b_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1b_b12	same.tsv	ae848c76f8441990ea783caafe3bacd7	6395
+gleng_p1b_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1b_b12	rot.tsv	a5b8e1150b48fbfc9348bd6163f8ee77	6398
+gleng_p1b_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1b_b12	image_md5.txt	0a5cc9619395bf9d28dd8e752522b2ce	33
+gleng_p1b_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1b_b12	stock_md5.txt	09f048295868b7394b95014232af65e8	33
+gleng_p1b_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1b_b12	DONE	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_p1b_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p1b_b12	NOTE	driver gleng_pt_real.sh md5 e58abc5a8b78ca4f15982a89a41d5225 (Dec 19 18:53) + gleng_pt_real_nolc.sh d458cadf4a36c826d5c32ef5d05fba9d; run dir holds no legs/env file (pre-legrun era); env is whatever the driver script exported	-
+gleng_p2_05_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_05_b12	ledger.tsv	92341625f25d660ab619cd84a7746cdc	5986
+gleng_p2_05_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_05_b12	head.out	462157aaff2f8c6e4770e6bed2bba2d7	2039235
+gleng_p2_05_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_05_b12	covout.txt	3424d0af7c6aea42420c6deb9af1ca79	1662032
+gleng_p2_05_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_05_b12	head.err	7dd9f2dfaeb6900a56e4f30e6a057f6d	410732
+gleng_p2_05_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_05_b12	head.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_05_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_05_b12	same.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_05_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_05_b12	rot.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_05_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_05_b12	same.out	4ea92f192c5c569f95d9ab22b02415d7	216
+gleng_p2_05_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_05_b12	rot.out	ff886eabe6cdbe8c01abfaacdb5688ea	1800242
+gleng_p2_05_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_05_b12	same.tsv	9567d1fcc547c4d04baaec6c869cd5de	5986
+gleng_p2_05_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_05_b12	rot.tsv	0a05c2c67729693a143aa425b2b854f1	5986
+gleng_p2_05_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_05_b12	image_md5.txt	0a5cc9619395bf9d28dd8e752522b2ce	33
+gleng_p2_05_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_05_b12	stock_md5.txt	09f048295868b7394b95014232af65e8	33
+gleng_p2_05_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_05_b12	DONE	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_p2_05_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_05_b12	NOTE	driver gleng_pt_real.sh md5 e58abc5a8b78ca4f15982a89a41d5225 (Dec 19 18:53) + gleng_pt_real_nolc.sh d458cadf4a36c826d5c32ef5d05fba9d; run dir holds no legs/env file (pre-legrun era); env is whatever the driver script exported	-
+gleng_p2_09_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_09_b12	ledger.tsv	77a8ba148a7c8c7e79632304174fa41b	6609
+gleng_p2_09_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_09_b12	head.out	fa895be7ffff0a624af178765938d563	2048632
+gleng_p2_09_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_09_b12	covout.txt	5f6c608d12e984132a98c74689a0007b	1092500
+gleng_p2_09_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_09_b12	head.err	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_p2_09_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_09_b12	head.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_09_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_09_b12	same.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_09_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_09_b12	rot.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_09_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_09_b12	same.out	4ea92f192c5c569f95d9ab22b02415d7	216
+gleng_p2_09_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_09_b12	rot.out	b6be51476f9d947f79ed129fafc3c80f	701484
+gleng_p2_09_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_09_b12	same.tsv	8fe0a0dae25f0ba9db43750e1c7d9803	6489
+gleng_p2_09_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_09_b12	rot.tsv	94132c7c5183d918ddb040ffcc4d46fb	6609
+gleng_p2_09_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_09_b12	image_md5.txt	0a5cc9619395bf9d28dd8e752522b2ce	33
+gleng_p2_09_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_09_b12	stock_md5.txt	09f048295868b7394b95014232af65e8	33
+gleng_p2_09_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_09_b12	DONE	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_p2_09_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_09_b12	NOTE	driver gleng_pt_real.sh md5 e58abc5a8b78ca4f15982a89a41d5225 (Dec 19 18:53) + gleng_pt_real_nolc.sh d458cadf4a36c826d5c32ef5d05fba9d; run dir holds no legs/env file (pre-legrun era); env is whatever the driver script exported	-
+gleng_p2_12_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_12_b12	ledger.tsv	dc25e27557ad3d4b0c24ca5722ff2dfa	674
+gleng_p2_12_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_12_b12	head.out	bd04ff424dcb064bc8fdc632e7ac212d	219919
+gleng_p2_12_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_12_b12	covout.txt	da2578b0c74198832f90308d8aabf27e	265700
+gleng_p2_12_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_12_b12	head.err	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_p2_12_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_12_b12	head.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_12_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_12_b12	same.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_12_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_12_b12	rot.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_12_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_12_b12	same.out	45480fb211e532626e6f0c48b2bc2ad3	214
+gleng_p2_12_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_12_b12	rot.out	b71f445b6ac13bc6fd252e095fa11da5	144345
+gleng_p2_12_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_12_b12	same.tsv	d16e8432c37326a120181d0c58a76ae1	674
+gleng_p2_12_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_12_b12	rot.tsv	b9c98105995f49f33ec61bb09a85db6d	674
+gleng_p2_12_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_12_b12	image_md5.txt	0a5cc9619395bf9d28dd8e752522b2ce	33
+gleng_p2_12_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_12_b12	stock_md5.txt	09f048295868b7394b95014232af65e8	33
+gleng_p2_12_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_12_b12	DONE	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_p2_12_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_12_b12	NOTE	driver gleng_pt_real.sh md5 e58abc5a8b78ca4f15982a89a41d5225 (Dec 19 18:53) + gleng_pt_real_nolc.sh d458cadf4a36c826d5c32ef5d05fba9d; run dir holds no legs/env file (pre-legrun era); env is whatever the driver script exported	-
+gleng_p2_13_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_13_b12	ledger.tsv	b6eb807a4ec4fff3169ff212d61f3a0b	90
+gleng_p2_13_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_13_b12	head.out	15f98a244189102dba4ba0c1e4e90af6	17034
+gleng_p2_13_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_13_b12	covout.txt	cb49bb12f8e14ca85180961e469eafa2	410800
+gleng_p2_13_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_13_b12	head.err	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_p2_13_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_13_b12	head.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_13_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_13_b12	same.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_13_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_13_b12	rot.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_13_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_13_b12	same.out	b1c3324a8ba0570a50f9dea2e092797c	212
+gleng_p2_13_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_13_b12	rot.out	b1c3324a8ba0570a50f9dea2e092797c	212
+gleng_p2_13_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_13_b12	same.tsv	72c3316858508fc936ed57c18679d914	90
+gleng_p2_13_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_13_b12	rot.tsv	b6eb807a4ec4fff3169ff212d61f3a0b	90
+gleng_p2_13_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_13_b12	image_md5.txt	0a5cc9619395bf9d28dd8e752522b2ce	33
+gleng_p2_13_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_13_b12	stock_md5.txt	09f048295868b7394b95014232af65e8	33
+gleng_p2_13_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_13_b12	DONE	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_p2_13_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_13_b12	NOTE	driver gleng_pt_real.sh md5 e58abc5a8b78ca4f15982a89a41d5225 (Dec 19 18:53) + gleng_pt_real_nolc.sh d458cadf4a36c826d5c32ef5d05fba9d; run dir holds no legs/env file (pre-legrun era); env is whatever the driver script exported	-
+gleng_p2_14_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_14_b12	ledger.tsv	797aa6ecd772749b8fb4528ef7765fdf	350
+gleng_p2_14_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_14_b12	head.out	b3f4d9a05b62e4352a9d963b7ad36af8	103173
+gleng_p2_14_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_14_b12	covout.txt	bf388b5831a27b26b29681006230e846	54646
+gleng_p2_14_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_14_b12	head.err	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_p2_14_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_14_b12	head.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_14_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_14_b12	same.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_14_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_14_b12	rot.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_14_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_14_b12	same.out	285de4fd55c9963f9ab597faab39166c	706
+gleng_p2_14_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_14_b12	rot.out	14419e16b69d38182e0ab2ba90c0d242	36273
+gleng_p2_14_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_14_b12	same.tsv	49e5b8d07abf1b77313cbc3a3a755b97	350
+gleng_p2_14_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_14_b12	rot.tsv	98c88305936db9ef45ff61a98f6a371d	350
+gleng_p2_14_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_14_b12	image_md5.txt	0a5cc9619395bf9d28dd8e752522b2ce	33
+gleng_p2_14_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_14_b12	stock_md5.txt	09f048295868b7394b95014232af65e8	33
+gleng_p2_14_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_14_b12	DONE	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_p2_14_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_14_b12	NOTE	driver gleng_pt_real.sh md5 e58abc5a8b78ca4f15982a89a41d5225 (Dec 19 18:53) + gleng_pt_real_nolc.sh d458cadf4a36c826d5c32ef5d05fba9d; run dir holds no legs/env file (pre-legrun era); env is whatever the driver script exported	-
+gleng_p2_01_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_01_b12	ledger.tsv	f36d076316850fa650b623031a3a5fb6	5558
+gleng_p2_01_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_01_b12	head.out	d39d1b76dcc36f62a33e0a67f8c7f968	2036512
+gleng_p2_01_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_01_b12	covout.txt	d5a5faae79012929b2c920d937309b1f	1694108
+gleng_p2_01_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_01_b12	head.err	1030a69e1e6760a6c812ee3c63780b66	125001
+gleng_p2_01_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_01_b12	head.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_01_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_01_b12	same.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_01_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_01_b12	rot.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_01_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_01_b12	same.out	4ea92f192c5c569f95d9ab22b02415d7	216
+gleng_p2_01_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_01_b12	rot.out	10b7256118f07243cf228f1f77dae174	1830782
+gleng_p2_01_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_01_b12	same.tsv	66c5344aecee291a8c6acf09a886b653	5557
+gleng_p2_01_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_01_b12	rot.tsv	f7a79205d04f706e99ed7cde704b6e78	5558
+gleng_p2_01_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_01_b12	image_md5.txt	0a5cc9619395bf9d28dd8e752522b2ce	33
+gleng_p2_01_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_01_b12	stock_md5.txt	09f048295868b7394b95014232af65e8	33
+gleng_p2_01_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_01_b12	DONE	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_p2_01_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_01_b12	NOTE	driver gleng_pt_real.sh md5 e58abc5a8b78ca4f15982a89a41d5225 (Dec 19 18:53) + gleng_pt_real_nolc.sh d458cadf4a36c826d5c32ef5d05fba9d; run dir holds no legs/env file (pre-legrun era); env is whatever the driver script exported	-
+gleng_p2_10_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_10_b12	ledger.tsv	4c3ac4ecd82641103a0525d911abbdf7	2745
+gleng_p2_10_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_10_b12	head.out	36bc7aa6e67d2945b54b0f939fd697d6	924997
+gleng_p2_10_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_10_b12	covout.txt	b3f3b7c8c541e8b56c39a7454703561d	502170
+gleng_p2_10_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_10_b12	head.err	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_p2_10_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_10_b12	head.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_10_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_10_b12	same.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_10_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_10_b12	rot.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_10_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_10_b12	same.out	97430ceefb5f363536c5aae4681a99c0	214
+gleng_p2_10_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_10_b12	rot.out	4505e9f334d8a8820387c27c459c8b93	338793
+gleng_p2_10_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_10_b12	same.tsv	18681e73e97ab11743e14ab0169498b9	2693
+gleng_p2_10_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_10_b12	rot.tsv	574b2b95e0a38a56e1076f2afcc12140	2745
+gleng_p2_10_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_10_b12	image_md5.txt	0a5cc9619395bf9d28dd8e752522b2ce	33
+gleng_p2_10_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_10_b12	stock_md5.txt	09f048295868b7394b95014232af65e8	33
+gleng_p2_10_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_10_b12	DONE	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_p2_10_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_10_b12	NOTE	driver gleng_pt_real.sh md5 e58abc5a8b78ca4f15982a89a41d5225 (Dec 19 18:53) + gleng_pt_real_nolc.sh d458cadf4a36c826d5c32ef5d05fba9d; run dir holds no legs/env file (pre-legrun era); env is whatever the driver script exported	-
+gleng_p2_02_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_02_b12	ledger.tsv	9f7dbd7f342069769308e8a4b197289b	5812
+gleng_p2_02_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_02_b12	head.out	a24db1c6026607f1c0a314fea63d3a2b	2036847
+gleng_p2_02_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_02_b12	covout.txt	63be17bbb9a409302a72ad602a5986da	1649604
+gleng_p2_02_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_02_b12	head.err	5e7eea7a2989d5204792c2480d0cdc67	40194
+gleng_p2_02_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_02_b12	head.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_02_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_02_b12	same.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_02_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_02_b12	rot.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_02_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_02_b12	same.out	4ea92f192c5c569f95d9ab22b02415d7	216
+gleng_p2_02_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_02_b12	rot.out	0253e89bae16bbee3ebf03b0aa38350b	1974782
+gleng_p2_02_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_02_b12	same.tsv	2fdb4c01e21f1960893009176586861d	5812
+gleng_p2_02_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_02_b12	rot.tsv	8aed80603767e325de390fc90929b3b8	5812
+gleng_p2_02_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_02_b12	image_md5.txt	0a5cc9619395bf9d28dd8e752522b2ce	33
+gleng_p2_02_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_02_b12	stock_md5.txt	09f048295868b7394b95014232af65e8	33
+gleng_p2_02_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_02_b12	DONE	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_p2_02_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_02_b12	NOTE	driver gleng_pt_real.sh md5 e58abc5a8b78ca4f15982a89a41d5225 (Dec 19 18:53) + gleng_pt_real_nolc.sh d458cadf4a36c826d5c32ef5d05fba9d; run dir holds no legs/env file (pre-legrun era); env is whatever the driver script exported	-
+gleng_p2_06_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_06_b12	ledger.tsv	e66c0ce7ccd87bd49e1d51914ab887cc	6278
+gleng_p2_06_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_06_b12	head.out	0a1797ad9f78be00103ef6e9df5b66f2	2051274
+gleng_p2_06_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_06_b12	covout.txt	176a65e3da671e1f43fa0dc856de1c10	1523764
+gleng_p2_06_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_06_b12	head.err	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_p2_06_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_06_b12	head.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_06_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_06_b12	same.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_06_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_06_b12	rot.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_06_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_06_b12	same.out	bcadab619b72dbac4ce8d28b85637813	216
+gleng_p2_06_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_06_b12	rot.out	181f5e48e8859f4a1938fc42b2f0973e	1898883
+gleng_p2_06_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_06_b12	same.tsv	bb5cde2b54905d083a1a4676b2590d14	6278
+gleng_p2_06_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_06_b12	rot.tsv	5624c1deec5dd1dba9125de0651b8c58	6278
+gleng_p2_06_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_06_b12	image_md5.txt	0a5cc9619395bf9d28dd8e752522b2ce	33
+gleng_p2_06_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_06_b12	stock_md5.txt	09f048295868b7394b95014232af65e8	33
+gleng_p2_06_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_06_b12	DONE	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_p2_06_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_06_b12	NOTE	driver gleng_pt_real.sh md5 e58abc5a8b78ca4f15982a89a41d5225 (Dec 19 18:53) + gleng_pt_real_nolc.sh d458cadf4a36c826d5c32ef5d05fba9d; run dir holds no legs/env file (pre-legrun era); env is whatever the driver script exported	-
+gleng_p2_16_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_16_b12	ledger.tsv	dc25e27557ad3d4b0c24ca5722ff2dfa	674
+gleng_p2_16_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_16_b12	head.out	bd04ff424dcb064bc8fdc632e7ac212d	219919
+gleng_p2_16_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_16_b12	covout.txt	f61766a06a9cc003d52fe59a8fcab898	316750
+gleng_p2_16_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_16_b12	head.err	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_p2_16_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_16_b12	head.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_16_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_16_b12	same.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_16_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_16_b12	rot.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_16_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_16_b12	same.out	45480fb211e532626e6f0c48b2bc2ad3	214
+gleng_p2_16_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_16_b12	rot.out	b71f445b6ac13bc6fd252e095fa11da5	144345
+gleng_p2_16_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_16_b12	same.tsv	d16e8432c37326a120181d0c58a76ae1	674
+gleng_p2_16_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_16_b12	rot.tsv	b9c98105995f49f33ec61bb09a85db6d	674
+gleng_p2_16_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_16_b12	image_md5.txt	0a5cc9619395bf9d28dd8e752522b2ce	33
+gleng_p2_16_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_16_b12	stock_md5.txt	09f048295868b7394b95014232af65e8	33
+gleng_p2_16_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_16_b12	DONE	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_p2_16_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_16_b12	NOTE	driver gleng_pt_real.sh md5 e58abc5a8b78ca4f15982a89a41d5225 (Dec 19 18:53) + gleng_pt_real_nolc.sh d458cadf4a36c826d5c32ef5d05fba9d; run dir holds no legs/env file (pre-legrun era); env is whatever the driver script exported	-
+gleng_p2_17_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_17_b12	ledger.tsv	797aa6ecd772749b8fb4528ef7765fdf	350
+gleng_p2_17_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_17_b12	head.out	b3f4d9a05b62e4352a9d963b7ad36af8	103173
+gleng_p2_17_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_17_b12	covout.txt	c57d647a4d8e1cb1c66d7b5339206c85	77442
+gleng_p2_17_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_17_b12	head.err	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_p2_17_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_17_b12	head.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_17_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_17_b12	same.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_17_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_17_b12	rot.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_17_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_17_b12	same.out	285de4fd55c9963f9ab597faab39166c	706
+gleng_p2_17_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_17_b12	rot.out	14419e16b69d38182e0ab2ba90c0d242	36273
+gleng_p2_17_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_17_b12	same.tsv	49e5b8d07abf1b77313cbc3a3a755b97	350
+gleng_p2_17_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_17_b12	rot.tsv	98c88305936db9ef45ff61a98f6a371d	350
+gleng_p2_17_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_17_b12	image_md5.txt	0a5cc9619395bf9d28dd8e752522b2ce	33
+gleng_p2_17_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_17_b12	stock_md5.txt	09f048295868b7394b95014232af65e8	33
+gleng_p2_17_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_17_b12	DONE	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_p2_17_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_17_b12	NOTE	driver gleng_pt_real.sh md5 e58abc5a8b78ca4f15982a89a41d5225 (Dec 19 18:53) + gleng_pt_real_nolc.sh d458cadf4a36c826d5c32ef5d05fba9d; run dir holds no legs/env file (pre-legrun era); env is whatever the driver script exported	-
+gleng_p2_07_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_07_b12	ledger.tsv	391f385f6d0cccd98d3d993e69d7473a	6384
+gleng_p2_07_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_07_b12	head.out	e8b4d5660cce004b3e957706a1a6f862	2047562
+gleng_p2_07_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_07_b12	covout.txt	9229623663fba8e575e09fc8a39b6c64	1855212
+gleng_p2_07_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_07_b12	head.err	58532a438898a766d05c2cf9537e114f	155250
+gleng_p2_07_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_07_b12	head.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_07_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_07_b12	same.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_07_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_07_b12	rot.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_07_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_07_b12	same.out	4ea92f192c5c569f95d9ab22b02415d7	216
+gleng_p2_07_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_07_b12	rot.out	917ad0902a29fc166467a3dcf3e0c237	1457457
+gleng_p2_07_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_07_b12	same.tsv	b462a0f8b8ca8283658cdf830e93d8da	6384
+gleng_p2_07_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_07_b12	rot.tsv	23ea922e38676e87972d7dceba589c91	6384
+gleng_p2_07_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_07_b12	image_md5.txt	0a5cc9619395bf9d28dd8e752522b2ce	33
+gleng_p2_07_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_07_b12	stock_md5.txt	09f048295868b7394b95014232af65e8	33
+gleng_p2_07_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_07_b12	DONE	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_p2_07_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_07_b12	NOTE	driver gleng_pt_real.sh md5 e58abc5a8b78ca4f15982a89a41d5225 (Dec 19 18:53) + gleng_pt_real_nolc.sh d458cadf4a36c826d5c32ef5d05fba9d; run dir holds no legs/env file (pre-legrun era); env is whatever the driver script exported	-
+gleng_p2_03_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_03_b12	ledger.tsv	3cc1930abb5d964b668f522c347211e2	5844
+gleng_p2_03_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_03_b12	head.out	6421657e6c68e0179f51200a061de9eb	2039061
+gleng_p2_03_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_03_b12	covout.txt	b0123daadec0f534e0cc529fbfa67421	1605090
+gleng_p2_03_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_03_b12	head.err	7721bae2328d506278dde191867605bb	46980
+gleng_p2_03_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_03_b12	head.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_03_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_03_b12	same.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_03_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_03_b12	rot.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_03_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_03_b12	same.out	4ea92f192c5c569f95d9ab22b02415d7	216
+gleng_p2_03_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_03_b12	rot.out	8c33f55cc3f5def1856beed33f875221	1716573
+gleng_p2_03_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_03_b12	same.tsv	db236f2012ffb4bd1f4ac380f07883ae	5844
+gleng_p2_03_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_03_b12	rot.tsv	06d5b06ec55f64e0e85c15099874b9c6	5844
+gleng_p2_03_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_03_b12	image_md5.txt	0a5cc9619395bf9d28dd8e752522b2ce	33
+gleng_p2_03_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_03_b12	stock_md5.txt	09f048295868b7394b95014232af65e8	33
+gleng_p2_03_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_03_b12	DONE	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_p2_03_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_03_b12	NOTE	driver gleng_pt_real.sh md5 e58abc5a8b78ca4f15982a89a41d5225 (Dec 19 18:53) + gleng_pt_real_nolc.sh d458cadf4a36c826d5c32ef5d05fba9d; run dir holds no legs/env file (pre-legrun era); env is whatever the driver script exported	-
+gleng_p2_08_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_08_b12	ledger.tsv	5cfdaca8ca04412f4965518c6bf53015	6556
+gleng_p2_08_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_08_b12	head.out	a0b901840b814f9e903b887f454ae23c	2033675
+gleng_p2_08_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_08_b12	covout.txt	2d6356f4e89fb5f2570efe9a6a6a6b33	1894840
+gleng_p2_08_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_08_b12	head.err	4ff88ce5ce5bb188e104af4ab4ad1d4e	72300
+gleng_p2_08_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_08_b12	head.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_08_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_08_b12	same.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_08_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_08_b12	rot.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_08_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_08_b12	same.out	4ea92f192c5c569f95d9ab22b02415d7	216
+gleng_p2_08_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_08_b12	rot.out	5293727618638ec549f229027ce24c0d	1473993
+gleng_p2_08_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_08_b12	same.tsv	368889a728603bb551f8648d139b1030	6532
+gleng_p2_08_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_08_b12	rot.tsv	98e7603fa924a47af2146a11074031f7	6556
+gleng_p2_08_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_08_b12	image_md5.txt	0a5cc9619395bf9d28dd8e752522b2ce	33
+gleng_p2_08_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_08_b12	stock_md5.txt	09f048295868b7394b95014232af65e8	33
+gleng_p2_08_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_08_b12	DONE	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_p2_08_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_08_b12	NOTE	driver gleng_pt_real.sh md5 e58abc5a8b78ca4f15982a89a41d5225 (Dec 19 18:53) + gleng_pt_real_nolc.sh d458cadf4a36c826d5c32ef5d05fba9d; run dir holds no legs/env file (pre-legrun era); env is whatever the driver script exported	-
+gleng_p2_04_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_04_b12	ledger.tsv	a14883298528608ed2fdea06ee7c2c22	5919
+gleng_p2_04_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_04_b12	head.out	b282ef8ab3f92b22987d18aed8a700e2	2043619
+gleng_p2_04_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_04_b12	covout.txt	276a1e2dba413791ae2d36f78e987d27	1616290
+gleng_p2_04_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_04_b12	head.err	73a50cf0211a6dec54d731cd0e993583	96048
+gleng_p2_04_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_04_b12	head.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_04_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_04_b12	same.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_04_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_04_b12	rot.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_04_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_04_b12	same.out	4ea92f192c5c569f95d9ab22b02415d7	216
+gleng_p2_04_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_04_b12	rot.out	9d7420df979e88284e36a486190fb8e9	1812796
+gleng_p2_04_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_04_b12	same.tsv	bb084789194cf654ef0d9aeea0f362a7	5919
+gleng_p2_04_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_04_b12	rot.tsv	ca2f14ffa2472e2a69b76fdf2976e709	5919
+gleng_p2_04_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_04_b12	image_md5.txt	0a5cc9619395bf9d28dd8e752522b2ce	33
+gleng_p2_04_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_04_b12	stock_md5.txt	09f048295868b7394b95014232af65e8	33
+gleng_p2_04_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_04_b12	DONE	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_p2_04_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_04_b12	NOTE	driver gleng_pt_real.sh md5 e58abc5a8b78ca4f15982a89a41d5225 (Dec 19 18:53) + gleng_pt_real_nolc.sh d458cadf4a36c826d5c32ef5d05fba9d; run dir holds no legs/env file (pre-legrun era); env is whatever the driver script exported	-
+gleng_p2_15_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_15_b12	ledger.tsv	829794bf03cd86d27f4e7749ebea8e43	184
+gleng_p2_15_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_15_b12	head.out	0a40ea07763be2041e8181f4dd737926	33466
+gleng_p2_15_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_15_b12	covout.txt	607a64cd389d9af5d5b084414508e508	42950
+gleng_p2_15_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_15_b12	head.err	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_p2_15_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_15_b12	head.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_15_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_15_b12	same.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_15_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_15_b12	rot.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_15_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_15_b12	same.out	d5e870230b8afb6501221743ab56d7fd	212
+gleng_p2_15_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_15_b12	rot.out	d5e870230b8afb6501221743ab56d7fd	212
+gleng_p2_15_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_15_b12	same.tsv	0214181f39f3b08cc26eca3306f0d43f	184
+gleng_p2_15_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_15_b12	rot.tsv	9b5a13115a54a1d04247de57c4da1074	184
+gleng_p2_15_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_15_b12	image_md5.txt	0a5cc9619395bf9d28dd8e752522b2ce	33
+gleng_p2_15_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_15_b12	stock_md5.txt	09f048295868b7394b95014232af65e8	33
+gleng_p2_15_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_15_b12	DONE	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_p2_15_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_15_b12	NOTE	driver gleng_pt_real.sh md5 e58abc5a8b78ca4f15982a89a41d5225 (Dec 19 18:53) + gleng_pt_real_nolc.sh d458cadf4a36c826d5c32ef5d05fba9d; run dir holds no legs/env file (pre-legrun era); env is whatever the driver script exported	-
+gleng_p2_11_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_11_b12	ledger.tsv	cbf7c32ec15d987dcbcc696525d1e04c	1918
+gleng_p2_11_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_11_b12	head.out	b17fa9e0fe43ed0a0da036a3dff2aae9	574286
+gleng_p2_11_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_11_b12	covout.txt	35bc64778af16385e639786651f62f3e	949138
+gleng_p2_11_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_11_b12	head.err	ccad68ebc3589dff833d3eae8909bc0b	138527
+gleng_p2_11_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_11_b12	head.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_11_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_11_b12	same.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_11_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_11_b12	rot.rc	897316929176464ebc9ad085f31e7284	2
+gleng_p2_11_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_11_b12	same.out	6dcfda93aa08122d7536dc8ab17e4e05	6247
+gleng_p2_11_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_11_b12	rot.out	87b7a351348023f9eaa7de8496f18636	307861
+gleng_p2_11_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_11_b12	same.tsv	51537f33bd916710df1521083aaa679b	1916
+gleng_p2_11_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_11_b12	rot.tsv	a37d8020e735823e3afcdbd55918e47a	1918
+gleng_p2_11_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_11_b12	image_md5.txt	0a5cc9619395bf9d28dd8e752522b2ce	33
+gleng_p2_11_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_11_b12	stock_md5.txt	09f048295868b7394b95014232af65e8	33
+gleng_p2_11_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_11_b12	DONE	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_p2_11_b12	VERIFIED-LEDGER-NAMES	gleng_pt/p2_11_b12	NOTE	driver gleng_pt_real.sh md5 e58abc5a8b78ca4f15982a89a41d5225 (Dec 19 18:53) + gleng_pt_real_nolc.sh d458cadf4a36c826d5c32ef5d05fba9d; run dir holds no legs/env file (pre-legrun era); env is whatever the driver script exported	-
+glp_h4P2s	NO-DIR-FOUND	-	-	no run directory found by name to depth 3 under ~/rung3	-
+gleng_rr_g1_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g1_b12	ledger.tsv	e44bbe4b6811fb892e28655cd85dbd4d	3738
+gleng_rr_g1_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g1_b12	head.out	2bdf77a47e4805ac21ede0965b75caae	1268981
+gleng_rr_g1_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g1_b12	covout.txt	4dc765669d2a5accb2d82495db497706	843380
+gleng_rr_g1_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g1_b12	head.err	9c73550fc871b5a8858a45f98505a71a	72300
+gleng_rr_g1_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g1_b12	head.rc	897316929176464ebc9ad085f31e7284	2
+gleng_rr_g1_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g1_b12	same.rc	897316929176464ebc9ad085f31e7284	2
+gleng_rr_g1_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g1_b12	rot.rc	897316929176464ebc9ad085f31e7284	2
+gleng_rr_g1_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g1_b12	same.out	8ddc848ea57cf50018370bb5c39f5303	214
+gleng_rr_g1_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g1_b12	rot.out	42b62fe7e961d7b556d3d1c7a4085b71	918243
+gleng_rr_g1_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g1_b12	same.tsv	78f9aa545bb075d63fe4e5f25ec0e447	3735
+gleng_rr_g1_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g1_b12	rot.tsv	4b0bafc3a97ee039bdb29dbabafc1bdc	3738
+gleng_rr_g1_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g1_b12	image_md5.txt	0a5cc9619395bf9d28dd8e752522b2ce	33
+gleng_rr_g1_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g1_b12	stock_md5.txt	09f048295868b7394b95014232af65e8	33
+gleng_rr_g1_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g1_b12	DONE	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_rr_g1_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g1_b12	NOTE	driver gleng_pt_real.sh md5 e58abc5a8b78ca4f15982a89a41d5225 (Dec 19 18:53) + gleng_pt_real_nolc.sh d458cadf4a36c826d5c32ef5d05fba9d; run dir holds no legs/env file (pre-legrun era); env is whatever the driver script exported	-
+gleng_rr_g2_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g2_b12	ledger.tsv	19dba850dd858edef1b37a5a2c7bf893	3690
+gleng_rr_g2_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g2_b12	head.out	0f820b5b0d94434fd257928811435455	1268818
+gleng_rr_g2_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g2_b12	covout.txt	039d691ce77aaac26860163d9f70ab72	919212
+gleng_rr_g2_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g2_b12	head.err	59d2508c4179a9e219f5d536dcfc1fe9	27996
+gleng_rr_g2_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g2_b12	head.rc	897316929176464ebc9ad085f31e7284	2
+gleng_rr_g2_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g2_b12	same.rc	897316929176464ebc9ad085f31e7284	2
+gleng_rr_g2_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g2_b12	rot.rc	897316929176464ebc9ad085f31e7284	2
+gleng_rr_g2_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g2_b12	same.out	8ddc848ea57cf50018370bb5c39f5303	214
+gleng_rr_g2_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g2_b12	rot.out	216945fc02ece487cf345ea5faa8731a	1003815
+gleng_rr_g2_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g2_b12	same.tsv	dc852589805e0e63eca7a759417b6a65	3688
+gleng_rr_g2_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g2_b12	rot.tsv	19e87091c9e799c93fa7a5d697b9def9	3690
+gleng_rr_g2_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g2_b12	image_md5.txt	0a5cc9619395bf9d28dd8e752522b2ce	33
+gleng_rr_g2_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g2_b12	stock_md5.txt	09f048295868b7394b95014232af65e8	33
+gleng_rr_g2_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g2_b12	DONE	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_rr_g2_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g2_b12	NOTE	driver gleng_pt_real.sh md5 e58abc5a8b78ca4f15982a89a41d5225 (Dec 19 18:53) + gleng_pt_real_nolc.sh d458cadf4a36c826d5c32ef5d05fba9d; run dir holds no legs/env file (pre-legrun era); env is whatever the driver script exported	-
+gleng_rr_g3_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g3_b12	ledger.tsv	f9fdf24dfd662f8974fc0984c6ce2660	3759
+gleng_rr_g3_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g3_b12	head.out	b79e15c0ea9bbdca79d0d2d32e8def8f	1269958
+gleng_rr_g3_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g3_b12	covout.txt	d7c98090f9ff2c6c81eaa67228be934f	783318
+gleng_rr_g3_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g3_b12	head.err	7816ceffc2fa182dfb12e802cebade8d	11655
+gleng_rr_g3_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g3_b12	head.rc	897316929176464ebc9ad085f31e7284	2
+gleng_rr_g3_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g3_b12	same.rc	897316929176464ebc9ad085f31e7284	2
+gleng_rr_g3_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g3_b12	rot.rc	897316929176464ebc9ad085f31e7284	2
+gleng_rr_g3_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g3_b12	same.out	22dd6f4a31fe5e64f7331e3a6c43f006	338
+gleng_rr_g3_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g3_b12	rot.out	114aa3172588adde6e82fc5c5480a22f	868825
+gleng_rr_g3_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g3_b12	same.tsv	6d11be6872039a9292996dde96d053c7	3758
+gleng_rr_g3_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g3_b12	rot.tsv	15e2a2b435e3bc20bc66fbdd45e9ba4c	3759
+gleng_rr_g3_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g3_b12	image_md5.txt	0a5cc9619395bf9d28dd8e752522b2ce	33
+gleng_rr_g3_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g3_b12	stock_md5.txt	09f048295868b7394b95014232af65e8	33
+gleng_rr_g3_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g3_b12	DONE	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_rr_g3_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g3_b12	NOTE	driver gleng_pt_real.sh md5 e58abc5a8b78ca4f15982a89a41d5225 (Dec 19 18:53) + gleng_pt_real_nolc.sh d458cadf4a36c826d5c32ef5d05fba9d; run dir holds no legs/env file (pre-legrun era); env is whatever the driver script exported	-
+gld_init3_h6b	NAME-MATCHED-UNVERIFIED	gld59/out_h6b_init3_B	-	dir candidate by name only; its ledger names are not a superset of the repo run ledger or it has no ledger.tsv (solo/sbs layout)	-
+gleng_rr_g4_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g4_b12	ledger.tsv	bc6e4af4bd6960290356c9e9192fce49	856
+gleng_rr_g4_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g4_b12	head.out	71a77601ecdf114c536cc39f91f766a9	442206
+gleng_rr_g4_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g4_b12	covout.txt	21d6b156003585906276830b3a74f189	311392
+gleng_rr_g4_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g4_b12	head.err	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_rr_g4_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g4_b12	head.rc	897316929176464ebc9ad085f31e7284	2
+gleng_rr_g4_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g4_b12	same.rc	897316929176464ebc9ad085f31e7284	2
+gleng_rr_g4_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g4_b12	rot.rc	897316929176464ebc9ad085f31e7284	2
+gleng_rr_g4_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g4_b12	same.out	4d46f71638b73b190c8d43eb8373d37c	214
+gleng_rr_g4_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g4_b12	rot.out	62836f38996851dd77b9fc5405e503ac	219828
+gleng_rr_g4_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g4_b12	same.tsv	020c6c3c24dea84d591f899dd3efd38a	846
+gleng_rr_g4_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g4_b12	rot.tsv	7350fd25d3a49a2707ce5b9930723081	856
+gleng_rr_g4_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g4_b12	image_md5.txt	0a5cc9619395bf9d28dd8e752522b2ce	33
+gleng_rr_g4_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g4_b12	stock_md5.txt	09f048295868b7394b95014232af65e8	33
+gleng_rr_g4_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g4_b12	DONE	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_rr_g4_b12	VERIFIED-LEDGER-NAMES	gleng_pt/rr_g4_b12	NOTE	driver gleng_pt_real.sh md5 e58abc5a8b78ca4f15982a89a41d5225 (Dec 19 18:53) + gleng_pt_real_nolc.sh d458cadf4a36c826d5c32ef5d05fba9d; run dir holds no legs/env file (pre-legrun era); env is whatever the driver script exported	-
+gleng_lx_sn	VERIFIED-LEDGER-NAMES	gleng_pt/lx_sn	ledger.tsv	e2e97567814deaafa022e108da074153	1006
+gleng_lx_sn	VERIFIED-LEDGER-NAMES	gleng_pt/lx_sn	head.out	fafed9ce898eaddc0a0569a6c58688dc	307269
+gleng_lx_sn	VERIFIED-LEDGER-NAMES	gleng_pt/lx_sn	covout.txt	1020f796287428252ce6e78309c94e93	55420
+gleng_lx_sn	VERIFIED-LEDGER-NAMES	gleng_pt/lx_sn	head.err	6b49b314ca0a7c2f79d5ae87b3576697	89750
+gleng_lx_sn	VERIFIED-LEDGER-NAMES	gleng_pt/lx_sn	head.rc	897316929176464ebc9ad085f31e7284	2
+gleng_lx_sn	VERIFIED-LEDGER-NAMES	gleng_pt/lx_sn	same.rc	897316929176464ebc9ad085f31e7284	2
+gleng_lx_sn	VERIFIED-LEDGER-NAMES	gleng_pt/lx_sn	rot.rc	897316929176464ebc9ad085f31e7284	2
+gleng_lx_sn	VERIFIED-LEDGER-NAMES	gleng_pt/lx_sn	same.out	5b42684cf18648c7f7d92cf912748b0d	686
+gleng_lx_sn	VERIFIED-LEDGER-NAMES	gleng_pt/lx_sn	rot.out	5cfd3b110d8bd5685f4e25c4c417f4ae	99270
+gleng_lx_sn	VERIFIED-LEDGER-NAMES	gleng_pt/lx_sn	same.tsv	a07b09188a1817b5221f76cea62ac96e	1006
+gleng_lx_sn	VERIFIED-LEDGER-NAMES	gleng_pt/lx_sn	rot.tsv	593febafce513b88eac23e52fef09bd4	1006
+gleng_lx_sn	VERIFIED-LEDGER-NAMES	gleng_pt/lx_sn	image_md5.txt	0a5cc9619395bf9d28dd8e752522b2ce	33
+gleng_lx_sn	VERIFIED-LEDGER-NAMES	gleng_pt/lx_sn	stock_md5.txt	09f048295868b7394b95014232af65e8	33
+gleng_lx_sn	VERIFIED-LEDGER-NAMES	gleng_pt/lx_sn	DONE	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_lx_sn	VERIFIED-LEDGER-NAMES	gleng_pt/lx_sn	NOTE	driver gleng_pt_real.sh md5 e58abc5a8b78ca4f15982a89a41d5225 (Dec 19 18:53) + gleng_pt_real_nolc.sh d458cadf4a36c826d5c32ef5d05fba9d; run dir holds no legs/env file (pre-legrun era); env is whatever the driver script exported	-
+gleng_rp1_b12	NO-DIR-FOUND	-	-	no run directory found by name to depth 3 under ~/rung3	-
+gleng_rp2_b12	NO-DIR-FOUND	-	-	no run directory found by name to depth 3 under ~/rung3	-
+gleng_cctl_b12	VERIFIED-LEDGER-NAMES	gleng_pt/cctl	ledger.tsv	c7fc058b50d5949c268422e2eea62110	101
+gleng_cctl_b12	VERIFIED-LEDGER-NAMES	gleng_pt/cctl	head.out	c5e306385a6b7158fc389103830a5b8c	17697
+gleng_cctl_b12	VERIFIED-LEDGER-NAMES	gleng_pt/cctl	covout.txt	c11dfa5c58a70baf900599f4a756322f	29002
+gleng_cctl_b12	VERIFIED-LEDGER-NAMES	gleng_pt/cctl	head.err	9dabf6b988ead0c6bfd8b9cf192551de	51
+gleng_cctl_b12	VERIFIED-LEDGER-NAMES	gleng_pt/cctl	head.rc	897316929176464ebc9ad085f31e7284	2
+gleng_cctl_b12	VERIFIED-LEDGER-NAMES	gleng_pt/cctl	same.rc	897316929176464ebc9ad085f31e7284	2
+gleng_cctl_b12	VERIFIED-LEDGER-NAMES	gleng_pt/cctl	rot.rc	897316929176464ebc9ad085f31e7284	2
+gleng_cctl_b12	VERIFIED-LEDGER-NAMES	gleng_pt/cctl	same.out	b1c3324a8ba0570a50f9dea2e092797c	212
+gleng_cctl_b12	VERIFIED-LEDGER-NAMES	gleng_pt/cctl	rot.out	b1c3324a8ba0570a50f9dea2e092797c	212
+gleng_cctl_b12	VERIFIED-LEDGER-NAMES	gleng_pt/cctl	same.tsv	03d0198200b75d959fa1ac930447321d	101
+gleng_cctl_b12	VERIFIED-LEDGER-NAMES	gleng_pt/cctl	rot.tsv	c7fc058b50d5949c268422e2eea62110	101
+gleng_cctl_b12	VERIFIED-LEDGER-NAMES	gleng_pt/cctl	image_md5.txt	0a5cc9619395bf9d28dd8e752522b2ce	33
+gleng_cctl_b12	VERIFIED-LEDGER-NAMES	gleng_pt/cctl	stock_md5.txt	09f048295868b7394b95014232af65e8	33
+gleng_cctl_b12	VERIFIED-LEDGER-NAMES	gleng_pt/cctl	DONE	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_cctl_b12	VERIFIED-LEDGER-NAMES	gleng_pt/cctl	NOTE	driver gleng_pt_real.sh md5 e58abc5a8b78ca4f15982a89a41d5225 (Dec 19 18:53) + gleng_pt_real_nolc.sh d458cadf4a36c826d5c32ef5d05fba9d; run dir holds no legs/env file (pre-legrun era); env is whatever the driver script exported	-
+gld_ks_h6	NO-DIR-FOUND	-	-	no run directory found by name to depth 3 under ~/rung3	-
+gleng_vc_b12	NO-DIR-FOUND	-	-	no run directory found by name to depth 3 under ~/rung3	-
+gleng_rp3_b12	NO-DIR-FOUND	-	-	no run directory found by name to depth 3 under ~/rung3	-
+gleng_h7_gle	VERIFIED-LEDGER-NAMES	gleng_pt/h7_gle	ledger.tsv	7b6a4ff63455692ad3753f387cf9b40c	322
+gleng_h7_gle	VERIFIED-LEDGER-NAMES	gleng_pt/h7_gle	head.out	db18dc2adaf90f75a6a2f01e587a5af7	117961
+gleng_h7_gle	VERIFIED-LEDGER-NAMES	gleng_pt/h7_gle	covout.txt	63cd6a74dcdf6b66960fc8f8d4f5393f	85232
+gleng_h7_gle	VERIFIED-LEDGER-NAMES	gleng_pt/h7_gle	head.err	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_h7_gle	VERIFIED-LEDGER-NAMES	gleng_pt/h7_gle	head.rc	897316929176464ebc9ad085f31e7284	2
+gleng_h7_gle	VERIFIED-LEDGER-NAMES	gleng_pt/h7_gle	same.rc	897316929176464ebc9ad085f31e7284	2
+gleng_h7_gle	VERIFIED-LEDGER-NAMES	gleng_pt/h7_gle	rot.rc	897316929176464ebc9ad085f31e7284	2
+gleng_h7_gle	VERIFIED-LEDGER-NAMES	gleng_pt/h7_gle	same.out	f07449494638d96fda38235d3db78d55	212
+gleng_h7_gle	VERIFIED-LEDGER-NAMES	gleng_pt/h7_gle	rot.out	bb1b1f5a7aed553e70e5cdf4e6ca1243	36715
+gleng_h7_gle	VERIFIED-LEDGER-NAMES	gleng_pt/h7_gle	same.tsv	046c921b15dcbaac35c79df6f2c7752c	319
+gleng_h7_gle	VERIFIED-LEDGER-NAMES	gleng_pt/h7_gle	rot.tsv	a433485dddbd85edcbc5ad684dc192bc	322
+gleng_h7_gle	VERIFIED-LEDGER-NAMES	gleng_pt/h7_gle	image_md5.txt	cdab5b236a90eab948d3c1b0c36a2799	33
+gleng_h7_gle	VERIFIED-LEDGER-NAMES	gleng_pt/h7_gle	stock_md5.txt	09f048295868b7394b95014232af65e8	33
+gleng_h7_gle	VERIFIED-LEDGER-NAMES	gleng_pt/h7_gle	DONE	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_h7_gle	VERIFIED-LEDGER-NAMES	gleng_pt/h7_gle	NOTE	driver gleng_pt_real.sh md5 e58abc5a8b78ca4f15982a89a41d5225 (Dec 19 18:53) + gleng_pt_real_nolc.sh d458cadf4a36c826d5c32ef5d05fba9d; run dir holds no legs/env file (pre-legrun era); env is whatever the driver script exported	-
+gld_h7_rz	NAME-MATCHED-UNVERIFIED	fnf_F/d_ctl/rz	-	dir candidate by name only; its ledger names are not a superset of the repo run ledger or it has no ledger.tsv (solo/sbs layout)	-
+gld_h7_sp_gld_updatetexturetargetdirtymask	NAME-MATCHED-UNVERIFIED	fnf_F/d_solo7sp/s_gld_updatetexturetargetdirtymask	-	dir candidate by name only; its ledger names are not a superset of the repo run ledger or it has no ledger.tsv (solo/sbs layout)	-
+gld_h7_sp_gld_resetprogramentrydefaults	NAME-MATCHED-UNVERIFIED	fnf_F/d_solo7sp/s_gld_resetprogramentrydefaults	-	dir candidate by name only; its ledger names are not a superset of the repo run ledger or it has no ledger.tsv (solo/sbs layout)	-
+gld_h7_sp_gld_removeprogramfromlist	NAME-MATCHED-UNVERIFIED	fnf_F/d_solo7sp/s_gld_removeprogramfromlist	-	dir candidate by name only; its ledger names are not a superset of the repo run ledger or it has no ledger.tsv (solo/sbs layout)	-
+gld_h7_sp_extvs_getsymbolstorageinfo	NAME-MATCHED-UNVERIFIED	fnf_F/d_solo7sp/s_extvs_getsymbolstorageinfo	-	dir candidate by name only; its ledger names are not a superset of the repo run ledger or it has no ledger.tsv (solo/sbs layout)	-
+gld_h7_sp_gld_transformclipplanes	NAME-MATCHED-UNVERIFIED	fnf_F/d_solo7sp/s_gld_transformclipplanes	-	dir candidate by name only; its ledger names are not a superset of the repo run ledger or it has no ledger.tsv (solo/sbs layout)	-
+gld_h7_sp_r300vma_copycontrolflowtooutput	NAME-MATCHED-UNVERIFIED	fnf_F/d_solo7sp/s_r300vma_copycontrolflowtooutput	-	dir candidate by name only; its ledger names are not a superset of the repo run ledger or it has no ledger.tsv (solo/sbs layout)	-
+gld_h7_sp_r520ma_settexcompareflags	NAME-MATCHED-UNVERIFIED	fnf_F/d_solo7sp/s_r520ma_settexcompareflags	-	dir candidate by name only; its ledger names are not a superset of the repo run ledger or it has no ledger.tsv (solo/sbs layout)	-
+gld_h7_sp_extvs_preparehardwareprogram	NAME-MATCHED-UNVERIFIED	fnf_F/d_solo7sp/s_extvs_preparehardwareprogram	-	dir candidate by name only; its ledger names are not a superset of the repo run ledger or it has no ledger.tsv (solo/sbs layout)	-
+gld_h7_sp_extvs_preparehardwareprogram	NAME-MATCHED-UNVERIFIED	fnf_F/d_solo7sp/s_extvs_preparehardwareprogram_b	-	dir candidate by name only; its ledger names are not a superset of the repo run ledger or it has no ledger.tsv (solo/sbs layout)	-
+gld_h7_sp_extvs_preparehardwareprogram_b	NAME-MATCHED-UNVERIFIED	fnf_F/d_solo7sp/s_extvs_getsymbolstorageinfo	-	dir candidate by name only; its ledger names are not a superset of the repo run ledger or it has no ledger.tsv (solo/sbs layout)	-
+gld_h7_sp_extvs_preparehardwareprogram_b	NAME-MATCHED-UNVERIFIED	fnf_F/d_solo7sp/s_extvs_preparehardwareprogram_b	-	dir candidate by name only; its ledger names are not a superset of the repo run ledger or it has no ledger.tsv (solo/sbs layout)	-
+gld_h7_sp_extvs_preparehardwareprogram_b	NAME-MATCHED-UNVERIFIED	fnf_F/d_solo7sp/s_r300vma_assembleinstruction	-	dir candidate by name only; its ledger names are not a superset of the repo run ledger or it has no ledger.tsv (solo/sbs layout)	-
+gld_h7_sp_irinst_query68andword4fnotmasked	NAME-MATCHED-UNVERIFIED	fnf_F/d_solo7sp/s_irinst_query68andword4fnotmasked	-	dir candidate by name only; its ledger names are not a superset of the repo run ledger or it has no ledger.tsv (solo/sbs layout)	-
+gld_h7_sp_r300vma_assembleinstruction	NAME-MATCHED-UNVERIFIED	fnf_F/d_solo7sp/s_r300vma_assembleinstruction	-	dir candidate by name only; its ledger names are not a superset of the repo run ledger or it has no ledger.tsv (solo/sbs layout)	-
+gleng_ov_trueext_dec20	NO-DIR-FOUND	-	-	no run directory found by name to depth 3 under ~/rung3	-
+gld_h7_sp2_dlist_pushback	NAME-MATCHED-UNVERIFIED	fnf_F/d_solo7sp/s2_dlist__pushback	-	dir candidate by name only; its ledger names are not a superset of the repo run ledger or it has no ledger.tsv (solo/sbs layout)	-
+gld_h7_sp2_dlist_pushfront	NAME-MATCHED-UNVERIFIED	fnf_F/d_solo7sp/s2_dlist__pushfront	-	dir candidate by name only; its ledger names are not a superset of the repo run ledger or it has no ledger.tsv (solo/sbs layout)	-
+gld_h7_sp2_r300_setoutputdest	NAME-MATCHED-UNVERIFIED	fnf_F/d_solo7sp/s2_r300machineassembler__setoutputdestinati	-	dir candidate by name only; its ledger names are not a superset of the repo run ledger or it has no ledger.tsv (solo/sbs layout)	-
+gld_h7_sp2_r300_settempdest	NAME-MATCHED-UNVERIFIED	fnf_F/d_solo7sp/s2_r300machineassembler__settempdestination	-	dir candidate by name only; its ledger names are not a superset of the repo run ledger or it has no ledger.tsv (solo/sbs layout)	-
+gld_h7_sp2_r520_vslot23	NAME-MATCHED-UNVERIFIED	fnf_F/d_solo7sp/s2_r520machineassembler__vslot23_emittexrec	-	dir candidate by name only; its ledger names are not a superset of the repo run ledger or it has no ledger.tsv (solo/sbs layout)	-
+gld_h7_sp2_r520_vslot72	NAME-MATCHED-UNVERIFIED	fnf_F/d_solo7sp/s2_r520machineassembler__vslot72_settempdes	-	dir candidate by name only; its ledger names are not a superset of the repo run ledger or it has no ledger.tsv (solo/sbs layout)	-
+gld_h7_sp2_r520_vslot73	NAME-MATCHED-UNVERIFIED	fnf_F/d_solo7sp/s2_r520machineassembler__vslot73_setoutputd	-	dir candidate by name only; its ledger names are not a superset of the repo run ledger or it has no ledger.tsv (solo/sbs layout)	-
+gld_h7_sp2_r520_vslot74	NAME-MATCHED-UNVERIFIED	fnf_F/d_solo7sp/s2_r520machineassembler__vslot74_setpredica	-	dir candidate by name only; its ledger names are not a superset of the repo run ledger or it has no ledger.tsv (solo/sbs layout)	-
+gleng_h7_ov2	VERIFIED-LEDGER-NAMES	gleng_pt/h7_ov2	ledger.tsv	92278b167db8331fe94e7ea662e45074	226
+gleng_h7_ov2	VERIFIED-LEDGER-NAMES	gleng_pt/h7_ov2	head.out	c5ef0b18cde767e4290892121cea8947	137159
+gleng_h7_ov2	VERIFIED-LEDGER-NAMES	gleng_pt/h7_ov2	covout.txt	692b2f14f39d75570878ed1418413657	127428
+gleng_h7_ov2	VERIFIED-LEDGER-NAMES	gleng_pt/h7_ov2	head.err	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_h7_ov2	VERIFIED-LEDGER-NAMES	gleng_pt/h7_ov2	head.rc	897316929176464ebc9ad085f31e7284	2
+gleng_h7_ov2	VERIFIED-LEDGER-NAMES	gleng_pt/h7_ov2	same.rc	897316929176464ebc9ad085f31e7284	2
+gleng_h7_ov2	VERIFIED-LEDGER-NAMES	gleng_pt/h7_ov2	rot.rc	897316929176464ebc9ad085f31e7284	2
+gleng_h7_ov2	VERIFIED-LEDGER-NAMES	gleng_pt/h7_ov2	same.out	e84e25f151d3719e81a946b7254c2690	212
+gleng_h7_ov2	VERIFIED-LEDGER-NAMES	gleng_pt/h7_ov2	rot.out	13530b8c83a066be3411efe2a649de0d	114697
+gleng_h7_ov2	VERIFIED-LEDGER-NAMES	gleng_pt/h7_ov2	same.tsv	66572dd41bd81fb22934b003de75dfce	226
+gleng_h7_ov2	VERIFIED-LEDGER-NAMES	gleng_pt/h7_ov2	rot.tsv	e7faae7dd7c608be9e2751371f08386b	226
+gleng_h7_ov2	VERIFIED-LEDGER-NAMES	gleng_pt/h7_ov2	image_md5.txt	cdab5b236a90eab948d3c1b0c36a2799	33
+gleng_h7_ov2	VERIFIED-LEDGER-NAMES	gleng_pt/h7_ov2	stock_md5.txt	09f048295868b7394b95014232af65e8	33
+gleng_h7_ov2	VERIFIED-LEDGER-NAMES	gleng_pt/h7_ov2	DONE	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_h7_ov2	VERIFIED-LEDGER-NAMES	gleng_pt/h7_ov2	NOTE	driver gleng_pt_real.sh md5 e58abc5a8b78ca4f15982a89a41d5225 (Dec 19 18:53) + gleng_pt_real_nolc.sh d458cadf4a36c826d5c32ef5d05fba9d; run dir holds no legs/env file (pre-legrun era); env is whatever the driver script exported	-
+gld_h7_sp2_lane_buildselect	NAME-MATCHED-UNVERIFIED	fnf_F/d_solo7sp/s2_lanebytes__buildselectwordofzerolanes	-	dir candidate by name only; its ledger names are not a superset of the repo run ledger or it has no ledger.tsv (solo/sbs layout)	-
+gld_h7_sp2_lane_clearset	NAME-MATCHED-UNVERIFIED	fnf_F/d_solo7sp/s2_lanebytes__clearsetlanes	-	dir candidate by name only; its ledger names are not a superset of the repo run ledger or it has no ledger.tsv (solo/sbs layout)	-
+gld_h7_sp2_laneinfo_10e7b8	NAME-MATCHED-UNVERIFIED	fnf_F/d_solo7sp/s2_laneinfo__ctor_10e7b8	-	dir candidate by name only; its ledger names are not a superset of the repo run ledger or it has no ledger.tsv (solo/sbs layout)	-
+gld_h7_sp2_laneinfo_10e814	NAME-MATCHED-UNVERIFIED	fnf_F/d_solo7sp/s2_laneinfo__ctor_10e814	-	dir candidate by name only; its ledger names are not a superset of the repo run ledger or it has no ledger.tsv (solo/sbs layout)	-
+va_h7_sp_deint_field_quad	NAME-MATCHED-UNVERIFIED	fnf_F/d_solo7sp/s4_ava_emit_deint_field_quad	-	dir candidate by name only; its ledger names are not a superset of the repo run ledger or it has no ledger.tsv (solo/sbs layout)	-
+va_h7_sp_textured_quad	NAME-MATCHED-UNVERIFIED	fnf_F/d_solo7sp/s4_ava_emit_textured_quad	-	dir candidate by name only; its ledger names are not a superset of the repo run ledger or it has no ledger.tsv (solo/sbs layout)	-
+gleng_h7_c3ub	NO-DIR-FOUND	-	-	no run directory found by name to depth 3 under ~/rung3	-
+va_h7_sp_clear_list_marker	NAME-MATCHED-UNVERIFIED	fnf_F/d_solo7sp/s4_ava_clear_list_marker	-	dir candidate by name only; its ledger names are not a superset of the repo run ledger or it has no ledger.tsv (solo/sbs layout)	-
+va_h7_sp_clear_list_marker	NAME-MATCHED-UNVERIFIED	fnf_F/d_solo7sp/s7_ava_clear_list_marker	-	dir candidate by name only; its ledger names are not a superset of the repo run ledger or it has no ledger.tsv (solo/sbs layout)	-
+gleng_h7_bulk0	VERIFIED-LEDGER-NAMES	gleng_pt/h7_bulk0	ledger.tsv	abd4a2246bea1f78128bd026c481b123	11946
+gleng_h7_bulk0	VERIFIED-LEDGER-NAMES	gleng_pt/h7_bulk0	head.out	10ba8d51dd9994edd1c8ea851e23c22d	4125433
+gleng_h7_bulk0	VERIFIED-LEDGER-NAMES	gleng_pt/h7_bulk0	covout.txt	78b266725348bf2bdd33169e7b9e0cda	5131542
+gleng_h7_bulk0	VERIFIED-LEDGER-NAMES	gleng_pt/h7_bulk0	head.err	178c614233d0e1aae398b3f8e6735aad	36747
+gleng_h7_bulk0	VERIFIED-LEDGER-NAMES	gleng_pt/h7_bulk0	head.rc	897316929176464ebc9ad085f31e7284	2
+gleng_h7_bulk0	VERIFIED-LEDGER-NAMES	gleng_pt/h7_bulk0	same.rc	897316929176464ebc9ad085f31e7284	2
+gleng_h7_bulk0	VERIFIED-LEDGER-NAMES	gleng_pt/h7_bulk0	rot.rc	897316929176464ebc9ad085f31e7284	2
+gleng_h7_bulk0	VERIFIED-LEDGER-NAMES	gleng_pt/h7_bulk0	same.out	5578bca4f885531b58563e8e63d12a65	4772
+gleng_h7_bulk0	VERIFIED-LEDGER-NAMES	gleng_pt/h7_bulk0	rot.out	9b8eacdb175dfcefdd878c0425695cd6	2340163
+gleng_h7_bulk0	VERIFIED-LEDGER-NAMES	gleng_pt/h7_bulk0	same.tsv	4600998d64d94fcdaf45c51621ea2cf2	11946
+gleng_h7_bulk0	VERIFIED-LEDGER-NAMES	gleng_pt/h7_bulk0	rot.tsv	5a9fbbcc48517755d0d0975d8c94dd09	11946
+gleng_h7_bulk0	VERIFIED-LEDGER-NAMES	gleng_pt/h7_bulk0	image_md5.txt	cdab5b236a90eab948d3c1b0c36a2799	33
+gleng_h7_bulk0	VERIFIED-LEDGER-NAMES	gleng_pt/h7_bulk0	stock_md5.txt	09f048295868b7394b95014232af65e8	33
+gleng_h7_bulk0	VERIFIED-LEDGER-NAMES	gleng_pt/h7_bulk0	DONE	d41d8cd98f00b204e9800998ecf8427e	0
+gleng_h7_bulk0	VERIFIED-LEDGER-NAMES	gleng_pt/h7_bulk0	NOTE	driver gleng_pt_real.sh md5 e58abc5a8b78ca4f15982a89a41d5225 (Dec 19 18:53) + gleng_pt_real_nolc.sh d458cadf4a36c826d5c32ef5d05fba9d; run dir holds no legs/env file (pre-legrun era); env is whatever the driver script exported	-
