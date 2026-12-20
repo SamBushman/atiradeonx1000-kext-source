@@ -1,0 +1,42 @@
+97c165cc	mfspr	r0,lr
+97c165d0	stmw	r27,0xffec(r1)
+97c165d4	stw	r0,0x8(r1)
+97c165d8	bcl	20,31,0x97c165dc
+97c165dc	stwu	r1,0xff80(r1)
+97c165e0	mfspr	r31,lr
+97c165e4	lwz	r9,0x4(r3)
+97c165e8	or	r30,r3,r3
+97c165ec	addi	r0,r9,0xd
+97c165f0	cmplwi	cr7,r0,0x80
+97c165f4	bgt	cr7,0x97c1660c
+97c165f8	addis	r2,r31,0xff6
+97c165fc	lwz	r2,0x5b0c(r2)
+97c16600	lwz	r0,_ZNKSs6lengthEv.eh(r2)
+97c16604	cmpwi	cr7,r0,_ZNKSs6lengthEv.eh
+97c16608	ble	cr7,0x97c16614
+97c1660c	bl	0x97c1ed80	; symbol stub for: __ZdlPv
+97c16610	b	0x97c16660
+97c16614	addi	r2,r9,0x14
+97c16618	addis	r9,r31,0xff6
+97c1661c	rlwinm	r2,r2,31,1,29
+97c16620	lwz	r27,0x5b04(r9)
+97c16624	addi	r29,r2,0xfffc
+97c16628	addis	r2,r31,0xff6
+97c1662c	lwz	r28,0x5b08(r2)
+97c16630	or	r3,r27,r27
+97c16634	bl	0x97c1f260	; symbol stub for: _pthread_mutex_lock
+97c16638	lwzx	r0,r29,r28
+97c1663c	or	r3,r27,r27
+97c16640	stw	r0,_ZNKSs6lengthEv.eh(r30)
+97c16644	stwx	r30,r29,r28
+97c16648	bl	0x97c1f200	; symbol stub for: _pthread_mutex_unlock
+97c1664c	b	0x97c16660
+97c16650	cmpwi	cr7,r4,0xffff
+97c16654	beq	cr7,0x97c1665c
+97c16658	bl	0x97c23700	; symbol stub for: __Unwind_Resume
+97c1665c	bl	0x97c23940	; symbol stub for: ___cxa_call_unexpected
+97c16660	lwz	r0,0x88(r1)
+97c16664	addi	r1,r1,0x80
+97c16668	lmw	r27,0xffec(r1)
+97c1666c	mtspr	lr,r0
+97c16670	blr

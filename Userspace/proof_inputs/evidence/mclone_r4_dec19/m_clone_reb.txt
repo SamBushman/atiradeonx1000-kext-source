@@ -1,0 +1,40 @@
+000b9d90	mfspr	r0,lr
+000b9d94	stmw	r28,0xfff0(r1)
+000b9d98	or	r28,r3,r3
+000b9d9c	stw	r0,0x8(r1)
+000b9da0	stwu	r1,0xffb0(r1)
+000b9da4	nop
+000b9da8	nop
+000b9dac	lwz	r0,__mh_dylib_header(r3)
+000b9db0	lwz	r3,0x4(r3)
+000b9db4	add	r5,r5,r0
+000b9db8	cmplw	cr7,r5,r3
+000b9dbc	ble	cr7,0xb9de0
+000b9dc0	cmplwi	cr7,r5,0xfe3
+000b9dc4	ble	cr7,0xb9de0
+000b9dc8	rlwinm	r3,r3,1,0,30
+000b9dcc	cmplw	cr7,r5,r3
+000b9dd0	ble	cr7,0xb9de4
+000b9dd4	nop
+000b9dd8	nop
+000b9ddc	nop
+000b9de0	or	r3,r5,r5
+000b9de4	bl	__ZNSs4_Rep9_S_createEmRKSaIcE
+000b9de8	lwz	r5,__mh_dylib_header(r28)
+000b9dec	or	r29,r3,r3
+000b9df0	cmpwi	cr7,r5,__mh_dylib_header
+000b9df4	bne	cr7,0xb9e10
+000b9df8	addi	r30,r3,0xc
+000b9dfc	li	r0,__mh_dylib_header
+000b9e00	b	0xb9e24
+000b9e04	nop
+000b9e08	nop
+000b9e0c	nop
+000b9e10	addi	r30,r3,0xc
+000b9e14	addi	r4,r28,0xc
+000b9e18	or	r3,r30,r30
+000b9e1c	bl	0xcf558	; symbol stub for: _memcpy
+000b9e20	lwz	r0,__mh_dylib_header(r28)
+000b9e24	stw	r0,__mh_dylib_header(r29)
+000b9e28	addi	r1,r1,0x50
+000b9e2c	or	r3,r30,r30

@@ -1,0 +1,103 @@
+97c16430	mfspr	r0,lr
+97c16434	bcl	20,31,0x97c16438
+97c16438	stw	r0,0x8(r1)
+97c1643c	lis	r0,0x3fff
+97c16440	ori	r0,r0,0xfffc
+97c16444	stmw	r26,0xffe8(r1)
+97c16448	cmplw	cr7,r3,r0
+97c1644c	stwu	r1,0xff80(r1)
+97c16450	mfspr	r31,lr
+97c16454	or	r29,r3,r3
+97c16458	ble+	cr7,0x97c16468
+97c1645c	addis	r3,r31,0x1
+97c16460	addi	r3,r3,0x1a44
+97c16464	bl	0x97c1e720	; symbol stub for: __ZSt20__throw_length_errorPKc
+97c16468	addi	r0,r29,0x1d
+97c1646c	addi	r30,r29,0xd
+97c16470	cmplwi	cr7,r0,0x1000
+97c16474	ble	cr7,0x97c16488
+97c16478	rlwinm	r0,r0,0,20,31
+97c1647c	subfic	r0,r0,0x1000
+97c16480	rlwinm	r0,r0,0,20,31
+97c16484	b	0x97c1649c
+97c16488	cmplwi	cr7,r30,0x80
+97c1648c	ble	cr7,0x97c164a4
+97c16490	rlwinm	r0,r0,0,25,31
+97c16494	subfic	r0,r0,0x80
+97c16498	rlwinm	r0,r0,0,25,31
+97c1649c	add	r29,r29,r0
+97c164a0	addi	r30,r29,0xd
+97c164a4	cmpwi	cr7,r30,_ZNKSs6lengthEv.eh
+97c164a8	li	r3,_ZNKSs6lengthEv.eh
+97c164ac	beq	cr7,0x97c165a8
+97c164b0	addis	r27,r31,0xff6
+97c164b4	lwz	r28,0x5cb0(r27)
+97c164b8	lwz	r0,_ZNKSs6lengthEv.eh(r28)
+97c164bc	cmpwi	cr7,r0,_ZNKSs6lengthEv.eh
+97c164c0	bne+	cr7,0x97c164fc
+97c164c4	addis	r3,r31,0x1
+97c164c8	addi	r3,r3,0x3848
+97c164cc	bl	0x97c1f280	; symbol stub for: _getenv
+97c164d0	cmpwi	cr7,r3,_ZNKSs6lengthEv.eh
+97c164d4	beq	cr7,0x97c164ec
+97c164d8	lwarx	r2,0,r28
+97c164dc	addi	r2,r2,0x1
+97c164e0	stwcx.	r2,0,r28
+97c164e4	bne-	0x97c164d8
+97c164e8	b	0x97c164fc
+97c164ec	lwarx	r2,0,r28
+97c164f0	addi	r2,r2,0xffff
+97c164f4	stwcx.	r2,0,r28
+97c164f8	bne-	0x97c164ec
+97c164fc	cmplwi	cr7,r30,0x80
+97c16500	bgt	cr7,0x97c16514
+97c16504	lwz	r2,0x5cb0(r27)
+97c16508	lwz	r0,_ZNKSs6lengthEv.eh(r2)
+97c1650c	cmpwi	cr7,r0,_ZNKSs6lengthEv.eh
+97c16510	ble	cr7,0x97c16524
+97c16514	or	r3,r30,r30
+97c16518	bl	0x97c1ea80	; symbol stub for: __Znwm
+97c1651c	or	r30,r3,r3
+97c16520	b	0x97c16594
+97c16524	addi	r30,r30,0x7
+97c16528	addis	r27,r31,0xff6
+97c1652c	rlwinm	r2,r30,31,1,29
+97c16530	lwz	r3,0x5ca8(r27)
+97c16534	addi	r28,r2,0xfffc
+97c16538	addis	r2,r31,0xff6
+97c1653c	lwz	r26,0x5cac(r2)
+97c16540	bl	0x97c1f260	; symbol stub for: _pthread_mutex_lock
+97c16544	lwzx	r3,r28,r26
+97c16548	cmpwi	cr7,r3,_ZNKSs6lengthEv.eh
+97c1654c	bne+	cr7,0x97c16560
+97c16550	rlwinm	r3,r30,0,0,28
+97c16554	bl	0x97c1f240	; symbol stub for: __ZNSt24__default_alloc_templateILb1ELi0EE9_S_refillEm
+97c16558	or	r30,r3,r3
+97c1655c	b	0x97c1656c
+97c16560	lwz	r0,_ZNKSs6lengthEv.eh(r3)
+97c16564	or	r30,r3,r3
+97c16568	stwx	r0,r28,r26
+97c1656c	cmpwi	cr7,r30,_ZNKSs6lengthEv.eh
+97c16570	bne+	cr7,0x97c1658c
+97c16574	bl	0x97c1f220	; symbol stub for: __ZSt17__throw_bad_allocv
+97c16578	b	0x97c1658c
+97c1657c	or	r30,r3,r3
+97c16580	lwz	r3,0x5ca8(r27)
+97c16584	bl	0x97c1f200	; symbol stub for: _pthread_mutex_unlock
+97c16588	b	0x97c165a0
+97c1658c	lwz	r3,0x5ca8(r27)
+97c16590	bl	0x97c1f200	; symbol stub for: _pthread_mutex_unlock
+97c16594	or	r3,r30,r30
+97c16598	b	0x97c165a8
+97c1659c	or	r30,r3,r3
+97c165a0	or	r3,r30,r30
+97c165a4	bl	0x97c23700	; symbol stub for: __Unwind_Resume
+97c165a8	li	r0,_ZNKSs6lengthEv.eh
+97c165ac	stw	r29,0x4(r3)
+97c165b0	stw	r0,_ZNKSs6lengthEv.eh(r3)
+97c165b4	stw	r0,0x8(r3)
+97c165b8	lwz	r0,0x88(r1)
+97c165bc	addi	r1,r1,0x80
+97c165c0	lmw	r26,0xffe8(r1)
+97c165c4	mtspr	lr,r0
+97c165c8	blr
