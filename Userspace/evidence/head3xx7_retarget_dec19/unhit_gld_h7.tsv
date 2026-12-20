@@ -1,0 +1,15 @@
+GLDriver	gldUpdateTextureTargetDirtyMask	7	5	3e200,3e230
+GLDriver	gldResetProgramEntryDefaults	4	2	4aa9c,4aac0
+GLDriver	gldRemoveProgramFromList	3	2	4b5b0
+GLDriver	extvsGetSymbolStorageInfo	4	2	530d0,530dc
+GLDriver	gld_transformClipPlanes	10	9	a8a90
+GLDriver	FudoPs__vslot69_shouldFlattenIf	24	2	12c168,12c170,12c180,12c188,12c190,12c198,12c1a8,12c1b0,12c1bc,12c1c8,12c1f0,12c210,12c218,12c220,12c228,12c230,12c23c,12c264,12c280,12c2b0,12c2b8,12c2bc
+GLDriver	R300VMachineAssembler__copyControlFlowToOutput	4	1	19a49c,19a4a4,19a504
+GLDriver	R300VMachineAssembler__transitionState	13	11	19a5dc,19a5e4
+GLDriver	R520MachineAssembler__vslot79_setTexCompareFlags	15	8	19fe4c,19fea4,19feb4,19fec8,19fed8,19feec,19fefc
+GLDriver	gldRemoveProgramFromList	3	2	4b5b0
+GLDriver	extvsPrepareHardwareProgram	554	2	5f850,5f85c,5f870,5f87c,5f894,5f8a4,5f8c0,5f8d4,5f8e0,5f8e8,5f8f0,5f8f8,5f900,5f904,5f90c,5f910,5f918,5f920,5f924,5f92c,5f93c,5f948,5f954,5f96c,5f978,5f994,5f9a0,5f9bc,5f9c8,5f9e8,5f9f0,5fa00,5fa40,5f
+GLDriver	IRInst__query68AndWord4fNotMasked	7	1	10e76c,10e774,10e780,10e798,10e7a0,10e7a4
+GLDriver	Compiler__initStaticLocals	1522	1269	116014,1160a4,11612c,1161b4,11623c,1162c4,11634c,1163d8,11646c,1164e8,116564,1165ec,116674,1166fc,116784,11680c,116894,11691c,1169a4,116a2c,116ab4,116b3c,116bc4,116c4c,116cd4,116d5c,116de4,116e6c,116e
+GLDriver	R300VMachineAssembler__vslot14_assembleInstruction	38	1	19d228,19d230,19d234,19d250,19d258,19d264,19d27c,19d284,19d290,19d29c,19d2b4,19d2bc,19d2c8,19d2d0,19d2e0,19d2e4,19d2fc,19d314,19d31c,19d334,19d338,19d348,19d360,19d368,19d380,19d384,19d390,19d3a0,19d3
+GLDriver	Compiler__initStaticLocals	1522	1269	116014,1160a4,11612c,1161b4,11623c,1162c4,11634c,1163d8,11646c,1164e8,116564,1165ec,116674,1166fc,116784,11680c,116894,11691c,1169a4,116a2c,116ab4,116b3c,116bc4,116c4c,116cd4,116d5c,116de4,116e6c,116e
