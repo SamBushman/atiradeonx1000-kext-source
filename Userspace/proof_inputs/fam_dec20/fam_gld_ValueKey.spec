@@ -331,7 +331,7 @@ type R1x3_FM_IRIL 0x1c0
   ptr 0x158 FM_BLOCK
   set 0x14c 0x77
   pick 0x120 0x0 0x1 0xffffffff
-type R1x7_R1x6_R1x5_R1x3_R1x2_R1x1_R1x0_FM_VKEY 0x240
+type R1x7_R1x6_R1x5_R1x3__a41a8b5e 0x240
   ptr 0xb0 R1x3_FM_IRIL
   ptr 0x238 FM_COMP
   pick 0x224 0 0x01010101
@@ -385,7 +385,7 @@ type R2x11_FM_IRIL 0x1c0
   ptr 0x158 FM_BLOCK
   set 0x14c 0x77
   pick 0x120 0x0 0x1 0xffffffff
-type R2x14_R2x13_R2x11_R2x10_R2x9_R2x8_FM_VKEY 0x240
+type R2x14_R2x13_R2x11_R2_dcc8ea71 0x240
   ptr 0xb0 R2x11_FM_IRIL
   ptr 0x238 FM_COMP
   pick 0x224 0 0x01010101
@@ -968,10 +968,10 @@ func ValueKey__commonLaneValue
   arg 2 ptr FM_IRI
 func ValueKey__computeLaneRangeClasses
   gcall @IS Compiler__initStaticLocals 0
-  arg 0 ptr R2x14_R2x13_R2x11_R2x10_R2x9_R2x8_FM_VKEY
+  arg 0 ptr R2x14_R2x13_R2x11_R2_dcc8ea71
 func ValueKey__computeLaneCompareCodes
   gcall @IS Compiler__initStaticLocals 0
-  arg 0 ptr R1x7_R1x6_R1x5_R1x3_R1x2_R1x1_R1x0_FM_VKEY
+  arg 0 ptr R1x7_R1x6_R1x5_R1x3__a41a8b5e
 func ValueKey__sourcesEqualOnWrittenLanes
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY

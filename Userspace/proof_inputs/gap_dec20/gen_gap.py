@@ -79,3 +79,4 @@ open('fam_gap_gleng.spec','w').write('\n'.join(out)+'\n')
 open('fam_gap_gleng.rows.tsv','w').write('#row\tn_guards_traced\tfields_args_driven\n'+''.join('%s\t%d\t%s\n'%x for x in rowsout))
 open('gap_unresolved.tsv','w').write('#row\tleader\twhy\tdetail\n'+''.join('%s\t%s\t%s\t%s\n'%x for x in unres))
 print(len(rowsout),'rows with traced guards;',len(unres),'unresolved guards;',len({u[0] for u in unres}-set(guards)),'rows with none traced')
+import subprocess,sys;subprocess.check_call([sys.executable,'../fam_dec20/shortnames.py','fam_gap_gleng.spec'])  # names must be <=31 chars

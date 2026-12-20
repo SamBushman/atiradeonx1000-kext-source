@@ -100,7 +100,7 @@ func _glBlendColor_Exec
   arg 2 pick 0 1 2 3 4 0x1700
   arg 3 pick 0 1 2 3 4 0x1700
   arg 4 pick 0 1 2 3 4 0x1700
-type GAP_CTX__glBlendEquationSeparateEXT_Exec 0x5600
+type GAP_CTX__glBlendEqua_7d2d6264 0x5600
   fnrecw 0x4884
   fnrecw 0x28
   fnrecp 0x4de0
@@ -118,11 +118,11 @@ type GAP_CTX__glBlendEquationSeparateEXT_Exec 0x5600
   set 0x4a6c 0
   pick 0x4a10 0xffff0000 0x0 0x10000 0x80000000
 func _glBlendEquationSeparateEXT_Exec
-  arg 0 ptr GAP_CTX__glBlendEquationSeparateEXT_Exec
+  arg 0 ptr GAP_CTX__glBlendEqua_7d2d6264
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0 1 2 3 4 0x1700
 func _glBlendEquationSeparateEXT_Exec
-  arg 0 ptr GAP_CTX__glBlendEquationSeparateEXT_Exec
+  arg 0 ptr GAP_CTX__glBlendEqua_7d2d6264
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0 1 2 3 4 0x1700
 type GAP_CTX__glBlendEquation_Exec 0x5600
@@ -148,7 +148,7 @@ func _glBlendEquation_Exec
 func _glBlendEquation_Exec
   arg 0 ptr GAP_CTX__glBlendEquation_Exec
   arg 1 pick 0 1 2 3 4 0x1700
-type GAP_CTX__glBlendFuncSeparate_Exec 0x5600
+type GAP_CTX__glBlendFunc_db40d016 0x5600
   fnrecw 0x4884
   fnrecw 0x28
   fnrecp 0x4de0
@@ -166,13 +166,13 @@ type GAP_CTX__glBlendFuncSeparate_Exec 0x5600
   set 0x4a6c 0
   pick 0x4a10 0xffff0000 0x0 0x10000 0x80000000
 func _glBlendFuncSeparate_Exec
-  arg 0 ptr GAP_CTX__glBlendFuncSeparate_Exec
+  arg 0 ptr GAP_CTX__glBlendFunc_db40d016
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0 1 2 3 4 0x1700
   arg 3 pick 0x8000 0x8001 0x8002 0x8003 0x8004 0x8005
   arg 4 pick 0x8000 0x8001 0x8002 0x8003 0x8004 0x8005
 func _glBlendFuncSeparate_Exec
-  arg 0 ptr GAP_CTX__glBlendFuncSeparate_Exec
+  arg 0 ptr GAP_CTX__glBlendFunc_db40d016
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0 1 2 3 4 0x1700
   arg 3 pick 0x8000 0x8001 0x8002 0x8003 0x8004 0x8005
@@ -283,7 +283,7 @@ func _glClearDepth_Exec
 func _glClearDepth_Exec
   arg 0 ptr GAP_CTX__glClearDepth_Exec
   arg 1 pick 0 1 2 3 4 0x1700
-type GAP_CTX__glClientActiveTexture_Exec 0x5600
+type GAP_CTX__glClientAct_491df25a 0x5600
   fnrecw 0x4884
   fnrecw 0x28
   fnrecp 0x4de0
@@ -301,10 +301,10 @@ type GAP_CTX__glClientActiveTexture_Exec 0x5600
   set 0x4a6c 0
   pick 0x4a10 0xffff0000 0x0 0x10000 0x80000000
 func _glClientActiveTexture_Exec
-  arg 0 ptr GAP_CTX__glClientActiveTexture_Exec
+  arg 0 ptr GAP_CTX__glClientAct_491df25a
   arg 1 pick 0 1 2 3 4 0x1700
 func _glClientActiveTexture_Exec
-  arg 0 ptr GAP_CTX__glClientActiveTexture_Exec
+  arg 0 ptr GAP_CTX__glClientAct_491df25a
   arg 1 pick 0 1 2 3 4 0x1700
 type GAP_CTX__glClipPlane_Exec 0x5600
   fnrecw 0x4884
@@ -460,7 +460,7 @@ func _glColorSubTable_Comp
   arg 4 pick 0 1 2 3 4 0x1700
   arg 5 pick 0 1 2 3 4 0x1700
   arg 6 ptr CX_DATA
-type GAP_CTX__glColorTableParameterfv_Comp 0x5600
+type GAP_CTX__glColorTabl_a99c0a59 0x5600
   fnrecw 0x4884
   fnrecw 0x28
   fnrecp 0x4de0
@@ -477,16 +477,16 @@ type GAP_CTX__glColorTableParameterfv_Comp 0x5600
   set 0x5400 0x1c
   set 0x4a6c 0
 func _glColorTableParameterfv_Comp
-  arg 0 ptr GAP_CTX__glColorTableParameterfv_Comp
+  arg 0 ptr GAP_CTX__glColorTabl_a99c0a59
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0x80d5 0x80d6 0x80d7 0x80d8
   arg 3 ptr CX_DATA
 func _glColorTableParameterfv_Comp
-  arg 0 ptr GAP_CTX__glColorTableParameterfv_Comp
+  arg 0 ptr GAP_CTX__glColorTabl_a99c0a59
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0x80d5 0x80d6 0x80d7 0x80d8
   arg 3 ptr CX_DATA
-type GAP_CTX__glColorTableParameteriv_Comp 0x5600
+type GAP_CTX__glColorTabl_689c4fcf 0x5600
   fnrecw 0x4884
   fnrecw 0x28
   fnrecp 0x4de0
@@ -503,12 +503,12 @@ type GAP_CTX__glColorTableParameteriv_Comp 0x5600
   set 0x5400 0x1c
   set 0x4a6c 0
 func _glColorTableParameteriv_Comp
-  arg 0 ptr GAP_CTX__glColorTableParameteriv_Comp
+  arg 0 ptr GAP_CTX__glColorTabl_689c4fcf
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0x80d5 0x80d6 0x80d7 0x80d8
   arg 3 ptr CX_DATA
 func _glColorTableParameteriv_Comp
-  arg 0 ptr GAP_CTX__glColorTableParameteriv_Comp
+  arg 0 ptr GAP_CTX__glColorTabl_689c4fcf
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0x80d5 0x80d6 0x80d7 0x80d8
   arg 3 ptr CX_DATA
@@ -578,7 +578,7 @@ func _glColorTable_Exec
   arg 4 pick 0 1 2 3 4 0x1700
   arg 5 pick 0 1 2 3 4 0x1700
   arg 6 ptr CX_DATA
-type GAP_CTX__glConvolutionParameterF_Comp 0x5600
+type GAP_CTX__glConvoluti_7dfdafc2 0x5600
   fnrecw 0x4884
   fnrecw 0x28
   fnrecp 0x4de0
@@ -595,16 +595,16 @@ type GAP_CTX__glConvolutionParameterF_Comp 0x5600
   set 0x5400 0x1c
   set 0x4a6c 0
 func _glConvolutionParameterF_Comp
-  arg 0 ptr GAP_CTX__glConvolutionParameterF_Comp
+  arg 0 ptr GAP_CTX__glConvoluti_7dfdafc2
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0x0 0x1 0x8000 0xffff 0xffffffff 0x8013 0x8014 0x8015
   arg 3 ptr CX_DATA
 func _glConvolutionParameterF_Comp
-  arg 0 ptr GAP_CTX__glConvolutionParameterF_Comp
+  arg 0 ptr GAP_CTX__glConvoluti_7dfdafc2
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0x0 0x1 0x8000 0xffff 0xffffffff 0x8013 0x8014 0x8015
   arg 3 ptr CX_DATA
-type GAP_CTX__glConvolutionParameterI_Comp 0x5600
+type GAP_CTX__glConvoluti_94397a09 0x5600
   fnrecw 0x4884
   fnrecw 0x28
   fnrecp 0x4de0
@@ -621,16 +621,16 @@ type GAP_CTX__glConvolutionParameterI_Comp 0x5600
   set 0x5400 0x1c
   set 0x4a6c 0
 func _glConvolutionParameterI_Comp
-  arg 0 ptr GAP_CTX__glConvolutionParameterI_Comp
+  arg 0 ptr GAP_CTX__glConvoluti_94397a09
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0x8014 0x8015 0x8016 0x0 0x1 0x8000 0xffff 0xffffffff
   arg 3 ptr CX_DATA
 func _glConvolutionParameterI_Comp
-  arg 0 ptr GAP_CTX__glConvolutionParameterI_Comp
+  arg 0 ptr GAP_CTX__glConvoluti_94397a09
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0x8014 0x8015 0x8016 0x0 0x1 0x8000 0xffff 0xffffffff
   arg 3 ptr CX_DATA
-type GAP_CTX__glConvolutionParameterfv_Exec 0x5600
+type GAP_CTX__glConvoluti_05cd37f6 0x5600
   fnrecw 0x4884
   fnrecw 0x28
   fnrecp 0x4de0
@@ -648,14 +648,14 @@ type GAP_CTX__glConvolutionParameterfv_Exec 0x5600
   set 0x4a6c 0
   pick 0x4a10 0xffff0000 0x0 0x10000 0x80000000
 func _glConvolutionParameterfv_Exec
-  arg 0 ptr GAP_CTX__glConvolutionParameterfv_Exec
+  arg 0 ptr GAP_CTX__glConvoluti_05cd37f6
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0 1 2 3 4 0x1700
 func _glConvolutionParameterfv_Exec
-  arg 0 ptr GAP_CTX__glConvolutionParameterfv_Exec
+  arg 0 ptr GAP_CTX__glConvoluti_05cd37f6
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0 1 2 3 4 0x1700
-type GAP_CTX__glConvolutionParameteri_Exec 0x5600
+type GAP_CTX__glConvoluti_42531a5a 0x5600
   fnrecw 0x4884
   fnrecw 0x28
   fnrecp 0x4de0
@@ -673,16 +673,16 @@ type GAP_CTX__glConvolutionParameteri_Exec 0x5600
   set 0x4a6c 0
   pick 0x4a10 0xffff0000 0x0 0x10000 0x80000000
 func _glConvolutionParameteri_Exec
-  arg 0 ptr GAP_CTX__glConvolutionParameteri_Exec
+  arg 0 ptr GAP_CTX__glConvoluti_42531a5a
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0 1 2 3 4 0x1700
   arg 3 ptr CX_DATA
 func _glConvolutionParameteri_Exec
-  arg 0 ptr GAP_CTX__glConvolutionParameteri_Exec
+  arg 0 ptr GAP_CTX__glConvoluti_42531a5a
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0 1 2 3 4 0x1700
   arg 3 ptr CX_DATA
-type GAP_CTX__glConvolutionParameteriv_Exec 0x5600
+type GAP_CTX__glConvoluti_09f0c290 0x5600
   fnrecw 0x4884
   fnrecw 0x28
   fnrecp 0x4de0
@@ -700,12 +700,12 @@ type GAP_CTX__glConvolutionParameteriv_Exec 0x5600
   set 0x4a6c 0
   pick 0x4a10 0xffff0000 0x0 0x10000 0x80000000
 func _glConvolutionParameteriv_Exec
-  arg 0 ptr GAP_CTX__glConvolutionParameteriv_Exec
+  arg 0 ptr GAP_CTX__glConvoluti_09f0c290
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0 1 2 3 4 0x1700
   arg 3 ptr CX_DATA
 func _glConvolutionParameteriv_Exec
-  arg 0 ptr GAP_CTX__glConvolutionParameteriv_Exec
+  arg 0 ptr GAP_CTX__glConvoluti_09f0c290
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0 1 2 3 4 0x1700
   arg 3 ptr CX_DATA
@@ -893,7 +893,7 @@ func _glFeedbackBuffer_Exec
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0 1 2 3 4 0x1700
   arg 3 pick 0 1 2 3 4 0x1700
-type GAP_CTX__glFinishFenceAPPLE_Exec 0x5600
+type GAP_CTX__glFinishFen_28f387c5 0x5600
   fnrecw 0x4884
   fnrecw 0x28
   fnrecp 0x4de0
@@ -911,10 +911,10 @@ type GAP_CTX__glFinishFenceAPPLE_Exec 0x5600
   set 0x4a6c 0
   pick 0x4a10 0xffff0000 0x0 0x10000 0x80000000
 func _glFinishFenceAPPLE_Exec
-  arg 0 ptr GAP_CTX__glFinishFenceAPPLE_Exec
+  arg 0 ptr GAP_CTX__glFinishFen_28f387c5
   arg 1 pick 0 1 2 3 4 0x1700
 func _glFinishFenceAPPLE_Exec
-  arg 0 ptr GAP_CTX__glFinishFenceAPPLE_Exec
+  arg 0 ptr GAP_CTX__glFinishFen_28f387c5
   arg 1 pick 0 1 2 3 4 0x1700
 type GAP_CTX__glFlushRender_Exec 0x5600
   fnrecw 0x4884
@@ -1060,7 +1060,7 @@ func _glGetBooleanv_Exec
   arg 0 ptr GAP_CTX__glGetBooleanv_Exec
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 ptr CX_DATA
-type GAP_CTX__glGetBufferParameteriv_Exec 0x5600
+type GAP_CTX__glGetBuffer_8bae05dd 0x5600
   fnrecw 0x4884
   fnrecw 0x28
   fnrecp 0x4de0
@@ -1078,16 +1078,16 @@ type GAP_CTX__glGetBufferParameteriv_Exec 0x5600
   set 0x4a6c 0
   pick 0x4a10 0xffff0000 0x0 0x10000 0x80000000
 func _glGetBufferParameteriv_Exec
-  arg 0 ptr GAP_CTX__glGetBufferParameteriv_Exec
+  arg 0 ptr GAP_CTX__glGetBuffer_8bae05dd
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0 1 2 3 4 0x1700
   arg 3 ptr CX_DATA
 func _glGetBufferParameteriv_Exec
-  arg 0 ptr GAP_CTX__glGetBufferParameteriv_Exec
+  arg 0 ptr GAP_CTX__glGetBuffer_8bae05dd
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0 1 2 3 4 0x1700
   arg 3 ptr CX_DATA
-type GAP_CTX__glGetBufferPointerv_Exec 0x5600
+type GAP_CTX__glGetBuffer_71211505 0x5600
   fnrecw 0x4884
   fnrecw 0x28
   fnrecp 0x4de0
@@ -1105,12 +1105,12 @@ type GAP_CTX__glGetBufferPointerv_Exec 0x5600
   set 0x4a6c 0
   pick 0x4a10 0xffff0000 0x0 0x10000 0x80000000
 func _glGetBufferPointerv_Exec
-  arg 0 ptr GAP_CTX__glGetBufferPointerv_Exec
+  arg 0 ptr GAP_CTX__glGetBuffer_71211505
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0x0 0x1 0x8000 0xffff 0xffffffff
   arg 3 ptr CX_DATA
 func _glGetBufferPointerv_Exec
-  arg 0 ptr GAP_CTX__glGetBufferPointerv_Exec
+  arg 0 ptr GAP_CTX__glGetBuffer_71211505
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0x0 0x1 0x8000 0xffff 0xffffffff
   arg 3 ptr CX_DATA
@@ -1137,7 +1137,7 @@ func _glGetClipPlane_Exec
 func _glGetClipPlane_Exec
   arg 0 ptr GAP_CTX__glGetClipPlane_Exec
   arg 1 pick 0 1 2 3 4 0x1700
-type GAP_CTX__glGetColorTableParameterfv_Exec 0x5600
+type GAP_CTX__glGetColorT_10129bed 0x5600
   fnrecw 0x4884
   fnrecw 0x28
   fnrecp 0x4de0
@@ -1155,14 +1155,14 @@ type GAP_CTX__glGetColorTableParameterfv_Exec 0x5600
   set 0x4a6c 0
   pick 0x4a10 0xffff0000 0x0 0x10000 0x80000000
 func _glGetColorTableParameterfv_Exec
-  arg 0 ptr GAP_CTX__glGetColorTableParameterfv_Exec
+  arg 0 ptr GAP_CTX__glGetColorT_10129bed
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0 1 2 3 4 0x1700
 func _glGetColorTableParameterfv_Exec
-  arg 0 ptr GAP_CTX__glGetColorTableParameterfv_Exec
+  arg 0 ptr GAP_CTX__glGetColorT_10129bed
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0 1 2 3 4 0x1700
-type GAP_CTX__glGetColorTableParameteriv_Exec 0x5600
+type GAP_CTX__glGetColorT_83ca7994 0x5600
   fnrecw 0x4884
   fnrecw 0x28
   fnrecp 0x4de0
@@ -1180,16 +1180,16 @@ type GAP_CTX__glGetColorTableParameteriv_Exec 0x5600
   set 0x4a6c 0
   pick 0x4a10 0xffff0000 0x0 0x10000 0x80000000
 func _glGetColorTableParameteriv_Exec
-  arg 0 ptr GAP_CTX__glGetColorTableParameteriv_Exec
+  arg 0 ptr GAP_CTX__glGetColorT_83ca7994
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0 1 2 3 4 0x1700
   arg 3 ptr CX_DATA
 func _glGetColorTableParameteriv_Exec
-  arg 0 ptr GAP_CTX__glGetColorTableParameteriv_Exec
+  arg 0 ptr GAP_CTX__glGetColorT_83ca7994
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0 1 2 3 4 0x1700
   arg 3 ptr CX_DATA
-type GAP_CTX__glGetConvolutionParameterfv_Exec 0x5600
+type GAP_CTX__glGetConvol_32d4b266 0x5600
   fnrecw 0x4884
   fnrecw 0x28
   fnrecp 0x4de0
@@ -1207,14 +1207,14 @@ type GAP_CTX__glGetConvolutionParameterfv_Exec 0x5600
   set 0x4a6c 0
   pick 0x4a10 0xffff0000 0x0 0x10000 0x80000000
 func _glGetConvolutionParameterfv_Exec
-  arg 0 ptr GAP_CTX__glGetConvolutionParameterfv_Exec
+  arg 0 ptr GAP_CTX__glGetConvol_32d4b266
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0 1 2 3 4 0x1700
 func _glGetConvolutionParameterfv_Exec
-  arg 0 ptr GAP_CTX__glGetConvolutionParameterfv_Exec
+  arg 0 ptr GAP_CTX__glGetConvol_32d4b266
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0 1 2 3 4 0x1700
-type GAP_CTX__glGetConvolutionParameteriv_Exec 0x5600
+type GAP_CTX__glGetConvol_e3b9191c 0x5600
   fnrecw 0x4884
   fnrecw 0x28
   fnrecp 0x4de0
@@ -1232,11 +1232,11 @@ type GAP_CTX__glGetConvolutionParameteriv_Exec 0x5600
   set 0x4a6c 0
   pick 0x4a10 0xffff0000 0x0 0x10000 0x80000000
 func _glGetConvolutionParameteriv_Exec
-  arg 0 ptr GAP_CTX__glGetConvolutionParameteriv_Exec
+  arg 0 ptr GAP_CTX__glGetConvol_e3b9191c
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0x0 0x1 0x8000 0xffff 0xffffffff
 func _glGetConvolutionParameteriv_Exec
-  arg 0 ptr GAP_CTX__glGetConvolutionParameteriv_Exec
+  arg 0 ptr GAP_CTX__glGetConvol_e3b9191c
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0x0 0x1 0x8000 0xffff 0xffffffff
 type GAP_CTX__glGetDoublev_Exec 0x5600
@@ -1287,7 +1287,7 @@ func _glGetFloatv_Exec
 func _glGetFloatv_Exec
   arg 0 ptr GAP_CTX__glGetFloatv_Exec
   arg 1 pick 0 1 2 3 4 0x1700
-type GAP_CTX__glGetFramebufferAttachmentParameterivEXT_Exec 0x5600
+type GAP_CTX__glGetFrameb_9c57742a 0x5600
   fnrecw 0x4884
   fnrecw 0x28
   fnrecp 0x4de0
@@ -1305,13 +1305,13 @@ type GAP_CTX__glGetFramebufferAttachmentParameterivEXT_Exec 0x5600
   set 0x4a6c 0
   pick 0x4a10 0xffff0000 0x0 0x10000 0x80000000
 func _glGetFramebufferAttachmentParameterivEXT_Exec
-  arg 0 ptr GAP_CTX__glGetFramebufferAttachmentParameterivEXT_Exec
+  arg 0 ptr GAP_CTX__glGetFrameb_9c57742a
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0 1 2 3 4 0x1700
   arg 3 pick 0 1 2 3 4 0x1700
   arg 4 ptr CX_DATA
 func _glGetFramebufferAttachmentParameterivEXT_Exec
-  arg 0 ptr GAP_CTX__glGetFramebufferAttachmentParameterivEXT_Exec
+  arg 0 ptr GAP_CTX__glGetFrameb_9c57742a
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0 1 2 3 4 0x1700
   arg 3 pick 0 1 2 3 4 0x1700
@@ -1449,7 +1449,7 @@ func _glGetMapfv_Exec
   arg 0 ptr GAP_CTX__glGetMapfv_Exec
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0xa00 0xa01 0xa02 0x0 0x1 0x8000 0xffff 0xffffffff
-type GAP_CTX__glGetMinmaxParameteriv_Exec 0x5600
+type GAP_CTX__glGetMinmax_bb6dd852 0x5600
   fnrecw 0x4884
   fnrecw 0x28
   fnrecp 0x4de0
@@ -1467,12 +1467,12 @@ type GAP_CTX__glGetMinmaxParameteriv_Exec 0x5600
   set 0x4a6c 0
   pick 0x4a10 0xffff0000 0x0 0x10000 0x80000000
 func _glGetMinmaxParameteriv_Exec
-  arg 0 ptr GAP_CTX__glGetMinmaxParameteriv_Exec
+  arg 0 ptr GAP_CTX__glGetMinmax_bb6dd852
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0 1 2 3 4 0x1700
   arg 3 ptr CX_DATA
 func _glGetMinmaxParameteriv_Exec
-  arg 0 ptr GAP_CTX__glGetMinmaxParameteriv_Exec
+  arg 0 ptr GAP_CTX__glGetMinmax_bb6dd852
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0 1 2 3 4 0x1700
   arg 3 ptr CX_DATA
@@ -2172,7 +2172,7 @@ func _glMapGrid1f_Exec
   arg 11 pick 0 1 2 3 4 0x1700
   arg 12 pick 0 1 2 3 4 0x1700
   arg 13 pick 0 1 2 3 4 0x1700
-type GAP_CTX__glMapVertexAttrib1fARB_Exec 0x5600
+type GAP_CTX__glMapVertex_45fd78b9 0x5600
   fnrecw 0x4884
   fnrecw 0x28
   fnrecp 0x4de0
@@ -2190,7 +2190,7 @@ type GAP_CTX__glMapVertexAttrib1fARB_Exec 0x5600
   set 0x4a6c 0
   pick 0x4a10 0xffff0000 0x0 0x10000 0x80000000
 func _glMapVertexAttrib1fARB_Exec
-  arg 0 ptr GAP_CTX__glMapVertexAttrib1fARB_Exec
+  arg 0 ptr GAP_CTX__glMapVertex_45fd78b9
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0 1 2 3 4 0x1700
   arg 3 pick 0 1 2 3 4 0x1700
@@ -2201,7 +2201,7 @@ func _glMapVertexAttrib1fARB_Exec
   arg 8 pick 0 1 2 3 4 0x1700
   arg 9 pick 0 1 2 3 4 0x1700
 func _glMapVertexAttrib1fARB_Exec
-  arg 0 ptr GAP_CTX__glMapVertexAttrib1fARB_Exec
+  arg 0 ptr GAP_CTX__glMapVertex_45fd78b9
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0 1 2 3 4 0x1700
   arg 3 pick 0 1 2 3 4 0x1700
@@ -2465,7 +2465,7 @@ func _glPopMatrix_Exec
   arg 0 ptr GAP_CTX__glPopMatrix_Exec
 func _glPopMatrix_Exec
   arg 0 ptr GAP_CTX__glPopMatrix_Exec
-type GAP_CTX__glProgramEnvParameter4fvARB_Exec 0x5600
+type GAP_CTX__glProgramEn_dad92e75 0x5600
   fnrecw 0x4884
   fnrecw 0x28
   fnrecp 0x4de0
@@ -2482,16 +2482,16 @@ type GAP_CTX__glProgramEnvParameter4fvARB_Exec 0x5600
   set 0x5400 0x1c
   set 0x4a6c 0
 func _glProgramEnvParameter4fvARB_Exec
-  arg 0 ptr GAP_CTX__glProgramEnvParameter4fvARB_Exec
+  arg 0 ptr GAP_CTX__glProgramEn_dad92e75
   arg 1 pick 0x0 0x1 0x8000 0xffff 0xffffffff
   arg 2 pick 0 1 2 3 4 0x1700
   arg 3 ptr CX_DATA
 func _glProgramEnvParameter4fvARB_Exec
-  arg 0 ptr GAP_CTX__glProgramEnvParameter4fvARB_Exec
+  arg 0 ptr GAP_CTX__glProgramEn_dad92e75
   arg 1 pick 0x0 0x1 0x8000 0xffff 0xffffffff
   arg 2 pick 0 1 2 3 4 0x1700
   arg 3 ptr CX_DATA
-type GAP_CTX__glProgramLocalParameter4fARB_Exec 0x5600
+type GAP_CTX__glProgramLo_ff8f9530 0x5600
   fnrecw 0x4884
   fnrecw 0x28
   fnrecp 0x4de0
@@ -2508,7 +2508,7 @@ type GAP_CTX__glProgramLocalParameter4fARB_Exec 0x5600
   set 0x5400 0x1c
   set 0x4a6c 0
 func _glProgramLocalParameter4fARB_Exec
-  arg 0 ptr GAP_CTX__glProgramLocalParameter4fARB_Exec
+  arg 0 ptr GAP_CTX__glProgramLo_ff8f9530
   arg 1 pick 0x0 0x1 0x8000 0xffff 0xffffffff
   arg 2 pick 0 1 2 3 4 0x1700
   arg 3 pick 0 1 2 3 4 0x1700
@@ -2516,14 +2516,14 @@ func _glProgramLocalParameter4fARB_Exec
   arg 5 pick 0 1 2 3 4 0x1700
   arg 6 pick 0 1 2 3 4 0x1700
 func _glProgramLocalParameter4fARB_Exec
-  arg 0 ptr GAP_CTX__glProgramLocalParameter4fARB_Exec
+  arg 0 ptr GAP_CTX__glProgramLo_ff8f9530
   arg 1 pick 0x0 0x1 0x8000 0xffff 0xffffffff
   arg 2 pick 0 1 2 3 4 0x1700
   arg 3 pick 0 1 2 3 4 0x1700
   arg 4 pick 0 1 2 3 4 0x1700
   arg 5 pick 0 1 2 3 4 0x1700
   arg 6 pick 0 1 2 3 4 0x1700
-type GAP_CTX__glProgramLocalParameter4fvARB_Exec 0x5600
+type GAP_CTX__glProgramLo_bddfef3d 0x5600
   fnrecw 0x4884
   fnrecw 0x28
   fnrecp 0x4de0
@@ -2540,12 +2540,12 @@ type GAP_CTX__glProgramLocalParameter4fvARB_Exec 0x5600
   set 0x5400 0x1c
   set 0x4a6c 0
 func _glProgramLocalParameter4fvARB_Exec
-  arg 0 ptr GAP_CTX__glProgramLocalParameter4fvARB_Exec
+  arg 0 ptr GAP_CTX__glProgramLo_bddfef3d
   arg 1 pick 0x0 0x1 0x8000 0xffff 0xffffffff
   arg 2 pick 0 1 2 3 4 0x1700
   arg 3 ptr CX_DATA
 func _glProgramLocalParameter4fvARB_Exec
-  arg 0 ptr GAP_CTX__glProgramLocalParameter4fvARB_Exec
+  arg 0 ptr GAP_CTX__glProgramLo_bddfef3d
   arg 1 pick 0x0 0x1 0x8000 0xffff 0xffffffff
   arg 2 pick 0 1 2 3 4 0x1700
   arg 3 ptr CX_DATA
@@ -3165,7 +3165,7 @@ func _glTranslate_Exec
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0 1 2 3 4 0x1700
   arg 3 pick 0 1 2 3 4 0x1700
-type GAP_CTX__gleCheckTexSubImageArgs 0x5600
+type GAP_CTX__gleCheckTex_ebdb451a 0x5600
   fnrecw 0x4884
   fnrecw 0x28
   fnrecp 0x4de0
@@ -3182,12 +3182,12 @@ type GAP_CTX__gleCheckTexSubImageArgs 0x5600
   set 0x5400 0x1c
   set 0x4a6c 0
 func _gleCheckTexSubImageArgs
-  arg 0 ptr GAP_CTX__gleCheckTexSubImageArgs
+  arg 0 ptr GAP_CTX__gleCheckTex_ebdb451a
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0 1 2 3 4 0x1700
   arg 3 pick 0x13ff 0x1400 0x1401 0x0 0x1 0x8000 0xffff 0xffffffff
 func _gleCheckTexSubImageArgs
-  arg 0 ptr GAP_CTX__gleCheckTexSubImageArgs
+  arg 0 ptr GAP_CTX__gleCheckTex_ebdb451a
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0 1 2 3 4 0x1700
   arg 3 pick 0x13ff 0x1400 0x1401 0x0 0x1 0x8000 0xffff 0xffffffff
@@ -3322,7 +3322,7 @@ func _gleGetEnabled
 func _gleGetEnabled
   arg 0 ptr GAP_CTX__gleGetEnabled
   arg 1 pick 0xb5f 0xb60 0xb61 0x0 0x1 0x8000 0xffff 0xffffffff
-type GAP_CTX__gleLookUpNonProxyTexture 0x5600
+type GAP_CTX__gleLookUpNo_ceb7d633 0x5600
   fnrecw 0x4884
   fnrecw 0x28
   fnrecp 0x4de0
@@ -3339,12 +3339,12 @@ type GAP_CTX__gleLookUpNonProxyTexture 0x5600
   set 0x5400 0x1c
   set 0x4a6c 0
 func _gleLookUpNonProxyTexture
-  arg 0 ptr GAP_CTX__gleLookUpNonProxyTexture
+  arg 0 ptr GAP_CTX__gleLookUpNo_ceb7d633
   arg 1 pick 0x8519 0x851a 0x851b 0x0 0x1 0x8000 0xffff 0xffffffff
 func _gleLookUpNonProxyTexture
-  arg 0 ptr GAP_CTX__gleLookUpNonProxyTexture
+  arg 0 ptr GAP_CTX__gleLookUpNo_ceb7d633
   arg 1 pick 0x8519 0x851a 0x851b 0x0 0x1 0x8000 0xffff 0xffffffff
-type GAP_CTX__gleLookUpNonProxyTexture2D 0x5600
+type GAP_CTX__gleLookUpNo_eb61a27e 0x5600
   fnrecw 0x4884
   fnrecw 0x28
   fnrecp 0x4de0
@@ -3361,10 +3361,10 @@ type GAP_CTX__gleLookUpNonProxyTexture2D 0x5600
   set 0x5400 0x1c
   set 0x4a6c 0
 func _gleLookUpNonProxyTexture2D
-  arg 0 ptr GAP_CTX__gleLookUpNonProxyTexture2D
+  arg 0 ptr GAP_CTX__gleLookUpNo_eb61a27e
   arg 1 pick 0xde0 0xde1 0xde2 0x0 0x1 0x8000 0xffff 0xffffffff
 func _gleLookUpNonProxyTexture2D
-  arg 0 ptr GAP_CTX__gleLookUpNonProxyTexture2D
+  arg 0 ptr GAP_CTX__gleLookUpNo_eb61a27e
   arg 1 pick 0xde0 0xde1 0xde2 0x0 0x1 0x8000 0xffff 0xffffffff
 type GAP_CTX__gleLookUpTexture 0x5600
   fnrecw 0x4884
@@ -3454,7 +3454,7 @@ func _glePixelBytes
 func _glePixelBytes
   arg 0 ptr GAP_CTX__glePixelBytes
   arg 1 pick 0x1405 0x1406 0x1407 0x0 0x1 0x8000 0xffff 0xffffffff
-type GAP_CTX__gleSelectVertexSubmitFunc 0x5600
+type GAP_CTX__gleSelectVe_24cfa82e 0x5600
   fnrecw 0x4884
   fnrecw 0x28
   fnrecp 0x4de0
@@ -3474,10 +3474,10 @@ type GAP_CTX__gleSelectVertexSubmitFunc 0x5600
   pick 0x4e1c 0x1bff 0x1c00 0x1c01 0x0 0x1 0x8000 0xffff 0xffffffff
   pick 0x5434 0xffffffff 0x0 0x1 0x8000 0xffff
 func _gleSelectVertexSubmitFunc
-  arg 0 ptr GAP_CTX__gleSelectVertexSubmitFunc
+  arg 0 ptr GAP_CTX__gleSelectVe_24cfa82e
 func _gleSelectVertexSubmitFunc
-  arg 0 ptr GAP_CTX__gleSelectVertexSubmitFunc
-type GAP_CTX__gleSetColorMaterialEnable 0x5600
+  arg 0 ptr GAP_CTX__gleSelectVe_24cfa82e
+type GAP_CTX__gleSetColor_f49bb154 0x5600
   fnrecw 0x4884
   fnrecw 0x28
   fnrecp 0x4de0
@@ -3495,9 +3495,9 @@ type GAP_CTX__gleSetColorMaterialEnable 0x5600
   set 0x4a6c 0
   pick 0x30ab 0xff000000 0x0 0x1000000
 func _gleSetColorMaterialEnable
-  arg 0 ptr GAP_CTX__gleSetColorMaterialEnable
+  arg 0 ptr GAP_CTX__gleSetColor_f49bb154
 func _gleSetColorMaterialEnable
-  arg 0 ptr GAP_CTX__gleSetColorMaterialEnable
+  arg 0 ptr GAP_CTX__gleSetColor_f49bb154
 type GAP_CTX__gleSetEnable_LIGHT 0x5600
   fnrecw 0x4884
   fnrecw 0x28
@@ -3547,7 +3547,7 @@ func _gleUpdateInverseNeeds
   arg 0 ptr GAP_CTX__gleUpdateInverseNeeds
 func _gleUpdateInverseNeeds
   arg 0 ptr GAP_CTX__gleUpdateInverseNeeds
-type GAP_CTX__gleUpdateLightModelFunc 0x5600
+type GAP_CTX__gleUpdateLi_d3be4919 0x5600
   fnrecw 0x4884
   fnrecw 0x28
   fnrecp 0x4de0
@@ -3567,9 +3567,9 @@ type GAP_CTX__gleUpdateLightModelFunc 0x5600
   pick 0x30ae 0xff000000 0x0 0x1000000
   pick 0x4ddc 0xffffffff 0x0 0x1 0x8000 0xffff
 func _gleUpdateLightModelFunc
-  arg 0 ptr GAP_CTX__gleUpdateLightModelFunc
+  arg 0 ptr GAP_CTX__gleUpdateLi_d3be4919
 func _gleUpdateLightModelFunc
-  arg 0 ptr GAP_CTX__gleUpdateLightModelFunc
+  arg 0 ptr GAP_CTX__gleUpdateLi_d3be4919
 type GAP_CTX__gleUpdatePolyMode 0x5600
   fnrecw 0x4884
   fnrecw 0x28
@@ -3616,7 +3616,7 @@ func _gleUpdateTextureParams
 func _gleUpdateTextureParams
   arg 0 ptr GAP_CTX__gleUpdateTextureParams
   arg 1 pick 0 1 2 3 4 0x1700
-type GAP_CTX__gleUpdateViewScissorData 0x5600
+type GAP_CTX__gleUpdateVi_abe813ee 0x5600
   fnrecw 0x4884
   fnrecw 0x28
   fnrecp 0x4de0
@@ -3634,7 +3634,7 @@ type GAP_CTX__gleUpdateViewScissorData 0x5600
   set 0x4a6c 0
   pick 0x744c 0xffffffff 0x0 0x1 0x8000 0xffff
 func _gleUpdateViewScissorData
-  arg 0 ptr GAP_CTX__gleUpdateViewScissorData
+  arg 0 ptr GAP_CTX__gleUpdateVi_abe813ee
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0 1 2 3 4 0x1700
   arg 3 pick 0 1 2 3 4 0x1700
@@ -3644,7 +3644,7 @@ func _gleUpdateViewScissorData
   arg 7 pick 0 1 2 3 4 0x1700
   arg 8 pick 0 1 2 3 4 0x1700
 func _gleUpdateViewScissorData
-  arg 0 ptr GAP_CTX__gleUpdateViewScissorData
+  arg 0 ptr GAP_CTX__gleUpdateVi_abe813ee
   arg 1 pick 0 1 2 3 4 0x1700
   arg 2 pick 0 1 2 3 4 0x1700
   arg 3 pick 0 1 2 3 4 0x1700

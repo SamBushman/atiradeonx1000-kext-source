@@ -527,7 +527,7 @@ type R7x23_EX_CTXBa 0x5600
   set 0x5400 0x1c
   set 0x4a6c 0
   u8 0x759c 0 1
-type R8x25_R8x24_EX_CTXAa 0x5600
+type R8x26_R8x25_R8x24_EX_CTXAa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -557,7 +557,8 @@ type R8x25_R8x24_EX_CTXAa 0x5600
   set 0x4a6c 0
   pick 0x324 0x0 0x1 0xffffffff
   u8 0x2ef 0 1
-type R8x27_R8x26_EX_CTXBa 0x5600
+  pick 0x4e1c 0x0 0x1bff 0x1c00 0x1c01
+type R8x29_R8x28_R8x27_EX_CTXBa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -587,7 +588,8 @@ type R8x27_R8x26_EX_CTXBa 0x5600
   set 0x4a6c 0
   pick 0x324 0x0 0x1 0xffffffff
   u8 0x2ef 0 1
-type R9x28_EX_CTXAa 0x5600
+  pick 0x4e1c 0x0 0x1bff 0x1c00 0x1c01
+type R9x30_EX_CTXAa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -615,7 +617,7 @@ type R9x28_EX_CTXAa 0x5600
   set 0x53fc 0x8000
   set 0x5400 0x1c
   pick 0x4a6c 0x0 0x1 0xffffffff
-type R9x29_EX_CTXBa 0x5600
+type R9x31_EX_CTXBa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -643,7 +645,7 @@ type R9x29_EX_CTXBa 0x5600
   set 0x53fc 0x8000
   set 0x5400 0x1c
   pick 0x4a6c 0x0 0x1 0xffffffff
-type R10x31_R10x30_EX_CTXAa 0x5600
+type R10x33_R10x32_EX_CTXAa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -673,7 +675,7 @@ type R10x31_R10x30_EX_CTXAa 0x5600
   set 0x4a6c 0
   pick 0x324 0x0 0x1 0xffffffff
   pick 0x4e1c 0x0 0x1bff 0x1c00 0x1c01
-type R10x33_R10x32_EX_CTXBa 0x5600
+type R10x35_R10x34_EX_CTXBa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -703,7 +705,7 @@ type R10x33_R10x32_EX_CTXBa 0x5600
   set 0x4a6c 0
   pick 0x324 0x0 0x1 0xffffffff
   pick 0x4e1c 0x0 0x1bff 0x1c00 0x1c01
-type R11x34_EX_CTXAa 0x5600
+type R11x36_EX_CTXAa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -732,7 +734,7 @@ type R11x34_EX_CTXAa 0x5600
   set 0x5400 0x1c
   set 0x4a6c 0
   pick 0x5434 0x0 0x1 0xffffffff
-type R11x35_EX_CTXBa 0x5600
+type R11x37_EX_CTXBa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -761,7 +763,7 @@ type R11x35_EX_CTXBa 0x5600
   set 0x5400 0x1c
   set 0x4a6c 0
   pick 0x5434 0x0 0x1 0xffffffff
-type R12x36_EX_CTXAa 0x5600
+type R12x38_EX_CTXAa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -789,7 +791,7 @@ type R12x36_EX_CTXAa 0x5600
   set 0x53fc 0x8000
   set 0x5400 0x1c
   pick 0x4a6c 0x0 0x1 0xffffffff
-type R12x37_EX_CTXBa 0x5600
+type R12x39_EX_CTXBa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -817,7 +819,7 @@ type R12x37_EX_CTXBa 0x5600
   set 0x53fc 0x8000
   set 0x5400 0x1c
   pick 0x4a6c 0x0 0x1 0xffffffff
-type R13x38_EX_CTXAa 0x5600
+type R13x40_EX_CTXAa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -845,7 +847,7 @@ type R13x38_EX_CTXAa 0x5600
   set 0x53fc 0x8000
   set 0x5400 0x1c
   pick 0x4a6c 0x0 0x1 0xffffffff
-type R13x39_EX_CTXBa 0x5600
+type R13x41_EX_CTXBa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -873,7 +875,7 @@ type R13x39_EX_CTXBa 0x5600
   set 0x53fc 0x8000
   set 0x5400 0x1c
   pick 0x4a6c 0x0 0x1 0xffffffff
-type R14x40_EX_CTXAa 0x5600
+type R14x42_EX_CTXAa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -901,7 +903,7 @@ type R14x40_EX_CTXAa 0x5600
   set 0x53fc 0x8000
   set 0x5400 0x1c
   pick 0x4a6c 0x0 0x1 0xffffffff
-type R14x41_EX_CTXBa 0x5600
+type R14x43_EX_CTXBa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -929,7 +931,7 @@ type R14x41_EX_CTXBa 0x5600
   set 0x53fc 0x8000
   set 0x5400 0x1c
   pick 0x4a6c 0x0 0x1 0xffffffff
-type R15x42_EX_CTXAa 0x5600
+type R15x44_EX_CTXAa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -957,7 +959,7 @@ type R15x42_EX_CTXAa 0x5600
   set 0x53fc 0x8000
   set 0x5400 0x1c
   pick 0x4a6c 0x0 0x1 0xffffffff
-type R15x43_EX_CTXBa 0x5600
+type R15x45_EX_CTXBa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -985,7 +987,7 @@ type R15x43_EX_CTXBa 0x5600
   set 0x53fc 0x8000
   set 0x5400 0x1c
   pick 0x4a6c 0x0 0x1 0xffffffff
-type R16x44_EX_CTXAa 0x5600
+type R16x46_EX_CTXAa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -1013,7 +1015,7 @@ type R16x44_EX_CTXAa 0x5600
   set 0x53fc 0x8000
   set 0x5400 0x1c
   pick 0x4a6c 0x0 0x1 0xffffffff
-type R16x45_EX_CTXBa 0x5600
+type R16x47_EX_CTXBa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -1041,7 +1043,7 @@ type R16x45_EX_CTXBa 0x5600
   set 0x53fc 0x8000
   set 0x5400 0x1c
   pick 0x4a6c 0x0 0x1 0xffffffff
-type R17x46_EX_CTXAa 0x5600
+type R17x48_EX_CTXAa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -1069,7 +1071,7 @@ type R17x46_EX_CTXAa 0x5600
   set 0x53fc 0x8000
   set 0x5400 0x1c
   pick 0x4a6c 0x0 0x1 0xffffffff
-type R17x47_EX_CTXBa 0x5600
+type R17x49_EX_CTXBa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -1097,7 +1099,7 @@ type R17x47_EX_CTXBa 0x5600
   set 0x53fc 0x8000
   set 0x5400 0x1c
   pick 0x4a6c 0x0 0x1 0xffffffff
-type R18x48_EX_CTXAa 0x5600
+type R18x50_EX_CTXAa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -1125,7 +1127,7 @@ type R18x48_EX_CTXAa 0x5600
   set 0x53fc 0x8000
   set 0x5400 0x1c
   pick 0x4a6c 0x0 0x1 0xffffffff
-type R18x49_EX_CTXBa 0x5600
+type R18x51_EX_CTXBa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -1153,7 +1155,7 @@ type R18x49_EX_CTXBa 0x5600
   set 0x53fc 0x8000
   set 0x5400 0x1c
   pick 0x4a6c 0x0 0x1 0xffffffff
-type R19x50_EX_CTXAa 0x5600
+type R19x52_EX_CTXAa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -1181,7 +1183,7 @@ type R19x50_EX_CTXAa 0x5600
   set 0x53fc 0x8000
   set 0x5400 0x1c
   pick 0x4a6c 0x0 0x1 0xffffffff
-type R19x51_EX_CTXBa 0x5600
+type R19x53_EX_CTXBa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -1209,65 +1211,7 @@ type R19x51_EX_CTXBa 0x5600
   set 0x53fc 0x8000
   set 0x5400 0x1c
   pick 0x4a6c 0x0 0x1 0xffffffff
-type R20x52_EX_CTXAa 0x5600
-  fnq 0x4884 4 0 1
-  fnq 0x28 5 0 1
-  fnq 0x4de0 6 0 1
-  fnq 0x4a08 7 0 1
-  pick 0x4858 0x1000 0x2000
-  pick 0x485c 0x1000 0x2000
-  rand 0x20
-  rand 0x24
-  rand 0xd8
-  u8 0x4df8 1 1
-  u16 0x4a10 0x8000 0xffff
-  ptr 0x4674 VXTAB
-  pick 0x7574 0 0x501
-  objfill 0x5000 0x400
-  ptr 0x5148 EX_SHP
-  ptr 0x468c EX_RINF
-  ptr 0x5430 EX_O5430
-  ptr 0x5420 EX_OBJ4E0
-  ptr 0x4a60 EX_OBJ360
-  ptr 0x4684 EX_OBJ660
-  ptr 0x4dd0 EX_OBJ240
-  ptr 0x4dd4 EX_OBJ240
-  ptr 0x744c EX_OBJF0
-  ptr 0x53e8 VXLH
-  set 0x53fc 0x8000
-  set 0x5400 0x1c
-  set 0x4a6c 0
-  pick 0x310 0x0 0x1 0xffffffff
-type R20x53_EX_CTXBa 0x5600
-  fnq 0x4884 4 0 1
-  fnq 0x28 5 0 1
-  fnq 0x4de0 6 0 1
-  fnq 0x4a08 7 0 1
-  pick 0x4858 0x1000 0x2000
-  pick 0x485c 0x1000 0x2000
-  rand 0x20
-  rand 0x24
-  rand 0xd8
-  u8 0x4df8 1 1
-  u16 0x4a10 0 0x7fff
-  ptr 0x4674 VXTAB
-  pick 0x7574 0 0x501
-  objfill 0x5000 0x400
-  ptr 0x5148 EX_SHP
-  ptr 0x468c EX_RINF
-  ptr 0x5430 EX_O5430
-  ptr 0x5420 EX_OBJ4E0
-  ptr 0x4a60 EX_OBJ360
-  ptr 0x4684 EX_OBJ660
-  ptr 0x4dd0 EX_OBJ240
-  ptr 0x4dd4 EX_OBJ240
-  ptr 0x744c EX_OBJF0
-  ptr 0x53e8 VXLH
-  set 0x53fc 0x8000
-  set 0x5400 0x1c
-  set 0x4a6c 0
-  pick 0x310 0x0 0x1 0xffffffff
-type R21x54_EX_CTXAa 0x5600
+type R20x54_EX_CTXAa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -1296,7 +1240,7 @@ type R21x54_EX_CTXAa 0x5600
   set 0x5400 0x1c
   set 0x4a6c 0
   pick 0x310 0x0 0x1 0xffffffff
-type R21x55_EX_CTXBa 0x5600
+type R20x55_EX_CTXBa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -1325,7 +1269,7 @@ type R21x55_EX_CTXBa 0x5600
   set 0x5400 0x1c
   set 0x4a6c 0
   pick 0x310 0x0 0x1 0xffffffff
-type R22x56_EX_CTXAa 0x5600
+type R21x56_EX_CTXAa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -1354,7 +1298,7 @@ type R22x56_EX_CTXAa 0x5600
   set 0x5400 0x1c
   set 0x4a6c 0
   pick 0x310 0x0 0x1 0xffffffff
-type R22x57_EX_CTXBa 0x5600
+type R21x57_EX_CTXBa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -1383,7 +1327,7 @@ type R22x57_EX_CTXBa 0x5600
   set 0x5400 0x1c
   set 0x4a6c 0
   pick 0x310 0x0 0x1 0xffffffff
-type R23x58_EX_CTXAa 0x5600
+type R22x58_EX_CTXAa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -1412,7 +1356,7 @@ type R23x58_EX_CTXAa 0x5600
   set 0x5400 0x1c
   set 0x4a6c 0
   pick 0x310 0x0 0x1 0xffffffff
-type R23x59_EX_CTXBa 0x5600
+type R22x59_EX_CTXBa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -1441,7 +1385,65 @@ type R23x59_EX_CTXBa 0x5600
   set 0x5400 0x1c
   set 0x4a6c 0
   pick 0x310 0x0 0x1 0xffffffff
-type R24x60_EX_CTXAa 0x5600
+type R23x60_EX_CTXAa 0x5600
+  fnq 0x4884 4 0 1
+  fnq 0x28 5 0 1
+  fnq 0x4de0 6 0 1
+  fnq 0x4a08 7 0 1
+  pick 0x4858 0x1000 0x2000
+  pick 0x485c 0x1000 0x2000
+  rand 0x20
+  rand 0x24
+  rand 0xd8
+  u8 0x4df8 1 1
+  u16 0x4a10 0x8000 0xffff
+  ptr 0x4674 VXTAB
+  pick 0x7574 0 0x501
+  objfill 0x5000 0x400
+  ptr 0x5148 EX_SHP
+  ptr 0x468c EX_RINF
+  ptr 0x5430 EX_O5430
+  ptr 0x5420 EX_OBJ4E0
+  ptr 0x4a60 EX_OBJ360
+  ptr 0x4684 EX_OBJ660
+  ptr 0x4dd0 EX_OBJ240
+  ptr 0x4dd4 EX_OBJ240
+  ptr 0x744c EX_OBJF0
+  ptr 0x53e8 VXLH
+  set 0x53fc 0x8000
+  set 0x5400 0x1c
+  set 0x4a6c 0
+  pick 0x310 0x0 0x1 0xffffffff
+type R23x61_EX_CTXBa 0x5600
+  fnq 0x4884 4 0 1
+  fnq 0x28 5 0 1
+  fnq 0x4de0 6 0 1
+  fnq 0x4a08 7 0 1
+  pick 0x4858 0x1000 0x2000
+  pick 0x485c 0x1000 0x2000
+  rand 0x20
+  rand 0x24
+  rand 0xd8
+  u8 0x4df8 1 1
+  u16 0x4a10 0 0x7fff
+  ptr 0x4674 VXTAB
+  pick 0x7574 0 0x501
+  objfill 0x5000 0x400
+  ptr 0x5148 EX_SHP
+  ptr 0x468c EX_RINF
+  ptr 0x5430 EX_O5430
+  ptr 0x5420 EX_OBJ4E0
+  ptr 0x4a60 EX_OBJ360
+  ptr 0x4684 EX_OBJ660
+  ptr 0x4dd0 EX_OBJ240
+  ptr 0x4dd4 EX_OBJ240
+  ptr 0x744c EX_OBJF0
+  ptr 0x53e8 VXLH
+  set 0x53fc 0x8000
+  set 0x5400 0x1c
+  set 0x4a6c 0
+  pick 0x310 0x0 0x1 0xffffffff
+type R24x65_R24x64_R24x63_R24x62_EX_CTXAa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -1470,7 +1472,9 @@ type R24x60_EX_CTXAa 0x5600
   set 0x5400 0x1c
   set 0x4a6c 0
   u8 0x2ef 0 1
-type R24x61_EX_CTXBa 0x5600
+  pick 0x324 0x0 0x1 0xffffffff
+  pick 0x4e1c 0x0 0x1bff 0x1c00 0x1c01
+type R24x69_R24x68_R24x67_R24x66_EX_CTXBa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -1499,7 +1503,9 @@ type R24x61_EX_CTXBa 0x5600
   set 0x5400 0x1c
   set 0x4a6c 0
   u8 0x2ef 0 1
-type R25x62_EX_CTXAa 0x5600
+  pick 0x324 0x0 0x1 0xffffffff
+  pick 0x4e1c 0x0 0x1bff 0x1c00 0x1c01
+type R25x71_R25x70_EX_CTXAa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -1528,7 +1534,8 @@ type R25x62_EX_CTXAa 0x5600
   set 0x5400 0x1c
   set 0x4a6c 0
   pick 0x310 0x0 0x1 0xffffffff
-type R25x63_EX_CTXBa 0x5600
+  u8 0x4691 0 1
+type R25x73_R25x72_EX_CTXBa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -1557,7 +1564,8 @@ type R25x63_EX_CTXBa 0x5600
   set 0x5400 0x1c
   set 0x4a6c 0
   pick 0x310 0x0 0x1 0xffffffff
-type R26x64_EX_CTXAa 0x5600
+  u8 0x4691 0 1
+type R26x74_EX_CTXAa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -1586,7 +1594,7 @@ type R26x64_EX_CTXAa 0x5600
   set 0x5400 0x1c
   set 0x4a6c 0
   pick 0x310 0x0 0x1 0xffffffff
-type R26x65_EX_CTXBa 0x5600
+type R26x75_EX_CTXBa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -1615,7 +1623,7 @@ type R26x65_EX_CTXBa 0x5600
   set 0x5400 0x1c
   set 0x4a6c 0
   pick 0x310 0x0 0x1 0xffffffff
-type R27x66_EX_CTXAa 0x5600
+type R27x77_R27x76_EX_CTXAa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -1644,7 +1652,8 @@ type R27x66_EX_CTXAa 0x5600
   set 0x5400 0x1c
   set 0x4a6c 0
   pick 0x310 0x0 0x1 0xffffffff
-type R27x67_EX_CTXBa 0x5600
+  u8 0x4691 0 1
+type R27x79_R27x78_EX_CTXBa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -1673,7 +1682,8 @@ type R27x67_EX_CTXBa 0x5600
   set 0x5400 0x1c
   set 0x4a6c 0
   pick 0x310 0x0 0x1 0xffffffff
-type R28x68_EX_CTXAa 0x5600
+  u8 0x4691 0 1
+type R28x80_EX_CTXAa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -1702,7 +1712,7 @@ type R28x68_EX_CTXAa 0x5600
   set 0x5400 0x1c
   set 0x4a6c 0
   pick 0x310 0x0 0x1 0xffffffff
-type R28x69_EX_CTXBa 0x5600
+type R28x81_EX_CTXBa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -1731,7 +1741,7 @@ type R28x69_EX_CTXBa 0x5600
   set 0x5400 0x1c
   set 0x4a6c 0
   pick 0x310 0x0 0x1 0xffffffff
-type R29x70_EX_CTXAa 0x5600
+type R29x83_R29x82_EX_CTXAa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -1760,7 +1770,8 @@ type R29x70_EX_CTXAa 0x5600
   set 0x5400 0x1c
   set 0x4a6c 0
   pick 0x310 0x0 0x1 0xffffffff
-type R29x71_EX_CTXBa 0x5600
+  u8 0x4691 0 1
+type R29x85_R29x84_EX_CTXBa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -1789,7 +1800,8 @@ type R29x71_EX_CTXBa 0x5600
   set 0x5400 0x1c
   set 0x4a6c 0
   pick 0x310 0x0 0x1 0xffffffff
-type R31x72_CX_NAMES 0x40
+  u8 0x4691 0 1
+type R31x86_CX_NAMES 0x40
   pick 0x4 0 1 2 5
   pick 0x8 0 1 2 5
   pick 0xc 0 1 2 5
@@ -1806,7 +1818,7 @@ type R31x72_CX_NAMES 0x40
   pick 0x38 0 1 2 5
   pick 0x3c 0 1 2 5
   pick 0x0 0x0 0x1 0xffffffff
-type R31x73_CX_NAMES 0x40
+type R31x87_CX_NAMES 0x40
   pick 0x4 0 1 2 5
   pick 0x8 0 1 2 5
   pick 0xc 0 1 2 5
@@ -1823,7 +1835,7 @@ type R31x73_CX_NAMES 0x40
   pick 0x38 0 1 2 5
   pick 0x3c 0 1 2 5
   pick 0x0 0x0 0x1 0xffffffff
-type R32x74_CX_NAMES 0x40
+type R32x88_CX_NAMES 0x40
   pick 0x4 0 1 2 5
   pick 0x8 0 1 2 5
   pick 0xc 0 1 2 5
@@ -1840,7 +1852,7 @@ type R32x74_CX_NAMES 0x40
   pick 0x38 0 1 2 5
   pick 0x3c 0 1 2 5
   pick 0x0 0x0 0x1 0xffffffff
-type R32x75_CX_NAMES 0x40
+type R32x89_CX_NAMES 0x40
   pick 0x4 0 1 2 5
   pick 0x8 0 1 2 5
   pick 0xc 0 1 2 5
@@ -1857,7 +1869,7 @@ type R32x75_CX_NAMES 0x40
   pick 0x38 0 1 2 5
   pick 0x3c 0 1 2 5
   pick 0x0 0x0 0x1 0xffffffff
-type R33x76_EX_CTXAa 0x5600
+type R33x90_EX_CTXAa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -1886,7 +1898,7 @@ type R33x76_EX_CTXAa 0x5600
   set 0x5400 0x1c
   set 0x4a6c 0
   pick 0x5434 0x0 0x1 0xffffffff
-type R33x77_EX_CTXBa 0x5600
+type R33x91_EX_CTXBa 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -2076,10 +2088,10 @@ func _glBitmap_Exec
   arg 6 pick 0 1 2 3 4 0x1700 0x1701
   arg 7 ptr CX_DATA
 func _glBitmap_ListExec
-  arg 0 ptr R8x25_R8x24_EX_CTXAa
+  arg 0 ptr R8x26_R8x25_R8x24_EX_CTXAa
   arg 1 ptr CX_DATA
 func _glBitmap_ListExec
-  arg 0 ptr R8x27_R8x26_EX_CTXBa
+  arg 0 ptr R8x29_R8x28_R8x27_EX_CTXBa
   arg 1 ptr CX_DATA
 func _glBlendEquationSeparateEXT_Exec
   arg 0 ptr EX_CTXAa
@@ -2106,13 +2118,13 @@ func _glBlendFunc_Exec
   arg 1 pick 0 0x8002 2 3 4
   arg 2 pick 0 2 3 4
 func _glBufferSubData_Exec
-  arg 0 ptr R9x28_EX_CTXAa
+  arg 0 ptr R9x30_EX_CTXAa
   arg 1 pick 0 0x8892 0x8893 0x8891 0x8894 0x88eb 0x88ec 2
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 ptr CX_DATA
   arg 4 ptr CX_DATA
 func _glBufferSubData_Exec
-  arg 0 ptr R9x29_EX_CTXBa
+  arg 0 ptr R9x31_EX_CTXBa
   arg 1 pick 0 0x8892 0x8893 0x8891 0x8894 0x88eb 0x88ec 2
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 ptr CX_DATA
@@ -2142,10 +2154,10 @@ func _glCheckFramebufferStatusEXT_Exec
   arg 5 pick 0 1 2 3 4 0x1700 0x1701
   arg 6 pick 0 1 2 3 4 0x1700 0x1701
 func _glClear_Exec
-  arg 0 ptr R10x31_R10x30_EX_CTXAa
+  arg 0 ptr R10x33_R10x32_EX_CTXAa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
 func _glClear_Exec
-  arg 0 ptr R10x33_R10x32_EX_CTXBa
+  arg 0 ptr R10x35_R10x34_EX_CTXBa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
 func _glClear_ListExec
   arg 0 ptr EX_CTXAa
@@ -2160,10 +2172,10 @@ func _glClientActiveTexture_Exec
   arg 0 ptr EX_CTXBa
   arg 1 pick 0 0x84c0 0x84bf 0x84c1
 func _glClipPlane_Exec
-  arg 0 ptr R11x34_EX_CTXAa
+  arg 0 ptr R11x36_EX_CTXAa
   arg 1 pick 0 0x3000 0x2fff 0x3001
 func _glClipPlane_Exec
-  arg 0 ptr R11x35_EX_CTXBa
+  arg 0 ptr R11x37_EX_CTXBa
   arg 1 pick 0 0x3000 0x2fff 0x3001
 func _glClipPlane_ListExec
   arg 0 ptr EX_CTXAa
@@ -2266,7 +2278,7 @@ func _glColorPointer_Exec
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
   arg 4 ptr CX_DATA
 func _glColorSubTable_Exec
-  arg 0 ptr R12x36_EX_CTXAa
+  arg 0 ptr R12x38_EX_CTXAa
   arg 1 pick 0 0x80d1 0x80d2
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 0xffffffff
@@ -2274,7 +2286,7 @@ func _glColorSubTable_Exec
   arg 5 pick 0 1 2 3 4 0x1700 0x1701
   arg 6 ptr CX_DATA
 func _glColorSubTable_Exec
-  arg 0 ptr R12x37_EX_CTXBa
+  arg 0 ptr R12x39_EX_CTXBa
   arg 1 pick 0 0x80d1 0x80d2
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 0xffffffff
@@ -2294,7 +2306,7 @@ func _glColorTableParameterfv_ListExec
   arg 0 ptr EX_CTXBa
   arg 1 ptr CX_DATA
 func _glColorTable_Exec
-  arg 0 ptr R13x38_EX_CTXAa
+  arg 0 ptr R13x40_EX_CTXAa
   arg 1 pick 0 0x80d1 0x80d2
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
@@ -2302,7 +2314,7 @@ func _glColorTable_Exec
   arg 5 pick 0 1 2 3 4 0x1700 0x1701
   arg 6 ptr CX_DATA
 func _glColorTable_Exec
-  arg 0 ptr R13x39_EX_CTXBa
+  arg 0 ptr R13x41_EX_CTXBa
   arg 1 pick 0 0x80d1 0x80d2
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
@@ -2412,7 +2424,7 @@ func _glCompileShaderARB_Exec
   arg 0 ptr EX_CTXBa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
 func _glCompressedTexImage2D_Exec
-  arg 0 ptr R14x40_EX_CTXAa
+  arg 0 ptr R14x42_EX_CTXAa
   arg 1 pick 0 0x8515 0x8514 0x8516
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
@@ -2422,7 +2434,7 @@ func _glCompressedTexImage2D_Exec
   arg 7 ptr CX_DATA
   arg 8 ptr CX_DATA
 func _glCompressedTexImage2D_Exec
-  arg 0 ptr R14x41_EX_CTXBa
+  arg 0 ptr R14x43_EX_CTXBa
   arg 1 pick 0 0x8515 0x8514 0x8516
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
@@ -2432,7 +2444,7 @@ func _glCompressedTexImage2D_Exec
   arg 7 ptr CX_DATA
   arg 8 ptr CX_DATA
 func _glCompressedTexImage3D_Exec
-  arg 0 ptr R15x42_EX_CTXAa
+  arg 0 ptr R15x44_EX_CTXAa
   arg 1 pick 0 0x8515 0x8514 0x8516
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
@@ -2443,7 +2455,7 @@ func _glCompressedTexImage3D_Exec
   arg 8 ptr CX_DATA
   arg 9 ptr CX_DATA
 func _glCompressedTexImage3D_Exec
-  arg 0 ptr R15x43_EX_CTXBa
+  arg 0 ptr R15x45_EX_CTXBa
   arg 1 pick 0 0x8515 0x8514 0x8516
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
@@ -2454,7 +2466,7 @@ func _glCompressedTexImage3D_Exec
   arg 8 ptr CX_DATA
   arg 9 ptr CX_DATA
 func _glCompressedTexSubImage2D_Exec
-  arg 0 ptr R16x44_EX_CTXAa
+  arg 0 ptr R16x46_EX_CTXAa
   arg 1 pick 0 0x8515 0x8514 0x8516
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
@@ -2465,7 +2477,7 @@ func _glCompressedTexSubImage2D_Exec
   arg 8 ptr CX_DATA
   arg 9 ptr CX_DATA
 func _glCompressedTexSubImage2D_Exec
-  arg 0 ptr R16x45_EX_CTXBa
+  arg 0 ptr R16x47_EX_CTXBa
   arg 1 pick 0 0x8515 0x8514 0x8516
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
@@ -2476,7 +2488,7 @@ func _glCompressedTexSubImage2D_Exec
   arg 8 ptr CX_DATA
   arg 9 ptr CX_DATA
 func _glCompressedTexSubImage3D_Exec
-  arg 0 ptr R17x46_EX_CTXAa
+  arg 0 ptr R17x48_EX_CTXAa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
@@ -2489,7 +2501,7 @@ func _glCompressedTexSubImage3D_Exec
   arg 10 ptr CX_DATA
   arg 11 ptr CX_DATA
 func _glCompressedTexSubImage3D_Exec
-  arg 0 ptr R17x47_EX_CTXBa
+  arg 0 ptr R17x49_EX_CTXBa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
@@ -2502,7 +2514,7 @@ func _glCompressedTexSubImage3D_Exec
   arg 10 ptr CX_DATA
   arg 11 ptr CX_DATA
 func _glConvolutionFilter1D_Exec
-  arg 0 ptr R18x48_EX_CTXAa
+  arg 0 ptr R18x50_EX_CTXAa
   arg 1 pick 0 0x8010
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 0xb 0xa 0xc
@@ -2510,7 +2522,7 @@ func _glConvolutionFilter1D_Exec
   arg 5 pick 0 1 2 3 4 0x1700 0x1701
   arg 6 ptr CX_DATA
 func _glConvolutionFilter1D_Exec
-  arg 0 ptr R18x49_EX_CTXBa
+  arg 0 ptr R18x51_EX_CTXBa
   arg 1 pick 0 0x8010
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 0xb 0xa 0xc
@@ -2518,7 +2530,7 @@ func _glConvolutionFilter1D_Exec
   arg 5 pick 0 1 2 3 4 0x1700 0x1701
   arg 6 ptr CX_DATA
 func _glConvolutionFilter2D_Exec
-  arg 0 ptr R19x50_EX_CTXAa
+  arg 0 ptr R19x52_EX_CTXAa
   arg 1 pick 0 0x8011
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 0xb 0xa 0xc
@@ -2527,7 +2539,7 @@ func _glConvolutionFilter2D_Exec
   arg 6 pick 0 1 2 3 4 0x1700 0x1701
   arg 7 ptr CX_DATA
 func _glConvolutionFilter2D_Exec
-  arg 0 ptr R19x51_EX_CTXBa
+  arg 0 ptr R19x53_EX_CTXBa
   arg 1 pick 0 0x8011
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 0xb 0xa 0xc
@@ -2572,49 +2584,49 @@ func _glConvolutionParameteriv_Exec
   arg 2 pick 0 0x8015 0x8014 0x8016 0x8154
   arg 3 ptr CX_DATA
 func _glCopyColorSubTable_Exec
-  arg 0 ptr R20x52_EX_CTXAa
+  arg 0 ptr R20x54_EX_CTXAa
   arg 1 pick 0 0x80d1 0x80d2
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 pick 0 1 2 3 4 0x1700 0x1701
 func _glCopyColorSubTable_Exec
-  arg 0 ptr R20x53_EX_CTXBa
+  arg 0 ptr R20x55_EX_CTXBa
   arg 1 pick 0 0x80d1 0x80d2
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 pick 0 1 2 3 4 0x1700 0x1701
 func _glCopyColorTable_Exec
-  arg 0 ptr R21x54_EX_CTXAa
+  arg 0 ptr R21x56_EX_CTXAa
   arg 1 pick 0 0x80d1 0x80d2
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 pick 0 1 2 3 4 0x1700 0x1701
 func _glCopyColorTable_Exec
-  arg 0 ptr R21x55_EX_CTXBa
+  arg 0 ptr R21x57_EX_CTXBa
   arg 1 pick 0 0x80d1 0x80d2
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 pick 0 1 2 3 4 0x1700 0x1701
 func _glCopyConvolutionFilter1D_Exec
-  arg 0 ptr R22x56_EX_CTXAa
+  arg 0 ptr R22x58_EX_CTXAa
   arg 1 pick 0 0x8010
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 pick 0 0xc 0xb
 func _glCopyConvolutionFilter1D_Exec
-  arg 0 ptr R22x57_EX_CTXBa
+  arg 0 ptr R22x59_EX_CTXBa
   arg 1 pick 0 0x8010
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 pick 0 0xc 0xb
 func _glCopyConvolutionFilter2D_Exec
-  arg 0 ptr R23x58_EX_CTXAa
+  arg 0 ptr R23x60_EX_CTXAa
   arg 1 pick 0 0x8011
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
@@ -2622,7 +2634,7 @@ func _glCopyConvolutionFilter2D_Exec
   arg 5 pick 0 0xc 2 0xb
   arg 6 pick 0 0xc 2 0xb
 func _glCopyConvolutionFilter2D_Exec
-  arg 0 ptr R23x59_EX_CTXBa
+  arg 0 ptr R23x61_EX_CTXBa
   arg 1 pick 0 0x8011
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
@@ -2644,13 +2656,13 @@ func _glCopyPixels_Exec
   arg 4 pick 0 0xffffffff
   arg 5 pick 0 0x1800 0x17ff 0x1801
 func _glCopyPixels_ListExec
-  arg 0 ptr R24x60_EX_CTXAa
+  arg 0 ptr R24x65_R24x64_R24x63_R24x62_EX_CTXAa
   arg 1 ptr CX_DATA
 func _glCopyPixels_ListExec
-  arg 0 ptr R24x61_EX_CTXBa
+  arg 0 ptr R24x69_R24x68_R24x67_R24x66_EX_CTXBa
   arg 1 ptr CX_DATA
 func _glCopyTexImage1D_Exec
-  arg 0 ptr R25x62_EX_CTXAa
+  arg 0 ptr R25x71_R25x70_EX_CTXAa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
@@ -2659,7 +2671,7 @@ func _glCopyTexImage1D_Exec
   arg 6 pick 0 1 2 3 4 0x1700 0x1701
   arg 7 pick 0 1 2 3 4 0x1700 0x1701
 func _glCopyTexImage1D_Exec
-  arg 0 ptr R25x63_EX_CTXBa
+  arg 0 ptr R25x73_R25x72_EX_CTXBa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
@@ -2668,7 +2680,7 @@ func _glCopyTexImage1D_Exec
   arg 6 pick 0 1 2 3 4 0x1700 0x1701
   arg 7 pick 0 1 2 3 4 0x1700 0x1701
 func _glCopyTexImage2D_Exec
-  arg 0 ptr R26x64_EX_CTXAa
+  arg 0 ptr R26x74_EX_CTXAa
   arg 1 pick 0 0x8515 0x8514 0x8516
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
@@ -2678,7 +2690,7 @@ func _glCopyTexImage2D_Exec
   arg 7 pick 0 1 2 3 4 0x1700 0x1701
   arg 8 pick 0 1 2 3 4 0x1700 0x1701
 func _glCopyTexImage2D_Exec
-  arg 0 ptr R26x65_EX_CTXBa
+  arg 0 ptr R26x75_EX_CTXBa
   arg 1 pick 0 0x8515 0x8514 0x8516
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
@@ -2688,7 +2700,7 @@ func _glCopyTexImage2D_Exec
   arg 7 pick 0 1 2 3 4 0x1700 0x1701
   arg 8 pick 0 1 2 3 4 0x1700 0x1701
 func _glCopyTexSubImage1D_Exec
-  arg 0 ptr R27x66_EX_CTXAa
+  arg 0 ptr R27x77_R27x76_EX_CTXAa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
@@ -2696,7 +2708,7 @@ func _glCopyTexSubImage1D_Exec
   arg 5 pick 0 1 2 3 4 0x1700 0x1701
   arg 6 pick 0 1 2 3 4 0x1700 0x1701
 func _glCopyTexSubImage1D_Exec
-  arg 0 ptr R27x67_EX_CTXBa
+  arg 0 ptr R27x79_R27x78_EX_CTXBa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
@@ -2704,7 +2716,7 @@ func _glCopyTexSubImage1D_Exec
   arg 5 pick 0 1 2 3 4 0x1700 0x1701
   arg 6 pick 0 1 2 3 4 0x1700 0x1701
 func _glCopyTexSubImage2D_Exec
-  arg 0 ptr R28x68_EX_CTXAa
+  arg 0 ptr R28x80_EX_CTXAa
   arg 1 pick 0 0x8515 0x8514 0x8516
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
@@ -2714,7 +2726,7 @@ func _glCopyTexSubImage2D_Exec
   arg 7 pick 0 1 2 3 4 0x1700 0x1701
   arg 8 pick 0 1 2 3 4 0x1700 0x1701
 func _glCopyTexSubImage2D_Exec
-  arg 0 ptr R28x69_EX_CTXBa
+  arg 0 ptr R28x81_EX_CTXBa
   arg 1 pick 0 0x8515 0x8514 0x8516
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
@@ -2730,7 +2742,7 @@ func _glCopyTexSubImage2D_ListExec
   arg 0 ptr EX_CTXBa
   arg 1 ptr CX_DATA
 func _glCopyTexSubImage3D_Exec
-  arg 0 ptr R29x70_EX_CTXAa
+  arg 0 ptr R29x83_R29x82_EX_CTXAa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
@@ -2741,7 +2753,7 @@ func _glCopyTexSubImage3D_Exec
   arg 8 pick 0 1 2 3 4 0x1700 0x1701
   arg 9 pick 0 1 2 3 4 0x1700 0x1701
 func _glCopyTexSubImage3D_Exec
-  arg 0 ptr R29x71_EX_CTXBa
+  arg 0 ptr R29x85_R29x84_EX_CTXBa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
@@ -2814,11 +2826,11 @@ func _glDeleteObjectARB_Exec
 func _glDeleteProgramsARB_Exec
   arg 0 ptr EX_CTXAa
   arg 1 pick 0 1 2 0xffffffff
-  arg 2 ptr R31x72_CX_NAMES
+  arg 2 ptr R31x86_CX_NAMES
 func _glDeleteProgramsARB_Exec
   arg 0 ptr EX_CTXBa
   arg 1 pick 0 1 2 0xffffffff
-  arg 2 ptr R31x73_CX_NAMES
+  arg 2 ptr R31x87_CX_NAMES
 func _glDeleteQueries_Exec
   arg 0 ptr EX_CTXAa
   arg 1 pick 0 1 2 0xffffffff
@@ -2830,11 +2842,11 @@ func _glDeleteQueries_Exec
 func _glDeleteVertexArraysEXT_Exec
   arg 0 ptr EX_CTXAa
   arg 1 pick 0 1 2 0xffffffff
-  arg 2 ptr R32x74_CX_NAMES
+  arg 2 ptr R32x88_CX_NAMES
 func _glDeleteVertexArraysEXT_Exec
   arg 0 ptr EX_CTXBa
   arg 1 pick 0 1 2 0xffffffff
-  arg 2 ptr R32x75_CX_NAMES
+  arg 2 ptr R32x89_CX_NAMES
 func _glDepthBoundsEXT_Exec
   arg 0 ptr EX_CTXAa
 func _glDepthBoundsEXT_Exec
@@ -2850,9 +2862,9 @@ func _glDepthMask_ListExec
   arg 0 ptr EX_CTXBa
   arg 1 ptr CX_DATA
 func _glDepthRange_Exec
-  arg 0 ptr R33x76_EX_CTXAa
+  arg 0 ptr R33x90_EX_CTXAa
 func _glDepthRange_Exec
-  arg 0 ptr R33x77_EX_CTXBa
+  arg 0 ptr R33x91_EX_CTXBa
 func _glDetachObjectARB_Exec
   arg 0 ptr EX_CTXAa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701

@@ -21,8 +21,8 @@ PTR=re.compile(r'(pixels|data|params|param|ptr|array|textures|buffers|names|valu
 import famlib
 BODY=famlib.load(W+'/GLEngine/ppc')
 EXTRA={}
-if os.path.exists('gleng_gap_x161.tsv'):
-    for l in open('gleng_gap_x161.tsv'):
+if os.path.exists('gleng_gap_all.tsv'):
+    for l in open('gleng_gap_all.tsv'):
         c=l.rstrip('\n').split('\t')
         if len(c)>5 and re.fullmatch(r'arg\d+',c[5]) and re.fullmatch(r'-?(0x[0-9a-f]+|\d+)',c[4]): EXTRA.setdefault((c[0],int(c[5][3:])),[]).append(int(c[4],0))
 def consts(n,p,cap=7):

@@ -159,6 +159,180 @@ type EX_CTXBb 0x5600
   set 0x5400 0x1c
   set 0x4a6c 0
 
+type R1x0_EX_CTXAa 0x5600
+  fnq 0x4884 4 0 1
+  fnq 0x28 5 0 1
+  fnq 0x4de0 6 0 1
+  fnq 0x4a08 7 0 1
+  pick 0x4858 0x1000 0x2000
+  pick 0x485c 0x1000 0x2000
+  rand 0x20
+  rand 0x24
+  rand 0xd8
+  u8 0x4df8 1 1
+  u16 0x4a10 0x8000 0xffff
+  ptr 0x4674 VXTAB
+  pick 0x7574 0 0x501
+  objfill 0x5000 0x400
+  ptr 0x5148 EX_SHP
+  ptr 0x468c EX_RINF
+  ptr 0x5430 EX_O5430
+  ptr 0x5420 EX_OBJ4E0
+  ptr 0x4a60 EX_OBJ360
+  ptr 0x4684 EX_OBJ660
+  ptr 0x4dd0 EX_OBJ240
+  ptr 0x4dd4 EX_OBJ240
+  ptr 0x744c EX_OBJF0
+  ptr 0x53e8 VXLH
+  set 0x53fc 0x8000
+  set 0x5400 0x1c
+  set 0x4a6c 0
+  pick 0x324 0x0 0x1 0xffffffff
+type R1x1_EX_CTXBa 0x5600
+  fnq 0x4884 4 0 1
+  fnq 0x28 5 0 1
+  fnq 0x4de0 6 0 1
+  fnq 0x4a08 7 0 1
+  pick 0x4858 0x1000 0x2000
+  pick 0x485c 0x1000 0x2000
+  rand 0x20
+  rand 0x24
+  rand 0xd8
+  u8 0x4df8 1 1
+  u16 0x4a10 0 0x7fff
+  ptr 0x4674 VXTAB
+  pick 0x7574 0 0x501
+  objfill 0x5000 0x400
+  ptr 0x5148 EX_SHP
+  ptr 0x468c EX_RINF
+  ptr 0x5430 EX_O5430
+  ptr 0x5420 EX_OBJ4E0
+  ptr 0x4a60 EX_OBJ360
+  ptr 0x4684 EX_OBJ660
+  ptr 0x4dd0 EX_OBJ240
+  ptr 0x4dd4 EX_OBJ240
+  ptr 0x744c EX_OBJF0
+  ptr 0x53e8 VXLH
+  set 0x53fc 0x8000
+  set 0x5400 0x1c
+  set 0x4a6c 0
+  pick 0x324 0x0 0x1 0xffffffff
+type R1x2_EX_CTXAa 0x5600
+  fnq 0x4884 4 0 1
+  fnq 0x28 5 0 1
+  fnq 0x4de0 6 0 1
+  fnq 0x4a08 7 0 1
+  pick 0x4858 0x1000 0x2000
+  pick 0x485c 0x1000 0x2000
+  rand 0x20
+  rand 0x24
+  rand 0xd8
+  u8 0x4df8 1 1
+  u16 0x4a10 0x8000 0xffff
+  ptr 0x4674 VXTAB
+  pick 0x7574 0 0x501
+  objfill 0x5000 0x400
+  ptr 0x5148 EX_SHP
+  ptr 0x468c EX_RINF
+  ptr 0x5430 EX_O5430
+  ptr 0x5420 EX_OBJ4E0
+  ptr 0x4a60 EX_OBJ360
+  ptr 0x4684 EX_OBJ660
+  ptr 0x4dd0 EX_OBJ240
+  ptr 0x4dd4 EX_OBJ240
+  ptr 0x744c EX_OBJF0
+  ptr 0x53e8 VXLH
+  set 0x53fc 0x8000
+  set 0x5400 0x1c
+  set 0x4a6c 0
+  pick 0x324 0x0 0x1 0xffffffff
+type R2x3_EX_CTXAa 0x5600
+  fnq 0x4884 4 0 1
+  fnq 0x28 5 0 1
+  fnq 0x4de0 6 0 1
+  fnq 0x4a08 7 0 1
+  pick 0x4858 0x1000 0x2000
+  pick 0x485c 0x1000 0x2000
+  rand 0x20
+  rand 0x24
+  rand 0xd8
+  u8 0x4df8 1 1
+  u16 0x4a10 0x8000 0xffff
+  ptr 0x4674 VXTAB
+  pick 0x7574 0 0x501
+  objfill 0x5000 0x400
+  ptr 0x5148 EX_SHP
+  ptr 0x468c EX_RINF
+  ptr 0x5430 EX_O5430
+  ptr 0x5420 EX_OBJ4E0
+  ptr 0x4a60 EX_OBJ360
+  ptr 0x4684 EX_OBJ660
+  ptr 0x4dd0 EX_OBJ240
+  ptr 0x4dd4 EX_OBJ240
+  ptr 0x744c EX_OBJF0
+  ptr 0x53e8 VXLH
+  set 0x53fc 0x8000
+  set 0x5400 0x1c
+  set 0x4a6c 0
+  pick 0x324 0x0 0x1 0xffffffff
+type R2x4_EX_CTXBa 0x5600
+  fnq 0x4884 4 0 1
+  fnq 0x28 5 0 1
+  fnq 0x4de0 6 0 1
+  fnq 0x4a08 7 0 1
+  pick 0x4858 0x1000 0x2000
+  pick 0x485c 0x1000 0x2000
+  rand 0x20
+  rand 0x24
+  rand 0xd8
+  u8 0x4df8 1 1
+  u16 0x4a10 0 0x7fff
+  ptr 0x4674 VXTAB
+  pick 0x7574 0 0x501
+  objfill 0x5000 0x400
+  ptr 0x5148 EX_SHP
+  ptr 0x468c EX_RINF
+  ptr 0x5430 EX_O5430
+  ptr 0x5420 EX_OBJ4E0
+  ptr 0x4a60 EX_OBJ360
+  ptr 0x4684 EX_OBJ660
+  ptr 0x4dd0 EX_OBJ240
+  ptr 0x4dd4 EX_OBJ240
+  ptr 0x744c EX_OBJF0
+  ptr 0x53e8 VXLH
+  set 0x53fc 0x8000
+  set 0x5400 0x1c
+  set 0x4a6c 0
+  pick 0x324 0x0 0x1 0xffffffff
+type R2x5_EX_CTXAa 0x5600
+  fnq 0x4884 4 0 1
+  fnq 0x28 5 0 1
+  fnq 0x4de0 6 0 1
+  fnq 0x4a08 7 0 1
+  pick 0x4858 0x1000 0x2000
+  pick 0x485c 0x1000 0x2000
+  rand 0x20
+  rand 0x24
+  rand 0xd8
+  u8 0x4df8 1 1
+  u16 0x4a10 0x8000 0xffff
+  ptr 0x4674 VXTAB
+  pick 0x7574 0 0x501
+  objfill 0x5000 0x400
+  ptr 0x5148 EX_SHP
+  ptr 0x468c EX_RINF
+  ptr 0x5430 EX_O5430
+  ptr 0x5420 EX_OBJ4E0
+  ptr 0x4a60 EX_OBJ360
+  ptr 0x4684 EX_OBJ660
+  ptr 0x4dd0 EX_OBJ240
+  ptr 0x4dd4 EX_OBJ240
+  ptr 0x744c EX_OBJF0
+  ptr 0x53e8 VXLH
+  set 0x53fc 0x8000
+  set 0x5400 0x1c
+  set 0x4a6c 0
+  pick 0x324 0x0 0x1 0xffffffff
 func _glUniform4fvARB_ListExec
   arg 0 ptr EX_CTXAa
   arg 1 ptr CX_DATA
@@ -753,14 +927,14 @@ func _glViewport_Exec
   arg 0 ptr EX_CTXAa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 pick 0 2
-  arg 4 pick 0 2
+  arg 3 pick 0 0xffffffff 2
+  arg 4 pick 0 0xffffffff 2
 func _glViewport_Exec
   arg 0 ptr EX_CTXBa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 pick 0 2
-  arg 4 pick 0 2
+  arg 3 pick 0 0xffffffff 2
+  arg 4 pick 0 0xffffffff 2
 func _glViewport_ListExec
   arg 0 ptr EX_CTXAa
   arg 1 ptr CX_DATA
@@ -824,21 +998,21 @@ func _gleDrawArraysOrElements_CVA_Exec
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 ptr CX_DATA
 func _gleDrawArraysOrElements_Exec
-  arg 0 ptr EX_CTXAa
+  arg 0 ptr R1x0_EX_CTXAa
   arg 1 ptr CX_DATA
   arg 2 ptr CX_DATA
   arg 3 ptr CX_DATA
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 ptr CX_DATA
 func _gleDrawArraysOrElements_Exec
-  arg 0 ptr EX_CTXBa
+  arg 0 ptr R1x1_EX_CTXBa
   arg 1 ptr CX_DATA
   arg 2 ptr CX_DATA
   arg 3 ptr CX_DATA
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 ptr CX_DATA
 func _gleDrawArraysOrElements_Exec
-  arg 0 ptr EX_CTXAa
+  arg 0 ptr R1x2_EX_CTXAa
   arg 1 ptr CX_DATA
   arg 2 ptr CX_DATA
   arg 3 ptr CX_DATA
@@ -875,21 +1049,21 @@ func _gleDrawArraysOrElements_VAR_Exec
   arg 5 ptr CX_DATA
   arg 6 pick 0 1 2 3 4 0x1700 0x1701
 func _gleDrawArraysOrElements_VBO_Exec
-  arg 0 ptr EX_CTXAa
+  arg 0 ptr R2x3_EX_CTXAa
   arg 1 ptr CX_DATA
   arg 2 ptr CX_DATA
   arg 3 ptr CX_DATA
   arg 4 ptr CX_DATA
   arg 5 ptr CX_DATA
 func _gleDrawArraysOrElements_VBO_Exec
-  arg 0 ptr EX_CTXBa
+  arg 0 ptr R2x4_EX_CTXBa
   arg 1 ptr CX_DATA
   arg 2 ptr CX_DATA
   arg 3 ptr CX_DATA
   arg 4 ptr CX_DATA
   arg 5 ptr CX_DATA
 func _gleDrawArraysOrElements_VBO_Exec
-  arg 0 ptr EX_CTXAa
+  arg 0 ptr R2x5_EX_CTXAa
   arg 1 ptr CX_DATA
   arg 2 ptr CX_DATA
   arg 3 ptr CX_DATA
