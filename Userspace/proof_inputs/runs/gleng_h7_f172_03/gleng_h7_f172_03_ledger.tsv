@@ -1,0 +1,23 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+23106	_glRectfv_Exec	84d58	95ca0	180	iiidddddddd	i
+23107	_glRectiv_Exec	84ec8	95ed0	180	iiidddddddd	i
+23108	_glRectsv_Exec	85038	96080	180	iiidddddddd	i
+23016	_glResetHistogram_ListExec	68830	744f0	40	ip	i
+23020	_glSeparableFilter2D_ListExec	68600	74250	120	ip	i
+23022	_glSetFenceAPPLE_ListExec	65c04	70930	40	ip	i
+23023	_glSetRasterPos_ListExec	7f388	8e490	88	np	i
+23024	_glShadeModel_Exec	314b4	376b0	160	nn	v
+23027	_glTestFenceAPPLE_Exec	6599c	706b0	80	ni	i
+23035	_glUniform1fARB_ListExec	8cb94	a1cb0	44	ip	i
+23036	_glUniform1fvARB_ListExec	8cc8c	9e7c0	68	ip	i
+24001	_glUniform1iARB_ListExec	8cd78	9e8e0	44	ip	i
+24002	_glUniform2fARB_ListExec	8cb60	a1c80	52	ip	i
+24003	_glUniform2fvARB_ListExec	8cc48	9e770	68	ip	i
+24004	_glUniform2iARB_ListExec	8cd44	9e8a0	52	ip	i
+24005	_glUniform2ivARB_ListExec	8ce2c	9e9b0	68	ip	i
+24006	_glUniform3fARB_ListExec	8cb28	9e690	56	ip	i
+24007	_glUniform3fvARB_ListExec	8cc04	9e720	68	ip	i
+24008	_glUniform3iARB_ListExec	8cd0c	9e860	56	ip	i
+24009	_glUniform3ivARB_ListExec	8cde8	9e960	68	ip	i
+24010	_glUniform4fARB_ListExec	8caec	9e650	60	ip	i
+
