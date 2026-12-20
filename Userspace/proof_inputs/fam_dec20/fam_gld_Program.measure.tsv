@@ -1,0 +1,108 @@
+Program__forwardMulOperandToUsers	3	{'normal': 3}
+Program__allocateBitSetIndex	3	{'normal': 3}
+Program__ensureVRegType13	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__registerFileOfIlType	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__interpSlotOfIlType	3	{'normal': 3}
+Program__laneKindOfIlType	3	{'normal': 3}
+Program__laneKindOfInterpSlot	3	{'normal': 3}
+Program__freeWorkArrays	3	{'normal': 3}
+Program__storeDominatorOrder	0	{'SELF-MISS(FAULT Invalid memo': 2, 'SELF-MISS(instruction budget': 1}
+Program__getDominatorInfo	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__getBlocksArray	0	{'SELF-MISS(instruction budget': 3}
+Program__countInstructions	3	{'normal': 3}
+Program__findBranchingBlock	3	{'normal': 3}
+Program__splitMixedSourceKinds	3	{'normal': 3}
+Program__freezeVRegs	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__propagateBlockFlagsFromSuccessors	0	{'SELF-MISS(instruction budget': 3}
+Program__insertMovAfter	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__insertEntryInst	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__dtor_ecfac	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__dtor_ed124	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__beginPass	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__groupLoadsIntoProjections	3	{'normal': 3}
+Program__ctor_edd98	3	{'normal': 3}
+Program__ctor_ee29c	3	{'normal': 3}
+Program__buildBlockArrayByKey	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__addInst	3	{'normal': 3}
+Program__pinInputRegisters	3	{'normal': 3}
+Program__emitDepthExportScale	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__expandSpecialDestinations	3	{'normal': 3}
+Program__splitExports	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__initAndTranslate	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__appendToVector3c8	3	{'normal': 3}
+Program__removeInst	3	{'normal': 3}
+Program__orderBlocksByDfs	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__insertExitMarkerAndFlagBlocks	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__trimOutputChain	3	{'normal': 3}
+Program__forwardMovIntoConsumers	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__foldKind6IntoKind7Inst	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__propagateMovThroughUses	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__dumpConstantRegisters	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__findOrCreateConstInst	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__computeDominators	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__applySourceTokenToOperand	3	{'normal': 3}
+Program__emitClampPair	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__createInstForIlOpcode	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__appendInst	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
+Program__emitInputMerge	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__lowerDestinationToken	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
+Program__createIfBlock	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__createConstantVReg	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__loadDefaultConstants	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__translateILInstruction	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
+Program__translateILStream	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__emitLoadVertexAttr	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__assignHwRegsToVertexLoads	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__callBackendFinish	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__classifyExportInsts	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__countUsedInterpolatorSlots	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
+Program__renumberExportInsts	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
+Program__bindLinkRecordsToSlots	3	{'normal': 3}
+Program__collectExportEntry	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__packInterpolatorEntries	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__packPsInputs	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__noSuccessorHasMultipleSuccessors	3	{'normal': 3}
+Program__isPreassignedHwReg	3	{'normal': 3}
+Program__insertPhiNodes	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__tryEliminateRedundantCopy	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__computeHoistWeights	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__foldUselessPhis	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__sequentializeParallelCopies	3	{'normal': 3}
+Program__eliminatePhiCopies	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__hoistInstructions	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__runSsaPipeline	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__decodeRegisterKey	3	{'normal': 3}
+Program__mergeBlockWithSuccessor	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__emitMovFromField8c	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__emitMovFromFieldA4	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__removeUnreachableBlocks	3	{'normal': 3}
+Program__collapseIfRegion	3	{'normal': 3}
+Program__hasKillTexture	3	{'normal': 3}
+Program__isTrivialBranchRegion	3	{'normal': 3}
+Program__rebaseInstRegisters	0	{'SELF-MISS(FAULT Unhandled CP': 3}
+Program__removeDeadRegion	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__detachRegion	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__foldConstantIfRegion	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__getOrCreateLandingBlock	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__splitCriticalEdges	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__predicatePendingIfs	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__unrollLoop	3	{'normal': 3}
+Program__isRegionTrivial	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__appendLoadFa	3	{'normal': 3}
+Program__prependLoad79	3	{'normal': 3}
+Program__insertMemLoadFbAfter	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
+Program__freeBlockBitsets	0	{'SELF-MISS(instruction budget': 3}
+Program__finishUsevectorChain	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__moveInterpFetchesOutOfIfs	3	{'normal': 3}
+Program__collectRewriteCandidates_00139d40	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__computeLaneInsertWords_0013a8a4	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__hoistFetchInsts	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__eliminateDeadInstsAndRecountUses	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__runPeepholeRewrite	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__scanUsevectorChains	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__cloneProducersPerBlock_0013d3b8	3	{'normal': 3}
+Program__rewriteAttribShaderInsts_0013da3c	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__combineInstPairs_0013fc38	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Program__findOrInsertEquivalentInst	3	{'normal': 3}
+Program__eliminateRedundantInst	3	{'normal': 3}
+Program__valueNumberInst	3	{'normal': 3}

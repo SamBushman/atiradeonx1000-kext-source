@@ -1,0 +1,66 @@
+Block__getOrAllocSlotId	3	{'normal': 3}
+Block__callVtable84OnInstsExceptOpcode57	3	{'normal': 3}
+Block__materializePendingMovs	3	{'normal': 3}
+Block__appendInst	3	{'normal': 3}
+Block__prependInst	3	{'normal': 3}
+Block__insertInstBefore	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
+Block__isSimple	3	{'normal': 3}
+Block__getBranchInst	3	{'normal': 3}
+Block__isAncestorOf	3	{'normal': 3}
+Block__nearestCommonAncestor	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
+Block__popDefinitions	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Block__lastBlockOfChain_e7a9c	3	{'normal': 3}
+Block__lastBlockOfChain_e7b9c	3	{'normal': 3}
+Block__resolveRedirect	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Block__getLoopFooterRegister	3	{'normal': 3}
+Block__isInVectorD4Of	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
+Block__findSimplePredecessor	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Block__findSimpleSuccessor	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Block__successorIndex	3	{'normal': 3}
+Block__predecessorIndex	3	{'normal': 3}
+Block__phiOperandIndexForPredecessor	3	{'normal': 3}
+Block__nextUnvisitedSuccessor	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Block__getFirstRealInst	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Block__insertAtStart	3	{'normal': 3}
+Block__verify	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Block__createEntryExitInsts	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Block__initVectors	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Block__loopStep	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Block__loopStart	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Block__loopUnrollCount	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Block__addDominatedChild	3	{'normal': 3}
+Block__appendPredecessor	3	{'normal': 3}
+Block__appendSuccessor	3	{'normal': 3}
+Block__connect	1	{'normal': 1, 'SELF-MISS(FAULT Invalid memo': 1, 'SELF-MISS(instruction budget': 1}
+Block__replaceRegionEdges	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Block__addDominanceFrontier	3	{'normal': 3}
+Block__getPredecessor	2	{'normal': 2, 'SELF-MISS(instruction budget': 1}
+Block__getSuccessor	3	{'normal': 3}
+Block__bypass	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Block__bypassAndDetach	0	{'SELF-MISS(instruction budget': 2, 'SELF-MISS(FAULT Invalid memo': 1}
+Block__splitOutgoingEdge	2	{'normal': 2, 'SELF-MISS(instruction budget': 1}
+Block__splitEdgeAndConnect	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Block__splitIncomingEdge	0	{'SELF-MISS(instruction budget': 2, 'SELF-MISS(FAULT Invalid memo': 1}
+Block__splitEdge	0	{'SELF-MISS(instruction budget': 3}
+Block__recordDefinition	3	{'normal': 3}
+Block__loopBodyHasAllLaneFlags	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Block__ctor_e9d68	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Block__clone	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Block__ctor_e9f00	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Block__ctor_ea020	3	{'normal': 3}
+Block__ctor_ea148	3	{'normal': 3}
+Block__dtor	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Block__deleting_dtor	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Block__appendCopyForDest	0	{'SELF-MISS(FAULT Unhandled CP': 3}
+Block__findLoopEntryPredecessor	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Block__footerTargetOrSelf	3	{'normal': 3}
+Block__hasInstWithQuery28	3	{'normal': 3}
+Block__walkToLoopFooter	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Block__findRegionHeader	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Block__bridgePredecessorToSuccessor	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Block__findEnclosingIfHeader	3	{'normal': 3}
+Block__scanBranchConeForFetchAndInterp	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
+Block__flattenAndRebuildAddMulTree	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Block__rebuildAddMulTreesWhereProfitable	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Block__moveProducersBefore	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Block__getKindName	3	{'normal': 3}

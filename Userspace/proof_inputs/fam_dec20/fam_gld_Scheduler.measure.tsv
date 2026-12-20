@@ -1,0 +1,41 @@
+Scheduler__compareNodes	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
+Scheduler__updateFetchBatchMode	3	{'normal': 3}
+Scheduler__findFreeHwRegister	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
+Scheduler__getDependencyLatency	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
+Scheduler__computeBlockRegisterSets	0	{'SELF-MISS(instruction budget': 3}
+Scheduler__assignFreshVirtualRegister	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Scheduler__addDataDependencyEdge	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Scheduler__createNode	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Scheduler__findOrCreateExternalNode	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Scheduler__expandPresubToAdd	3	{'normal': 3}
+Scheduler__copyFetchInEdge	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Scheduler__hasOtherFlaggedProducer	0	{'SELF-MISS(FAULT Invalid memo': 2, 'SELF-MISS(instruction budget': 1}
+Scheduler__isNodeReady	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Scheduler__freeNodes	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Scheduler__computeNodePriorities	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Scheduler__findFreeTempRegister	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Scheduler__createCopyNode	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Scheduler__insertOperandCopy	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Scheduler__addOperandDependencyEdges	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Scheduler__transformDotProduct	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Scheduler__packDotProductCandidates	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Scheduler__markGlobalValues	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Scheduler__buildDependencyGraph	3	{'normal': 3}
+Scheduler__buildCoScheduleGroups	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Scheduler__assignTempRegisters	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Scheduler__commitBundle	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Scheduler__allocateRegisterForNode	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Scheduler__releaseOperandsOfIssuedNode	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Scheduler__issueNode	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Scheduler__tryReuseAddressRegister	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Scheduler__tryReuseLoopIndexLoad	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Scheduler__enqueueReadyNode	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Scheduler__splitAddressRegisterUses	3	{'normal': 3}
+Scheduler__advanceCycle	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Scheduler__onNodeReady	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Scheduler__selectNextNode	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Scheduler__scheduleCycle	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Scheduler__updateSuccessorsAfterIssue	0	{'SELF-MISS(FAULT Invalid memo': 2, 'SELF-MISS(instruction budget': 1}
+Scheduler__issueDeadNode	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Scheduler__scheduleBlock	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Scheduler__run	0	{'SELF-MISS(FAULT Invalid memo': 3}

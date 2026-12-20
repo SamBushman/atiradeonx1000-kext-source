@@ -1,0 +1,8 @@
+IRInst: 146 of 222
+Inst: 98 of 111
+ValueKey: 90 of 136
+Program: 42 of 108
+Block: 34 of 66
+Compiler: 18 of 48
+Scheduler: 7 of 41
+(emulator, stock image, >= half of 3-4 samples return normally; not G5)

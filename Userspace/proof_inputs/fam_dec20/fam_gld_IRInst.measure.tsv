@@ -1,0 +1,222 @@
+IRInst__hasSourceWithKey	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
+IRInst__foldConstantSourceSwizzle	3	{'normal': 3}
+IRInst__redirectDestThroughNewMov	0	{'SELF-MISS(FAULT Unhandled CP': 3}
+IRInst__lastSourceKeyEquals	3	{'normal': 3}
+IRInst__createMovForDest	0	{'SELF-MISS(FAULT Unhandled CP': 3}
+IRInst__dropAppendedSources	3	{'normal': 3}
+IRInst__isFoldableByOpcodeFlags	3	{'normal': 3}
+IRInst__isForwardable	3	{'normal': 3}
+IRInst__bindOperandRegisters	3	{'normal': 3}
+IRInst__tryFoldOutputScale	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
+IRInst__clearSourceSelectsOfUnwrittenComponents	3	{'normal': 3}
+IRInst__countWrittenComponents	3	{'normal': 3}
+IRInst__destSelectHasZeroLane	3	{'normal': 3}
+IRInst__destSelectLane3IsX	3	{'normal': 3}
+IRInst__operandReadsXYZ	3	{'normal': 3}
+IRInst__operandReadsW	3	{'normal': 3}
+IRInst__operandSelectIsNotDefault	3	{'normal': 3}
+IRInst__computeSourceLaneMask	3	{'normal': 3}
+IRInst__computeSourceReadMask	3	{'normal': 3}
+IRInst__sourceReadMaskAvoidsDestKind1	3	{'normal': 3}
+IRInst__maskUnusedLanesOfOperand	3	{'normal': 3}
+IRInst__mergeDestMasksIntoFirst	3	{'normal': 3}
+IRInst__sourceLanesAllWritten_f485c	3	{'normal': 3}
+IRInst__sourceLanesAllWritten	3	{'normal': 3}
+IRInst__writeMasksOverlap	3	{'normal': 3}
+IRInst__canFoldConstantSource	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__sourceMatchesConstant	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
+IRInst__getUniformSourceConstant	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__operandIsNonNegativeFloatConst	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
+IRInst__setConstantOperand	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__makeLiteralVec4Int	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__setIntConstantOperand4	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__makeLiteralVec4Float	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__literalForLane	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
+IRInst__applyDescriptorSelects	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
+IRInst__applyDescriptorSwizzle	3	{'normal': 3}
+IRInst__copyBodyFrom	3	{'normal': 3}
+IRInst__firstOperandWithSelectNot4	3	{'normal': 3}
+IRInst__create	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__clone	3	{'normal': 3}
+IRInst__allSelectsAreHwConstants	3	{'normal': 3}
+IRInst__isProjectionOfClass26or3a	3	{'normal': 3}
+IRInst__isProjectionOfClass44	3	{'normal': 3}
+IRInst__setOperandRef	3	{'normal': 3}
+IRInst__setExtraFixed3_4_1048d4	3	{'normal': 3}
+IRInst__setExtraFixed3_4_10490c	3	{'normal': 3}
+IRInst__setExtraFixed3_4_104944	3	{'normal': 3}
+IRInst__hasNoUses	3	{'normal': 3}
+IRInst__appendSource	3	{'normal': 3}
+IRInst__resetFields	3	{'normal': 3}
+IRInst__applyChannelMask	3	{'normal': 3}
+IRInst__switchOpcodeVariant	3	{'normal': 3}
+IRInst__opcodeIsInSet	3	{'normal': 3}
+IRInst__ctor_10502c	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__ctor_1051b0	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__setOperandSourceRaw	3	{'normal': 3}
+IRInst__isProjectionOfOpcode2a	3	{'normal': 3}
+IRInst__deleteIfUnused	3	{'normal': 3}
+IRInst__decrementSourceUseCounts	3	{'normal': 3}
+IRInst__removeFromSourceUserLists	3	{'normal': 3}
+IRInst__removeFromList	3	{'normal': 3}
+IRInst__detachWhenTracking	3	{'normal': 3}
+IRInst__removeFromListEx	3	{'normal': 3}
+IRInst__firstLiteralSourceValue	3	{'normal': 3}
+IRInst__operandKindClass	3	{'normal': 3}
+IRInst__copyOperandFrom	3	{'normal': 3}
+IRInst__addToUseLists	3	{'normal': 3}
+IRInst__setOperandSource	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
+IRInst__replaceOperandsReferencing	3	{'normal': 3}
+IRInst__setOperandSourceIfLegal	0	{'SELF-MISS(FAULT Unhandled CP': 3}
+IRInst__getOrCreateOperandRecord	3	{'normal': 3}
+IRInst__validate	3	{'normal': 3}
+IRInst__setExtraOperandSource	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
+IRInst__insertSourceBeforeLast	3	{'normal': 3}
+IRInst__setLastOperandFromRecord	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
+IRInst__isCoalescableMov	3	{'normal': 3}
+IRInst__reinitAsUnary	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__reinitAsBinary	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__reinitAsTrinary	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__reinitAsMov	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
+IRInst__swapOperands	3	{'normal': 3}
+IRInst__newOpcode8c	3	{'normal': 3}
+IRInst__replaceBodyKeepLinks	3	{'normal': 3}
+IRInst__cloneIfPresub	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
+IRInst__findConstantOperandWithValue	3	{'normal': 3}
+IRInst__createCompareConstInst	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__isOperandConstZero	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
+IRInst__getCompareCondition	3	{'normal': 3}
+IRInst__foldCompareConstResult	0	{'SELF-MISS(FAULT Unhandled CP': 3}
+IRInst__compareResultIsConstant	3	{'normal': 3}
+IRInst__retargetOpcode	3	{'normal': 3}
+IRInst__retargetOpcodeFromOperands	3	{'normal': 3}
+IRInst__setLiteralOperandAndSource	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__createWithConstantOperands	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__reduceTernaryToBinary	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__removeDefaultSelectOperands	3	{'normal': 3}
+IRInst__canFoldConstantCompare	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
+IRInst__foldConstantSourcesIntoClone	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__foldCompareResultIntoCopy	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__foldMovSourceSelect	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
+IRInst__replaceWithMovOfSource	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__canonicalizeCommutativeOperands	3	{'normal': 3}
+IRInst__convertCompareToBinaryAlu	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__foldConstantFactor	3	{'normal': 3}
+IRInst__query68AndWord4fNotIn6_7	3	{'normal': 3}
+IRInst__query68AndWord4fIs18	3	{'normal': 3}
+IRInst__query68AndWord4fIn16_17	3	{'normal': 3}
+IRInst__destMaskHasGap	3	{'normal': 3}
+IRInst__allSourcesDefined	3	{'normal': 3}
+IRInst__sourcesAreSameValue	3	{'normal': 3}
+IRInst__bindSourceFromValue	3	{'normal': 3}
+IRInst__hasOperandKindClass1	3	{'normal': 3}
+IRInst__swapCompareOperands	3	{'normal': 3}
+IRInst__chainLast	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
+IRInst__chainLastOfPredecessor	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__advanceToChainEnd	3	{'normal': 3}
+IRInst__chainEndNext	3	{'normal': 3}
+IRInst__chainEndSkippingFlag4000000	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__findChainNodeById	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__isQuery28OrOpcode93	3	{'normal': 3}
+IRInst__chainContainsOperandSource	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
+IRInst__laneWrittenInChain	3	{'normal': 3}
+IRInst__findLaneDefinition	3	{'normal': 3}
+IRInst__noUseBetween	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__isOpcodeInSet139344	3	{'normal': 3}
+IRInst__sourceIsSplatConstant	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__getUsedComponentMask	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__countUsersCoveringLanes_0013a774	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__findCommonUserBlock	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__getExtraOrPhiSource	3	{'normal': 3}
+IRInst__getOperandSourceThroughMix	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
+IRInst__isOpcodeInSet147398	3	{'normal': 3}
+IRInst__getOtherOperandIfConstant	3	{'normal': 3}
+IRInst__needsNoSchedulerNode	3	{'normal': 3}
+IRInst__allOperandsSplat	3	{'normal': 3}
+IRInst__foldResultScaleIntoUsers	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1cd908	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1cd970	3	{'normal': 3}
+IRInst__dtor_1cd9c4	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1cda2c	3	{'normal': 3}
+IRInst__dtor_1cda80	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1cdae8	3	{'normal': 3}
+IRInst__dtor_1cdb3c	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1cdba4	3	{'normal': 3}
+IRInst__dtor_1cecc0	3	{'normal': 3}
+IRInst__dtor_1cecf4	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1ced3c	3	{'normal': 3}
+IRInst__deleting_dtor	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1cedb8	3	{'normal': 3}
+IRInst__dtor_1cedec	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1cee34	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1cee7c	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1ceec4	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1cef0c	3	{'normal': 3}
+IRInst__dtor_1cef40	3	{'normal': 3}
+IRInst__dtor_1cef74	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1cefbc	3	{'normal': 3}
+IRInst__dtor_1ceff0	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1cf038	3	{'normal': 3}
+IRInst__dtor_1cf06c	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1cf0b4	3	{'normal': 3}
+IRInst__dtor_1cf0e8	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1cf130	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1cf178	3	{'normal': 3}
+IRInst__dtor_1cf1ac	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1cf1f4	3	{'normal': 3}
+IRInst__dtor_1cf228	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1cf270	3	{'normal': 3}
+IRInst__dtor_1cf2a4	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1cf2ec	3	{'normal': 3}
+IRInst__dtor_1cf320	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1cf368	3	{'normal': 3}
+IRInst__dtor_1cf39c	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1cf3e4	3	{'normal': 3}
+IRInst__dtor_1cf418	3	{'normal': 3}
+IRInst__dtor_1cf44c	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1cf494	3	{'normal': 3}
+IRInst__dtor_1cf4c8	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1cf510	3	{'normal': 3}
+IRInst__dtor_1cf544	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1cf58c	3	{'normal': 3}
+IRInst__dtor_1cf5c0	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1cf608	3	{'normal': 3}
+IRInst__dtor_1cf63c	3	{'normal': 3}
+IRInst__dtor_1cf670	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1cf6b8	3	{'normal': 3}
+IRInst__dtor_1cf6ec	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1cf734	3	{'normal': 3}
+IRInst__dtor_1cf768	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1cf7b0	3	{'normal': 3}
+IRInst__dtor_1cf7e4	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1cf82c	3	{'normal': 3}
+IRInst__dtor_1cf860	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1cf8a8	3	{'normal': 3}
+IRInst__dtor_1cf8dc	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1cf924	3	{'normal': 3}
+IRInst__dtor_1cf958	3	{'normal': 3}
+IRInst__dtor_1cf98c	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1cf9d4	3	{'normal': 3}
+IRInst__dtor_1cfa08	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1cfa50	3	{'normal': 3}
+IRInst__dtor_1cfa84	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1cfacc	3	{'normal': 3}
+IRInst__dtor_1cfb00	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1cfb48	3	{'normal': 3}
+IRInst__dtor_1cfb7c	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1cfbc4	3	{'normal': 3}
+IRInst__dtor_1cfbf8	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1cfc40	3	{'normal': 3}
+IRInst__dtor_1cfc74	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1cfcbc	3	{'normal': 3}
+IRInst__dtor_1cfcf0	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1cfd38	3	{'normal': 3}
+IRInst__dtor_1cfd6c	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1cfdb4	3	{'normal': 3}
+IRInst__dtor_1cfde8	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1cfe30	3	{'normal': 3}
+IRInst__dtor_1cfe64	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1cfeac	3	{'normal': 3}
+IRInst__dtor_1cfee0	0	{'SELF-MISS(FAULT Invalid memo': 3}
+IRInst__dtor_1cff28	3	{'normal': 3}
+IRInst__dtor_1cff5c	0	{'SELF-MISS(FAULT Invalid memo': 3}
