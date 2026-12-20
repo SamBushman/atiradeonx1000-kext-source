@@ -293,13 +293,13 @@ func _glePipelineProgramTargetExtactor
   arg 1 ptr D_PP
 func _glePreEvaluateWithDeriv
   arg 0 pick 0 1 2 3 4 0x1700 0x1701
-  arg 1 pick 1 2 3 4 5 6 8
+  arg 1 pick 0 1 2 3 4 6 0xffffffff
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 ptr D_VTX
   arg 4 ptr D_VTX
 func _glePreEvaluateWithDeriv
   arg 0 pick 0 1 2 3 4 0x1700 0x1701
-  arg 1 pick 1 2 3 4 5 6 8
+  arg 1 pick 0 1 2 3 4 6 0xffffffff
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 ptr D_VTX
   arg 4 ptr D_VTX
