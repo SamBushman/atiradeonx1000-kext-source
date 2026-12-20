@@ -134,7 +134,7 @@ def _load_two(R, fn, dst):
             q = l.rstrip('\n').split('\t')
             if len(q) >= 3 and not l.startswith('#'): dst[(q[0], q[1])] = q[2]
 CLOSED = ('PROVEN-STATIC', 'PROVEN-SEMANTIC', 'VERIFIED-DIFFERENTIAL', 'DOCUMENTED-DEVIATION', 'INTEGRATION-COVERED')
-STATES = CLOSED + ('COVERED-CONTROL-TRIAL-EXCLUDED', 'COVERED-CONTROLS-PENDING', 'DEVIATION-TESTED', 'DEVIATION-PARTIAL', 'PROVEN-STATIC-UNREFERENCED', 'ISOLATION-TESTED-HOLE', 'D38-PENDING', 'CARRIED-WITH-OWNER', 'FAULT-PATH-TESTED', 'CONSTANT-FOLDED-UNREACHABLE', 'FORCED-ARM-DATA-POKE', 'COVERED-LOW-TRIALS', 'COVERED-SHORT-EXTENT', 'TRACE-EQUIVALENT', 'UNCOVERED', 'NOT-ESTABLISHED', 'NO-EVIDENCE')
+STATES = CLOSED + ('COVERED-CONTROL-TRIAL-EXCLUDED', 'COVERED-CONTROLS-PENDING', 'DEVIATION-TESTED', 'DEVIATION-PARTIAL', 'PROVEN-STATIC-UNREFERENCED', 'ISOLATION-TESTED-HOLE', 'D38-PENDING', 'DEREF-HOLD', 'CARRIED-WITH-OWNER', 'FAULT-PATH-TESTED', 'CONSTANT-FOLDED-UNREACHABLE', 'FORCED-ARM-DATA-POKE', 'COVERED-LOW-TRIALS', 'COVERED-SHORT-EXTENT', 'TRACE-EQUIVALENT', 'UNCOVERED', 'NOT-ESTABLISHED', 'NO-EVIDENCE')
 
 
 def git(repo, *a):
@@ -576,6 +576,11 @@ def main():
     if os.path.exists(_dc):
         for _p in read_tsv(_dc):
             if len(_p) >= 3: D21C[(_p[0], _p[1])] = _p[2]
+    DERH = {}   # coordinator Dec 20: stock dereferences an arg the run ledger types non-pointer; held outside strict and inclusive pending G fact check
+    _dh = os.path.join(PI, 'deref_hold.tsv')
+    if os.path.exists(_dh):
+        for _p in read_tsv(_dh):
+            if len(_p) >= 3: DERH[(_p[0], _p[1])] = _p[2]
     ISOH = {}
     _ip = os.path.join(PI, 'isolation_tested_holes.tsv')
     if os.path.exists(_ip):
@@ -681,6 +686,8 @@ def main():
                 f['notes'].append('DEVIATION-TESTED (D38, inclusive only): ' + D38E[(f['corpus'], f['name'])]); f['evid'].append('Userspace/proof_inputs/evidence/d38_g_dec20/d38_decode_193.tsv'); st = 'DEVIATION-TESTED'
             else:
               f['notes'].append('D38-PENDING (coordinator Dec 20): ' + D38P[(f['corpus'], f['name'])] + (' [was %s]' % st)); f['evid'].append('Userspace/proof_inputs/d38_pending.tsv'); st = 'D38-PENDING'
+        if (f['corpus'], f['name']) in DERH and st != 'D38-PENDING':
+            f['notes'].append('DEREF-HOLD (coordinator Dec 20): ' + DERH[(f['corpus'], f['name'])] + (' [was %s]' % st)); f['evid'].append('Userspace/proof_inputs/evidence/deref_audit_dec20.txt'); st = 'DEREF-HOLD'
         if (f['corpus'], f['name']) in D21C and st not in CLOSED:
             f['notes'].append('DEVIATION-TESTED (D21, inclusive only): ' + D21C[(f['corpus'], f['name'])]); f['evid'].append('Userspace/proof_inputs/evidence/d21_native_dec20/README.md'); st = 'DEVIATION-TESTED'
         if (f['corpus'], f['name']) in PARTIAL and st not in CLOSED and st != 'D38-PENDING':
@@ -866,7 +873,7 @@ def main():
                 changed = True
 
     # ---- self-check (Dec 17): previous vs new row count per state; a row may not end in a LOWER-ranked state than in the previous ledger unless Userspace/proof_inputs/state_moves.tsv lists it (corpus, function, old, new, reason)
-    RANK = {'NO-EVIDENCE': 0, 'NOT-ESTABLISHED': 1, 'UNCOVERED': 1, 'TRACE-EQUIVALENT': 2, 'COVERED-CONTROLS-PENDING': 3, 'COVERED-LOW-TRIALS': 3, 'COVERED-SHORT-EXTENT': 3, 'COVERED-CONTROL-TRIAL-EXCLUDED': 3, 'DEVIATION-TESTED': 4, 'DEVIATION-PARTIAL': 3, 'PROVEN-STATIC-UNREFERENCED': 3, 'ISOLATION-TESTED-HOLE': 3, 'D38-PENDING': 3, 'CARRIED-WITH-OWNER': 3, 'FAULT-PATH-TESTED': 4, 'CONSTANT-FOLDED-UNREACHABLE': 4, 'FORCED-ARM-DATA-POKE': 4}
+    RANK = {'NO-EVIDENCE': 0, 'NOT-ESTABLISHED': 1, 'UNCOVERED': 1, 'TRACE-EQUIVALENT': 2, 'COVERED-CONTROLS-PENDING': 3, 'COVERED-LOW-TRIALS': 3, 'COVERED-SHORT-EXTENT': 3, 'COVERED-CONTROL-TRIAL-EXCLUDED': 3, 'DEVIATION-TESTED': 4, 'DEVIATION-PARTIAL': 3, 'PROVEN-STATIC-UNREFERENCED': 3, 'ISOLATION-TESTED-HOLE': 3, 'D38-PENDING': 3, 'DEREF-HOLD': 3, 'CARRIED-WITH-OWNER': 3, 'FAULT-PATH-TESTED': 4, 'CONSTANT-FOLDED-UNREACHABLE': 4, 'FORCED-ARM-DATA-POKE': 4}
     rk = lambda s_: 5 if s_ in CLOSED else RANK.get(s_, 0)
     oldst = {}; oldp = os.path.join(R, a.out)
     if os.path.exists(oldp):
@@ -893,6 +900,7 @@ def main():
     print('  DEVIATION-PARTIAL (deviation test observes only the rebuilt side; stock-side half pending; own line, NOT in strict, NOT in DEVIATION-TESTED, NOT in the headline): %d' % nc.get('DEVIATION-PARTIAL', 0))
     print('  PROVEN-STATIC-UNREFERENCED (identical by static compare, unreferenced code; own line, NOT strict, NOT in the headline): %d' % nc.get('PROVEN-STATIC-UNREFERENCED', 0))
     print('  CARRIED-WITH-OWNER (reachable chunk of an owner row; static support recorded, owner credit is per-trial hits; own line, NOT strict, NOT in the headline): %d' % nc.get('CARRIED-WITH-OWNER', 0))
+    print('  DEREF-HOLD (stock dereferences an arg typed non-pointer in the credited run ledger; held outside strict and inclusive pending fact check): %d' % nc.get('DEREF-HOLD', 0))
     print('  D38-PENDING (real DT with rebuilt r3 = stock r3 + 0x7574 in some run; held outside strict and inclusive until G eligibility tool): %d' % nc.get('D38-PENDING', 0))
     print('  ISOLATION-TESTED-HOLE (unowned text hole executed stock vs head3xx7 in isolation; own line, NOT strict, NOT in the headline): %d' % nc.get('ISOLATION-TESTED-HOLE', 0))
     print('  strict %d + DEVIATION-TESTED %d = %d' % (sum(1 for f in fn.values() if f['state'] in CLOSED), nc.get('DEVIATION-TESTED', 0), sum(1 for f in fn.values() if f['state'] in CLOSED) + nc.get('DEVIATION-TESTED', 0)))
