@@ -66,7 +66,11 @@ class Img:
         for lo, n in ((d['locreloff'], d['nlocrel']), (d['extreloff'], d['nextrel'])):
             for i in range(n):
                 w0, w1 = struct.unpack('>II', b[lo + 8 * i:lo + 8 * i + 8])
-                if w0 & 0x80000000: raise Unsupported('scattered reloc')
+                if w0 & 0x80000000:   # scattered: r_address 24 bits, type 4 bits, length 2 bits, value = link-time target (the in-place immediates already hold target+addend, so the slide is added exactly as for the unscattered forms)
+                    sty = (w0 >> 24) & 0xf
+                    if sty in (8, 9, 10, 11, 12, 14): ents.append((w0 & 0xffffff, 0, 0, 2, 0, 1)); continue   # SECTDIFF family / PB_LA_PTR: differences of two link-time addresses, slide-invariant
+                    if sty > 6: raise Unsupported('scattered reloc type %d' % sty)
+                    ents.append((w0 & 0xffffff, 0, (w0 >> 30) & 1, (w0 >> 28) & 3, 0, sty)); continue
                 ents.append((w0, w1 >> 8, (w1 >> 7) & 1, (w1 >> 5) & 3, (w1 >> 4) & 1, w1 & 0xf))
         k = 0
         while k < len(ents):
@@ -608,7 +612,16 @@ def read_ledger(path):
         p = l.rstrip('\n').split('\t')
         if len(p) >= 7 and p[0].isdigit(): cs.append((int(p[0]), p[1], int(p[2], 16), int(p[3], 16), int(p[4]), p[5], p[6][0]))
     return anchor, cs
+_ANCHOR_OK = {}
+def anchor_check(anchor, S, R):
+    """The ledger's #anchor line pairs one function's stock and head addresses. The two images' code at those addresses must begin alike (same first word, same opcode class of the second); a ledger built for another head image (different layout) fails here instead of silently executing the wrong function (deref-audit mistake, Dec 20)."""
+    if anchor is None or anchor in _ANCHOR_OK: return
+    nm, sa, ra = anchor
+    a = struct.unpack('>2I', bytes(S.uc.mem_read(SLIDE['S'] + sa, 8))); b = struct.unpack('>2I', bytes(R.uc.mem_read(SLIDE['R'] + ra, 8)))
+    if a[0] != b[0] or (a[1] >> 26) != (b[1] >> 26): raise Unsupported('LEDGER/IMAGE MISMATCH: anchor %s stock %x head %x: code differs (%08x %08x vs %08x %08x)' % (nm, sa, ra, a[0], a[1], b[0], b[1]))
+    _ANCHOR_OK[anchor] = 1
 def run_row(S, R, cand, anchor, trials, out):
+    anchor_check(anchor, S, R)
     cid, name, saddr, roff, size, pc, rc = cand
     fs = SLIDE['S'] + saddr; fr = SLIDE['R'] + roff
     res = dict(name=name, diffs=0, good=0, nd=0, unsup=0, trials=0, lines=[], first=None, uninf=0)
@@ -641,6 +654,7 @@ def run_row(S, R, cand, anchor, trials, out):
 def run_row2(cand, partner, anchor, trials):
     """full EMU-DIFFERENTIAL row: head leg (3 stack fills in both images), same-copy leg, rotated-partner leg, block coverage of the stock-reachable leaders"""
     S, R, S2, C = MS, MR, MS2, MC
+    anchor_check(anchor, S, R)
     cid, name, saddr, roff, size, pc, rc = cand
     fs = SLIDE['S'] + saddr; fr = SLIDE['R'] + roff; fc = SLIDE['C'] + saddr; frot = SLIDE['R'] + partner[3]
     res = dict(name=name, diffs=0, good=0, nd=0, unsup=0, trials=0, lines=[], uninf=0, ud=0, asu=0, inf=0, same_dt=0, same_n=0, rot_dt=0, rot_bn=0, stock_normal=0, partner=partner[1])
