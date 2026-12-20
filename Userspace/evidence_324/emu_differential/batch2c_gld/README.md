@@ -1,0 +1,3 @@
+# Batch 2c: GLDriver Program / Block on H's j159 pool-shrunk spec (597ca9cb family), Fork G Dec 20
+Same rules as batch2_gld (1000 trials, FPEXACT, 3 stack fills, same-copy + rot legs, true-extent coverage). Spec = the native run's spec.txt (copy + md5 in spec_<C>/). Calibration vs H's j159 head.out (100 trials): Program 4,237/4,237 agree (54 DT trials reproduced), Block 4,000/4,000 agree.
+Result: Program 3 EMU-CREDITABLE, 2 DIFF (renumberExportInsts, bindLinkRecordsToSlots: r3-only, see scan376/retaudit_open/d38_j161_and_program_rows.md), 5 COVERAGE-GAP, 2 ROT-WEAK, 40 LOW-INFORMATIVE; Block 1 EMU-CREDITABLE, 3 COVERAGE-GAP, 39 LOW-INFORMATIVE. Emulator creditable counts equal H's native pass counts (Program 3, Block 1).
