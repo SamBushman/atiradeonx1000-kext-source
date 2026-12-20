@@ -1,4 +1,4 @@
-# FAMILY spec: GLEngine *_Exec / *_ListExec (621 open rows), fork F Dec 20 (gen_exec.py). ctx = GL context: +0x4a10 short (alt A: >= 0x8000 so `-1 < (short)` fails -> state OK path; alt B: 0..0x7fff), +0x7574 error latch, +0x53e8 list header, +0x4de0/+0x4df8 hook, objfill block at +0x5000. Args typed from decompiled parameter names (pointer-like -> CX_DATA). RUN WITHOUT FNFUZZ_LISTCTX. NOT emulator-verified.
+# FAMILY spec: GLEngine *_Exec / *_ListExec (607 open rows), fork F Dec 20 (gen_exec.py). ctx = GL context: +0x4a10 short (alt A: >= 0x8000 so `-1 < (short)` fails -> state OK path; alt B: 0..0x7fff), +0x7574 error latch, +0x53e8 list header, +0x4de0/+0x4df8 hook, objfill block at +0x5000. Args typed from decompiled parameter names (pointer-like -> CX_DATA). RUN WITHOUT FNFUZZ_LISTCTX. NOT emulator-verified.
 type CX_DATA 0x100
   randfill 0 0x100 0x40000000
 type VXLIST 0x1000
@@ -87,221 +87,15 @@ type EX_CTXBb 0x5600
   set 0x5400 0x1c
   set 0x4a6c 0
 
-func _glGetQueryObjectuiv_Exec
-  arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 ptr CX_DATA
-func _glGetQueryObjectuiv_Exec
-  arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 ptr CX_DATA
-func _glGetQueryiv_Exec
-  arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 ptr CX_DATA
-func _glGetQueryiv_Exec
-  arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 ptr CX_DATA
-func _glGetRenderbufferParameterivEXT_Exec
-  arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 ptr CX_DATA
-func _glGetRenderbufferParameterivEXT_Exec
-  arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 ptr CX_DATA
-func _glGetSeparableFilter_Exec
-  arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
-  arg 4 pick 0 1 2 3 4 0x1700 0x1701
-  arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-func _glGetSeparableFilter_Exec
-  arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
-  arg 4 pick 0 1 2 3 4 0x1700 0x1701
-  arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-func _glGetShaderInfoLog_Exec
-  arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 ptr CX_DATA
-  arg 4 ptr CX_DATA
-func _glGetShaderInfoLog_Exec
-  arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 ptr CX_DATA
-  arg 4 ptr CX_DATA
-func _glGetShaderSourceARB_Exec
-  arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 ptr CX_DATA
-  arg 4 ptr CX_DATA
-func _glGetShaderSourceARB_Exec
-  arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 ptr CX_DATA
-  arg 4 ptr CX_DATA
-func _glGetShaderiv_Exec
-  arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 ptr CX_DATA
-func _glGetShaderiv_Exec
-  arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 ptr CX_DATA
-func _glGetString_Exec
-  arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-func _glGetString_Exec
-  arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-func _glGetTexEnvfv_Exec
-  arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 ptr CX_DATA
-  arg 4 pick 0 1 2 3 4 0x1700 0x1701
-  arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
-  arg 10 pick 0 1 2 3 4 0x1700 0x1701
-  arg 11 pick 0 1 2 3 4 0x1700 0x1701
-  arg 12 pick 0 1 2 3 4 0x1700 0x1701
-  arg 13 pick 0 1 2 3 4 0x1700 0x1701
-  arg 14 pick 0 1 2 3 4 0x1700 0x1701
-  arg 15 pick 0 1 2 3 4 0x1700 0x1701
-  arg 16 pick 0 1 2 3 4 0x1700 0x1701
-  arg 17 pick 0 1 2 3 4 0x1700 0x1701
-  arg 18 pick 0 1 2 3 4 0x1700 0x1701
-  arg 19 pick 0 1 2 3 4 0x1700 0x1701
-func _glGetTexEnvfv_Exec
-  arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 ptr CX_DATA
-  arg 4 pick 0 1 2 3 4 0x1700 0x1701
-  arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
-  arg 10 pick 0 1 2 3 4 0x1700 0x1701
-  arg 11 pick 0 1 2 3 4 0x1700 0x1701
-  arg 12 pick 0 1 2 3 4 0x1700 0x1701
-  arg 13 pick 0 1 2 3 4 0x1700 0x1701
-  arg 14 pick 0 1 2 3 4 0x1700 0x1701
-  arg 15 pick 0 1 2 3 4 0x1700 0x1701
-  arg 16 pick 0 1 2 3 4 0x1700 0x1701
-  arg 17 pick 0 1 2 3 4 0x1700 0x1701
-  arg 18 pick 0 1 2 3 4 0x1700 0x1701
-  arg 19 pick 0 1 2 3 4 0x1700 0x1701
-func _glGetTexEnviv_Exec
-  arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 ptr CX_DATA
-func _glGetTexEnviv_Exec
-  arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 ptr CX_DATA
-func _glGetTexGendv_Exec
-  arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-func _glGetTexGendv_Exec
-  arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-func _glGetTexGenfv_Exec
-  arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 ptr CX_DATA
-  arg 4 pick 0 1 2 3 4 0x1700 0x1701
-  arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
-  arg 10 pick 0 1 2 3 4 0x1700 0x1701
-  arg 11 pick 0 1 2 3 4 0x1700 0x1701
-  arg 12 pick 0 1 2 3 4 0x1700 0x1701
-  arg 13 pick 0 1 2 3 4 0x1700 0x1701
-  arg 14 pick 0 1 2 3 4 0x1700 0x1701
-  arg 15 pick 0 1 2 3 4 0x1700 0x1701
-  arg 16 pick 0 1 2 3 4 0x1700 0x1701
-func _glGetTexGenfv_Exec
-  arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 ptr CX_DATA
-  arg 4 pick 0 1 2 3 4 0x1700 0x1701
-  arg 5 pick 0 1 2 3 4 0x1700 0x1701
-  arg 6 pick 0 1 2 3 4 0x1700 0x1701
-  arg 7 pick 0 1 2 3 4 0x1700 0x1701
-  arg 8 pick 0 1 2 3 4 0x1700 0x1701
-  arg 9 pick 0 1 2 3 4 0x1700 0x1701
-  arg 10 pick 0 1 2 3 4 0x1700 0x1701
-  arg 11 pick 0 1 2 3 4 0x1700 0x1701
-  arg 12 pick 0 1 2 3 4 0x1700 0x1701
-  arg 13 pick 0 1 2 3 4 0x1700 0x1701
-  arg 14 pick 0 1 2 3 4 0x1700 0x1701
-  arg 15 pick 0 1 2 3 4 0x1700 0x1701
-  arg 16 pick 0 1 2 3 4 0x1700 0x1701
-func _glGetTexGeniv_Exec
-  arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 ptr CX_DATA
-func _glGetTexGeniv_Exec
-  arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 ptr CX_DATA
-func _glGetTexImage_Exec
-  arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
-  arg 4 pick 0 1 2 3 4 0x1700 0x1701
-  arg 5 ptr CX_DATA
-func _glGetTexImage_Exec
-  arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
-  arg 4 pick 0 1 2 3 4 0x1700 0x1701
-  arg 5 ptr CX_DATA
 func _glGetTexParameterPointervAPPLE_Exec
   arg 0 ptr EX_CTXAa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 2 pick 0 0x85b8
   arg 3 ptr CX_DATA
 func _glGetTexParameterPointervAPPLE_Exec
   arg 0 ptr EX_CTXBa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 2 pick 0 0x85b8
   arg 3 ptr CX_DATA
 func _glGetTexParameterfv_Exec
   arg 0 ptr EX_CTXAa
@@ -349,48 +143,48 @@ func _glGetUniformivARB_Exec
   arg 3 ptr CX_DATA
 func _glGetVertexAttribPointervARB_Exec
   arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0x10 0xf
+  arg 2 pick 0 0x8645
   arg 3 ptr CX_DATA
 func _glGetVertexAttribPointervARB_Exec
   arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0x10 0xf
+  arg 2 pick 0 0x8645
   arg 3 ptr CX_DATA
 func _glGetVertexAttribdvARB_Exec
   arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0xf 0xe 0x10
+  arg 2 pick 0 0x8626 0x8a06 0x8a08 0x8624 0x8625 0x8a02 0x8a04
 func _glGetVertexAttribdvARB_Exec
   arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0xf 0xe 0x10
+  arg 2 pick 0 0x8626 0x8a06 0x8a08 0x8624 0x8625 0x8a02 0x8a04
 func _glGetVertexAttribfvARB_Exec
   arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0xf 0xe 0x10
+  arg 2 pick 0 0x8626 0x8a06 0x8a08 0x8624 0x8625 0x8a02 0x8a04
 func _glGetVertexAttribfvARB_Exec
   arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0xf 0xe 0x10
+  arg 2 pick 0 0x8626 0x8a06 0x8a08 0x8624 0x8625 0x8a02 0x8a04
 func _glGetVertexAttribivARB_Exec
   arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0x10 0xf
+  arg 2 pick 0 0x8623 0x8626 0x8a06 0x8a08 0x8622 0x8625 0x886a
   arg 3 ptr CX_DATA
 func _glGetVertexAttribivARB_Exec
   arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0x10 0xf
+  arg 2 pick 0 0x8623 0x8626 0x8a06 0x8a08 0x8622 0x8625 0x886a
   arg 3 ptr CX_DATA
 func _glHint_Exec
   arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0xc53 0xc52 0x80f0 0x8534 0xc50 0xc51 0xc54
+  arg 2 pick 0 0x1100 0x10ff 0x1101 2 3
 func _glHint_Exec
   arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0xc53 0xc52 0x80f0 0x8534 0xc50 0xc51 0xc54
+  arg 2 pick 0 0x1100 0x10ff 0x1101 2 3
 func _glHint_ListExec
   arg 0 ptr EX_CTXAa
   arg 1 ptr CX_DATA
@@ -400,24 +194,24 @@ func _glHint_ListExec
 func _glHistogram_Exec
   arg 0 ptr EX_CTXAa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 2 pick 0 0x20001 0x20000 2
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
 func _glHistogram_Exec
   arg 0 ptr EX_CTXBa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 2 pick 0 0x20001 0x20000 2
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
 func _glIndexPointer_Exec
   arg 0 ptr EX_CTXAa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 2 pick 0 2
   arg 3 ptr CX_DATA
 func _glIndexPointer_Exec
   arg 0 ptr EX_CTXBa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 2 pick 0 2
   arg 3 ptr CX_DATA
 func _glIndexd_Exec
   arg 0 ptr EX_CTXAa
@@ -517,25 +311,25 @@ func _glLightModelf_Exec
   arg 2 ptr CX_DATA
 func _glLightModelfv_Exec
   arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0xb53 0xb51 0xb52 0xb54 0x81f8 0x85b0
 func _glLightModelfv_Exec
   arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0xb53 0xb51 0xb52 0xb54 0x81f8 0x85b0
 func _glLightModeli_Exec
   arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0xb52 0xb51 0xb53 0x81f8 0x85b0
   arg 2 ptr CX_DATA
 func _glLightModeli_Exec
   arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0xb52 0xb51 0xb53 0x81f8 0x85b0
   arg 2 ptr CX_DATA
 func _glLightModeliv_Exec
   arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0xb53 0xb51 0xb52 0xb54 0x81f8 0x85b0
   arg 2 ptr CX_DATA
 func _glLightModeliv_Exec
   arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0xb53 0xb51 0xb52 0xb54 0x81f8 0x85b0
   arg 2 ptr CX_DATA
 func _glLightf_Exec
   arg 0 ptr EX_CTXAa
@@ -647,11 +441,11 @@ func _glLightiv_Exec
   arg 15 pick 0 1 2 3 4 0x1700 0x1701
 func _glLineStipple_Exec
   arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0x100 0xff 0xfe
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
 func _glLineStipple_Exec
   arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0x100 0xff 0xfe
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
 func _glLineWidth_Exec
   arg 0 ptr EX_CTXAa
@@ -709,18 +503,18 @@ func _glLoadTransposeMatrixf_ListExec
   arg 1 ptr CX_DATA
 func _glLockArraysEXT_Exec
   arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 2
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
 func _glLockArraysEXT_Exec
   arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 2
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
 func _glLogicOp_Exec
   arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0x1500 0x14ff 0x1501
 func _glLogicOp_Exec
   arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0x1500 0x14ff 0x1501
 func _glMap1Color_ListExec
   arg 0 ptr EX_CTXAa
   arg 1 ptr CX_DATA
@@ -929,12 +723,12 @@ func _glMap2f_Exec
   arg 14 pick 0 1 2 3 4 0x1700 0x1701
 func _glMapBuffer_Exec
   arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0x8893 0x8892 0x88eb 0x88ec 0x8894
+  arg 2 pick 0 0x88b8 0x88b7 0x88b9 2 3
 func _glMapBuffer_Exec
   arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0x8893 0x8892 0x88eb 0x88ec 0x8894
+  arg 2 pick 0 0x88b8 0x88b7 0x88b9 2 3
 func _glMapGrid1d_Exec
   arg 0 ptr EX_CTXAa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
@@ -1343,10 +1137,10 @@ func _glMaterialiv_Exec
   arg 11 pick 0 1 2 3 4 0x1700 0x1701
 func _glMatrixMode_Exec
   arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0x1702 0x1701 0x850a 0x1700 0x1800 0x850b 0x871c
 func _glMatrixMode_Exec
   arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0x1702 0x1701 0x850a 0x1700 0x1800 0x850b 0x871c
 func _glMatrixMode_ListExec
   arg 0 ptr EX_CTXAa
   arg 1 ptr CX_DATA
@@ -1355,12 +1149,12 @@ func _glMatrixMode_ListExec
   arg 1 ptr CX_DATA
 func _glMinmax_Exec
   arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0x802e
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
 func _glMinmax_Exec
   arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0x802e
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
 func _glMultMatrixd_Exec
@@ -1490,20 +1284,20 @@ func _glMultiTexCoord4d_Exec
 func _glNewList_Exec
   arg 0 ptr EX_CTXAa
   arg 1 ptr CX_DATA
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 2 pick 0 0x1300 0x12ff 0x1301
 func _glNewList_Exec
   arg 0 ptr EX_CTXBa
   arg 1 ptr CX_DATA
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 2 pick 0 0x1300 0x12ff 0x1301
 func _glNormalPointer_Exec
   arg 0 ptr EX_CTXAa
   arg 1 ptr CX_DATA
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 2 pick 0 2
   arg 3 ptr CX_DATA
 func _glNormalPointer_Exec
   arg 0 ptr EX_CTXBa
   arg 1 ptr CX_DATA
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 2 pick 0 2
   arg 3 ptr CX_DATA
 func _glOrtho_Exec
   arg 0 ptr EX_CTXAa
@@ -1537,11 +1331,11 @@ func _glOrtho_Exec
   arg 13 pick 0 1 2 3 4 0x1700 0x1701
 func _glPNTrianglesiATIX_Exec
   arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0x6094 0x6093 0x6092
   arg 2 ptr CX_DATA
 func _glPNTrianglesiATIX_Exec
   arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0x6094 0x6093 0x6092
   arg 2 ptr CX_DATA
 func _glPNTrianglesiATIX_ListExec
   arg 0 ptr EX_CTXAa
@@ -1558,32 +1352,32 @@ func _glPassThrough_Exec
 func _glPixelMapfv_Exec
   arg 0 ptr EX_CTXAa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 2 pick 0 2
   arg 3 ptr CX_DATA
 func _glPixelMapfv_Exec
   arg 0 ptr EX_CTXBa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 2 pick 0 2
   arg 3 ptr CX_DATA
 func _glPixelMapuiv_Exec
   arg 0 ptr EX_CTXAa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 2 pick 0 2
   arg 3 ptr CX_DATA
 func _glPixelMapuiv_Exec
   arg 0 ptr EX_CTXBa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 2 pick 0 2
   arg 3 ptr CX_DATA
 func _glPixelMapusv_Exec
   arg 0 ptr EX_CTXAa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 2 pick 0 2
   arg 3 ptr CX_DATA
 func _glPixelMapusv_Exec
   arg 0 ptr EX_CTXBa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 2 pick 0 2
   arg 3 ptr CX_DATA
 func _glPixelStoref_Exec
   arg 0 ptr EX_CTXAa
@@ -1595,11 +1389,11 @@ func _glPixelStoref_Exec
   arg 2 ptr CX_DATA
 func _glPixelStorei_Exec
   arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0xcf5 0xd04 0x806b 0x806d 0xcf1 0xcf3 0xcf4
   arg 2 ptr CX_DATA
 func _glPixelStorei_Exec
   arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0xcf5 0xd04 0x806b 0x806d 0xcf1 0xcf3 0xcf4
   arg 2 ptr CX_DATA
 func _glPixelTransferf_Exec
   arg 0 ptr EX_CTXAa
@@ -1617,11 +1411,11 @@ func _glPixelTransferf_ListExec
   arg 1 ptr CX_DATA
 func _glPixelTransferi_Exec
   arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0xd12 0xd15 0xd19 0xd1d 0x801d 0x8020 0x8022
   arg 2 ptr CX_DATA
 func _glPixelTransferi_Exec
   arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0xd12 0xd15 0xd19 0xd1d 0x801d 0x8020 0x8022
   arg 2 ptr CX_DATA
 func _glPixelZoom_Exec
   arg 0 ptr EX_CTXAa
@@ -1647,7 +1441,91 @@ func _glPointParameterf_ListExec
   arg 1 ptr CX_DATA
 func _glPointParameterfv_Exec
   arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+  arg 1 pick 0 0x8127 0x8128 0x8129 0x60b3 0x8126 0x8863
 func _glPointParameterfv_Exec
   arg 0 ptr EX_CTXBa
+  arg 1 pick 0 0x8127 0x8128 0x8129 0x60b3 0x8126 0x8863
+func _glPointParameterfv_ListExec
+  arg 0 ptr EX_CTXAa
+  arg 1 ptr CX_DATA
+func _glPointParameterfv_ListExec
+  arg 0 ptr EX_CTXBa
+  arg 1 ptr CX_DATA
+func _glPointParameteriARB_Exec
+  arg 0 ptr EX_CTXAa
+  arg 1 pick 0 0x8128 0x8127 0x60b3 0x8126 0x8863
+  arg 2 ptr CX_DATA
+func _glPointParameteriARB_Exec
+  arg 0 ptr EX_CTXBa
+  arg 1 pick 0 0x8128 0x8127 0x60b3 0x8126 0x8863
+  arg 2 ptr CX_DATA
+func _glPointParameteriARB_ListExec
+  arg 0 ptr EX_CTXAa
+  arg 1 ptr CX_DATA
+func _glPointParameteriARB_ListExec
+  arg 0 ptr EX_CTXBa
+  arg 1 ptr CX_DATA
+func _glPointParameterivARB_Exec
+  arg 0 ptr EX_CTXAa
+  arg 1 pick 0 0x8127 0x8128 0x8129 0x60b3 0x8126 0x8863
+  arg 2 ptr CX_DATA
+func _glPointParameterivARB_Exec
+  arg 0 ptr EX_CTXBa
+  arg 1 pick 0 0x8127 0x8128 0x8129 0x60b3 0x8126 0x8863
+  arg 2 ptr CX_DATA
+func _glPointSize_Exec
+  arg 0 ptr EX_CTXAa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
+func _glPointSize_Exec
+  arg 0 ptr EX_CTXBa
+  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+func _glPolygonMode_Exec
+  arg 0 ptr EX_CTXAa
+  arg 1 pick 0 0x405 0x404 0x406 0x408
+  arg 2 pick 0 0x1b00 0x1aff 0x1b01 2 3
+func _glPolygonMode_Exec
+  arg 0 ptr EX_CTXBa
+  arg 1 pick 0 0x405 0x404 0x406 0x408
+  arg 2 pick 0 0x1b00 0x1aff 0x1b01 2 3
+func _glPolygonStipple_Exec
+  arg 0 ptr EX_CTXAa
+  arg 1 pick 0 0x20
+func _glPolygonStipple_Exec
+  arg 0 ptr EX_CTXBa
+  arg 1 pick 0 0x20
+func _glPolygonStipple_ListExec
+  arg 0 ptr EX_CTXAa
+  arg 1 ptr CX_DATA
+func _glPolygonStipple_ListExec
+  arg 0 ptr EX_CTXBa
+  arg 1 ptr CX_DATA
+func _glPopAttrib_Exec
+  arg 0 ptr EX_CTXAa
+func _glPopAttrib_Exec
+  arg 0 ptr EX_CTXBa
+func _glPopClientAttrib_Exec
+  arg 0 ptr EX_CTXAa
+func _glPopClientAttrib_Exec
+  arg 0 ptr EX_CTXBa
+func _glPopMatrix_Exec
+  arg 0 ptr EX_CTXAa
+func _glPopMatrix_Exec
+  arg 0 ptr EX_CTXBa
+func _glPopMatrix_ListExec
+  arg 0 ptr EX_CTXAa
+func _glPopMatrix_ListExec
+  arg 0 ptr EX_CTXBa
+func _glPopName_Exec
+  arg 0 ptr EX_CTXAa
+func _glPopName_Exec
+  arg 0 ptr EX_CTXBa
+func _glPrioritizeTextures_Exec
+  arg 0 ptr EX_CTXAa
+  arg 1 pick 0 2
+  arg 2 ptr CX_DATA
+  arg 3 pick 0 1 2 3 4 0x1700 0x1701
+func _glPrioritizeTextures_Exec
+  arg 0 ptr EX_CTXBa
+  arg 1 pick 0 2
+  arg 2 ptr CX_DATA
+  arg 3 pick 0 1 2 3 4 0x1700 0x1701

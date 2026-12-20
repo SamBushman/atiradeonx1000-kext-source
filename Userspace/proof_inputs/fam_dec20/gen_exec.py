@@ -16,6 +16,23 @@ for f in sorted(glob.glob(W+'/GLEngine/ppc/part_*.c')):
         decl.setdefault(n,(ps,ty))
 PTRN=re.compile(r'^(v|m|value|values|params|pointer|ptr|data|array|points|matrix|coords|string|names|equation|table|image|pixels|bitmap|lists|indices|textures|buffers|fences|programs|ids|src|dst|out|result|vector|vec|texCoord)$|(Ptr|Data|Array|Matrix|Points|Params|Values)$')
 PTR=re.compile(r'(pixels|data|params|param|ptr|array|textures|buffers|names|values|value|v$|coords|string|bitmap|table|indices|list|lists|image|equation|points|matrix|m$|src|dst|out|result|ids|fences|programs|objects)',re.I)
+import famlib
+BODY=famlib.load(W+'/GLEngine/ppc')
+def consts(n,p):
+    """constants the body compares/offsets the parameter p with (enum domains): values C from `p == C`, `p < C`, `p - C`, `C < p`, `p != C`, plus C-1/C+1 for ordering compares; most-used first, <= 6 values."""
+    b=BODY.get(n) or BODY.get(n.lstrip('_'))
+    if not b: return []
+    body=b[2]; cnt={}
+    def add(v,w=1):
+        if 2<=v<=0xffffffff: cnt[v]=cnt.get(v,0)+w*(3 if v>=0x100 else 1)
+    N=r'(0x[0-9a-fA-F]+|\d+)U?'
+    for m in re.finditer(r'\b%s\b\s*(==|!=|<=|>=|<|>|-|\+)\s*\(?%s'%(re.escape(p),N),body):
+        v=int(m.group(2),0); op=m.group(1); add(v,3)
+        if op in('<','>=','-'): add(v-1,2)
+        if op in('<=','>','-'): add(v+1,2)
+    for m in re.finditer(r'%s\s*(==|!=|<=|>=|<|>)\s*\(?(?:u?int\))?\b%s\b'%(N,re.escape(p)),body):
+        v=int(m.group(1),0); add(v,3); add(v-1,2); add(v+1,2)
+    return [v for v,_ in sorted(cnt.items(),key=lambda x:(-x[1],x[0]))][:7]
 rows={}
 for l in open(os.path.expanduser('~/g5logs/proof_ledger/wt/Userspace/PROOF_LEDGER.tsv')):
     c=l.rstrip('\n').split('\t')
@@ -39,7 +56,9 @@ for n,c in sorted(rows.items()):
             fp=bool(re.match(r'\s*(double|float)\b',d))
             if fp: continue
             if '*' in d or PTR.search(p) or PTRN.match(p) or (p in('v1','v2') and re.match(r'_glRect[dfis]v_',n)): out.append('  arg %d ptr CX_DATA'%i)
-            else: out.append('  arg %d pick 0 1 2 3 4 0x1700 0x1701'%i)
+            else:
+                cs=consts(n,p); vals=([0]+cs) if cs else [0,1,2,3,4,0x1700,0x1701]
+                out.append('  arg %d pick %s'%(i,' '.join(hex(v) if v>9 else str(v) for v in dict.fromkeys(vals))))
     tsv.append('\t'.join([n,c[2],str(len(ps)),'decl' if n in decl else 'nodecl',c[5]]))
 open('fam_gleng_exec.spec','w').write('\n'.join(out)+'\n'); open('fam_gleng_exec.rows.tsv','w').write('#name\tstock_addr\tnparams\tsrc\tstate\n'+'\n'.join(tsv)+'\n')
 print(len(rows),'rows;',nfound,'with a decompiled declaration')
