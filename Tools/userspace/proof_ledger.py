@@ -243,6 +243,15 @@ def main():
             fn[k] = dict(corpus=key, name=p[2], addr=p[0], size=p[1], shape='?', static='-', head='-', state='NO-EVIDENCE', evid=[], ctl=[], notes=[],
                          diffev='NONE', tags=set(), dups=0, runs=[], smt='-', cov=None)
             byname[p[2]].append(key)
+    # ---- extra rows (coordinator Dec 20): unowned __text holes (G evidence_324/head3xx7/unowned_text) added as master rows; NO-EVIDENCE until tested
+    _er = os.path.join(PI, 'extra_rows.tsv')
+    if os.path.exists(_er):
+        for p in read_tsv(_er):
+            k = (p[0], p[3])
+            if k in fn: continue
+            fn[k] = dict(corpus=p[0], name=p[3], addr=p[1][2:] if p[1].startswith('0x') else p[1], size=p[2], shape='?', static='-', head='-', state='NO-EVIDENCE', evid=[], ctl=[], notes=['extra row (unowned text hole): ' + p[4]],
+                         diffev='NONE', tags=set(), dups=0, runs=[], smt='-', cov=None)
+            byname[p[3]].append(p[0])
 
     # ---- static tier
     for key, _ in CORPORA:
