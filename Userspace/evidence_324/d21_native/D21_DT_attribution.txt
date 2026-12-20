@@ -1,0 +1,13 @@
+trial count(arg2) differing_words  word@+0x6400 stock->head   word@+0xea00 stock->head   delta==count*0x10
+3 2 2 88->a8 6c->8c True
+11 1 2 58->68 3c->4c True
+19 1 2 58->68 3c->4c True
+23 1 2 58->68 3c->4c True
+33 2 2 88->a8 6c->8c True
+41 1 2 58->68 3c->4c True
+49 2 2 88->a8 6c->8c True
+58 3 2 b8->e8 9c->cc True
+60 3 2 b8->e8 9c->cc True
+70 1 2 58->68 3c->4c True
+83 1 2 58->68 3c->4c True
+84 2 2 88->a8 6c->8c True
