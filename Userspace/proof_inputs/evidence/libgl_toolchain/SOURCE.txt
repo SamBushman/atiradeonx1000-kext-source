@@ -1,0 +1,1 @@
+Source: fork G c2a5317ed (Userspace/evidence_324/head3xx7/libgl_toolchain). verify_tc.py = fork H independent byte compare stock ac62ab01 vs head3xx7 libGL 6b3df3d6 (output verify_tc_out.txt: 3/3 identical). dyld_stub_binding_helper: also H re-derivation a4adaa31c. Dec 20 2026.

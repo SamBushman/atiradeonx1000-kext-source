@@ -1,0 +1,6 @@
+_restf26 stock 92f27b4c: head identical-word hits ['0x1ff70']; callers stock 2 head {'0x1ff70': 2}
+_savef26 stock 92f27fc0: head identical-word hits ['0x1ff20']; callers stock 2 head {'0x1ff20': 2}
+_savef28 stock 92f27fc8: head identical-word hits ['0x1ff28']; callers stock 37 head {'0x1ff28': 37}
+dyld_stub_binding_helper stock 0xa2f27010 0xa2f27000 words 0x8fe01000 0x92f27000 sects [('__data', '0xa2f27000'), ('__dyld', '0xa2f27010')]
+dyld_stub_binding_helper head 0x20000 0x20020 words 0x8fe01000 0x0 sects [('__dyld', '0x20000'), ('__data', '0x20020')]
+jump islands stock [('0x92f2ab64', '0x92f2aaec')] head []

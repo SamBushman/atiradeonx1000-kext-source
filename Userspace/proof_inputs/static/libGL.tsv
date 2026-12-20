@@ -1,8 +1,8 @@
 #corpus	function	stock_addr	stock_size	head_addr	head_size	shape	static_class	ndiff	first_diff
 libGL	_CGLSetCurrentContext	0x92f279e4	96	0xee0	128	calls	DIFF-LEN	7	-1
-libGL	dyld_stub_binding_helper	0x92f27a44	48	0xe20	48	calls	DIFF	4	5
+libGL	dyld_stub_binding_helper	0x92f27a44	48	0xe20	48	calls	IDENT	0	-1
 libGL	_CGLGetCurrentContext	0x92f27a74	168	0xf60	224	calls	DIFF-LEN	12	-1
-libGL	_restf26	0x92f27b4c	36	0x1040	16	leaf	DIFF-LEN	8	-1
+libGL	_restf26	0x92f27b4c	36	0x1ff70	36	leaf	IDENT	0	-1
 libGL	_glGetIntegerv	0x92f27b70	132	0x1050	128	calls	DIFF-LEN	1	-1
 libGL	_glGetBooleanv	0x92f27bf4	132	0x10d0	128	calls	DIFF-LEN	1	-1
 libGL	_glGetString	0x92f27c78	124	0x1150	128	calls	DIFF-LEN	1	-1
@@ -11,8 +11,8 @@ libGL	_glMatrixMode	0x92f27d88	124	0x1260	128	calls	DIFF-LEN	1	-1
 libGL	_glLoadIdentity	0x92f27e04	112	0x12e0	112	calls	DIFF	24	1
 libGL	_glShadeModel	0x92f27e74	124	0x1350	128	calls	DIFF-LEN	1	-1
 libGL	_glClearColor	0x92f27ef0	160	0x13d0	160	calls	DIFF	34	1
-libGL	_savef26	0x92f27fc0	8	0x1470	16	leaf	DIFF-LEN	1	-1
-libGL	_savef28	0x92f27fc8	24	0x1480	16	leaf	DIFF-LEN	5	-1
+libGL	_savef26	0x92f27fc0	8	0x1ff20	8	leaf	IDENT	0	-1
+libGL	_savef28	0x92f27fc8	24	0x1ff28	24	leaf	IDENT	0	-1
 libGL	_glClearDepth	0x92f27fe0	128	0x1490	128	calls	DIFF	28	1
 libGL	_glEnable	0x92f28060	124	0x1510	128	calls	DIFF-LEN	1	-1
 libGL	_glDepthFunc	0x92f280dc	124	0x1590	128	calls	DIFF-LEN	1	-1

@@ -1490,3 +1490,8 @@ GLDriver	atexit_common_stub_000027a4	NO-EVIDENCE	DEVIATION-TESTED	coordinator ru
 libGLProgrammability	yylex	NO-EVIDENCE	DEVIATION-TESTED	coordinator ruling Dec 20: yylex is D13 (glsl_probe 6/6 PASS, stock 6 FAIL; dev_g/deviation_ledger_names.tsv D13 yylex), not D06; the D06 row is _yylex_CPP
 GLDriver	gld_setPrimitiveInputRegisters	NO-EVIDENCE	DEVIATION-TESTED	coordinator ruling: pointcoord_probe rerun on head3xx7 7/7 0 wrong (G 897a2563e), entry-level evidence
 GLDriver	gld_updatePointState	NO-EVIDENCE	DEVIATION-TESTED	coordinator ruling: pointcoord_probe rerun on head3xx7 7/7 0 wrong (G 897a2563e), entry-level evidence
+libGL	_restf26	UNCOVERED	PROVEN-STATIC	coordinator order b: G decode c2a5317ed (identical words at head linker area / same PIC EAs) + H independent byte compare evidence/libgl_toolchain/verify_tc_out.txt
+libGL	_savef26	UNCOVERED	PROVEN-STATIC	coordinator order b: G decode c2a5317ed (identical words at head linker area / same PIC EAs) + H independent byte compare evidence/libgl_toolchain/verify_tc_out.txt
+libGL	_savef28	UNCOVERED	PROVEN-STATIC	coordinator order b: G decode c2a5317ed (identical words at head linker area / same PIC EAs) + H independent byte compare evidence/libgl_toolchain/verify_tc_out.txt
+libGL	dyld_stub_binding_helper	UNCOVERED	PROVEN-STATIC	coordinator order b: G decode c2a5317ed (identical words at head linker area / same PIC EAs) + H independent byte compare evidence/libgl_toolchain/verify_tc_out.txt
+libGL	__dyld_func_lookup_island	UNCOVERED	DEVIATION-TESTED	coordinator order b: stock-only linker island, G c2a5317ed; toolchain class, inclusive only
