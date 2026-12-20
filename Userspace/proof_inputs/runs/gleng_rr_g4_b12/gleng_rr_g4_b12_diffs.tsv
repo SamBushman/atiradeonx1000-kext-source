@@ -1,0 +1,5 @@
+ROTDIFF	gleng_rr_g4_b12	_glMultiTexCoord3d_Exec
+ROTDIFF	gleng_rr_g4_b12	_glMultiTexCoord4d_Exec
+ROTDIFF	gleng_rr_g4_b12	_gleAllocVertexArrays
+ROTDIFF	gleng_rr_g4_b12	_gleMap2VertexAttrib4fLoad
+ROTDIFF	gleng_rr_g4_b12	_gleSetEnable_TEXTURE_SHADER_NV

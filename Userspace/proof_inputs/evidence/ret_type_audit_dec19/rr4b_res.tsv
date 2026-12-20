@@ -1,0 +1,16 @@
+_glMultiTexCoord3d_Exec	7502	1	1	ok	0	-	959e4
+_glMultiTexCoord4d_Exec	7503	1	1	ok	0	-	95c14
+_glNormal3i_Comp	7501	5	5	realDT=100	0	-	7825c,78264,78290,78298,78318
+_gleAllocVertexArrays	7500	6	6	ok	0	-	4174,418c,419c,41a0,41b0,4220
+_gleCreateColorTableLevel	7515	8	5	stock-normal<20(2),rot-not-discriminating(DT 100 both-normal 2)	3	1034dc,1034e4,1034f8	103454,103490,1034ac,1034cc,1034dc,1034e4,1034f8,103520
+_gleMap2VertexAttrib4fLoad	7505	8	8	ok	0	-	e0d1c,e0d24,e0d84,e0d88,e0d90,e0da8,e0dd4,e0de8
+_gleSelectLineStrip	7508	5	5	rot-not-discriminating(DT 11 both-normal 0)	0	-	f3bf0,f3c1c,f3c28,f3c38,f3c40
+_gleSelectLinesPtr	7509	5	5	rot-not-discriminating(DT 1 both-normal 0)	0	-	f3cd0,f3cfc,f3d0c,f3d20,f3d28
+_gleSelectPoints	7506	4	4	rot-not-discriminating(DT 9 both-normal 0)	0	-	f3ae0,f3b08,f3b18,f3b20
+_gleSelectPointsPtr	7507	4	4	rot-not-discriminating(DT 43 both-normal 0)	0	-	f3b34,f3b5c,f3b70,f3b78
+_gleSelectPolygonPtr	7510	4	4	rot-not-discriminating(DT 39 both-normal 0)	0	-	f3d90,f3db8,f3dcc,f3dd4
+_gleSelectQuadStrip	7512	7	7	rot-not-discriminating(DT 10 both-normal 2)	0	-	f3fb8,f3fdc,f3fe0,f3ff0,f4000,f4008,f4018
+_gleSelectTriangles	7511	7	7	rot-not-discriminating(DT 1 both-normal 0)	0	-	f3de8,f3e0c,f3e10,f3e20,f3e30,f3e38,f3e48
+_gleSetEnable_TEXTURE_SHADER_NV	7504	5	5	ok	0	-	cbb8c,cbbac,cbbc0,cbbd0,cbbd8
+_gleShortFilter3	7514	4	4	realDT=47,rot-not-discriminating(DT 50 both-normal 0)	0	-	f7968,f798c,f799c,f79f4
+_gleUbyteFilter3	7513	4	4	realDT=49	0	-	f784c,f7870,f787c,f78d4

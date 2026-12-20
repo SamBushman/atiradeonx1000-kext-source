@@ -1116,3 +1116,8 @@ GLEngine	_glVertexAttrib3fvARB_ListExec	per-trial block credit verified (gleng_r
 GLEngine	_glVertexAttrib4NivARB_ListExec	per-trial block credit verified (gleng_rr_g3_b12 on head 3e00644a): stock st=0 trials counted per trial, all blocks entered, same-copy 0 differ, rot informative
 GLEngine	_glVertexAttrib4svARB_ListExec	per-trial block credit verified (gleng_rr_g3_b12 on head 3e00644a): stock st=0 trials counted per trial, all blocks entered, same-copy 0 differ, rot informative
 GLEngine	_glVertexBlendARB_ListExec	per-trial block credit verified (gleng_rr_g3_b12 on head 3e00644a): stock st=0 trials counted per trial, all blocks entered, same-copy 0 differ, rot informative
+GLEngine	_glMultiTexCoord3d_Exec	per-trial block credit verified (gleng_rr_g4_b12 on head 3e00644a): stock st=0 trials counted per trial, all blocks entered, same-copy 0 differ, rot informative
+GLEngine	_glMultiTexCoord4d_Exec	per-trial block credit verified (gleng_rr_g4_b12 on head 3e00644a): stock st=0 trials counted per trial, all blocks entered, same-copy 0 differ, rot informative
+GLEngine	_gleAllocVertexArrays	per-trial block credit verified (gleng_rr_g4_b12 on head 3e00644a): stock st=0 trials counted per trial, all blocks entered, same-copy 0 differ, rot informative
+GLEngine	_gleMap2VertexAttrib4fLoad	per-trial block credit verified (gleng_rr_g4_b12 on head 3e00644a): stock st=0 trials counted per trial, all blocks entered, same-copy 0 differ, rot informative
+GLEngine	_gleSetEnable_TEXTURE_SHADER_NV	per-trial block credit verified (gleng_rr_g4_b12 on head 3e00644a): stock st=0 trials counted per trial, all blocks entered, same-copy 0 differ, rot informative
