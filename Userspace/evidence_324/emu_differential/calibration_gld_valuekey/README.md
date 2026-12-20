@@ -1,0 +1,1 @@
+# GLDriver ValueKey family (j135 gldfam_ValueKey head.out, partial 6,854 trial lines at fetch) vs emurun, same env as IRInst (no SEEDOFF, ARENA_KB=160, graph spec). 5,540 common trials: 5,540 agree (AT/DT, status class, r3 for ret-i rows); native DT 0, emu DT 0. Remaining families have no native head.out yet (H's j135 queue).
