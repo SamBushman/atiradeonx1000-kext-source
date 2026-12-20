@@ -24,7 +24,7 @@ STATES (only these; nothing is upgraded on inference - a function with no demons
 Extra columns (after notes): diff_evidence (NONE | AGREE-NOCOV | AGREE-CTL-NOCOV | DIFF), static_class, head_addr.
 Evidence text is read from `git show REF:path` for each ref given (so other forks' branches are read, never checked out).
 """
-import argparse, collections, csv, os, re, subprocess, sys
+import argparse, collections, csv, json, os, re, subprocess, sys
 
 CORPORA = [('GLEngine', 'GLEngine'), ('GLDriver', 'ATIRadeonX1000GLDriver'), ('libGLProgrammability', 'libGLProgrammability'),
            ('GA', 'ATIRadeonX1000GA'), ('VA', 'ATIRadeonX1000VADriver'), ('libGL', 'libGL')]
@@ -437,6 +437,15 @@ def main():
                 for x in sl:
                     if len(x) >= 6 and sigdecl.sig_mismatch(_dd.get(x[1], ''), x[5], _lv.get(x[1]), x[1]):
                         sigref.add(x[1])
+            # deref gate (coordinator Dec 20): stock dereferences an argument position >= 1 that the run ledger types i/n/d/f (not p): harness passes a random integer (n: never an arena address), so the run does not exercise the code past the deref
+            if not os.environ.get('PROOF_DEREFCHECK_OFF'):
+                if not hasattr(sys.modules[__name__], '_DEREFPOS'):
+                    try: globals()['_DEREFPOS'] = json.load(open(os.path.join(PI, 'evidence', 'deref_positions_dec20.json')))
+                    except OSError: globals()['_DEREFPOS'] = {}
+                _dp2 = _DEREFPOS.get(corpus, {})
+                for x in sl:
+                    if len(x) >= 6 and x[1] in _dp2 and any(i < len(x[5]) and x[5][i] in 'inf' + 'd' for i in _dp2[x[1]]):
+                        sigref.add(x[1])
             if sigref:
                 SIGREFUSED.append((run_id, corpus, sorted(sigref)))
             diffs = set()
@@ -687,7 +696,7 @@ def main():
             else:
               f['notes'].append('D38-PENDING (coordinator Dec 20): ' + D38P[(f['corpus'], f['name'])] + (' [was %s]' % st)); f['evid'].append('Userspace/proof_inputs/d38_pending.tsv'); st = 'D38-PENDING'
         if (f['corpus'], f['name']) in DERH and st != 'D38-PENDING':
-            f['notes'].append('DEREF-HOLD (coordinator Dec 20): ' + DERH[(f['corpus'], f['name'])] + (' [was %s]' % st)); f['evid'].append('Userspace/proof_inputs/evidence/deref_audit_dec20.txt'); st = 'DEREF-HOLD'
+            f['notes'].append('credit VOID (G per-row verdict Dec 20, deref_verdicts.tsv): ' + DERH[(f['corpus'], f['name'])] + (' [was %s]' % st)); f['evid'].append('Userspace/proof_inputs/evidence/deref_verdicts_dec20/deref_verdicts.tsv'); st = 'NO-EVIDENCE'
         if (f['corpus'], f['name']) in D21C and st not in CLOSED:
             f['notes'].append('DEVIATION-TESTED (D21, inclusive only): ' + D21C[(f['corpus'], f['name'])]); f['evid'].append('Userspace/proof_inputs/evidence/d21_native_dec20/README.md'); st = 'DEVIATION-TESTED'
         if (f['corpus'], f['name']) in PARTIAL and st not in CLOSED and st != 'D38-PENDING':
