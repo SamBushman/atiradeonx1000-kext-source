@@ -1,0 +1,48 @@
+name	class	lost_unexplained	gained_unexplained
+_glTexEnvfv_Exec	TO-DECODE	-	0x20ff
+_gleCheckTexSubImageArgs	TO-DECODE	0x3,0x8	-
+_glePixelBytes	BOUNDARY-SHIFT(all lost/gained within +-1 of a constant the other side has)	-	-
+_gleReqToBase	TO-DECODE	-	0xb
+_glTexEnvf_Exec	TO-DECODE	-	0x20ff
+_glTexEnvi_Exec	TO-DECODE	-	0x20ff
+_glGetProgramivARB_Exec	BOUNDARY-SHIFT(all lost/gained within +-1 of a constant the other side has)	-	-
+_gleOptimizeDisplayList	TO-DECODE	0xfff0	-
+_glReadPixels_Exec	BOUNDARY-SHIFT(all lost/gained within +-1 of a constant the other side has)	-	-
+_gleTexLevelStorage	TO-DECODE	-	0xb
+_gleEvalDrawArraysOrElements_Entires_Exec	BOUNDARY-SHIFT(all lost/gained within +-1 of a constant the other side has)	-	-
+_glGetTexImage_Exec	BOUNDARY-SHIFT(all lost/gained within +-1 of a constant the other side has)	-	-
+_glColorTable_Comp	TO-DECODE	0x7	-
+_glColorSubTable_Comp	TO-DECODE	0x7	-
+_glGetColorTable_Exec	TO-DECODE	0x7	-
+_glDrawPixels_ListExec	BOUNDARY-SHIFT(all lost/gained within +-1 of a constant the other side has)	-	-
+_glDrawPixels_Exec	BOUNDARY-SHIFT(all lost/gained within +-1 of a constant the other side has)	-	-
+_CheckTypeFormat	TO-DECODE	0x7	-
+_glConvolutionParameterF_Comp	BOUNDARY-SHIFT(all lost/gained within +-1 of a constant the other side has)	-	-
+_glPNTrianglesfATIX_CompExec	TO-DECODE	0x60b3,0x8127	0x6093,0x6094
+_glUniform1iARB_Exec	TO-DECODE	-	0x4
+_glUniform1ivARB_Exec	BOUNDARY-SHIFT(all lost/gained within +-1 of a constant the other side has)	-	-
+_glTexEnviv_Exec	TO-DECODE	-	0x20ff
+_glTexGen_Comp	TO-DECODE	0x2502	0x2
+_glTexImage1D_Comp	BOUNDARY-SHIFT(all lost/gained within +-1 of a constant the other side has)	-	-
+_glTexImage2D_Comp	BOUNDARY-SHIFT(all lost/gained within +-1 of a constant the other side has)	-	-
+_glTexImage3D_Comp	BOUNDARY-SHIFT(all lost/gained within +-1 of a constant the other side has)	-	-
+_glTexSubImage1D_Comp	BOUNDARY-SHIFT(all lost/gained within +-1 of a constant the other side has)	-	-
+_glTexSubImage2D_Comp	BOUNDARY-SHIFT(all lost/gained within +-1 of a constant the other side has)	-	-
+_glTexSubImage3D_Comp	BOUNDARY-SHIFT(all lost/gained within +-1 of a constant the other side has)	-	-
+_glVertexAttribPointerARB_Exec	TO-DECODE	0x800000	-
+_gleDrawArraysOrElements_Exec	BOUNDARY-SHIFT(all lost/gained within +-1 of a constant the other side has)	-	-
+_gleRenderbufferStorage	BOUNDARY-SHIFT(all lost/gained within +-1 of a constant the other side has)	-	-
+_gliCopyAttributes	TO-DECODE	0xffffe	-
+glCopyPixels_impl	TO-DECODE	0x7fe,0x8016	0x1000
+gld_selectTextureHardwareFormat	BOUNDARY-SHIFT(all lost/gained within +-1 of a constant the other side has)	-	-
+gldTextureMakeResident	BOUNDARY-SHIFT(all lost/gained within +-1 of a constant the other side has)	-	-
+extvsOperandDataType	TO-DECODE	0xffff	0xffff7839
+extvsEncodeSourceSwizzle	BOUNDARY-SHIFT(all lost/gained within +-1 of a constant the other side has)	-	-
+extvsPrepareHardwareProgram	BOUNDARY-SHIFT(all lost/gained within +-1 of a constant the other side has)	-	-
+evsEncodeSource	TO-DECODE	-	0x3210
+arbParseSourceRegister	TO-DECODE	0x5,0xffff	-
+atifsPackArgument	TO-DECODE	0x1906	-
+scCreateForContext	BOUNDARY-SHIFT(all lost/gained within +-1 of a constant the other side has)	-	-
+IRInst__computeSourceLaneMask	TO-DECODE	0xa0,0xa1,0x102	-
+_testAttribMatch	TO-DECODE	0x60000	-
+_PPParserParseIndirectArray	TO-DECODE	0x7f,0x1ff	-
