@@ -1,0 +1,13 @@
+moved tables recorded in data0 segment at 1d9000
+stock copy at 5240000: tables moved to 5433158 (end of mapping 543d000); code pairs at 0x19a58c / 0x19a5a0 re-pointed (only change)
+t14 OOB stock-normal st=0 | stock-copy-shifted st=11 digest-equal=True
+t15 OOB stock-normal st=11 | stock-copy-shifted st=0 digest-equal=False
+t16 OOB stock-normal st=0 | stock-copy-shifted st=11 digest-equal=True
+t23 OOB stock-normal st=11 | stock-copy-shifted st=0 digest-equal=False
+t39 OOB stock-normal st=11 | stock-copy-shifted st=0 digest-equal=False
+t84 OOB stock-normal st=0 | stock-copy-shifted st=11 digest-equal=True
+t112 OOB stock-normal st=11 | stock-copy-shifted st=0 digest-equal=False
+t119 OOB stock-normal st=11 | stock-copy-shifted st=0 digest-equal=False
+t127 OOB stock-normal st=14 | stock-copy-shifted st=0 digest-equal=False
+{'OOB flip': 9, 'in-range same': 500}
+[]
