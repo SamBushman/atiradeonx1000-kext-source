@@ -1,0 +1,43 @@
+UNINF Program__allocateBitSetIndex             e8124 (iiiiiii->i) every one of 100 trials ended in a signal in both images
+UNINF Program__ensureVRegType13                ec1d0 (p->i) every one of 100 trials ended in a signal in both images
+UNINF Program__registerFileOfIlType            ec208 (pn->i) every one of 100 trials ended in a signal in both images
+UNINF Program__getDominatorInfo                ec4f0 (p->i) every one of 100 trials ended in a signal in both images
+UNINF Program__getBlocksArray                  ec5b8 (p->i) every one of 100 trials ended in a signal in both images
+UNINF Program__countInstructions               ec658 (p->i) every one of 100 trials ended in a signal in both images
+UNINF Program__findBranchingBlock              ec6b0 (p->i) every one of 100 trials ended in a signal in both images
+UNINF Program__splitMixedSourceKinds           ec728 (p->i) every one of 100 trials ended in a signal in both images
+UNINF Program__freezeVRegs                     ec8e4 (p->i) every one of 100 trials ended in a signal in both images
+UNINF Program__insertEntryInst                 eced0 (p->i) every one of 100 trials ended in a signal in both images
+UNINF Program__dtor_ecfac                      ecfac (p->v) every one of 100 trials ended in a signal in both images
+UNINF Program__dtor_ed124                      ed124 (p->v) every one of 100 trials ended in a signal in both images
+UNINF Program__buildBlockArrayByKey            ee7a0 (p->i) every one of 100 trials ended in a signal in both images
+UNINF Program__addInst                         ee9ac (pi->i) every one of 100 trials ended in a signal in both images
+UNINF Program__appendToVector3c8               ef8f8 (pi->i) every one of 100 trials ended in a signal in both images
+UNINF Program__removeInst                      ef970 (pn->i) every one of 100 trials ended in a signal in both images
+UNINF Program__orderBlocksByDfs                efa4c (p->i) every one of 100 trials ended in a signal in both images
+UNINF Program__computeDominators               f88b4 (p->i) every one of 100 trials ended in a signal in both images
+UNINF Program__emitClampPair                   f9038 (pii->i) every one of 100 trials ended in a signal in both images
+UNINF Program__createIfBlock                   fadc4 (piiippi->i) every one of 100 trials ended in a signal in both images
+UNINF Program__createConstantVReg              fafa4 (pninp->v) every one of 100 trials ended in a signal in both images
+UNINF Program__loadDefaultConstants            fb230 (pi->v) every one of 100 trials ended in a signal in both images
+UNINF Program__emitLoadVertexAttr              10de6c (ipipii->v) every one of 100 trials ended in a signal in both images
+UNINF Program__classifyExportInsts             10f4d4 (p->i) every one of 100 trials ended in a signal in both images
+UNINF Program__collectExportEntry              110020 (pp->i) every one of 100 trials ended in a signal in both images
+UNINF Program__noSuccessorHasMultipleSuccessors 11e894 (p->i) every one of 100 trials ended in a signal in both images
+UNINF Program__eliminatePhiCopies              120cd4 (p->i) every one of 100 trials ended in a signal in both images
+UNINF Program__runSsaPipeline                  122de8 (p->v) every one of 100 trials ended in a signal in both images
+UNINF Program__emitMovFromField8c              12b248 (pip->i) every one of 100 trials ended in a signal in both images
+UNINF Program__emitMovFromFieldA4              12b2d8 (piip->i) every one of 100 trials ended in a signal in both images
+UNINF Program__removeUnreachableBlocks         12b520 (p->i) every one of 100 trials ended in a signal in both images
+UNINF Program__hasKillTexture                  12c0e4 (p->i) every one of 100 trials ended in a signal in both images
+UNINF Program__getOrCreateLandingBlock         12e488 (pp->i) every one of 100 trials ended in a signal in both images
+UNINF Program__predicatePendingIfs             12eacc (p->i) every one of 100 trials ended in a signal in both images
+UNINF Program__appendLoadFa                    130ec0 (iip->i) every one of 100 trials ended in a signal in both images
+UNINF Program__prependLoad79                   130f64 (iip->i) every one of 100 trials ended in a signal in both images
+UNINF Program__insertMemLoadFbAfter            1311cc (iiiipp->i) every one of 100 trials ended in a signal in both images
+UNINF Program__freeBlockBitsets                138080 (p->i) every one of 100 trials ended in a signal in both images
+UNINF Program__runPeepholeRewrite              13c210 (p->i) every one of 100 trials ended in a signal in both images
+UNINF Program__scanUsevectorChains             13c60c (p->i) every one of 100 trials ended in a signal in both images
+lazystock2: 5200 second stock runs skipped (trials where stock and rebuilt agreed)
+fnfuzz: 52 functions, 5200 trials (each: stock twice + rebuilt); 0 differ, 40 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS

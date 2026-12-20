@@ -1,0 +1,42 @@
+UNINF Block__appendInst                        e7688 (pp->i) every one of 100 trials ended in a signal in both images
+UNINF Block__prependInst                       e76c4 (pp->i) every one of 100 trials ended in a signal in both images
+UNINF Block__insertInstBefore                  e7700 (iip->i) every one of 100 trials ended in a signal in both images
+UNINF Block__popDefinitions                    e7a24 (p->i) every one of 100 trials ended in a signal in both images
+UNINF Block__getLoopFooterRegister             e7d5c (p->i) every one of 100 trials ended in a signal in both images
+UNINF Block__isInVectorD4Of                    e7de4 (pp->i) every one of 100 trials ended in a signal in both images
+UNINF Block__successorIndex                    e7fe0 (pn->i) every one of 100 trials ended in a signal in both images
+UNINF Block__predecessorIndex                  e803c (pn->i) every one of 100 trials ended in a signal in both images
+UNINF Block__phiOperandIndexForPredecessor     e8098 (ii->i) every one of 100 trials ended in a signal in both images
+UNINF Block__nextUnvisitedSuccessor            e80cc (pn->i) every one of 100 trials ended in a signal in both images
+UNINF Block__createEntryExitInsts              e8938 (p->i) every one of 100 trials ended in a signal in both images
+UNINF Block__initVectors                       e8a08 (p->i) every one of 100 trials ended in a signal in both images
+UNINF Block__loopStep                          e8bac (p->i) every one of 100 trials ended in a signal in both images
+UNINF Block__loopStart                         e8c14 (p->i) every one of 100 trials ended in a signal in both images
+UNINF Block__loopUnrollCount                   e8c7c (p->i) every one of 100 trials ended in a signal in both images
+UNINF Block__addDominatedChild                 e8ce4 (pi->i) every one of 100 trials ended in a signal in both images
+UNINF Block__appendPredecessor                 e8d5c (pi->i) every one of 100 trials ended in a signal in both images
+UNINF Block__appendSuccessor                   e8dd4 (pi->i) every one of 100 trials ended in a signal in both images
+UNINF Block__connect                           e8e4c (ii->i) every one of 100 trials ended in a signal in both images
+UNINF Block__replaceRegionEdges                e8eac (ppi->i) every one of 100 trials ended in a signal in both images
+UNINF Block__addDominanceFrontier              e910c (pi->i) every one of 100 trials ended in a signal in both images
+UNINF Block__getPredecessor                    e9184 (pn->i) every one of 100 trials ended in a signal in both images
+UNINF Block__getSuccessor                      e920c (pn->i) every one of 100 trials ended in a signal in both images
+UNINF Block__bypassAndDetach                   e9730 (pip->i) every one of 100 trials ended in a signal in both images
+UNINF Block__splitOutgoingEdge                 e977c (ppp->i) every one of 100 trials ended in a signal in both images
+UNINF Block__splitEdgeAndConnect               e9910 (iiii->v) every one of 100 trials ended in a signal in both images
+UNINF Block__splitIncomingEdge                 e9948 (ppp->i) every one of 100 trials ended in a signal in both images
+UNINF Block__splitEdge                         e9adc (ppi->v) every one of 100 trials ended in a signal in both images
+UNINF Block__recordDefinition                  e9c00 (pni->v) every one of 100 trials ended in a signal in both images
+UNINF Block__loopBodyHasAllLaneFlags           e9cc8 (p->i) every one of 100 trials ended in a signal in both images
+UNINF Block__ctor_e9d68                        e9d68 (pp->v) every one of 100 trials ended in a signal in both images
+UNINF Block__clone                             e9e88 (p->i) every one of 100 trials ended in a signal in both images
+UNINF Block__ctor_e9f00                        e9f00 (pp->v) every one of 100 trials ended in a signal in both images
+UNINF Block__ctor_ea020                        ea020 (pp->v) every one of 100 trials ended in a signal in both images
+UNINF Block__ctor_ea148                        ea148 (pp->v) every one of 100 trials ended in a signal in both images
+UNINF Block__dtor                              ebbb0 (p->v) every one of 100 trials ended in a signal in both images
+UNINF Block__deleting_dtor                     ebd00 (p->i) every one of 100 trials ended in a signal in both images
+UNINF Block__bridgePredecessorToSuccessor      12b64c (i->v) every one of 100 trials ended in a signal in both images
+UNINF Block__rebuildAddMulTreesWhereProfitable 183b9c (ppiiiin->i) every one of 100 trials ended in a signal in both images
+lazystock2: 4300 second stock runs skipped (trials where stock and rebuilt agreed)
+fnfuzz: 43 functions, 4300 trials (each: stock twice + rebuilt); 0 differ, 39 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS

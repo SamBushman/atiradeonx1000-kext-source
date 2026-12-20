@@ -1,0 +1,141 @@
+DIFF Block__getOrAllocSlotId                  e2a04 (pi->i, 100 trials: 100 differ, 0 agree) trial 0 mode 0: stock st=0 r3=00000000 f1=0000000000000000 dg=dedced4d | rebuilt st=10 r3=00000000 f1=0000000000000000 dg=dedced4d | args 50001000 1 fffffffc 3 0 | dargs 0000000000000000 3ff0000000000000 c0b6de9249249249 3ff0000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+UNINF Block__appendInst                        e7688 (pp->i) every one of 100 trials ended in a signal in both images
+DIFF Block__prependInst                       e76c4 (pp->i, 100 trials: 15 differ, 85 agree) trial 2 mode 0: stock st=10 r3=00000000 f1=0000000000000000 dg=6a81470e | rebuilt st=0 r3=5001c6d0 f1=0000000000000000 dg=d5bc15d9 | args 50001000 50001800 5001c6d0 df7ef569 1851ec1d | dargs 402d380000000000 0000000000000000 401cb00000000000 3ff0000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+UNINF Block__insertInstBefore                  e7700 (iip->i) every one of 100 trials ended in a signal in both images
+DIFF Block__isAncestorOf                      e78f8 (np->i, 100 trials: 100 differ, 0 agree) trial 0 mode 0: stock st=0 r3=00000001 f1=0000000000000000 dg=3105a3df | rebuilt st=0 r3=50001000 f1=0000000000000000 dg=3105a3df | args 50001000 50001000 5000af30 ff 7 | dargs 3ff0000000000000 c027880000000000 0000000000000000 c0c4f6edb6db6db7 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DIFF Block__nearestCommonAncestor             e7924 (pp->i, 100 trials: 100 differ, 0 agree) trial 0 mode 0: stock st=0 r3=00000000 f1=0000000000000000 dg=f5d07b61 | rebuilt st=10 r3=00000000 f1=0000000000000000 dg=f5d07b61 | args 50001000 50001800 c4b85d81 0 61e67ce1 | dargs c0c636c924924925 4022300000000000 3f393b3a68b19a41 3fe0000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+UNINF Block__popDefinitions                    e7a24 (p->i) every one of 100 trials ended in a signal in both images
+UNINF Block__isInVectorD4Of                    e7de4 (pp->i) every one of 100 trials ended in a signal in both images
+UNINF Block__successorIndex                    e7fe0 (pn->i) every one of 100 trials ended in a signal in both images
+UNINF Block__predecessorIndex                  e803c (pn->i) every one of 100 trials ended in a signal in both images
+UNINF Block__phiOperandIndexForPredecessor     e8098 (ii->i) every one of 100 trials ended in a signal in both images
+UNINF Block__nextUnvisitedSuccessor            e80cc (pn->i) every one of 100 trials ended in a signal in both images
+UNINF Block__createEntryExitInsts              e8938 (p->i) every one of 100 trials ended in a signal in both images
+UNINF Block__initVectors                       e8a08 (p->i) every one of 100 trials ended in a signal in both images
+UNINF Block__loopStep                          e8bac (p->i) every one of 100 trials ended in a signal in both images
+UNINF Block__loopStart                         e8c14 (p->i) every one of 100 trials ended in a signal in both images
+UNINF Block__loopUnrollCount                   e8c7c (p->i) every one of 100 trials ended in a signal in both images
+UNINF Block__addDominatedChild                 e8ce4 (pi->i) every one of 100 trials ended in a signal in both images
+UNINF Block__appendPredecessor                 e8d5c (pi->i) every one of 100 trials ended in a signal in both images
+UNINF Block__appendSuccessor                   e8dd4 (pi->i) every one of 100 trials ended in a signal in both images
+UNINF Block__connect                           e8e4c (ii->i) every one of 100 trials ended in a signal in both images
+UNINF Block__replaceRegionEdges                e8eac (ppi->i) every one of 100 trials ended in a signal in both images
+UNINF Block__addDominanceFrontier              e910c (pi->i) every one of 100 trials ended in a signal in both images
+UNINF Block__getPredecessor                    e9184 (pn->i) every one of 100 trials ended in a signal in both images
+UNINF Block__bypassAndDetach                   e9730 (pip->i) every one of 100 trials ended in a signal in both images
+UNINF Block__splitOutgoingEdge                 e977c (ppp->i) every one of 100 trials ended in a signal in both images
+UNINF Block__splitEdgeAndConnect               e9910 (iiii->v) every one of 100 trials ended in a signal in both images
+UNINF Block__splitIncomingEdge                 e9948 (ppp->i) every one of 100 trials ended in a signal in both images
+UNINF Block__splitEdge                         e9adc (ppi->v) every one of 100 trials ended in a signal in both images
+UNINF Block__recordDefinition                  e9c00 (pni->v) every one of 100 trials ended in a signal in both images
+UNINF Block__ctor_e9d68                        e9d68 (pp->v) every one of 100 trials ended in a signal in both images
+UNINF Block__ctor_e9f00                        e9f00 (pp->v) every one of 100 trials ended in a signal in both images
+UNINF Block__ctor_ea020                        ea020 (pp->v) every one of 100 trials ended in a signal in both images
+UNINF Block__ctor_ea148                        ea148 (pp->v) every one of 100 trials ended in a signal in both images
+UNINF Block__dtor                              ebbb0 (p->v) every one of 100 trials ended in a signal in both images
+UNINF Block__deleting_dtor                     ebd00 (p->i) every one of 100 trials ended in a signal in both images
+DIFF Block__rebuildAddMulTreesWhereProfitable 183b9c (ppiiiin->i, 100 trials: 100 differ, 0 agree) trial 0 mode 0: stock st=10 r3=00000000 f1=0000000000000000 dg=ce137aff | rebuilt st=0 r3=1a6e0002 f1=0000000000000000 dg=ce137aff | args 50001000 50001000 31 2 3 | dargs 0000000000000000 3fe0000000000000 c028700000000000 3fe0000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DT Block__getKindName                       trial 0 mode 0: stock st=0 r3=1a6e0002 dg=09e0babb | rebuilt st=0 r3=00000000 dg=09e0babb | args 50001000 2a3 82 20000000 800000
+DT Block__getKindName                       trial 1 mode 0: stock st=0 r3=1a6e0002 dg=1dde48d6 | rebuilt st=0 r3=00000000 dg=1dde48d6 | args 50001000 0 0 da46f38c fff
+DT Block__getKindName                       trial 2 mode 0: stock st=0 r3=1a6e0002 dg=4c227976 | rebuilt st=0 r3=00000000 dg=4c227976 | args 50001000 fffffffa 0 1000 fffffff4
+DT Block__getKindName                       trial 3 mode 0: stock st=0 r3=1a6e0002 dg=8f810991 | rebuilt st=0 r3=00000000 dg=8f810991 | args 50001000 4 50017204 0 7ffffff
+DT Block__getKindName                       trial 4 mode 0: stock st=0 r3=1a6e0002 dg=ada1a89f | rebuilt st=0 r3=00000000 dg=ada1a89f | args 50001000 5000c078 eb08e351 8d8 0
+DT Block__getKindName                       trial 5 mode 0: stock st=0 r3=1a6e0002 dg=02573b75 | rebuilt st=0 r3=00000000 dg=02573b75 | args 50001000 5 7ffff 0 7
+DT Block__getKindName                       trial 6 mode 0: stock st=0 r3=1a6e0002 dg=0cbd1bee | rebuilt st=0 r3=00000000 dg=0cbd1bee | args 50001000 0 0 c 0
+DT Block__getKindName                       trial 7 mode 0: stock st=0 r3=1a6e0002 dg=da36f9ce | rebuilt st=0 r3=00000000 dg=da36f9ce | args 50001000 fffffff2 c 50004c78 e88c3c6
+DT Block__getKindName                       trial 8 mode 0: stock st=0 r3=1a6e0002 dg=88495962 | rebuilt st=0 r3=00000000 dg=88495962 | args 50001000 3 fd0 0 5001fbac
+DT Block__getKindName                       trial 9 mode 0: stock st=0 r3=1a6e0002 dg=738ae504 | rebuilt st=0 r3=00000000 dg=738ae504 | args 50001000 fffffffe 60b aa2abb26 5d2
+DT Block__getKindName                       trial 10 mode 0: stock st=0 r3=1a6e0002 dg=7d92b893 | rebuilt st=0 r3=00000000 dg=7d92b893 | args 50001000 0 8 0 9
+DT Block__getKindName                       trial 11 mode 0: stock st=0 r3=1a6e0002 dg=64bc9a65 | rebuilt st=0 r3=00000000 dg=64bc9a65 | args 50001000 8 0 0 50021e60
+DT Block__getKindName                       trial 12 mode 0: stock st=0 r3=1a6e0002 dg=ebb43b27 | rebuilt st=0 r3=00000000 dg=ebb43b27 | args 50001000 8 bfa70b2b 50012a30 7f
+DT Block__getKindName                       trial 13 mode 0: stock st=0 r3=1a6e0002 dg=142a4726 | rebuilt st=0 r3=00000000 dg=142a4726 | args 50001000 978776bd c4954e22 40000000 b
+DT Block__getKindName                       trial 14 mode 0: stock st=0 r3=1a6e0002 dg=580f393e | rebuilt st=0 r3=00000000 dg=580f393e | args 50001000 0 0 fffffff8 10
+DT Block__getKindName                       trial 15 mode 0: stock st=0 r3=1a6e0002 dg=d5aa1c10 | rebuilt st=0 r3=00000000 dg=d5aa1c10 | args 50001000 d 0 3225b107 0
+DT Block__getKindName                       trial 16 mode 0: stock st=0 r3=1a6e0002 dg=3616efcb | rebuilt st=0 r3=00000000 dg=3616efcb | args 50001000 0 1000000 e028d335 b
+DT Block__getKindName                       trial 17 mode 0: stock st=0 r3=1a6e0002 dg=d195c771 | rebuilt st=0 r3=00000000 dg=d195c771 | args 50001000 0 5000c324 0 3ffff
+DT Block__getKindName                       trial 18 mode 0: stock st=0 r3=1a6e0002 dg=bcb85220 | rebuilt st=0 r3=00000000 dg=bcb85220 | args 50001000 f fffffffa 500076b0 0
+DT Block__getKindName                       trial 19 mode 0: stock st=0 r3=1a6e0002 dg=71e85b0d | rebuilt st=0 r3=00000000 dg=71e85b0d | args 50001000 0 0 a 0
+DT Block__getKindName                       trial 20 mode 0: stock st=0 r3=1a6e0002 dg=ca0f5a5a | rebuilt st=0 r3=00000000 dg=ca0f5a5a | args 50001000 0 0 fffffff4 fffffffe
+DT Block__getKindName                       trial 21 mode 0: stock st=0 r3=1a6e0002 dg=71a9b6d5 | rebuilt st=0 r3=00000000 dg=71a9b6d5 | args 50001000 c2998da3 1 5000ad00 8
+DT Block__getKindName                       trial 22 mode 0: stock st=0 r3=1a6e0002 dg=219d9525 | rebuilt st=0 r3=00000000 dg=219d9525 | args 50001000 1fffff 0 0 27db1248
+DT Block__getKindName                       trial 23 mode 0: stock st=0 r3=1a6e0002 dg=788a0879 | rebuilt st=0 r3=00000000 dg=788a0879 | args 50001000 0 32a088ed 4 a0c
+DT Block__getKindName                       trial 24 mode 0: stock st=0 r3=1a6e0002 dg=587b63df | rebuilt st=0 r3=00000000 dg=587b63df | args 50001000 50015c50 5 c 9b567111
+DT Block__getKindName                       trial 25 mode 0: stock st=0 r3=1a6e0002 dg=9907481c | rebuilt st=0 r3=00000000 dg=9907481c | args 50001000 f 0 fffffffc b130187
+DT Block__getKindName                       trial 26 mode 0: stock st=0 r3=1a6e0002 dg=cb1c0e0a | rebuilt st=0 r3=00000000 dg=cb1c0e0a | args 50001000 80 800000 255340f 20
+DT Block__getKindName                       trial 27 mode 0: stock st=0 r3=1a6e0002 dg=dcd71d7f | rebuilt st=0 r3=00000000 dg=dcd71d7f | args 50001000 50006d10 82e 6 400
+DT Block__getKindName                       trial 28 mode 0: stock st=0 r3=1a6e0002 dg=e10d7c30 | rebuilt st=0 r3=00000000 dg=e10d7c30 | args 50001000 0 0 e 2
+DT Block__getKindName                       trial 29 mode 0: stock st=0 r3=1a6e0002 dg=73ed72ea | rebuilt st=0 r3=00000000 dg=73ed72ea | args 50001000 1 9 0 0
+DT Block__getKindName                       trial 30 mode 0: stock st=0 r3=1a6e0002 dg=94d76302 | rebuilt st=0 r3=00000000 dg=94d76302 | args 50001000 10 0 fde75ae7 fffffff8
+DT Block__getKindName                       trial 31 mode 0: stock st=0 r3=1a6e0002 dg=a4eb5337 | rebuilt st=0 r3=00000000 dg=a4eb5337 | args 50001000 0 50021048 733 ae5a5bc8
+DT Block__getKindName                       trial 32 mode 0: stock st=0 r3=1a6e0002 dg=e26babc8 | rebuilt st=0 r3=00000000 dg=e26babc8 | args 50001000 5001d18c 0 5f4cf1e9 fffffffb
+DT Block__getKindName                       trial 33 mode 0: stock st=0 r3=1a6e0002 dg=aee31bba | rebuilt st=0 r3=00000000 dg=aee31bba | args 50001000 40000000 c3c4fd12 0 ffffffff
+DT Block__getKindName                       trial 34 mode 0: stock st=0 r3=1a6e0002 dg=83ad3ab7 | rebuilt st=0 r3=00000000 dg=83ad3ab7 | args 50001000 34995d91 7fff 0 fffffff4
+DT Block__getKindName                       trial 35 mode 0: stock st=0 r3=1a6e0002 dg=4b17f812 | rebuilt st=0 r3=00000000 dg=4b17f812 | args 50001000 7 2e449e50 0 6
+DT Block__getKindName                       trial 36 mode 0: stock st=0 r3=1a6e0002 dg=cf488e92 | rebuilt st=0 r3=00000000 dg=cf488e92 | args 50001000 ffffff 1 fffffff7 0
+DT Block__getKindName                       trial 37 mode 0: stock st=0 r3=1a6e0002 dg=93b2254e | rebuilt st=0 r3=00000000 dg=93b2254e | args 50001000 50022344 fffffff4 5000535c 38163fa8
+DT Block__getKindName                       trial 38 mode 0: stock st=0 r3=1a6e0002 dg=883c019b | rebuilt st=0 r3=00000000 dg=883c019b | args 50001000 0 8 0 c56
+DT Block__getKindName                       trial 39 mode 0: stock st=0 r3=1a6e0002 dg=5dc3eff3 | rebuilt st=0 r3=00000000 dg=5dc3eff3 | args 50001000 0 0 0 f
+DT Block__getKindName                       trial 40 mode 0: stock st=0 r3=1a6e0002 dg=1ff986be | rebuilt st=0 r3=00000000 dg=1ff986be | args 50001000 d e69efb5e 182 5000dc3c
+DT Block__getKindName                       trial 41 mode 0: stock st=0 r3=1a6e0002 dg=d1de4357 | rebuilt st=0 r3=00000000 dg=d1de4357 | args 50001000 50006af0 fffffffd 0 0
+DT Block__getKindName                       trial 42 mode 0: stock st=0 r3=1a6e0002 dg=93510d27 | rebuilt st=0 r3=00000000 dg=93510d27 | args 50001000 50018cd0 1 9e9 552add42
+DT Block__getKindName                       trial 43 mode 0: stock st=0 r3=1a6e0002 dg=94684285 | rebuilt st=0 r3=00000000 dg=94684285 | args 50001000 10 8 0 0
+DT Block__getKindName                       trial 44 mode 0: stock st=0 r3=1a6e0002 dg=1a1fd099 | rebuilt st=0 r3=00000000 dg=1a1fd099 | args 50001000 400 0 3fff 0
+DT Block__getKindName                       trial 45 mode 0: stock st=0 r3=1a6e0002 dg=9def8a79 | rebuilt st=0 r3=00000000 dg=9def8a79 | args 50001000 7ffffff fffffffb fffff 1
+DT Block__getKindName                       trial 46 mode 0: stock st=0 r3=1a6e0002 dg=6047c4c3 | rebuilt st=0 r3=00000000 dg=6047c4c3 | args 50001000 fffffff4 a 0 c
+DT Block__getKindName                       trial 47 mode 0: stock st=0 r3=1a6e0002 dg=5d60e4e6 | rebuilt st=0 r3=00000000 dg=5d60e4e6 | args 50001000 fffffff8 fffffff9 ccc4fffd 5001bf84
+DT Block__getKindName                       trial 48 mode 0: stock st=0 r3=1a6e0002 dg=f5a5032a | rebuilt st=0 r3=00000000 dg=f5a5032a | args 50001000 1 8 40 fffffff6
+DT Block__getKindName                       trial 49 mode 0: stock st=0 r3=1a6e0002 dg=9c8eae3d | rebuilt st=0 r3=00000000 dg=9c8eae3d | args 50001000 fffffff4 2 0 0
+DT Block__getKindName                       trial 50 mode 0: stock st=0 r3=1a6e0002 dg=87493dfb | rebuilt st=0 r3=00000000 dg=87493dfb | args 50001000 2 7 1ffff 800
+DT Block__getKindName                       trial 51 mode 0: stock st=0 r3=1a6e0002 dg=71b493ce | rebuilt st=0 r3=00000000 dg=71b493ce | args 50001000 4 0 4000000 0
+DT Block__getKindName                       trial 52 mode 0: stock st=0 r3=1a6e0002 dg=bbea97e8 | rebuilt st=0 r3=00000000 dg=bbea97e8 | args 50001000 fffffff6 9a2 5002304c 0
+DT Block__getKindName                       trial 53 mode 0: stock st=0 r3=1a6e0002 dg=fc3a2eb2 | rebuilt st=0 r3=00000000 dg=fc3a2eb2 | args 50001000 a e 5001fa28 0
+DT Block__getKindName                       trial 54 mode 0: stock st=0 r3=1a6e0002 dg=4d4fd3a9 | rebuilt st=0 r3=00000000 dg=4d4fd3a9 | args 50001000 9 4 fffffffc 2
+DT Block__getKindName                       trial 55 mode 0: stock st=0 r3=1a6e0002 dg=6c35341d | rebuilt st=0 r3=00000000 dg=6c35341d | args 50001000 db67dd62 fffffff7 40000 3fffff
+DT Block__getKindName                       trial 56 mode 0: stock st=0 r3=1a6e0002 dg=528bec4a | rebuilt st=0 r3=00000000 dg=528bec4a | args 50001000 ffffffff 6e2d5108 10 0
+DT Block__getKindName                       trial 57 mode 0: stock st=0 r3=1a6e0002 dg=b46b78ed | rebuilt st=0 r3=00000000 dg=b46b78ed | args 50001000 0 0 1fffffff 4
+DT Block__getKindName                       trial 58 mode 0: stock st=0 r3=1a6e0002 dg=8371efe7 | rebuilt st=0 r3=00000000 dg=8371efe7 | args 50001000 0 c 0 3fff
+DT Block__getKindName                       trial 59 mode 0: stock st=0 r3=1a6e0002 dg=a37195ce | rebuilt st=0 r3=00000000 dg=a37195ce | args 50001000 5000cca4 fffffff4 10 6
+DT Block__getKindName                       trial 60 mode 0: stock st=0 r3=1a6e0002 dg=630464c3 | rebuilt st=0 r3=00000000 dg=630464c3 | args 50001000 fffffff5 8000 1592947 fffffff7
+DT Block__getKindName                       trial 61 mode 0: stock st=0 r3=1a6e0002 dg=32c4eb6c | rebuilt st=0 r3=00000000 dg=32c4eb6c | args 50001000 0 20000 0 a0e7d355
+DT Block__getKindName                       trial 62 mode 0: stock st=0 r3=1a6e0002 dg=48d9d4ba | rebuilt st=0 r3=00000000 dg=48d9d4ba | args 50001000 50014eb4 8 0 0
+DT Block__getKindName                       trial 63 mode 0: stock st=0 r3=1a6e0002 dg=016fe1d4 | rebuilt st=0 r3=00000000 dg=016fe1d4 | args 50001000 50026030 50006ef4 5 0
+DT Block__getKindName                       trial 64 mode 0: stock st=0 r3=1a6e0002 dg=9c7c21b2 | rebuilt st=0 r3=00000000 dg=9c7c21b2 | args 50001000 5001dd20 0 ba095e 500237a0
+DT Block__getKindName                       trial 65 mode 0: stock st=0 r3=1a6e0002 dg=78067d60 | rebuilt st=0 r3=00000000 dg=78067d60 | args 50001000 0 2 3fffff fffffffa
+DT Block__getKindName                       trial 66 mode 0: stock st=0 r3=1a6e0002 dg=23f879f5 | rebuilt st=0 r3=00000000 dg=23f879f5 | args 50001000 0 3 0 f
+DT Block__getKindName                       trial 67 mode 0: stock st=0 r3=1a6e0002 dg=19df65e2 | rebuilt st=0 r3=00000000 dg=19df65e2 | args 50001000 500056b0 10000000 b 500046c8
+DT Block__getKindName                       trial 68 mode 0: stock st=0 r3=1a6e0002 dg=e0e7c0e7 | rebuilt st=0 r3=00000000 dg=e0e7c0e7 | args 50001000 20 d ffffffff ae33b552
+DT Block__getKindName                       trial 69 mode 0: stock st=0 r3=1a6e0002 dg=581658a0 | rebuilt st=0 r3=00000000 dg=581658a0 | args 50001000 5001b558 5 fffffff3 20000
+DT Block__getKindName                       trial 70 mode 0: stock st=0 r3=1a6e0002 dg=64fc1e74 | rebuilt st=0 r3=00000000 dg=64fc1e74 | args 50001000 fffffff4 3fffff 500035c0 0
+DT Block__getKindName                       trial 71 mode 0: stock st=0 r3=1a6e0002 dg=d63c2825 | rebuilt st=0 r3=00000000 dg=d63c2825 | args 50001000 0 72f65430 85380c3a 3
+DT Block__getKindName                       trial 72 mode 0: stock st=0 r3=1a6e0002 dg=54900907 | rebuilt st=0 r3=00000000 dg=54900907 | args 50001000 0 1fffffff 20000000 0
+DT Block__getKindName                       trial 73 mode 0: stock st=0 r3=1a6e0002 dg=fc5137c3 | rebuilt st=0 r3=00000000 dg=fc5137c3 | args 50001000 50007af8 b5ccab83 800 4
+DT Block__getKindName                       trial 74 mode 0: stock st=0 r3=1a6e0002 dg=7861d112 | rebuilt st=0 r3=00000000 dg=7861d112 | args 50001000 1fffff 0 0 50012288
+DT Block__getKindName                       trial 75 mode 0: stock st=0 r3=1a6e0002 dg=38f35226 | rebuilt st=0 r3=00000000 dg=38f35226 | args 50001000 a 0 2690f1b 6f3276
+DT Block__getKindName                       trial 76 mode 0: stock st=0 r3=1a6e0002 dg=c9e31315 | rebuilt st=0 r3=00000000 dg=c9e31315 | args 50001000 b 100 0 5
+DT Block__getKindName                       trial 77 mode 0: stock st=0 r3=1a6e0002 dg=d7c35824 | rebuilt st=0 r3=00000000 dg=d7c35824 | args 50001000 0 fffffffc 200000 e
+DT Block__getKindName                       trial 78 mode 0: stock st=0 r3=1a6e0002 dg=25be181a | rebuilt st=0 r3=00000000 dg=25be181a | args 50001000 fffffffb 500188e0 f 50021f28
+DT Block__getKindName                       trial 79 mode 0: stock st=0 r3=1a6e0002 dg=0e307d84 | rebuilt st=0 r3=00000000 dg=0e307d84 | args 50001000 0 0 1bf8303b 100000
+DT Block__getKindName                       trial 80 mode 0: stock st=0 r3=1a6e0002 dg=a28da43e | rebuilt st=0 r3=00000000 dg=a28da43e | args 50001000 0 ddef76c2 b34cec73 0
+DT Block__getKindName                       trial 81 mode 0: stock st=0 r3=1a6e0002 dg=a66f3128 | rebuilt st=0 r3=00000000 dg=a66f3128 | args 50001000 3 0 eb9f634a 63b2dde1
+DT Block__getKindName                       trial 82 mode 0: stock st=0 r3=1a6e0002 dg=61d39a7b | rebuilt st=0 r3=00000000 dg=61d39a7b | args 50001000 68cce01e fffffffe fffffff6 0
+DT Block__getKindName                       trial 83 mode 0: stock st=0 r3=1a6e0002 dg=a9a57577 | rebuilt st=0 r3=00000000 dg=a9a57577 | args 50001000 d59f4de8 50001dc4 6c9 0
+DT Block__getKindName                       trial 84 mode 0: stock st=0 r3=1a6e0002 dg=24c34906 | rebuilt st=0 r3=00000000 dg=24c34906 | args 50001000 fffffff8 0 500041f0 5000f4f4
+DT Block__getKindName                       trial 85 mode 0: stock st=0 r3=1a6e0002 dg=eaae2d4c | rebuilt st=0 r3=00000000 dg=eaae2d4c | args 50001000 0 10000 bf5 0
+DT Block__getKindName                       trial 86 mode 0: stock st=0 r3=1a6e0002 dg=3105fdcd | rebuilt st=0 r3=00000000 dg=3105fdcd | args 50001000 0 fffffffc fffffff3 b
+DT Block__getKindName                       trial 87 mode 0: stock st=0 r3=1a6e0002 dg=27fc2db9 | rebuilt st=0 r3=00000000 dg=27fc2db9 | args 50001000 a 409482fc 10000000 8
+DT Block__getKindName                       trial 88 mode 0: stock st=0 r3=1a6e0002 dg=41a1dd89 | rebuilt st=0 r3=00000000 dg=41a1dd89 | args 50001000 3fffff 4 ffffffff 0
+DT Block__getKindName                       trial 89 mode 0: stock st=0 r3=1a6e0002 dg=9339395b | rebuilt st=0 r3=00000000 dg=9339395b | args 50001000 fffffffd e 4a991de1 1
+DT Block__getKindName                       trial 90 mode 0: stock st=0 r3=1a6e0002 dg=9173a6cc | rebuilt st=0 r3=00000000 dg=9173a6cc | args 50001000 c6935250 5001f63c 0 3ffff
+DT Block__getKindName                       trial 91 mode 0: stock st=0 r3=1a6e0002 dg=02b47bbe | rebuilt st=0 r3=00000000 dg=02b47bbe | args 50001000 5001d7a4 8 5001dde4 a7659c64
+DT Block__getKindName                       trial 92 mode 0: stock st=0 r3=1a6e0002 dg=99fc4e61 | rebuilt st=0 r3=00000000 dg=99fc4e61 | args 50001000 5 0 0 0
+DT Block__getKindName                       trial 93 mode 0: stock st=0 r3=1a6e0002 dg=f94a61ba | rebuilt st=0 r3=00000000 dg=f94a61ba | args 50001000 fffffff6 8c3 fffffffd 3
+DT Block__getKindName                       trial 94 mode 0: stock st=0 r3=1a6e0002 dg=415f6468 | rebuilt st=0 r3=00000000 dg=415f6468 | args 50001000 e bab1fec7 1 0
+DT Block__getKindName                       trial 95 mode 0: stock st=0 r3=1a6e0002 dg=8f9c2953 | rebuilt st=0 r3=00000000 dg=8f9c2953 | args 50001000 fffffff7 50016008 d117e549 100000
+DT Block__getKindName                       trial 96 mode 0: stock st=0 r3=1a6e0002 dg=d505ab82 | rebuilt st=0 r3=00000000 dg=d505ab82 | args 50001000 10000000 d87 0 0
+DT Block__getKindName                       trial 97 mode 0: stock st=0 r3=1a6e0002 dg=5122c9c5 | rebuilt st=0 r3=00000000 dg=5122c9c5 | args 50001000 0 f82cb2c 0 195
+DT Block__getKindName                       trial 98 mode 0: stock st=0 r3=1a6e0002 dg=3b05d700 | rebuilt st=0 r3=00000000 dg=3b05d700 | args 50001000 10 0 0 3
+DT Block__getKindName                       trial 99 mode 0: stock st=0 r3=1a6e0002 dg=84ada946 | rebuilt st=0 r3=00000000 dg=84ada946 | args 50001000 d 6ae85d95 fffffff3 3f
+DIFF Block__getKindName                       1cdc64 (-->i, 100 trials: 100 differ, 0 agree) trial 0 mode 0: stock st=0 r3=1a6e0002 f1=0000000000000000 dg=09e0babb | rebuilt st=0 r3=00000000 f1=0000000000000000 dg=09e0babb | args 50001000 2a3 82 20000000 800000 | dargs bff0000000000000 c0ad3d2492492492 3f4a47a9e2bcf91a 40997f6db6db6db7 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+lazystock2: 3785 second stock runs skipped (trials where stock and rebuilt agreed)
+fnfuzz: 43 functions, 4300 trials (each: stock twice + rebuilt); 6 differ, 32 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL

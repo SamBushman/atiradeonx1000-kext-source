@@ -1,0 +1,5 @@
+DIFF	gld_h7_f159_Program	Program__bindLinkRecordsToSlots
+DIFF	gld_h7_f159_Program	Program__renumberExportInsts
+ROTDIFF	gld_h7_f159_Program	Program__interpSlotOfIlType
+ROTDIFF	gld_h7_f159_Program	Program__laneKindOfIlType
+ROTDIFF	gld_h7_f159_Program	Program__laneKindOfInterpSlot
