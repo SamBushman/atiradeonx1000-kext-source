@@ -1,0 +1,11 @@
+#batch2 IRInst native cross-check (coordinator Dec 20): seed and rows written BEFORE the run
+#seed=2026122006151 python3 random.seed(seed); random.sample(sorted-as-listed emu_creditable_rows.txt (82 rows, G ba0b3a4e), 8); sorted
+#spec_md5(gldfam_IRInst/spec.txt)=0e5bb62f8dbf880e5427af33402fcc22 ledger_md5(gldfam_IRInst/ledger.tsv)=f422a4d680efc8c6ad35a9149dded256 head_image_md5=20782dd9f79c8d4312cc3d0e5a267a35 trials=1000 job=j163_xcheck5 legs=head,same,rot
+IRInst__dtor_1cf2ec
+IRInst__dtor_1cf320
+IRInst__dtor_1cf494
+IRInst__dtor_1cf510
+IRInst__dtor_1cf768
+IRInst__dtor_1cfe30
+IRInst__dtor_1cfeac
+IRInst__isOpcodeInSet147398
