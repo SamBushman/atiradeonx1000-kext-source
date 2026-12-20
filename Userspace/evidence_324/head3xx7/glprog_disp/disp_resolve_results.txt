@@ -1,0 +1,20 @@
+_InterpreterPackPixel ambiguous-base-defs-identical 0 pic-shift-argument 3 insn 332 mnemonic-mismatch 0 mem-EA equal-symoff 33 differ 0 unresolved-with-differing-disp 0
+__Z14ParseAggregatebP16TIntermAggregateP16TIntermTraverser ambiguous-base-defs-identical 0 pic-shift-argument 1 insn 312 mnemonic-mismatch 0 mem-EA equal-symoff 9 differ 0 unresolved-with-differing-disp 0
+__Z5yylexP7YYSTYPEPv ambiguous-base-defs-identical 0 pic-shift-argument 2 insn 1116 mnemonic-mismatch 0 mem-EA equal-symoff 83 differ 0 unresolved-with-differing-disp 0
+__ZN11TIntermLoop11compileNodeEP17TPPStreamCompiler ambiguous-base-defs-identical 0 pic-shift-argument 0 insn 984 mnemonic-mismatch 0 mem-EA equal-symoff 12 differ 0 unresolved-with-differing-disp 0
+__ZN12BindingTable38FindClientUniformBindingLocationByNameEP ambiguous-base-defs-identical 0 pic-shift-argument 0 insn 196 mnemonic-mismatch 0 mem-EA equal-symoff 7 differ 0 unresolved-with-differing-disp 0
+__ZN12ParseOperand9GetStringEv ambiguous-base-defs-identical 1 pic-shift-argument 0 insn 172 mnemonic-mismatch 0 mem-EA equal-symoff 13 differ 0 unresolved-with-differing-disp 0
+__ZN13TIntermBinary11compileNodeEP17TPPStreamCompiler ambiguous-base-defs-identical 1 pic-shift-argument 0 insn 1148 mnemonic-mismatch 0 mem-EA equal-symoff 15 differ 0 unresolved-with-differing-disp 0
+__ZN13TIntermediate13addConversionE9TOperatorRK5TTypeP12TInt ambiguous-base-defs-identical 0 pic-shift-argument 1 insn 824 mnemonic-mismatch 0 mem-EA equal-symoff 20 differ 0 unresolved-with-differing-disp 0
+__ZN13TParseContext15arrayErrorCheckEiRSbIcSt11char_traitsIc ambiguous-base-defs-identical 0 pic-shift-argument 0 insn 820 mnemonic-mismatch 0 mem-EA equal-symoff 28 differ 0 unresolved-with-differing-disp 0
+__ZN13TParseContext17samplerErrorCheckEiRK11TPublicTypePKc ambiguous-base-defs-identical 1 pic-shift-argument 0 insn 56 mnemonic-mismatch 0 mem-EA equal-symoff 2 differ 0 unresolved-with-differing-disp 0
+__ZN13TParseContext18executeInitializerEiRSbIcSt11char_trait ambiguous-base-defs-identical 0 pic-shift-argument 0 insn 1340 mnemonic-mismatch 0 mem-EA equal-symoff 31 differ 0 unresolved-with-differing-disp 0
+__ZN14TGenericLinker14MergeCompilersEi ambiguous-base-defs-identical 0 pic-shift-argument 0 insn 856 mnemonic-mismatch 0 mem-EA equal-symoff 43 differ 0 unresolved-with-differing-disp 0
+__ZN14TGenericLinker18OptimizeFunctionIOEv ambiguous-base-defs-identical 0 pic-shift-argument 0 insn 356 mnemonic-mismatch 0 mem-EA equal-symoff 11 differ 0 unresolved-with-differing-disp 0
+__ZN14TGenericLinker31AllocateTextureUnitsForVaryingsEv ambiguous-base-defs-identical 6 pic-shift-argument 0 insn 1372 mnemonic-mismatch 0 mem-EA equal-symoff 72 differ 0 unresolved-with-differing-disp 0
+__ZN16TIntermAggregate11compileNodeEP17TPPStreamCompiler ambiguous-base-defs-identical 0 pic-shift-argument 0 insn 1832 mnemonic-mismatch 0 mem-EA equal-symoff 47 differ 0 unresolved-with-differing-disp 0
+__ZN17TPPStreamCompiler13equalOperandsEP5TTypePP12ParseOpera ambiguous-base-defs-identical 0 pic-shift-argument 0 insn 796 mnemonic-mismatch 0 mem-EA equal-symoff 20 differ 0 unresolved-with-differing-disp 0
+__ZN17TPPStreamCompiler14assignOperandsEPP12ParseOperandS2_b ambiguous-base-defs-identical 0 pic-shift-argument 0 insn 584 mnemonic-mismatch 0 mem-EA equal-symoff 24 differ 0 unresolved-with-differing-disp 0
+_eval ambiguous-base-defs-identical 0 pic-shift-argument 0 insn 328 mnemonic-mismatch 0 mem-EA equal-symoff 15 differ 0 unresolved-with-differing-disp 0
+dyld_stub_binding_helper ambiguous-base-defs-identical 0 pic-shift-argument 0 insn 12 mnemonic-mismatch 0 mem-EA equal-symoff 2 differ 0 unresolved-with-differing-disp 0
+Counter({'eq': 487, 'amb': 9, 'shift': 7, 'ne': 0, 'un': 0, 'mm': 0})
