@@ -1149,3 +1149,34 @@ VA	_cxa_atexit_wrapper	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator Dec 20 rul
 VA	_atexit_common	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator Dec 20 ruling: 10 executed VA crt3 rows, stock vs libSystem baseline
 VA	___cxa_atexit	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator Dec 20 ruling: 10 executed VA crt3 rows, stock vs libSystem baseline
 VA	_atexit	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator Dec 20 ruling: 10 executed VA crt3 rows, stock vs libSystem baseline
+VA	_find_atexit_10_3	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator condition met: G ran the remaining 31 D40 rows in isolation
+VA	pic_jump_strcmp_1424	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator condition met: G ran the remaining 31 D40 rows in isolation
+VA	pic_jump_dyld_func_lookup_1444	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator condition met: G ran the remaining 31 D40 rows in isolation
+VA	pic_jump_keymgr_set_and_unlock_processwide_ptr_1674	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator condition met: G ran the remaining 31 D40 rows in isolation
+VA	pic_jump_check_cxa_atexit_1694	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator condition met: G ran the remaining 31 D40 rows in isolation
+VA	pic_jump_dlsym_16b4	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator condition met: G ran the remaining 31 D40 rows in isolation
+VA	pic_jump_find_atexit_10_3_16d4	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator condition met: G ran the remaining 31 D40 rows in isolation
+VA	pic_jump_dlopen_16f4	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator condition met: G ran the remaining 31 D40 rows in isolation
+VA	pic_jump_calloc_1714	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator condition met: G ran the remaining 31 D40 rows in isolation
+VA	pic_jump_keymgr_get_and_lock_processwide_ptr_1734	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator condition met: G ran the remaining 31 D40 rows in isolation
+VA	pic_jump_keymgr_set_and_unlock_processwide_ptr_1860	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator condition met: G ran the remaining 31 D40 rows in isolation
+VA	pic_jump_malloc_1880	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator condition met: G ran the remaining 31 D40 rows in isolation
+VA	pic_jump_keymgr_get_and_lock_processwide_ptr_19c4	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator condition met: G ran the remaining 31 D40 rows in isolation
+VA	pic_jump_free_19e4	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator condition met: G ran the remaining 31 D40 rows in isolation
+VA	pic_jump_keymgr_set_and_unlock_processwide_ptr_1a04	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator condition met: G ran the remaining 31 D40 rows in isolation
+VA	pic_jump_run_routines_1b5c	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator condition met: G ran the remaining 31 D40 rows in isolation
+VA	pic_jump_keymgr_set_and_unlock_processwide_ptr_1b7c	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator condition met: G ran the remaining 31 D40 rows in isolation
+VA	pic_jump_keymgr_get_and_lock_processwide_ptr_1b9c	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator condition met: G ran the remaining 31 D40 rows in isolation
+VA	_our_atexit	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator condition met: G ran the remaining 31 D40 rows in isolation
+VA	pic_jump_keymgr_set_and_unlock_processwide_ptr_1c78	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator condition met: G ran the remaining 31 D40 rows in isolation
+VA	pic_jump_run_routines_1c98	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator condition met: G ran the remaining 31 D40 rows in isolation
+VA	pic_jump_keymgr_get_and_lock_processwide_ptr_1cb8	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator condition met: G ran the remaining 31 D40 rows in isolation
+VA	pic_jump_malloc_1f78	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator condition met: G ran the remaining 31 D40 rows in isolation
+VA	pic_jump_keymgr_set_and_unlock_processwide_ptr_1f98	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator condition met: G ran the remaining 31 D40 rows in isolation
+VA	pic_jump_add_routine_1fb8	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator condition met: G ran the remaining 31 D40 rows in isolation
+VA	pic_jump_get_globals_1fd8	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator condition met: G ran the remaining 31 D40 rows in isolation
+VA	pic_jump_atexit_common_2058	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator condition met: G ran the remaining 31 D40 rows in isolation
+VA	pic_jump_atexit_common_20d4	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator condition met: G ran the remaining 31 D40 rows in isolation
+libGLProgrammability	_dyld_func_lookup_call_97b85470	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator condition met: G ran the remaining 31 D40 rows in isolation
+libGLProgrammability	save_world	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator condition met: G ran the remaining 31 D40 rows in isolation
+libGLProgrammability	eh_rest_world_r10	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator condition met: G ran the remaining 31 D40 rows in isolation
