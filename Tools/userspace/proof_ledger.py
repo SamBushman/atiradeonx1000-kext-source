@@ -25,6 +25,7 @@ Extra columns (after notes): diff_evidence (NONE | AGREE-NOCOV | AGREE-CTL-NOCOV
 Evidence text is read from `git show REF:path` for each ref given (so other forks' branches are read, never checked out).
 """
 import argparse, collections, csv, json, os, re, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 CORPORA = [('GLEngine', 'GLEngine'), ('GLDriver', 'ATIRadeonX1000GLDriver'), ('libGLProgrammability', 'libGLProgrammability'),
            ('GA', 'ATIRadeonX1000GA'), ('VA', 'ATIRadeonX1000VADriver'), ('libGL', 'libGL')]
@@ -100,6 +101,14 @@ RMU = {}
 CURHEADS = {}
 CURPI = [None]
 PREVHEAD = {}   # corpus -> (previous head md5, set of functions changed since it): runs on the previous head count as current for functions NOT in the set (head_prev.tsv, Dec 20)
+_LEGS_PROVEN = [None]
+def _legs_gate(d):
+    """None while proof_inputs/legs_proven.tsv does not exist (gate not yet activated); else legenv.legs_status(run dir)."""
+    import legenv
+    pf = os.path.join(CURPI[0], 'legs_proven.tsv')
+    if not os.path.exists(pf): return None
+    if _LEGS_PROVEN[0] is None: _LEGS_PROVEN[0] = legenv.load_proven(pf)
+    return legenv.legs_status(d, _LEGS_PROVEN[0])
 def run_cur_ok(corpus, ledger, nm=None):
     """True when the run's evidence dir records an image_md5 equal to the CURRENT head md5 of the corpus (current_heads.tsv), a stock md5, head.rc 0 and an addrchk with 0 mismatches.
     The md5 is the run's own recorded gate file (written by gleng_pt*.sh), never hand-entered. PROOF_CHG_EXEMPT=0 disables."""
@@ -114,6 +123,8 @@ def run_cur_ok(corpus, ledger, nm=None):
         ac = open(os.path.join(d, 'addrchk.txt')).read()
     except OSError:
         return False
+    _lg = _legs_gate(d)
+    if _lg is not None and _lg[0] != 'ok': return False   # leg-env gate (Dec 20): head/same/rot legs must have run identical trial inputs
     _pv = PREVHEAD.get(corpus)
     _md5ok = (im == cur) or (_pv is not None and im == _pv[0] and nm is not None and nm not in _pv[1])
     return _md5ok and len(sm) == 32 and rc == '0' and ' 0 mismatch' in ac.split('\n')[0]
