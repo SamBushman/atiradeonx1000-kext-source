@@ -1,0 +1,66 @@
+#row	leader	why	detail
+_glColor3dv_Exec	5a924		5a920: beqlr cr7
+_glColor4d_Exec	52aec		52ae8: beqlr cr7
+_glColor4dv_Exec	5c1f0		5c1ec: beqlr cr7
+_glColorPointer_Exec	4cb3c		4cb24: blt cr7,0x4cb3c
+_gleFeedbackPolygonPtr	51dec	other:clrlwi r6, r6, 0x1e	beq cr7,0x51e58
+_gleFeedbackPolygonPtr	51e90	arg1+0x0+0x7c	beq cr7,0x51ec8
+_gleGetAttrib	496a4		496a0: bge cr7,0x496c8
+_gleGetAttrib	496d8	const:li r6, 0	bge cr7,0x496fc
+_gleGetAttrib	4970c	const:li r6, 0	bge cr7,0x49730
+_gleInitConstants	44b4		44b0: beq 0x44b8
+_gleInitializeGLTexture	5ad8		5ad4: beq 0x5ae4
+_gleInitializeGLTexture	5af8		5af4: beq 0x5b2c
+_gleInitializeGLTexture	5bec	other:clrlwi r3, r3, 0x1c	bgt cr7,0x5bec
+_glepPluginConnectAll	15f0	const:addi r30, r30, 0x29b8+0x0	beq cr7,0x161c
+_glepPluginDisconnectAll	559a0	other:addis r2, r31, 0xc+0x-1a0c	beq cr7,0x559c8
+_glePPRelocateAttrib	4f430	const:addi r11, r5, 0xc+0x16	bne cr7,0x4f434
+_glePPRelocateAttrib	4f46c	const:addi r11, r5, 0xc+0x1e	bne cr7,0x4f470
+_glePPRelocateAttrib	4f494	const:addi r11, r5, 0xc+0x26	bne cr7,0x4f498
+_glePPRelocateLocal	4f4d8	other:rlwinm r0, r0, 0xf, 0x1d, 0x1f	bne cr7,0x4f4e8
+_glePPRelocateLocal	4f51c	const:addi r11, r5, 0xc+0x16	bne cr7,0x4f520
+_glePPRelocateLocal	4f54c	other:rlwinm r0, r0, 9, 0x1d, 0x1f	bne cr7,0x4f55c
+_glePPRelocateLocal	4f578	other:rlwinm r0, r0, 9, 0x1d, 0x1f	bne cr7,0x4f588
+_glePPRelocateParam	4f5d0	other:rlwinm r0, r0, 9, 0x1d, 0x1f	bne cr7,0x4f5e0
+_glePPRelocateParam	4f610	other:rlwinm r0, r0, 9, 0x1d, 0x1f	bne cr7,0x4f620
+_glePPRelocateParam	4f63c	other:rlwinm r0, r0, 9, 0x1d, 0x1f	bne cr7,0x4f64c
+_glePPRelocateParam	4f67c	arg3+0x0+0xe	bne cr7,0x4f690
+_glePreInitModelviewTransformFunc	209c		2098: beq 0x20a8
+_glePreInitNormalTransformFunc	20e0		20dc: beq 0x20ec
+_glePreInitProjectionTransformFunc	2058		2054: beq 0x2064
+_gleRowBytes	199e0	other:or. r0, r4, r4	bne cr7,0x19a0c
+_gleSetFunctionIDFromCurrent	1de48		1de44: beqlr 
+_gleSetFunctionIDFromCurrent	1de5c		1de80: bdnz 0x1de5c
+_gleSetFunctionIDFromCurrent	1de84		1de80: bdnz 0x1de5c
+_gleSetupInvertMatrix	33594		33590: beq 0x335a4
+_gleUpdateClipPlane	7dcc		7dc8: beq 0x7ddc
+_gleUpdateClipPlane	7df4		7df0: beqlr cr7
+_gleUpdateLightExponents	7a28		7a24: bge cr7,0x7a34
+_gleUpdateLightFast	77b0		77ac: beq 0x77d4
+_gleUpdateLightRGBASums	2f38c	call-result+0x5434	beq cr7,0x2f3a4
+_gleUpdateLightRGBASums	2f41c		2f418: beq 0x2f46c
+_gleUpdateLightRGBASums	2f5d4		2f5c4: bne 0x2f5d4
+_gleUpdateTextureCoordGen	8e48	add:arg0:15728+0x8	beq cr7,0x8f68
+_gleUpdateTextureParams	9228	other:srwi r2, r0, 0x1f	beq cr7,0x9228
+_gleUpdateTextureTransform	8bac		8ba8: beq 0x8bc4
+_gleUpdateViewScissorData	9730		972c: bne cr7,0x9d04
+_glEvalMesh1_Exec	64e74	call-result+0x4a10	blt cr7,0x64e74
+_glEvalMesh1_Exec	64efc	addi-const; arg unknown	const:addi r30, r30, 1
+_glEvalMesh2_Exec	6509c	call-result+0x4a10	blt cr7,0x6509c
+_glEvalMesh2_Exec	650f4	addi-const; arg unknown	const:addi r29, r29, 1
+_glFrustum_Exec	31264		31260: bge cr7,0x31270
+_gliDestroyAllContexts	55944	other:addis r30, r31, 0xc+0x-19ac	beq cr7,0x5595c
+_glLightf_Exec	6b554		6b550: blt cr7,0x6b72c
+_glLighti_Exec	6baa8		6baa4: blt cr7,0x6bc80
+_glMapGrid2f_Comp	75aa0	call-result+0x4a10	blt cr7,0x75aa0
+_glMapVertexAttrib2fARB_Exec	71b9c	call-result+0x4a10	blt cr7,0x71b9c
+_glOrtho_Exec	161cc	call-result+0x4a10	bge cr7,0x161d8
+_glTexCoordPointer_Exec	4d1e0		4d1c8: blt cr7,0x4d1e0
+_glTexEnvf_Exec	1b828		1b824: beq cr7,0x1b838
+_glTexEnvf_Exec	1b838		1b824: beq cr7,0x1b838
+_glTexEnvfv_Exec	16794		16790: beq cr7,0x167a4
+_glTexEnvfv_Exec	167a4		16790: beq cr7,0x167a4
+_glTexEnvi_Exec	1c228		1c224: bl _CheckNVShaderOperation
+_glTexEnvi_Exec	1c230		1c22c: beq 0x1c244
+_glTexEnvi_Exec	1c244		1c22c: beq 0x1c244
+_glVertexPointer_Exec	4cecc		4ceb4: blt cr7,0x4cecc
