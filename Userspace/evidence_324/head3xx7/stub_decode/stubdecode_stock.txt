@@ -1,0 +1,15 @@
+== /tmp/stock_gld_img: lazy pointers 87, all equal to 0x1740 (87); stub at 0x1740
+  01740 7c0802a6  mfspr r0,lr
+  01744 429f0005  bcl 20,31,+4 (lr=0x1748)
+  01748 7d8802a6  mfspr r12,lr
+  0174c 7c0803a6  mtspr lr,r0
+  01750 7d806378  or r0,r12,r12
+  01754 3d8c001e  addis r12,r12,0x1e
+  01758 818c6ff8  lwz r12,28664(r12) -> EA 0x1e8740 (disp 0x6ff8 = 28664, base 0x1e1748)
+  0175c 7d8903a6  mtspr ctr,r12  (ctr = *(0x1e8740))
+  01760 7c0c0378  or r12,r0,r0
+  01764 3d8c001d  addis r12,r12,0x1d
+  01768 818c78b8  lwz r12,30904(r12) -> EA 0x1d9000 (disp 0x78b8 = 30904, base 0x1d1748)
+  0176c 4e800420  bctr  (r12 = *(0x1d9000); r11 untouched)
+  EA 0x1e8740 : file word 8fe01000
+  EA 0x1d9000 : file word 00000000

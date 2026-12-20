@@ -1,0 +1,30 @@
+== /home/sam/g5logs/g181/h7/img/old/gld: lazy pointers 86, all equal to 0xd00 (86); stub at 0xd00
+  00d00 7c0802a6  mfspr r0,lr
+  00d04 429f0005  bcl 20,31,+4 (lr=0xd08)
+  00d08 7d8802a6  mfspr r12,lr
+  00d0c 7c0803a6  mtspr lr,r0
+  00d10 7d806378  or r0,r12,r12
+  00d14 3d8c001e  addis r12,r12,0x1e
+  00d18 818c82f8  lwz r12,-32008(r12) -> EA 0x1d9000 (disp 0x82f8 = -32008, base 0x1e0d08)
+  00d1c 7d8903a6  mtspr ctr,r12  (ctr = *(0x1d9000))
+  00d20 7c0c0378  or r12,r0,r0
+  00d24 3d8c001e  addis r12,r12,0x1e
+  00d28 818c6de4  lwz r12,28132(r12) -> EA 0x1e7aec (disp 0x6de4 = 28132, base 0x1e0d08)
+  00d2c 4e800420  bctr  (r12 = *(0x1e7aec); r11 untouched)
+  EA 0x1d9000 : file word 8fe01000
+  EA 0x1e7aec : file word 00000000
+== /home/sam/g5logs/g181/h7/img/new/gld: lazy pointers 86, all equal to 0xc80 (86); stub at 0xc80
+  00c80 7c0802a6  mfspr r0,lr
+  00c84 429f0005  bcl 20,31,+4 (lr=0xc88)
+  00c88 7d8802a6  mfspr r12,lr
+  00c8c 7c0803a6  mtspr lr,r0
+  00c90 7d806378  or r0,r12,r12
+  00c94 3d8c001e  addis r12,r12,0x1e
+  00c98 818c8378  lwz r12,-31880(r12) -> EA 0x1d9000 (disp 0x8378 = -31880, base 0x1e0c88)
+  00c9c 7d8903a6  mtspr ctr,r12  (ctr = *(0x1d9000))
+  00ca0 7c0c0378  or r12,r0,r0
+  00ca4 3d8c001e  addis r12,r12,0x1e
+  00ca8 818c6e64  lwz r12,28260(r12) -> EA 0x1e7aec (disp 0x6e64 = 28260, base 0x1e0c88)
+  00cac 4e800420  bctr  (r12 = *(0x1e7aec); r11 untouched)
+  EA 0x1d9000 : file word 8fe01000
+  EA 0x1e7aec : file word 00000000

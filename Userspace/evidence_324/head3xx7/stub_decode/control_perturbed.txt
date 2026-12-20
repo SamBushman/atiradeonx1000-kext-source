@@ -1,0 +1,15 @@
+== /home/sam/g5logs/g181/h7/img/new/gld: lazy pointers 86, all equal to 0xc80 (86); stub at 0xc80
+  00c80 7c0802a6  mfspr r0,lr
+  00c84 429f0005  bcl 20,31,+4 (lr=0xc88)
+  00c88 7d8802a6  mfspr r12,lr
+  00c8c 7c0803a6  mtspr lr,r0
+  00c90 7d806378  or r0,r12,r12
+  00c94 3d8c001e  addis r12,r12,0x1e
+  00c98 818c837c  lwz r12,-31876(r12) -> EA 0x1d9004 (disp 0x837c = -31876, base 0x1e0c88)
+  00c9c 7d8903a6  mtspr ctr,r12  (ctr = *(0x1d9004))
+  00ca0 7c0c0378  or r12,r0,r0
+  00ca4 3d8c001e  addis r12,r12,0x1e
+  00ca8 818c6e64  lwz r12,28260(r12) -> EA 0x1e7aec (disp 0x6e64 = 28260, base 0x1e0c88)
+  00cac 4e800420  bctr  (r12 = *(0x1e7aec); r11 untouched)
+  EA 0x1d9004 : file word 8fe01008
+  EA 0x1e7aec : file word 00000000
