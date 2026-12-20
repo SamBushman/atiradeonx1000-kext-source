@@ -352,6 +352,13 @@ def main():
         if not cred: return nc
         NBCL[0] += 1
         return (nc[0], nc[1] + len(cred), ','.join(keep) or '-', nc[3])
+    RETNEED = {}
+    RETREFUSED = []
+    _rn = os.path.join(PI, 'evidence', 'ret_type_audit_dec19', 'ret_need.tsv')
+    if os.path.exists(_rn):
+        for ln in open(_rn):
+            q = ln.rstrip('\n').split('\t')
+            if len(q) >= 7 and not q[0].startswith('#'): RETNEED[(q[0], q[1])] = q[6]
     runs_path = os.path.join(PI, 'runs.tsv')
     if os.path.exists(runs_path):
         rows = [ln.rstrip('\n').split('\t') for ln in open(runs_path) if ln.strip() and not ln.startswith('#')]
@@ -363,6 +370,14 @@ def main():
             first, count = int(first), int(count)
             sl = lrows[first:first + count] if count > 0 else lrows[first:]
             names = [x[1] for x in sl]
+            # ret-type ingest check (coordinator Dec 19): a ledger row typed v where the stock audit (ret_need.tsv) says r3/f1 is defined cannot credit
+            retref = set()
+            for x in sl:
+                nd = RETNEED.get((corpus, x[1]))
+                if nd in ('i', 'd') and x[-1] == 'v':
+                    retref.add(x[1])
+            if retref:
+                RETREFUSED.append((run_id, corpus, sorted(retref)))
             diffs = set()
             uninf = set()
             for ln in open(os.path.join(PI, 'runs', diffsrc)):
@@ -387,6 +402,9 @@ def main():
             for pos, nm in enumerate(names):
                 f = fn.get((corpus, nm))
                 if f is None:
+                    continue
+                if nm in retref and not os.environ.get('PROOF_RETCHECK_OFF'):
+                    f['notes'].append('run %s: ledger row typed v but the stock audit (ret_need.tsv) says r3/f1 is defined: run row NOT credited (retype and rerun)' % run_id)
                     continue
                 if (corpus, nm) in MISPAIR:
                     f['notes'].append('run %s: head pairing found WRONG (pairing_mispairs.tsv: %s); run evidence not credited' % (run_id, MISPAIR[(corpus, nm)])); continue
@@ -737,7 +755,7 @@ def main():
     for s_ in STATES: print('  %-34s %5d -> %5d  (%+d)' % (s_, oc.get(s_, 0), nc.get(s_, 0), nc.get(s_, 0) - oc.get(s_, 0)))
     bad = [(k, oldst[k], f['state']) for k, f in ((k, fn[k]) for k in fn if k in oldst) if rk(f['state']) < rk(oldst[k]) and (k[0], k[1], oldst[k], f['state']) not in moves]
     if bad:
-        for k, o_, n_ in bad[:40]: print('  DEMOTION without state_moves.tsv entry: %s %s %s -> %s' % (k[0], k[1], o_, n_))
+        for k, o_, n_ in bad[:int(os.environ.get('RET_SHOW', '40'))]: print('  DEMOTION without state_moves.tsv entry: %s %s %s -> %s' % (k[0], k[1], o_, n_))
         sys.exit('proof_ledger: %d row(s) moved to a lower state without an entry in state_moves.tsv; list them with a reason or restore the evidence' % len(bad))
     print('  current head, per-trial block credit verified: %d ; current head, raw coverage only (GLEngine g11_* runs): %d' % (sum(1 for f in fn.values() if f['state'] in CLOSED and not f.get('nohead')) - sum(1 for f in fn.values() if f['state'] in CLOSED and f['corpus'] == 'GLEngine' and f['state'] not in ('PROVEN-STATIC', 'PROVEN-SEMANTIC') and f.get('hstat') == 'current' and (f['corpus'], f['name']) not in PTC), sum(1 for f in fn.values() if f['state'] in CLOSED and f['corpus'] == 'GLEngine' and f['state'] not in ('PROVEN-STATIC', 'PROVEN-SEMANTIC') and f.get('hstat') == 'current' and (f['corpus'], f['name']) not in PTC)))
     print('  closed with evidence on the CURRENT head (GLEngine rows proved only on the old head excluded): %d of %d closed (%d GLEngine rows pending rerun on 11fe9981)' % (sum(1 for f in fn.values() if f['state'] in CLOSED and not f.get('nohead')), sum(1 for f in fn.values() if f['state'] in CLOSED), sum(1 for f in fn.values() if f['state'] in CLOSED and f.get('nohead'))))
@@ -819,6 +837,11 @@ def main():
     L.append('')
     L.append('## Evidence classes behind the not-closed states\n')
     de = collections.Counter((f['corpus'], f['diffev']) for f in fn.values())
+    if RETREFUSED:
+        _nr = sum(len(x[2]) for x in RETREFUSED)
+        sys.stderr.write('proof_ledger: ret-type check REFUSED %d run row(s) in %d run(s) (ledger typed v, stock audit says r3/f1 defined):\n' % (_nr, len(RETREFUSED)))
+        for _rid, _co, _nms in RETREFUSED: sys.stderr.write('  %s %s: %s\n' % (_rid, _co, ', '.join(_nms)))
+        L.append('**Ret-type ingest check: %d run row(s) in %d run(s) refused credit (ledger typed v where stock defines r3/f1); listed on stderr of the generator.**' % (_nr, len(RETREFUSED)))
     L.append('Head-image differential runs ingested (Userspace/proof_inputs/runs.tsv): ' +
              ', '.join('%s: %d AGREE-CTL / %d AGREE / %d DIFF' % (k, de[(k, 'AGREE-CTL-NOCOV')], de[(k, 'AGREE-NOCOV')], de[(k, 'DIFF')]) for k, _ in CORPORA if sum(de[(k, x)] for x in ('AGREE-CTL-NOCOV', 'AGREE-NOCOV', 'DIFF'))) or 'none')
     L.append('')

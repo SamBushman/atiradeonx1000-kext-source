@@ -368,7 +368,6 @@ GLEngine	_glFogfv_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502
 GLEngine	_glFogi_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0,M
 GLEngine	_glFogiv_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0,M
 GLEngine	_glFrontFace_Exec	PROVEN-SEMANTIC	INSUFFICIENT	ea5fcb98:0	0
-GLEngine	_glGetHandleARB_Exec	PROVEN-SEMANTIC	INSUFFICIENT	ea5fcb98:0	0
 GLEngine	_glHint_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0,M
 GLEngine	_glIndexMask_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0,M
 GLEngine	_glIndexMask_Exec	PROVEN-SEMANTIC	INSUFFICIENT	ea5fcb98:0	0
@@ -379,7 +378,6 @@ GLEngine	_glIndexub_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd5
 GLEngine	_glIndexubv_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0,M
 GLEngine	_glInitNames_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0,M
 GLEngine	_glInitNames_Exec	PROVEN-SEMANTIC	INSUFFICIENT	ea5fcb98:0	0
-GLEngine	_glIsVertexAttribEnabledARB_Exec	PROVEN-SEMANTIC	INSUFFICIENT	ea5fcb98:0	0
 GLEngine	_glLightModelfv_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0,M
 GLEngine	_glLightModeliv_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0,M
 GLEngine	_glLightf_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0,M
@@ -397,7 +395,6 @@ GLEngine	_glLoadTransposeMatrixf_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-ide
 GLEngine	_glLogicOp_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0,M
 GLEngine	_glMap1d_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0,M
 GLEngine	_glMapGrid1d_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0	0
-GLEngine	_glMapGrid2_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0	0
 GLEngine	_glMapVertexAttrib1dARB_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0,M
 GLEngine	_glMapVertexAttrib1fARB_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0,M
 GLEngine	_glMultMatrixd_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0,M
@@ -482,7 +479,7 @@ GLEngine	_glRects_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502
 GLEngine	_glResetMinmax_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0,M
 GLEngine	_glSamplePass_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0,M
 GLEngine	_glScissor_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0	0
-GLEngine	_glSecondaryColor3d_Exec	PROVEN-STATIC	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
+GLEngine	_glSecondaryColor3d_Exec	PROVEN-STATIC	tier2-stream-identical	3b8fd502:0	0
 GLEngine	_glSecondaryColor3dv_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0,M
 GLEngine	_glSecondaryColor3fv_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0,M
 GLEngine	_glSecondaryColor3i_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0,M
@@ -609,14 +606,12 @@ GLEngine	_gleBeginPolygonRenderTCL	VERIFIED-DIFFERENTIAL	tier2-stream-identical	
 GLEngine	_gleBeginPolygonSelectFeedback	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0,M
 GLEngine	_gleBeginQuadsSelectFeedback	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0,M
 GLEngine	_gleByteFilter1	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0,M
-GLEngine	_gleCheckCompressedTexSubImageRange	PROVEN-SEMANTIC	INSUFFICIENT	ea5fcb98:0	0
 GLEngine	_gleConvolutionFilter1D	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0	0,M
 GLEngine	_gleConvolutionFilter2D	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0	0,M
 GLEngine	_gleCreateColorTableLevel	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0,M
 GLEngine	_gleCreateFenceObject	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0,M
 GLEngine	_gleCreateFramebufferObject	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0,M
 GLEngine	_gleDeleteFuncCacheElem	PROVEN-STATIC	tier2-stream-identical	ea5fcb98:0	0
-GLEngine	_gleDrawPixelsFastPickTextureType	PROVEN-SEMANTIC	INSUFFICIENT	ea5fcb98:0	0
 GLEngine	_gleEvalDomain1Coord	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0	0
 GLEngine	_gleExtractPixel_A_Byte	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0,M
 GLEngine	_gleExtractPixel_BGRA_4444Rev	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0,M
@@ -650,7 +645,6 @@ GLEngine	_gleFeedbackPoints	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd50
 GLEngine	_gleFeedbackPointsPtr	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0,M
 GLEngine	_gleFloatFilter3	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0,M
 GLEngine	_gleFreeFunctions	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0,M
-GLEngine	_gleFreeMapData	PROVEN-STATIC	INSUFFICIENT	ea5fcb98:0	0
 GLEngine	_gleGetTransposeMatrixd	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0,M
 GLEngine	_gleImagingPackData	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0	0,M
 GLEngine	_gleImagingUnpackData	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0	0,M
@@ -669,7 +663,7 @@ GLEngine	_gleInsertPixel_RGB_233Rev	VERIFIED-DIFFERENTIAL	tier2-stream-identical
 GLEngine	_gleInsertPixel_R_Ubyte	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0,M
 GLEngine	_gleInsertPixel_R_Ushort	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0,M
 GLEngine	_gleInvertMatrices	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0,M
-GLEngine	_gleIsIndex	PROVEN-STATIC	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
+GLEngine	_gleIsIndex	PROVEN-STATIC	tier2-stream-identical	3b8fd502:0	0
 GLEngine	_gleLightExponentPow	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0,M
 GLEngine	_gleLoadMatrixd	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0,M
 GLEngine	_gleMap1Vertex3fLoad	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0,M
@@ -679,7 +673,6 @@ GLEngine	_gleMultiVtxTextureCoordGenReflectST	VERIFIED-DIFFERENTIAL	tier2-stream
 GLEngine	_gleOffsetLimitImage	PROVEN-SEMANTIC	tier2-stream-identical	ea5fcb98:0	0
 GLEngine	_gleOptimizeDisplayListCreateHashTable	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0,M
 GLEngine	_gleOptimizedListFreeFunc	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0,M
-GLEngine	_glePipelineProgramTargetExtactor	PROVEN-SEMANTIC	INSUFFICIENT	ea5fcb98:0	0
 GLEngine	_glePreEvaluateWithDeriv	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0,M
 GLEngine	_gleSelectLineStrip	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0,M
 GLEngine	_gleSelectLinesPtr	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0,M
