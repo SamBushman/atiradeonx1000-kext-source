@@ -14,7 +14,11 @@ for l in open(D+'/lead_s.tsv'):
     c=l.rstrip('\n').split('\t')
     if len(c)>=5: leaders[c[1]]=sorted(int(x,16) for x in c[4].split(',') if x)
 uncov={}
-for fam in ('Inst','ValueKey','IRInst'):
+if len(sys.argv)>2:
+    for l in open(sys.argv[2]):
+        c=l.rstrip('\n').split('\t')
+        if len(c)>9 and c[8] not in('-','uncov','uncovered','') : uncov[c[0]]=[int(x,16) for x in c[8].split(',') if x]
+for fam in (() if len(sys.argv)>2 else ('Inst','ValueKey','IRInst')):
     for l in open('%s/b2_%s.txt'%(D,fam),errors='replace'):
         if l.startswith('ROW') and 'COVERAGE-GAP' in l:
             m=re.match(r'ROW (\S+) .*? uncov (\S*)',l.strip())
@@ -54,6 +58,6 @@ for row,unc in sorted(uncov.items()):
                 reg=ops[1]; imm=ops[-1]
                 s,w=trace(ins,entry,ca,reg)
                 out.append((row,'%x'%L,'%x: %s %s'%(a,i.mnemonic,i.op_str),'taken' if taken else 'fall',imm,s,w,cj.mnemonic))
-open('gld_gap_sources.tsv','w').write('#row\tunreached_leader\tbranch\tside_needed\tcompare_imm_or_reg\tsource\tload_width\tcmp_op\n'+'\n'.join('\t'.join(x) for x in out)+'\n')
+open(sys.argv[3] if len(sys.argv)>3 else 'gld_gap_sources.tsv','w').write('#row\tunreached_leader\tbranch\tside_needed\tcompare_imm_or_reg\tsource\tload_width\tcmp_op\n'+'\n'.join('\t'.join(x) for x in out)+'\n')
 c=collections.Counter(('arg' if x[5].startswith('arg') else 'field' if re.match(r'(arg\d+|\w+)\+0x',x[5]) else 'other') for x in out)
 print(len(uncov),'rows',len(out),'guards',dict(c))

@@ -211,6 +211,25 @@ type FM_VKEY 0x240
   pick 0xa0 0 1 4
   pick 0xa4 0 1 4
   set 0x170 0xffffffff
+  pick 0x168 0 1 2 0xffffffff
+  pick 0x16c 0 1 2 0xffffffff
+  pick 0x174 0 1 2 0xffffffff
+  pick 0x178 0 1 2 0xffffffff
+  pick 0x17c 0 1 2 0xffffffff
+  pick 0x180 0 1 2 0xffffffff
+  pick 0x184 0 1 2 0xffffffff
+  pick 0x188 0 1 2 0xffffffff
+  pick 0x18c 0 1 2 0xffffffff
+  pick 0x190 0 1 2 0xffffffff
+  pick 0x194 0 1 2 0xffffffff
+  pick 0x198 0 1 2 0xffffffff
+  pick 0x19c 0 1 2 0xffffffff
+  pick 0x1a0 0 1 2 0xffffffff
+  pick 0x1a4 0 1 2 0xffffffff
+  u32 0x20 0 3
+  u32 0x24 0 3
+  u32 0x28 0 3
+  u32 0x2c 0 3
 type FM_BLOCK 0x400 share
   ptr 0x0 FM_VT
 type FM_IRI 0x1c0
@@ -262,7 +281,14 @@ for c in rows:
             elif p in('block','blockPtr'): out.append('  arg %d ptr FM_BLOCK'%i)
             elif re.search(r'(Reg|reg|vreg|operandRef|ref)$',p) and '*' in ptype: out.append('  arg %d ptr FM_VREG'%i)
             elif '*' in ptype or PCAND.search(p) or (c[1] in GD and famlib.deref(GD[c[1]][2],p)): out.append('  arg %d ptr FM_IRI'%i)
-            else: out.append('  arg %d pick 0 1 2 3 4 0x31 0xffffffff'%i)
+            else:
+                pk=re.sub(r'\d+$','',p)
+                if pk in('lane','laneIndex','laneA','laneB','component','comp'): out.append('  arg %d pick 0 1 2 3'%i)
+                elif pk in('operandIndex','sourceIndex','srcIndex','operand','slot'): out.append('  arg %d pick 0 1 2 3'%i)
+                elif pk in('valueNumber','valueNum','vn'): out.append('  arg %d pick 1 2 3 0x40'%i)
+                elif pk in('negateFlag','negate','flag'): out.append('  arg %d pick 0 1'%i)
+                elif pk in('resultScaleCode','scaleCode'): out.append('  arg %d pick 0 1 2 3'%i)
+                else: out.append('  arg %d pick 0 1 2 3 4 0x31 0xffffffff'%i)
 
 # light IRInst copy for 3rd+ IRInst args (pool): leaves terminal, no recursion
 _m=re.search(r'type FM_IRI 0x1c0\n(?:  .*\n)+',T+'\n')

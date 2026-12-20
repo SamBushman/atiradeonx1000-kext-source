@@ -1,4 +1,4 @@
-# FAMILY spec: GLDriver Program__* (108 open rows), fork F Dec 20 (gen_gld_ir.py). Object model in the generator docstring. NOT G5-run; emulator-measured per member in fam_gld_Program.measure.tsv.
+# FAMILY spec: GLDriver Program__* (105 open rows), fork F Dec 20 (gen_gld_ir.py). Object model in the generator docstring. NOT G5-run; emulator-measured per member in fam_gld_Program.measure.tsv.
 type FM_ARENA 0x4000 share
   self 0x8 0x100
   self 0x10 0x3f00
@@ -189,6 +189,25 @@ type FM_VKEY 0x240
   pick 0xa0 0 1 4
   pick 0xa4 0 1 4
   set 0x170 0xffffffff
+  pick 0x168 0 1 2 0xffffffff
+  pick 0x16c 0 1 2 0xffffffff
+  pick 0x174 0 1 2 0xffffffff
+  pick 0x178 0 1 2 0xffffffff
+  pick 0x17c 0 1 2 0xffffffff
+  pick 0x180 0 1 2 0xffffffff
+  pick 0x184 0 1 2 0xffffffff
+  pick 0x188 0 1 2 0xffffffff
+  pick 0x18c 0 1 2 0xffffffff
+  pick 0x190 0 1 2 0xffffffff
+  pick 0x194 0 1 2 0xffffffff
+  pick 0x198 0 1 2 0xffffffff
+  pick 0x19c 0 1 2 0xffffffff
+  pick 0x1a0 0 1 2 0xffffffff
+  pick 0x1a4 0 1 2 0xffffffff
+  u32 0x20 0 3
+  u32 0x24 0 3
+  u32 0x28 0 3
+  u32 0x2c 0 3
 type FM_BLOCK 0x400 share
   ptr 0x0 FM_VT
 type FM_IRI 0x1c0
@@ -255,18 +274,6 @@ func Program__registerFileOfIlType
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_PROG
   arg 1 ptr FM_IRI
-func Program__interpSlotOfIlType
-  gcall @IS Compiler__initStaticLocals 0
-  arg 0 ptr FM_PROG
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-func Program__laneKindOfIlType
-  gcall @IS Compiler__initStaticLocals 0
-  arg 0 ptr FM_PROG
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
-func Program__laneKindOfInterpSlot
-  gcall @IS Compiler__initStaticLocals 0
-  arg 0 ptr FM_PROG
-  arg 1 pick 0 1 2 3 4 0x31 0xffffffff
 func Program__freeWorkArrays
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_PROG
@@ -400,7 +407,7 @@ func Program__applySourceTokenToOperand
   arg 0 ptr FM_PROG
   arg 1 ptr FM_IRI
   arg 2 ptr FM_IRI
-  arg 3 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 3 pick 0 1 2 3
   arg 4 ptr FM_IRIL
 func Program__emitClampPair
   gcall @IS Compiler__initStaticLocals 0

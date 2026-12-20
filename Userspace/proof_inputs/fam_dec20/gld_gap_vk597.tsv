@@ -1,0 +1,84 @@
+#row	unreached_leader	branch	side_needed	compare_imm_or_reg	source	load_width	cmp_op
+ValueKey__allOperandLanesEqual	179be8	179be4: ble cr7, 0x179c1c	fall		no-compare		
+ValueKey__canonicalizeCommutativeOperands	1733d0	1733cc: beq cr7, 0x173424	fall	0	call-result	bl	cmpwi
+ValueKey__canonicalizeCommutativeOperands	1733e0	173420: bdnz 0x1733e0	taken		no-compare		
+ValueKey__commonLaneValue_17af58	17afc4	17afdc: beq cr7, 0x17afc4	taken	r4	const:addi r29, r29, 4+0x0	lwz	cmpw
+ValueKey__compareClassForValueNumber	176ef0	176eec: ble cr7, 0x176efc	fall	0	arg1	entry	cmpwi
+ValueKey__computeLaneCompareCodes	1772fc	1772f8: bge cr6, 0x177310	fall	0	arg0+0x0	lwz	cmpwi
+ValueKey__computeLaneCompareCodes	177304	1772ec: bne cr7, 0x177304	taken	0	arg0+0x30	lwz	cmpwi
+ValueKey__computeLaneCompareCodes	177328	17731c: bgt cr6, 0x177328	taken		no-compare		
+ValueKey__computeLaneCompareCodes	177330	177318: bne cr7, 0x177330	taken	0	arg0+0x40	lwz	cmpwi
+ValueKey__computeLaneCompareCodes	177344	177340: beq cr7, 0x177354	fall	0	arg0+0xb0+0x120	lwz	cmpwi
+ValueKey__computeLaneRangeClasses	177204	177200: beq cr7, 0x177210	fall	0	arg0+0x30	lwz	cmpwi
+ValueKey__computeLaneRangeClasses	17721c	177218: bge cr6, 0x177230	fall	0	arg0+0x0	lwz	cmpwi
+ValueKey__computeLaneRangeClasses	177248	17723c: bgt cr6, 0x177248	taken		no-compare		
+ValueKey__computeSwizzleTo	1731cc	1731f8: bdnz 0x1731cc	taken		no-compare		
+ValueKey__createLaneRecordsForScaledOutput	177924	177920: beq cr7, 0x1779dc	fall	0	arg0+0xb0+0x124	lwz	cmpwi
+ValueKey__createLaneRecordsForScaledOutput	177928	1779c8: bne cr7, 0x177928	taken	3	other:undefined-at-entry	entry	cmpwi
+ValueKey__createLaneRecordsKind20	17765c	177658: bne cr7, 0x177670	fall	0	arg0+0x40	lwz	cmpwi
+ValueKey__createLaneRecordsKind20	177670	177658: bne cr7, 0x177670	taken	0	arg0+0x40	lwz	cmpwi
+ValueKey__createLaneRecordsKind28	177a74	177a70: bne cr7, 0x177a88	fall	0	arg0+0x40	lwz	cmpwi
+ValueKey__createLaneRecordsKind28	177a88	177a70: bne cr7, 0x177a88	taken	0	arg0+0x40	lwz	cmpwi
+ValueKey__evalLitLane	178ed8	178ed4: bdnz 0x178ecc	fall		no-compare		
+ValueKey__findKnownRowRecord	176908	176904: bge cr7, 0x17692c	fall	0	const:addi r30, r2, 0x178+0x0	lwz	cmpwi
+ValueKey__findLaneWithSameValue	179420	17941c: bne cr7, 0x179428	fall	0	const:li r26, 0	li	cmpwi
+ValueKey__findLaneWithSameValue	179428	17941c: bne cr7, 0x179428	taken	0	const:li r26, 0	li	cmpwi
+ValueKey__findLaneWithSameValue	17944c	179448: bne cr7, 0x17940c	fall	r28	const:addi r29, r29, 1	addi	cmpw
+ValueKey__findOrInsertLiteral	1764b8	1764b4: bne cr7, 0x1764c4	fall	cr7, f0, f13	other:fcmpu		
+ValueKey__foldAddOfZeroSource	17cde8	17ce60: ble cr7, 0x17cde8	taken	2	const:addi r30, r30, 1	addi	cmpwi
+ValueKey__foldCompareAgainstZeroToSource	17c658	17c654: bge cr7, 0x17c674	fall	0	arg0+0x178	lwz	cmpwi
+ValueKey__foldCompareAgainstZeroToSource	17c678	17c674: ble cr7, 0x17c75c	fall		no-compare		
+ValueKey__foldCompareLiterals	17697c	176978: bge cr7, 0x1769d8	fall	0	other:add r30, r27, r3+0x178	lwz	cmpwi
+ValueKey__foldCompareOfConstants	17da80	17da7c: bge cr7, 0x17da98	fall	0	add:arg0:376+0x0	lwz	cmpwi
+ValueKey__foldCompareOfConstants	17da9c	17da98: ble cr7, 0x17dbc4	fall		no-compare		
+ValueKey__foldCompareSameSourcesToConstant	17d4b0	17d4ac: bdnz 0x17d4a4	fall		no-compare		
+ValueKey__foldCompareSameSourcesValueNumber	1798c8	1798c4: beq cr7, 0x179930	fall	0	call-result	bl	cmpwi
+ValueKey__foldDot4UnitVectorSource	17c13c	17c228: bgt 0x17c13c	taken	r11, r11, -1	other:addic.		
+ValueKey__foldDotOfSplatsIntoAdd	17eec4	17eeb0: beq cr7, 0x17eec4	taken	cr7, f13, f0	other:fcmpu		
+ValueKey__foldDotOfSplatsIntoAdd	17eec4	17eec0: bne cr7, 0x17f1cc	fall	cr7, f13, f0	other:fcmpu		
+ValueKey__foldEqualSourcesCompareToLiteralOperands	17a81c	17a818: beq cr7, 0x17a85c	fall	1	other:add r3, r30, r3+0x10	lbz	cmpwi
+ValueKey__foldLaneToZeroIfOppositeNegates	179b54	179b50: beq cr7, 0x179ba0	fall	0	call-result	bl	cmpwi
+ValueKey__foldLaneToZeroIfSourcesCancel	1776e8	1776e4: beq cr7, 0x17772c	fall	0	call-result	bl	cmpwi
+ValueKey__foldMadByPlusMinusOne	17e6f0	17e740: bne cr7, 0x17e6f0	taken	2	const:li r30, 1	li	cmpwi
+ValueKey__foldMadZeroMultiplicand	17cd40	17cda0: bne cr7, 0x17cd40	taken	2	const:li r30, 1	li	cmpwi
+ValueKey__foldMulByPlusMinusOne	17c79c	17c7e4: bne cr7, 0x17c79c	taken	2	const:li r29, 1	li	cmpwi
+ValueKey__foldMulByZero	17d5a8	17d5f4: bne cr7, 0x17d5a8	taken	2	const:li r30, 1	li	cmpwi
+ValueKey__foldOppositeNegatesToZero	17d664	17d660: bne cr7, 0x17d694	fall	r2	other:rlwinm r0, r2, 0x1f, 0x1f, 0x1f	rlwinm	cmpw
+ValueKey__forwardAddendIfMultiplicandZero	179de4	179de0: bge cr7, 0x179e40	fall	0	const:addi r30, r2, 0x178+0x0	lwz	cmpwi
+ValueKey__forwardOperandByCompareToZero	17a064	17a060: bge cr7, 0x17a118	fall	0	other:add r28, r0, r3+0x178	lwz	cmpwi
+ValueKey__forwardOtherSourceIfOne	179f74	179f70: bge cr7, 0x17a000	fall	0	const:addi r30, r2, 0x178+0x0	lwz	cmpwi
+ValueKey__forwardOtherSourceIfZero	179cf8	179cf4: bge cr7, 0x179d7c	fall	0	const:addi r30, r2, 0x178+0x0	lwz	cmpwi
+ValueKey__forwardSelectedSourceByPositive	179a60	179a5c: beq cr7, 0x179b04	fall	0	call-result	bl	cmpwi
+ValueKey__forwardSelectedSourceBySign	179978	179974: beq cr7, 0x179a10	fall	0	call-result	bl	cmpwi
+ValueKey__forwardSource1LaneIfEqual	179ea0	179e9c: beq cr7, 0x179f14	fall	0	call-result	bl	cmpwi
+ValueKey__forwardSource3LaneIfEqual	1797fc	1797f8: beq cr7, 0x179870	fall	0	call-result	bl	cmpwi
+ValueKey__internScopedKey	174984	174980: beq cr7, 0x174aec	fall	0	call-result	bl	cmpwi
+ValueKey__internScopedKey	1749cc	174a08: bne cr7, 0x1749cc	taken	3	const:li r28, 0	li	cmpwi
+ValueKey__laneFlagsAllowDest	173b20	173b1c: beq cr7, 0x173b84	fall	0	arg0+0xb0+0x120	lwz	cmpwi
+ValueKey__laneFlagsAllowDest	173b3c	173b74: bne cr7, 0x173b3c	taken	3	const:li r29, 0	li	cmpwi
+ValueKey__laneRelationHoldsOnWrittenLanes_176f44	176f90	176f8c: beq cr7, 0x176fa8	fall	1	other:add r3, r28, r3+0x10	lbz	cmpwi
+ValueKey__laneRelationHoldsOnWrittenLanes_176fd4	177020	17701c: beq cr7, 0x177038	fall	1	other:add r3, r28, r3+0x10	lbz	cmpwi
+ValueKey__markUnsetLanesUnknown	176680	17667c: bne cr7, 0x176694	fall	0	arg0+0x40	lwz	cmpwi
+ValueKey__markUnsetLanesUnknown	176694	17667c: bne cr7, 0x176694	taken	0	arg0+0x40	lwz	cmpwi
+ValueKey__maybeRefineSources	172a50	172a4c: beq cr7, 0x172a7c	fall	0	call-result	bl	cmpwi
+ValueKey__rangeClassForValueNumber	176f28	176f24: ble cr7, 0x176f34	fall	0	arg1	entry	cmpwi
+ValueKey__replaceWithSource1IfSourcesEqual	17c8dc	17c8d8: bne cr7, 0x17c8f8	fall	r2	other:rlwinm r0, r2, 0x1f, 0x1f, 0x1f	rlwinm	cmpw
+ValueKey__replaceWithSource2IfSourcesEqual23	17c470	17c46c: bne cr7, 0x17c48c	fall	r2	other:rlwinm r0, r2, 0x1f, 0x1f, 0x1f	rlwinm	cmpw
+ValueKey__replaceWithZeroIfSourcesEqual	17d534	17d530: bne cr7, 0x17d564	fall	r2	other:rlwinm r0, r2, 0x1f, 0x1f, 0x1f	rlwinm	cmpw
+ValueKey__rewriteAsSwizzleMov	173d08	173d04: beq cr7, 0x173df8	fall	0	call-result	bl	cmpwi
+ValueKey__rewriteDuplicateLanesAsMov	1730d4	173070: bne cr7, 0x1730d4	taken	r11	arg0+0x20	lwz	cmpw
+ValueKey__rowLanesAllEqual	176428	176424: bne cr7, 0x176444	fall	0	const:li r27, 0	li	cmpwi
+ValueKey__rowLanesAllEqual	17642c	17641c: beq cr7, 0x17642c	taken	0	const:addi r30, r4, 0x224+0x0	lbz	cmpwi
+ValueKey__rowLanesAllEqual	176444	176424: bne cr7, 0x176444	taken	0	const:li r27, 0	li	cmpwi
+ValueKey__setLiteralOperandsForOpcode	17a2d4	17a2d0: bne cr7, 0x17a3c0	fall	0x8c	arg0+0xb0+0x88+0x8	lwz	cmpwi
+ValueKey__setLiteralOperandsForOpcode	17a2d8	17a2c8: beq cr7, 0x17a2d8	taken	0x8b	arg0+0xb0+0x88+0x8	lwz	cmpwi
+ValueKey__setLiteralVec4Operand	17a164	17a160: bne 0x17a16c	fall	r26, r3, r3	other:or.		
+ValueKey__setLiteralVec4Operand	17a16c	17a160: bne 0x17a16c	taken	r26, r3, r3	other:or.		
+ValueKey__setOperandFromValueKey	17ae68	17ae64: bne cr7, 0x17aeb4	fall	0	arg2+0x8c+0x2c+0x4	lwz	cmpwi
+ValueKey__setOperandFromValueKey	17aef4	17aecc: beq cr7, 0x17aef4	taken	0	arg1	entry	cmpwi
+ValueKey__sourceIsSplatOfConstant	17744c	17748c: bne cr7, 0x17744c	taken	3	const:li r30, 0	li	cmpwi
+ValueKey__sourceSignKnown	178aac	178aa8: bne cr7, 0x178ac0	fall	0x32	arg0+0xb0+0x88+0x8	lwz	cmpwi
+ValueKey__sourcesEqualOnWrittenLanes	1773c8	1773c4: beq cr7, 0x1773e0	fall	1	other:add r3, r28, r3+0x10	lbz	cmpwi
+ValueKey__splitDestinationIfEligible	17f7c0	17f7bc: beq cr7, 0x17f7d8	fall	0	call-result	bl	cmpwi
+ValueKey__tryMergeDestWith	173788	173784: beq cr7, 0x173854	fall	0	call-result	bl	cmpwi
+ValueKey__tryMergeDestWith	1737ec	173808: bdnz 0x1737ec	taken		no-compare		

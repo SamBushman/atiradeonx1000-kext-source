@@ -189,6 +189,25 @@ type FM_VKEY 0x240
   pick 0xa0 0 1 4
   pick 0xa4 0 1 4
   set 0x170 0xffffffff
+  pick 0x168 0 1 2 0xffffffff
+  pick 0x16c 0 1 2 0xffffffff
+  pick 0x174 0 1 2 0xffffffff
+  pick 0x178 0 1 2 0xffffffff
+  pick 0x17c 0 1 2 0xffffffff
+  pick 0x180 0 1 2 0xffffffff
+  pick 0x184 0 1 2 0xffffffff
+  pick 0x188 0 1 2 0xffffffff
+  pick 0x18c 0 1 2 0xffffffff
+  pick 0x190 0 1 2 0xffffffff
+  pick 0x194 0 1 2 0xffffffff
+  pick 0x198 0 1 2 0xffffffff
+  pick 0x19c 0 1 2 0xffffffff
+  pick 0x1a0 0 1 2 0xffffffff
+  pick 0x1a4 0 1 2 0xffffffff
+  u32 0x20 0 3
+  u32 0x24 0 3
+  u32 0x28 0 3
+  u32 0x2c 0 3
 type FM_BLOCK 0x400 share
   ptr 0x0 FM_VT
 type FM_IRI 0x1c0
@@ -279,7 +298,7 @@ func Scheduler__addDataDependencyEdge
   arg 0 ptr FM_COMP
   arg 1 ptr FM_IRI
   arg 2 ptr FM_IRI
-  arg 3 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 3 pick 0 1 2 3
   arg 4 pick 0 1 2 3 4 0x31 0xffffffff
   arg 5 pick 0 1 2 3 4 0x31 0xffffffff
   arg 6 pick 0 1 2 3 4 0x31 0xffffffff
@@ -336,7 +355,7 @@ func Scheduler__addOperandDependencyEdges
   arg 0 ptr FM_COMP
   arg 1 ptr FM_IRI
   arg 2 ptr FM_IRI
-  arg 3 pick 0 1 2 3 4 0x31 0xffffffff
+  arg 3 pick 0 1 2 3
   arg 4 pick 0 1 2 3 4 0x31 0xffffffff
 func Scheduler__transformDotProduct
   gcall @IS Compiler__initStaticLocals 0

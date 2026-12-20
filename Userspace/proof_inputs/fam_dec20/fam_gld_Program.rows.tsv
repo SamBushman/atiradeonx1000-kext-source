@@ -3,9 +3,6 @@ Program__forwardMulOperandToUsers	0xe1c50	916	1	program	NO-EVIDENCE
 Program__allocateBitSetIndex	0xe8124	664	1	program	NO-EVIDENCE
 Program__ensureVRegType13	0xec1d0	20	1	program	NOT-ESTABLISHED
 Program__registerFileOfIlType	0xec208	80	2	program,ilRegisterType	NOT-ESTABLISHED
-Program__interpSlotOfIlType	0xec258	36	2	program,ilType	NO-EVIDENCE
-Program__laneKindOfIlType	0xec27c	36	2	program,ilType	NO-EVIDENCE
-Program__laneKindOfInterpSlot	0xec2a0	36	2	program,interpSlot	NO-EVIDENCE
 Program__freeWorkArrays	0xec2e8	136	1	program	NOT-ESTABLISHED
 Program__storeDominatorOrder	0xec468	136	3	program,sourceArray,elementCount	NOT-ESTABLISHED
 Program__getDominatorInfo	0xec4f0	124	1	program	NOT-ESTABLISHED

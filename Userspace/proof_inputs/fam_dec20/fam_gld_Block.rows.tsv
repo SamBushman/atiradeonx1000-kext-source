@@ -64,4 +64,3 @@ Block__scanBranchConeForFetchAndInterp	0x139f84	700	3	block,vector,coneStamp	NO-
 Block__flattenAndRebuildAddMulTree	0x181f00	220	3	compiler,block,inst	NOT-ESTABLISHED
 Block__rebuildAddMulTreesWhereProfitable	0x183b9c	1152	7	rebuildState,block,staleArg3,staleArg4,staleArg5,staleArg6,opcodeInfo	NOT-ESTABLISHED
 Block__moveProducersBefore	0x18413c	224	4	compilerRef,passArg,block,beforeInst	NO-EVIDENCE
-Block__getKindName	0x1cdc64	28	1	inst	NO-EVIDENCE
