@@ -1180,3 +1180,6 @@ VA	pic_jump_atexit_common_20d4	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator co
 libGLProgrammability	_dyld_func_lookup_call_97b85470	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator condition met: G ran the remaining 31 D40 rows in isolation
 libGLProgrammability	save_world	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator condition met: G ran the remaining 31 D40 rows in isolation
 libGLProgrammability	eh_rest_world_r10	DEVIATION-PARTIAL	DEVIATION-TESTED	coordinator condition met: G ran the remaining 31 D40 rows in isolation
+libGLProgrammability	_dyld_func_lookup_call_97b85470	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: glprog baseline not shown to be what the rebuilt callers bind
+libGLProgrammability	save_world	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: glprog baseline not shown to be what the rebuilt callers bind
+libGLProgrammability	eh_rest_world_r10	DEVIATION-TESTED	DEVIATION-PARTIAL	coordinator Dec 20: glprog baseline not shown to be what the rebuilt callers bind
