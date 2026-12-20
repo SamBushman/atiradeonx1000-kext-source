@@ -108,7 +108,8 @@ def _legs_gate(d):
     pf = os.path.join(CURPI[0], 'legs_proven.tsv')
     if not os.path.exists(pf): return None
     if _LEGS_PROVEN[0] is None: _LEGS_PROVEN[0] = legenv.load_proven(pf)
-    return legenv.legs_status(d, _LEGS_PROVEN[0])
+    sr = os.path.join(CURPI[0], 'fam_dec20')   # repo-pinned graph specs (spec md5 gate, Dec 20)
+    return legenv.legs_status(d, _LEGS_PROVEN[0], sr if os.path.isdir(sr) else None)
 def run_cur_ok(corpus, ledger, nm=None):
     """True when the run's evidence dir records an image_md5 equal to the CURRENT head md5 of the corpus (current_heads.tsv), a stock md5, head.rc 0 and an addrchk with 0 mismatches.
     The md5 is the run's own recorded gate file (written by gleng_pt*.sh), never hand-entered. PROOF_CHG_EXEMPT=0 disables."""
