@@ -44,7 +44,7 @@ out=['# FAMILY spec: GLEngine *_Exec / *_ListExec (%d open rows), fork F Dec 20 
 shared,_,rest=base.partition('type EX_CTXA ')
 rest='type EX_CTXA '+rest
 out.append(shared)
-for a,tag in (('0x8000 0xffff','A'),('0 0x7fff','B')): out.append(rest.replace('EX_CTXA','EX_CTX%sa'%tag).replace('EX_CTXB','EX_CTX%sb'%tag).replace('{A410}',a))
+for a,tag in (('0x8000 0xffff','A'),('0 0x7fff','B')): out.append(rest.replace('EX_CTXA','@@A@@').replace('EX_CTXB','@@B@@').replace('@@A@@','EX_CTX%sa'%tag).replace('@@B@@','EX_CTX%sb'%tag).replace('{A410}',a))
 tsv=[]; nfound=0
 for n,c in sorted(rows.items()):
     ps,ty=decl.get(n,([],{})); nfound+=bool(ps)
