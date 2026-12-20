@@ -16,3 +16,5 @@ draw2	IRInst__destMaskHasGap
 draw2	IRInst__destSelectLane3IsX
 draw2	IRInst__getCompareCondition
 draw2	IRInst__isOpcodeInSet147398
+#draw2 AMENDED (coordinator Dec 20): all 7 non-dtor EMU-CREDITABLE rows are run, adding IRInst__operandKindClass to the 6 drawn; no randomness remains for stratum 2. Pinned before the run.
+draw2	IRInst__operandKindClass
