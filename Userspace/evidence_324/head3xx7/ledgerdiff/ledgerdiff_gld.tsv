@@ -1,44 +1,44 @@
 row	class	h6_addr	h7_addr	extent_bytes	note
 dyld_stub_binding_helper	displacement-normalised-identical	0xd00	0xc80	48	2 words, EA-resolved [located by stock-signature match, unique in h6 and h7]
 dyld_func_lookup_stub	displacement-normalised-identical	0xd30	0xcb0	32	1 words, EA-resolved [located by stock-signature match, unique in h6 and h7]
-cxa_atexit_check_2	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (10 instr) not found in h6 (h7 matches 0)
-cxa_atexit_check_1	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (30 instr) not found in h6 (h7 matches 0)
-check_cxa_atexit	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (51 instr) not found in h6 (h7 matches 0)
-find_atexit_10_3	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (126 instr) not found in h6 (h7 matches 0)
-_strcmp_stub_00001af4	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
-dyld_func_lookup_stub_00001b14	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
-get_globals	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (132 instr) not found in h6 (h7 matches 0)
-__keymgr_set_and_unlock_processwide_ptr_stub_00001d44	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
-check_cxa_atexit_stub_00001d64	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
-dlsym_stub_00001d84	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
-find_atexit_10_3_stub_00001da4	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
-dlopen_stub_00001dc4	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
-calloc_stub_00001de4	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
-__keymgr_get_and_lock_processwide_ptr_stub_00001e04	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
-add_routine	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (67 instr) not found in h6 (h7 matches 0)
-__keymgr_set_and_unlock_processwide_ptr_stub_00001f30	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
-malloc_stub_00001f50	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
-run_routines	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (73 instr) not found in h6 (h7 matches 0)
-__keymgr_get_and_lock_processwide_ptr_stub_00002094	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
-free_stub_000020b4	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
-__keymgr_set_and_unlock_processwide_ptr_stub_000020d4	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
-cxa_atexit_wrapper	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (78 instr) not found in h6 (h7 matches 0)
-run_routines_stub_0000222c	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
-__keymgr_set_and_unlock_processwide_ptr_stub_0000224c	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
-__keymgr_get_and_lock_processwide_ptr_stub_0000226c	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
-our_atexit	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (47 instr) not found in h6 (h7 matches 0)
-__keymgr_set_and_unlock_processwide_ptr_stub_00002348	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
-run_routines_stub_00002368	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
-__keymgr_get_and_lock_processwide_ptr_stub_00002388	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
-atexit_common	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (168 instr) not found in h6 (h7 matches 0)
-malloc_stub_00002648	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
-__keymgr_set_and_unlock_processwide_ptr_stub_00002668	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
-add_routine_stub_00002688	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
-get_globals_stub_000026a8	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
-cxa_atexit	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (24 instr) not found in h6 (h7 matches 0)
-atexit_common_stub_00002728	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
-atexit	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (23 instr) not found in h6 (h7 matches 0)
-atexit_common_stub_000027a4	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+cxa_atexit_check_2	displacement-normalised-identical-by-extent	0xd00	0xc80	48	whole-extent argument (corpus-order member of extent at h6 0xd00; row not individually placed): stock signature (10 instr) not found in h6 (h7 matches 0)
+cxa_atexit_check_1	displacement-normalised-identical-by-extent	0xd00	0xc80	48	whole-extent argument (corpus-order member of extent at h6 0xd00; row not individually placed): stock signature (30 instr) not found in h6 (h7 matches 0)
+check_cxa_atexit	displacement-normalised-identical-by-extent	0xd00	0xc80	48	whole-extent argument (corpus-order member of extent at h6 0xd00; row not individually placed): stock signature (51 instr) not found in h6 (h7 matches 0)
+find_atexit_10_3	displacement-normalised-identical-by-extent	0xd00	0xc80	48	whole-extent argument (corpus-order member of extent at h6 0xd00; row not individually placed): stock signature (126 instr) not found in h6 (h7 matches 0)
+_strcmp_stub_00001af4	displacement-normalised-identical-by-extent	0xd00	0xc80	48	whole-extent argument (corpus-order member of extent at h6 0xd00; row not individually placed): stock signature (8 instr) not found in h6 (h7 matches 0)
+dyld_func_lookup_stub_00001b14	displacement-normalised-identical-by-extent	0xd00	0xc80	48	whole-extent argument (corpus-order member of extent at h6 0xd00; row not individually placed): stock signature (8 instr) not found in h6 (h7 matches 0)
+get_globals	displacement-normalised-identical-by-extent	0xd00	0xc80	48	whole-extent argument (corpus-order member of extent at h6 0xd00; row not individually placed): stock signature (132 instr) not found in h6 (h7 matches 0)
+__keymgr_set_and_unlock_processwide_ptr_stub_00001d44	displacement-normalised-identical-by-extent	0xd00	0xc80	48	whole-extent argument (corpus-order member of extent at h6 0xd00; row not individually placed): stock signature (8 instr) not found in h6 (h7 matches 0)
+check_cxa_atexit_stub_00001d64	displacement-normalised-identical-by-extent	0xd00	0xc80	48	whole-extent argument (corpus-order member of extent at h6 0xd00; row not individually placed): stock signature (8 instr) not found in h6 (h7 matches 0)
+dlsym_stub_00001d84	displacement-normalised-identical-by-extent	0xd00	0xc80	48	whole-extent argument (corpus-order member of extent at h6 0xd00; row not individually placed): stock signature (8 instr) not found in h6 (h7 matches 0)
+find_atexit_10_3_stub_00001da4	displacement-normalised-identical-by-extent	0xd00	0xc80	48	whole-extent argument (corpus-order member of extent at h6 0xd00; row not individually placed): stock signature (8 instr) not found in h6 (h7 matches 0)
+dlopen_stub_00001dc4	displacement-normalised-identical-by-extent	0xd00	0xc80	48	whole-extent argument (corpus-order member of extent at h6 0xd00; row not individually placed): stock signature (8 instr) not found in h6 (h7 matches 0)
+calloc_stub_00001de4	displacement-normalised-identical-by-extent	0xd00	0xc80	48	whole-extent argument (corpus-order member of extent at h6 0xd00; row not individually placed): stock signature (8 instr) not found in h6 (h7 matches 0)
+__keymgr_get_and_lock_processwide_ptr_stub_00001e04	displacement-normalised-identical-by-extent	0xd00	0xc80	48	whole-extent argument (corpus-order member of extent at h6 0xd00; row not individually placed): stock signature (8 instr) not found in h6 (h7 matches 0)
+add_routine	displacement-normalised-identical-by-extent	0xd00	0xc80	48	whole-extent argument (corpus-order member of extent at h6 0xd00; row not individually placed): stock signature (67 instr) not found in h6 (h7 matches 0)
+__keymgr_set_and_unlock_processwide_ptr_stub_00001f30	displacement-normalised-identical-by-extent	0xd00	0xc80	48	whole-extent argument (corpus-order member of extent at h6 0xd00; row not individually placed): stock signature (8 instr) not found in h6 (h7 matches 0)
+malloc_stub_00001f50	displacement-normalised-identical-by-extent	0xd00	0xc80	48	whole-extent argument (corpus-order member of extent at h6 0xd00; row not individually placed): stock signature (8 instr) not found in h6 (h7 matches 0)
+run_routines	displacement-normalised-identical-by-extent	0xd00	0xc80	48	whole-extent argument (corpus-order member of extent at h6 0xd00; row not individually placed): stock signature (73 instr) not found in h6 (h7 matches 0)
+__keymgr_get_and_lock_processwide_ptr_stub_00002094	displacement-normalised-identical-by-extent	0xd00	0xc80	48	whole-extent argument (corpus-order member of extent at h6 0xd00; row not individually placed): stock signature (8 instr) not found in h6 (h7 matches 0)
+free_stub_000020b4	displacement-normalised-identical-by-extent	0xd00	0xc80	48	whole-extent argument (corpus-order member of extent at h6 0xd00; row not individually placed): stock signature (8 instr) not found in h6 (h7 matches 0)
+__keymgr_set_and_unlock_processwide_ptr_stub_000020d4	displacement-normalised-identical-by-extent	0xd00	0xc80	48	whole-extent argument (corpus-order member of extent at h6 0xd00; row not individually placed): stock signature (8 instr) not found in h6 (h7 matches 0)
+cxa_atexit_wrapper	displacement-normalised-identical-by-extent	0xd00	0xc80	48	whole-extent argument (corpus-order member of extent at h6 0xd00; row not individually placed): stock signature (78 instr) not found in h6 (h7 matches 0)
+run_routines_stub_0000222c	displacement-normalised-identical-by-extent	0xd00	0xc80	48	whole-extent argument (corpus-order member of extent at h6 0xd00; row not individually placed): stock signature (8 instr) not found in h6 (h7 matches 0)
+__keymgr_set_and_unlock_processwide_ptr_stub_0000224c	displacement-normalised-identical-by-extent	0xd00	0xc80	48	whole-extent argument (corpus-order member of extent at h6 0xd00; row not individually placed): stock signature (8 instr) not found in h6 (h7 matches 0)
+__keymgr_get_and_lock_processwide_ptr_stub_0000226c	displacement-normalised-identical-by-extent	0xd00	0xc80	48	whole-extent argument (corpus-order member of extent at h6 0xd00; row not individually placed): stock signature (8 instr) not found in h6 (h7 matches 0)
+our_atexit	displacement-normalised-identical-by-extent	0xd00	0xc80	48	whole-extent argument (corpus-order member of extent at h6 0xd00; row not individually placed): stock signature (47 instr) not found in h6 (h7 matches 0)
+__keymgr_set_and_unlock_processwide_ptr_stub_00002348	displacement-normalised-identical-by-extent	0xd00	0xc80	48	whole-extent argument (corpus-order member of extent at h6 0xd00; row not individually placed): stock signature (8 instr) not found in h6 (h7 matches 0)
+run_routines_stub_00002368	displacement-normalised-identical-by-extent	0xd00	0xc80	48	whole-extent argument (corpus-order member of extent at h6 0xd00; row not individually placed): stock signature (8 instr) not found in h6 (h7 matches 0)
+__keymgr_get_and_lock_processwide_ptr_stub_00002388	displacement-normalised-identical-by-extent	0xd00	0xc80	48	whole-extent argument (corpus-order member of extent at h6 0xd00; row not individually placed): stock signature (8 instr) not found in h6 (h7 matches 0)
+atexit_common	displacement-normalised-identical-by-extent	0xd00	0xc80	48	whole-extent argument (corpus-order member of extent at h6 0xd00; row not individually placed): stock signature (168 instr) not found in h6 (h7 matches 0)
+malloc_stub_00002648	displacement-normalised-identical-by-extent	0xd00	0xc80	48	whole-extent argument (corpus-order member of extent at h6 0xd00; row not individually placed): stock signature (8 instr) not found in h6 (h7 matches 0)
+__keymgr_set_and_unlock_processwide_ptr_stub_00002668	displacement-normalised-identical-by-extent	0xd00	0xc80	48	whole-extent argument (corpus-order member of extent at h6 0xd00; row not individually placed): stock signature (8 instr) not found in h6 (h7 matches 0)
+add_routine_stub_00002688	displacement-normalised-identical-by-extent	0xd00	0xc80	48	whole-extent argument (corpus-order member of extent at h6 0xd00; row not individually placed): stock signature (8 instr) not found in h6 (h7 matches 0)
+get_globals_stub_000026a8	displacement-normalised-identical-by-extent	0xd00	0xc80	48	whole-extent argument (corpus-order member of extent at h6 0xd00; row not individually placed): stock signature (8 instr) not found in h6 (h7 matches 0)
+cxa_atexit	displacement-normalised-identical-by-extent	0xd00	0xc80	48	whole-extent argument (corpus-order member of extent at h6 0xd00; row not individually placed): stock signature (24 instr) not found in h6 (h7 matches 0)
+atexit_common_stub_00002728	displacement-normalised-identical-by-extent	0xd00	0xc80	48	whole-extent argument (corpus-order member of extent at h6 0xd00; row not individually placed): stock signature (8 instr) not found in h6 (h7 matches 0)
+atexit	displacement-normalised-identical-by-extent	0xd00	0xc80	48	whole-extent argument (corpus-order member of extent at h6 0xd00; row not individually placed): stock signature (23 instr) not found in h6 (h7 matches 0)
+atexit_common_stub_000027a4	displacement-normalised-identical-by-extent	0xd00	0xc80	48	whole-extent argument (corpus-order member of extent at h6 0xd00; row not individually placed): stock signature (8 instr) not found in h6 (h7 matches 0)
 gld_clearSoftwareColorBuffer	identical	0xe10	0xd90	960	
 glAccum_impl	displacement-normalised-identical	0x2af0	0x2a70	12816	13 words, EA-resolved
 _gldSetInteger	displacement-normalised-identical	0x11d0	0x1150	1088	6 branch words
@@ -1498,8 +1498,8 @@ Program__propagateMovThroughUses	displacement-normalised-identical	0x104c98	0x10
 pass_assign_slots	displacement-normalised-identical	0x105a54	0x105a04	524	1 branch words
 SelectWord__compose	identical	0x1032ac	0x10325c	188	
 SelectWord__isSplat	identical	0x103ba8	0x103b58	140	
-SelectWord__firstUsedComponent	ambiguous	0x10599c	0x10594c	184	extent class would be identical; stock signature (23 instr) not found in h6 (h7 matches 0)
-Lane__isValid	ambiguous	0x10599c	0x10594c	184	extent class would be identical; stock signature occurs 10 times in both images (identical copies: 0x103c24,0x107dc4,0x117610,0x127500); pairing by order not decidable per row
+SelectWord__firstUsedComponent	identical-by-extent	0x10599c	0x10594c	184	whole-extent argument (corpus-order member of extent at h6 0x10599c; row not individually placed): stock signature (23 instr) not found in h6 (h7 matches 0)
+Lane__isValid	identical-by-extent	0x10599c	0x10594c	184	whole-extent argument (corpus-order member of extent at h6 0x10599c; row not individually placed): stock signature occurs 10 times in both images (identical copies: 0x103c24,0x107dc4,0x117610,0x127500); pairing by order not decidable per row
 SelectWord__areCompatible	identical	0x105c60	0x105c10	192	
 SelectWord__matches	identical	0x105d20	0x105cd0	128	
 SelectWord__hasNonzeroLaneBytes	identical	0x105da0	0x105d50	64	 [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
@@ -2341,8 +2341,8 @@ VRegInfo__new_127994	displacement-normalised-identical	0x13c960	0x13c950	1120	31
 KhanPs__vslot21_appendRegisterBinding	identical	0x13cdc0	0x13cdb0	128	
 KhanPs__vslot78_getLimit_0x20Or0x40	identical	0x13ce40	0x13ce30	24	
 KhanPs__vslot76_getBindingLimit	identical	0x13ce58	0x13ce48	72	
-KhanPs__createSchedModels	ambiguous	0x13cea0	0x13ce90	184	extent class would be displacement-normalised-identical; stock signature (45 instr) not found in h6 (h7 matches 0)
-LandingPad__resume_127fd8	ambiguous	0x13cea0	0x13ce90	184	extent class would be displacement-normalised-identical; stock signature (4 instr) not found in h6 (h7 matches 0)
+KhanPs__createSchedModels	displacement-normalised-identical-by-extent	0x13cea0	0x13ce90	184	whole-extent argument (corpus-order member of extent at h6 0x13cea0; row not individually placed): stock signature (45 instr) not found in h6 (h7 matches 0)
+LandingPad__resume_127fd8	displacement-normalised-identical-by-extent	0x13cea0	0x13ce90	184	whole-extent argument (corpus-order member of extent at h6 0x13cea0; row not individually placed): stock signature (4 instr) not found in h6 (h7 matches 0)
 KhanChip__vslot2_setField2cTo0x100	identical	0x13cf58	0x13cf48	16	
 KhanPs__vslot62_lookupTableEntry	identical	0x13cf68	0x13cf58	20	
 KhanPs__vslot90_isProgramKind1	identical	0x13cf7c	0x13cf6c	20	
@@ -2387,8 +2387,8 @@ FudoVs__ctor_12a808	displacement-normalised-identical	0x140190	0x140184	276	1 br
 FudoVs__ctor_12a8bc	displacement-normalised-identical	0x1402a4	0x140298	440	4 branch words
 KhanVs__vslot96_installHardwareTables	identical	0x13e800	0x13e7f4	136	
 FudoVs__vslot96_installHardwareTables	identical	0x13e888	0x13e87c	248	
-KhanPs__vslot96_installHardwareTables	ambiguous	0x13d680	0x13d670	16	extent class would be identical; stock signature (8 instr) not found in h6 (h7 matches 0)
-Loop__unrollExceedsLimits	ambiguous	0x13d680	0x13d670	16	extent class would be identical; stock signature (26 instr) not found in h6 (h7 matches 0)
+KhanPs__vslot96_installHardwareTables	identical-by-extent	0x13d680	0x13d670	16	whole-extent argument (corpus-order member of extent at h6 0x13d680; row not individually placed): stock signature (8 instr) not found in h6 (h7 matches 0)
+Loop__unrollExceedsLimits	identical-by-extent	0x13d680	0x13d670	16	whole-extent argument (corpus-order member of extent at h6 0x13d680; row not individually placed): stock signature (26 instr) not found in h6 (h7 matches 0)
 Compiler__noteUnrollCount	identical	0x13e980	0x13e974	36	
 IRInst__hasOperandKindClass1	displacement-normalised-identical	0x13e9a4	0x13e998	108	1 branch words
 pass_optimize_control_flow	displacement-normalised-identical	0x13ea10	0x13ea04	84	1 branch words
@@ -2400,21 +2400,21 @@ Program__mergeBlockWithSuccessor	displacement-normalised-identical	0x13ed78	0x13
 Block__walkToLoopFooter	displacement-normalised-identical	0x13ee70	0x13ee64	316	1 branch words
 Block__findRegionHeader	displacement-normalised-identical	0x13efac	0x13efa0	228	2 branch words
 Program__emitMovFromField8c	displacement-normalised-identical	0x13f090	0x13f084	152	5 branch words
-Program__emitMovFromFieldA4	ambiguous	0x13f128	0x13f11c	140	extent class would be displacement-normalised-identical; stock signature (33 instr) not found in h6 (h7 matches 0)
-LoopInfo__setCounterPhi	ambiguous	0x13f128	0x13f11c	140	extent class would be displacement-normalised-identical; stock signature (39 instr) not found in h6 (h7 matches 0)
+Program__emitMovFromFieldA4	displacement-normalised-identical-by-extent	0x13f128	0x13f11c	140	whole-extent argument (corpus-order member of extent at h6 0x13f128; row not individually placed): stock signature (33 instr) not found in h6 (h7 matches 0)
+LoopInfo__setCounterPhi	displacement-normalised-identical-by-extent	0x13f128	0x13f11c	140	whole-extent argument (corpus-order member of extent at h6 0x13f128; row not individually placed): stock signature (39 instr) not found in h6 (h7 matches 0)
 IRInst__swapCompareOperands	displacement-normalised-identical	0x14045c	0x140450	276	6 words, EA-resolved
 Program__removeUnreachableBlocks	displacement-normalised-identical	0x140570	0x140564	276	3 branch words
-Block__bridgePredecessorToSuccessor	ambiguous	0x140684	0x140678	1244	extent class would be displacement-normalised-identical; stock signature (23 instr) not found in h6 (h7 matches 0)
-LoopInfo__convertToHardwareLoop	ambiguous	0x140684	0x140678	1244	extent class would be displacement-normalised-identical; stock signature (56 instr) not found in h6 (h7 matches 0)
-LoopInfo__init	ambiguous	0x140684	0x140678	1244	extent class would be displacement-normalised-identical; stock signature (60 instr) not found in h6 (h7 matches 0)
+Block__bridgePredecessorToSuccessor	displacement-normalised-identical-by-extent	0x140684	0x140678	1244	whole-extent argument (corpus-order member of extent at h6 0x140684; row not individually placed): stock signature (23 instr) not found in h6 (h7 matches 0)
+LoopInfo__convertToHardwareLoop	displacement-normalised-identical-by-extent	0x140684	0x140678	1244	whole-extent argument (corpus-order member of extent at h6 0x140684; row not individually placed): stock signature (56 instr) not found in h6 (h7 matches 0)
+LoopInfo__init	displacement-normalised-identical-by-extent	0x140684	0x140678	1244	whole-extent argument (corpus-order member of extent at h6 0x140684; row not individually placed): stock signature (60 instr) not found in h6 (h7 matches 0)
 Program__collapseIfRegion	displacement-normalised-identical	0x140b60	0x140b54	1328	16 branch words
 Program__hasKillTexture	identical	0x141090	0x141084	72	
 FudoPs__vslot69_shouldFlattenIf	changed	0x146674	0x146668	524	different size 524 vs 520: PADDING-ONLY (common 520-byte prefix displacement-normalised-identical, tail is nops)
 Program__isTrivialBranchRegion	displacement-normalised-identical	0x1410d8	0x1410cc	260	5 branch words
-Program__rebaseInstRegisters	ambiguous	0x1411dc	0x1411d0	1428	extent class would be displacement-normalised-identical; stock signature (115 instr) not found in h6 (h7 matches 0)
-LoopInfo__matchCounterInit	ambiguous	0x1411dc	0x1411d0	1428	extent class would be displacement-normalised-identical; stock signature (137 instr) not found in h6 (h7 matches 0)
-LoopInfo__matchCounterStep	ambiguous	0x1411dc	0x1411d0	1428	extent class would be displacement-normalised-identical; stock signature (82 instr) not found in h6 (h7 matches 0)
-LoopInfo__matchExit	ambiguous	0x1411dc	0x1411d0	1428	extent class would be displacement-normalised-identical; stock signature (238 instr) not found in h6 (h7 matches 0)
+Program__rebaseInstRegisters	displacement-normalised-identical-by-extent	0x1411dc	0x1411d0	1428	whole-extent argument (corpus-order member of extent at h6 0x1411dc; row not individually placed): stock signature (115 instr) not found in h6 (h7 matches 0)
+LoopInfo__matchCounterInit	displacement-normalised-identical-by-extent	0x1411dc	0x1411d0	1428	whole-extent argument (corpus-order member of extent at h6 0x1411dc; row not individually placed): stock signature (137 instr) not found in h6 (h7 matches 0)
+LoopInfo__matchCounterStep	displacement-normalised-identical-by-extent	0x1411dc	0x1411d0	1428	whole-extent argument (corpus-order member of extent at h6 0x1411dc; row not individually placed): stock signature (82 instr) not found in h6 (h7 matches 0)
+LoopInfo__matchExit	displacement-normalised-identical-by-extent	0x1411dc	0x1411d0	1428	whole-extent argument (corpus-order member of extent at h6 0x1411dc; row not individually placed): stock signature (238 instr) not found in h6 (h7 matches 0)
 pass_loop_trans	displacement-normalised-identical	0x145b44	0x145b38	748	9 branch words
 Program__removeDeadRegion	displacement-normalised-identical	0x141770	0x141764	824	3 branch words
 pass_flatten_ifs	displacement-normalised-identical	0x141aa8	0x141a9c	2820	48 branch words
@@ -2508,13 +2508,13 @@ InterferenceGraph__growNodeArray	displacement-normalised-identical	0x149f70	0x14
 InterferenceGraph__addNodes	displacement-normalised-identical	0x149d20	0x149d10	592	6 branch words
 RegAlloc__accumulateUseWeights	displacement-normalised-identical	0x14d0a0	0x14d090	1568	12 branch words
 BitSet__testRegisterLane	identical	0x14d6c0	0x14d6b0	432	
-IRInst__chainContainsOperandSource	ambiguous	0x147420	0x147410	144	extent class would be identical; stock signature (31 instr) not found in h6 (h7 matches 0)
-Liveness__applyInstEffect	ambiguous	0x147420	0x147410	144	extent class would be identical; stock signature (91 instr) not found in h6 (h7 matches 0)
-Program__freeBlockBitsets	ambiguous	0x14d870	0x14d860	192	extent class would be displacement-normalised-identical; stock signature (44 instr) not found in h6 (h7 matches 0)
-Liveness__allocLiveTable	ambiguous	0x14d870	0x14d860	192	extent class would be displacement-normalised-identical; stock signature (68 instr) not found in h6 (h7 matches 0)
+IRInst__chainContainsOperandSource	identical-by-extent	0x147420	0x147410	144	whole-extent argument (corpus-order member of extent at h6 0x147420; row not individually placed): stock signature (31 instr) not found in h6 (h7 matches 0)
+Liveness__applyInstEffect	identical-by-extent	0x147420	0x147410	144	whole-extent argument (corpus-order member of extent at h6 0x147420; row not individually placed): stock signature (91 instr) not found in h6 (h7 matches 0)
+Program__freeBlockBitsets	displacement-normalised-identical-by-extent	0x14d870	0x14d860	192	whole-extent argument (corpus-order member of extent at h6 0x14d870; row not individually placed): stock signature (44 instr) not found in h6 (h7 matches 0)
+Liveness__allocLiveTable	displacement-normalised-identical-by-extent	0x14d870	0x14d860	192	whole-extent argument (corpus-order member of extent at h6 0x14d870; row not individually placed): stock signature (68 instr) not found in h6 (h7 matches 0)
 IRInst__laneWrittenInChain	identical	0x147390	0x147380	144	
-IRInst__findLaneDefinition	ambiguous	0x1475e0	0x1475d0	240	extent class would be identical; stock signature (54 instr) not found in h6 (h7 matches 0)
-Liveness__markUsedBits	ambiguous	0x1475e0	0x1475d0	240	extent class would be identical; stock signature (193 instr) not found in h6 (h7 matches 0)
+IRInst__findLaneDefinition	identical-by-extent	0x1475e0	0x1475d0	240	whole-extent argument (corpus-order member of extent at h6 0x1475e0; row not individually placed): stock signature (54 instr) not found in h6 (h7 matches 0)
+Liveness__markUsedBits	identical-by-extent	0x1475e0	0x1475d0	240	whole-extent argument (corpus-order member of extent at h6 0x1475e0; row not individually placed): stock signature (193 instr) not found in h6 (h7 matches 0)
 HwLimits__computeBlockLiveness	displacement-normalised-identical	0x14e1f0	0x14e1e0	2480	8 branch words
 Program__finishUsevectorChain	identical	0x14eba0	0x14eb90	96	
 Mask__countSetBits4	identical	0x14ec00	0x14ebf0	64	
@@ -3022,8 +3022,8 @@ TypedValueArray__init	identical	0x1aaf60	0x1aaf54	88
 TypedValueArray__createWrapping	identical	0x1ab058	0x1ab04c	124	
 ArenaObject__freeBuffer	identical	0x1aadd4	0x1aadc8	144	
 TypedValueArray__createForType	identical	0x1aafb8	0x1aafac	160	
-Arena__free	ambiguous	0x1aad6c	0x1aad60	104	extent class would be displacement-normalised-identical; stock signature (22 instr) not found in h6 (h7 matches 0)
-List__freeAllNodes	ambiguous	0x1aad6c	0x1aad60	104	extent class would be displacement-normalised-identical; stock signature (31 instr) not found in h6 (h7 matches 0)
+Arena__free	displacement-normalised-identical-by-extent	0x1aad6c	0x1aad60	104	whole-extent argument (corpus-order member of extent at h6 0x1aad6c; row not individually placed): stock signature (22 instr) not found in h6 (h7 matches 0)
+List__freeAllNodes	displacement-normalised-identical-by-extent	0x1aad6c	0x1aad60	104	whole-extent argument (corpus-order member of extent at h6 0x1aad6c; row not individually placed): stock signature (31 instr) not found in h6 (h7 matches 0)
 Arena__grow	displacement-normalised-identical	0x1aae64	0x1aae58	148	1 branch words
 Arena__alloc	identical	0x1aaef8	0x1aaeec	104	
 Arena__allocZeroed	displacement-normalised-identical	0x1ab12c	0x1ab120	68	1 branch words
@@ -3060,8 +3060,8 @@ disjointSetFindRoot	identical	0x1ac4b4	0x1ac4a8	88
 storeIndexedWord	identical	0x1ac50c	0x1ac500	12	
 psnOutputScaleCode	identical	0x1ac518	0x1ac50c	16	
 anyEnabledLaneSelectsW	identical	0x1ac528	0x1ac51c	108	
-anyEnabledLaneSelectsXyz	ambiguous	0x1ac594	0x1ac588	108	extent class would be identical; stock signature (27 instr) not found in h6 (h7 matches 0)
-lanesToRgbMask	ambiguous	0x1ac594	0x1ac588	108	extent class would be identical; stock signature (14 instr) not found in h6 (h7 matches 0)
+anyEnabledLaneSelectsXyz	identical-by-extent	0x1ac594	0x1ac588	108	whole-extent argument (corpus-order member of extent at h6 0x1ac594; row not individually placed): stock signature (27 instr) not found in h6 (h7 matches 0)
+lanesToRgbMask	identical-by-extent	0x1ac594	0x1ac588	108	whole-extent argument (corpus-order member of extent at h6 0x1ac594; row not individually placed): stock signature (14 instr) not found in h6 (h7 matches 0)
 packSourceModifier	identical	0x1ae670	0x1ae674	20	
 R300MachineAssembler__vslot12_assembleNodeAndMarkChildren	identical	0x1ae684	0x1ae688	280	
 R300MachineAssembler__vslot6_noOp	identical	0x1ae79c	0x1ae7a0	4	

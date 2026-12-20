@@ -1,0 +1,13 @@
+--- room check: function-start candidates in changed extents vs located rows
+RegAlloc__emitSpillStore 0x145614 1328   <-- room for unlocated function(s): cand h6 1 h7 1 vs rows 1
+ROOMCHECK DONE
+--- room check: function-start candidates in changed extents vs located rows
+_byte_scan 0x11b70 4208   <-- room for unlocated function(s): cand h6 4 h7 4 vs rows 1
+__ZN13TParseContext21constructorErrorCheckEiP11TIntermNodeR9TFunction9TOperatorP5TType 0x20b10 2592   <-- room for unlocated function(s): cand h6 5 h7 5 vs rows 1
+__ZN20TIntermConstantUnion4foldE9TOperatorP12TIntermTypedR9TInfoSinkb 0x215c0 16208   <-- room for unlocated function(s): cand h6 14 h7 14 vs rows 1
+__Z5yylexP7YYSTYPEPv 0x30570 4464   <-- room for unlocated function(s): cand h6 34 h7 34 vs rows 1
+__Z7yyparsePv 0x316e0 49344   <-- room for unlocated function(s): cand h6 66 h7 66 vs rows 1
+__ZN16TIntermAggregate11compileNodeEP17TPPStreamCompiler 0x528b0 7328   <-- room for unlocated function(s): cand h6 11 h7 11 vs rows 1
+_InterpreterEmulateOp 0x63e00 26032   <-- room for unlocated function(s): cand h6 16 h7 16 vs rows 1
+ROOMCHECK DONE
+FIN

@@ -98,8 +98,8 @@ _PPParserMacroSetReplaceString	displacement-normalised-identical	0xca60	0xca50	8
 _PPParserMacroGetReplaceString	displacement-normalised-identical	0xcc40	0xcc30	416	4 branch words
 _PPParserParseSwizzleCode	identical	0xcde0	0xcdd0	992	
 __dyld_func_lookup	displacement-normalised-identical	0x1198	0x1188	32	1 words, EA-resolved
-___initialize_Cplusplus	ambiguous	0x11b8	0x11a8	92	extent class would be displacement-normalised-identical; stock signature (22 instr) not found in h6 (h7 matches 0)
-_dyld_func_lookup_call_97b85470	ambiguous	0x11b8	0x11a8	92	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+___initialize_Cplusplus	displacement-normalised-identical-by-extent	0x11b8	0x11a8	92	whole-extent argument (corpus-order member of extent at h6 0x11b8; row not individually placed): stock signature (22 instr) not found in h6 (h7 matches 0)
+_dyld_func_lookup_call_97b85470	displacement-normalised-identical-by-extent	0x11b8	0x11a8	92	whole-extent argument (corpus-order member of extent at h6 0x11b8; row not individually placed): stock signature (8 instr) not found in h6 (h7 matches 0)
 InitProcess	identical	0xd1c0	0xd1b0	48	
 DetachProcess	identical	0xd1f0	0xd1e0	48	
 _InitStringTable	displacement-normalised-identical	0xd220	0xd210	96	1 branch words
@@ -467,8 +467,8 @@ __ZN7BindingD1Ev	identical	0x3ff90	0x3ff80	16
 __ZN7BindingD4Ev	displacement-normalised-identical	0x3ff20	0x3ff10	96	1 branch words
 __ZN7BindingC2ERKS_	identical	0x403e0	0x403d0	240	
 __ZN7BindingC1ERKS_	identical	0x402f0	0x402e0	240	
-__ZN7BindingC4ERKS_	ambiguous	0x40200	0x401f0	240	extent class would be identical; stock signature (56 instr) not found in h6 (h7 matches 0)
-Binding__operator_	ambiguous	0x40200	0x401f0	240	extent class would be identical; stock signature (58 instr) not found in h6 (h7 matches 0)
+__ZN7BindingC4ERKS_	identical-by-extent	0x40200	0x401f0	240	whole-extent argument (corpus-order member of extent at h6 0x40200; row not individually placed): stock signature (56 instr) not found in h6 (h7 matches 0)
+Binding__operator_	identical-by-extent	0x40200	0x401f0	240	whole-extent argument (corpus-order member of extent at h6 0x40200; row not individually placed): stock signature (58 instr) not found in h6 (h7 matches 0)
 __ZeqRK7BindingS1_	displacement-normalised-identical	0x3ffe0	0x3ffd0	112	1 branch words
 Binding__CatName	displacement-normalised-identical	0x404d0	0x404c0	240	5 branch words
 Binding__SetName	displacement-normalised-identical	0x40050	0x40040	192	3 branch words
@@ -616,8 +616,8 @@ __ZN11ParseSymbolD1Ev	identical	0x4b710	0x4b700	16
 __ZN11ParseSymbolD4Ev	displacement-normalised-identical	0x4b670	0x4b660	144	3 branch words
 __ZN11ParseSymbolC2ERKS_	identical	0x4c1e0	0x4c1d0	320	
 __ZN11ParseSymbolC1ERKS_	identical	0x4c0a0	0x4c090	320	
-__ZN11ParseSymbolC4ERKS_	ambiguous	0x4bf60	0x4bf50	320	extent class would be identical; stock signature (74 instr) not found in h6 (h7 matches 0)
-ParseSymbol__operator_	ambiguous	0x4bf60	0x4bf50	320	extent class would be identical; stock signature (82 instr) not found in h6 (h7 matches 0)
+__ZN11ParseSymbolC4ERKS_	identical-by-extent	0x4bf60	0x4bf50	320	whole-extent argument (corpus-order member of extent at h6 0x4bf60; row not individually placed): stock signature (74 instr) not found in h6 (h7 matches 0)
+ParseSymbol__operator_	identical-by-extent	0x4bf60	0x4bf50	320	whole-extent argument (corpus-order member of extent at h6 0x4bf60; row not individually placed): stock signature (82 instr) not found in h6 (h7 matches 0)
 __ZeqRK11ParseSymbolS1_	displacement-normalised-identical	0x4bbe0	0x4bbd0	160	1 branch words
 ParseSymbol__ResolveOpenGLType	identical	0x4b720	0x4b710	832	
 ParseSymbol__SetParseTreeType	identical	0x4ba60	0x4ba50	144	
@@ -643,8 +643,8 @@ __ZN12ParseOperandC1ERKS_	identical	0x4d090	0x4d080	16
 __ZN12ParseOperandC4ERKS_	identical	0x4cf70	0x4cf60	288	
 __ZN12ParseOperandD2Ev	identical	0x4d1c0	0x4d1b0	16	
 __ZN12ParseOperandD1Ev	identical	0x4d1b0	0x4d1a0	16	
-__ZN12ParseOperandD4Ev	ambiguous	0x4d0a0	0x4d090	272	extent class would be displacement-normalised-identical; stock signature (58 instr) not found in h6 (h7 matches 0)
-ParseOperand__operator_	ambiguous	0x4d0a0	0x4d090	272	extent class would be displacement-normalised-identical; stock signature (55 instr) not found in h6 (h7 matches 0)
+__ZN12ParseOperandD4Ev	displacement-normalised-identical-by-extent	0x4d0a0	0x4d090	272	whole-extent argument (corpus-order member of extent at h6 0x4d0a0; row not individually placed): stock signature (58 instr) not found in h6 (h7 matches 0)
+ParseOperand__operator_	displacement-normalised-identical-by-extent	0x4d0a0	0x4d090	272	whole-extent argument (corpus-order member of extent at h6 0x4d0a0; row not individually placed): stock signature (55 instr) not found in h6 (h7 matches 0)
 __ZeqRK12ParseOperandS1_	identical	0x4d420	0x4d410	368	
 ParseOperand__Clear	identical	0x4d320	0x4d310	96	
 ParseOperand__AddDirectIndex	displacement-normalised-identical	0x4cc90	0x4cc80	224	3 branch words
@@ -1199,8 +1199,8 @@ __ZNKSs9_M_ibeginEv	identical	0xb0a60	0xb0a60	16
 __ZNKSs4sizeEv	identical	0xb0a70	0xb0a70	16	
 __ZNKSs7_M_iendEv	identical	0xb0a80	0xb0a80	32	
 __ZNKSs4_Rep12_M_is_leakedEv	identical	0xb0aa0	0xb0aa0	16	
-__ZNSs7_M_leakEv	ambiguous	0xb6a20	0xb6a20	32	extent class would be identical; stock signature (5 instr) not found in h6 (h7 matches 0)
-std__string___M_check	ambiguous	0xb6a20	0xb6a20	32	extent class would be identical; stock signature (28 instr) not found in h6 (h7 matches 0)
+__ZNSs7_M_leakEv	identical-by-extent	0xb6a20	0xb6a20	32	whole-extent argument (corpus-order member of extent at h6 0xb6a20; row not individually placed): stock signature (5 instr) not found in h6 (h7 matches 0)
+std__string___M_check	identical-by-extent	0xb6a20	0xb6a20	32	whole-extent argument (corpus-order member of extent at h6 0xb6a20; row not individually placed): stock signature (28 instr) not found in h6 (h7 matches 0)
 __ZNKSs7_M_foldEmm	identical	0xb6850	0xb6850	112	
 __ZNSs13_S_copy_charsEPcS_S_	identical	0xb68c0	0xb68c0	16	
 __ZNSs13_S_copy_charsEPcN9__gnu_cxx17__normal_iteratorIS_SsEES2_	identical	0xb68d0	0xb68d0	16	
@@ -1213,8 +1213,8 @@ __ZNSs4_Rep10_M_refdataEv	identical	0xb6940	0xb6940	16
 __ZNSs4_Rep10_M_disposeERKSaIcE	displacement-normalised-identical	0xb6950	0xb6950	64	1 branch words
 __ZNSs4_Rep15_M_set_sharableEv	identical	0xb6990	0xb6990	16	
 __ZNSs9_M_mutateEmmm	displacement-normalised-identical	0x174c	0x173c	344	4 branch words
-__ZNSs4_Rep13_M_set_leakedEv	ambiguous	0xb69a0	0xb69a0	16	extent class would be identical; stock signature occurs 4 times in both images (identical copies: 0x1f950,0xb6990,0xb69a0,0xca850); pairing by order not decidable per row
-std__string___M_leak_hard	ambiguous	0xb69a0	0xb69a0	16	extent class would be identical; stock signature (21 instr) not found in h6 (h7 matches 0)
+__ZNSs4_Rep13_M_set_leakedEv	identical-by-extent	0xb69a0	0xb69a0	16	whole-extent argument (corpus-order member of extent at h6 0xb69a0; row not individually placed): stock signature occurs 4 times in both images (identical copies: 0x1f950,0xb6990,0xb69a0,0xca850); pairing by order not decidable per row
+std__string___M_leak_hard	identical-by-extent	0xb69a0	0xb69a0	16	whole-extent argument (corpus-order member of extent at h6 0xb69a0; row not individually placed): stock signature (21 instr) not found in h6 (h7 matches 0)
 __ZNSs12_S_empty_repEv	identical	0xb6a40	0xb6a40	32	
 __ZNSsC2Ev	identical	0xb6ae0	0xb6ae0	16	
 __ZNSsC1Ev	identical	0xb6ad0	0xb6ad0	16	
@@ -1283,8 +1283,8 @@ __ZNSspLEc	identical	0xb8a70	0xb8a70	16
 __ZNSs6appendERKSs	displacement-normalised-identical	0xb7cf0	0xb7cf0	160	1 branch words
 __ZNSs6appendERKSsmm	displacement-normalised-identical	0xb7da0	0xb7da0	240	1 branch words
 __ZNSs6appendEPKcm	displacement-normalised-identical	0xb7bf0	0xb7bf0	128	1 branch words
-__ZNSs6appendEmc	ambiguous	0xb89f0	0xb89f0	128	extent class would be displacement-normalised-identical; stock signature (32 instr) not found in h6 (h7 matches 0)
-std__string__push_back	ambiguous	0xb89f0	0xb89f0	128	extent class would be displacement-normalised-identical; stock signature (24 instr) not found in h6 (h7 matches 0)
+__ZNSs6appendEmc	displacement-normalised-identical-by-extent	0xb89f0	0xb89f0	128	whole-extent argument (corpus-order member of extent at h6 0xb89f0; row not individually placed): stock signature (32 instr) not found in h6 (h7 matches 0)
+std__string__push_back	displacement-normalised-identical-by-extent	0xb89f0	0xb89f0	128	whole-extent argument (corpus-order member of extent at h6 0xb89f0; row not individually placed): stock signature (24 instr) not found in h6 (h7 matches 0)
 __ZNSs6assignERKSs	displacement-normalised-identical	0x1aa8	0x1a98	184	4 branch words
 __ZNSs6assignERKSsmm	displacement-normalised-identical	0xb7e90	0xb7e90	128	1 branch words
 __ZNSs6insertEN9__gnu_cxx17__normal_iteratorIPcSsEEmc	identical	0xb8980	0xb8980	16	
@@ -1306,9 +1306,9 @@ __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKc	identical	0xb86e0	0xb
 __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_mc	displacement-normalised-identical	0xb8730	0xb8730	208	2 branch words
 __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcS4_	identical	0xb8c80	0xb8c80	96	
 __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S2_S2_	identical	0xb8ce0	0xb8ce0	96	
-__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_NS0_IPKcSsEES5_	ambiguous	0xb8d40	0xb8d40	96	extent class would be identical; stock signature (24 instr) not found in h6 (h7 matches 0)
-std__string___S_construct	ambiguous	0xb8d40	0xb8d40	96	extent class would be identical; stock signature (35 instr) not found in h6 (h7 matches 0)
-std__string__copy	ambiguous	0xb8d40	0xb8d40	96	extent class would be identical; stock signature (33 instr) not found in h6 (h7 matches 0)
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_NS0_IPKcSsEES5_	identical-by-extent	0xb8d40	0xb8d40	96	whole-extent argument (corpus-order member of extent at h6 0xb8d40; row not individually placed): stock signature (24 instr) not found in h6 (h7 matches 0)
+std__string___S_construct	identical-by-extent	0xb8d40	0xb8d40	96	whole-extent argument (corpus-order member of extent at h6 0xb8d40; row not individually placed): stock signature (35 instr) not found in h6 (h7 matches 0)
+std__string__copy	identical-by-extent	0xb8d40	0xb8d40	96	whole-extent argument (corpus-order member of extent at h6 0xb8d40; row not individually placed): stock signature (33 instr) not found in h6 (h7 matches 0)
 __ZNSs4swapERSs	identical	0xb8ee0	0xb8ee0	160	
 __ZNKSs5c_strEv	identical	0xb8f80	0xb8f80	48	
 __ZNKSs4dataEv	identical	0xb8fb0	0xb8fb0	16	
@@ -1335,8 +1335,8 @@ __ZNKSs17find_first_not_ofEcm	identical	0xb9630	0xb9630	112
 __ZNKSs16find_last_not_ofERKSsm	identical	0xb9750	0xb9750	16	
 __ZNKSs16find_last_not_ofEPKcmm	identical	0xb96a0	0xb96a0	176	
 __ZNKSs16find_last_not_ofEPKcm	identical	0xb9760	0xb9760	80	
-__ZNKSs16find_last_not_ofEcm	ambiguous	0xb97b0	0xb97b0	128	extent class would be identical; stock signature (21 instr) not found in h6 (h7 matches 0)
-std__string__substr	ambiguous	0xb97b0	0xb97b0	128	extent class would be identical; stock signature (28 instr) not found in h6 (h7 matches 0)
+__ZNKSs16find_last_not_ofEcm	identical-by-extent	0xb97b0	0xb97b0	128	whole-extent argument (corpus-order member of extent at h6 0xb97b0; row not individually placed): stock signature (21 instr) not found in h6 (h7 matches 0)
+std__string__substr	identical-by-extent	0xb97b0	0xb97b0	128	whole-extent argument (corpus-order member of extent at h6 0xb97b0; row not individually placed): stock signature (28 instr) not found in h6 (h7 matches 0)
 __ZNKSs7compareERKSs	identical	0xb98b0	0xb98b0	112	
 __ZNKSs7compareEmmRKSs	displacement-normalised-identical	0xb9920	0xb9920	224	1 branch words
 __ZNKSs7compareEmmRKSsmm	displacement-normalised-identical	0xb9a00	0xb9a00	272	1 branch words
@@ -1363,21 +1363,21 @@ __ZNSsC1IN9__gnu_cxx17__normal_iteratorIPcSsEEEET_S4_RKSaIcE	identical	0xb9f90	0
 __ZNSsC4IN9__gnu_cxx17__normal_iteratorIPcSsEEEET_S4_RKSaIcE	identical	0xb9f30	0xb9f30	80	
 __ZNSsC2IN9__gnu_cxx17__normal_iteratorIPKcSsEEEET_S5_RKSaIcE	identical	0xba190	0xba190	16	
 __ZNSsC1IN9__gnu_cxx17__normal_iteratorIPKcSsEEEET_S5_RKSaIcE	identical	0xba1a0	0xba1a0	80	
-__ZNSsC4IN9__gnu_cxx17__normal_iteratorIPKcSsEEEET_S5_RKSaIcE	ambiguous	0xba140	0xba140	80	extent class would be identical; stock signature (20 instr) not found in h6 (h7 matches 0)
-std__string___M_replace___gnu_cxx____normal_iterator_char__std__string__	ambiguous	0xba140	0xba140	80	extent class would be identical; stock signature (27 instr) not found in h6 (h7 matches 0)
-std__string___M_replace___gnu_cxx____normal_iterator_char_const__std__string__	ambiguous	0xba140	0xba140	80	extent class would be identical; stock signature (27 instr) not found in h6 (h7 matches 0)
-std__string___M_replace_char__	ambiguous	0xba140	0xba140	80	extent class would be identical; stock signature (27 instr) not found in h6 (h7 matches 0)
+__ZNSsC4IN9__gnu_cxx17__normal_iteratorIPKcSsEEEET_S5_RKSaIcE	identical-by-extent	0xba140	0xba140	80	whole-extent argument (corpus-order member of extent at h6 0xba140; row not individually placed): stock signature (20 instr) not found in h6 (h7 matches 0)
+std__string___M_replace___gnu_cxx____normal_iterator_char__std__string__	identical-by-extent	0xba140	0xba140	80	whole-extent argument (corpus-order member of extent at h6 0xba140; row not individually placed): stock signature (27 instr) not found in h6 (h7 matches 0)
+std__string___M_replace___gnu_cxx____normal_iterator_char_const__std__string__	identical-by-extent	0xba140	0xba140	80	whole-extent argument (corpus-order member of extent at h6 0xba140; row not individually placed): stock signature (27 instr) not found in h6 (h7 matches 0)
+std__string___M_replace_char__	identical-by-extent	0xba140	0xba140	80	whole-extent argument (corpus-order member of extent at h6 0xba140; row not individually placed): stock signature (27 instr) not found in h6 (h7 matches 0)
 __ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag	displacement-normalised-identical	0x2150	0x2140	176	7 branch words
-__ZNSs15_M_replace_safeIN9__gnu_cxx17__normal_iteratorIPcSsEEEERSsS3_S3_T_S5_	ambiguous	0xb9fe0	0xb9fe0	176	extent class would be displacement-normalised-identical; stock signature (42 instr) not found in h6 (h7 matches 0)
-std__string___M_replace_safe___gnu_cxx____normal_iterator_char_const__std__string__	ambiguous	0xb9fe0	0xb9fe0	176	extent class would be displacement-normalised-identical; stock signature (42 instr) not found in h6 (h7 matches 0)
-std__string___M_replace_safe_char__	ambiguous	0xb9fe0	0xb9fe0	176	extent class would be displacement-normalised-identical; stock signature (41 instr) not found in h6 (h7 matches 0)
+__ZNSs15_M_replace_safeIN9__gnu_cxx17__normal_iteratorIPcSsEEEERSsS3_S3_T_S5_	displacement-normalised-identical-by-extent	0xb9fe0	0xb9fe0	176	whole-extent argument (corpus-order member of extent at h6 0xb9fe0; row not individually placed): stock signature (42 instr) not found in h6 (h7 matches 0)
+std__string___M_replace_safe___gnu_cxx____normal_iterator_char_const__std__string__	displacement-normalised-identical-by-extent	0xb9fe0	0xb9fe0	176	whole-extent argument (corpus-order member of extent at h6 0xb9fe0; row not individually placed): stock signature (42 instr) not found in h6 (h7 matches 0)
+std__string___M_replace_safe_char__	displacement-normalised-identical-by-extent	0xb9fe0	0xb9fe0	176	whole-extent argument (corpus-order member of extent at h6 0xb9fe0; row not individually placed): stock signature (41 instr) not found in h6 (h7 matches 0)
 __ZNSs15_M_replace_safeIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_	displacement-normalised-identical	0xba350	0xba350	176	2 branch words
-__ZNSs12_S_constructIN9__gnu_cxx17__normal_iteratorIPcSsEEEES2_T_S4_RKSaIcESt20forward_iterator_tag	ambiguous	0xb9e80	0xb9e80	176	extent class would be displacement-normalised-identical; stock signature (38 instr) not found in h6 (h7 matches 0)
-std__string___S_construct___gnu_cxx____normal_iterator_char_const__std__string__	ambiguous	0xb9e80	0xb9e80	176	extent class would be displacement-normalised-identical; stock signature (38 instr) not found in h6 (h7 matches 0)
-std__string___S_construct_char__	ambiguous	0xb9e80	0xb9e80	176	extent class would be displacement-normalised-identical; stock signature (44 instr) not found in h6 (h7 matches 0)
+__ZNSs12_S_constructIN9__gnu_cxx17__normal_iteratorIPcSsEEEES2_T_S4_RKSaIcESt20forward_iterator_tag	displacement-normalised-identical-by-extent	0xb9e80	0xb9e80	176	whole-extent argument (corpus-order member of extent at h6 0xb9e80; row not individually placed): stock signature (38 instr) not found in h6 (h7 matches 0)
+std__string___S_construct___gnu_cxx____normal_iterator_char_const__std__string__	displacement-normalised-identical-by-extent	0xb9e80	0xb9e80	176	whole-extent argument (corpus-order member of extent at h6 0xb9e80; row not individually placed): stock signature (38 instr) not found in h6 (h7 matches 0)
+std__string___S_construct_char__	displacement-normalised-identical-by-extent	0xb9e80	0xb9e80	176	whole-extent argument (corpus-order member of extent at h6 0xb9e80; row not individually placed): stock signature (44 instr) not found in h6 (h7 matches 0)
 __ZNSs12_S_constructIPKcEEPcT_S3_RKSaIcESt20forward_iterator_tag	displacement-normalised-identical	0xba400	0xba400	208	2 branch words
-__ZSt13__destroy_auxIPSsEvT_S1_12__false_type	ambiguous	0xba700	0xba700	80	extent class would be identical; stock signature (19 instr) not found in h6 (h7 matches 0)
-operator_new	ambiguous	0xba700	0xba700	80	extent class would be identical; stock signature (36 instr) not found in h6 (h7 matches 0)
+__ZSt13__destroy_auxIPSsEvT_S1_12__false_type	identical-by-extent	0xba700	0xba700	80	whole-extent argument (corpus-order member of extent at h6 0xba700; row not individually placed): stock signature (19 instr) not found in h6 (h7 matches 0)
+operator_new	identical-by-extent	0xba700	0xba700	80	whole-extent argument (corpus-order member of extent at h6 0xba700; row not individually placed): stock signature (36 instr) not found in h6 (h7 matches 0)
 ___cxa_pure_virtual	displacement-normalised-identical	0xba750	0xba750	112	1 branch words
 __ZdlPv	identical	0xba7c0	0xba7c0	16	
 __ZNSaIcEC2Ev	identical	0xba7d0	0xba7d0	16	
@@ -1400,10 +1400,10 @@ __ZNSt24__default_alloc_templateILb1ELi0EE5_LockD2Ev	identical	0xba910	0xba910	1
 __ZNSt24__default_alloc_templateILb1ELi0EE5_LockD1Ev	identical	0xba900	0xba900	16	
 __ZNSt24__default_alloc_templateILb1ELi0EE5_LockD4Ev	identical	0xba8e0	0xba8e0	32	
 __ZNSt24__default_alloc_templateILb1ELi0EE11_S_round_upEm	identical	0xba920	0xba920	12	 [located by stock-signature match, unique in h6 and h7]
-std____default_alloc_template_true_0___allocate	ambiguous	0xba920	0xba920	16	extent class would be identical; stock signature (57 instr) not found in h6 (h7 matches 0)
-std__allocator_char___allocate	ambiguous	0xba920	0xba920	16	extent class would be identical; stock signature (59 instr) not found in h6 (h7 matches 0)
-std____default_alloc_template_true_0___deallocate	ambiguous	0xba920	0xba920	16	extent class would be identical; stock signature (34 instr) not found in h6 (h7 matches 0)
-std__allocator_char___deallocate	ambiguous	0xba920	0xba920	16	extent class would be identical; stock signature (35 instr) not found in h6 (h7 matches 0)
+std____default_alloc_template_true_0___allocate	identical-by-extent	0xba920	0xba920	16	whole-extent argument (corpus-order member of extent at h6 0xba920; row not individually placed): stock signature (57 instr) not found in h6 (h7 matches 0)
+std__allocator_char___allocate	identical-by-extent	0xba920	0xba920	16	whole-extent argument (corpus-order member of extent at h6 0xba920; row not individually placed): stock signature (59 instr) not found in h6 (h7 matches 0)
+std____default_alloc_template_true_0___deallocate	identical-by-extent	0xba920	0xba920	16	whole-extent argument (corpus-order member of extent at h6 0xba920; row not individually placed): stock signature (34 instr) not found in h6 (h7 matches 0)
+std__allocator_char___deallocate	identical-by-extent	0xba920	0xba920	16	whole-extent argument (corpus-order member of extent at h6 0xba920; row not individually placed): stock signature (35 instr) not found in h6 (h7 matches 0)
 __ZNSaIcE9constructEPcRKc	identical	0xbaa50	0xbaa50	32	
 __ZNSaIcE7destroyEPc	identical	0xbaa70	0xbaa70	16	
 __ZNSaIwEC2Ev	identical	0xbaa80	0xbaa80	16	
@@ -1417,15 +1417,15 @@ __ZNSaIwED1Ev	identical	0xbab00	0xbab00	16
 __ZNSaIwED4Ev	identical	0xbaae0	0xbaae0	16	
 __ZNKSaIwE7addressERw	identical	0xbab10	0xbab10	16	
 __ZNKSaIwE7addressERKw	identical	0xbab20	0xbab20	16	
-__ZNKSaIwE8max_sizeEv	ambiguous	0xbab30	0xbab30	16	extent class would be identical; stock signature occurs 2 times in both images (identical copies: 0xb7070,0xbab30); pairing by order not decidable per row
-std__allocator_wchar_t___allocate	ambiguous	0xbab30	0xbab30	16	extent class would be identical; stock signature (22 instr) not found in h6 (h7 matches 0)
+__ZNKSaIwE8max_sizeEv	identical-by-extent	0xbab30	0xbab30	16	whole-extent argument (corpus-order member of extent at h6 0xbab30; row not individually placed): stock signature occurs 2 times in both images (identical copies: 0xb7070,0xbab30); pairing by order not decidable per row
+std__allocator_wchar_t___allocate	identical-by-extent	0xbab30	0xbab30	16	whole-extent argument (corpus-order member of extent at h6 0xbab30; row not individually placed): stock signature (22 instr) not found in h6 (h7 matches 0)
 __ZNSaIwE10deallocateEPwm	identical	0xbaba0	0xbaba0	16	
 __ZNSaIwE9constructEPwRKw	identical	0xbabb0	0xbabb0	32	
-__ZNSaIwE7destroyEPw	ambiguous	0xbabd0	0xbabd0	16	extent class would be identical; stock signature occurs 1721 times in both images (identical copies: 0x1210,0x1214,0x18a0,0x1938); pairing by order not decidable per row
-std____default_alloc_template_true_0____S_refill	ambiguous	0xbabd0	0xbabd0	16	extent class would be identical; stock signature (38 instr) not found in h6 (h7 matches 0)
-std____default_alloc_template_true_0____S_chunk_alloc	ambiguous	0xbabd0	0xbabd0	16	extent class would be identical; stock signature (92 instr) not found in h6 (h7 matches 0)
-std____default_alloc_template_true_0___reallocate	ambiguous	0xbabd0	0xbabd0	16	extent class would be identical; stock signature (43 instr) not found in h6 (h7 matches 0)
-__ZdaPv	ambiguous	0xbaf80	0xbaf80	16	extent class would be identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+__ZNSaIwE7destroyEPw	identical-by-extent	0xbabd0	0xbabd0	16	whole-extent argument (corpus-order member of extent at h6 0xbabd0; row not individually placed): stock signature occurs 1721 times in both images (identical copies: 0x1210,0x1214,0x18a0,0x1938); pairing by order not decidable per row
+std____default_alloc_template_true_0____S_refill	identical-by-extent	0xbabd0	0xbabd0	16	whole-extent argument (corpus-order member of extent at h6 0xbabd0; row not individually placed): stock signature (38 instr) not found in h6 (h7 matches 0)
+std____default_alloc_template_true_0____S_chunk_alloc	identical-by-extent	0xbabd0	0xbabd0	16	whole-extent argument (corpus-order member of extent at h6 0xbabd0; row not individually placed): stock signature (92 instr) not found in h6 (h7 matches 0)
+std____default_alloc_template_true_0___reallocate	identical-by-extent	0xbabd0	0xbabd0	16	whole-extent argument (corpus-order member of extent at h6 0xbabd0; row not individually placed): stock signature (43 instr) not found in h6 (h7 matches 0)
+__ZdaPv	identical-by-extent	0xbaf80	0xbaf80	16	whole-extent argument (corpus-order member of extent at h6 0xbaf80; row not individually placed): stock signature (8 instr) not found in h6 (h7 matches 0)
 operator_new__	identical	0x24fc	0x24ec	20	 [located by stock-signature match, unique in h6 and h7]
 __ZNSt11logic_errorC2ERKSs	identical	0xbaf90	0xbaf90	48	
 __ZNSt11logic_errorC1ERKSs	displacement-normalised-identical	0xbafc0	0xbafc0	16	1 branch words
@@ -1608,18 +1608,18 @@ _live_image_destructor	identical	0xc0db0	0xc0db0	256
 __Unwind_Find_FDE	identical	0xc1a40	0xc1a40	256	
 _init_object	identical	0xc1010	0xc1010	864	
 _examine_objects	identical	0xc17c0	0xc17c0	640	
-_fde_split	ambiguous	0xc0eb0	0xc0eb0	352	extent class would be identical; stock signature (74 instr) not found in h6 (h7 matches 0)
-save_world	ambiguous	0xc0eb0	0xc0eb0	352	extent class would be identical; stock signature (63 instr) not found in h6 (h7 matches 0)
-eh_rest_world_r10	ambiguous	0xc0eb0	0xc0eb0	352	extent class would be identical; stock signature (66 instr) not found in h6 (h7 matches 0)
+_fde_split	identical-by-extent	0xc0eb0	0xc0eb0	352	whole-extent argument (corpus-order member of extent at h6 0xc0eb0; row not individually placed): stock signature (74 instr) not found in h6 (h7 matches 0)
+save_world	identical-by-extent	0xc0eb0	0xc0eb0	352	whole-extent argument (corpus-order member of extent at h6 0xc0eb0; row not individually placed): stock signature (63 instr) not found in h6 (h7 matches 0)
+eh_rest_world_r10	identical-by-extent	0xc0eb0	0xc0eb0	352	whole-extent argument (corpus-order member of extent at h6 0xc0eb0; row not individually placed): stock signature (66 instr) not found in h6 (h7 matches 0)
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1EPKcRKS2_	identical	0xc2a00	0xc2a00	16	
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4EPKcRKS2_	identical	0xc2990	0xc2990	112	
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_	identical	0xc28a0	0xc28a0	16	
-__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4ERKS3_	ambiguous	0xc2800	0xc2800	160	extent class would be displacement-normalised-identical; stock signature (37 instr) not found in h6 (h7 matches 0)
-std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol______insert_unique	ambiguous	0xc2800	0xc2800	160	extent class would be displacement-normalised-identical; stock signature (97 instr) not found in h6 (h7 matches 0)
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4ERKS3_	displacement-normalised-identical-by-extent	0xc2800	0xc2800	160	whole-extent argument (corpus-order member of extent at h6 0xc2800; row not individually placed): stock signature (37 instr) not found in h6 (h7 matches 0)
+std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol______insert_unique	displacement-normalised-identical-by-extent	0xc2800	0xc2800	160	whole-extent argument (corpus-order member of extent at h6 0xc2800; row not individually placed): stock signature (97 instr) not found in h6 (h7 matches 0)
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep10_M_destroyERKS2_	identical	0xc2740	0xc2740	16	
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE12_S_constructIPKcEEPcT_S8_RKS2_St20forward_iterator_tag	displacement-normalised-identical	0xc28b0	0xc28b0	224	2 branch words
-__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep8_M_cloneERKS2_m	ambiguous	0xc2750	0xc2750	176	extent class would be identical; stock signature (37 instr) not found in h6 (h7 matches 0)
-std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol_______M_insert	ambiguous	0xc2750	0xc2750	176	extent class would be identical; stock signature (89 instr) not found in h6 (h7 matches 0)
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep8_M_cloneERKS2_m	identical-by-extent	0xc2750	0xc2750	176	whole-extent argument (corpus-order member of extent at h6 0xc2750; row not individually placed): stock signature (37 instr) not found in h6 (h7 matches 0)
+std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol_______M_insert	identical-by-extent	0xc2750	0xc2750	176	whole-extent argument (corpus-order member of extent at h6 0xc2750; row not individually placed): stock signature (89 instr) not found in h6 (h7 matches 0)
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep9_S_createEmRKS2_	displacement-normalised-identical	0xc2a10	0xc2a10	192	2 branch words
 std___Rb_tree_base_iterator___M_decrement	identical	0xc2ad0	0xc2ad0	176	
 std___Rb_tree_rebalance	identical	0xc2c60	0xc2c60	400	
@@ -1641,13 +1641,13 @@ TType__changeQualifier	identical	0xc3240	0xc3240	32
 TType__getNominalSize	identical	0xc3260	0xc3260	16	
 std___Rb_tree_rotate_left	identical	0xc2b80	0xc2b80	112	
 std___Rb_tree_rotate_right	identical	0xc2bf0	0xc2bf0	112	
-__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6assignERKS3_	ambiguous	0xc3270	0xc3270	240	extent class would be identical; stock signature (50 instr) not found in h6 (h7 matches 0)
-std__vector_TIntermNode__pool_allocator_TIntermNode______M_insert_aux	ambiguous	0xc3270	0xc3270	240	extent class would be identical; stock signature (63 instr) not found in h6 (h7 matches 0)
-std__vector_TIntermNode__pool_allocator_TIntermNode_____erase	ambiguous	0xc3270	0xc3270	240	extent class would be identical; stock signature (24 instr) not found in h6 (h7 matches 0)
-std__vector_TIntermNode__pool_allocator_TIntermNode_____insert	ambiguous	0xc3270	0xc3270	240	extent class would be identical; stock signature (38 instr) not found in h6 (h7 matches 0)
-std__vector_TIntermNode__pool_allocator_TIntermNode______M_range_insert___gnu_cxx____normal_iterator_TIntermNode___std__vector_TIntermNode__pool_allocator_TIntermNode_____	ambiguous	0xc3270	0xc3270	240	extent class would be identical; stock signature (106 instr) not found in h6 (h7 matches 0)
-std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string_____operator_	ambiguous	0xc3270	0xc3270	240	extent class would be identical; stock signature (70 instr) not found in h6 (h7 matches 0)
-std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string______M_copy	ambiguous	0xc3270	0xc3270	240	extent class would be identical; stock signature (70 instr) not found in h6 (h7 matches 0)
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6assignERKS3_	identical-by-extent	0xc3270	0xc3270	240	whole-extent argument (corpus-order member of extent at h6 0xc3270; row not individually placed): stock signature (50 instr) not found in h6 (h7 matches 0)
+std__vector_TIntermNode__pool_allocator_TIntermNode______M_insert_aux	identical-by-extent	0xc3270	0xc3270	240	whole-extent argument (corpus-order member of extent at h6 0xc3270; row not individually placed): stock signature (63 instr) not found in h6 (h7 matches 0)
+std__vector_TIntermNode__pool_allocator_TIntermNode_____erase	identical-by-extent	0xc3270	0xc3270	240	whole-extent argument (corpus-order member of extent at h6 0xc3270; row not individually placed): stock signature (24 instr) not found in h6 (h7 matches 0)
+std__vector_TIntermNode__pool_allocator_TIntermNode_____insert	identical-by-extent	0xc3270	0xc3270	240	whole-extent argument (corpus-order member of extent at h6 0xc3270; row not individually placed): stock signature (38 instr) not found in h6 (h7 matches 0)
+std__vector_TIntermNode__pool_allocator_TIntermNode______M_range_insert___gnu_cxx____normal_iterator_TIntermNode___std__vector_TIntermNode__pool_allocator_TIntermNode_____	identical-by-extent	0xc3270	0xc3270	240	whole-extent argument (corpus-order member of extent at h6 0xc3270; row not individually placed): stock signature (106 instr) not found in h6 (h7 matches 0)
+std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string_____operator_	identical-by-extent	0xc3270	0xc3270	240	whole-extent argument (corpus-order member of extent at h6 0xc3270; row not individually placed): stock signature (70 instr) not found in h6 (h7 matches 0)
+std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string______M_copy	identical-by-extent	0xc3270	0xc3270	240	whole-extent argument (corpus-order member of extent at h6 0xc3270; row not individually placed): stock signature (70 instr) not found in h6 (h7 matches 0)
 TType__setStructSize	identical	0xc3ae0	0xc3ae0	336	
 TIntermNode__getLine	identical	0xc3c30	0xc3c30	16	
 TIntermNode__setLine	identical	0xc3c40	0xc3c40	16	
@@ -1668,8 +1668,8 @@ TIntermTyped__isMatrix	identical	0xc3f00	0xc3f00	16
 TIntermTyped__isArray	identical	0xc3f10	0xc3f10	16	
 TIntermTyped__isVector	identical	0xc3f20	0xc3f20	48	
 __ZN12TIntermTypedD1Ev	identical	0xc3f50	0xc3f50	48	
-__ZN12TIntermTypedD0Ev	ambiguous	0xc3f80	0xc3f80	48	extent class would be identical; stock signature (13 instr) not found in h6 (h7 matches 0)
-std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string______M_erase	ambiguous	0xc3f80	0xc3f80	48	extent class would be identical; stock signature (48 instr) not found in h6 (h7 matches 0)
+__ZN12TIntermTypedD0Ev	identical-by-extent	0xc3f80	0xc3f80	48	whole-extent argument (corpus-order member of extent at h6 0xc3f80; row not individually placed): stock signature (13 instr) not found in h6 (h7 matches 0)
+std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string______M_erase	identical-by-extent	0xc3f80	0xc3f80	48	whole-extent argument (corpus-order member of extent at h6 0xc3f80; row not individually placed): stock signature (48 instr) not found in h6 (h7 matches 0)
 TIntermNode__getAsTyped	identical	0xc3fb0	0xc3fb0	16	
 __ZN11TIntermNodeD1Ev	identical	0xc3fc0	0xc3fc0	32	
 __ZN11TIntermNodeD0Ev	identical	0xc3fe0	0xc3fe0	32	
@@ -1700,8 +1700,8 @@ TIntermAggregate__getQualifier	identical	0xca870	0xca870	16
 TIntermSelection__getCondition	identical	0xca880	0xca880	16	
 TIntermSelection__getTrueBlock	identical	0xca890	0xca890	16	
 TIntermSelection__getFalseBlock	identical	0xca8a0	0xca8a0	16	
-TIntermSelection__getAsSelectionNode	ambiguous	0xca8b0	0xca8b0	16	extent class would be identical; stock signature occurs 1721 times in both images (identical copies: 0x1210,0x1214,0x18a0,0x1938); pairing by order not decidable per row
-std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string_____clear	ambiguous	0xca8b0	0xca8b0	16	extent class would be identical; stock signature (24 instr) not found in h6 (h7 matches 0)
+TIntermSelection__getAsSelectionNode	identical-by-extent	0xca8b0	0xca8b0	16	whole-extent argument (corpus-order member of extent at h6 0xca8b0; row not individually placed): stock signature occurs 1721 times in both images (identical copies: 0x1210,0x1214,0x18a0,0x1938); pairing by order not decidable per row
+std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string_____clear	identical-by-extent	0xca8b0	0xca8b0	16	whole-extent argument (corpus-order member of extent at h6 0xca8b0; row not individually placed): stock signature (24 instr) not found in h6 (h7 matches 0)
 __ZN13TIntermBranchD1Ev	identical	0xcaa90	0xcaa90	32	
 __ZN13TIntermBranchD0Ev	identical	0xcaab0	0xcaab0	32	
 __ZN11TIntermLoopD1Ev	identical	0xcaad0	0xcaad0	32	
@@ -1715,36 +1715,36 @@ __ZN13TIntermBinaryD0Ev	identical	0xcac00	0xcac00	48
 __ZN20TIntermConstantUnionD1Ev	identical	0xcac30	0xcac30	48	
 __ZN20TIntermConstantUnionD0Ev	identical	0xcac60	0xcac60	48	
 __ZN13TIntermSymbolD1Ev	identical	0xcac90	0xcac90	144	
-__ZN13TIntermSymbolD0Ev	ambiguous	0xcad20	0xcad20	144	extent class would be identical; stock signature (37 instr) not found in h6 (h7 matches 0)
-std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol______find	ambiguous	0xcad20	0xcad20	144	extent class would be identical; stock signature (69 instr) not found in h6 (h7 matches 0)
+__ZN13TIntermSymbolD0Ev	identical-by-extent	0xcad20	0xcad20	144	whole-extent argument (corpus-order member of extent at h6 0xcad20; row not individually placed): stock signature (37 instr) not found in h6 (h7 matches 0)
+std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol______find	identical-by-extent	0xcad20	0xcad20	144	whole-extent argument (corpus-order member of extent at h6 0xcad20; row not individually placed): stock signature (69 instr) not found in h6 (h7 matches 0)
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_mm	identical	0xcb1c0	0xcb1c0	16	
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4ERKS3_mm	displacement-normalised-identical	0xcb100	0xcb100	192	3 branch words
 __ZNKSbIcSt11char_traitsIcE14pool_allocatorIcEE7compareEPKc	identical	0xcaef0	0xcaef0	128	
-__ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0_T1_EPKS4_RKS7_	ambiguous	0xcbd70	0xcbd70	304	extent class would be displacement-normalised-identical; stock signature (85 instr) not found in h6 (h7 matches 0)
-std___Rb_tree_std__string_std__pair_std__string_const_TBehavior__std___Select1st_std__pair_std__string_const_TBehavior___std__less_std__string__pool_allocator_std__pair_std__string_const_TBehavior_____lower_bound	ambiguous	0xcbd70	0xcbd70	304	extent class would be displacement-normalised-identical; stock signature (44 instr) not found in h6 (h7 matches 0)
+__ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0_T1_EPKS4_RKS7_	displacement-normalised-identical-by-extent	0xcbd70	0xcbd70	304	whole-extent argument (corpus-order member of extent at h6 0xcbd70; row not individually placed): stock signature (85 instr) not found in h6 (h7 matches 0)
+std___Rb_tree_std__string_std__pair_std__string_const_TBehavior__std___Select1st_std__pair_std__string_const_TBehavior___std__less_std__string__pool_allocator_std__pair_std__string_const_TBehavior_____lower_bound	displacement-normalised-identical-by-extent	0xcbd70	0xcbd70	304	whole-extent argument (corpus-order member of extent at h6 0xcbd70; row not individually placed): stock signature (44 instr) not found in h6 (h7 matches 0)
 __ZNSt8_Rb_treeISbIcSt11char_traitsIcE14pool_allocatorIcEESt4pairIKS4_9TBehaviorESt10_Select1stIS8_ESt4lessIS4_ES2_IS8_EE13insert_uniqueESt17_Rb_tree_iteratorIS8_RS8_PS8_ERKS8_	identical	0xcb630	0xcb630	592	
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendEPKcm	identical	0xcbbe0	0xcbbe0	112	
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendERKS3_	identical	0xcbab0	0xcbab0	144	
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE12_S_constructIN9__gnu_cxx17__normal_iteratorIPcS3_EEEES7_T_S9_RKS2_St20forward_iterator_tag	displacement-normalised-identical	0xcb040	0xcb040	192	1 branch words
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE7reserveEm	displacement-normalised-identical	0xcb1d0	0xcb1d0	240	1 branch words
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE15_M_replace_safeIPKcEERS3_N9__gnu_cxx17__normal_iteratorIPcS3_EESB_T_SC_	displacement-normalised-identical	0xcbb40	0xcbb40	160	1 branch words
-__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE10_M_replaceIPKcEERS3_N9__gnu_cxx17__normal_iteratorIPcS3_EESB_T_SC_St18input_iterator_tag	ambiguous	0xcbcb0	0xcbcb0	192	extent class would be displacement-normalised-identical; stock signature (43 instr) not found in h6 (h7 matches 0)
-std___Rb_tree_std__string_std__pair_std__string_const_TBehavior__std___Select1st_std__pair_std__string_const_TBehavior___std__less_std__string__pool_allocator_std__pair_std__string_const_TBehavior______M_insert	ambiguous	0xcbcb0	0xcbcb0	192	extent class would be displacement-normalised-identical; stock signature (89 instr) not found in h6 (h7 matches 0)
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE10_M_replaceIPKcEERS3_N9__gnu_cxx17__normal_iteratorIPcS3_EESB_T_SC_St18input_iterator_tag	displacement-normalised-identical-by-extent	0xcbcb0	0xcbcb0	192	whole-extent argument (corpus-order member of extent at h6 0xcbcb0; row not individually placed): stock signature (43 instr) not found in h6 (h7 matches 0)
+std___Rb_tree_std__string_std__pair_std__string_const_TBehavior__std___Select1st_std__pair_std__string_const_TBehavior___std__less_std__string__pool_allocator_std__pair_std__string_const_TBehavior______M_insert	displacement-normalised-identical-by-extent	0xcbcb0	0xcbcb0	192	whole-extent argument (corpus-order member of extent at h6 0xcbcb0; row not individually placed): stock signature (89 instr) not found in h6 (h7 matches 0)
 __ZNSt8_Rb_treeISbIcSt11char_traitsIcE14pool_allocatorIcEESt4pairIKS4_9TBehaviorESt10_Select1stIS8_ESt4lessIS4_ES2_IS8_EE13insert_uniqueERKS8_	identical	0xcb450	0xcb450	480	
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE15_M_replace_safeIN9__gnu_cxx17__normal_iteratorIPcS3_EEEERS3_S8_S8_T_SA_	displacement-normalised-identical	0xcba10	0xcba10	160	1 branch words
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE9_M_mutateEmmm	identical	0xcb880	0xcb880	400	
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1IPKcEET_S7_RKS2_	identical	0xcbca0	0xcbca0	16	
-__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4IPKcEET_S7_RKS2_	ambiguous	0xcbc50	0xcbc50	80	extent class would be identical; stock signature (19 instr) not found in h6 (h7 matches 0)
-std__vector_TPoolAllocator__tAllocState_std__allocator_TPoolAllocator__tAllocState_____M_insert_aux	ambiguous	0xcbc50	0xcbc50	80	extent class would be identical; stock signature (160 instr) not found in h6 (h7 matches 0)
-std____uninitialized_copy_aux___gnu_cxx____normal_iterator_TPoolAllocator__tAllocState__std__vector_TPoolAllocator__tAllocState_std__allocator_TPoolAllocator__tAllocState______gnu_cxx____normal_iterator_TPoolAllocator__tAllocState__std__vector_TPoolAllocator__tAllocState_std__allocator_TPoolAllocator__tAllocState____	ambiguous	0xcbc50	0xcbc50	80	extent class would be identical; stock signature (23 instr) not found in h6 (h7 matches 0)
-std___Rb_tree_std__string_std__pair_std__string_const_TBehavior__std___Select1st_std__pair_std__string_const_TBehavior___std__less_std__string__pool_allocator_std__pair_std__string_const_TBehavior______M_erase	ambiguous	0xcbc50	0xcbc50	80	extent class would be identical; stock signature (32 instr) not found in h6 (h7 matches 0)
-std__vector_TSymbolTableLevel__std__allocator_TSymbolTableLevel______M_insert_aux	ambiguous	0xcbc50	0xcbc50	80	extent class would be identical; stock signature (129 instr) not found in h6 (h7 matches 0)
-__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendEmc	ambiguous	0xcc840	0xcc840	112	extent class would be identical; stock signature (27 instr) not found in h6 (h7 matches 0)
-std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol_______M_erase	ambiguous	0xcc840	0xcc840	112	extent class would be identical; stock signature (32 instr) not found in h6 (h7 matches 0)
-std__vector_TParameter_pool_allocator_TParameter_____M_insert_aux	ambiguous	0xcc840	0xcc840	112	extent class would be identical; stock signature (96 instr) not found in h6 (h7 matches 0)
-std___Rb_tree_TVector_TTypeLine___std__pair_TVector_TTypeLine__const_TVector_TTypeLine____std___Select1st_std__pair_TVector_TTypeLine__const_TVector_TTypeLine_____std__less_TVector_TTypeLine____std__allocator_std__pair_TVector_TTypeLine__const_TVector_TTypeLine________M_erase	ambiguous	0xcc840	0xcc840	112	extent class would be identical; stock signature (22 instr) not found in h6 (h7 matches 0)
-__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE7replaceEN9__gnu_cxx17__normal_iteratorIPcS3_EES7_mc	ambiguous	0xcc790	0xcc790	176	extent class would be displacement-normalised-identical; stock signature (40 instr) not found in h6 (h7 matches 0)
-std____uninitialized_copy_aux___gnu_cxx____normal_iterator_TParameter__std__vector_TParameter_pool_allocator_TParameter______gnu_cxx____normal_iterator_TParameter__std__vector_TParameter_pool_allocator_TParameter____	ambiguous	0xcc790	0xcc790	176	extent class would be displacement-normalised-identical; stock signature (23 instr) not found in h6 (h7 matches 0)
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4IPKcEET_S7_RKS2_	identical-by-extent	0xcbc50	0xcbc50	80	whole-extent argument (corpus-order member of extent at h6 0xcbc50; row not individually placed): stock signature (19 instr) not found in h6 (h7 matches 0)
+std__vector_TPoolAllocator__tAllocState_std__allocator_TPoolAllocator__tAllocState_____M_insert_aux	identical-by-extent	0xcbc50	0xcbc50	80	whole-extent argument (corpus-order member of extent at h6 0xcbc50; row not individually placed): stock signature (160 instr) not found in h6 (h7 matches 0)
+std____uninitialized_copy_aux___gnu_cxx____normal_iterator_TPoolAllocator__tAllocState__std__vector_TPoolAllocator__tAllocState_std__allocator_TPoolAllocator__tAllocState______gnu_cxx____normal_iterator_TPoolAllocator__tAllocState__std__vector_TPoolAllocator__tAllocState_std__allocator_TPoolAllocator__tAllocState____	identical-by-extent	0xcbc50	0xcbc50	80	whole-extent argument (corpus-order member of extent at h6 0xcbc50; row not individually placed): stock signature (23 instr) not found in h6 (h7 matches 0)
+std___Rb_tree_std__string_std__pair_std__string_const_TBehavior__std___Select1st_std__pair_std__string_const_TBehavior___std__less_std__string__pool_allocator_std__pair_std__string_const_TBehavior______M_erase	identical-by-extent	0xcbc50	0xcbc50	80	whole-extent argument (corpus-order member of extent at h6 0xcbc50; row not individually placed): stock signature (32 instr) not found in h6 (h7 matches 0)
+std__vector_TSymbolTableLevel__std__allocator_TSymbolTableLevel______M_insert_aux	identical-by-extent	0xcbc50	0xcbc50	80	whole-extent argument (corpus-order member of extent at h6 0xcbc50; row not individually placed): stock signature (129 instr) not found in h6 (h7 matches 0)
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendEmc	identical-by-extent	0xcc840	0xcc840	112	whole-extent argument (corpus-order member of extent at h6 0xcc840; row not individually placed): stock signature (27 instr) not found in h6 (h7 matches 0)
+std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol_______M_erase	identical-by-extent	0xcc840	0xcc840	112	whole-extent argument (corpus-order member of extent at h6 0xcc840; row not individually placed): stock signature (32 instr) not found in h6 (h7 matches 0)
+std__vector_TParameter_pool_allocator_TParameter_____M_insert_aux	identical-by-extent	0xcc840	0xcc840	112	whole-extent argument (corpus-order member of extent at h6 0xcc840; row not individually placed): stock signature (96 instr) not found in h6 (h7 matches 0)
+std___Rb_tree_TVector_TTypeLine___std__pair_TVector_TTypeLine__const_TVector_TTypeLine____std___Select1st_std__pair_TVector_TTypeLine__const_TVector_TTypeLine_____std__less_TVector_TTypeLine____std__allocator_std__pair_TVector_TTypeLine__const_TVector_TTypeLine________M_erase	identical-by-extent	0xcc840	0xcc840	112	whole-extent argument (corpus-order member of extent at h6 0xcc840; row not individually placed): stock signature (22 instr) not found in h6 (h7 matches 0)
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE7replaceEN9__gnu_cxx17__normal_iteratorIPcS3_EES7_mc	displacement-normalised-identical-by-extent	0xcc790	0xcc790	176	whole-extent argument (corpus-order member of extent at h6 0xcc790; row not individually placed): stock signature (40 instr) not found in h6 (h7 matches 0)
+std____uninitialized_copy_aux___gnu_cxx____normal_iterator_TParameter__std__vector_TParameter_pool_allocator_TParameter______gnu_cxx____normal_iterator_TParameter__std__vector_TParameter_pool_allocator_TParameter____	displacement-normalised-identical-by-extent	0xcc790	0xcc790	176	whole-extent argument (corpus-order member of extent at h6 0xcc790; row not individually placed): stock signature (23 instr) not found in h6 (h7 matches 0)
 std___Rb_tree_base_iterator___M_increment	identical	0xcc8b0	0xcc8b0	176	
 TType__copyType	displacement-normalised-identical	0xccce0	0xccce0	976	14 branch words
 __ZN7TSymbolD1Ev	identical	0xcc9f0	0xcc9f0	32	
@@ -1756,13 +1756,13 @@ __ZN9TVariableD1Ev	identical	0xcca60	0xcca60	48
 __ZN9TVariableD0Ev	identical	0xcca90	0xcca90	48	
 TVariable__isVariable	identical	0xccac0	0xccac0	16	
 TFunction__isFunction	identical	0xccad0	0xccad0	16	
-TFunction__getMangledName	ambiguous	0xccae0	0xccae0	16	extent class would be identical; stock signature occurs 15 times in h6, 16 in h7
-std___Rb_tree_TVector_TTypeLine___std__pair_TVector_TTypeLine__const_TVector_TTypeLine____std___Select1st_std__pair_TVector_TTypeLine__const_TVector_TTypeLine_____std__less_TVector_TTypeLine____std__allocator_std__pair_TVector_TTypeLine__const_TVector_TTypeLine_______find	ambiguous	0xccae0	0xccae0	16	extent class would be identical; stock signature (27 instr) not found in h6 (h7 matches 0)
-std__vector_TTypeLine_pool_allocator_TTypeLine_____M_insert_aux	ambiguous	0xccae0	0xccae0	16	extent class would be identical; stock signature (96 instr) not found in h6 (h7 matches 0)
-std____uninitialized_copy_aux___gnu_cxx____normal_iterator_TTypeLine__std__vector_TTypeLine_pool_allocator_TTypeLine______gnu_cxx____normal_iterator_TTypeLine__std__vector_TTypeLine_pool_allocator_TTypeLine____	ambiguous	0xccae0	0xccae0	16	extent class would be identical; stock signature (23 instr) not found in h6 (h7 matches 0)
-__ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0_T1_ERKS7_S9_	ambiguous	0xcd0b0	0xcd0b0	64	extent class would be identical; stock signature (16 instr) not found in h6 (h7 matches 0)
-std__vector_int_pool_allocator_int_____M_insert_aux	ambiguous	0xcd0b0	0xcd0b0	64	extent class would be identical; stock signature (63 instr) not found in h6 (h7 matches 0)
-std___Rb_tree_std__string_std__pair_std__string_const_TBehavior__std___Select1st_std__pair_std__string_const_TBehavior___std__less_std__string__pool_allocator_std__pair_std__string_const_TBehavior_____find	ambiguous	0xcd0b0	0xcd0b0	64	extent class would be identical; stock signature (72 instr) not found in h6 (h7 matches 0)
+TFunction__getMangledName	identical-by-extent	0xccae0	0xccae0	16	whole-extent argument (corpus-order member of extent at h6 0xccae0; row not individually placed): stock signature occurs 15 times in h6, 16 in h7
+std___Rb_tree_TVector_TTypeLine___std__pair_TVector_TTypeLine__const_TVector_TTypeLine____std___Select1st_std__pair_TVector_TTypeLine__const_TVector_TTypeLine_____std__less_TVector_TTypeLine____std__allocator_std__pair_TVector_TTypeLine__const_TVector_TTypeLine_______find	identical-by-extent	0xccae0	0xccae0	16	whole-extent argument (corpus-order member of extent at h6 0xccae0; row not individually placed): stock signature (27 instr) not found in h6 (h7 matches 0)
+std__vector_TTypeLine_pool_allocator_TTypeLine_____M_insert_aux	identical-by-extent	0xccae0	0xccae0	16	whole-extent argument (corpus-order member of extent at h6 0xccae0; row not individually placed): stock signature (96 instr) not found in h6 (h7 matches 0)
+std____uninitialized_copy_aux___gnu_cxx____normal_iterator_TTypeLine__std__vector_TTypeLine_pool_allocator_TTypeLine______gnu_cxx____normal_iterator_TTypeLine__std__vector_TTypeLine_pool_allocator_TTypeLine____	identical-by-extent	0xccae0	0xccae0	16	whole-extent argument (corpus-order member of extent at h6 0xccae0; row not individually placed): stock signature (23 instr) not found in h6 (h7 matches 0)
+__ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0_T1_ERKS7_S9_	identical-by-extent	0xcd0b0	0xcd0b0	64	whole-extent argument (corpus-order member of extent at h6 0xcd0b0; row not individually placed): stock signature (16 instr) not found in h6 (h7 matches 0)
+std__vector_int_pool_allocator_int_____M_insert_aux	identical-by-extent	0xcd0b0	0xcd0b0	64	whole-extent argument (corpus-order member of extent at h6 0xcd0b0; row not individually placed): stock signature (63 instr) not found in h6 (h7 matches 0)
+std___Rb_tree_std__string_std__pair_std__string_const_TBehavior__std___Select1st_std__pair_std__string_const_TBehavior___std__less_std__string__pool_allocator_std__pair_std__string_const_TBehavior_____find	identical-by-extent	0xcd0b0	0xcd0b0	64	whole-extent argument (corpus-order member of extent at h6 0xcd0b0; row not individually placed): stock signature (72 instr) not found in h6 (h7 matches 0)
 __ZN13TShHandleBaseD1Ev	identical	0xcd360	0xcd360	32	
 __ZN13TShHandleBaseD0Ev	identical	0xcd380	0xcd380	32	
 TShHandleBase__getAsCompiler	identical	0xcd3a0	0xcd3a0	16	

@@ -1,0 +1,48 @@
+GLDriver nm text extents 4471 identical/disp-norm 4439 not 32
+__mh_bundle_header 0x0 3328 rows-in-extent 0 changed 0 | 
+gld_resetNotificationSettings 0x1f9e0 32 rows-in-extent 1 changed 1 | 
+gld_readbackTextureLevel 0x31900 1488 rows-in-extent 1 changed 1 | 
+gldUpdateTextureTargetDirtyMask 0x36560 144 rows-in-extent 1 changed 1 | 
+gldResetProgramEntryDefaults 0x4cbd0 208 rows-in-extent 1 changed 1 | 
+gldRemoveProgramFromList 0x4d1c0 208 rows-in-extent 1 changed 1 | 
+extvsGetSymbolStorageInfo 0x556a0 208 rows-in-extent 1 changed 1 | 
+extvsInitLimits 0x638f8 36 rows-in-extent 1 changed 1 | 
+extvsPrepareHardwareProgram 0x6dd50 10656 rows-in-extent 1 changed 1 | 
+arbfpInitResourceLimits 0x8edc0 128 rows-in-extent 1 changed 1 | 
+gld_transformClipPlanes 0xb2ea0 480 rows-in-extent 1 changed 1 | 
+WriteMask__fromUsedLanes 0x1068d0 304 rows-in-extent 3 changed 3 | 
+IRInst__query68AndWord4fNotMasked 0x1222e0 384 rows-in-extent 3 changed 2 | IRInst__query68AndWord4fNotMasked
+Compiler__initStaticLocals 0x129bd8 39860 rows-in-extent 1 changed 1 | 
+KhanVs__vslot22_appendRegisterBindingWithLaneArrays 0x13dae8 124 rows-in-extent 1 changed 1 | 
+RegAlloc__emitSpillStore 0x145614 1328 rows-in-extent 1 changed 1 | 
+FudoPs__vslot69_shouldFlattenIf 0x146674 524 rows-in-extent 1 changed 1 | 
+RegAlloc__insertSpillCode 0x14ac20 3728 rows-in-extent 1 changed 1 | 
+ValueKey__simplifyModifiersAndAddressing 0x197fd0 4312 rows-in-extent 1 changed 1 | 
+R520SchedModel__vslot2_reset 0x1a86fc 96 rows-in-extent 1 changed 1 | 
+DList__pushBack 0x1acefc 36 rows-in-extent 1 changed 1 | 
+DList__pushFront 0x1ae618 88 rows-in-extent 1 changed 1 | 
+R300MachineAssembler__setTempDestination 0x1b1108 200 rows-in-extent 1 changed 1 | 
+R300MachineAssembler__setOutputDestination 0x1b11d0 284 rows-in-extent 1 changed 1 | 
+R300VMachineAssembler__copyControlFlowToOutput 0x1b3844 140 rows-in-extent 1 changed 1 | 
+R300VMachineAssembler__transitionState 0x1b664c 168 rows-in-extent 1 changed 1 | 
+R300VMachineAssembler__vslot14_assembleInstruction 0x1b71a8 568 rows-in-extent 1 changed 1 | 
+R520MachineAssembler__vslot79_setTexCompareFlags 0x1b9b90 400 rows-in-extent 1 changed 1 | 
+R520MachineAssembler__vslot72_setTempDestination 0x1bbbb0 208 rows-in-extent 1 changed 1 | 
+R520MachineAssembler__vslot74_setPredicateSetDestination 0x1bbc80 608 rows-in-extent 1 changed 1 | 
+R520MachineAssembler__vslot73_setOutputDestination 0x1bbee0 464 rows-in-extent 1 changed 1 | 
+R520MachineAssembler__vslot23_emitTexRecord 0x1bc0b0 2544 rows-in-extent 1 changed 1 | 
+libGLProgrammability nm text extents 1985 identical/disp-norm 1972 not 13
+__mh_dylib_header 0x0 4448 rows-in-extent 0 changed 0 | 
+_macro_scan 0xf750 432 rows-in-extent 1 changed 1 | 
+_byte_scan 0x11b70 4208 rows-in-extent 1 changed 1 | 
+_PopScope 0x13210 48 rows-in-extent 1 changed 1 | 
+__ZN13TParseContext12unaryOpErrorEiPcSbIcSt11char_traitsIcE14pool_allocatorIcEE 0x201e0 96 rows-in-extent 1 changed 1 | 
+__ZN13TParseContext21constructorErrorCheckEiP11TIntermNodeR9TFunction9TOperatorP5TType 0x20b10 2592 rows-in-extent 1 changed 1 | 
+__ZN20TIntermConstantUnion4foldE9TOperatorP12TIntermTypedR9TInfoSinkb 0x215c0 16208 rows-in-extent 1 changed 1 | 
+__Z5yylexP7YYSTYPEPv 0x30570 4464 rows-in-extent 1 changed 1 | 
+__Z7yyparsePv 0x316e0 49344 rows-in-extent 1 changed 1 | 
+__ZN16TIntermAggregate11compileNodeEP17TPPStreamCompiler 0x528b0 7328 rows-in-extent 1 changed 1 | 
+_InterpreterEmulateOp 0x63e00 26032 rows-in-extent 1 changed 1 | 
+_PPCRuntimeCompilerWriteEpilogAV 0x746c0 352 rows-in-extent 1 changed 1 | 
+_PPEmulatorVariableSwizzleFromMask 0x7ec20 128 rows-in-extent 1 changed 1 | 
+FIN
