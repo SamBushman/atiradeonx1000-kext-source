@@ -46,7 +46,7 @@ GLDriver	Arena__alloc	VERIFIED-DIFFERENTIAL	i	D	C	i
 GLDriver	Arena__allocZeroed	VERIFIED-DIFFERENTIAL	i	D	L*	i
 GLDriver	Arena__bytesInUse	NOT-ESTABLISHED	v	D	L	i
 GLDriver	Arena__free	VERIFIED-DIFFERENTIAL	v	L*	L*	-
-GLDriver	Arena__grow	NO-EVIDENCE	v	L	L	-
+GLDriver	Arena__grow	NO-EVIDENCE	v	D*	C	i
 GLDriver	Array4__contains	NOT-ESTABLISHED	i	D	L	i
 GLDriver	Array__firstIndexOfEntry	NO-EVIDENCE	i	DL	L	i
 GLDriver	Backend__bindingSlotsSequential	NOT-ESTABLISHED	v	D	L	i
@@ -103,7 +103,7 @@ GLDriver	Block__hasMultiplePredecessors	PROVEN-STATIC	i	D	L	i
 GLDriver	Block__hasMultipleSuccessors	PROVEN-STATIC	i	D	L	i
 GLDriver	Block__hasSuccessors	PROVEN-STATIC	i	D	L	i
 GLDriver	Block__initVectors	NOT-ESTABLISHED	v	D*	C	i
-GLDriver	Block__insertAtStart	NOT-ESTABLISHED	v	L	L	-
+GLDriver	Block__insertAtStart	NOT-ESTABLISHED	v	D	C	i
 GLDriver	Block__insertInstAfter	NOT-ESTABLISHED	v	D*	L*	i
 GLDriver	Block__insertInstBefore	NOT-ESTABLISHED	v	D*	L*	i
 GLDriver	Block__isAncestorOf	NOT-ESTABLISHED	i	D	L	i
@@ -116,7 +116,7 @@ GLDriver	Block__loopStart	NOT-ESTABLISHED	i	D	L*	i
 GLDriver	Block__loopStep	NOT-ESTABLISHED	i	D	L*	i
 GLDriver	Block__loopUnrollCount	NOT-ESTABLISHED	i	D	L*	i
 GLDriver	Block__materializePendingMovs	NOT-ESTABLISHED	i	D	L*	i
-GLDriver	Block__moveProducersBefore	NO-EVIDENCE	v	L	L	-
+GLDriver	Block__moveProducersBefore	NO-EVIDENCE	v	C	C	i
 GLDriver	Block__nearestCommonAncestor	NOT-ESTABLISHED	i	D	C	i
 GLDriver	Block__nextUnvisitedSuccessor	NOT-ESTABLISHED	i	DL	L	i
 GLDriver	Block__phiOperandIndexForPredecessor	NO-EVIDENCE	i	D	C	i
@@ -125,9 +125,9 @@ GLDriver	Block__predecessorIndex	NOT-ESTABLISHED	i	D	L	i
 GLDriver	Block__prependInst	NOT-ESTABLISHED	v	D*	L*	i
 GLDriver	Block__rebuildAddMulTreesWhereProfitable	NOT-ESTABLISHED	v	C	C	i
 GLDriver	Block__recordDefinition	NOT-ESTABLISHED	v			-
-GLDriver	Block__replaceRegionEdges	NOT-ESTABLISHED	v	L	L	-
+GLDriver	Block__replaceRegionEdges	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	Block__resolveRedirect	NOT-ESTABLISHED	v	D	C	i
-GLDriver	Block__scanBranchConeForFetchAndInterp	NO-EVIDENCE	v	L	L	-
+GLDriver	Block__scanBranchConeForFetchAndInterp	NO-EVIDENCE	v	D*	C	i
 GLDriver	Block__setField0xb8AndChildren	PROVEN-STATIC	v	D	L	i
 GLDriver	Block__splitEdge	NOT-ESTABLISHED	v			-
 GLDriver	Block__splitEdgeAndConnect	NO-EVIDENCE	v			-
@@ -146,8 +146,8 @@ GLDriver	BreakBlock__ctor_ec0c8	NO-EVIDENCE	v	C	C	i
 GLDriver	BreakBlock__deleting_dtor	NO-EVIDENCE	v	D	L	i
 GLDriver	BreakBlock__dtor	NO-EVIDENCE	v			-
 GLDriver	BreakBlock__getKindName	NO-EVIDENCE	v	D	L	i
-GLDriver	BreakOrContinueBlock__ctor_eac08	NOT-ESTABLISHED	v	L	L	-
-GLDriver	BreakOrContinueBlock__ctor_eac60	NOT-ESTABLISHED	v	L	L	-
+GLDriver	BreakOrContinueBlock__ctor_eac08	NOT-ESTABLISHED	v	C	C	i
+GLDriver	BreakOrContinueBlock__ctor_eac60	NOT-ESTABLISHED	v	C	C	i
 GLDriver	BreakOrContinueBlock__deleting_dtor	NO-EVIDENCE	v	D	L	i
 GLDriver	BreakOrContinueBlock__dtor	NO-EVIDENCE	v			-
 GLDriver	ChipShaders__release	NOT-ESTABLISHED	v	C	C	i
@@ -169,7 +169,7 @@ GLDriver	Compiler__bumpStatsCounter100	PROVEN-SEMANTIC	v	D	L	i
 GLDriver	Compiler__clearOptionBit	VERIFIED-DIFFERENTIAL	v	L	L	-
 GLDriver	Compiler__clearOutputChunks	NOT-ESTABLISHED	v	L	L	-
 GLDriver	Compiler__compile	NOT-ESTABLISHED	v	D	L*	i
-GLDriver	Compiler__compileStages	NOT-ESTABLISHED	v	L*	L*	-
+GLDriver	Compiler__compileStages	NOT-ESTABLISHED	v	C	C	i
 GLDriver	Compiler__compileWithRetry	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	Compiler__createFromRequest	NO-EVIDENCE	v	C	C	i
 GLDriver	Compiler__createFromRequest_da0c0	NO-EVIDENCE	v	C	C	i
@@ -190,7 +190,7 @@ GLDriver	Compiler__getOrCreateLoadConst2	NO-EVIDENCE	i	L*	L*	-
 GLDriver	Compiler__getOrCreateLoadConst3	NO-EVIDENCE	i	L*	L*	-
 GLDriver	Compiler__getOrCreateLoadConst4	NO-EVIDENCE	i	L*	L*	-
 GLDriver	Compiler__getOrCreateLoadConstN	NO-EVIDENCE	v	D	L*	i
-GLDriver	Compiler__getOrCreateSlotObject	NOT-ESTABLISHED	v	L	L	-
+GLDriver	Compiler__getOrCreateSlotObject	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	Compiler__initStaticLocals	NO-EVIDENCE	v			-
 GLDriver	Compiler__init_e1920	NO-EVIDENCE	v	D*	C	i
 GLDriver	Compiler__init_e1a48	NO-EVIDENCE	v	D*	C	i
@@ -208,16 +208,16 @@ GLDriver	Compiler__propagateFlag5a1Bit1	PROVEN-STATIC	v	L	L	-
 GLDriver	Compiler__releaseChipAndPools	NOT-ESTABLISHED	v	C	C	i
 GLDriver	Compiler__releaseOutputBuffer	NOT-ESTABLISHED	v	C	C	i
 GLDriver	Compiler__resetOutputBufferState	PROVEN-SEMANTIC	v	L	L	-
-GLDriver	Compiler__resetPerStageState	VERIFIED-DIFFERENTIAL	v	L	L	-
+GLDriver	Compiler__resetPerStageState	VERIFIED-DIFFERENTIAL	v	D*	C	i
 GLDriver	Compiler__resetState	NOT-ESTABLISHED	v			-
 GLDriver	Compiler__resetValueNumbers	PROVEN-STATIC	v	L	L	-
 GLDriver	Compiler__selectBlockByProgramFlags	PROVEN-SEMANTIC	i	D	L	i
 GLDriver	Compiler__selectEntry534ByProgramFlags	PROVEN-SEMANTIC	v	D	L	i
 GLDriver	Compiler__selectLimitsForShaderKind	NOT-ESTABLISHED	v	L	L	-
-GLDriver	Compiler__setBitInSelectedBlock98	NO-EVIDENCE	v	L	L	-
-GLDriver	Compiler__setBitInSelectedBlockB8	NO-EVIDENCE	v	L	L	-
-GLDriver	Compiler__setBitInSelectedBlockD8	NO-EVIDENCE	v	L	L	-
-GLDriver	Compiler__setDefaultOptions	VERIFIED-DIFFERENTIAL	v	L	L	-
+GLDriver	Compiler__setBitInSelectedBlock98	NO-EVIDENCE	v	D*	C	i
+GLDriver	Compiler__setBitInSelectedBlockB8	NO-EVIDENCE	v	D*	C	i
+GLDriver	Compiler__setBitInSelectedBlockD8	NO-EVIDENCE	v	D*	C	i
+GLDriver	Compiler__setDefaultOptions	VERIFIED-DIFFERENTIAL	v	D*	C	i
 GLDriver	Compiler__setHardwareFamily	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	Compiler__setOption	NO-EVIDENCE	v	L*	L*	-
 GLDriver	Compiler__setOptionBit	PROVEN-SEMANTIC	v	L	L	-
@@ -243,7 +243,7 @@ GLDriver	ConstKey__lanes3	PROVEN-STATIC	v	D	L	i
 GLDriver	ConstKey__lanes4	PROVEN-SEMANTIC	v	D	L	i
 GLDriver	ConstRecord__emitStores	NOT-ESTABLISHED	v	D*	L*	i
 GLDriver	ConstRecord__findInTable	NOT-ESTABLISHED	v			-
-GLDriver	ConstRecord__insertSwizzleVariants	NOT-ESTABLISHED	v	L	L	-
+GLDriver	ConstRecord__insertSwizzleVariants	NOT-ESTABLISHED	v	C	C	i
 GLDriver	ConstRecords__fillFloat4	PROVEN-SEMANTIC	v	L	L	-
 GLDriver	ConstantSlots__rowsCompatible	NO-EVIDENCE	i	D	L	i
 GLDriver	ConstantSlots__tryAddToRow	NOT-ESTABLISHED	i	D	L	i
@@ -276,7 +276,7 @@ GLDriver	DestToken__componentWordMatchesHighFields	NO-EVIDENCE	v	D	L	i
 GLDriver	DestToken__componentWordMatchesLowFields	NO-EVIDENCE	i	D	L	i
 GLDriver	DominatorTree__compress	NOT-ESTABLISHED	v	D	C	i
 GLDriver	DominatorTree__compute	NO-EVIDENCE	v	D	L	i
-GLDriver	DominatorTree__computeDominanceFrontiers	NOT-ESTABLISHED	v	L	L	-
+GLDriver	DominatorTree__computeDominanceFrontiers	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	DominatorTree__ctor_f7bf4	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	DominatorTree__ctor_f7cd8	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	DominatorTree__dfsNumber	NOT-ESTABLISHED	v	D	C	i
@@ -302,8 +302,8 @@ GLDriver	ExitBlock__ctor_eab2c	NO-EVIDENCE	v	C	C	i
 GLDriver	ExitBlock__deleting_dtor	NO-EVIDENCE	v	D	L	i
 GLDriver	ExitBlock__dtor	NO-EVIDENCE	v			-
 GLDriver	ExitBlock__getKindName	NO-EVIDENCE	v	D	L	i
-GLDriver	ExportAddress__ctor_1260f4	NO-EVIDENCE	v	L	L	-
-GLDriver	ExportAddress__ctor_12614c	NO-EVIDENCE	v	L	L	-
+GLDriver	ExportAddress__ctor_1260f4	NO-EVIDENCE	v	C	C	i
+GLDriver	ExportAddress__ctor_12614c	NO-EVIDENCE	v	C	C	i
 GLDriver	ExportAddress__deleting_dtor	NO-EVIDENCE	v	L	L	-
 GLDriver	ExportAddress__dtor	NO-EVIDENCE	v	L	L	-
 GLDriver	ExportSlot__clone	NOT-ESTABLISHED	v	D	C	i
@@ -331,7 +331,7 @@ GLDriver	FudoChip__deleting_dtor	NO-EVIDENCE	v			-
 GLDriver	FudoChip__dtor	NO-EVIDENCE	v	L	L	-
 GLDriver	FudoChip__vslot2	PROVEN-STATIC	v	L	L	-
 GLDriver	FudoPs__classifyLiteralOperand	NO-EVIDENCE	v	D	L	i
-GLDriver	FudoPs__createSchedModels	NOT-ESTABLISHED	v	L	L	-
+GLDriver	FudoPs__createSchedModels	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	FudoPs__ctor_191efc	NO-EVIDENCE	v			-
 GLDriver	FudoPs__ctor_1920e0	NO-EVIDENCE	v			-
 GLDriver	FudoPs__deleting_dtor	NO-EVIDENCE	v			-
@@ -347,7 +347,7 @@ GLDriver	FudoPs__vslot59_tryEncodeSourceConstant	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	FudoPs__vslot69_shouldFlattenIf	NO-EVIDENCE	v	D	L	i
 GLDriver	FudoPs__vslot85_findOrEncodeConstantVector	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	FudoPs__vslot96_installHardwareTables	VERIFIED-DIFFERENTIAL	v	L	L	-
-GLDriver	FudoVs__createSchedModels	NOT-ESTABLISHED	v	L	L	-
+GLDriver	FudoVs__createSchedModels	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	FudoVs__ctor_12a808	NO-EVIDENCE	v	L*	L*	-
 GLDriver	FudoVs__ctor_12a8bc	NO-EVIDENCE	v	L*	L*	-
 GLDriver	FudoVs__vslot8_failNotSupported	UNCOVERED	v	D	C	i
@@ -358,20 +358,20 @@ GLDriver	FuncEndBlock__ctor_eb378	NOT-ESTABLISHED	v	C	C	i
 GLDriver	FuncEndBlock__deleting_dtor	NO-EVIDENCE	v	D	L	i
 GLDriver	FuncEndBlock__dtor	NO-EVIDENCE	v			-
 GLDriver	FuncEndBlock__getKindName	NO-EVIDENCE	v	D	L	i
-GLDriver	HashTableIterator__advance	NO-EVIDENCE	v	L	L	-
+GLDriver	HashTableIterator__advance	NO-EVIDENCE	v	D*	C	i
 GLDriver	HashTableIterator__begin	PROVEN-SEMANTIC	v			-
 GLDriver	HashTable__destroy_1943f0	NO-EVIDENCE	v			-
 GLDriver	HashTable__destroy_194504	NO-EVIDENCE	v			-
 GLDriver	HashTable__find	NO-EVIDENCE	i	D	L	i
 GLDriver	HashTable__findEntry	NO-EVIDENCE	v	D	L	i
-GLDriver	HashTable__grow	NO-EVIDENCE	v	L	L	-
-GLDriver	HashTable__grow_194e44	NO-EVIDENCE	v	L	L	-
+GLDriver	HashTable__grow	NO-EVIDENCE	v	D*	C	i
+GLDriver	HashTable__grow_194e44	NO-EVIDENCE	v	D*	C	i
 GLDriver	HashTable__insert	NO-EVIDENCE	v	L*	L*	-
 GLDriver	HashTable__insert_1950e0	NO-EVIDENCE	v	L*	L*	-
 GLDriver	HashTable__remove	NO-EVIDENCE	v	D	L	i
 GLDriver	HwChip__deleting_dtor	NO-EVIDENCE	v	DL	L	i
 GLDriver	HwChip__dtor	NO-EVIDENCE	v	L	L	-
-GLDriver	HwLimits__buildInterferenceGraph	NOT-ESTABLISHED	v	L	L	-
+GLDriver	HwLimits__buildInterferenceGraph	NOT-ESTABLISHED	v	C	C	i
 GLDriver	HwLimits__computeBlockLiveness	NOT-ESTABLISHED	v	D*	L*	i
 GLDriver	HwLimits__deleting_dtor	NO-EVIDENCE	v	D	L	i
 GLDriver	HwLimits__dtor	NO-EVIDENCE	v	L	L	-
@@ -389,7 +389,7 @@ GLDriver	HwLimits__vslot8_failNotSupported	UNCOVERED	v	D	C	i
 GLDriver	HwLimits__vslot9_failNotSupported	NO-EVIDENCE	v	D	C	i
 GLDriver	ILReader__appendBoolConst	NO-EVIDENCE	v	D*	C	i
 GLDriver	ILReader__appendFloatConst	NO-EVIDENCE	v			-
-GLDriver	ILReader__appendIntConst	NO-EVIDENCE	v	L	L	-
+GLDriver	ILReader__appendIntConst	NO-EVIDENCE	v	D*	C	i
 GLDriver	ILReader__atFirstInst	PROVEN-STATIC	i	D	L	i
 GLDriver	ILReader__beginRewrittenReplay_e5384	NO-EVIDENCE	v	D*	L*	i
 GLDriver	ILReader__beginRewrittenReplay_e547c	NO-EVIDENCE	v	D*	L*	i
@@ -407,7 +407,7 @@ GLDriver	ILReader__topScopeOpcode	PROVEN-SEMANTIC	i	D	L	i
 GLDriver	IRAlu__ctor_107154	NO-EVIDENCE	v	L	L	-
 GLDriver	IRAlu__ctor_1071a8	NO-EVIDENCE	v	L	L	-
 GLDriver	IRAlu__getKindName	NO-EVIDENCE	v	D	CL	i
-GLDriver	IRBinary__ctor_107eec	NO-EVIDENCE	v	L*	L*	-
+GLDriver	IRBinary__ctor_107eec	NO-EVIDENCE	v	C	C	i
 GLDriver	IRBinary__new_1081c0	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	IRCmp1S__ctor_10a620	NOT-ESTABLISHED	v	L*	L*	-
 GLDriver	IRCmp1S__ctor_10a6bc	NOT-ESTABLISHED	v	L*	L*	-
@@ -416,19 +416,19 @@ GLDriver	IRCmp2__ctor_107fd0	NOT-ESTABLISHED	v	L*	L*	-
 GLDriver	IRCmp2__ctor_1080e0	NOT-ESTABLISHED	v	L*	L*	-
 GLDriver	IRCmp2__getKindName	NO-EVIDENCE	v	D	L	i
 GLDriver	IREndCallRoutine__acceptCallPseudo	PROVEN-STATIC	v			-
-GLDriver	IREndCallRoutine__ctor_10aa24	NO-EVIDENCE	v	L*	L*	-
-GLDriver	IREndCallRoutine__ctor_10aa7c	NO-EVIDENCE	v	L*	L*	-
+GLDriver	IREndCallRoutine__ctor_10aa24	NO-EVIDENCE	v	C	C	i
+GLDriver	IREndCallRoutine__ctor_10aa7c	NO-EVIDENCE	v	C	C	i
 GLDriver	IREndMakeCall__acceptCallPseudo	PROVEN-STATIC	v	D	C	i
-GLDriver	IREndMakeCall__ctor_10a974	NO-EVIDENCE	v	L*	L*	-
-GLDriver	IREndMakeCall__ctor_10a9cc	NO-EVIDENCE	v	L*	L*	-
-GLDriver	IREntry__ctor_108d10	NO-EVIDENCE	v	L*	L*	-
-GLDriver	IREntry__ctor_108d5c	NO-EVIDENCE	v	L*	L*	-
+GLDriver	IREndMakeCall__ctor_10a974	NO-EVIDENCE	v	C	C	i
+GLDriver	IREndMakeCall__ctor_10a9cc	NO-EVIDENCE	v	C	C	i
+GLDriver	IREntry__ctor_108d10	NO-EVIDENCE	v	C	C	i
+GLDriver	IREntry__ctor_108d5c	NO-EVIDENCE	v	C	C	i
 GLDriver	IREntry__getKindName	NO-EVIDENCE	v	D	L	i
-GLDriver	IRExit__ctor_108da8	NO-EVIDENCE	v	L*	L*	-
-GLDriver	IRExit__ctor_108df4	NO-EVIDENCE	v	L*	L*	-
+GLDriver	IRExit__ctor_108da8	NO-EVIDENCE	v	C	C	i
+GLDriver	IRExit__ctor_108df4	NO-EVIDENCE	v	C	C	i
 GLDriver	IRExit__getKindName	NO-EVIDENCE	v	D	L	i
-GLDriver	IRExportColorAndFog__ctor_108870	NO-EVIDENCE	v	L	L	-
-GLDriver	IRExportColorAndFog__ctor_1088c4	NO-EVIDENCE	v	L	L	-
+GLDriver	IRExportColorAndFog__ctor_108870	NO-EVIDENCE	v	C	C	i
+GLDriver	IRExportColorAndFog__ctor_1088c4	NO-EVIDENCE	v	C	C	i
 GLDriver	IRExport__ctor_1085b0	NOT-ESTABLISHED	v	D*	L*	i
 GLDriver	IRExport__ctor_108918	NOT-ESTABLISHED	v	D*	L*	i
 GLDriver	IRFetch__ctor_106ffc	NO-EVIDENCE	v	L*	L*	-
@@ -438,23 +438,23 @@ GLDriver	IRGeomExport__ctor_1086e8	NO-EVIDENCE	v	D*	C	i
 GLDriver	IRGeomExport__ctor_108770	NO-EVIDENCE	v	D*	C	i
 GLDriver	IRGeomExport__ctor_1087f0	NO-EVIDENCE	v	D*	C	i
 GLDriver	IRGeomExport__ctor_108a50	NO-EVIDENCE	v	D*	C	i
-GLDriver	IRHeader__ctor_108c68	NO-EVIDENCE	v	L*	L*	-
-GLDriver	IRHeader__ctor_108cbc	NO-EVIDENCE	v	L*	L*	-
-GLDriver	IRImmedConstBuff__ctor_109acc	NO-EVIDENCE	v	L	L	-
-GLDriver	IRImmedConstBuff__ctor_109b20	NO-EVIDENCE	v	L	L	-
+GLDriver	IRHeader__ctor_108c68	NO-EVIDENCE	v	C	C	i
+GLDriver	IRHeader__ctor_108cbc	NO-EVIDENCE	v	C	C	i
+GLDriver	IRImmedConstBuff__ctor_109acc	NO-EVIDENCE	v	C	C	i
+GLDriver	IRImmedConstBuff__ctor_109b20	NO-EVIDENCE	v	C	C	i
 GLDriver	IRImmedConstBuff__getKindName	NO-EVIDENCE	v	D	L	i
 GLDriver	IRImmedConstBuff__new_109b74	NOT-ESTABLISHED	i	D	L*	i
-GLDriver	IRInst__addToUseLists	NOT-ESTABLISHED	v	L	L	-
+GLDriver	IRInst__addToUseLists	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	IRInst__advanceToChainEnd	NO-EVIDENCE	i	D	L	i
 GLDriver	IRInst__allOperandsSplat	NO-EVIDENCE	i	D	C	i
 GLDriver	IRInst__allSelectsAreHwConstants	NOT-ESTABLISHED	i	D	L	i
 GLDriver	IRInst__allSourcesDefined	NOT-ESTABLISHED	i	D	L	i
 GLDriver	IRInst__appendOperandRef	COVERED-CONTROLS-PENDING	v			-
-GLDriver	IRInst__appendSource	NOT-ESTABLISHED	v	L	L	-
+GLDriver	IRInst__appendSource	NOT-ESTABLISHED	v	C	C	i
 GLDriver	IRInst__applyAbsModifier	VERIFIED-DIFFERENTIAL	v	L	L	-
-GLDriver	IRInst__applyChannelMask	NO-EVIDENCE	v	L	L	-
+GLDriver	IRInst__applyChannelMask	NO-EVIDENCE	v	C	C	i
 GLDriver	IRInst__applyDescriptorSelects	NOT-ESTABLISHED	v	D	L	i
-GLDriver	IRInst__applyDescriptorSwizzle	NO-EVIDENCE	v	L	L	-
+GLDriver	IRInst__applyDescriptorSwizzle	NO-EVIDENCE	v	C	C	i
 GLDriver	IRInst__applyNegateModifier	VERIFIED-DIFFERENTIAL	v	L	L	-
 GLDriver	IRInst__bindOperandRegisters	NOT-ESTABLISHED	v	C	C	i
 GLDriver	IRInst__bindSourceFromValue	NOT-ESTABLISHED	v	C	C	i
@@ -485,7 +485,7 @@ GLDriver	IRInst__createMovForDest	NOT-ESTABLISHED	i	D	C	i
 GLDriver	IRInst__createWithConstantOperands	NO-EVIDENCE	i	D	C	i
 GLDriver	IRInst__ctor_10502c	NOT-ESTABLISHED	v	L*	L*	-
 GLDriver	IRInst__ctor_1051b0	NOT-ESTABLISHED	v	L*	L*	-
-GLDriver	IRInst__decrementSourceUseCounts	NOT-ESTABLISHED	v	L	L	-
+GLDriver	IRInst__decrementSourceUseCounts	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	IRInst__deleteIfUnused	NOT-ESTABLISHED	v	D	C	i
 GLDriver	IRInst__deleting_dtor	NO-EVIDENCE	v	L	L	-
 GLDriver	IRInst__destMaskHasGap	NO-EVIDENCE	i	D	L	i
@@ -590,7 +590,7 @@ GLDriver	IRInst__foldCompareConstResult	NOT-ESTABLISHED	i	D	L	i
 GLDriver	IRInst__foldCompareResultIntoCopy	NOT-ESTABLISHED	i	D	L*	i
 GLDriver	IRInst__foldConstantFactor	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	IRInst__foldConstantSourceSwizzle	NO-EVIDENCE	v	D*	C	i
-GLDriver	IRInst__foldConstantSourcesIntoClone	NOT-ESTABLISHED	v	L*	L*	-
+GLDriver	IRInst__foldConstantSourcesIntoClone	NOT-ESTABLISHED	v	C	C	i
 GLDriver	IRInst__foldMovSourceSelect	NOT-ESTABLISHED	v	D	C	i
 GLDriver	IRInst__foldResultScaleIntoUsers	NOT-ESTABLISHED	i	D	L	i
 GLDriver	IRInst__getCompareCondition	NOT-ESTABLISHED	i	D	L	i
@@ -632,7 +632,7 @@ GLDriver	IRInst__makeLiteralVec4Float	NO-EVIDENCE	v	L*	L*	-
 GLDriver	IRInst__makeLiteralVec4Int	NO-EVIDENCE	v	L*	L*	-
 GLDriver	IRInst__markOpcode13After12	PROVEN-STATIC	v	L	L	-
 GLDriver	IRInst__maskUnusedLanesOfOperand	NOT-ESTABLISHED	v	D*	C	i
-GLDriver	IRInst__mergeDestMasksIntoFirst	NOT-ESTABLISHED	v	L	L	-
+GLDriver	IRInst__mergeDestMasksIntoFirst	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	IRInst__needsNoSchedulerNode	NO-EVIDENCE	i	D	L	i
 GLDriver	IRInst__newOpcode8c	NOT-ESTABLISHED	v	D	C	i
 GLDriver	IRInst__noUseBetween	NO-EVIDENCE	i	D	C	i
@@ -649,36 +649,36 @@ GLDriver	IRInst__query68AndWord4fNotMasked	NO-EVIDENCE	i	D	L	i
 GLDriver	IRInst__readLastOperand	PROVEN-STATIC	v	L	L	-
 GLDriver	IRInst__redirectDestThroughNewMov	NOT-ESTABLISHED	i	D	C	i
 GLDriver	IRInst__reduceTernaryToBinary	NOT-ESTABLISHED	v			-
-GLDriver	IRInst__reinitAsBinary	NO-EVIDENCE	v	L*	L*	-
-GLDriver	IRInst__reinitAsMov	NO-EVIDENCE	v	L	L	-
-GLDriver	IRInst__reinitAsTrinary	NO-EVIDENCE	v	L*	L*	-
-GLDriver	IRInst__reinitAsUnary	NO-EVIDENCE	v	L*	L*	-
+GLDriver	IRInst__reinitAsBinary	NO-EVIDENCE	v	C	C	i
+GLDriver	IRInst__reinitAsMov	NO-EVIDENCE	v	C	C	i
+GLDriver	IRInst__reinitAsTrinary	NO-EVIDENCE	v	C	C	i
+GLDriver	IRInst__reinitAsUnary	NO-EVIDENCE	v	C	C	i
 GLDriver	IRInst__removeDefaultSelectOperands	NOT-ESTABLISHED	v	L	L	-
 GLDriver	IRInst__removeFromList	NOT-ESTABLISHED	v			-
 GLDriver	IRInst__removeFromListEx	NOT-ESTABLISHED	v			-
-GLDriver	IRInst__removeFromSourceUserLists	NOT-ESTABLISHED	v	L	L	-
+GLDriver	IRInst__removeFromSourceUserLists	NOT-ESTABLISHED	v	D	C	i
 GLDriver	IRInst__replaceBodyKeepLinks	NOT-ESTABLISHED	v	C	C	i
 GLDriver	IRInst__replaceExtraData	VERIFIED-DIFFERENTIAL	v	C	C	i
 GLDriver	IRInst__replaceOperandsReferencing	NOT-ESTABLISHED	v	L*	L*	-
 GLDriver	IRInst__replaceWithMovOfSource	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	IRInst__resetFields	NOT-ESTABLISHED	v	L	L	-
 GLDriver	IRInst__restoreCounters	PROVEN-SEMANTIC	v	L	L	-
-GLDriver	IRInst__retargetOpcode	NO-EVIDENCE	v	L	L	-
+GLDriver	IRInst__retargetOpcode	NO-EVIDENCE	v	D*	D*	i
 GLDriver	IRInst__retargetOpcodeFromOperands	NO-EVIDENCE	v	D	D*	i
 GLDriver	IRInst__saveCounters	PROVEN-STATIC	v	L	L	-
 GLDriver	IRInst__scaleByOutputScale	NOT-ESTABLISHED	v	D	D	i
 GLDriver	IRInst__setCompareCondition	PROVEN-SEMANTIC	v	L	L	-
-GLDriver	IRInst__setConstantOperand	NO-EVIDENCE	v	L	L	-
+GLDriver	IRInst__setConstantOperand	NO-EVIDENCE	v	D*	C	i
 GLDriver	IRInst__setExtraFixed3_4_1048d4	NO-EVIDENCE	v	D*	D*	i
 GLDriver	IRInst__setExtraFixed3_4_10490c	NO-EVIDENCE	v	D*	D*	i
 GLDriver	IRInst__setExtraFixed3_4_104944	NO-EVIDENCE	v	D*	D*	i
-GLDriver	IRInst__setExtraOperandSource	NOT-ESTABLISHED	v	L	L	-
+GLDriver	IRInst__setExtraOperandSource	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	IRInst__setHardwareRegisterAndAdd	VERIFIED-DIFFERENTIAL	v			-
 GLDriver	IRInst__setIntConstantOperand4	NO-EVIDENCE	v	L*	L*	-
 GLDriver	IRInst__setLastOperandFromRecord	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	IRInst__setLiteralOperandAndSource	NO-EVIDENCE	v	L*	L*	-
 GLDriver	IRInst__setOperandRef	NOT-ESTABLISHED	v	C	C	i
-GLDriver	IRInst__setOperandSource	NOT-ESTABLISHED	v	L	L	-
+GLDriver	IRInst__setOperandSource	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	IRInst__setOperandSourceIfLegal	NOT-ESTABLISHED	i	D	L*	i
 GLDriver	IRInst__setOperandSourceRaw	NOT-ESTABLISHED	v	D*	L*	i
 GLDriver	IRInst__sourceIsSplatConstant	NO-EVIDENCE	i	D	L	i
@@ -687,8 +687,8 @@ GLDriver	IRInst__sourceLanesAllWritten_f485c	NO-EVIDENCE	i	D	L	i
 GLDriver	IRInst__sourceMatchesConstant	NO-EVIDENCE	i	D	L	i
 GLDriver	IRInst__sourceReadMaskAvoidsDestKind1	NO-EVIDENCE	i	D	L	i
 GLDriver	IRInst__sourcesAreSameValue	NOT-ESTABLISHED	i	D	L	i
-GLDriver	IRInst__storeInvertedDestMask	VERIFIED-DIFFERENTIAL	v	L	L	-
-GLDriver	IRInst__swapCompareOperands	NOT-ESTABLISHED	v	D	L	i
+GLDriver	IRInst__storeInvertedDestMask	VERIFIED-DIFFERENTIAL	v	D*	C	i
+GLDriver	IRInst__swapCompareOperands	NOT-ESTABLISHED	v	D	D*	i
 GLDriver	IRInst__swapOperands	NO-EVIDENCE	v	L	L	-
 GLDriver	IRInst__switchOpcodeVariant	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	IRInst__tryFoldOutputScale	NOT-ESTABLISHED	v	D	C	i
@@ -744,61 +744,61 @@ GLDriver	IRLoadMemBufferIndex__getKindName	NO-EVIDENCE	v	D	L	i
 GLDriver	IRLoadMemBuffer__ctor_109100	NO-EVIDENCE	v	D*	C	i
 GLDriver	IRLoadMemBuffer__ctor_10914c	NO-EVIDENCE	v	D*	C	i
 GLDriver	IRLoadMemBuffer__getKindName	NO-EVIDENCE	v	D	L	i
-GLDriver	IRLoadTemp__ctor_109348	NOT-ESTABLISHED	v	L	L	-
-GLDriver	IRLoadTemp__ctor_1093b8	NOT-ESTABLISHED	v	L	L	-
-GLDriver	IRLoadTemp__ctor_109428	NO-EVIDENCE	v	L	L	-
-GLDriver	IRLoadTemp__ctor_1094fc	NO-EVIDENCE	v	L	L	-
-GLDriver	IRLoadTemp__ctor_109554	NO-EVIDENCE	v	L	L	-
-GLDriver	IRLoadTemp__ctor_1095b4	NO-EVIDENCE	v	L	L	-
+GLDriver	IRLoadTemp__ctor_109348	NOT-ESTABLISHED	v	D*	C	i
+GLDriver	IRLoadTemp__ctor_1093b8	NOT-ESTABLISHED	v	D*	C	i
+GLDriver	IRLoadTemp__ctor_109428	NO-EVIDENCE	v	D*	C	i
+GLDriver	IRLoadTemp__ctor_1094fc	NO-EVIDENCE	v	D*	C	i
+GLDriver	IRLoadTemp__ctor_109554	NO-EVIDENCE	v	D*	C	i
+GLDriver	IRLoadTemp__ctor_1095b4	NO-EVIDENCE	v	D*	C	i
 GLDriver	IRLoadTemp__getKindName	NO-EVIDENCE	v	D	L	i
 GLDriver	IRLoadTemp__new_109480	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	IRLoadVertex__ctor_109764	NO-EVIDENCE	v	L*	L*	-
 GLDriver	IRLoadVertex__ctor_10988c	NO-EVIDENCE	v	L*	L*	-
 GLDriver	IRLoadVertex__getKindName	NO-EVIDENCE	v	D	L	i
 GLDriver	IRLoadVertex__new_109810	NOT-ESTABLISHED	i	D	L*	i
-GLDriver	IRLoad__ctor_108e40	NO-EVIDENCE	v	L*	L*	-
-GLDriver	IRLoad__ctor_109a80	NO-EVIDENCE	v	L*	L*	-
+GLDriver	IRLoad__ctor_108e40	NO-EVIDENCE	v	C	C	i
+GLDriver	IRLoad__ctor_109a80	NO-EVIDENCE	v	C	C	i
 GLDriver	IRLoad__getKindName	NO-EVIDENCE	v	D	L	i
 GLDriver	IRLoopStart__ctor_10a474	NOT-ESTABLISHED	v	L*	L*	-
 GLDriver	IRLoopStart__ctor_10a50c	NOT-ESTABLISHED	v	L*	L*	-
 GLDriver	IRLoopStart__getKindName	NO-EVIDENCE	v	DL	L	i
-GLDriver	IRMemLoad__ctor_10792c	NO-EVIDENCE	v	L	L	-
-GLDriver	IRMemLoad__ctor_107980	NO-EVIDENCE	v	L	L	-
-GLDriver	IRMemStore__ctor_1071fc	NO-EVIDENCE	v	L	L	-
-GLDriver	IRMemStore__ctor_1079d4	NO-EVIDENCE	v	L	L	-
-GLDriver	IRMerge__ctor_109bf0	NO-EVIDENCE	v	L	L	-
-GLDriver	IRMerge__ctor_109c4c	NO-EVIDENCE	v	L	L	-
-GLDriver	IRMerge__ctor_109ca8	NO-EVIDENCE	v	L	L	-
-GLDriver	IRMerge__ctor_109cfc	NO-EVIDENCE	v	L	L	-
+GLDriver	IRMemLoad__ctor_10792c	NO-EVIDENCE	v	C	C	i
+GLDriver	IRMemLoad__ctor_107980	NO-EVIDENCE	v	C	C	i
+GLDriver	IRMemStore__ctor_1071fc	NO-EVIDENCE	v	C	C	i
+GLDriver	IRMemStore__ctor_1079d4	NO-EVIDENCE	v	C	C	i
+GLDriver	IRMerge__ctor_109bf0	NO-EVIDENCE	v	C	C	i
+GLDriver	IRMerge__ctor_109c4c	NO-EVIDENCE	v	C	C	i
+GLDriver	IRMerge__ctor_109ca8	NO-EVIDENCE	v	C	C	i
+GLDriver	IRMerge__ctor_109cfc	NO-EVIDENCE	v	C	C	i
 GLDriver	IRMerge__getKindName	NO-EVIDENCE	v	D	L	i
-GLDriver	IRMix__ctor_10a140	NO-EVIDENCE	v	L	L	-
-GLDriver	IRMix__ctor_10a1c0	NO-EVIDENCE	v	L	L	-
+GLDriver	IRMix__ctor_10a140	NO-EVIDENCE	v	C	C	i
+GLDriver	IRMix__ctor_10a1c0	NO-EVIDENCE	v	C	C	i
 GLDriver	IRMix__getKindName	NO-EVIDENCE	v	D	L	i
 GLDriver	IRMix__validate	NOT-ESTABLISHED	v			-
-GLDriver	IRMov__ctor_107d38	NO-EVIDENCE	v	L	L	-
+GLDriver	IRMov__ctor_107d38	NO-EVIDENCE	v	C	C	i
 GLDriver	IRMov__new_1084b8	NOT-ESTABLISHED	i	D	L*	i
-GLDriver	IRNop__ctor_107a74	NO-EVIDENCE	v	L	L	-
-GLDriver	IRNop__ctor_107b4c	NO-EVIDENCE	v	L	L	-
-GLDriver	IROperand__copyFrom	NO-EVIDENCE	v	L	L	-
+GLDriver	IRNop__ctor_107a74	NO-EVIDENCE	v	D*	C	i
+GLDriver	IRNop__ctor_107b4c	NO-EVIDENCE	v	D*	C	i
+GLDriver	IROperand__copyFrom	NO-EVIDENCE	v	D*	D*	i
 GLDriver	IROperand__copyModifiersAndSelect	NOT-ESTABLISHED	v	D*	D*	i
 GLDriver	IROperand__copyRegisterAndSelect	PROVEN-STATIC	v	L	L	-
 GLDriver	IROperand__init	PROVEN-SEMANTIC	v	L	L	-
 GLDriver	IROperand__setModifierBits	PROVEN-SEMANTIC	v	L	L	-
-GLDriver	IRPhiNode__ctor_10a2bc	NOT-ESTABLISHED	v	L	L	-
-GLDriver	IRPhiNode__ctor_10a398	NOT-ESTABLISHED	v	L	L	-
+GLDriver	IRPhiNode__ctor_10a2bc	NOT-ESTABLISHED	v	D*	C	i
+GLDriver	IRPhiNode__ctor_10a398	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	IRPhiNode__getKindName	NO-EVIDENCE	v	D	CL	i
 GLDriver	IRPhiNode__validate	NOT-ESTABLISHED	v			-
 GLDriver	IRPhi__getUniqueSource	NOT-ESTABLISHED	i	D	L	i
-GLDriver	IRPresub1__ctor_109f00	NO-EVIDENCE	v	L*	L*	-
-GLDriver	IRPresub1__ctor_109f50	NO-EVIDENCE	v	L*	L*	-
+GLDriver	IRPresub1__ctor_109f00	NO-EVIDENCE	v	C	C	i
+GLDriver	IRPresub1__ctor_109f50	NO-EVIDENCE	v	C	C	i
 GLDriver	IRPresub1__getKindName	NO-EVIDENCE	v	D	L	i
 GLDriver	IRPresub1__validate	NO-EVIDENCE	v			-
-GLDriver	IRPresub2__ctor_10a01c	NO-EVIDENCE	v	L	L	-
-GLDriver	IRPresub2__ctor_10a070	NO-EVIDENCE	v	L	L	-
+GLDriver	IRPresub2__ctor_10a01c	NO-EVIDENCE	v	C	C	i
+GLDriver	IRPresub2__ctor_10a070	NO-EVIDENCE	v	C	C	i
 GLDriver	IRPresub2__getKindName	NO-EVIDENCE	v	D	L	i
 GLDriver	IRPresub2__validate	NO-EVIDENCE	v			-
-GLDriver	IRProjection__ctor_109dcc	NO-EVIDENCE	v	L	L	-
-GLDriver	IRProjection__ctor_109e28	NO-EVIDENCE	v	L	L	-
+GLDriver	IRProjection__ctor_109dcc	NO-EVIDENCE	v	C	C	i
+GLDriver	IRProjection__ctor_109e28	NO-EVIDENCE	v	C	C	i
 GLDriver	IRProjection__getKindName	NO-EVIDENCE	v	D	L	i
 GLDriver	IRProjection__validate	NO-EVIDENCE	v			-
 GLDriver	IRPseudo__ctor	NO-EVIDENCE	v	L	L	-
@@ -807,24 +807,24 @@ GLDriver	IRPseudo__deleting_dtor	NO-EVIDENCE	v	L	L	-
 GLDriver	IRPseudo__dtor	NO-EVIDENCE	v	L	L	-
 GLDriver	IRPseudo__getKindName	NO-EVIDENCE	v	D	L	i
 GLDriver	IRStartCallRoutine__acceptCallPseudo	PROVEN-STATIC	v			-
-GLDriver	IRStartCallRoutine__ctor_10a8a4	NO-EVIDENCE	v	L	L	-
-GLDriver	IRStartCallRoutine__ctor_10a90c	NO-EVIDENCE	v	L	L	-
+GLDriver	IRStartCallRoutine__ctor_10a8a4	NO-EVIDENCE	v	C	C	i
+GLDriver	IRStartCallRoutine__ctor_10a90c	NO-EVIDENCE	v	C	C	i
 GLDriver	IRStartMakeCall__acceptCallPseudo	PROVEN-STATIC	v			-
-GLDriver	IRStartMakeCall__ctor_10a7d4	NO-EVIDENCE	v	L	L	-
-GLDriver	IRStartMakeCall__ctor_10a83c	NO-EVIDENCE	v	L	L	-
+GLDriver	IRStartMakeCall__ctor_10a7d4	NO-EVIDENCE	v	C	C	i
+GLDriver	IRStartMakeCall__ctor_10a83c	NO-EVIDENCE	v	C	C	i
 GLDriver	IRTextureFetchGradients__ctor_107600	NO-EVIDENCE	v	C	C	i
 GLDriver	IRTextureFetchGradients__ctor_107864	NO-EVIDENCE	v	C	C	i
 GLDriver	IRTextureFetch__ctor_1074e0	NOT-ESTABLISHED	v	L*	L*	-
 GLDriver	IRTextureFetch__ctor_10764c	NOT-ESTABLISHED	v	L*	L*	-
 GLDriver	IRTextureFetch__new	NOT-ESTABLISHED	v	D	L*	i
-GLDriver	IRTrinary__ctor_1082b8	NO-EVIDENCE	v	L*	L*	-
+GLDriver	IRTrinary__ctor_1082b8	NO-EVIDENCE	v	C	C	i
 GLDriver	IRTrinary__new_108350	NOT-ESTABLISHED	v	D	L*	i
-GLDriver	IRUnary__ctor_107cec	NO-EVIDENCE	v	L*	L*	-
+GLDriver	IRUnary__ctor_107cec	NO-EVIDENCE	v	C	C	i
 GLDriver	IRUnary__new_107df4	NOT-ESTABLISHED	v	D	L*	i
-GLDriver	IRUndefined__ctor_108e8c	NO-EVIDENCE	v	L	L	-
-GLDriver	IRUndefined__ctor_108f5c	NO-EVIDENCE	v	L	L	-
-GLDriver	IRUndefined__ctor_108fb0	NO-EVIDENCE	v	L	L	-
-GLDriver	IRUndefined__ctor_10900c	NO-EVIDENCE	v	L	L	-
+GLDriver	IRUndefined__ctor_108e8c	NO-EVIDENCE	v	D*	C	i
+GLDriver	IRUndefined__ctor_108f5c	NO-EVIDENCE	v	D*	C	i
+GLDriver	IRUndefined__ctor_108fb0	NO-EVIDENCE	v	D*	C	i
+GLDriver	IRUndefined__ctor_10900c	NO-EVIDENCE	v	D*	C	i
 GLDriver	IRUndefined__getKindName	NO-EVIDENCE	v	D	L	i
 GLDriver	IRVertexFetch__ctor_107250	NO-EVIDENCE	v			-
 GLDriver	IRVertexFetch__ctor_1072d0	NO-EVIDENCE	v			-
@@ -832,8 +832,8 @@ GLDriver	IRVertexFetch__ctor_1073dc	NO-EVIDENCE	v	C	C	i
 GLDriver	IRVertexFetch__ctor_107420	NO-EVIDENCE	v	C	C	i
 GLDriver	IRVertexFetch__initSemantics	VERIFIED-DIFFERENTIAL	v	L	L	-
 GLDriver	IRVertexFetch__new	NOT-ESTABLISHED	v	D	L*	i
-GLDriver	IRZeroary__ctor_107a28	NO-EVIDENCE	v	L*	L*	-
-GLDriver	IRZeroary__ctor_107ba8	NO-EVIDENCE	v	L*	L*	-
+GLDriver	IRZeroary__ctor_107a28	NO-EVIDENCE	v	C	C	i
+GLDriver	IRZeroary__ctor_107ba8	NO-EVIDENCE	v	C	C	i
 GLDriver	IRZeroary__new	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	IfFooterStatic__accept	NOT-ESTABLISHED	v			-
 GLDriver	IfFooterStatic__clone	NOT-ESTABLISHED	v	D	L*	i
@@ -858,12 +858,12 @@ GLDriver	IfHeaderStatic__getKindName	NO-EVIDENCE	v	D	L	i
 GLDriver	IfHeader__armsAreSimple	NOT-ESTABLISHED	i	D	C	i
 GLDriver	IfHeader__canFlatten	NO-EVIDENCE	i	D	C	i
 GLDriver	IfHeader__clone	NOT-ESTABLISHED	v	D	L*	i
-GLDriver	IfHeader__convertInnerIfToCmov	NOT-ESTABLISHED	v	L	L	-
+GLDriver	IfHeader__convertInnerIfToCmov	NOT-ESTABLISHED	v	C	C	i
 GLDriver	IfHeader__ctor_ea530	NOT-ESTABLISHED	v	L*	L*	-
 GLDriver	IfHeader__ctor_ea600	NOT-ESTABLISHED	v	L*	L*	-
 GLDriver	IfHeader__ctor_ea6d0	NOT-ESTABLISHED	v	C	C	i
-GLDriver	IfHeader__ctor_eb168	NOT-ESTABLISHED	v	L	L	-
-GLDriver	IfHeader__ctor_eb248	NOT-ESTABLISHED	v	L	L	-
+GLDriver	IfHeader__ctor_eb168	NOT-ESTABLISHED	v	C	C	i
+GLDriver	IfHeader__ctor_eb248	NOT-ESTABLISHED	v	C	C	i
 GLDriver	IfHeader__ctor_eb688	NOT-ESTABLISHED	v	C	C	i
 GLDriver	IfHeader__deleting_dtor	NO-EVIDENCE	v	D	L	i
 GLDriver	IfHeader__dtor_1ce158	NO-EVIDENCE	v			-
@@ -944,7 +944,7 @@ GLDriver	Inst__foldSourceProducerIntoConsumer	NOT-ESTABLISHED	i	L*	L*	-
 GLDriver	Inst__forwardSelectToProducer_0014846c	NOT-ESTABLISHED	v	D	L	i
 GLDriver	Inst__forwardSelectToProducer_001486e8	NOT-ESTABLISHED	v	D	L	i
 GLDriver	Inst__hoistScalarMulOutOfDot	NOT-ESTABLISHED	i	D	C	i
-GLDriver	Inst__hoistToOperandBlock	NO-EVIDENCE	v	L	L	-
+GLDriver	Inst__hoistToOperandBlock	NO-EVIDENCE	v	D	C	i
 GLDriver	Inst__insertMovForExtraSource_0015f44c	NOT-ESTABLISHED	i	D	L	i
 GLDriver	Inst__insertMovForOperand	NOT-ESTABLISHED	v	D	C	i
 GLDriver	Inst__isBeforeOrSame	NOT-ESTABLISHED	i	D	L	i
@@ -977,7 +977,7 @@ GLDriver	Inst__opcodeOrSourcesDiffer	NO-EVIDENCE	i	D	L	i
 GLDriver	Inst__operandModifiersAndSelectMatch	NOT-ESTABLISHED	v	D	C	i
 GLDriver	Inst__r300Peephole_1882a4	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	Inst__r300ReassociateAddPair	NOT-ESTABLISHED	i	D	L*	i
-GLDriver	Inst__reassociateUsePair	NO-EVIDENCE	v	L	L	-
+GLDriver	Inst__reassociateUsePair	NO-EVIDENCE	v	D*	C	i
 GLDriver	Inst__reassociate_14e6e4	NOT-ESTABLISHED	v	D*	L*	i
 GLDriver	Inst__reassociate_150b94	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	Inst__replaceDuplicateInst	NOT-ESTABLISHED	v	D	L	i
@@ -1012,8 +1012,8 @@ GLDriver	InterferenceGraph__addEdgesForInst	NO-EVIDENCE	v	D*	L*	i
 GLDriver	InterferenceGraph__addNeighbour	NOT-ESTABLISHED	i	D	L*	i
 GLDriver	InterferenceGraph__addNodes	NO-EVIDENCE	v	D*	L*	i
 GLDriver	InterferenceGraph__appendToNodeList	NOT-ESTABLISHED	v	D*	L*	i
-GLDriver	InterferenceGraph__ctor_136ec4	NOT-ESTABLISHED	v	L	L	-
-GLDriver	InterferenceGraph__ctor_13719c	NOT-ESTABLISHED	v	L	L	-
+GLDriver	InterferenceGraph__ctor_136ec4	NOT-ESTABLISHED	v	D*	C	i
+GLDriver	InterferenceGraph__ctor_13719c	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	InterferenceGraph__dtor_1357d4	NOT-ESTABLISHED	v			-
 GLDriver	InterferenceGraph__dtor_135900	NOT-ESTABLISHED	v			-
 GLDriver	InterferenceGraph__growNodeArray	NO-EVIDENCE	v	D*	L*	i
@@ -1321,7 +1321,7 @@ GLDriver	IrImmedConstLoad__dtor	NO-EVIDENCE	v	L	L	-
 GLDriver	IrImmedConstLoad__opcodeInfo_atexit_dtor_op267	NO-EVIDENCE	v	L	L	-
 GLDriver	IrInt2F__deleting_dtor	NO-EVIDENCE	v			-
 GLDriver	IrInt2F__dtor	NO-EVIDENCE	v	L	L	-
-GLDriver	IrInt2F__fold	NO-EVIDENCE	v	L	L	-
+GLDriver	IrInt2F__fold	NO-EVIDENCE	v	D	L	i
 GLDriver	IrInt2F__opcodeInfo_atexit_dtor_op225	NO-EVIDENCE	v	L	L	-
 GLDriver	IrKillEFloat__deleting_dtor	NO-EVIDENCE	v			-
 GLDriver	IrKillEFloat__dtor	NO-EVIDENCE	v	L	L	-
@@ -1824,7 +1824,7 @@ GLDriver	KhanChip__ctor_10e050	NO-EVIDENCE	v	L*	L*	-
 GLDriver	KhanChip__ctor_10e114	NO-EVIDENCE	v	L*	L*	-
 GLDriver	KhanChip__deleting_dtor	NO-EVIDENCE	v			-
 GLDriver	KhanChip__dtor	NO-EVIDENCE	v	L	L	-
-GLDriver	KhanPs__createSchedModels	NOT-ESTABLISHED	v	L	L	-
+GLDriver	KhanPs__createSchedModels	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	KhanPs__ctor_128fd0	NO-EVIDENCE	v	L*	L*	-
 GLDriver	KhanPs__ctor_129130	NO-EVIDENCE	v	L*	L*	-
 GLDriver	KhanPs__deleting_dtor	NO-EVIDENCE	v			-
@@ -1844,16 +1844,16 @@ GLDriver	KhanPs__vslot62_lookupTableEntry	NO-EVIDENCE	v	D	L	i
 GLDriver	KhanPs__vslot65_isEncodableSourceSwizzle	NO-EVIDENCE	v	D	C	i
 GLDriver	KhanPs__vslot73_seedValueNumbers	NO-EVIDENCE	v	D*	C	i
 GLDriver	KhanPs__vslot74_seedConstantValueNumbers	NO-EVIDENCE	v	D*	D*	i
-GLDriver	KhanPs__vslot75_registerConstantMultiples	NO-EVIDENCE	v	L	L	-
+GLDriver	KhanPs__vslot75_registerConstantMultiples	NO-EVIDENCE	v	D*	D*	i
 GLDriver	KhanPs__vslot76_getBindingLimit	NO-EVIDENCE	v	C	C	i
 GLDriver	KhanPs__vslot78_getLimit_0x20Or0x40	PROVEN-STATIC	v	D	L	i
 GLDriver	KhanPs__vslot85_findOrEncodeConstantVector	NOT-ESTABLISHED	v	D	C	i
-GLDriver	KhanPs__vslot87_assignInterpolatorBindings	NOT-ESTABLISHED	v	L	L	-
+GLDriver	KhanPs__vslot87_assignInterpolatorBindings	NOT-ESTABLISHED	v	C	C	i
 GLDriver	KhanPs__vslot8_failNotSupported	UNCOVERED	v	D	C	i
 GLDriver	KhanPs__vslot90_isProgramKind1	PROVEN-STATIC	v	D	L	i
 GLDriver	KhanPs__vslot96_installHardwareTables	VERIFIED-DIFFERENTIAL	v	L	L	-
 GLDriver	KhanPs__vslot9_createCompareInst	NOT-ESTABLISHED	v	D	L*	i
-GLDriver	KhanVs__createSchedModels	NOT-ESTABLISHED	v	L	L	-
+GLDriver	KhanVs__createSchedModels	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	KhanVs__ctor_12a578	NO-EVIDENCE	v	L*	L*	-
 GLDriver	KhanVs__ctor_12a6c0	NO-EVIDENCE	v	L*	L*	-
 GLDriver	KhanVs__deleting_dtor_1d84ac	NO-EVIDENCE	v			-
@@ -1879,7 +1879,7 @@ GLDriver	KhanVs__vslot76_getBindingLimits	NO-EVIDENCE	v	C	C	i
 GLDriver	KhanVs__vslot77_getBindingLimits	NO-EVIDENCE	v	C	C	i
 GLDriver	KhanVs__vslot85_findOrEncodeConstantVector	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	KhanVs__vslot88_assignOutputBindings	NOT-ESTABLISHED	v	L*	L*	-
-GLDriver	KhanVs__vslot89_assignLoadBindings	NOT-ESTABLISHED	v	L	L	-
+GLDriver	KhanVs__vslot89_assignLoadBindings	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	KhanVs__vslot96_installHardwareTables	NOT-ESTABLISHED	v	L	L	-
 GLDriver	KhanVs__vslot99_matchesRegisterMapEntry	PROVEN-SEMANTIC	v	D	L	i
 GLDriver	KhanVs__vslot9_createCompareInst	NOT-ESTABLISHED	v	D	C	i
@@ -1890,7 +1890,7 @@ GLDriver	MachineAssembler__dtor_19deb0	NO-EVIDENCE	v			-
 GLDriver	MachineAssembler__dtor_19df54	NO-EVIDENCE	v			-
 GLDriver	MachineAssembler__dtor_1cd7ec	NO-EVIDENCE	v	L	L	-
 GLDriver	MachineAssembler__visitIfHeaderStatic	NO-EVIDENCE	v	D*	L*	i
-GLDriver	MachineAssembler__vslot34_declareDestinationLanesByClass	NOT-ESTABLISHED	v	L	L	-
+GLDriver	MachineAssembler__vslot34_declareDestinationLanesByClass	NOT-ESTABLISHED	v	C	C	i
 GLDriver	MachineCodeWriter__accumulateStats	VERIFIED-DIFFERENTIAL	v			-
 GLDriver	MachineCodeWriter__encodeBlockViaSink	VERIFIED-DIFFERENTIAL	v			-
 GLDriver	MachineCodeWriter__encodeProgram	NO-EVIDENCE	v	D*	C	i
@@ -1902,8 +1902,8 @@ GLDriver	MirrorBlock__getKindName	NO-EVIDENCE	v	D	L	i
 GLDriver	NeighbourList__free_135010	NOT-ESTABLISHED	v	D	C	i
 GLDriver	NeighbourList__free_135090	NOT-ESTABLISHED	v	D	C	i
 GLDriver	NeighbourList__locateAppendSlot	NOT-ESTABLISHED	v	L	L	-
-GLDriver	NeighbourList__removeResolvedNode	NOT-ESTABLISHED	v	L	L	-
-GLDriver	NeighbourList__reserveAppendSlot	NOT-ESTABLISHED	v	L	L	-
+GLDriver	NeighbourList__removeResolvedNode	NOT-ESTABLISHED	v	D*	C	i
+GLDriver	NeighbourList__reserveAppendSlot	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	Node__isNotAmong3	PROVEN-SEMANTIC	i	D	L	i
 GLDriver	ObjectVector__allSatisfyPredicate24	NOT-ESTABLISHED	i	D	L	i
 GLDriver	ObjectVector__freeAllElements	NOT-ESTABLISHED	v	C	C	i
@@ -1952,12 +1952,12 @@ GLDriver	Opcode__isOneOf1fOr32OrA7A8	NO-EVIDENCE	i	D	L	i
 GLDriver	Owner__removeVectorEntry	NOT-ESTABLISHED	v	D	L	i
 GLDriver	Owner__replaceVectorEntry	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	PackEntry__activeLaneCount	NO-EVIDENCE	i	D	L	i
-GLDriver	PackEntry__assignLaneSources	NO-EVIDENCE	v	L	L	-
-GLDriver	PackEntry__bindToVectorRegister	NO-EVIDENCE	v	L	L	-
+GLDriver	PackEntry__assignLaneSources	NO-EVIDENCE	v	D	C	i
+GLDriver	PackEntry__bindToVectorRegister	NO-EVIDENCE	v	D	C	i
 GLDriver	PackEntry__computeLaneMap	NOT-ESTABLISHED	i	D	L	i
 GLDriver	PackEntry__laneNeedsZero	VERIFIED-DIFFERENTIAL	i	D	C	i
-GLDriver	PackEntry__lanesFitVector	NO-EVIDENCE	v	L	L	-
-GLDriver	PackNode__clearSlotRangeAndReassign	NOT-ESTABLISHED	v	L	L	-
+GLDriver	PackEntry__lanesFitVector	NO-EVIDENCE	v	D	C	i
+GLDriver	PackNode__clearSlotRangeAndReassign	NOT-ESTABLISHED	v	C	C	i
 GLDriver	PackState__buildSlotTable	NO-EVIDENCE	i	D	L	i
 GLDriver	PackState__copy	NO-EVIDENCE	v	D	L	i
 GLDriver	PackState__countFreeSlots	NO-EVIDENCE	i	L	L	-
@@ -1980,7 +1980,7 @@ GLDriver	PostLoopFooter__getKindName	NO-EVIDENCE	v	D	L	i
 GLDriver	PostPack__applyCandidate	NO-EVIDENCE	v			-
 GLDriver	PostPack__assignCompactLanes	NOT-ESTABLISHED	v	D	L	i
 GLDriver	PostPack__buildCandidate	NO-EVIDENCE	i	D	L*	i
-GLDriver	PostPack__buildLaneMap	NOT-ESTABLISHED	v	L	L	-
+GLDriver	PostPack__buildLaneMap	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	PostPack__canMoveLane	NOT-ESTABLISHED	i	D	L	i
 GLDriver	PostPack__canPairInEitherOrder	NO-EVIDENCE	i	D	L*	i
 GLDriver	PostPack__getNeededLaneMask	NO-EVIDENCE	v	D	L	i
@@ -1996,7 +1996,7 @@ GLDriver	PostPack__replaceUsesAndRemove	NO-EVIDENCE	v			-
 GLDriver	PostPack__rewriteLaneGroup	NOT-ESTABLISHED	v	L	L	-
 GLDriver	PostPack__runPass	NOT-ESTABLISHED	v	C	C	i
 GLDriver	PostPack__scoreCandidate	NO-EVIDENCE	i	D	L	i
-GLDriver	PostPack__swapInstLanes	NOT-ESTABLISHED	v	L	L	-
+GLDriver	PostPack__swapInstLanes	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	PostPack__tryAssignCompactLanes	NO-EVIDENCE	i			-
 GLDriver	PrimitiveIndex__ctor_12499c	NOT-ESTABLISHED	v	L*	L*	-
 GLDriver	PrimitiveIndex__ctor_125db8	NOT-ESTABLISHED	v	L*	L*	-
@@ -2008,16 +2008,16 @@ GLDriver	Program__appendLoadFa	NOT-ESTABLISHED	i	D	C	i
 GLDriver	Program__appendToVector3c8	NOT-ESTABLISHED	v	D*	L*	i
 GLDriver	Program__applySourceTokenToOperand	NO-EVIDENCE	v	C	C	i
 GLDriver	Program__assignExportSlotsByKind	DEVIATION-TESTED	v	L*	L*	-
-GLDriver	Program__assignHwRegsToVertexLoads	NOT-ESTABLISHED	v	L	L	-
+GLDriver	Program__assignHwRegsToVertexLoads	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	Program__assignOutputExportSlots	DEVIATION-TESTED	v	L*	L*	-
 GLDriver	Program__assignSharedExportSlots	DEVIATION-TESTED	v	L*	L*	-
 GLDriver	Program__assignVectorSlot	VERIFIED-DIFFERENTIAL	i	D	L	i
 GLDriver	Program__beginPass	NOT-ESTABLISHED	v	D	L	i
-GLDriver	Program__bindLinkRecordsToSlots	NOT-ESTABLISHED	v	L	L	-
+GLDriver	Program__bindLinkRecordsToSlots	NOT-ESTABLISHED	v	D	C	i
 GLDriver	Program__buildBlockArrayByKey	NOT-ESTABLISHED	i	D	L	i
 GLDriver	Program__callBackendFinish	NOT-ESTABLISHED	v	C	C	i
 GLDriver	Program__classifyExportInsts	NOT-ESTABLISHED	i	D	L	i
-GLDriver	Program__cloneProducersPerBlock_0013d3b8	NOT-ESTABLISHED	v	L	L	-
+GLDriver	Program__cloneProducersPerBlock_0013d3b8	NOT-ESTABLISHED	v	C	C	i
 GLDriver	Program__collapseIfRegion	NOT-ESTABLISHED	i	D	C	i
 GLDriver	Program__collectExportEntry	NOT-ESTABLISHED	v	D*	L*	i
 GLDriver	Program__collectRewriteCandidates_00139d40	NOT-ESTABLISHED	v	C	C	i
@@ -2056,7 +2056,7 @@ GLDriver	Program__foldConstantIfRegion	NOT-ESTABLISHED	v	C	C	i
 GLDriver	Program__foldKind6IntoKind7Inst	NOT-ESTABLISHED	v	D*	L*	i
 GLDriver	Program__foldUselessPhis	NOT-ESTABLISHED	v	C	C	i
 GLDriver	Program__forwardMovIntoConsumers	NOT-ESTABLISHED	v	D*	C	i
-GLDriver	Program__forwardMulOperandToUsers	NO-EVIDENCE	v	L	L	-
+GLDriver	Program__forwardMulOperandToUsers	NO-EVIDENCE	v	D*	C	i
 GLDriver	Program__freeBlockBitsets	NOT-ESTABLISHED	v	D*	L*	i
 GLDriver	Program__freeWorkArrays	NOT-ESTABLISHED	v	C	C	i
 GLDriver	Program__freezeVRegs	NOT-ESTABLISHED	v	D*	C	i
@@ -2071,10 +2071,10 @@ GLDriver	Program__initAndTranslate	NOT-ESTABLISHED	v			-
 GLDriver	Program__insertBlockAfter	PROVEN-STATIC	v			-
 GLDriver	Program__insertBlockBefore	PROVEN-STATIC	v			-
 GLDriver	Program__insertEntryInst	NOT-ESTABLISHED	v	D	L*	i
-GLDriver	Program__insertExitMarkerAndFlagBlocks	NO-EVIDENCE	v	L	L	-
+GLDriver	Program__insertExitMarkerAndFlagBlocks	NO-EVIDENCE	v	D*	C	i
 GLDriver	Program__insertMemLoadFbAfter	NOT-ESTABLISHED	i	D	C	i
 GLDriver	Program__insertMovAfter	NOT-ESTABLISHED	v			-
-GLDriver	Program__insertPhiNodes	NOT-ESTABLISHED	v	L	L	-
+GLDriver	Program__insertPhiNodes	NOT-ESTABLISHED	v	C	C	i
 GLDriver	Program__interpSlotOfIlType	NO-EVIDENCE	i	D	L	i
 GLDriver	Program__isHwRegAllowed	PROVEN-SEMANTIC	i	D	L	i
 GLDriver	Program__isPreassignedHwReg	NOT-ESTABLISHED	i	D	C	i
@@ -2086,13 +2086,13 @@ GLDriver	Program__loadDefaultConstants	NOT-ESTABLISHED	v	L*	L*	-
 GLDriver	Program__lowerDestinationToken	NOT-ESTABLISHED	v	D*	L*	i
 GLDriver	Program__markHwRegUsed	VERIFIED-DIFFERENTIAL	v	L	L	-
 GLDriver	Program__mergeBlockWithSuccessor	NOT-ESTABLISHED	i	D	C	i
-GLDriver	Program__moveInterpFetchesOutOfIfs	NOT-ESTABLISHED	v	L	L	-
+GLDriver	Program__moveInterpFetchesOutOfIfs	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	Program__noSuccessorHasMultipleSuccessors	NOT-ESTABLISHED	v	D	L	i
 GLDriver	Program__orderBlocksByDfs	NOT-ESTABLISHED	v	C	C	i
-GLDriver	Program__packInterpolatorEntries	NOT-ESTABLISHED	v	L	L	-
+GLDriver	Program__packInterpolatorEntries	NOT-ESTABLISHED	v	D	L	i
 GLDriver	Program__packPsInputs	NOT-ESTABLISHED	v	D	C	i
-GLDriver	Program__pinInputRegisters	NOT-ESTABLISHED	v	L	L	-
-GLDriver	Program__predicatePendingIfs	NOT-ESTABLISHED	v	L	L	-
+GLDriver	Program__pinInputRegisters	NOT-ESTABLISHED	v	C	C	i
+GLDriver	Program__predicatePendingIfs	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	Program__prependBlock	PROVEN-STATIC	v			-
 GLDriver	Program__prependLoad79	NOT-ESTABLISHED	i	D	C	i
 GLDriver	Program__propagateBlockFlagsFromSuccessors	NOT-ESTABLISHED	v	D*	L*	i
@@ -2101,20 +2101,20 @@ GLDriver	Program__rebaseInstRegisters	NOT-ESTABLISHED	v	D	L	i
 GLDriver	Program__registerFileOfIlType	NOT-ESTABLISHED	i	D	C	i
 GLDriver	Program__removeDeadRegion	NOT-ESTABLISHED	v	C	C	i
 GLDriver	Program__removeInst	NOT-ESTABLISHED	v	D*	L*	i
-GLDriver	Program__removeUnreachableBlocks	NOT-ESTABLISHED	v	L	L	-
-GLDriver	Program__renumberExportInsts	NOT-ESTABLISHED	v	L	L	-
+GLDriver	Program__removeUnreachableBlocks	NOT-ESTABLISHED	v	C	C	i
+GLDriver	Program__renumberExportInsts	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	Program__rewriteAttribShaderInsts_0013da3c	NOT-ESTABLISHED	v	C	C	i
 GLDriver	Program__runPeepholeRewrite	NOT-ESTABLISHED	v	C	C	i
 GLDriver	Program__runSsaPipeline	NOT-ESTABLISHED	v			-
 GLDriver	Program__scanUsevectorChains	NOT-ESTABLISHED	v	C	C	i
-GLDriver	Program__sequentializeParallelCopies	NOT-ESTABLISHED	v	L	L	-
+GLDriver	Program__sequentializeParallelCopies	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	Program__splitCriticalEdges	NOT-ESTABLISHED	v	L*	L*	-
-GLDriver	Program__splitExports	NOT-ESTABLISHED	v	L	L	-
-GLDriver	Program__splitMixedSourceKinds	NOT-ESTABLISHED	v	L	L	-
-GLDriver	Program__storeDominatorOrder	NOT-ESTABLISHED	v	L	L	-
+GLDriver	Program__splitExports	NOT-ESTABLISHED	v	C	C	i
+GLDriver	Program__splitMixedSourceKinds	NOT-ESTABLISHED	v	D*	C	i
+GLDriver	Program__storeDominatorOrder	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	Program__translateILInstruction	NO-EVIDENCE	v			-
 GLDriver	Program__translateILStream	NOT-ESTABLISHED	v			-
-GLDriver	Program__trimOutputChain	NOT-ESTABLISHED	v	L	L	-
+GLDriver	Program__trimOutputChain	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	Program__tryEliminateRedundantCopy	NOT-ESTABLISHED	i	D	C	i
 GLDriver	Program__unrollLoop	NOT-ESTABLISHED	i	L	L	-
 GLDriver	Program__valueNumberInst	NOT-ESTABLISHED	i	D	C	i
@@ -2129,7 +2129,7 @@ GLDriver	R300MachineAssembler__alphaSelectForLiteralFloat	NOT-ESTABLISHED	v	L	L	
 GLDriver	R300MachineAssembler__alphaSelectForSrcpComponent	PROVEN-SEMANTIC	v	L	L	-
 GLDriver	R300MachineAssembler__assembleAluInstruction	NO-EVIDENCE	v	C	C	i
 GLDriver	R300MachineAssembler__assembleAsOpcodeInfo31	VERIFIED-DIFFERENTIAL	v	C	C	i
-GLDriver	R300MachineAssembler__assembleBlock	NOT-ESTABLISHED	v	L	L	-
+GLDriver	R300MachineAssembler__assembleBlock	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	R300MachineAssembler__beginNextRecord	NO-EVIDENCE	v	CD	CL	i
 GLDriver	R300MachineAssembler__callSlot14	PROVEN-STATIC	v			-
 GLDriver	R300MachineAssembler__callSlot65	PROVEN-STATIC	v			-
@@ -2138,21 +2138,21 @@ GLDriver	R300MachineAssembler__closeTextureIndirectionLevel	PROVEN-SEMANTIC	v	L	
 GLDriver	R300MachineAssembler__create	NOT-ESTABLISHED	v	D	L	i
 GLDriver	R300MachineAssembler__dtor	NO-EVIDENCE	v	L	L	-
 GLDriver	R300MachineAssembler__dtor_196dbc	NO-EVIDENCE	v	L	L	-
-GLDriver	R300MachineAssembler__emitFetchRecord	NO-EVIDENCE	v	L	L	-
+GLDriver	R300MachineAssembler__emitFetchRecord	NO-EVIDENCE	v	C	C	i
 GLDriver	R300MachineAssembler__emitTexRecord	NOT-ESTABLISHED	v	C	C	i
 GLDriver	R300MachineAssembler__initNopAluRecord	PROVEN-SEMANTIC	v	L	L	-
-GLDriver	R300MachineAssembler__noteFetchTextureUnit	NOT-ESTABLISHED	v	L	L	-
+GLDriver	R300MachineAssembler__noteFetchTextureUnit	NOT-ESTABLISHED	v	C	C	i
 GLDriver	R300MachineAssembler__placeInstructionConstants	NO-EVIDENCE	v	D	L	i
 GLDriver	R300MachineAssembler__resolveSourceRegister	NOT-ESTABLISHED	v	C	C	i
-GLDriver	R300MachineAssembler__rgbSelectForAlphaSource	NOT-ESTABLISHED	v	L	L	-
+GLDriver	R300MachineAssembler__rgbSelectForAlphaSource	NOT-ESTABLISHED	v	D*	L*	i
 GLDriver	R300MachineAssembler__rgbSelectForLiteralFloat	NOT-ESTABLISHED	v	L	L	-
-GLDriver	R300MachineAssembler__rgbSelectForSourceSwizzle	NOT-ESTABLISHED	v	L	L	-
+GLDriver	R300MachineAssembler__rgbSelectForSourceSwizzle	NOT-ESTABLISHED	v	D*	L*	i
 GLDriver	R300MachineAssembler__rgbSelectForSrcpSwizzle	NOT-ESTABLISHED	v	D*	L*	i
 GLDriver	R300MachineAssembler__setAlphaOpcode	NOT-ESTABLISHED	v	D*	L*	i
 GLDriver	R300MachineAssembler__setAlphaTempWriteEnable	PROVEN-SEMANTIC	v	L	L	-
 GLDriver	R300MachineAssembler__setAluSourceAddresses	VERIFIED-DIFFERENTIAL	v	L	L	-
 GLDriver	R300MachineAssembler__setAluSourceSelectsAndModifiers	NOT-ESTABLISHED	v	C	C	i
-GLDriver	R300MachineAssembler__setOutputDestination	NOT-ESTABLISHED	v	L	L	-
+GLDriver	R300MachineAssembler__setOutputDestination	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	R300MachineAssembler__setRgbOpcode	NOT-ESTABLISHED	v	D*	L*	i
 GLDriver	R300MachineAssembler__setRsColorFields	VERIFIED-DIFFERENTIAL	v	L	L	-
 GLDriver	R300MachineAssembler__setRsTexCoordFields	VERIFIED-DIFFERENTIAL	v	L	L	-
@@ -2165,7 +2165,7 @@ GLDriver	R300MachineAssembler__vslot5_beginProgram	NOT-ESTABLISHED	v	L	L	-
 GLDriver	R300MachineAssembler__vslot65_declareNodeRegisters	NO-EVIDENCE	v			-
 GLDriver	R300MachineAssembler__writeHeaderRecord	NOT-ESTABLISHED	v	L	L	-
 GLDriver	R300SchedModel__dtor	NO-EVIDENCE	v	DL	L	i
-GLDriver	R300SchedModel__legalizeInstruction	NO-EVIDENCE	v	L	L	-
+GLDriver	R300SchedModel__legalizeInstruction	NO-EVIDENCE	v	D*	C	i
 GLDriver	R300SchedModel__tryRewriteConsumerSelects	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	R300SchedModel__vslot11	NOT-ESTABLISHED	v	D	C	i
 GLDriver	R300SchedModel__vslot12	NOT-ESTABLISHED	v	D	C	i
@@ -2174,7 +2174,7 @@ GLDriver	R300SchedModel__vslot15	PROVEN-SEMANTIC	v	D	L	i
 GLDriver	R300SchedModel__vslot16	NOT-ESTABLISHED	v	D	C	i
 GLDriver	R300SchedModel__vslot19	NO-EVIDENCE	v	D	L	i
 GLDriver	R300SchedModel__vslot26	NO-EVIDENCE	v	D*	C	i
-GLDriver	R300SchedModel__vslot28	NOT-ESTABLISHED	v	L	L	-
+GLDriver	R300SchedModel__vslot28	NOT-ESTABLISHED	v	C	C	i
 GLDriver	R300SchedModel__vslot34	NO-EVIDENCE	v	D	C	i
 GLDriver	R300VMachineAssembler__appendControlFlowEntry	PROVEN-SEMANTIC	v	L	L	-
 GLDriver	R300VMachineAssembler__assembleBlock	NOT-ESTABLISHED	v	C	C	i
@@ -2183,16 +2183,16 @@ GLDriver	R300VMachineAssembler__clearInstructionByte3	PROVEN-SEMANTIC	v	L	L	-
 GLDriver	R300VMachineAssembler__copyControlFlowToOutput	NOT-ESTABLISHED	v	L	L	-
 GLDriver	R300VMachineAssembler__create	NOT-ESTABLISHED	v	D	L	i
 GLDriver	R300VMachineAssembler__deleting_dtor	NO-EVIDENCE	v	D	L*	i
-GLDriver	R300VMachineAssembler__encodeDestinationWord	NOT-ESTABLISHED	v	L	L	-
+GLDriver	R300VMachineAssembler__encodeDestinationWord	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	R300VMachineAssembler__encodeDualMathOperands	NOT-ESTABLISHED	v	D	L	i
 GLDriver	R300VMachineAssembler__encodeSourceOperand	NOT-ESTABLISHED	v	D	L	i
 GLDriver	R300VMachineAssembler__findFoldableMovePair	NOT-ESTABLISHED	i	D	C	i
 GLDriver	R300VMachineAssembler__finishProgram	PROVEN-STATIC	v	L	L	-
 GLDriver	R300VMachineAssembler__getOrAllocateScratchRegister	NOT-ESTABLISHED	i	D*	L*	i
 GLDriver	R300VMachineAssembler__init	NOT-ESTABLISHED	v	L	L	-
-GLDriver	R300VMachineAssembler__logStatistics	NO-EVIDENCE	v	L	L	-
+GLDriver	R300VMachineAssembler__logStatistics	NO-EVIDENCE	v	D	C	i
 GLDriver	R300VMachineAssembler__nextInstruction	NOT-ESTABLISHED	v	C	C	i
-GLDriver	R300VMachineAssembler__transitionState	NOT-ESTABLISHED	v	L	L	-
+GLDriver	R300VMachineAssembler__transitionState	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	R300VMachineAssembler__vslot14_assembleInstruction	NOT-ESTABLISHED	v	C	C	i
 GLDriver	R300VMachineAssembler__vslot15_assembleUnlessConstantMove	NOT-ESTABLISHED	v	C	C	i
 GLDriver	R300VMachineAssembler__vslot18_callSlot14	PROVEN-STATIC	v			-
@@ -2205,13 +2205,13 @@ GLDriver	R300VMachineAssembler__vslot29_endIfBlock	NOT-ESTABLISHED	v			-
 GLDriver	R300VMachineAssembler__vslot2_exceedsLimits	NO-EVIDENCE	v	D	L	i
 GLDriver	R300VMachineAssembler__vslot30_assembleBlockThenSlot40	NOT-ESTABLISHED	v			-
 GLDriver	R300VMachineAssembler__vslot37_patchControlFlowTarget	NOT-ESTABLISHED	v	D	L	i
-GLDriver	R300VMachineAssembler__vslot38_appendCallEntry	NOT-ESTABLISHED	v	L	L	-
+GLDriver	R300VMachineAssembler__vslot38_appendCallEntry	NOT-ESTABLISHED	v	D	C	i
 GLDriver	R300VMachineAssembler__vslot39_appendBranchEntry	NOT-ESTABLISHED	v	D*	L*	i
-GLDriver	R300VMachineAssembler__vslot40_endControlFlowBlock	NOT-ESTABLISHED	v	L	L	-
+GLDriver	R300VMachineAssembler__vslot40_endControlFlowBlock	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	R300VMachineAssembler__vslot43_beginLoop	NOT-ESTABLISHED	v	D*	L*	i
-GLDriver	R300VMachineAssembler__vslot44_endLoopBody	COVERED-CONTROLS-PENDING	v	L	L	-
+GLDriver	R300VMachineAssembler__vslot44_endLoopBody	COVERED-CONTROLS-PENDING	v	D*	C	i
 GLDriver	R300VMachineAssembler__vslot45_endLoop	NOT-ESTABLISHED	v	C	C	i
-GLDriver	R300VMachineAssembler__vslot46_leaveLoop	VERIFIED-DIFFERENTIAL	v	L	L	-
+GLDriver	R300VMachineAssembler__vslot46_leaveLoop	VERIFIED-DIFFERENTIAL	v	D*	C	i
 GLDriver	R300VMachineAssembler__vslot48_declareAndAssemble	NO-EVIDENCE	v			-
 GLDriver	R300VMachineAssembler__vslot49_advanceInstruction	PROVEN-STATIC	v	L	L	-
 GLDriver	R300VMachineAssembler__vslot6_setLoopStack	NOT-ESTABLISHED	v	D*	C	i
@@ -2224,7 +2224,7 @@ GLDriver	R300VSchedModel__vslot14	NOT-ESTABLISHED	v	C	C	i
 GLDriver	R300VSchedModel__vslot17	NOT-ESTABLISHED	v	C	C	i
 GLDriver	R300VSchedModel__vslot19	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	R300VSchedModel__vslot27	NOT-ESTABLISHED	v	D	C	i
-GLDriver	R300VSchedModel__vslot28	NO-EVIDENCE	v	L	L	-
+GLDriver	R300VSchedModel__vslot28	NO-EVIDENCE	v	D*	C	i
 GLDriver	R300VSchedModel__vslot2_reset	PROVEN-SEMANTIC	v	L	L	-
 GLDriver	R300VSchedModel__vslot3_canAddInstruction	NO-EVIDENCE	v	C	C	i
 GLDriver	R300VSchedModel__vslot4_addInstruction	NO-EVIDENCE	v	D	L	i
@@ -2235,7 +2235,7 @@ GLDriver	R520MachineAssembler__clearCurrentRecord	PROVEN-SEMANTIC	v			-
 GLDriver	R520MachineAssembler__create	NOT-ESTABLISHED	v	D	L	i
 GLDriver	R520MachineAssembler__deleting_dtor	NO-EVIDENCE	v	D	L	i
 GLDriver	R520MachineAssembler__dtor	NO-EVIDENCE	v			-
-GLDriver	R520MachineAssembler__emitCompareToPredicate	NO-EVIDENCE	v	L	L	-
+GLDriver	R520MachineAssembler__emitCompareToPredicate	NO-EVIDENCE	v	C	C	i
 GLDriver	R520MachineAssembler__emitConditionalBranch	NOT-ESTABLISHED	v	L	L	-
 GLDriver	R520MachineAssembler__initNopAluRecord	VERIFIED-DIFFERENTIAL	v	L	L	-
 GLDriver	R520MachineAssembler__setAlphaOpcode	NOT-ESTABLISHED	v	D*	L*	i
@@ -2244,23 +2244,23 @@ GLDriver	R520MachineAssembler__setRgbOpcode	NOT-ESTABLISHED	v	D*	L*	i
 GLDriver	R520MachineAssembler__setRsColorFields	VERIFIED-DIFFERENTIAL	v	L	L	-
 GLDriver	R520MachineAssembler__setRsTexCoordFields	VERIFIED-DIFFERENTIAL	v	L	L	-
 GLDriver	R520MachineAssembler__terminateOpenBranches	NO-EVIDENCE	v			-
-GLDriver	R520MachineAssembler__vslot23_emitTexRecord	NOT-ESTABLISHED	v	L	L	-
-GLDriver	R520MachineAssembler__vslot24_assembleWithTarget	NOT-ESTABLISHED	v	L	L	-
+GLDriver	R520MachineAssembler__vslot23_emitTexRecord	NOT-ESTABLISHED	v	D*	C	i
+GLDriver	R520MachineAssembler__vslot24_assembleWithTarget	NOT-ESTABLISHED	v	C	C	i
 GLDriver	R520MachineAssembler__vslot25_assembleLoop	NO-EVIDENCE	v			-
 GLDriver	R520MachineAssembler__vslot26_assembleThenAppendRecord	NO-EVIDENCE	v	D*	L*	i
 GLDriver	R520MachineAssembler__vslot27_assembleIf	NO-EVIDENCE	v			-
 GLDriver	R520MachineAssembler__vslot28_endLoop	NOT-ESTABLISHED	v			-
-GLDriver	R520MachineAssembler__vslot29_patchBranchTarget	NOT-ESTABLISHED	v	L	L	-
+GLDriver	R520MachineAssembler__vslot29_patchBranchTarget	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	R520MachineAssembler__vslot30_assembleThenTerminate	NOT-ESTABLISHED	v	L	L	-
-GLDriver	R520MachineAssembler__vslot31_assembleChildrenAndMark	NOT-ESTABLISHED	v	L	L	-
+GLDriver	R520MachineAssembler__vslot31_assembleChildrenAndMark	NOT-ESTABLISHED	v	C	C	i
 GLDriver	R520MachineAssembler__vslot32_assembleBranchEnd	NOT-ESTABLISHED	v	L	L	-
 GLDriver	R520MachineAssembler__vslot37_closeBranch	NO-EVIDENCE	v	C	C	i
 GLDriver	R520MachineAssembler__vslot38_appendBranchRecord	NO-EVIDENCE	v	D	C	i
 GLDriver	R520MachineAssembler__vslot39_appendLoopStartRecord	NO-EVIDENCE	v	D*	L*	i
 GLDriver	R520MachineAssembler__vslot4_finishProgram	NO-EVIDENCE	v			-
 GLDriver	R520MachineAssembler__vslot53_selectBitsForLiteralFloat	NOT-ESTABLISHED	v	L	L	-
-GLDriver	R520MachineAssembler__vslot54_selectBitsForAlphaLiteral	NOT-ESTABLISHED	v	L	L	-
-GLDriver	R520MachineAssembler__vslot55_tryEncodeImmediateLiteral	NO-EVIDENCE	v	D	L	i
+GLDriver	R520MachineAssembler__vslot54_selectBitsForAlphaLiteral	NOT-ESTABLISHED	v	D*	C	i
+GLDriver	R520MachineAssembler__vslot55_tryEncodeImmediateLiteral	NO-EVIDENCE	v	D	D	i
 GLDriver	R520MachineAssembler__vslot59_selectForSrcpSwizzle	PROVEN-SEMANTIC	v	L	L	-
 GLDriver	R520MachineAssembler__vslot5_beginProgram	NOT-ESTABLISHED	v	L	L	-
 GLDriver	R520MachineAssembler__vslot60_selectForSrcpComponent	PROVEN-STATIC	v	L	L	-
@@ -2270,11 +2270,11 @@ GLDriver	R520MachineAssembler__vslot63_selectForAlphaComponent	PROVEN-SEMANTIC	v
 GLDriver	R520MachineAssembler__vslot64_selectForColorComponent	PROVEN-STATIC	v	L	L	-
 GLDriver	R520MachineAssembler__vslot65_declareNodeRegisters	NO-EVIDENCE	v			-
 GLDriver	R520MachineAssembler__vslot66_selectBitsForLiteralLanes	NOT-ESTABLISHED	v	L	L	-
-GLDriver	R520MachineAssembler__vslot67_selectForConstantLanes	NOT-ESTABLISHED	v	L	L	-
+GLDriver	R520MachineAssembler__vslot67_selectForConstantLanes	NOT-ESTABLISHED	v	D	L	i
 GLDriver	R520MachineAssembler__vslot71_setAluSourceSelectsAndModifiers	NOT-ESTABLISHED	v	L	L	-
 GLDriver	R520MachineAssembler__vslot72_setTempDestination	NOT-ESTABLISHED	v	D*	C	i
-GLDriver	R520MachineAssembler__vslot73_setOutputDestination	NOT-ESTABLISHED	v	L	L	-
-GLDriver	R520MachineAssembler__vslot74_setPredicateSetDestination	NOT-ESTABLISHED	v	L	L	-
+GLDriver	R520MachineAssembler__vslot73_setOutputDestination	NOT-ESTABLISHED	v	D*	C	i
+GLDriver	R520MachineAssembler__vslot74_setPredicateSetDestination	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	R520MachineAssembler__vslot77_setRecordByteB	PROVEN-STATIC	v	L	L	-
 GLDriver	R520MachineAssembler__vslot79_setTexCompareFlags	NOT-ESTABLISHED	v	L	L	-
 GLDriver	R520MachineAssembler__vslot80_setRecordByte9	PROVEN-SEMANTIC	v	L	L	-
@@ -2300,12 +2300,12 @@ GLDriver	R520VMachineAssembler__vslot28_assembleIfEnd	NOT-ESTABLISHED	v			-
 GLDriver	R520VMachineAssembler__vslot30_assembleBlockThenSlot40	NOT-ESTABLISHED	v			-
 GLDriver	R520VMachineAssembler__vslot31_assembleWithPredicateRestore	NOT-ESTABLISHED	v			-
 GLDriver	R520VMachineAssembler__vslot32_assembleWithPredicateClear	NOT-ESTABLISHED	v			-
-GLDriver	R520VMachineAssembler__vslot37_closeConditional	NOT-ESTABLISHED	v	L	L	-
+GLDriver	R520VMachineAssembler__vslot37_closeConditional	NOT-ESTABLISHED	v	D	C	i
 GLDriver	R520VMachineAssembler__vslot6_setLoopStack	NOT-ESTABLISHED	v	D*	L*	i
 GLDriver	RebuildState__computeNodeLevels	NO-EVIDENCE	v	C	C	i
 GLDriver	Record__field98IsBelow2	PROVEN-STATIC	v	D	L	i
-GLDriver	RegAlloc__accumulateUseWeights	NOT-ESTABLISHED	v	L	L	-
-GLDriver	RegAlloc__addDefinitionNodes	NOT-ESTABLISHED	v	L	L	-
+GLDriver	RegAlloc__accumulateUseWeights	NOT-ESTABLISHED	v	C	C	i
+GLDriver	RegAlloc__addDefinitionNodes	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	RegAlloc__allocateFirstFreeInClass	UNCOVERED	i	D	L	i
 GLDriver	RegAlloc__buildClassTables	NOT-ESTABLISHED	v			-
 GLDriver	RegAlloc__classOfInst	NOT-ESTABLISHED	i	D	L	i
@@ -2319,12 +2319,12 @@ GLDriver	RegAlloc__findFreeSpillSlot	NOT-ESTABLISHED	i	D	L	i
 GLDriver	RegAlloc__getCachedLoadFa	NOT-ESTABLISHED	i	D	C	i
 GLDriver	RegAlloc__getOrCreateSpillSlot	NOT-ESTABLISHED	i	D	L*	i
 GLDriver	RegAlloc__highestUnassignedInClass	NOT-ESTABLISHED	v	D	L	i
-GLDriver	RegAlloc__initRegisterTables	NOT-ESTABLISHED	v	L	L	-
-GLDriver	RegAlloc__insertCopyBefore	NOT-ESTABLISHED	v	L	L	-
+GLDriver	RegAlloc__initRegisterTables	NOT-ESTABLISHED	v	D*	C	i
+GLDriver	RegAlloc__insertCopyBefore	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	RegAlloc__insertPendingReloads	NOT-ESTABLISHED	v	D	C	i
 GLDriver	RegAlloc__insertSpillCode	NOT-ESTABLISHED	v	C	C	i
 GLDriver	RegAlloc__laneDependsOnChain	NO-EVIDENCE	i	D	L	i
-GLDriver	RegAlloc__markReloadModifiers	NO-EVIDENCE	v	L	L	-
+GLDriver	RegAlloc__markReloadModifiers	NO-EVIDENCE	v	C	C	i
 GLDriver	RegAlloc__nextTempId	PROVEN-STATIC	i	D	L	i
 GLDriver	RegAlloc__registerOfInst	NOT-ESTABLISHED	i	D	L	i
 GLDriver	RegAlloc__run	NOT-ESTABLISHED	v	C	C	i
@@ -2364,28 +2364,28 @@ GLDriver	RewriteStack__pushOperandKeys	NO-EVIDENCE	i	D	L*	i
 GLDriver	RewriteStack__topOrderFirstLane	NOT-ESTABLISHED	i	D	L	i
 GLDriver	Rewrite__tryFoldSourceLaneMask_001396d0	NOT-ESTABLISHED	i	D	L	i
 GLDriver	Rewrite__tryPeepholesOnInst	NOT-ESTABLISHED	v	D	L	i
-GLDriver	SchedModel__assignConstantSelectors	NOT-ESTABLISHED	v	L	L	-
+GLDriver	SchedModel__assignConstantSelectors	NOT-ESTABLISHED	v	C	C	i
 GLDriver	SchedModel__classifySlotUse	NO-EVIDENCE	i	D	L	i
-GLDriver	SchedModel__countIssuedNode	NOT-ESTABLISHED	v	L	L	-
-GLDriver	SchedModel__countNodeResources	NO-EVIDENCE	v	L	L	-
+GLDriver	SchedModel__countIssuedNode	NOT-ESTABLISHED	v	C	C	i
+GLDriver	SchedModel__countNodeResources	NO-EVIDENCE	v	C	C	i
 GLDriver	SchedModel__fitsConstantLimit	NOT-ESTABLISHED	i	L	L	-
 GLDriver	SchedModel__instructionFitsAlone	NO-EVIDENCE	i	L*	L*	-
 GLDriver	SchedModel__resetCounters	PROVEN-SEMANTIC	v	L	L	-
-GLDriver	SchedModel__uncountNode	NOT-ESTABLISHED	v	L	L	-
+GLDriver	SchedModel__uncountNode	NOT-ESTABLISHED	v	C	C	i
 GLDriver	SchedNode__deleting_dtor	NO-EVIDENCE	v	DL	L	i
 GLDriver	SchedNode__dtor	NO-EVIDENCE	v	L	L	-
 GLDriver	SchedNode__getLastConsumerCycle	NOT-ESTABLISHED	i	D	L	i
-GLDriver	Scheduler__addDataDependencyEdge	NOT-ESTABLISHED	v	L	L	-
+GLDriver	Scheduler__addDataDependencyEdge	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	Scheduler__addOperandDependencyEdges	NOT-ESTABLISHED	v	C	C	i
 GLDriver	Scheduler__advanceCycle	NO-EVIDENCE	v	D	L*	i
 GLDriver	Scheduler__allocateRegisterForNode	NOT-ESTABLISHED	v	C	C	i
 GLDriver	Scheduler__assignFreshVirtualRegister	NOT-ESTABLISHED	v	D*	C	i
-GLDriver	Scheduler__assignTempRegisters	NO-EVIDENCE	v	L	L	-
+GLDriver	Scheduler__assignTempRegisters	NO-EVIDENCE	v	D*	C	i
 GLDriver	Scheduler__buildCoScheduleGroups	NO-EVIDENCE	v	C	C	i
 GLDriver	Scheduler__buildDependencyGraph	NO-EVIDENCE	v	L*	L*	-
 GLDriver	Scheduler__commitBundle	NO-EVIDENCE	i	D	L	i
 GLDriver	Scheduler__compareNodes	NOT-ESTABLISHED	i	D	L	i
-GLDriver	Scheduler__computeBlockRegisterSets	NO-EVIDENCE	v	L	L	-
+GLDriver	Scheduler__computeBlockRegisterSets	NO-EVIDENCE	v	D*	L*	i
 GLDriver	Scheduler__computeNodePriorities	NO-EVIDENCE	v			-
 GLDriver	Scheduler__copyFetchInEdge	NOT-ESTABLISHED	v	D*	L*	i
 GLDriver	Scheduler__createCopyNode	NOT-ESTABLISHED	i			-
@@ -2400,8 +2400,8 @@ GLDriver	Scheduler__getDependencyLatency	NOT-ESTABLISHED	i	C	C	i
 GLDriver	Scheduler__hasOtherFlaggedProducer	NOT-ESTABLISHED	i	D	L	i
 GLDriver	Scheduler__insertOperandCopy	NOT-ESTABLISHED	i	D	L*	i
 GLDriver	Scheduler__isNodeReady	NOT-ESTABLISHED	i	D	L	i
-GLDriver	Scheduler__issueDeadNode	NOT-ESTABLISHED	v	L	L	-
-GLDriver	Scheduler__issueNode	NOT-ESTABLISHED	v	L	L	-
+GLDriver	Scheduler__issueDeadNode	NOT-ESTABLISHED	v	C	C	i
+GLDriver	Scheduler__issueNode	NOT-ESTABLISHED	v	C	C	i
 GLDriver	Scheduler__markGlobalValues	NO-EVIDENCE	v			-
 GLDriver	Scheduler__onNodeReady	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	Scheduler__packDotProductCandidates	NOT-ESTABLISHED	v	L*	L*	-
@@ -2414,7 +2414,7 @@ GLDriver	Scheduler__splitAddressRegisterUses	NO-EVIDENCE	v	L*	L*	-
 GLDriver	Scheduler__transformDotProduct	NOT-ESTABLISHED	i	D	L	i
 GLDriver	Scheduler__tryReuseAddressRegister	NOT-ESTABLISHED	i	L	L	-
 GLDriver	Scheduler__tryReuseLoopIndexLoad	NOT-ESTABLISHED	i	L*	L*	-
-GLDriver	Scheduler__updateFetchBatchMode	NOT-ESTABLISHED	v	L	L	-
+GLDriver	Scheduler__updateFetchBatchMode	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	Scheduler__updateSuccessorsAfterIssue	NOT-ESTABLISHED	v	L*	L*	-
 GLDriver	Scope__setBreakTarget	PROVEN-STATIC	v	L	L	-
 GLDriver	ScopedExprTable__eqKeys	NO-EVIDENCE	v	D	L*	i
@@ -2453,8 +2453,8 @@ GLDriver	Table1ea904__hasFlag0x11	NO-EVIDENCE	i	D	L	i
 GLDriver	Table__interpolatorKindToCode	NO-EVIDENCE	i	D	L	i
 GLDriver	Target__acceptsSelect	NOT-ESTABLISHED	i			-
 GLDriver	TempValue__clone	NOT-ESTABLISHED	v	D	C	i
-GLDriver	TempValue__ctor_124938	VERIFIED-DIFFERENTIAL	v	L	L	-
-GLDriver	TempValue__ctor_124e04	VERIFIED-DIFFERENTIAL	v	L	L	-
+GLDriver	TempValue__ctor_124938	VERIFIED-DIFFERENTIAL	v	C	C	i
+GLDriver	TempValue__ctor_124e04	VERIFIED-DIFFERENTIAL	v	C	C	i
 GLDriver	TempValue__deleting_dtor	NO-EVIDENCE	v	L	L	-
 GLDriver	TempValue__dtor_1d79f4	NO-EVIDENCE	v	L	L	-
 GLDriver	TempValue__dtor_1d7a3c	NO-EVIDENCE	v	L	L	-
@@ -2465,7 +2465,7 @@ GLDriver	Template__bindOperand	NOT-ESTABLISHED	i	D	C	i
 GLDriver	Template__pushCallFrame	NOT-ESTABLISHED	i	D	L*	i
 GLDriver	ThreadModel__deleting_dtor	NO-EVIDENCE	v	DL	CL	i
 GLDriver	ThreadModel__dtor	NO-EVIDENCE	v	L	L	-
-GLDriver	ThreadModel__vslot4	NOT-ESTABLISHED	v	L	L	-
+GLDriver	ThreadModel__vslot4	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	TypedValueArray__createForType	DEVIATION-TESTED	i	D	L*	i
 GLDriver	TypedValueArray__createWrapping	NOT-ESTABLISHED	i	D	LL*	i
 GLDriver	TypedValueArray__init	NOT-ESTABLISHED	v	D*	C	i
@@ -2484,11 +2484,11 @@ GLDriver	VRegPool__constructByKind	NO-EVIDENCE	i			-
 GLDriver	VRegPool__countEntriesWithQuery18	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	VRegPool__create	NO-EVIDENCE	i	D	C	i
 GLDriver	VRegPool__destroyEntries	NOT-ESTABLISHED	v	D	L*	i
-GLDriver	VRegPool__dtor_127470	NOT-ESTABLISHED	v	L	L	-
-GLDriver	VRegPool__dtor_1278d0	NOT-ESTABLISHED	v	L	L	-
+GLDriver	VRegPool__dtor_127470	NOT-ESTABLISHED	v	D	C	i
+GLDriver	VRegPool__dtor_1278d0	NOT-ESTABLISHED	v	D	C	i
 GLDriver	VRegPool__find	NOT-ESTABLISHED	i	D*	L*	i
 GLDriver	VRegPool__findOrCreate	NO-EVIDENCE	i	D	L	i
-GLDriver	VReg__addUse	NOT-ESTABLISHED	v	L	L	-
+GLDriver	VReg__addUse	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	VReg__appendUser	NOT-ESTABLISHED	v	D*	L*	i
 GLDriver	VReg__currentDefinition	NO-EVIDENCE	i	D	L*	i
 GLDriver	VReg__popDefinition	PROVEN-STATIC	v			-
@@ -2510,28 +2510,28 @@ GLDriver	ValueKey__commonLaneValue	NOT-ESTABLISHED	i	D	L	i
 GLDriver	ValueKey__commonLaneValue_17af58	NOT-ESTABLISHED	v	D	C	i
 GLDriver	ValueKey__compareClassForValueNumber	NOT-ESTABLISHED	i	D	C	i
 GLDriver	ValueKey__compareValueNumbers	PROVEN-SEMANTIC	i	D	L	i
-GLDriver	ValueKey__computeLaneCompareCodes	NO-EVIDENCE	v	L	L	-
+GLDriver	ValueKey__computeLaneCompareCodes	NO-EVIDENCE	v	D	C	i
 GLDriver	ValueKey__computeLaneFlags	NO-EVIDENCE	v	L*	L*	-
-GLDriver	ValueKey__computeLaneRangeClasses	NO-EVIDENCE	v	L	L	-
+GLDriver	ValueKey__computeLaneRangeClasses	NO-EVIDENCE	v	D	C	i
 GLDriver	ValueKey__computeSwizzleTo	NOT-ESTABLISHED	v	D	L	i
 GLDriver	ValueKey__createConstantMov	NO-EVIDENCE	i	D	L*	i
 GLDriver	ValueKey__createLaneRecordsByOpcode	NOT-ESTABLISHED	v	D	C	i
-GLDriver	ValueKey__createLaneRecordsForScaledOutput	NOT-ESTABLISHED	v	L	L	-
-GLDriver	ValueKey__createLaneRecordsKind20	NOT-ESTABLISHED	v	L	L	-
-GLDriver	ValueKey__createLaneRecordsKind28	NOT-ESTABLISHED	v	L	L	-
+GLDriver	ValueKey__createLaneRecordsForScaledOutput	NOT-ESTABLISHED	v	D*	D*	i
+GLDriver	ValueKey__createLaneRecordsKind20	NOT-ESTABLISHED	v	D*	C	i
+GLDriver	ValueKey__createLaneRecordsKind28	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	ValueKey__dotOperandSplatValue	NOT-ESTABLISHED	i	D	C	i
 GLDriver	ValueKey__eliminateTrivialInst	NOT-ESTABLISHED	i	D	C	i
-GLDriver	ValueKey__evalLitLane	NO-EVIDENCE	v	D	L	i
+GLDriver	ValueKey__evalLitLane	NO-EVIDENCE	v	D	D	i
 GLDriver	ValueKey__evaluateConstantInst	NOT-ESTABLISHED	v	D	L	i
 GLDriver	ValueKey__evaluateConstantInstruction	NOT-ESTABLISHED	v	D	L	i
 GLDriver	ValueKey__evaluateConstantLane	NOT-ESTABLISHED	v	D	L	i
 GLDriver	ValueKey__evaluateLaneConstants	NOT-ESTABLISHED	i	D	C	i
-GLDriver	ValueKey__fill	NOT-ESTABLISHED	v	L	L	-
+GLDriver	ValueKey__fill	NOT-ESTABLISHED	v	C	C	i
 GLDriver	ValueKey__fillSourceLaneUsage	NOT-ESTABLISHED	v	C	C	i
 GLDriver	ValueKey__findKnownRowRecord	NOT-ESTABLISHED	i	D	L	i
 GLDriver	ValueKey__findLaneWithSameValue	NOT-ESTABLISHED	i	D	L	i
 GLDriver	ValueKey__findOrInsertLiteral	NO-EVIDENCE	i	D	L	i
-GLDriver	ValueKey__flagZeroSelectLanes	NOT-ESTABLISHED	v	L	L	-
+GLDriver	ValueKey__flagZeroSelectLanes	NOT-ESTABLISHED	v	D	C	i
 GLDriver	ValueKey__foldAddOfZeroSource	NOT-ESTABLISHED	v	D	C	i
 GLDriver	ValueKey__foldCompareAgainstZero	NOT-ESTABLISHED	i	D	L	i
 GLDriver	ValueKey__foldCompareAgainstZeroToSource	NOT-ESTABLISHED	i	D	C	i
@@ -2572,7 +2572,7 @@ GLDriver	ValueKey__forwardSource3LaneIfEqual	NOT-ESTABLISHED	v	D	C	i
 GLDriver	ValueKey__getRowLaneValue	NOT-ESTABLISHED	v	D	C	i
 GLDriver	ValueKey__init	NO-EVIDENCE	v			-
 GLDriver	ValueKey__initCopy	NO-EVIDENCE	v			-
-GLDriver	ValueKey__initResultLaneValues	NOT-ESTABLISHED	v	L	L	-
+GLDriver	ValueKey__initResultLaneValues	NOT-ESTABLISHED	v	D	C	i
 GLDriver	ValueKey__initSourceLaneKinds	NO-EVIDENCE	v	D	L	i
 GLDriver	ValueKey__insertBinaryOfOperandsLane	NOT-ESTABLISHED	v	D	C	i
 GLDriver	ValueKey__insertMovOfOperandLane	NOT-ESTABLISHED	v	D	C	i
@@ -2581,12 +2581,12 @@ GLDriver	ValueKey__insertMovOfReplacementLane	NOT-ESTABLISHED	v	D	C	i
 GLDriver	ValueKey__insertSplatMov	NOT-ESTABLISHED	v	D	C	i
 GLDriver	ValueKey__insertTempCopyOfOperand	NOT-ESTABLISHED	i	D	L*	i
 GLDriver	ValueKey__internScopedKey	NOT-ESTABLISHED	i	D	L*	i
-GLDriver	ValueKey__laneFlagsAllowDest	NOT-ESTABLISHED	v	L	L	-
+GLDriver	ValueKey__laneFlagsAllowDest	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	ValueKey__laneRelationHoldsOnWrittenLanes_176f44	NOT-ESTABLISHED	v	D	L	i
 GLDriver	ValueKey__laneRelationHoldsOnWrittenLanes_176fd4	NOT-ESTABLISHED	i	D	L	i
 GLDriver	ValueKey__lanesAreUnset	PROVEN-SEMANTIC	i	D	L	i
 GLDriver	ValueKey__loadSourceDefinitions	NOT-ESTABLISHED	v	D*	C	i
-GLDriver	ValueKey__markRegisterLiveInBlock	NOT-ESTABLISHED	v	L	L	-
+GLDriver	ValueKey__markRegisterLiveInBlock	NOT-ESTABLISHED	v	D*	D*	i
 GLDriver	ValueKey__markUnsetLanesUnknown	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	ValueKey__markUsesBetweenBlocks	NOT-ESTABLISHED	v	C	C	i
 GLDriver	ValueKey__maybeRefineSources	NOT-ESTABLISHED	v	D	L	i
@@ -2594,7 +2594,7 @@ GLDriver	ValueKey__mixLiteralSources	NOT-ESTABLISHED	i	D	L	i
 GLDriver	ValueKey__operandDefinitionIsFlagBit8	NOT-ESTABLISHED	v	D	C	i
 GLDriver	ValueKey__operandLanesEqual	NOT-ESTABLISHED	i			-
 GLDriver	ValueKey__producerIsOpcode2aFlagged	NOT-ESTABLISHED	i	D	L	i
-GLDriver	ValueKey__propagateLaneValues	NO-EVIDENCE	v	L	L	-
+GLDriver	ValueKey__propagateLaneValues	NO-EVIDENCE	v	D	C	i
 GLDriver	ValueKey__rangeClassForValueNumber	NOT-ESTABLISHED	i	D	C	i
 GLDriver	ValueKey__rebuild	NOT-ESTABLISHED	v			-
 GLDriver	ValueKey__refreshExprRecordForOperand	NOT-ESTABLISHED	i	D	D*	i
@@ -2645,7 +2645,7 @@ GLDriver	Vector__findIndexOfKeyPair	NO-EVIDENCE	v	D	L	i
 GLDriver	Vector__insertAt	VERIFIED-DIFFERENTIAL	i	L	L	-
 GLDriver	Vector__removeAt	PROVEN-SEMANTIC	v	L	L	-
 GLDriver	Vector__removeValue	NOT-ESTABLISHED	i	D	L	i
-GLDriver	Vector__shellSort	NOT-ESTABLISHED	v	L	L	-
+GLDriver	Vector__shellSort	NOT-ESTABLISHED	v	C	C	i
 GLDriver	VertexRegister__clone	NOT-ESTABLISHED	v	D	C	i
 GLDriver	VertexRegister__ctor_1248a0	NO-EVIDENCE	v	C	C	i
 GLDriver	VertexRegister__ctor_1248ec	NO-EVIDENCE	v	C	C	i
@@ -2661,7 +2661,7 @@ GLDriver	_gldAttachDrawable	NO-EVIDENCE	v	D	L	i
 GLDriver	_gldChoosePixelFormat	NO-EVIDENCE	v	D	L	i
 GLDriver	_gldCreateBuffer	NO-EVIDENCE	v	D	L*	i
 GLDriver	_gldCreateContext	NOT-ESTABLISHED	v	D	L	i
-GLDriver	_gldCreateFence	NOT-ESTABLISHED	v	L	L	-
+GLDriver	_gldCreateFence	NOT-ESTABLISHED	v	D	L	i
 GLDriver	_gldCreateFramebuffer	NO-EVIDENCE	v	D	L	i
 GLDriver	_gldCreatePipelineProgram	PROVEN-STATIC	v	D	L*	i
 GLDriver	_gldCreateQuery	NOT-ESTABLISHED	v	D	L	i
@@ -2680,10 +2680,10 @@ GLDriver	_gldDestroyQuery	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	_gldDestroyShared	NO-EVIDENCE	v	D	L*	i
 GLDriver	_gldDestroyVertexArray	PROVEN-STATIC	v	D	L*	i
 GLDriver	_gldFinish	NOT-ESTABLISHED	v	L*	L*	-
-GLDriver	_gldFinishMemoryPluginData	NOT-ESTABLISHED	v	L	L	-
+GLDriver	_gldFinishMemoryPluginData	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	_gldFinishObject	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	_gldFlush	NOT-ESTABLISHED	v	L	L	-
-GLDriver	_gldFlushBuffer	NO-EVIDENCE	v	L	L	-
+GLDriver	_gldFlushBuffer	NO-EVIDENCE	v	D*	C	i
 GLDriver	_gldFlushVertexArray	NO-EVIDENCE	v	D	C	i
 GLDriver	_gldFreeVertexBuffer	PROVEN-STATIC	v	L	L	-
 GLDriver	_gldGetError	PROVEN-STATIC	v	D	L	i
@@ -2697,14 +2697,14 @@ GLDriver	_gldGetTextureLevel	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	_gldGetTextureLevelInfo	NOT-ESTABLISHED	v	D	L	i
 GLDriver	_gldGetVersion	NO-EVIDENCE	v	D	L	i
 GLDriver	_gldInitDispatch	NOT-ESTABLISHED	v	L*	L*	-
-GLDriver	_gldInitializeLibrary	NO-EVIDENCE	v	L	L	-
+GLDriver	_gldInitializeLibrary	NO-EVIDENCE	v	D	L	i
 GLDriver	_gldIsTextureResident	PROVEN-STATIC	v	D	L	i
 GLDriver	_gldModifyPipelineProgram	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	_gldModifyTexture	PROVEN-STATIC	v	D	L	i
 GLDriver	_gldModifyTextureLevel	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	_gldModifyVertexArray	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	_gldPageoffBuffer	NOT-ESTABLISHED	v	L*	L*	-
-GLDriver	_gldReclaimContext	NOT-ESTABLISHED	v	L	L	-
+GLDriver	_gldReclaimContext	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	_gldRelatePipelineProgram	NOT-ESTABLISHED	v	D	L	i
 GLDriver	_gldSetInteger	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	_gldSetMemoryPluginData	PROVEN-STATIC	v	L	L	-
@@ -2718,27 +2718,27 @@ GLDriver	arbAllocBindingEntry	NOT-ESTABLISHED	i	D	L	i
 GLDriver	arbAllocVariable	NO-EVIDENCE	i	D	L	i
 GLDriver	arbComponentLetterToIndex	NO-EVIDENCE	i	D	C	i
 GLDriver	arbDeclareVariable	NO-EVIDENCE	i	D	L*	i
-GLDriver	arbEmitIlAdd	NOT-ESTABLISHED	v	L	L	-
-GLDriver	arbEmitIlAddMad3Src	NOT-ESTABLISHED	v	L	L	-
-GLDriver	arbEmitIlDp4	NOT-ESTABLISHED	v	L	L	-
-GLDriver	arbEmitIlEnd	NOT-ESTABLISHED	v	L	L	-
-GLDriver	arbEmitIlExn	NOT-ESTABLISHED	v	L	L	-
-GLDriver	arbEmitIlExp	NOT-ESTABLISHED	v	L	L	-
-GLDriver	arbEmitIlHeader	NOT-ESTABLISHED	v	L	L	-
-GLDriver	arbEmitIlMad	NOT-ESTABLISHED	v	L	L	-
-GLDriver	arbEmitIlMax	NOT-ESTABLISHED	v	L	L	-
-GLDriver	arbEmitIlMin	NOT-ESTABLISHED	v	L	L	-
-GLDriver	arbEmitIlMov	NOT-ESTABLISHED	v	L	L	-
+GLDriver	arbEmitIlAdd	NOT-ESTABLISHED	v	C	C	i
+GLDriver	arbEmitIlAddMad3Src	NOT-ESTABLISHED	v	C	C	i
+GLDriver	arbEmitIlDp4	NOT-ESTABLISHED	v	C	C	i
+GLDriver	arbEmitIlEnd	NOT-ESTABLISHED	v	C	C	i
+GLDriver	arbEmitIlExn	NOT-ESTABLISHED	v	C	C	i
+GLDriver	arbEmitIlExp	NOT-ESTABLISHED	v	C	C	i
+GLDriver	arbEmitIlHeader	NOT-ESTABLISHED	v	C	C	i
+GLDriver	arbEmitIlMad	NOT-ESTABLISHED	v	C	C	i
+GLDriver	arbEmitIlMax	NOT-ESTABLISHED	v	C	C	i
+GLDriver	arbEmitIlMin	NOT-ESTABLISHED	v	C	C	i
+GLDriver	arbEmitIlMov	NOT-ESTABLISHED	v	C	C	i
 GLDriver	arbEmitIlMovMadMov	NOT-ESTABLISHED	v	C	C	i
-GLDriver	arbEmitIlMul	NOT-ESTABLISHED	v	L	L	-
+GLDriver	arbEmitIlMul	NOT-ESTABLISHED	v	C	C	i
 GLDriver	arbEmitIlMulMaxMin2Src	NOT-ESTABLISHED	v	C	C	i
-GLDriver	arbEmitIlOp4e	NOT-ESTABLISHED	v	L	L	-
-GLDriver	arbEmitIlPow	NOT-ESTABLISHED	v	L	L	-
-GLDriver	arbEmitIlRcp	NOT-ESTABLISHED	v	L	L	-
-GLDriver	arbEmitIlRnd	NOT-ESTABLISHED	v	L	L	-
-GLDriver	arbEmitIlRsq	NOT-ESTABLISHED	v	L	L	-
-GLDriver	arbEmitIlSetCompare2	NOT-ESTABLISHED	v	L	L	-
-GLDriver	arbEmitIlSetCompare5	NOT-ESTABLISHED	v	L	L	-
+GLDriver	arbEmitIlOp4e	NOT-ESTABLISHED	v	C	C	i
+GLDriver	arbEmitIlPow	NOT-ESTABLISHED	v	C	C	i
+GLDriver	arbEmitIlRcp	NOT-ESTABLISHED	v	C	C	i
+GLDriver	arbEmitIlRnd	NOT-ESTABLISHED	v	C	C	i
+GLDriver	arbEmitIlRsq	NOT-ESTABLISHED	v	C	C	i
+GLDriver	arbEmitIlSetCompare2	NOT-ESTABLISHED	v	C	C	i
+GLDriver	arbEmitIlSetCompare5	NOT-ESTABLISHED	v	C	C	i
 GLDriver	arbEmitRecord1Src_op02	VERIFIED-DIFFERENTIAL	v	L	L	-
 GLDriver	arbEmitRecord1Src_op0e	VERIFIED-DIFFERENTIAL	v	L	L	-
 GLDriver	arbEmitRecord1Src_op43	VERIFIED-DIFFERENTIAL	v	L	L	-
@@ -2768,15 +2768,15 @@ GLDriver	arbIrPrintDestinationOperand	NOT-ESTABLISHED	i	D	L	i
 GLDriver	arbIrPrintPrecisionSuffix	VERIFIED-DIFFERENTIAL	i	DL	L	i
 GLDriver	arbIrPrintSizeTypeSuffix	NOT-ESTABLISHED	i	L	L	-
 GLDriver	arbIrPrintSourceOperand	NOT-ESTABLISHED	i	D	L	i
-GLDriver	arbIrPrintSourceSizeSuffix	NOT-ESTABLISHED	v	L	L	-
+GLDriver	arbIrPrintSourceSizeSuffix	NOT-ESTABLISHED	v	D	C	i
 GLDriver	arbIrPrintTextureOperand	NOT-ESTABLISHED	i	D	L	i
-GLDriver	arbLexNumber	NOT-ESTABLISHED	v	L	L	-
+GLDriver	arbLexNumber	NOT-ESTABLISHED	v	C	C	i
 GLDriver	arbNextToken	NOT-ESTABLISHED	v	L	L	-
 GLDriver	arbParseComponentToken	NOT-ESTABLISHED	i	DLL*	LL*	i
 GLDriver	arbParseDestRegister	NOT-ESTABLISHED	v	L*	L*	-
 GLDriver	arbParseEnvParamNumber	NO-EVIDENCE	i	D	L*	i
 GLDriver	arbParseExtendedSwizzleSelector	NOT-ESTABLISHED	i	D	L*	i
-GLDriver	arbParseFloatConstant	NO-EVIDENCE	v	L*	DL*	d
+GLDriver	arbParseFloatConstant	NO-EVIDENCE	v	D*L*	CD	i
 GLDriver	arbParseFragmentAttribBinding	NOT-ESTABLISHED	v	L*	L*	-
 GLDriver	arbParseLightNumber	NO-EVIDENCE	i	DL	LL*	i
 GLDriver	arbParseLocalParamNumber	NO-EVIDENCE	i	D	L*	i
@@ -2789,7 +2789,7 @@ GLDriver	arbParseSourceRegister	NO-EVIDENCE	v	D	LL*	i
 GLDriver	arbParseSwizzleSuffix	NOT-ESTABLISHED	v	L	L	-
 GLDriver	arbParseTexCoordNumber	NO-EVIDENCE	i	D	C	i
 GLDriver	arbParseVariableName	NOT-ESTABLISHED	i	D	L	i
-GLDriver	arbProgramEntryFree	NOT-ESTABLISHED	v	L	L	-
+GLDriver	arbProgramEntryFree	NOT-ESTABLISHED	v	C	C	i
 GLDriver	arbProgramEntryInit	PROVEN-SEMANTIC	v	L	L	-
 GLDriver	arbProgramFindIndex	VERIFIED-DIFFERENTIAL	i	D	L	i
 GLDriver	arbProgramIrToText	NO-EVIDENCE	i			-
@@ -2803,14 +2803,14 @@ GLDriver	arbfpCompileFragmentProgram	NOT-ESTABLISHED	v	D	L	i
 GLDriver	arbfpFetchParameterValue	NOT-ESTABLISHED	i	LL*	LL*	-
 GLDriver	arbfpGrowInstanceTable	PROVEN-STATIC	v			-
 GLDriver	arbfpInitProgramState	NOT-ESTABLISHED	v			-
-GLDriver	arbfpInitResourceLimits	VERIFIED-DIFFERENTIAL	v	L	L	-
+GLDriver	arbfpInitResourceLimits	VERIFIED-DIFFERENTIAL	v	D	L	i
 GLDriver	arbfpInitUnitState	VERIFIED-DIFFERENTIAL	i	D	L	i
 GLDriver	arbfpInternParameter	NOT-ESTABLISHED	i	L	L	-
 GLDriver	arbfpLoadDefaultProgram	NOT-ESTABLISHED	v			-
 GLDriver	arbfpLookupKeyword	NOT-ESTABLISHED	v	L	L	-
 GLDriver	arbfpParseScalarSourceOperand	NOT-ESTABLISHED	v	D*	C	i
-GLDriver	arbfpProgramObjectFree	NOT-ESTABLISHED	v	L	L	-
-GLDriver	arbfpProgramObjectInit	NOT-ESTABLISHED	v	L	L	-
+GLDriver	arbfpProgramObjectFree	NOT-ESTABLISHED	v	C	C	i
+GLDriver	arbfpProgramObjectInit	NOT-ESTABLISHED	v	C	C	i
 GLDriver	arbfpProgramStringIL	NO-EVIDENCE	v	L	L	-
 GLDriver	arbfpRebindIfOverLimit	NOT-ESTABLISHED	i	D	L*	i
 GLDriver	arbfpUnbindWorkArea	NOT-ESTABLISHED	v	D	L	i
@@ -2818,21 +2818,21 @@ GLDriver	arbfpUnbindWorkAreaChecked	NOT-ESTABLISHED	v	D	L	i
 GLDriver	arbfpUpdateConstantsFp24	NOT-ESTABLISHED	v	L	L	-
 GLDriver	arbfpUpdateStateForProgram	NO-EVIDENCE	v	L	L	-
 GLDriver	arrayRemoveAt	NOT-ESTABLISHED	v	D	L	i
-GLDriver	atifsAddAlphaOp	NOT-ESTABLISHED	v	L	L	-
-GLDriver	atifsAddColorOp	NOT-ESTABLISHED	v	L	L	-
+GLDriver	atifsAddAlphaOp	NOT-ESTABLISHED	v	D	C	i
+GLDriver	atifsAddColorOp	NOT-ESTABLISHED	v	D	C	i
 GLDriver	atifsAddTextureOp	NOT-ESTABLISHED	i	D	L	i
 GLDriver	atifsCompileCurrentShader	NOT-ESTABLISHED	v	D	C	i
 GLDriver	atifsCountPassOps	NOT-ESTABLISHED	v	D	L	i
 GLDriver	atifsCreateShaderTable	NOT-ESTABLISHED	v	L*	L*	-
-GLDriver	atifsEmitAddSecondaryColor	NOT-ESTABLISHED	v	L	L	-
-GLDriver	atifsEmitClearTemp0	NOT-ESTABLISHED	v	L	L	-
+GLDriver	atifsEmitAddSecondaryColor	NOT-ESTABLISHED	v	C	C	i
+GLDriver	atifsEmitClearTemp0	NOT-ESTABLISHED	v	C	C	i
 GLDriver	atifsEmitDestinationOperand	NOT-ESTABLISHED	v	D	L	i
-GLDriver	atifsEmitFinalColorClamp	NOT-ESTABLISHED	v	L	L	-
-GLDriver	atifsEmitInputDeclarations	NOT-ESTABLISHED	v	L	L	-
-GLDriver	atifsEmitMoveWithWriteMask	NOT-ESTABLISHED	v	L	L	-
+GLDriver	atifsEmitFinalColorClamp	NOT-ESTABLISHED	v	C	C	i
+GLDriver	atifsEmitInputDeclarations	NOT-ESTABLISHED	v	C	C	i
+GLDriver	atifsEmitMoveWithWriteMask	NOT-ESTABLISHED	v	C	C	i
 GLDriver	atifsEmitSourceOperand	NOT-ESTABLISHED	v	D	L	i
-GLDriver	atifsEmitTextureOps	NOT-ESTABLISHED	v	L	L	-
-GLDriver	atifsFreeShader	NOT-ESTABLISHED	v	L	L	-
+GLDriver	atifsEmitTextureOps	NOT-ESTABLISHED	v	C	C	i
+GLDriver	atifsFreeShader	NOT-ESTABLISHED	v	C	C	i
 GLDriver	atifsFreeShaderTable	NOT-ESTABLISHED	v	C	C	i
 GLDriver	atifsInit	NOT-ESTABLISHED	v	D	L	i
 GLDriver	atifsInitShader	NOT-ESTABLISHED	v			-
@@ -2841,7 +2841,7 @@ GLDriver	atifsReleaseShaderTable	NOT-ESTABLISHED	v	D	L	i
 GLDriver	atifsReplayColorAlphaOps	NO-EVIDENCE	v	C	C	i
 GLDriver	atifsReplayProgram	NO-EVIDENCE	i	D	L*	i
 GLDriver	atifsReplayTextureOps	NO-EVIDENCE	v	L*	L*	-
-GLDriver	atifsResetState	NOT-ESTABLISHED	v	L	L	-
+GLDriver	atifsResetState	NOT-ESTABLISHED	v	C	C	i
 GLDriver	atifsSetConstant	NOT-ESTABLISHED	v	DL	L	i
 GLDriver	atifsUnshareShaderTable	NOT-ESTABLISHED	v	C	C	i
 GLDriver	callTargetSlot25	VERIFIED-DIFFERENTIAL	v			-
@@ -2879,7 +2879,7 @@ GLDriver	evsEmitDst	NOT-ESTABLISHED	v	D	L	i
 GLDriver	evsEmitExp	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	evsEmitExpp	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	evsEmitFlr	NOT-ESTABLISHED	v	D	L*	i
-GLDriver	evsEmitFogOutput	NOT-ESTABLISHED	v	L	L	-
+GLDriver	evsEmitFogOutput	NOT-ESTABLISHED	v	C	C	i
 GLDriver	evsEmitFrc	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	evsEmitIndexOrMove	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	evsEmitLit	NOT-ESTABLISHED	v	D	L*	i
@@ -2909,14 +2909,14 @@ GLDriver	evsEncodeSource	NOT-ESTABLISHED	i	D	L	i
 GLDriver	evsFindFreeOutputRegister	VERIFIED-DIFFERENTIAL	i	DL	L	i
 GLDriver	evsFoldConstantMoves	NOT-ESTABLISHED	v			-
 GLDriver	evsOperandUsesTempSlot	NOT-ESTABLISHED	i	D	L	i
-GLDriver	evsTokenBufPush	NOT-ESTABLISHED	v	L	L	-
-GLDriver	extvsAllocConstantRegisters	NOT-ESTABLISHED	v	L	L	-
+GLDriver	evsTokenBufPush	NOT-ESTABLISHED	v	C	C	i
+GLDriver	extvsAllocConstantRegisters	NOT-ESTABLISHED	v	C	C	i
 GLDriver	extvsAllocTempRegisters	NOT-ESTABLISHED	v	L	L	-
 GLDriver	extvsAllocTempSlot	NOT-ESTABLISHED	i	D	L	i
 GLDriver	extvsAppendInstruction	NOT-ESTABLISHED	i	D	L	i
 GLDriver	extvsAppendSymbol	NOT-ESTABLISHED	i	D	L	i
-GLDriver	extvsApplyStreamDescriptors	NOT-ESTABLISHED	v	L	L	-
-GLDriver	extvsAssignVertexInputs	NOT-ESTABLISHED	v	L	L	-
+GLDriver	extvsApplyStreamDescriptors	NOT-ESTABLISHED	v	C	C	i
+GLDriver	extvsAssignVertexInputs	NOT-ESTABLISHED	v	D	C	i
 GLDriver	extvsAttachSharedState	NOT-ESTABLISHED	v	C	C	i
 GLDriver	extvsBeginShader	NOT-ESTABLISHED	v	L	L	-
 GLDriver	extvsBindCurrentVertexParameter	PROVEN-STATIC	i	D	L	i
@@ -2939,14 +2939,14 @@ GLDriver	extvsEmitDot3	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	extvsEmitDot4	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	extvsEmitDst	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	extvsEmitExp	NOT-ESTABLISHED	v	D	L*	i
-GLDriver	extvsEmitExpp	NOT-ESTABLISHED	v	L	L	-
+GLDriver	extvsEmitExpp	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	extvsEmitFlr	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	extvsEmitFogOutput	NOT-ESTABLISHED	i	D	L*	i
 GLDriver	extvsEmitFrc	NOT-ESTABLISHED	v	D	L*	i
-GLDriver	extvsEmitIndex	NOT-ESTABLISHED	v	L	L	-
-GLDriver	extvsEmitLit	NOT-ESTABLISHED	v	L	L	-
+GLDriver	extvsEmitIndex	NOT-ESTABLISHED	v	D	L*	i
+GLDriver	extvsEmitLit	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	extvsEmitLog	NOT-ESTABLISHED	v	D	L*	i
-GLDriver	extvsEmitLogp	NOT-ESTABLISHED	v	L	L	-
+GLDriver	extvsEmitLogp	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	extvsEmitMad	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	extvsEmitMax	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	extvsEmitMin	NOT-ESTABLISHED	v	D	L*	i
@@ -2962,21 +2962,21 @@ GLDriver	extvsEmitRnd	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	extvsEmitRsq	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	extvsEmitSetGreaterEqual	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	extvsEmitSetLessThan	NOT-ESTABLISHED	v	D	L*	i
-GLDriver	extvsEmitSingleSourceInstruction	NOT-ESTABLISHED	v	L	L	-
-GLDriver	extvsEmitSub	NOT-ESTABLISHED	v	L	L	-
-GLDriver	extvsEmitSwizzle	NOT-ESTABLISHED	v	L	L	-
+GLDriver	extvsEmitSingleSourceInstruction	NOT-ESTABLISHED	v	D	L*	i
+GLDriver	extvsEmitSub	NOT-ESTABLISHED	v	D	L*	i
+GLDriver	extvsEmitSwizzle	NOT-ESTABLISHED	v	D	L	i
 GLDriver	extvsEmitSwizzleInstruction	NOT-ESTABLISHED	v	L	L	-
 GLDriver	extvsEmitWriteMask	NOT-ESTABLISHED	v	D	L	i
 GLDriver	extvsEnabledInputMask	NOT-ESTABLISHED	v	D	L	i
 GLDriver	extvsEncodeSourceOperand	NOT-ESTABLISHED	v	D	L	i
 GLDriver	extvsEncodeSourceSwizzle	NOT-ESTABLISHED	v	D	L	i
-GLDriver	extvsEndShader	NOT-ESTABLISHED	v	L	L	-
+GLDriver	extvsEndShader	NOT-ESTABLISHED	v	C	C	i
 GLDriver	extvsFindShaderIndex	NOT-ESTABLISHED	i	D	L	i
 GLDriver	extvsFlushConstantUploads	NOT-ESTABLISHED	v	L*	L*	-
 GLDriver	extvsFreeAllShaders	NOT-ESTABLISHED	v	C	C	i
 GLDriver	extvsFreeDeadTempSlots	NOT-ESTABLISHED	v	L	L	-
 GLDriver	extvsFreeShaderObject	NOT-ESTABLISHED	v			-
-GLDriver	extvsFreeSymbolData	NOT-ESTABLISHED	v	L	L	-
+GLDriver	extvsFreeSymbolData	NOT-ESTABLISHED	v	C	C	i
 GLDriver	extvsGetConstantUploadInfo	NOT-ESTABLISHED	i	D	C	i
 GLDriver	extvsGetOrCreateStateSymbol	NOT-ESTABLISHED	v	D	L	i
 GLDriver	extvsGetShaderById	NOT-ESTABLISHED	i	D	C	i
@@ -2985,10 +2985,10 @@ GLDriver	extvsGetSymbolStorageKind	NOT-ESTABLISHED	i	D	L	i
 GLDriver	extvsGetSymbolStorageWord	NOT-ESTABLISHED	i	D	L	i
 GLDriver	extvsInitLimits	NOT-ESTABLISHED	v	D	L	i
 GLDriver	extvsInitShaderObject	NOT-ESTABLISHED	v	L	L	-
-GLDriver	extvsInitState	NOT-ESTABLISHED	v	L	L	-
+GLDriver	extvsInitState	NOT-ESTABLISHED	v	C	C	i
 GLDriver	extvsInitSymbolListWithMVP	NOT-ESTABLISHED	v	L*	L*	-
 GLDriver	extvsInstReadsTempComponents	NO-EVIDENCE	v	L	L	-
-GLDriver	extvsMakeShaderCurrent	NOT-ESTABLISHED	v	L	L	-
+GLDriver	extvsMakeShaderCurrent	NOT-ESTABLISHED	v	C	C	i
 GLDriver	extvsMarkStateDirty	PROVEN-SEMANTIC	v	L	L	-
 GLDriver	extvsOperandDataType	NO-EVIDENCE	i	D	L	i
 GLDriver	extvsOperandUsesTempSlot	NOT-ESTABLISHED	i	D	L	i
@@ -3006,25 +3006,25 @@ GLDriver	extvsSetStreamAndValidate	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	extvsShaderOp1Explicit	NOT-ESTABLISHED	v	L*	L*	-
 GLDriver	extvsShaderOp2Explicit	NOT-ESTABLISHED	v	L*	L*	-
 GLDriver	extvsShaderOp3Explicit	COVERED-CONTROLS-PENDING	v	L*	L*	-
-GLDriver	extvsStateCacheCreate	NOT-ESTABLISHED	v	L	L	-
-GLDriver	extvsStateCacheFreeAll	NOT-ESTABLISHED	v	L	L	-
+GLDriver	extvsStateCacheCreate	NOT-ESTABLISHED	v	C	C	i
+GLDriver	extvsStateCacheFreeAll	NOT-ESTABLISHED	v	C	C	i
 GLDriver	extvsStateCacheInsert	NOT-ESTABLISHED	v	D	L	i
 GLDriver	extvsStateFree	NOT-ESTABLISHED	v	D	L	i
 GLDriver	extvsSymbolListGetIndex	PROVEN-STATIC	i	D	L	i
 GLDriver	extvsSymbolListGetSymbol	PROVEN-STATIC	i	D	L	i
 GLDriver	extvsTranslateShaderObject	NOT-ESTABLISHED	i	D	L*	i
-GLDriver	extvsUpdateVertexAttributeConstants	NOT-ESTABLISHED	v	L	L	-
+GLDriver	extvsUpdateVertexAttributeConstants	NOT-ESTABLISHED	v	C	C	i
 GLDriver	extvsUploadProgramConstants	NOT-ESTABLISHED	v	D	L	i
 GLDriver	extvsUploadSingleConstant	NOT-ESTABLISHED	v			-
 GLDriver	extvsValidateProgramState	NO-EVIDENCE	v	D	L	i
 GLDriver	ffpsBuildAlphaSourceOperand	NOT-ESTABLISHED	v	DL	L	i
 GLDriver	ffpsBuildRgbSourceOperand	NOT-ESTABLISHED	v	DL	L	i
-GLDriver	ffpsEmitColorOutputMovs	NOT-ESTABLISHED	v	L	L	-
-GLDriver	ffpsEmitDeclarations	NOT-ESTABLISHED	v	L	L	-
-GLDriver	ffpsEmitFogTokens	NOT-ESTABLISHED	v	L	L	-
-GLDriver	ffpsEmitTexEnvCombine	NOT-ESTABLISHED	v	L	L	-
-GLDriver	ffpsEmitTexEnvLegacy	NOT-ESTABLISHED	v	L	L	-
-GLDriver	ffpsEmitTextureSamples	NOT-ESTABLISHED	v	L	L	-
+GLDriver	ffpsEmitColorOutputMovs	NOT-ESTABLISHED	v	C	C	i
+GLDriver	ffpsEmitDeclarations	NOT-ESTABLISHED	v	C	C	i
+GLDriver	ffpsEmitFogTokens	NOT-ESTABLISHED	v	C	C	i
+GLDriver	ffpsEmitTexEnvCombine	NOT-ESTABLISHED	v	C	C	i
+GLDriver	ffpsEmitTexEnvLegacy	NOT-ESTABLISHED	v	C	C	i
+GLDriver	ffpsEmitTextureSamples	NOT-ESTABLISHED	v	C	C	i
 GLDriver	ffvpAllocTempRegister	NOT-ESTABLISHED	i	L	L	-
 GLDriver	ffvpAnalyzeLightState	NOT-ESTABLISHED	v	L	L	-
 GLDriver	ffvpAssignOutputSlots	NOT-ESTABLISHED	v	L	L	-
@@ -3036,13 +3036,13 @@ GLDriver	ffvpBuildProgram	NO-EVIDENCE	i	D	L	i
 GLDriver	ffvpComputeOutputMasks	NOT-ESTABLISHED	v	C	C	i
 GLDriver	ffvpCreateBuilder	NOT-ESTABLISHED	i	D	C	i
 GLDriver	ffvpEmitBlendWeights	NOT-ESTABLISHED	v	D	C	i
-GLDriver	ffvpEmitBlendedClipPosition	NOT-ESTABLISHED	v	L	L	-
+GLDriver	ffvpEmitBlendedClipPosition	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	ffvpEmitBlendedEyeNormal	NOT-ESTABLISHED	v	D	L	i
-GLDriver	ffvpEmitBlendedEyePosition	NOT-ESTABLISHED	v	L	L	-
+GLDriver	ffvpEmitBlendedEyePosition	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	ffvpEmitClipPosition	NO-EVIDENCE	v	D	L	i
 GLDriver	ffvpEmitColorOutputs	NO-EVIDENCE	v	D	L	i
 GLDriver	ffvpEmitColorPassThrough	NOT-ESTABLISHED	v	D	L	i
-GLDriver	ffvpEmitDirectionalLight	NOT-ESTABLISHED	v	L	L	-
+GLDriver	ffvpEmitDirectionalLight	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	ffvpEmitEyeDistanceSquared	NOT-ESTABLISHED	v	D	C	i
 GLDriver	ffvpEmitEyeNormal	NOT-ESTABLISHED	v	D	C	i
 GLDriver	ffvpEmitEyePosition	NO-EVIDENCE	v	D	L	i
@@ -3059,7 +3059,7 @@ GLDriver	ffvpEmitFogTexCoord	NOT-ESTABLISHED	v	D	L	i
 GLDriver	ffvpEmitInverseEyeDistance	NOT-ESTABLISHED	v	D	C	i
 GLDriver	ffvpEmitInverseEyeDistance_955a0	NO-EVIDENCE	v	D	L	i
 GLDriver	ffvpEmitInverseW	NOT-ESTABLISHED	v	D	C	i
-GLDriver	ffvpEmitLight	NO-EVIDENCE	v	L	L	-
+GLDriver	ffvpEmitLight	NO-EVIDENCE	v	D	L*	i
 GLDriver	ffvpEmitNormalizedNormal	NOT-ESTABLISHED	v	D	L	i
 GLDriver	ffvpEmitPointSizeAttenuation	NO-EVIDENCE	v	D	L	i
 GLDriver	ffvpEmitPointSizePassThrough	NO-EVIDENCE	v	D	C	i
@@ -3099,7 +3099,7 @@ GLDriver	floatToFp24	NO-EVIDENCE	i	D	L	i
 GLDriver	floatToHalfBits	NO-EVIDENCE	i	D	L	i
 GLDriver	floorLog2	PROVEN-STATIC	i	D	L	i
 GLDriver	fp24ToFloat	NO-EVIDENCE	d	D	D	i
-GLDriver	fpVariantCacheFlush	NOT-ESTABLISHED	v	L	L	-
+GLDriver	fpVariantCacheFlush	NOT-ESTABLISHED	v	C	C	i
 GLDriver	fpVariantCacheGrow	NOT-ESTABLISHED	v	C	C	i
 GLDriver	fpVariantCacheInsert	NOT-ESTABLISHED	i	D	L	i
 GLDriver	fpVariantCacheLookup	NOT-ESTABLISHED	i	D	L	i
@@ -3110,9 +3110,9 @@ GLDriver	fpilClassifyDestination	PROVEN-STATIC	i	D	L	i
 GLDriver	fpilCreateTranslator	NO-EVIDENCE	i	D	L	i
 GLDriver	fpilDestroyTranslator	NOT-ESTABLISHED	v	D	L	i
 GLDriver	fpilEmitAngleConstants	NO-EVIDENCE	v	D	L	i
-GLDriver	fpilEmitEmptyProgram	NOT-ESTABLISHED	v	L	L	-
+GLDriver	fpilEmitEmptyProgram	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	fpilEmitInstruction	NOT-ESTABLISHED	i	D	L	i
-GLDriver	fpilEmitMoveFromTemp	NO-EVIDENCE	v	L	L	-
+GLDriver	fpilEmitMoveFromTemp	NO-EVIDENCE	v	D	L*	i
 GLDriver	fpilEmitScalarConstant	NOT-ESTABLISHED	v	D	L	i
 GLDriver	fpilMapConstantRegister	NO-EVIDENCE	i	D	L	i
 GLDriver	fpilReserveTokens	NOT-ESTABLISHED	i	D	L*	i
@@ -3127,13 +3127,13 @@ GLDriver	fragmentTranslateAngleConvert	NO-EVIDENCE	v	D	L	i
 GLDriver	fragmentTranslateAny	NO-EVIDENCE	i	D	L	i
 GLDriver	fragmentTranslateArithmetic	NO-EVIDENCE	i	L	L	-
 GLDriver	fragmentTranslateAtn	NO-EVIDENCE	v	D	L*	i
-GLDriver	fragmentTranslateDdy	NOT-ESTABLISHED	v	L	L	-
+GLDriver	fragmentTranslateDdy	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	fragmentTranslateDsl	NO-EVIDENCE	i	D	L	i
 GLDriver	fragmentTranslateDst	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	fragmentTranslateFfw	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	fragmentTranslateIf	NOT-ESTABLISHED	v	D	L	i
 GLDriver	fragmentTranslateMod	NOT-ESTABLISHED	v	D	L	i
-GLDriver	fragmentTranslateRep	NO-EVIDENCE	v	L	L	-
+GLDriver	fragmentTranslateRep	NO-EVIDENCE	v	D	L*	i
 GLDriver	fragmentTranslateRfl	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	fragmentTranslateRfr	NO-EVIDENCE	v	D	L*	i
 GLDriver	fragmentTranslateScalarMath2Src	NO-EVIDENCE	v	D	L	i
@@ -3148,7 +3148,7 @@ GLDriver	glAlphaFragmentOp1ATI_impl	NOT-ESTABLISHED	v	L*	L*	-
 GLDriver	glAlphaFragmentOp2ATI_impl	NOT-ESTABLISHED	v	L*	L*	-
 GLDriver	glAlphaFragmentOp3ATI_impl	COVERED-CONTROLS-PENDING	v	L*	L*	-
 GLDriver	glBeginFragmentShaderATI_impl	NOT-ESTABLISHED	v	L	L	-
-GLDriver	glBindFragmentShaderATI_impl	NOT-ESTABLISHED	v	L	L	-
+GLDriver	glBindFragmentShaderATI_impl	NOT-ESTABLISHED	v	D*	L*	i
 GLDriver	glBindProgramARB_impl	NOT-ESTABLISHED	v	D	L	i
 GLDriver	glBitmap_impl	NO-EVIDENCE	v			-
 GLDriver	glColorFragmentOp1ATI_impl	NOT-ESTABLISHED	v	L*	L*	-
@@ -3163,17 +3163,17 @@ GLDriver	glEndFragmentShaderATI_impl	NOT-ESTABLISHED	v	L	L	-
 GLDriver	glExtractComponentEXT_impl	NOT-ESTABLISHED	v	L*	L*	-
 GLDriver	glFlush_impl_withSurfaceUpdate	NOT-ESTABLISHED	v	L*	L*	-
 GLDriver	glGenFragmentShadersATI_impl	VERIFIED-DIFFERENTIAL	i	D	L	i
-GLDriver	glGenProgramsARB_impl	NOT-ESTABLISHED	v	L	L	-
+GLDriver	glGenProgramsARB_impl	NOT-ESTABLISHED	v	D*	L*	i
 GLDriver	glGenSymbolsEXT_impl	NOT-ESTABLISHED	v	D	L	i
-GLDriver	glGenerateMipmap_impl	NO-EVIDENCE	v	L	L	-
+GLDriver	glGenerateMipmap_impl	NO-EVIDENCE	v	D	L*	i
 GLDriver	glGetProgramivARB_impl	NOT-ESTABLISHED	v	DL	L	i
-GLDriver	glInsertComponentEXT_impl	NOT-ESTABLISHED	v	L	L	-
-GLDriver	glPassTexCoordATI_impl	NOT-ESTABLISHED	v	L	L	-
+GLDriver	glInsertComponentEXT_impl	NOT-ESTABLISHED	v	D*	L*	i
+GLDriver	glPassTexCoordATI_impl	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	glProgramStringARB_impl	PROVEN-STATIC	v	L	L	-
 GLDriver	glReadPixels_impl	NOT-ESTABLISHED	v	D	L	i
-GLDriver	glSampleMapATI_impl	NOT-ESTABLISHED	v	L	L	-
-GLDriver	glSetFragmentShaderConstantATI_impl	NOT-ESTABLISHED	v	L	L	-
-GLDriver	glSetLocalConstantEXT_impl	NOT-ESTABLISHED	v	L	L	-
+GLDriver	glSampleMapATI_impl	NOT-ESTABLISHED	v	D	L*	i
+GLDriver	glSetFragmentShaderConstantATI_impl	NOT-ESTABLISHED	v	D*	L*	i
+GLDriver	glSetLocalConstantEXT_impl	NOT-ESTABLISHED	v	C	C	i
 GLDriver	glShaderOp1EXT_impl	NOT-ESTABLISHED	v	L*	L*	-
 GLDriver	glShaderOp2EXT_impl	NOT-ESTABLISHED	v	L*	L*	-
 GLDriver	glShaderOp3EXT_impl	COVERED-CONTROLS-PENDING	v	L*	L*	-
@@ -3181,7 +3181,7 @@ GLDriver	glSwizzleEXT_impl	NOT-ESTABLISHED	v	L	L	-
 GLDriver	glTexSubImage_impl	NOT-ESTABLISHED	v			-
 GLDriver	glWriteMaskEXT_impl	NOT-ESTABLISHED	v	L*	L*	-
 GLDriver	gldAllocAndUploadConstants	NOT-ESTABLISHED	v	D	L	i
-GLDriver	gldAllocListNode	NOT-ESTABLISHED	v	L	L	-
+GLDriver	gldAllocListNode	NOT-ESTABLISHED	v	C	C	i
 GLDriver	gldAllocQueryRecord	VERIFIED-DIFFERENTIAL	i	D	L	i
 GLDriver	gldAlphaBitsToFormatMask	NO-EVIDENCE	i	D	L	i
 GLDriver	gldClearBoundSlot	NOT-ESTABLISHED	v	C	C	i
@@ -3213,7 +3213,7 @@ GLDriver	gldEmitVertexRoutingPackets	NOT-ESTABLISHED	v			-
 GLDriver	gldEmitViewportAndGuardBand	VERIFIED-DIFFERENTIAL	i	L	L	-
 GLDriver	gldEnterInternalDrawState	NOT-ESTABLISHED	v			-
 GLDriver	gldFlushProgramCache	NOT-ESTABLISHED	v	L*	L*	-
-GLDriver	gldFlushProgramStateForDraw	NOT-ESTABLISHED	v	L	L	-
+GLDriver	gldFlushProgramStateForDraw	NOT-ESTABLISHED	v	C	C	i
 GLDriver	gldFogColorChannelByte	NOT-ESTABLISHED	i	D	L	i
 GLDriver	gldFormatAlphaBits	NO-EVIDENCE	i	D	L	i
 GLDriver	gldFormatBitsPerPixel	PROVEN-STATIC	v	D	L	i
@@ -3231,26 +3231,26 @@ GLDriver	gldMarkProgramsDirtyByFlag	NO-EVIDENCE	v			-
 GLDriver	gldPackColorForSurfaceFormat	NO-EVIDENCE	v	L	L	-
 GLDriver	gldPixelRowBytes	NOT-ESTABLISHED	i	D	L*	i
 GLDriver	gldPixelUnitBytes	NO-EVIDENCE	i	D	L	i
-GLDriver	gldPrimWrapperLineLoop_23a24	NO-EVIDENCE	v	L	L	-
-GLDriver	gldPrimWrapperLineStrip_23a24	NO-EVIDENCE	v	L	L	-
-GLDriver	gldPrimWrapperLines_23a24	NO-EVIDENCE	v	L	L	-
-GLDriver	gldPrimWrapperLines_24190	NO-EVIDENCE	v	L	L	-
-GLDriver	gldPrimWrapperPoints_23a24	NO-EVIDENCE	v	L	L	-
-GLDriver	gldPrimWrapperPoints_24190	NO-EVIDENCE	v	L	L	-
-GLDriver	gldPrimWrapperPolygon_23a24	NO-EVIDENCE	v	L	L	-
-GLDriver	gldPrimWrapperPolygon_24190	NO-EVIDENCE	v	L	L	-
-GLDriver	gldPrimWrapperQuadStrip_23a24	NO-EVIDENCE	v	L	L	-
-GLDriver	gldPrimWrapperQuads_23a24	NO-EVIDENCE	v	L	L	-
-GLDriver	gldPrimWrapperTriangleFan_23a24	NO-EVIDENCE	v	L	L	-
-GLDriver	gldPrimWrapperTriangleStrip_23a24	NO-EVIDENCE	v	L	L	-
-GLDriver	gldPrimWrapperTriangles_23a24	NO-EVIDENCE	v	L	L	-
+GLDriver	gldPrimWrapperLineLoop_23a24	NO-EVIDENCE	v	D	C	i
+GLDriver	gldPrimWrapperLineStrip_23a24	NO-EVIDENCE	v	D	C	i
+GLDriver	gldPrimWrapperLines_23a24	NO-EVIDENCE	v	D	C	i
+GLDriver	gldPrimWrapperLines_24190	NO-EVIDENCE	v	D	C	i
+GLDriver	gldPrimWrapperPoints_23a24	NO-EVIDENCE	v	D	C	i
+GLDriver	gldPrimWrapperPoints_24190	NO-EVIDENCE	v	D	C	i
+GLDriver	gldPrimWrapperPolygon_23a24	NO-EVIDENCE	v	D	C	i
+GLDriver	gldPrimWrapperPolygon_24190	NO-EVIDENCE	v	D	C	i
+GLDriver	gldPrimWrapperQuadStrip_23a24	NO-EVIDENCE	v	D	C	i
+GLDriver	gldPrimWrapperQuads_23a24	NO-EVIDENCE	v	D	C	i
+GLDriver	gldPrimWrapperTriangleFan_23a24	NO-EVIDENCE	v	D	C	i
+GLDriver	gldPrimWrapperTriangleStrip_23a24	NO-EVIDENCE	v	D	C	i
+GLDriver	gldPrimWrapperTriangles_23a24	NO-EVIDENCE	v	D	C	i
 GLDriver	gldRebindCurrentProgram	NO-EVIDENCE	v			-
-GLDriver	gldReleaseProgramEntry	NOT-ESTABLISHED	v	L	L	-
-GLDriver	gldRemoveDisplayNotificationObserver	NO-EVIDENCE	v	L	L	-
+GLDriver	gldReleaseProgramEntry	NOT-ESTABLISHED	v	C	C	i
+GLDriver	gldRemoveDisplayNotificationObserver	NO-EVIDENCE	v	D	L*	i
 GLDriver	gldRemoveProgramFromList	NOT-ESTABLISHED	v	L	L	-
 GLDriver	gldRendererFamilyString	NO-EVIDENCE	v	D	L	i
 GLDriver	gldReselectProgramStream	NO-EVIDENCE	v			-
-GLDriver	gldResetProgramEntry	NOT-ESTABLISHED	v	L	L	-
+GLDriver	gldResetProgramEntry	NOT-ESTABLISHED	v	C	C	i
 GLDriver	gldResetProgramEntryDefaults	VERIFIED-DIFFERENTIAL	v	L	L	-
 GLDriver	gldSaveRasterState	PROVEN-STATIC	v	L	L	-
 GLDriver	gldSetCurrentProgramObject	NOT-ESTABLISHED	v	C	C	i
@@ -3260,7 +3260,7 @@ GLDriver	gldSyncClipPlaneEnables	NOT-ESTABLISHED	v	L	L	-
 GLDriver	gldTextureFormatCodeFromFormatType	NO-EVIDENCE	i	D	L	i
 GLDriver	gldTextureFormatCodeMatchesType	NO-EVIDENCE	i	DL	L	i
 GLDriver	gldTextureFormatEntryForLevel	NOT-ESTABLISHED	i	D	L	i
-GLDriver	gldTextureFormatLookup	NOT-ESTABLISHED	v	L	L	-
+GLDriver	gldTextureFormatLookup	NOT-ESTABLISHED	v	D	L	i
 GLDriver	gldTextureHasNonPowerOfTwoSize	NO-EVIDENCE	i	D	L	i
 GLDriver	gldTextureHasNonPowerOfTwoSize2	NO-EVIDENCE	i	D	L	i
 GLDriver	gldTextureMakeResident	NOT-ESTABLISHED	i	L	L	-
@@ -3271,7 +3271,7 @@ GLDriver	gldUpdateLodBiasField	NOT-ESTABLISHED	v	D*	L*	i
 GLDriver	gldUpdateTextureTargetDirtyMask	NOT-ESTABLISHED	v	L	L	-
 GLDriver	gldUploadClipPlanes	NOT-ESTABLISHED	v	C	C	i
 GLDriver	gldUploadProgramState	NOT-ESTABLISHED	v	L	L	-
-GLDriver	gldValidateAlphaTest	NOT-ESTABLISHED	v	L	L	-
+GLDriver	gldValidateAlphaTest	NOT-ESTABLISHED	v	D*	L*	i
 GLDriver	gldValidateBlend	NOT-ESTABLISHED	v	L	L	-
 GLDriver	gldValidateColorMask	NO-EVIDENCE	v	L	L	-
 GLDriver	gldValidateCullFace	NOT-ESTABLISHED	v	L	L	-
@@ -3302,7 +3302,7 @@ GLDriver	gld_bitsFromRenderFlags	PROVEN-STATIC	i	D	L	i
 GLDriver	gld_bufferEnumToIndex	NO-EVIDENCE	i	D	L	i
 GLDriver	gld_buildActiveUnitList	NOT-ESTABLISHED	v	L	L	-
 GLDriver	gld_buildCoverageByteTable	NO-EVIDENCE	v	L	L	-
-GLDriver	gld_buildCoverageRampTable	NO-EVIDENCE	v	L	L	-
+GLDriver	gld_buildCoverageRampTable	NO-EVIDENCE	v	L	D	d
 GLDriver	gld_buildHardwareStateBuffer	NOT-ESTABLISHED	v	L*	L*	-
 GLDriver	gld_buildTextureHardwareState	DEVIATION-TESTED	v	L	L	-
 GLDriver	gld_buildTextureStatePacket	VERIFIED-DIFFERENTIAL	i	L	L	-
@@ -3312,7 +3312,7 @@ GLDriver	gld_buildVertexStreamLayout	NOT-ESTABLISHED	v	L	L	-
 GLDriver	gld_channelBitsForFormat	NO-EVIDENCE	v	D	L*	i
 GLDriver	gld_classifyOperand	NO-EVIDENCE	v	L	L	-
 GLDriver	gld_classifyTextureVariant	NO-EVIDENCE	v	D	L	i
-GLDriver	gld_clearBuffers	NOT-ESTABLISHED	v	L	L	-
+GLDriver	gld_clearBuffers	NOT-ESTABLISHED	v	D	C	i
 GLDriver	gld_clearPacketSlot	PROVEN-STATIC	v	L	L	-
 GLDriver	gld_clearSoftwareColorBuffer	NOT-ESTABLISHED	v	D	L	i
 GLDriver	gld_clearStateBit28MarkDirty	PROVEN-SEMANTIC	v	L	L	-
@@ -3320,7 +3320,7 @@ GLDriver	gld_collectUsedTexCoordUnits	NOT-ESTABLISHED	v	DL	L	i
 GLDriver	gld_commitTexEnvUnits	NOT-ESTABLISHED	v	L	L	-
 GLDriver	gld_compileILProgram	NOT-ESTABLISHED	i	D	L	i
 GLDriver	gld_compressAlphaBlock	NO-EVIDENCE	v	L	L	-
-GLDriver	gld_computePixelStoreLayout	NOT-ESTABLISHED	v	L	L	-
+GLDriver	gld_computePixelStoreLayout	NOT-ESTABLISHED	v	D	C	i
 GLDriver	gld_computePointSizePixels	NO-EVIDENCE	i	D	L	i
 GLDriver	gld_convertDestOperand	NO-EVIDENCE	v	L	L	-
 GLDriver	gld_copyTexCombinerSources	NOT-ESTABLISHED	v	L	L	-
@@ -3330,8 +3330,8 @@ GLDriver	gld_decodeProgramOperandOffset	NO-EVIDENCE	v	L	L	-
 GLDriver	gld_deleteContextProgramObjects	NOT-ESTABLISHED	v			-
 GLDriver	gld_destroyUnitCmdLists	NOT-ESTABLISHED	v	C	C	i
 GLDriver	gld_detachDrawable	NO-EVIDENCE	v	L*	L*	-
-GLDriver	gld_drawArraysDirect	NO-EVIDENCE	v	L	L	-
-GLDriver	gld_drawArraysStream	NOT-ESTABLISHED	v	L	L	-
+GLDriver	gld_drawArraysDirect	NO-EVIDENCE	v	D	L	i
+GLDriver	gld_drawArraysStream	NOT-ESTABLISHED	v	D*	L*	i
 GLDriver	gld_drawPixelsAtRasterPos	VERIFIED-DIFFERENTIAL	v	L*	L*	-
 GLDriver	gld_drawPixelsDispatch	NO-EVIDENCE	v	D	L*	i
 GLDriver	gld_drawPixelsFromClientSurface	NOT-ESTABLISHED	v			-
@@ -3357,9 +3357,9 @@ GLDriver	gld_emitSlotTransformParams	NOT-ESTABLISHED	v	C	C	i
 GLDriver	gld_emitSlotViewportTransforms	NOT-ESTABLISHED	v			-
 GLDriver	gld_emitStreamAddressRegisters	NOT-ESTABLISHED	i	D	L	i
 GLDriver	gld_emitSurfaceCopyPacket	NOT-ESTABLISHED	v	D	C	i
-GLDriver	gld_emitTextureUnitScaleParams	NOT-ESTABLISHED	v	L	L	-
+GLDriver	gld_emitTextureUnitScaleParams	NOT-ESTABLISHED	v	C	C	i
 GLDriver	gld_emitUnitClearPacket	NOT-ESTABLISHED	v			-
-GLDriver	gld_emitUnitSelectTokens	NOT-ESTABLISHED	v	L	L	-
+GLDriver	gld_emitUnitSelectTokens	NOT-ESTABLISHED	v	C	C	i
 GLDriver	gld_emitVapStreamControl	NOT-ESTABLISHED	i	D	L	i
 GLDriver	gld_encodePixelFormatFlags	NO-EVIDENCE	v	L	L	-
 GLDriver	gld_ensureRingSpace	NOT-ESTABLISHED	v	D	L*	i
@@ -3369,7 +3369,7 @@ GLDriver	gld_enterPointDrawState	NOT-ESTABLISHED	i			-
 GLDriver	gld_expandPixelFormatVariants	NOT-ESTABLISHED	i	D	L*	i
 GLDriver	gld_fillCapsBlock	DEVIATION-TESTED	v	L	L	-
 GLDriver	gld_fillMaxPixelFormat	PROVEN-SEMANTIC	v	L	L	-
-GLDriver	gld_freePointMaskCache	NOT-ESTABLISHED	v	L	L	-
+GLDriver	gld_freePointMaskCache	NOT-ESTABLISHED	v	C	C	i
 GLDriver	gld_freeProgramImage	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	gld_gatherProgramConstants	NO-EVIDENCE	d			-
 GLDriver	gld_getBoundProgramId	NOT-ESTABLISHED	i	D	L	i
@@ -3387,7 +3387,7 @@ GLDriver	gld_isTextureBackingIdle	NOT-ESTABLISHED	i	D	L*	i
 GLDriver	gld_isVertexArrayBackingIdle	NOT-ESTABLISHED	i	D	L*	i
 GLDriver	gld_latchValue178	PROVEN-STATIC	v	L	L	-
 GLDriver	gld_makeTextureResidentOrDelete	NOT-ESTABLISHED	i	D	C	i
-GLDriver	gld_markBoundObjectsDirty	NOT-ESTABLISHED	v	L	L	-
+GLDriver	gld_markBoundObjectsDirty	NOT-ESTABLISHED	v	C	C	i
 GLDriver	gld_markDirty10	PROVEN-STATIC	v	L	L	-
 GLDriver	gld_markFastClearFlag	PROVEN-STATIC	v	L	L	-
 GLDriver	gld_needsMultisampleResolve	NO-EVIDENCE	i	D	L	i
@@ -3404,7 +3404,7 @@ GLDriver	gld_refreshActivePointMask	NOT-ESTABLISHED	v	D	L	i
 GLDriver	gld_releaseProgramObject	NOT-ESTABLISHED	v	D	L	i
 GLDriver	gld_rendererStatusFlags	NO-EVIDENCE	i	D	C	i
 GLDriver	gld_reserveDrawSpace	NO-EVIDENCE	v	D	L	i
-GLDriver	gld_reserveVertexBufferSpace	NO-EVIDENCE	v	L	L	-
+GLDriver	gld_reserveVertexBufferSpace	NO-EVIDENCE	v	D	L*	i
 GLDriver	gld_resetNotificationSettings	NOT-ESTABLISHED	v	D	L	i
 GLDriver	gld_resetRasterStateForInternalDraw	NOT-ESTABLISHED	v			-
 GLDriver	gld_resolveBoundTextures	NOT-ESTABLISHED	v	L	L	-
@@ -3421,7 +3421,7 @@ GLDriver	gld_selectTextureHardwareFormat	NOT-ESTABLISHED	v	L	L	-
 GLDriver	gld_setBufferAgpRefBacking	NOT-ESTABLISHED	i	D	L*	i
 GLDriver	gld_setBufferNewTextureBacking	NOT-ESTABLISHED	i	D	L*	i
 GLDriver	gld_setContextParameter	NOT-ESTABLISHED	i	D	L	i
-GLDriver	gld_setFragmentShaderConstants	VERIFIED-DIFFERENTIAL	v	L*	L*	-
+GLDriver	gld_setFragmentShaderConstants	VERIFIED-DIFFERENTIAL	v	C	C	i
 GLDriver	gld_setIntegerEngineParam	NOT-ESTABLISHED	i	D	L	i
 GLDriver	gld_setQueryAgpRefBacking	NOT-ESTABLISHED	i	D	L*	i
 GLDriver	gld_setSamplerMagFilter	NOT-ESTABLISHED	v	L	L	-
@@ -3450,7 +3450,7 @@ GLDriver	gld_updateLightingFlags	NOT-ESTABLISHED	v	L	L	-
 GLDriver	gld_updatePointState	DEVIATION-TESTED	d	L	L	-
 GLDriver	gld_updatePolygonModeFlags	NOT-ESTABLISHED	v	L	L	-
 GLDriver	gld_updateProgramConstantsForDirtyBits	NOT-ESTABLISHED	v	D	L*	i
-GLDriver	gld_updateProgramFlags	NO-EVIDENCE	v	L	L	-
+GLDriver	gld_updateProgramFlags	NO-EVIDENCE	v	D	L	i
 GLDriver	gld_updateSampleConfig	NO-EVIDENCE	v	L	L	-
 GLDriver	gld_updateSampleCoverage	NOT-ESTABLISHED	v	L	L	-
 GLDriver	gld_updateScissorRect	NOT-ESTABLISHED	v	L*	L*	-
@@ -3466,10 +3466,10 @@ GLDriver	gld_uploadTextureLevel	NOT-ESTABLISHED	i	D	L	i
 GLDriver	gld_validateFramebuffer	NOT-ESTABLISHED	i	D	L	i
 GLDriver	gld_validatePixelFormat	NO-EVIDENCE	i	D	L	i
 GLDriver	gld_validateVertexArrayStreams	NO-EVIDENCE	i	D	L	i
-GLDriver	gld_waitBufferStamp	NOT-ESTABLISHED	v	L	L	-
-GLDriver	gld_waitQueryStamp	NOT-ESTABLISHED	v	L	L	-
-GLDriver	gld_waitTextureStamp	NOT-ESTABLISHED	v	L	L	-
-GLDriver	gld_waitVertexArrayStamp	NOT-ESTABLISHED	v	L	L	-
+GLDriver	gld_waitBufferStamp	NOT-ESTABLISHED	v	D	L*	i
+GLDriver	gld_waitQueryStamp	NOT-ESTABLISHED	v	D	L*	i
+GLDriver	gld_waitTextureStamp	NOT-ESTABLISHED	v	D	L*	i
+GLDriver	gld_waitVertexArrayStamp	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	ilAllocLowestFreeBit8	NO-EVIDENCE	i	D	L	i
 GLDriver	ilAssembleProgram	NOT-ESTABLISHED	i	D	L	i
 GLDriver	ilCopyInstructionRemapped	NOT-ESTABLISHED	i	D	L	i
@@ -3490,14 +3490,14 @@ GLDriver	ilRecordDefinedConstantSecondary	VERIFIED-DIFFERENTIAL	v	L	L	-
 GLDriver	ilRecordInputSemantic	PROVEN-SEMANTIC	v	L	L	-
 GLDriver	ilRecordRegisterUse	NO-EVIDENCE	v	L	L	-
 GLDriver	ilRemapSourceOperandRegister	NOT-ESTABLISHED	v	L	L	-
-GLDriver	ilRemapSwizzleSingle	NO-EVIDENCE	v	L	L	-
-GLDriver	ilRemapSwizzleTriple	NO-EVIDENCE	v	L	L	-
+GLDriver	ilRemapSwizzleSingle	NO-EVIDENCE	v	CL	CL	i
+GLDriver	ilRemapSwizzleTriple	NO-EVIDENCE	v	CL	CL	i
 GLDriver	ilRewriteForTextureState	NOT-ESTABLISHED	i	D	L	i
 GLDriver	ilSelectorOneToThreeOrZero	NO-EVIDENCE	i	D	L	i
 GLDriver	ilSkipRelativeAddressWords	VERIFIED-DIFFERENTIAL	i	D	L	i
 GLDriver	ilSourceOperandWordCount	NO-EVIDENCE	i	D	L	i
 GLDriver	ilStoreFloat4Constant	NO-EVIDENCE	v	L	L	-
-GLDriver	ilTokenBufPush	NOT-ESTABLISHED	v	L	L	-
+GLDriver	ilTokenBufPush	NOT-ESTABLISHED	v	C	C	i
 GLDriver	ildisAppendIndentedf	NO-EVIDENCE	v	L*	L*	-
 GLDriver	ildisAppendf	NO-EVIDENCE	v	L*	L*	-
 GLDriver	ildisComponentSelectChar	NO-EVIDENCE	i	D	C	i
@@ -3533,7 +3533,7 @@ GLDriver	ildisPrintInstruction	NO-EVIDENCE	i	D	L	i
 GLDriver	ildisPrintLoadModifiers	NOT-ESTABLISHED	v	D	L	i
 GLDriver	ildisPrintMatrixMode	NO-EVIDENCE	v			-
 GLDriver	ildisPrintMipFilter	NO-EVIDENCE	v			-
-GLDriver	ildisPrintNegateComponents	NO-EVIDENCE	v	L	L	-
+GLDriver	ildisPrintNegateComponents	NO-EVIDENCE	v	D	C	i
 GLDriver	ildisPrintNormalizeFlag	NO-EVIDENCE	v	L	L	-
 GLDriver	ildisPrintOutputTopology	NO-EVIDENCE	v	C	C	i
 GLDriver	ildisPrintProgram	VERIFIED-DIFFERENTIAL	v			-
@@ -3612,7 +3612,7 @@ GLDriver	psnCheckLimitsAndGenerate	NO-EVIDENCE	v	D	L*	i
 GLDriver	psnClearSinkRecord	PROVEN-SEMANTIC	v	L	L	-
 GLDriver	psnClearSinkRecord2	PROVEN-SEMANTIC	v	L	L	-
 GLDriver	psnConstantComponentsAreOne	NOT-ESTABLISHED	v	D	L	i
-GLDriver	psnDecAllocateTempsAndCompact	NOT-ESTABLISHED	v	L	L	-
+GLDriver	psnDecAllocateTempsAndCompact	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	psnDecAlphaComponentReadsReg	NO-EVIDENCE	v	D	L	i
 GLDriver	psnDecAlphaDestIs	PROVEN-STATIC	v	D	L	i
 GLDriver	psnDecAnyPartialSourceIsReg	NOT-ESTABLISHED	v	D	L	i
@@ -3638,7 +3638,7 @@ GLDriver	psnDecTryMergeAddressSlots	NO-EVIDENCE	v	D	L*	i
 GLDriver	psnDecTryRebindAddressWithRollback	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	psnDecTrySwapAddressSlots	NOT-ESTABLISHED	i	D	L	i
 GLDriver	psnDecodedToProgram	NO-EVIDENCE	v	L	L	-
-GLDriver	psnDumpPixelShader	NO-EVIDENCE	v	L	L	-
+GLDriver	psnDumpPixelShader	NO-EVIDENCE	v	C	C	i
 GLDriver	psnEncodeHwProgram	NOT-ESTABLISHED	i	L	L	-
 GLDriver	psnEncodeHwProgramPhased	NO-EVIDENCE	v	D	L	i
 GLDriver	psnFormatAlphaSource	NO-EVIDENCE	v	L*	L*	-
@@ -3657,14 +3657,14 @@ GLDriver	psnProgramToDecoded	NO-EVIDENCE	v	L	L	-
 GLDriver	psnRaAssignDefinition	NO-EVIDENCE	v	L	L	-
 GLDriver	psnRaReleaseUse	NO-EVIDENCE	v	DL	L	i
 GLDriver	psnReallocateTemps	NO-EVIDENCE	v	L*	L*	-
-GLDriver	psnRemapTempRegisters	NOT-ESTABLISHED	v	L	L	-
+GLDriver	psnRemapTempRegisters	NOT-ESTABLISHED	v	D	L*	i
 GLDriver	psnSwizzleIsAlphaSourceForm	PROVEN-SEMANTIC	i	D	L	i
 GLDriver	recordAddTransitiveDependencies	NOT-ESTABLISHED	i	D	L	i
 GLDriver	recordAllocCreate	NO-EVIDENCE	i	D	L*	i
 GLDriver	recordAllocFree	NO-EVIDENCE	v	C	C	i
 GLDriver	recordAssignDestinationRegister	NOT-ESTABLISHED	i	D	L	i
 GLDriver	recordClearBindingTables	NOT-ESTABLISHED	v	D	L	i
-GLDriver	recordCollectDependencies	NO-EVIDENCE	v	L	L	-
+GLDriver	recordCollectDependencies	NO-EVIDENCE	v	C	C	i
 GLDriver	recordCombinedWriteMask	VERIFIED-DIFFERENTIAL	i	D	L	i
 GLDriver	recordCountSourceRegisterFiles	NOT-ESTABLISHED	v	L	L	-
 GLDriver	recordDestFileIs0	PROVEN-STATIC	i	D	L	i
@@ -3677,9 +3677,9 @@ GLDriver	recordFlagsPending20	NOT-ESTABLISHED	v	D	L	i
 GLDriver	recordGetSourceSelect	NO-EVIDENCE	i	D	L	i
 GLDriver	recordGetWriteEnable	NO-EVIDENCE	i	D	L	i
 GLDriver	recordIsSchedulable	NOT-ESTABLISHED	i	D	L	i
-GLDriver	recordLinkSourceToDefinition	NOT-ESTABLISHED	v	L	L	-
+GLDriver	recordLinkSourceToDefinition	NOT-ESTABLISHED	v	D*	C	i
 GLDriver	recordMarkDependentsDirty	NOT-ESTABLISHED	v	DL	L	i
-GLDriver	recordMarkPairEmitted	VERIFIED-DIFFERENTIAL	v	L	L	-
+GLDriver	recordMarkPairEmitted	VERIFIED-DIFFERENTIAL	v	D	L	i
 GLDriver	recordOpcodeSourceMask	NOT-ESTABLISHED	i	D	L	i
 GLDriver	recordPickNextToEmit	NOT-ESTABLISHED	i	L	L	-
 GLDriver	recordPlanDestination	NOT-ESTABLISHED	i	D	L*	i
@@ -3743,8 +3743,8 @@ GLDriver	tryOutputScaleExponent	NO-EVIDENCE	i	D	L	i
 GLDriver	vec4StoreAtIndex	VERIFIED-DIFFERENTIAL	v	L	L	-
 GLDriver	vpFillConstantBank	NO-EVIDENCE	v	C	C	i
 GLDriver	vpStateApplyParameters	NOT-ESTABLISHED	v	LL*	LL*	-
-GLDriver	vpStateCacheCreate	NOT-ESTABLISHED	v	L	L	-
-GLDriver	vpStateCacheFreeAll	NOT-ESTABLISHED	v	L	L	-
+GLDriver	vpStateCacheCreate	NOT-ESTABLISHED	v	C	C	i
+GLDriver	vpStateCacheFreeAll	NOT-ESTABLISHED	v	C	C	i
 GLDriver	vpStateCacheInsert	NOT-ESTABLISHED	v	D	L	i
 GLDriver	vpStateCacheLookup	NOT-ESTABLISHED	i	D	L	i
 GLDriver	vpStateComputeKey	NOT-ESTABLISHED	i	D	L	i
@@ -3768,7 +3768,7 @@ GLDriver	vsdisClearSinkRecord	PROVEN-SEMANTIC	v	L	L	-
 GLDriver	vsdisClearSinkRecord2	PROVEN-SEMANTIC	v	L	L	-
 GLDriver	vsdisFlowOpcodeName	NO-EVIDENCE	i	D	L	i
 GLDriver	vsdisFormatFloat	NO-EVIDENCE	i	D	L	i
-GLDriver	vsdisPrintFlowInstruction	NO-EVIDENCE	v	L	L	-
+GLDriver	vsdisPrintFlowInstruction	NO-EVIDENCE	v	D	L	i
 GLDriver	vsdisPrintInputDx	NO-EVIDENCE	v	L	L	-
 GLDriver	vsdisPrintOutputMapping	NO-EVIDENCE	v	D*	C	i
 GLDriver	vsdisPrintShaderData	NOT-ESTABLISHED	v	D	C	i
@@ -3776,11 +3776,11 @@ GLDriver	window_mode_to_ati_format	NO-EVIDENCE	i	D	L	i
 GLEngine	_CheckInternalFormat	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_CheckNVShaderOperation	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_CheckTypeFormat	NOT-ESTABLISHED	v	D	L	i
-GLEngine	_CloseCurrentVAR	NOT-ESTABLISHED	v	L*	L*	-
+GLEngine	_CloseCurrentVAR	NOT-ESTABLISHED	v	D*	C	i
 GLEngine	_CopySourceSubImageToTexture	NOT-ESTABLISHED	v			-
 GLEngine	_EstablishVertexFormat	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_LFSParserAttachStream	COVERED-CONTROLS-PENDING	v	L*	L*	-
-GLEngine	_LFSParserAttachString	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_LFSParserAttachString	NOT-ESTABLISHED	v	D*	L*	i
 GLEngine	_LFSParserBuildErrorString	NOT-ESTABLISHED	v	L*	L*	-
 GLEngine	_LFSParserCheckForNewline	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_LFSParserCreate	VERIFIED-DIFFERENTIAL	i	D	C	i
@@ -3827,7 +3827,7 @@ GLEngine	_LFSStreamFree	NOT-ESTABLISHED	iv			-
 GLEngine	_LFSStreamGetStream	NOT-ESTABLISHED	v	D*	L*	i
 GLEngine	_LFSStreamOutputDebugInfo	NOT-ESTABLISHED	v			-
 GLEngine	_OffsetLimitImage3D	NOT-ESTABLISHED	i	D	L	i
-GLEngine	_PPEmulatorProgramSetupHandlesFromPPStream	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_PPEmulatorProgramSetupHandlesFromPPStream	NOT-ESTABLISHED	v	C	C	i
 GLEngine	__dyld_func_lookup	NOT-ESTABLISHED	v			-
 GLEngine	_checkFastPath	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_evaluateImageUnits	NO-EVIDENCE	i	D	L	i
@@ -3905,14 +3905,14 @@ GLEngine	_glBlendFunc_Comp	VERIFIED-DIFFERENTIAL	i	D	L*	i
 GLEngine	_glBlendFunc_CompExec	VERIFIED-DIFFERENTIAL	v			-
 GLEngine	_glBlendFunc_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glBlendFunc_ListExec	VERIFIED-DIFFERENTIAL	v	D	L*	i
-GLEngine	_glBufferData_Exec_body	NO-EVIDENCE	v	L	L	-
+GLEngine	_glBufferData_Exec_body	NO-EVIDENCE	v	D	L*	i
 GLEngine	_glBufferSubData_Exec	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_glCallList_Comp	VERIFIED-DIFFERENTIAL	i	D	L*	i
 GLEngine	_glCallList_CompExec	NOT-ESTABLISHED	v			-
 GLEngine	_glCallList_ListExec	NOT-ESTABLISHED	v	D	C	i
 GLEngine	_glCallLists_Comp	VERIFIED-DIFFERENTIAL	i	L	L	-
 GLEngine	_glCallLists_CompExec	VERIFIED-DIFFERENTIAL	v			-
-GLEngine	_glCallLists_Exec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glCallLists_Exec	NOT-ESTABLISHED	v	D*	C	i
 GLEngine	_glCallLists_ListExec	VERIFIED-DIFFERENTIAL	v	D	L*	i
 GLEngine	_glCheckFramebufferStatusEXT_Exec	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_glClearAccum_Comp	VERIFIED-DIFFERENTIAL	v			-
@@ -4054,15 +4054,15 @@ GLEngine	_glColorMaterial_ListExec	NOT-ESTABLISHED	v	D	C	i
 GLEngine	_glColorPointer_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glColorSubTable_Comp	NOT-ESTABLISHED	i	L*	L*	-
 GLEngine	_glColorSubTable_CompExec	VERIFIED-DIFFERENTIAL	v			-
-GLEngine	_glColorSubTable_Exec	NOT-ESTABLISHED	v	L*	L*	-
+GLEngine	_glColorSubTable_Exec	NOT-ESTABLISHED	v	D*	C	i
 GLEngine	_glColorSubTable_ListExec	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_glColorTableParameterfv_Comp	NOT-ESTABLISHED	i	L	L	-
 GLEngine	_glColorTableParameterfv_CompExec	VERIFIED-DIFFERENTIAL	v			-
-GLEngine	_glColorTableParameterfv_Exec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glColorTableParameterfv_Exec	NOT-ESTABLISHED	v	CL	CL	i
 GLEngine	_glColorTableParameterfv_ListExec	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_glColorTableParameteriv_Comp	NOT-ESTABLISHED	i	L	L	-
 GLEngine	_glColorTableParameteriv_CompExec	VERIFIED-DIFFERENTIAL	v			-
-GLEngine	_glColorTableParameteriv_Exec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glColorTableParameteriv_Exec	NOT-ESTABLISHED	v	CL	CL	i
 GLEngine	_glColorTableParameteriv_ListExec	VERIFIED-DIFFERENTIAL	v	D	L*	i
 GLEngine	_glColorTable_Comp	NOT-ESTABLISHED	i	L*	L*	-
 GLEngine	_glColorTable_CompExec	VERIFIED-DIFFERENTIAL	v			-
@@ -4125,7 +4125,7 @@ GLEngine	_glConvolutionFilter1D_Exec	NOT-ESTABLISHED	v	C	C	i
 GLEngine	_glConvolutionFilter1D_ListExec	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_glConvolutionFilter2D_Comp	NOT-ESTABLISHED	i	L*	L*	-
 GLEngine	_glConvolutionFilter2D_CompExec	VERIFIED-DIFFERENTIAL	v			-
-GLEngine	_glConvolutionFilter2D_Exec	NOT-ESTABLISHED	v	L*	L*	-
+GLEngine	_glConvolutionFilter2D_Exec	NOT-ESTABLISHED	v	C	C	i
 GLEngine	_glConvolutionFilter2D_ListExec	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_glConvolutionParameterF_Comp	NOT-ESTABLISHED	i	L	L	-
 GLEngine	_glConvolutionParameterI_Comp	NOT-ESTABLISHED	i	L	L	-
@@ -4149,7 +4149,7 @@ GLEngine	_glCopyColorSubTable_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glCopyColorSubTable_ListExec	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_glCopyColorTable_Comp	VERIFIED-DIFFERENTIAL	i	D	L*	i
 GLEngine	_glCopyColorTable_CompExec	VERIFIED-DIFFERENTIAL	v			-
-GLEngine	_glCopyColorTable_Exec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glCopyColorTable_Exec	NOT-ESTABLISHED	v	D	C	i
 GLEngine	_glCopyColorTable_ListExec	VERIFIED-DIFFERENTIAL	v	D	L*	i
 GLEngine	_glCopyConvolutionFilter1D_Comp	VERIFIED-DIFFERENTIAL	i	L	L	-
 GLEngine	_glCopyConvolutionFilter1D_CompExec	VERIFIED-DIFFERENTIAL	v			-
@@ -4161,34 +4161,34 @@ GLEngine	_glCopyConvolutionFilter2D_Exec	NOT-ESTABLISHED	v	L*	L*	-
 GLEngine	_glCopyConvolutionFilter2D_ListExec	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_glCopyPixels_Comp	NOT-ESTABLISHED	i	D	L*	i
 GLEngine	_glCopyPixels_CompExec	VERIFIED-DIFFERENTIAL	v			-
-GLEngine	_glCopyPixels_Exec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glCopyPixels_Exec	NOT-ESTABLISHED	v	C	C	i
 GLEngine	_glCopyPixels_ListExec	NOT-ESTABLISHED	v	D	L*	i
-GLEngine	_glCopyPixels_NoopExec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glCopyPixels_NoopExec	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_glCopyTexImage1D_Comp	VERIFIED-DIFFERENTIAL	i	L	L	-
 GLEngine	_glCopyTexImage1D_CompExec	VERIFIED-DIFFERENTIAL	v			-
 GLEngine	_glCopyTexImage1D_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glCopyTexImage1D_ListExec	NOT-ESTABLISHED	v	D	L*	i
-GLEngine	_glCopyTexImage1D_NoopExec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glCopyTexImage1D_NoopExec	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_glCopyTexImage2D_Comp	VERIFIED-DIFFERENTIAL	i	L	L	-
 GLEngine	_glCopyTexImage2D_CompExec	VERIFIED-DIFFERENTIAL	v			-
 GLEngine	_glCopyTexImage2D_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glCopyTexImage2D_ListExec	NOT-ESTABLISHED	v	D	L*	i
-GLEngine	_glCopyTexImage2D_NoopExec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glCopyTexImage2D_NoopExec	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_glCopyTexSubImage1D_Comp	VERIFIED-DIFFERENTIAL	i	D	L	i
 GLEngine	_glCopyTexSubImage1D_CompExec	VERIFIED-DIFFERENTIAL	v			-
 GLEngine	_glCopyTexSubImage1D_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glCopyTexSubImage1D_ListExec	NOT-ESTABLISHED	v	D	L*	i
-GLEngine	_glCopyTexSubImage1D_NoopExec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glCopyTexSubImage1D_NoopExec	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_glCopyTexSubImage2D_Comp	VERIFIED-DIFFERENTIAL	i	L	L	-
 GLEngine	_glCopyTexSubImage2D_CompExec	VERIFIED-DIFFERENTIAL	v			-
 GLEngine	_glCopyTexSubImage2D_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glCopyTexSubImage2D_ListExec	NOT-ESTABLISHED	v	D	L*	i
-GLEngine	_glCopyTexSubImage2D_NoopExec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glCopyTexSubImage2D_NoopExec	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_glCopyTexSubImage3D_Comp	VERIFIED-DIFFERENTIAL	i	L	L	-
 GLEngine	_glCopyTexSubImage3D_CompExec	VERIFIED-DIFFERENTIAL	v			-
 GLEngine	_glCopyTexSubImage3D_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glCopyTexSubImage3D_ListExec	NOT-ESTABLISHED	v	D	L*	i
-GLEngine	_glCopyTexSubImage3D_NoopExec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glCopyTexSubImage3D_NoopExec	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_glCreateProgramObjectARB_Exec	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_glCreateShaderObjectARB_Exec	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_glCullFace_Comp	VERIFIED-DIFFERENTIAL	i	D	L*	i
@@ -4227,7 +4227,7 @@ GLEngine	_glDisableVertexAttribARB_Comp	VERIFIED-DIFFERENTIAL	i	D	L*	i
 GLEngine	_glDisableVertexAttribARB_CompExec	VERIFIED-DIFFERENTIAL	v			-
 GLEngine	_glDisableVertexAttribARB_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glDisableVertexAttribARB_ListExec	NOT-ESTABLISHED	v	D	C	i
-GLEngine	_glDisableVertexAttribArrayARB_Exec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glDisableVertexAttribArrayARB_Exec	NOT-ESTABLISHED	v	D*	L*	i
 GLEngine	_glDisable_Comp	VERIFIED-DIFFERENTIAL	i	D	L*	i
 GLEngine	_glDisable_CompExec	VERIFIED-DIFFERENTIAL	v			-
 GLEngine	_glDisable_Exec	NOT-ESTABLISHED	v	CL	CL	i
@@ -4261,22 +4261,22 @@ GLEngine	_glDrawElements_VAR_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glDrawElements_VBO_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glDrawPixels_Comp	NOT-ESTABLISHED	i	L*	L*	-
 GLEngine	_glDrawPixels_CompExec	VERIFIED-DIFFERENTIAL	v			-
-GLEngine	_glDrawPixels_Exec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glDrawPixels_Exec	NOT-ESTABLISHED	v	C	C	i
 GLEngine	_glDrawPixels_ListExec	NOT-ESTABLISHED	v	D	C	i
-GLEngine	_glDrawPixels_NoopExec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glDrawPixels_NoopExec	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_glDrawRangeElementArrayAPPLE_Comp	PROVEN-SEMANTIC	i	L	L	-
 GLEngine	_glDrawRangeElementArrayAPPLE_CompExec	NOT-ESTABLISHED	v			-
 GLEngine	_glDrawRangeElementArrayAPPLE_Exec	PROVEN-SEMANTIC	v	L	L	-
-GLEngine	_glDrawRangeElementArrayAPPLE_NoopExec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glDrawRangeElementArrayAPPLE_NoopExec	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_glDrawRangeElements_CVA_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glDrawRangeElements_Comp	PROVEN-SEMANTIC	i	L	L	-
 GLEngine	_glDrawRangeElements_CompExec	VERIFIED-DIFFERENTIAL	v			-
 GLEngine	_glDrawRangeElements_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glDrawRangeElements_IMM_Exec	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_glDrawRangeElements_NoopExec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glDrawRangeElements_NoopExec	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_glDrawRangeElements_VAR_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glDrawRangeElements_VBO_Exec	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_glEdgeFlagPointer_Exec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glEdgeFlagPointer_Exec	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_glEdgeFlag_Comp	VERIFIED-DIFFERENTIAL	i	D	L*	i
 GLEngine	_glEdgeFlag_CompExec	VERIFIED-DIFFERENTIAL	v			-
 GLEngine	_glEdgeFlag_Exec	PROVEN-STATIC	v	L	L	-
@@ -4284,13 +4284,13 @@ GLEngine	_glEdgeFlag_ListExec	VERIFIED-DIFFERENTIAL	v	D	C	i
 GLEngine	_glEdgeFlagv_Comp	VERIFIED-DIFFERENTIAL	i	D	L*	i
 GLEngine	_glEdgeFlagv_CompExec	VERIFIED-DIFFERENTIAL	v			-
 GLEngine	_glEdgeFlagv_Exec	PROVEN-STATIC	v	L	L	-
-GLEngine	_glElementPointerAPPLE_Exec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glElementPointerAPPLE_Exec	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_glEnableClientState_Exec	PROVEN-SEMANTIC	v	L	L	-
 GLEngine	_glEnableVertexAttribARB_Comp	VERIFIED-DIFFERENTIAL	i	D	L*	i
 GLEngine	_glEnableVertexAttribARB_CompExec	VERIFIED-DIFFERENTIAL	v			-
-GLEngine	_glEnableVertexAttribARB_Exec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glEnableVertexAttribARB_Exec	NOT-ESTABLISHED	v	D	C	i
 GLEngine	_glEnableVertexAttribARB_ListExec	NOT-ESTABLISHED	v	D	L*	i
-GLEngine	_glEnableVertexAttribArrayARB_Exec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glEnableVertexAttribArrayARB_Exec	NOT-ESTABLISHED	v	D*	L*	i
 GLEngine	_glEnable_Comp	VERIFIED-DIFFERENTIAL	i	D	L*	i
 GLEngine	_glEnable_CompExec	VERIFIED-DIFFERENTIAL	v			-
 GLEngine	_glEnable_Exec	NOT-ESTABLISHED	v	CL	CL	i
@@ -4401,16 +4401,16 @@ GLEngine	_glFrustum_Comp	VERIFIED-DIFFERENTIAL	i			-
 GLEngine	_glFrustum_CompExec	NO-EVIDENCE	v			-
 GLEngine	_glFrustum_Exec	NOT-ESTABLISHED	v			-
 GLEngine	_glFrustum_ListExec	COVERED-CONTROLS-PENDING	v			-
-GLEngine	_glGenBuffers_Exec	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_glGenFencesAPPLE_Exec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glGenBuffers_Exec	NOT-ESTABLISHED	v	D	L*	i
+GLEngine	_glGenFencesAPPLE_Exec	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_glGenFramebuffersEXT_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glGenLists_Exec	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_glGenProgramsARB_Exec	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_glGenQueries_Exec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glGenQueries_Exec	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_glGenRenderbuffersEXT_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glGenTextures_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glGenVertexArraysEXT_Exec	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_glGenerateMipmapEXT_Exec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glGenerateMipmapEXT_Exec	NOT-ESTABLISHED	v	D	D*	i
 GLEngine	_glGetActiveAttribARB_Exec	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_glGetActiveUniformARB_Exec	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_glGetAttachedObjectsARB_Exec	NOT-ESTABLISHED	v	D	L	i
@@ -4425,8 +4425,8 @@ GLEngine	_glGetColorTableParameteriv_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glGetColorTable_Exec	NOT-ESTABLISHED	v	L*	L*	-
 GLEngine	_glGetCombinerInputParameterfvNV_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glGetCombinerInputParameterivNV_Exec	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_glGetCombinerOutputParameterfvNV_Exec_body	NO-EVIDENCE	v	L	L	-
-GLEngine	_glGetCombinerOutputParameterivNV_Exec_body	NO-EVIDENCE	v	L	L	-
+GLEngine	_glGetCombinerOutputParameterfvNV_Exec_body	NO-EVIDENCE	v	CL	CL	i
+GLEngine	_glGetCombinerOutputParameterivNV_Exec_body	NO-EVIDENCE	v	CL	CL	i
 GLEngine	_glGetCombinerStageParameterfvNV_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glGetCompressedTexImage_Exec	NOT-ESTABLISHED	v	L*	L*	-
 GLEngine	_glGetConvolutionFilter_Exec	NOT-ESTABLISHED	v	C	C	i
@@ -4439,19 +4439,19 @@ GLEngine	_glGetFinalCombinerInputParameterivNV_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glGetFloatv_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glGetFramebufferAttachmentParameterivEXT_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glGetHandleARB_Exec	PROVEN-SEMANTIC	v	D	L	i
-GLEngine	_glGetHistogramParameterfv_Exec	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_glGetHistogramParameteriv_Exec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glGetHistogramParameterfv_Exec	NOT-ESTABLISHED	v	C	C	i
+GLEngine	_glGetHistogramParameteriv_Exec	NOT-ESTABLISHED	v	CL	CL	i
 GLEngine	_glGetHistogram_Exec	NOT-ESTABLISHED	v	L*	L*	-
 GLEngine	_glGetInfoLogARB_Exec	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_glGetIntegerv_Exec	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_glGetLightfv_Exec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glGetLightfv_Exec	NOT-ESTABLISHED	v	CL	CL	i
 GLEngine	_glGetLightiv_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glGetMapdv_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glGetMapfv_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glGetMapiv_Exec	NO-EVIDENCE	v	L	L	-
 GLEngine	_glGetMaterialfv_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glGetMaterialiv_Exec	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_glGetMinmaxParameterfv_Exec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glGetMinmaxParameterfv_Exec	NOT-ESTABLISHED	v	C	C	i
 GLEngine	_glGetMinmaxParameteriv_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glGetMinmax_Exec	NOT-ESTABLISHED	v	L*	L*	-
 GLEngine	_glGetObjectParameterfvARB_Exec	NOT-ESTABLISHED	v	L	L	-
@@ -4460,14 +4460,14 @@ GLEngine	_glGetPixelMapfv_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glGetPixelMapuiv_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glGetPixelMapusv_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glGetPointerv_Exec	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_glGetPolygonStipple_Exec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glGetPolygonStipple_Exec	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_glGetProgramEnvParameterdvARB_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glGetProgramEnvParameterfvARB_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glGetProgramInfoLog_Exec	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_glGetProgramLocalParameterdvARB_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glGetProgramLocalParameterfvARB_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glGetProgramStringARB_Exec	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_glGetProgramivARB_Exec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glGetProgramivARB_Exec	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_glGetProgramiv_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glGetQueryObjectiv_Exec	NOT-ESTABLISHED	v	C	C	i
 GLEngine	_glGetQueryObjectuiv_Exec	NOT-ESTABLISHED	v	C	C	i
@@ -4479,23 +4479,23 @@ GLEngine	_glGetShaderSourceARB_Exec	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_glGetShaderiv_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glGetString_Exec	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_glGetTexEnvfv_Exec	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_glGetTexEnviv_Exec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glGetTexEnviv_Exec	NOT-ESTABLISHED	v	CL	CL	i
 GLEngine	_glGetTexGendv_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glGetTexGenfv_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glGetTexGeniv_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glGetTexImage_Exec	NOT-ESTABLISHED	v	L*	L*	-
-GLEngine	_glGetTexLevelParameterfv_Exec_body	NO-EVIDENCE	v	L	L	-
-GLEngine	_glGetTexLevelParameteriv_Exec_body	NO-EVIDENCE	v	L	L	-
-GLEngine	_glGetTexParameterPointervAPPLE_Exec	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_glGetTexParameterfv_Exec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glGetTexLevelParameterfv_Exec_body	NO-EVIDENCE	v	C	C	i
+GLEngine	_glGetTexLevelParameteriv_Exec_body	NO-EVIDENCE	v	C	C	i
+GLEngine	_glGetTexParameterPointervAPPLE_Exec	NOT-ESTABLISHED	v	D*	C	i
+GLEngine	_glGetTexParameterfv_Exec	NOT-ESTABLISHED	v	D	C	i
 GLEngine	_glGetTexParameteriv_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glGetUniformLocationARB_Exec	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_glGetUniformfvARB_Exec	NOT-ESTABLISHED	v	L*	L*	-
 GLEngine	_glGetUniformivARB_Exec	NOT-ESTABLISHED	v	L*	L*	-
 GLEngine	_glGetVertexAttribPointervARB_Exec	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_glGetVertexAttribdvARB_Exec	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_glGetVertexAttribfvARB_Exec	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_glGetVertexAttribivARB_Exec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glGetVertexAttribdvARB_Exec	NOT-ESTABLISHED	v	D	C	i
+GLEngine	_glGetVertexAttribfvARB_Exec	NOT-ESTABLISHED	v	D	C	i
+GLEngine	_glGetVertexAttribivARB_Exec	NOT-ESTABLISHED	v	D	C	i
 GLEngine	_glHint_Comp	VERIFIED-DIFFERENTIAL	i	D	L*	i
 GLEngine	_glHint_CompExec	VERIFIED-DIFFERENTIAL	v			-
 GLEngine	_glHint_Exec	NOT-ESTABLISHED	v	L	L	-
@@ -4558,19 +4558,19 @@ GLEngine	_glIsVertexArrayEXT_Exec	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_glIsVertexAttribEnabledARB_Exec	PROVEN-SEMANTIC	v	D	L	i
 GLEngine	_glLightModelf_Comp	VERIFIED-DIFFERENTIAL	i	D	L*	i
 GLEngine	_glLightModelf_CompExec	VERIFIED-DIFFERENTIAL	v			-
-GLEngine	_glLightModelf_Exec	NOT-ESTABLISHED	v	L*	L*	-
+GLEngine	_glLightModelf_Exec	NOT-ESTABLISHED	v	D*	C	i
 GLEngine	_glLightModelf_ListExec	VERIFIED-DIFFERENTIAL	v	D	L*	i
 GLEngine	_glLightModelfv_Comp	NOT-ESTABLISHED	i	L	L	-
 GLEngine	_glLightModelfv_CompExec	VERIFIED-DIFFERENTIAL	v			-
-GLEngine	_glLightModelfv_Exec	NOT-ESTABLISHED	v	L*	L*	-
+GLEngine	_glLightModelfv_Exec	NOT-ESTABLISHED	v	D*	C	i
 GLEngine	_glLightModelfv_ListExec	VERIFIED-DIFFERENTIAL	v	D	L*	i
 GLEngine	_glLightModeli_Comp	VERIFIED-DIFFERENTIAL	i	D	L*	i
 GLEngine	_glLightModeli_CompExec	VERIFIED-DIFFERENTIAL	v			-
-GLEngine	_glLightModeli_Exec	NOT-ESTABLISHED	v	L*	L*	-
+GLEngine	_glLightModeli_Exec	NOT-ESTABLISHED	v	D*	C	i
 GLEngine	_glLightModeli_ListExec	VERIFIED-DIFFERENTIAL	v	D	L*	i
 GLEngine	_glLightModeliv_Comp	NOT-ESTABLISHED	i	L	L	-
 GLEngine	_glLightModeliv_CompExec	VERIFIED-DIFFERENTIAL	v			-
-GLEngine	_glLightModeliv_Exec	NOT-ESTABLISHED	v	L*	L*	-
+GLEngine	_glLightModeliv_Exec	NOT-ESTABLISHED	v	D*	C	i
 GLEngine	_glLightModeliv_ListExec	VERIFIED-DIFFERENTIAL	v	D	L*	i
 GLEngine	_glLightf_Comp	VERIFIED-DIFFERENTIAL	i	D	L*	i
 GLEngine	_glLightf_CompExec	VERIFIED-DIFFERENTIAL	v			-
@@ -4645,10 +4645,10 @@ GLEngine	_glMap1VertexAttrib3ARB_ListExec	VERIFIED-DIFFERENTIAL	v	D	L	i
 GLEngine	_glMap1VertexAttrib4ARB_ListExec	VERIFIED-DIFFERENTIAL	v	D	L	i
 GLEngine	_glMap1d_Comp	NOT-ESTABLISHED	dv	L	L	-
 GLEngine	_glMap1d_CompExec	VERIFIED-DIFFERENTIAL	v			-
-GLEngine	_glMap1d_Exec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glMap1d_Exec	NOT-ESTABLISHED	v	D	D	i
 GLEngine	_glMap1f_Comp	NOT-ESTABLISHED	i	L	L	-
 GLEngine	_glMap1f_CompExec	VERIFIED-DIFFERENTIAL	v			-
-GLEngine	_glMap1f_Exec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glMap1f_Exec	NOT-ESTABLISHED	v	D	D	i
 GLEngine	_glMap2Color_ListExec	VERIFIED-DIFFERENTIAL	v	D	L	i
 GLEngine	_glMap2Index_ListExec	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_glMap2Normal_ListExec	NOT-ESTABLISHED	v	D	L	i
@@ -4685,7 +4685,7 @@ GLEngine	_glMapGrid2f_CompExec	NO-EVIDENCE	v			-
 GLEngine	_glMapGrid2f_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glMapVertexAttrib1dARB_Comp	NOT-ESTABLISHED	dv	L	L	-
 GLEngine	_glMapVertexAttrib1dARB_CompExec	VERIFIED-DIFFERENTIAL	v			-
-GLEngine	_glMapVertexAttrib1dARB_Exec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glMapVertexAttrib1dARB_Exec	NOT-ESTABLISHED	v	L*	D*	d
 GLEngine	_glMapVertexAttrib1fARB_Comp	NOT-ESTABLISHED	dv	L	L	-
 GLEngine	_glMapVertexAttrib1fARB_CompExec	VERIFIED-DIFFERENTIAL	v			-
 GLEngine	_glMapVertexAttrib1fARB_Exec	NOT-ESTABLISHED	v	L	L	-
@@ -4717,7 +4717,7 @@ GLEngine	_glMatrixMode_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glMatrixMode_ListExec	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_glMinmax_Comp	VERIFIED-DIFFERENTIAL	i	D	L*	i
 GLEngine	_glMinmax_CompExec	VERIFIED-DIFFERENTIAL	v			-
-GLEngine	_glMinmax_Exec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glMinmax_Exec	NOT-ESTABLISHED	v	D*	L*	i
 GLEngine	_glMinmax_ListExec	VERIFIED-DIFFERENTIAL	v	D	L*	i
 GLEngine	_glMultMatrixd_Comp	VERIFIED-DIFFERENTIAL	i	L	L	-
 GLEngine	_glMultMatrixd_CompExec	VERIFIED-DIFFERENTIAL	v			-
@@ -4746,11 +4746,11 @@ GLEngine	_glMultiDrawElementArrayAPPLE_NoopExec	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_glMultiDrawElements_Comp	NOT-ESTABLISHED	i	L*	L*	-
 GLEngine	_glMultiDrawElements_CompExec	VERIFIED-DIFFERENTIAL	v			-
 GLEngine	_glMultiDrawElements_Exec	VERIFIED-DIFFERENTIAL	v	L*	L*	-
-GLEngine	_glMultiDrawElements_NoopExec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glMultiDrawElements_NoopExec	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_glMultiDrawRangeElementArrayAPPLE_Comp	PROVEN-SEMANTIC	i	L	L	-
 GLEngine	_glMultiDrawRangeElementArrayAPPLE_CompExec	VERIFIED-DIFFERENTIAL	v			-
 GLEngine	_glMultiDrawRangeElementArrayAPPLE_Exec	PROVEN-SEMANTIC	v	L	L	-
-GLEngine	_glMultiDrawRangeElementArrayAPPLE_NoopExec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glMultiDrawRangeElementArrayAPPLE_NoopExec	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_glMultiTexCoord1_ListExec	VERIFIED-DIFFERENTIAL	v	D	L	i
 GLEngine	_glMultiTexCoord1d_Comp	VERIFIED-DIFFERENTIAL	i	D	L*	i
 GLEngine	_glMultiTexCoord1d_CompExec	VERIFIED-DIFFERENTIAL	v			-
@@ -4804,7 +4804,7 @@ GLEngine	_glMultiTexCoord2sv_Exec	VERIFIED-DIFFERENTIAL	v	L	L	-
 GLEngine	_glMultiTexCoord3_ListExec	VERIFIED-DIFFERENTIAL	v	D	L	i
 GLEngine	_glMultiTexCoord3d_Comp	VERIFIED-DIFFERENTIAL	i	L	L	-
 GLEngine	_glMultiTexCoord3d_CompExec	VERIFIED-DIFFERENTIAL	v			-
-GLEngine	_glMultiTexCoord3d_Exec	VERIFIED-DIFFERENTIAL	v	L	L	-
+GLEngine	_glMultiTexCoord3d_Exec	VERIFIED-DIFFERENTIAL	v	L	D	d
 GLEngine	_glMultiTexCoord3dv_Comp	VERIFIED-DIFFERENTIAL	i	L	L	-
 GLEngine	_glMultiTexCoord3dv_CompExec	VERIFIED-DIFFERENTIAL	v			-
 GLEngine	_glMultiTexCoord3dv_Exec	VERIFIED-DIFFERENTIAL	v	L	L	-
@@ -4829,7 +4829,7 @@ GLEngine	_glMultiTexCoord3sv_Exec	VERIFIED-DIFFERENTIAL	v	L	L	-
 GLEngine	_glMultiTexCoord4_ListExec	VERIFIED-DIFFERENTIAL	v	D	L	i
 GLEngine	_glMultiTexCoord4d_Comp	VERIFIED-DIFFERENTIAL	v			-
 GLEngine	_glMultiTexCoord4d_CompExec	NO-EVIDENCE	v			-
-GLEngine	_glMultiTexCoord4d_Exec	VERIFIED-DIFFERENTIAL	v	L	L	-
+GLEngine	_glMultiTexCoord4d_Exec	VERIFIED-DIFFERENTIAL	v	L	D	d
 GLEngine	_glMultiTexCoord4dv_Comp	VERIFIED-DIFFERENTIAL	i	L	L	-
 GLEngine	_glMultiTexCoord4dv_CompExec	VERIFIED-DIFFERENTIAL	v			-
 GLEngine	_glMultiTexCoord4dv_Exec	VERIFIED-DIFFERENTIAL	v	L	L	-
@@ -4869,7 +4869,7 @@ GLEngine	_glNormal3f_Exec	VERIFIED-DIFFERENTIAL	v	L	L	-
 GLEngine	_glNormal3fv_Comp	VERIFIED-DIFFERENTIAL	i	D	L	i
 GLEngine	_glNormal3fv_CompExec	VERIFIED-DIFFERENTIAL	v			-
 GLEngine	_glNormal3fv_Exec	PROVEN-STATIC	v	L	L	-
-GLEngine	_glNormal3i_Comp	VERIFIED-DIFFERENTIAL	v	L	L	-
+GLEngine	_glNormal3i_Comp	VERIFIED-DIFFERENTIAL	v	D	C	i
 GLEngine	_glNormal3i_CompExec	VERIFIED-DIFFERENTIAL	v			-
 GLEngine	_glNormal3i_Exec	VERIFIED-DIFFERENTIAL	v	L	L	-
 GLEngine	_glNormal3iv_Comp	VERIFIED-DIFFERENTIAL	i	L	L	-
@@ -4925,7 +4925,7 @@ GLEngine	_glPixelZoom_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glPixelZoom_ListExec	NOT-ESTABLISHED	v	D	C	i
 GLEngine	_glPointParameterf_Comp	VERIFIED-DIFFERENTIAL	i	D	L*	i
 GLEngine	_glPointParameterf_CompExec	VERIFIED-DIFFERENTIAL	v			-
-GLEngine	_glPointParameterf_Exec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glPointParameterf_Exec	NOT-ESTABLISHED	v	L	D	d
 GLEngine	_glPointParameterf_ListExec	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_glPointParameterfv_Comp	VERIFIED-DIFFERENTIAL	i	D	L	i
 GLEngine	_glPointParameterfv_CompExec	VERIFIED-DIFFERENTIAL	v			-
@@ -5017,13 +5017,13 @@ GLEngine	_glPushName_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glPushName_ListExec	VERIFIED-DIFFERENTIAL	v	D	C	i
 GLEngine	_glRasterPos2d_Comp	VERIFIED-DIFFERENTIAL	v			-
 GLEngine	_glRasterPos2d_CompExec	VERIFIED-DIFFERENTIAL	v			-
-GLEngine	_glRasterPos2d_Exec	NOT-ESTABLISHED	v	D	L	i
+GLEngine	_glRasterPos2d_Exec	NOT-ESTABLISHED	v	D	D	i
 GLEngine	_glRasterPos2dv_Comp	VERIFIED-DIFFERENTIAL	v			-
 GLEngine	_glRasterPos2dv_CompExec	VERIFIED-DIFFERENTIAL	v			-
 GLEngine	_glRasterPos2dv_Exec	NOT-ESTABLISHED	v	D	D	i
 GLEngine	_glRasterPos2f_Comp	VERIFIED-DIFFERENTIAL	v			-
 GLEngine	_glRasterPos2f_CompExec	VERIFIED-DIFFERENTIAL	v			-
-GLEngine	_glRasterPos2f_Exec	NOT-ESTABLISHED	v	D	L	i
+GLEngine	_glRasterPos2f_Exec	NOT-ESTABLISHED	v	D	D	i
 GLEngine	_glRasterPos2fv_Comp	VERIFIED-DIFFERENTIAL	v			-
 GLEngine	_glRasterPos2fv_CompExec	VERIFIED-DIFFERENTIAL	v			-
 GLEngine	_glRasterPos2fv_Exec	NOT-ESTABLISHED	v	D	D	i
@@ -5041,13 +5041,13 @@ GLEngine	_glRasterPos2sv_CompExec	VERIFIED-DIFFERENTIAL	v			-
 GLEngine	_glRasterPos2sv_Exec	NOT-ESTABLISHED	v	L*	L*	-
 GLEngine	_glRasterPos3d_Comp	VERIFIED-DIFFERENTIAL	v			-
 GLEngine	_glRasterPos3d_CompExec	VERIFIED-DIFFERENTIAL	v			-
-GLEngine	_glRasterPos3d_Exec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glRasterPos3d_Exec	NOT-ESTABLISHED	v	D	D	i
 GLEngine	_glRasterPos3dv_Comp	VERIFIED-DIFFERENTIAL	v			-
 GLEngine	_glRasterPos3dv_CompExec	VERIFIED-DIFFERENTIAL	v			-
-GLEngine	_glRasterPos3dv_Exec	NOT-ESTABLISHED	v	L	D	d
+GLEngine	_glRasterPos3dv_Exec	NOT-ESTABLISHED	v	D	D	i
 GLEngine	_glRasterPos3f_Comp	VERIFIED-DIFFERENTIAL	v			-
 GLEngine	_glRasterPos3f_CompExec	VERIFIED-DIFFERENTIAL	v			-
-GLEngine	_glRasterPos3f_Exec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glRasterPos3f_Exec	NOT-ESTABLISHED	v	D	D	i
 GLEngine	_glRasterPos3fv_Comp	VERIFIED-DIFFERENTIAL	v			-
 GLEngine	_glRasterPos3fv_CompExec	VERIFIED-DIFFERENTIAL	v			-
 GLEngine	_glRasterPos3fv_Exec	NOT-ESTABLISHED	v	D	D	i
@@ -5068,7 +5068,7 @@ GLEngine	_glRasterPos4d_CompExec	NO-EVIDENCE	v			-
 GLEngine	_glRasterPos4d_Exec	NOT-ESTABLISHED	v			-
 GLEngine	_glRasterPos4dv_Comp	VERIFIED-DIFFERENTIAL	v			-
 GLEngine	_glRasterPos4dv_CompExec	VERIFIED-DIFFERENTIAL	v			-
-GLEngine	_glRasterPos4dv_Exec	NOT-ESTABLISHED	v	L	D	d
+GLEngine	_glRasterPos4dv_Exec	NOT-ESTABLISHED	v	D	D	i
 GLEngine	_glRasterPos4f_CompExec	NO-EVIDENCE	v			-
 GLEngine	_glRasterPos4f_Exec	NOT-ESTABLISHED	v			-
 GLEngine	_glRasterPos4fv_Comp	PROVEN-STATIC	v			-
@@ -5150,7 +5150,7 @@ GLEngine	_glSampleCoverage_ListExec	VERIFIED-DIFFERENTIAL	v	D	L*	i
 GLEngine	_glSamplePass_Comp	VERIFIED-DIFFERENTIAL	i	D	L*	i
 GLEngine	_glSamplePass_CompExec	VERIFIED-DIFFERENTIAL	v			-
 GLEngine	_glSamplePass_ListExec	VERIFIED-DIFFERENTIAL	v	D	L*	i
-GLEngine	_glScale_Exec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glScale_Exec	NOT-ESTABLISHED	v	L	D	d
 GLEngine	_glScale_ListExec	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_glScaled_Comp	VERIFIED-DIFFERENTIAL	i	L	L	-
 GLEngine	_glScaled_CompExec	VERIFIED-DIFFERENTIAL	v			-
@@ -5213,7 +5213,7 @@ GLEngine	_glSecondaryColorPointer_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glSelectBuffer_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glSeparableFilter2D_Comp	NOT-ESTABLISHED	i	L*	L*	-
 GLEngine	_glSeparableFilter2D_CompExec	VERIFIED-DIFFERENTIAL	v			-
-GLEngine	_glSeparableFilter2D_Exec	NOT-ESTABLISHED	v	L*	L*	-
+GLEngine	_glSeparableFilter2D_Exec	NOT-ESTABLISHED	v	C	C	i
 GLEngine	_glSeparableFilter2D_ListExec	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_glSetFenceAPPLE_Comp	NOT-ESTABLISHED	i	D	L*	i
 GLEngine	_glSetFenceAPPLE_CompExec	NOT-ESTABLISHED	v			-
@@ -5434,7 +5434,7 @@ GLEngine	_glTexSubImage3D_Comp	NOT-ESTABLISHED	i	L*	L*	-
 GLEngine	_glTexSubImage3D_CompExec	VERIFIED-DIFFERENTIAL	v			-
 GLEngine	_glTexSubImage3D_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glTexSubImage3D_ListExec	NOT-ESTABLISHED	v	D	L	i
-GLEngine	_glTextureRangeAPPLE_Exec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glTextureRangeAPPLE_Exec	NOT-ESTABLISHED	v	D*	C	i
 GLEngine	_glTranslate_Exec	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glTranslate_ListExec	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_glTranslated_Comp	VERIFIED-DIFFERENTIAL	i	L	L	-
@@ -5601,7 +5601,7 @@ GLEngine	_glVertex4sv_CompExec	NOT-ESTABLISHED	v			-
 GLEngine	_glVertex4sv_Exec	NOT-ESTABLISHED	v	C	C	i
 GLEngine	_glVertexArrayParameteriEXT_Comp	VERIFIED-DIFFERENTIAL	i	D	L*	i
 GLEngine	_glVertexArrayParameteriEXT_CompExec	VERIFIED-DIFFERENTIAL	v			-
-GLEngine	_glVertexArrayParameteriEXT_Exec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glVertexArrayParameteriEXT_Exec	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_glVertexArrayParameteriEXT_ListExec	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_glVertexArrayRangeEXT_Exec	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_glVertexAttrib1dARB_Comp	VERIFIED-DIFFERENTIAL	i	D	L*	i
@@ -5848,7 +5848,7 @@ GLEngine	_gleAddVertexMaterial	NOT-ESTABLISHED	v	DL	L	i
 GLEngine	_gleAddVertexMaterial2Sided	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_gleAllocFunctions	VERIFIED-DIFFERENTIAL	v	D	L	i
 GLEngine	_gleAllocMaterials	VERIFIED-DIFFERENTIAL	v	D	L	i
-GLEngine	_gleAllocVertexArrays	VERIFIED-DIFFERENTIAL	v	L	L	-
+GLEngine	_gleAllocVertexArrays	VERIFIED-DIFFERENTIAL	v	D	C	i
 GLEngine	_gleAllocVertexMachine	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleAllocateTextureLevel	NOT-ESTABLISHED	i	D	L	i
 GLEngine	_gleApplyViewScissorTransform	VERIFIED-DIFFERENTIAL	v			-
@@ -5878,8 +5878,8 @@ GLEngine	_gleBeginPolygonRenderSmooth	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_gleBeginPolygonRenderTCL	VERIFIED-DIFFERENTIAL	v	L	L	-
 GLEngine	_gleBeginPolygonRenderTCLRDirty	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_gleBeginPolygonSelectFeedback	VERIFIED-DIFFERENTIAL	v	L	L	-
-GLEngine	_gleBeginPrimitiveTCLFunc	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleBeginPrimitiveTCLRDirtyFunc	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleBeginPrimitiveTCLFunc	NOT-ESTABLISHED	v	C	C	i
+GLEngine	_gleBeginPrimitiveTCLRDirtyFunc	NOT-ESTABLISHED	v	C	C	i
 GLEngine	_gleBeginQuadStripRenderFlat	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_gleBeginQuadStripRenderSmooth	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_gleBeginQuadStripRenderTCL	NOT-ESTABLISHED	v	L	L	-
@@ -5910,7 +5910,7 @@ GLEngine	_gleBindBufferObject	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleBindFramebuffer	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleBindPipelineProgram	NOT-ESTABLISHED	v	L*	L*	-
 GLEngine	_gleBindRenderbuffer	NOT-ESTABLISHED	v	L*	L*	-
-GLEngine	_gleBindTexture	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleBindTexture	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_gleBindVertexArray	NOT-ESTABLISHED	i	D	L	i
 GLEngine	_gleBuildCompileFuncAV	NOT-ESTABLISHED	v	D	C	i
 GLEngine	_gleBuildCompileFuncNO	NOT-ESTABLISHED	v	D	C	i
@@ -5927,10 +5927,10 @@ GLEngine	_gleBuildProjectionTransformFuncNO	NOT-ESTABLISHED	v	D	C	i
 GLEngine	_gleBuildVertexFuncNO	NOT-ESTABLISHED	v	D	C	i
 GLEngine	_gleByteFilter1	VERIFIED-DIFFERENTIAL	v	L	L	-
 GLEngine	_gleByteFilter2	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleByteFilter3	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleByteFilter3	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleBytesPerElement	NOT-ESTABLISHED	v	L	D	d
 GLEngine	_gleCalculateOptions	NOT-ESTABLISHED	v	D	L	i
-GLEngine	_gleCallList	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleCallList	NOT-ESTABLISHED	v	C	C	i
 GLEngine	_gleCheckColorSubTableArgs	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_gleCheckColorTableArgs	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleCheckCompressedTexImage2DArgs	NOT-ESTABLISHED	v	D	L*	i
@@ -5959,12 +5959,12 @@ GLEngine	_gleCheckTexSubImage3DArgs	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_gleCheckTexSubImageArgs	NOT-ESTABLISHED	i	D	L	i
 GLEngine	_gleCheckTexSubImageRange	VERIFIED-DIFFERENTIAL	v	D	L	i
 GLEngine	_gleCleanupOrphans	NOT-ESTABLISHED	v	C	C	i
-GLEngine	_gleClearPipelineProgram	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleClearPipelineProgram	NOT-ESTABLISHED	v	C	C	i
 GLEngine	_gleClipLines	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleClipLinesPlane	NOT-ESTABLISHED	v			-
 GLEngine	_gleClipPoints	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleClipPointsPlane	NOT-ESTABLISHED	v	D	L	i
-GLEngine	_gleClipPoly	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleClipPoly	NOT-ESTABLISHED	v	D	C	i
 GLEngine	_gleClipPolyPlane	NOT-ESTABLISHED	v			-
 GLEngine	_gleColorSubTable	NOT-ESTABLISHED	v			-
 GLEngine	_gleColorTable	NOT-ESTABLISHED	v			-
@@ -5978,10 +5978,10 @@ GLEngine	_gleConvolutionFilter1D	VERIFIED-DIFFERENTIAL	v	L*	L*	-
 GLEngine	_gleConvolutionFilter2D	VERIFIED-DIFFERENTIAL	v	L	L	-
 GLEngine	_gleCopy	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleCopyMatrix	VERIFIED-DIFFERENTIAL	v	L	L	-
-GLEngine	_gleCopyPixelMapf	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleCopyPixelMapi	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleCopyPixelMapf	NOT-ESTABLISHED	v	D	L*	i
+GLEngine	_gleCopyPixelMapi	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_gleCreateBufferObject	VERIFIED-DIFFERENTIAL	v	L	L	-
-GLEngine	_gleCreateColorTableLevel	VERIFIED-DIFFERENTIAL	v	L	L	-
+GLEngine	_gleCreateColorTableLevel	VERIFIED-DIFFERENTIAL	v	D	C	i
 GLEngine	_gleCreateDrawArraysOrElementsVertexObject	NOT-ESTABLISHED	v			-
 GLEngine	_gleCreateEnableHashTable	NOT-ESTABLISHED	i			-
 GLEngine	_gleCreateFenceObject	VERIFIED-DIFFERENTIAL	v	L	L	-
@@ -6023,16 +6023,16 @@ GLEngine	_gleDestroySharedState	NOT-ESTABLISHED	v			-
 GLEngine	_gleDetachShaderObjectIterFunc	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_gleDetachShaderObjects	NOT-ESTABLISHED	v	C	C	i
 GLEngine	_gleDrawArraysOrElementsOutOfLine_ListExec	NOT-ESTABLISHED	v	D	L*	i
-GLEngine	_gleDrawArraysOrElements_CVA_Exec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleDrawArraysOrElements_CVA_Exec	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_gleDrawArraysOrElements_Comp	NOT-ESTABLISHED	i	C	C	i
 GLEngine	_gleDrawArraysOrElements_Core	NOT-ESTABLISHED	v			-
 GLEngine	_gleDrawArraysOrElements_Exec	NOT-ESTABLISHED	iv	L*	L*	-
 GLEngine	_gleDrawArraysOrElements_IMM_Exec	NOT-ESTABLISHED	v	D	L	i
-GLEngine	_gleDrawArraysOrElements_VAR_Exec	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleDrawArraysOrElements_VAR_Exec	NOT-ESTABLISHED	v	D	C	i
 GLEngine	_gleDrawArraysOrElements_VBO_Exec	NOT-ESTABLISHED	iv	D	L	i
 GLEngine	_gleDrawArraysSyncState	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_gleDrawPixelsFast	NOT-ESTABLISHED	v			-
-GLEngine	_gleDrawPixelsFastLoadColorTables	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleDrawPixelsFastLoadColorTables	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_gleDrawPixelsFastPickTextureType	PROVEN-SEMANTIC	v	D	L	i
 GLEngine	_gleDrawPixelsRestoreState	NOT-ESTABLISHED	v			-
 GLEngine	_gleDrawPixelsSaveState	NOT-ESTABLISHED	v	D	L*	i
@@ -6197,14 +6197,14 @@ GLEngine	_gleFeedbackCopyPixels	NOT-ESTABLISHED	v			-
 GLEngine	_gleFeedbackDrawPixels	NOT-ESTABLISHED	v			-
 GLEngine	_gleFeedbackHitRecord	NOT-ESTABLISHED	v	L*	L*	-
 GLEngine	_gleFeedbackLineLoop	VERIFIED-DIFFERENTIAL	v	L*	L*	-
-GLEngine	_gleFeedbackLineLoopFunc_body	NO-EVIDENCE	v	L	L	-
+GLEngine	_gleFeedbackLineLoopFunc_body	NO-EVIDENCE	v	D	C	i
 GLEngine	_gleFeedbackLineStrip	NOT-ESTABLISHED	v	L*	L*	-
-GLEngine	_gleFeedbackLineStripFunc_body	NO-EVIDENCE	v	L	L	-
-GLEngine	_gleFeedbackLinesFunc_body	NO-EVIDENCE	v	L	L	-
+GLEngine	_gleFeedbackLineStripFunc_body	NO-EVIDENCE	v	D	C	i
+GLEngine	_gleFeedbackLinesFunc_body	NO-EVIDENCE	v	D	C	i
 GLEngine	_gleFeedbackLinesPtr	VERIFIED-DIFFERENTIAL	v	L*	L*	-
 GLEngine	_gleFeedbackLines_body	NO-EVIDENCE	v	L*	L*	-
 GLEngine	_gleFeedbackPoints	VERIFIED-DIFFERENTIAL	v	L*	L*	-
-GLEngine	_gleFeedbackPointsFunc_body	NO-EVIDENCE	v	L	L	-
+GLEngine	_gleFeedbackPointsFunc_body	NO-EVIDENCE	v	D	C	i
 GLEngine	_gleFeedbackPointsPtr	VERIFIED-DIFFERENTIAL	v	L*	L*	-
 GLEngine	_gleFeedbackPolygon	NOT-ESTABLISHED	v	L*	L*	-
 GLEngine	_gleFeedbackPolygonFunc_body	NO-EVIDENCE	v	L*	L*	-
@@ -6221,7 +6221,7 @@ GLEngine	_gleFeedbackTriangleStripFunc_body	NO-EVIDENCE	v	L*	L*	-
 GLEngine	_gleFeedbackTriangles	NOT-ESTABLISHED	v	L*	L*	-
 GLEngine	_gleFeedbackTrianglesFunc_body	NO-EVIDENCE	v	L*	L*	-
 GLEngine	_gleFillImage	NOT-ESTABLISHED	v	D*	L*	i
-GLEngine	_gleFinishFence	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleFinishFence	NOT-ESTABLISHED	v	C	C	i
 GLEngine	_gleFloatFilter1	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_gleFloatFilter2	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_gleFloatFilter3	VERIFIED-DIFFERENTIAL	v	L	L	-
@@ -6231,30 +6231,30 @@ GLEngine	_gleFlushAtomicTCLFunc	NOT-ESTABLISHED	v	C	C	i
 GLEngine	_gleFlushAtomicTCLRDirtyFunc	NOT-ESTABLISHED	v	C	C	i
 GLEngine	_gleFlushIndexStack	NOT-ESTABLISHED	v			-
 GLEngine	_gleFlushLineLoopFunc	NOT-ESTABLISHED	v	L*	L*	-
-GLEngine	_gleFlushLineLoopTCLFunc	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleFlushLineLoopTCLRDirtyFunc	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleFlushLineLoopTCLFunc	NOT-ESTABLISHED	v	C	C	i
+GLEngine	_gleFlushLineLoopTCLRDirtyFunc	NOT-ESTABLISHED	v	C	C	i
 GLEngine	_gleFlushLineStripFunc	NOT-ESTABLISHED	v	L*	L*	-
-GLEngine	_gleFlushLineStripTCLFunc	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleFlushLineStripTCLRDirtyFunc	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleFlushPluginVertexArray	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleFlushLineStripTCLFunc	NOT-ESTABLISHED	v	C	C	i
+GLEngine	_gleFlushLineStripTCLRDirtyFunc	NOT-ESTABLISHED	v	C	C	i
+GLEngine	_gleFlushPluginVertexArray	NOT-ESTABLISHED	v	C	C	i
 GLEngine	_gleFlushPolygonFunc	NOT-ESTABLISHED	v	L*	L*	-
-GLEngine	_gleFlushPolygonTCLFunc	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleFlushPolygonTCLRDirtyFunc	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleFlushPolygonTCLFunc	NOT-ESTABLISHED	v	C	C	i
+GLEngine	_gleFlushPolygonTCLRDirtyFunc	NOT-ESTABLISHED	v	C	C	i
 GLEngine	_gleFlushPrimitiveTCLFunc	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleFlushPrimitiveTCLRDirtyFunc	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleFlushTriQuadStripFunc	NOT-ESTABLISHED	v	L*	L*	-
-GLEngine	_gleFlushTriQuadStripTCLFunc	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleFlushTriQuadStripTCLRDirtyFunc	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleFlushTriQuadStripTCLFunc	NOT-ESTABLISHED	v	C	C	i
+GLEngine	_gleFlushTriQuadStripTCLRDirtyFunc	NOT-ESTABLISHED	v	C	C	i
 GLEngine	_gleFlushTriangleFanFunc	NOT-ESTABLISHED	v	L*	L*	-
-GLEngine	_gleFlushTriangleFanTCLFunc	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleFlushTriangleFanTCLRDirtyFunc	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleFlushTriangleFanTCLFunc	NOT-ESTABLISHED	v	C	C	i
+GLEngine	_gleFlushTriangleFanTCLRDirtyFunc	NOT-ESTABLISHED	v	C	C	i
 GLEngine	_gleFogExp	VERIFIED-DIFFERENTIAL	v	L	D	d
 GLEngine	_gleFogExp2	NOT-ESTABLISHED	v	L	D	d
 GLEngine	_gleFogLinear	NOT-ESTABLISHED	v	L	D	d
-GLEngine	_gleForcePushMaterial	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleForcePushMaterial	NOT-ESTABLISHED	v	C	C	i
 GLEngine	_gleForceToSoftwareTCL	NOT-ESTABLISHED	i	L*	L*	-
 GLEngine	_gleFramebufferTexture	NOT-ESTABLISHED	v	L*	L*	-
-GLEngine	_gleFreeAllAttrib	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleFreeAllAttrib	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_gleFreeBufferObject	NOT-ESTABLISHED	iv			-
 GLEngine	_gleFreeBufferState	NOT-ESTABLISHED	v	L*	L*	-
 GLEngine	_gleFreeCopyContextData	NOT-ESTABLISHED	v	D	L	i
@@ -6331,9 +6331,9 @@ GLEngine	_gleInitMap2Data	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_gleInitPipelineProgramState	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleInitQueryMachine	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_gleInitShaderState	PROVEN-SEMANTIC	v	L	L	-
-GLEngine	_gleInitTextureState	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleInitTextureState	NOT-ESTABLISHED	v	C	C	i
 GLEngine	_gleInitVectorConstants	NO-EVIDENCE	v	L	L	-
-GLEngine	_gleInitVertexArrayState	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleInitVertexArrayState	NOT-ESTABLISHED	v	C	C	i
 GLEngine	_gleInitializeContext	NOT-ESTABLISHED	v	D	C	i
 GLEngine	_gleInitializeGLTexture	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_gleInsertPixel_ABGR_EXT_Byte	NOT-ESTABLISHED	v	L	L	-
@@ -6437,8 +6437,8 @@ GLEngine	_gleInsertPixel_R_Uint	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_gleInsertPixel_R_Ushort	VERIFIED-DIFFERENTIAL	v	L	L	-
 GLEngine	_gleInterpolClipAllFlat	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleInterpolClipAllFlatw	NOT-ESTABLISHED	v	D	L	i
-GLEngine	_gleInterpolClipAllSmooth	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleInterpolClipAllSmoothw	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleInterpolClipAllSmooth	NOT-ESTABLISHED	v	D	L	i
+GLEngine	_gleInterpolClipAllSmoothw	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleInterpolClipNO0000	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleInterpolClipNO0010	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleInterpolClipNO0100	NOT-ESTABLISHED	v	D	L	i
@@ -6449,30 +6449,30 @@ GLEngine	_gleInterpolClipNO0200	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleInterpolClipNO0200w	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleInterpolClipNO0210	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleInterpolClipNO0210w	NOT-ESTABLISHED	v	D	L	i
-GLEngine	_gleInterpolClipNO1000	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleInterpolClipNO1001	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleInterpolClipNO1010	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleInterpolClipNO1011	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleInterpolClipNO1000	NOT-ESTABLISHED	v	D	L	i
+GLEngine	_gleInterpolClipNO1001	NOT-ESTABLISHED	v	D	L	i
+GLEngine	_gleInterpolClipNO1010	NOT-ESTABLISHED	v	D	L	i
+GLEngine	_gleInterpolClipNO1011	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleInterpolClipNO1100	NOT-ESTABLISHED	v	D	L	i
-GLEngine	_gleInterpolClipNO1100w	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleInterpolClipNO1101	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleInterpolClipNO1101w	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleInterpolClipNO1100w	NOT-ESTABLISHED	v	D	L	i
+GLEngine	_gleInterpolClipNO1101	NOT-ESTABLISHED	v	D	L	i
+GLEngine	_gleInterpolClipNO1101w	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleInterpolClipNO1110	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleInterpolClipNO1110w	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleInterpolClipNO1111	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleInterpolClipNO1111w	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleInterpolClipNO1111	NOT-ESTABLISHED	v	D	L	i
+GLEngine	_gleInterpolClipNO1111w	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleInterpolClipNO1200	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleInterpolClipNO1200w	NOT-ESTABLISHED	v	D	L	i
-GLEngine	_gleInterpolClipNO1201	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleInterpolClipNO1201w	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleInterpolClipNO1201	NOT-ESTABLISHED	v	D	L	i
+GLEngine	_gleInterpolClipNO1201w	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleInterpolClipNO1210	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleInterpolClipNO1210w	NOT-ESTABLISHED	v	D	L	i
-GLEngine	_gleInterpolClipNO1211	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleInterpolClipNO1211w	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleInterpolClipNO1211	NOT-ESTABLISHED	v	D	L	i
+GLEngine	_gleInterpolClipNO1211w	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleInterpolEyeAllFlat	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleInterpolEyeAllFlatw	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleInterpolEyeAllSmooth	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleInterpolEyeAllSmoothw	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleInterpolEyeAllFlatw	NOT-ESTABLISHED	v	DL	L	i
+GLEngine	_gleInterpolEyeAllSmooth	NOT-ESTABLISHED	v	L	D	d
+GLEngine	_gleInterpolEyeAllSmoothw	NOT-ESTABLISHED	v	L	D	d
 GLEngine	_gleInterpolEyeNO0000	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_gleInterpolEyeNO0010	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_gleInterpolEyeNO0100	NOT-ESTABLISHED	v	L	L	-
@@ -6480,11 +6480,11 @@ GLEngine	_gleInterpolEyeNO0100w	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_gleInterpolEyeNO0110	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_gleInterpolEyeNO0110w	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_gleInterpolEyeNO0200	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleInterpolEyeNO0200w	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleInterpolEyeNO0200w	NOT-ESTABLISHED	v	DL	L	i
 GLEngine	_gleInterpolEyeNO0210	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleInterpolEyeNO0210w	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleInterpolEyeNO1000	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleInterpolEyeNO1001	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleInterpolEyeNO0210w	NOT-ESTABLISHED	v	DL	L	i
+GLEngine	_gleInterpolEyeNO1000	NOT-ESTABLISHED	v	L	D	d
+GLEngine	_gleInterpolEyeNO1001	NOT-ESTABLISHED	v	L	D	d
 GLEngine	_gleInterpolEyeNO1010	NOT-ESTABLISHED	v	L	D	d
 GLEngine	_gleInterpolEyeNO1011	NOT-ESTABLISHED	v	L	DL	d
 GLEngine	_gleInterpolEyeNO1100_body	NO-EVIDENCE	v	L	L	-
@@ -6509,23 +6509,23 @@ GLEngine	_gleIsHashName	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleIsIndex	PROVEN-STATIC	v	D	L	i
 GLEngine	_gleLFSParse	NOT-ESTABLISHED	v	D*	C	i
 GLEngine	_gleLightExponentPow	VERIFIED-DIFFERENTIAL	dv	L	D	d
-GLEngine	_gleLightMaterialRGBAChange_B_A	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleLightMaterialRGBAChange_B_A	NOT-ESTABLISHED	v	D*	L*	i
 GLEngine	_gleLightMaterialRGBAChange_B_AD	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleLightMaterialRGBAChange_B_D	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleLightMaterialRGBAChange_B_E	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleLightMaterialRGBAChange_B_S	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleLightMaterialRGBAChange_B_D	NOT-ESTABLISHED	v	D*	L*	i
+GLEngine	_gleLightMaterialRGBAChange_B_E	NOT-ESTABLISHED	v	D*	L*	i
+GLEngine	_gleLightMaterialRGBAChange_B_S	NOT-ESTABLISHED	v	D*	L*	i
 GLEngine	_gleLightMaterialRGBAChange_FB_A	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_gleLightMaterialRGBAChange_FB_AD	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_gleLightMaterialRGBAChange_FB_D	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_gleLightMaterialRGBAChange_FB_E	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_gleLightMaterialRGBAChange_FB_S	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleLightMaterialRGBAChange_F_A	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleLightMaterialRGBAChange_F_A	NOT-ESTABLISHED	v	D*	L*	i
 GLEngine	_gleLightMaterialRGBAChange_F_AD	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleLightMaterialRGBAChange_F_D	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleLightMaterialRGBAChange_F_E	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleLightMaterialRGBAChange_F_S	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleLightMaterialShineChange_B	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleLightMaterialShineChange_F	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleLightMaterialRGBAChange_F_D	NOT-ESTABLISHED	v	D*	L*	i
+GLEngine	_gleLightMaterialRGBAChange_F_E	NOT-ESTABLISHED	v	D*	L*	i
+GLEngine	_gleLightMaterialRGBAChange_F_S	NOT-ESTABLISHED	v	D*	L*	i
+GLEngine	_gleLightMaterialShineChange_B	NOT-ESTABLISHED	v	D*	L*	i
+GLEngine	_gleLightMaterialShineChange_F	NOT-ESTABLISHED	v	D*	L*	i
 GLEngine	_gleLightMaterialShineChange_FB	NO-EVIDENCE	v	L	L	-
 GLEngine	_gleLoadDataElementFromCtxNO	NOT-ESTABLISHED	v	DL	L	i
 GLEngine	_gleLoadDataElementFromMatNO	NOT-ESTABLISHED	v	DL	L	i
@@ -6574,31 +6574,31 @@ GLEngine	_gleMap1VertexAttrib3fLoad	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_gleMap1VertexAttrib4dLoad	NOT-ESTABLISHED	v	L	DL	d
 GLEngine	_gleMap1VertexAttrib4fLoad	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_gleMap2ColordLoad	NO-EVIDENCE	v	L	L	-
-GLEngine	_gleMap2ColorfLoad	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleMap2IndexdLoad	NO-EVIDENCE	v	L	L	-
-GLEngine	_gleMap2IndexfLoad	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleMap2NormaldLoad	NO-EVIDENCE	v	L	L	-
-GLEngine	_gleMap2NormalfLoad	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleMap2Texture1dLoad	NO-EVIDENCE	v	L	L	-
-GLEngine	_gleMap2Texture1fLoad	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleMap2Texture2dLoad	NO-EVIDENCE	v	D	L	i
+GLEngine	_gleMap2ColorfLoad	NOT-ESTABLISHED	v	D	L	i
+GLEngine	_gleMap2IndexdLoad	NO-EVIDENCE	v	D	D	i
+GLEngine	_gleMap2IndexfLoad	NOT-ESTABLISHED	v	D	L	i
+GLEngine	_gleMap2NormaldLoad	NO-EVIDENCE	v	L	D	d
+GLEngine	_gleMap2NormalfLoad	NOT-ESTABLISHED	v	D	L	i
+GLEngine	_gleMap2Texture1dLoad	NO-EVIDENCE	v	D	D	i
+GLEngine	_gleMap2Texture1fLoad	NOT-ESTABLISHED	v	D	L	i
+GLEngine	_gleMap2Texture2dLoad	NO-EVIDENCE	v	D	D	i
 GLEngine	_gleMap2Texture2fLoad	NOT-ESTABLISHED	v	D	L	i
-GLEngine	_gleMap2Texture3dLoad	NO-EVIDENCE	v	L	L	-
-GLEngine	_gleMap2Texture3fLoad	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleMap2Texture3dLoad	NO-EVIDENCE	v	L	D	d
+GLEngine	_gleMap2Texture3fLoad	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleMap2Texture4dLoad	NO-EVIDENCE	v	L	L	-
-GLEngine	_gleMap2Texture4fLoad	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleMap2Vertex3dLoad	NO-EVIDENCE	v	L	L	-
-GLEngine	_gleMap2Vertex3fLoad	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleMap2Texture4fLoad	NOT-ESTABLISHED	v	D	L	i
+GLEngine	_gleMap2Vertex3dLoad	NO-EVIDENCE	v	L	D	d
+GLEngine	_gleMap2Vertex3fLoad	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleMap2Vertex4dLoad	NO-EVIDENCE	v	L	L	-
-GLEngine	_gleMap2Vertex4fLoad	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleMap2VertexAttrib1dLoad	NO-EVIDENCE	v	L	L	-
-GLEngine	_gleMap2VertexAttrib1fLoad	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleMap2VertexAttrib2dLoad	NO-EVIDENCE	v	D	L	i
+GLEngine	_gleMap2Vertex4fLoad	NOT-ESTABLISHED	v	D	L	i
+GLEngine	_gleMap2VertexAttrib1dLoad	NO-EVIDENCE	v	D	D	i
+GLEngine	_gleMap2VertexAttrib1fLoad	NOT-ESTABLISHED	v	D	L	i
+GLEngine	_gleMap2VertexAttrib2dLoad	NO-EVIDENCE	v	D	D	i
 GLEngine	_gleMap2VertexAttrib2fLoad	NOT-ESTABLISHED	v	D	L	i
-GLEngine	_gleMap2VertexAttrib3dLoad	NO-EVIDENCE	v	L	L	-
-GLEngine	_gleMap2VertexAttrib3fLoad	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleMap2VertexAttrib3dLoad	NO-EVIDENCE	v	L	D	d
+GLEngine	_gleMap2VertexAttrib3fLoad	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleMap2VertexAttrib4dLoad	NO-EVIDENCE	v	L	L	-
-GLEngine	_gleMap2VertexAttrib4fLoad	VERIFIED-DIFFERENTIAL	v	L	L	-
+GLEngine	_gleMap2VertexAttrib4fLoad	VERIFIED-DIFFERENTIAL	v	D	L	i
 GLEngine	_gleMaterialShinePow	NOT-ESTABLISHED	dv	L	D	d
 GLEngine	_gleModelMatInvert	NOT-ESTABLISHED	d	L	L	-
 GLEngine	_gleModifyPixelA	NOT-ESTABLISHED	v	L	L	-
@@ -6616,7 +6616,7 @@ GLEngine	_gleModifyPixelSignedRGB_UnsignedA	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_gleModifyPixelStencil	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleModifyPluginPipelineProgram	NOT-ESTABLISHED	v	C	C	i
 GLEngine	_gleModifyPluginTexture	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleModifyPluginTextureLevel	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleModifyPluginTextureLevel	NOT-ESTABLISHED	v	C	C	i
 GLEngine	_gleModifyPluginVertexArray	NOT-ESTABLISHED	v	C	C	i
 GLEngine	_gleMoveFuncCacheElem	PROVEN-STATIC	v	L	L	-
 GLEngine	_gleMultMatrix	VERIFIED-DIFFERENTIAL	v	L	L	-
@@ -6633,8 +6633,8 @@ GLEngine	_gleMultiVtxTextureCoordGenNormalST	VERIFIED-DIFFERENTIAL	v	L	L	-
 GLEngine	_gleMultiVtxTextureCoordGenNormalSTR	VERIFIED-DIFFERENTIAL	v	L	L	-
 GLEngine	_gleMultiVtxTextureCoordGenObjectST	NOT-ESTABLISHED	v	DL	L	i
 GLEngine	_gleMultiVtxTextureCoordGenObjectSlow	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleMultiVtxTextureCoordGenReflectST	VERIFIED-DIFFERENTIAL	v	L	L	-
-GLEngine	_gleMultiVtxTextureCoordGenReflectSTR	VERIFIED-DIFFERENTIAL	v	L	L	-
+GLEngine	_gleMultiVtxTextureCoordGenReflectST	VERIFIED-DIFFERENTIAL	v	C	C	i
+GLEngine	_gleMultiVtxTextureCoordGenReflectSTR	VERIFIED-DIFFERENTIAL	v	C	C	i
 GLEngine	_gleMultiVtxTextureCoordGenSphereST	NOT-ESTABLISHED	v	L*	L*	-
 GLEngine	_gleMultiVtxTextureCoordGenWrapEye	NOT-ESTABLISHED	v	C	C	i
 GLEngine	_gleMultiVtxTextureCoordGenWrapObject	NOT-ESTABLISHED	v	C	C	i
@@ -6651,7 +6651,7 @@ GLEngine	_glePPLogParameters	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glePPParse	NO-EVIDENCE	v	L*	L*	-
 GLEngine	_glePPPruneAttribs	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_glePPPruneLocals	NOT-ESTABLISHED	v	D	L*	i
-GLEngine	_glePPPruneOutputs	NOT-ESTABLISHED	v	D	L	i
+GLEngine	_glePPPruneOutputs	NOT-ESTABLISHED	v	D	D*	i
 GLEngine	_glePPPruneParamArrays	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_glePPPruneParams	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_glePPRelocateAttrib	NOT-ESTABLISHED	v	L	L	-
@@ -6663,7 +6663,7 @@ GLEngine	_glePPUnlogParameters	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_glePPUpdateProgram	NOT-ESTABLISHED	v	DL	L	i
 GLEngine	_glePipelineProgramTargetExtactor	PROVEN-SEMANTIC	v	D	L	i
 GLEngine	_glePixelBytes	NOT-ESTABLISHED	i	D	L	i
-GLEngine	_glePixelPackSettings	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_glePixelPackSettings	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_glePolyArea	NOT-ESTABLISHED	v	L	D	d
 GLEngine	_glePolyAreaPtr	NOT-ESTABLISHED	v	L	D	d
 GLEngine	_glePolyCentroid	NOT-ESTABLISHED	v	L	L	-
@@ -6689,9 +6689,9 @@ GLEngine	_gleRTCAddAChunk_c3074	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleRTCAddAChunk_c44b8	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleRTCAddAChunk_c5280	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleRTCAddAChunk_c5ddc	NOT-ESTABLISHED	v	D	L	i
-GLEngine	_gleReclaimBufferObjectResources	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleReclaimContextResources	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleReclaimDrawPixelResources	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleReclaimBufferObjectResources	NOT-ESTABLISHED	v	C	C	i
+GLEngine	_gleReclaimContextResources	NOT-ESTABLISHED	v	C	C	i
+GLEngine	_gleReclaimDrawPixelResources	NOT-ESTABLISHED	v	C	C	i
 GLEngine	_gleReclaimTextureObjectResources	NOT-ESTABLISHED	v	C	C	i
 GLEngine	_gleReclaimVertexArrayResources	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleRecoveryRestoreState	NOT-ESTABLISHED	v			-
@@ -6722,7 +6722,7 @@ GLEngine	_gleRenderSmoothQuadsFunc_body	NO-EVIDENCE	v	C	C	i
 GLEngine	_gleRenderSmoothTriangleFanFunc_body	NO-EVIDENCE	v	C	C	i
 GLEngine	_gleRenderSmoothTriangleStripFunc_body	NO-EVIDENCE	v	C	C	i
 GLEngine	_gleRenderSmoothTrianglesFunc_body	NO-EVIDENCE	v	C	C	i
-GLEngine	_gleRenderbufferStorage	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleRenderbufferStorage	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleReqToBase	DEVIATION-TESTED	i	DL	L	i
 GLEngine	_gleResetLevels	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleResetVACachePointers	NOT-ESTABLISHED	v	D	L	i
@@ -6730,32 +6730,32 @@ GLEngine	_gleResetVertexArrays	NOT-ESTABLISHED	v	C	C	i
 GLEngine	_gleRevertSwapToPrimary	NOT-ESTABLISHED	i	D*	L*	i
 GLEngine	_gleRowBytes	NOT-ESTABLISHED	i	D	L*	i
 GLEngine	_gleSelectArrayInterpFunc	NOT-ESTABLISHED	i	D	L	i
-GLEngine	_gleSelectHitRecord	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleSelectLineLoopFunc_body	NO-EVIDENCE	v	L	L	-
+GLEngine	_gleSelectHitRecord	NOT-ESTABLISHED	v	L	DL	d
+GLEngine	_gleSelectLineLoopFunc_body	NO-EVIDENCE	v	D	C	i
 GLEngine	_gleSelectLineLoop_body	NO-EVIDENCE	v			-
-GLEngine	_gleSelectLineStrip	VERIFIED-DIFFERENTIAL	v	L*	L*	-
-GLEngine	_gleSelectLineStripFunc_body	NO-EVIDENCE	v	L	L	-
-GLEngine	_gleSelectLines	NOT-ESTABLISHED	v	L*	L*	-
+GLEngine	_gleSelectLineStrip	VERIFIED-DIFFERENTIAL	v	L*	D*	d
+GLEngine	_gleSelectLineStripFunc_body	NO-EVIDENCE	v	D	C	i
+GLEngine	_gleSelectLines	NOT-ESTABLISHED	v	L*	D*	d
 GLEngine	_gleSelectLinesFunc	NOT-ESTABLISHED	v	D	L	i
-GLEngine	_gleSelectLinesPtr	VERIFIED-DIFFERENTIAL	v	L*	L*	-
+GLEngine	_gleSelectLinesPtr	VERIFIED-DIFFERENTIAL	v	L*	D*	d
 GLEngine	_gleSelectModifyPixelFunc	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleSelectPixelExtractFunc	NOT-ESTABLISHED	v	D	CL	i
 GLEngine	_gleSelectPixelInsertFunc	NOT-ESTABLISHED	v	D	CL	i
-GLEngine	_gleSelectPoints	VERIFIED-DIFFERENTIAL	v	L*	L*	-
+GLEngine	_gleSelectPoints	VERIFIED-DIFFERENTIAL	v	L*	D*	d
 GLEngine	_gleSelectPointsFunc	NOT-ESTABLISHED	v	D	L	i
-GLEngine	_gleSelectPointsPtr	VERIFIED-DIFFERENTIAL	v	L*	L*	-
-GLEngine	_gleSelectPolygon	NOT-ESTABLISHED	v	L*	L*	-
+GLEngine	_gleSelectPointsPtr	VERIFIED-DIFFERENTIAL	v	L*	D*	d
+GLEngine	_gleSelectPolygon	NOT-ESTABLISHED	v	L*	D*	d
 GLEngine	_gleSelectPolygonFunc_body	NO-EVIDENCE	v	C	C	i
-GLEngine	_gleSelectPolygonPtr	VERIFIED-DIFFERENTIAL	v	L*	L*	-
-GLEngine	_gleSelectQuadStrip	VERIFIED-DIFFERENTIAL	v	L*	L*	-
+GLEngine	_gleSelectPolygonPtr	VERIFIED-DIFFERENTIAL	v	L*	D*	d
+GLEngine	_gleSelectQuadStrip	VERIFIED-DIFFERENTIAL	v	L*	D*	d
 GLEngine	_gleSelectQuadStripFunc_body	NO-EVIDENCE	v	C	C	i
-GLEngine	_gleSelectQuads	NOT-ESTABLISHED	v	L*	L*	-
+GLEngine	_gleSelectQuads	NOT-ESTABLISHED	v	L*	D*	d
 GLEngine	_gleSelectQuadsFunc_body	NO-EVIDENCE	v	C	C	i
-GLEngine	_gleSelectTriangleFan	NOT-ESTABLISHED	v	L*	L*	-
+GLEngine	_gleSelectTriangleFan	NOT-ESTABLISHED	v	L*	D*	d
 GLEngine	_gleSelectTriangleFanFunc_body	NO-EVIDENCE	v	C	C	i
-GLEngine	_gleSelectTriangleStrip	NOT-ESTABLISHED	v	L*	L*	-
+GLEngine	_gleSelectTriangleStrip	NOT-ESTABLISHED	v	L*	D*	d
 GLEngine	_gleSelectTriangleStripFunc_body	NO-EVIDENCE	v	C	C	i
-GLEngine	_gleSelectTriangles	VERIFIED-DIFFERENTIAL	v	L*	L*	-
+GLEngine	_gleSelectTriangles	VERIFIED-DIFFERENTIAL	v	L*	D*	d
 GLEngine	_gleSelectTrianglesFunc_body	NO-EVIDENCE	v	C	C	i
 GLEngine	_gleSelectVertexAddMaterialFunc	VERIFIED-DIFFERENTIAL	v	L	L	-
 GLEngine	_gleSelectVertexSubmitFunc	NOT-ESTABLISHED	v	L	L	-
@@ -6764,7 +6764,7 @@ GLEngine	_gleSetAddVertexMaterialFunc	NOT-ESTABLISHED	v			-
 GLEngine	_gleSetArrayLoadAddressNO	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleSetAttrib	NOT-ESTABLISHED	i	L	L	-
 GLEngine	_gleSetClientAttrib	NOT-ESTABLISHED	v	L*	L*	-
-GLEngine	_gleSetClientEnableFlag	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleSetClientEnableFlag	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleSetClipInterpFunc	VERIFIED-DIFFERENTIAL	v	C	C	i
 GLEngine	_gleSetColorMaterialEnable	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_gleSetCurrentVertexObject	NOT-ESTABLISHED	v			-
@@ -6840,7 +6840,7 @@ GLEngine	_gleSetEnable_TEXTURE_GEN_R	VERIFIED-DIFFERENTIAL	v	L*	L*	-
 GLEngine	_gleSetEnable_TEXTURE_GEN_S	VERIFIED-DIFFERENTIAL	v	L*	L*	-
 GLEngine	_gleSetEnable_TEXTURE_GEN_T	VERIFIED-DIFFERENTIAL	v	L*	L*	-
 GLEngine	_gleSetEnable_TEXTURE_RECTANGLE_EXT	COVERED-CONTROLS-PENDING	v	L	L	-
-GLEngine	_gleSetEnable_TEXTURE_SHADER_NV	VERIFIED-DIFFERENTIAL	v	L*	L*	-
+GLEngine	_gleSetEnable_TEXTURE_SHADER_NV	VERIFIED-DIFFERENTIAL	v	C	C	i
 GLEngine	_gleSetEnable_VERTEX_BLEND_ARB	VERIFIED-DIFFERENTIAL	v	L*	L*	-
 GLEngine	_gleSetEnable_VERTEX_PROGRAM_POINT_SIZE_ARB	PROVEN-STATIC	v	L	L	-
 GLEngine	_gleSetEnable_VERTEX_PROGRAM_TWO_SIDE_ARB	VERIFIED-DIFFERENTIAL	v	L*	L*	-
@@ -6865,16 +6865,16 @@ GLEngine	_gleSetVertexSubmitFunc	NOT-ESTABLISHED	v			-
 GLEngine	_gleSetWindowPos	NOT-ESTABLISHED	d	D	L	i
 GLEngine	_gleSetupAndDrawArraysOrElementsOutOfLine_ListExec	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_gleSetupInvertMatrix	NOT-ESTABLISHED	v			-
-GLEngine	_gleSetupOutOfLineDrawPointers	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleSetupOutOfLineDrawPointers	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleShaderDataUpdateParams	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_gleShaderParse	NOT-ESTABLISHED	v	L*	L*	-
 GLEngine	_gleShareEnableHashTable	VERIFIED-DIFFERENTIAL	v	L	L	-
 GLEngine	_gleShareSharedState	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_gleShortFilter1	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_gleShortFilter2	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleShortFilter3	VERIFIED-DIFFERENTIAL	v	L	L	-
+GLEngine	_gleShortFilter3	VERIFIED-DIFFERENTIAL	v	D	L	i
 GLEngine	_gleShrinkFuncCache	NOT-ESTABLISHED	v	D*	L*	i
-GLEngine	_gleShrinkFuncCacheElem	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleShrinkFuncCacheElem	NOT-ESTABLISHED	v	D*	C	i
 GLEngine	_gleSphereGenST	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_gleStoreDataElementNO	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleSubmitVertexCopy	NOT-ESTABLISHED	v			-
@@ -6892,8 +6892,8 @@ GLEngine	_gleTestFence	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleTestObject	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleTexEnableBits	NOT-ESTABLISHED	i	D	L	i
 GLEngine	_gleTexLevelStorage	DEVIATION-TESTED	v	L	L	-
-GLEngine	_gleTextureImageCopy	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleTextureImagePut	NO-EVIDENCE	v	L	L	-
+GLEngine	_gleTextureImageCopy	NOT-ESTABLISHED	v	C	C	i
+GLEngine	_gleTextureImagePut	NO-EVIDENCE	v	D	L*	i
 GLEngine	_gleTextureImagePut_Fast	NOT-ESTABLISHED	i	D	L	i
 GLEngine	_gleTextureImagePut_FastByte	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleTextureImagePut_FastInt	NOT-ESTABLISHED	v	D	L	i
@@ -6906,17 +6906,17 @@ GLEngine	_gleTextureLevelBytes	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleTextureMatTransDivW_body	NO-EVIDENCE	v			-
 GLEngine	_gleTextureMatTransPtrDivW_body	NO-EVIDENCE	v			-
 GLEngine	_gleTextureMatTrans_body	NO-EVIDENCE	v			-
-GLEngine	_gleTextureSubImageCopy	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleTextureSubImageCopy	NOT-ESTABLISHED	v	C	C	i
 GLEngine	_gleTextureTargetExtractor	NOT-ESTABLISHED	v	D	CL	i
 GLEngine	_gleToggleScissorEnableState	NOT-ESTABLISHED	v	D	C	i
 GLEngine	_gleTransformLightDirection	NOT-ESTABLISHED	v			-
 GLEngine	_gleTransformModelviewBlend	VERIFIED-DIFFERENTIAL	v	L	L	-
-GLEngine	_gleTransformNormalBlend	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleTransformNormalBlend	NOT-ESTABLISHED	v	C	C	i
 GLEngine	_gleTransformProjectionBlend	NOT-ESTABLISHED	v			-
 GLEngine	_gleTypeSize	NOT-ESTABLISHED	v	D	CL	i
 GLEngine	_gleUbyteFilter1	VERIFIED-DIFFERENTIAL	v	L	L	-
 GLEngine	_gleUbyteFilter2	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleUbyteFilter3	VERIFIED-DIFFERENTIAL	v	L	L	-
+GLEngine	_gleUbyteFilter3	VERIFIED-DIFFERENTIAL	v	D	L	i
 GLEngine	_gleUpdateClipPlane	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_gleUpdateDepthRangeData	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_gleUpdateDispatchCodeChange	NOT-ESTABLISHED	v	L*	L*	-
@@ -6929,7 +6929,7 @@ GLEngine	_gleUpdateFramebufferOperationFuncs	NOT-ESTABLISHED	v			-
 GLEngine	_gleUpdateInverseNeeds	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_gleUpdateLightAttenuation	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_gleUpdateLightColorChangeFunc	NOT-ESTABLISHED	v	C	C	i
-GLEngine	_gleUpdateLightDirection	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleUpdateLightDirection	NOT-ESTABLISHED	v	C	C	i
 GLEngine	_gleUpdateLightExponents	NOT-ESTABLISHED	v			-
 GLEngine	_gleUpdateLightFast	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_gleUpdateLightModel	VERIFIED-DIFFERENTIAL	v			-
@@ -6946,7 +6946,7 @@ GLEngine	_gleUpdateTextureCoordGen	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_gleUpdateTextureParams	NOT-ESTABLISHED	i	L	L	-
 GLEngine	_gleUpdateTextureTransform	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_gleUpdateViewScissorData	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleUploadPluginTextureLevel	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleUploadPluginTextureLevel	NOT-ESTABLISHED	v	C	C	i
 GLEngine	_gleVAClipLine	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleVAClipPoly	NOT-ESTABLISHED	v	D	L	i
 GLEngine	_gleVPBeginLineLoop	NOT-ESTABLISHED	v	L	L	-
@@ -6987,23 +6987,23 @@ GLEngine	_gleVPFlipColors	NO-EVIDENCE	v	D	L	i
 GLEngine	_gleVPFlushAtomic	NOT-ESTABLISHED	v	C	C	i
 GLEngine	_gleVPFlushAtomicTCL	NOT-ESTABLISHED	v	C	C	i
 GLEngine	_gleVPFlushAtomicTCLRDirty	NOT-ESTABLISHED	v	C	C	i
-GLEngine	_gleVPFlushLineLoop	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleVPFlushLineLoopTCL	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleVPFlushLineLoopTCLRDirty	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleVPFlushLineStrip	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleVPFlushLineStripTCL	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleVPFlushLineStripTCLRDirty	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleVPFlushPolygon	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleVPFlushPolygonTCL	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleVPFlushPolygonTCLRDirty	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleVPFlushTriQuadStrip	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleVPFlushTriQuadStripTCL	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleVPFlushTriQuadStripTCLRDirty	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleVPFlushTriangleFan	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleVPFlushTriangleFanTCL	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleVPFlushTriangleFanTCLRDirty	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleVPFlushLineLoop	NOT-ESTABLISHED	v	C	C	i
+GLEngine	_gleVPFlushLineLoopTCL	NOT-ESTABLISHED	v	C	C	i
+GLEngine	_gleVPFlushLineLoopTCLRDirty	NOT-ESTABLISHED	v	C	C	i
+GLEngine	_gleVPFlushLineStrip	NOT-ESTABLISHED	v	C	C	i
+GLEngine	_gleVPFlushLineStripTCL	NOT-ESTABLISHED	v	C	C	i
+GLEngine	_gleVPFlushLineStripTCLRDirty	NOT-ESTABLISHED	v	C	C	i
+GLEngine	_gleVPFlushPolygon	NOT-ESTABLISHED	v	C	C	i
+GLEngine	_gleVPFlushPolygonTCL	NOT-ESTABLISHED	v	C	C	i
+GLEngine	_gleVPFlushPolygonTCLRDirty	NOT-ESTABLISHED	v	C	C	i
+GLEngine	_gleVPFlushTriQuadStrip	NOT-ESTABLISHED	v	C	C	i
+GLEngine	_gleVPFlushTriQuadStripTCL	NOT-ESTABLISHED	v	C	C	i
+GLEngine	_gleVPFlushTriQuadStripTCLRDirty	NOT-ESTABLISHED	v	C	C	i
+GLEngine	_gleVPFlushTriangleFan	NOT-ESTABLISHED	v	C	C	i
+GLEngine	_gleVPFlushTriangleFanTCL	NOT-ESTABLISHED	v	C	C	i
+GLEngine	_gleVPFlushTriangleFanTCLRDirty	NOT-ESTABLISHED	v	C	C	i
 GLEngine	_gleVPGetParameterPtr	NOT-ESTABLISHED	v	CL	CL	i
-GLEngine	_gleVPGetResultOffset	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleVPGetResultOffset	NOT-ESTABLISHED	v	CL	CL	i
 GLEngine	_gleVPRenderLineLoop	NOT-ESTABLISHED	v	C	C	i
 GLEngine	_gleVPRenderLineStrip	NOT-ESTABLISHED	v	C	C	i
 GLEngine	_gleVPRenderLines	NOT-ESTABLISHED	v	C	C	i
@@ -7014,7 +7014,7 @@ GLEngine	_gleVPRenderQuads_body	NO-EVIDENCE	v	C	C	i
 GLEngine	_gleVPRenderTriangleFan_body	NO-EVIDENCE	v	C	C	i
 GLEngine	_gleVPRenderTriangleStrip_body	NO-EVIDENCE	v	C	C	i
 GLEngine	_gleVPRenderTriangles_body	NO-EVIDENCE	v	C	C	i
-GLEngine	_gleVPSetFuncOutputDesc	NOT-ESTABLISHED	v	L	L	-
+GLEngine	_gleVPSetFuncOutputDesc	NOT-ESTABLISHED	v	C	C	i
 GLEngine	_gleVectorNormalizeNO	NOT-ESTABLISHED	v	L	D	d
 GLEngine	_gleVtxLightFastRGBABack	NOT-ESTABLISHED	v			-
 GLEngine	_gleVtxLightFastRGBABackPtr	NOT-ESTABLISHED	v			-
@@ -7034,11 +7034,11 @@ GLEngine	_gleVtxTextureCoordGenNormalST	VERIFIED-DIFFERENTIAL	v	L	L	-
 GLEngine	_gleVtxTextureCoordGenNormalSTR	VERIFIED-DIFFERENTIAL	v	L	L	-
 GLEngine	_gleVtxTextureCoordGenObjectST	NOT-ESTABLISHED	v	L	L	-
 GLEngine	_gleVtxTextureCoordGenObjectSlow	NOT-ESTABLISHED	v	L	L	-
-GLEngine	_gleVtxTextureCoordGenReflectST	VERIFIED-DIFFERENTIAL	v	L	L	-
-GLEngine	_gleVtxTextureCoordGenReflectSTR	VERIFIED-DIFFERENTIAL	v	L	L	-
+GLEngine	_gleVtxTextureCoordGenReflectST	VERIFIED-DIFFERENTIAL	v	C	C	i
+GLEngine	_gleVtxTextureCoordGenReflectSTR	VERIFIED-DIFFERENTIAL	v	C	C	i
 GLEngine	_gleVtxTextureCoordGenSphereST	NOT-ESTABLISHED	v	L*	L*	-
 GLEngine	_gle_dtostr	NOT-ESTABLISHED	v			-
-GLEngine	_gle_strtod	NOT-ESTABLISHED	v	L	D	d
+GLEngine	_gle_strtod	NOT-ESTABLISHED	v	D	D	i
 GLEngine	_glepAddPlugin	NOT-ESTABLISHED	i	D	L	i
 GLEngine	_glepDeletePlugin	NOT-ESTABLISHED	v	D	L*	i
 GLEngine	_glepGetPlugin	NOT-ESTABLISHED	v	D	L	i
@@ -7099,7 +7099,7 @@ VA	ava_check_stamps	NOT-ESTABLISHED	v	D	L*	i
 VA	ava_clear_list_marker	NOT-ESTABLISHED	v	D	L	i
 VA	ava_create_context	TRACE-EQUIVALENT	v	D	L	i
 VA	ava_declare_image	TRACE-EQUIVALENT	i	D	L	i
-VA	ava_declare_surface_images	TRACE-EQUIVALENT	v	L	L	-
+VA	ava_declare_surface_images	TRACE-EQUIVALENT	v	D	C	i
 VA	ava_decode_picture	TRACE-EQUIVALENT	v	D	L	i
 VA	ava_deinterlace_frame	TRACE-EQUIVALENT	v	L*	L*	-
 VA	ava_delete_image	VERIFIED-DIFFERENTIAL	v	L*	L*	-
@@ -7108,12 +7108,12 @@ VA	ava_destroy_renderer	VERIFIED-DIFFERENTIAL	v	D	L*	i
 VA	ava_display_refresh	NOT-ESTABLISHED	v			-
 VA	ava_display_subpicture	TRACE-EQUIVALENT	v	D	L*	i
 VA	ava_dvd_ext_emit_packet_0d	NOT-ESTABLISHED	v	D	C	i
-VA	ava_emit_block_packet	NOT-ESTABLISHED	v	L	L	-
+VA	ava_emit_block_packet	NOT-ESTABLISHED	v	D	L	i
 VA	ava_emit_block_table_entries	NOT-ESTABLISHED	i	D	L	i
 VA	ava_emit_deint_enable_packet	TRACE-EQUIVALENT	v	L	L	-
 VA	ava_emit_deint_field_quad	TRACE-EQUIVALENT	i	D	L	i
 VA	ava_emit_macroblock	TRACE-EQUIVALENT	v	D	L	i
-VA	ava_emit_mb_motion_vectors	NOT-ESTABLISHED	v	L	L	-
+VA	ava_emit_mb_motion_vectors	NOT-ESTABLISHED	v	D	L	i
 VA	ava_emit_picture_setup_packet	NOT-ESTABLISHED	v	L	L	-
 VA	ava_emit_register_data	NOT-ESTABLISHED	v	D	L	i
 VA	ava_emit_shader_constants	VERIFIED-DIFFERENTIAL	i	D	L	i
@@ -7122,7 +7122,7 @@ VA	ava_emit_stage_programs	NOT-ESTABLISHED	i	D	L	i
 VA	ava_emit_state_preamble	VERIFIED-DIFFERENTIAL	i	D	L	i
 VA	ava_emit_textured_quad	TRACE-EQUIVALENT	i	D	L	i
 VA	ava_emit_us_vector_data	VERIFIED-DIFFERENTIAL	i			-
-VA	ava_end_picture	NOT-ESTABLISHED	v	L	L	-
+VA	ava_end_picture	NOT-ESTABLISHED	v	D	L	i
 VA	ava_get_attribute	TRACE-EQUIVALENT	v	D	L	i
 VA	ava_get_driver_name	NOT-ESTABLISHED	v	D	L	i
 VA	ava_get_frame	TRACE-EQUIVALENT	v	D	L	i
@@ -7130,7 +7130,7 @@ VA	ava_get_image_descs	NOT-ESTABLISHED	v	D	L	i
 VA	ava_get_property	NOT-ESTABLISHED	v	D	L	i
 VA	ava_get_surface_descs	NOT-ESTABLISHED	v	D	L	i
 VA	ava_init_context_state	TRACE-EQUIVALENT	v	L	L	-
-VA	ava_new_handle	VERIFIED-DIFFERENTIAL	v	L	L	-
+VA	ava_new_handle	VERIFIED-DIFFERENTIAL	v	D	L	i
 VA	ava_pad_command_lists	TRACE-EQUIVALENT	v	L	L	-
 VA	ava_push_reservation_word	NOT-ESTABLISHED	v	D	L	i
 VA	ava_queue_display	VERIFIED-DIFFERENTIAL	v	L	L	-
@@ -7150,7 +7150,7 @@ VA	ava_reserve_list_words	NOT-ESTABLISHED	i	D	L	i
 VA	ava_set_attribute	TRACE-EQUIVALENT	v	D	L*	i
 VA	ava_set_macrovision	NOT-ESTABLISHED	v	D	L*	i
 VA	ava_set_property	TRACE-EQUIVALENT	v	D	L*	i
-VA	ava_setup_decode	TRACE-EQUIVALENT	v	L	L	-
+VA	ava_setup_decode	TRACE-EQUIVALENT	v	D	L	i
 VA	ava_setup_subpicture	TRACE-EQUIVALENT	v	D	L	i
 VA	ava_slot20_enqueue	NOT-ESTABLISHED	v	D	L	i
 VA	ava_submit_idct_list	NOT-ESTABLISHED	i	D	L*	i
@@ -8052,7 +8052,7 @@ libGLProgrammability	AddressTempAllocator__getTemporary	NOT-ESTABLISHED	v	D	L	i
 libGLProgrammability	AddressTempAllocator__releaseTemporary	VERIFIED-DIFFERENTIAL	v	L	L	-
 libGLProgrammability	AliveSelection	NOT-ESTABLISHED	v	D	L	i
 libGLProgrammability	AliveSymbol	VERIFIED-DIFFERENTIAL	v	C	C	i
-libGLProgrammability	BindingTable__AddSingleUniformReference	NOT-ESTABLISHED	v	L	L	-
+libGLProgrammability	BindingTable__AddSingleUniformReference	NOT-ESTABLISHED	v	D*	L*	i
 libGLProgrammability	BindingTable__ClearInternalBindings	VERIFIED-DIFFERENTIAL	v	L	L	-
 libGLProgrammability	BindingTable__FindAttribBinding	NOT-ESTABLISHED	v	D	C	i
 libGLProgrammability	BindingTable__FindAttribBindingLocationByName	NOT-ESTABLISHED	v	D	L	i
@@ -8135,7 +8135,7 @@ libGLProgrammability	PaReservedWord	NOT-ESTABLISHED	v			-
 libGLProgrammability	ParseAggregate	NOT-ESTABLISHED	v	D	L	i
 libGLProgrammability	ParseBinary__errorReportTail	NOT-ESTABLISHED	v	D	L*	i
 libGLProgrammability	ParseBranch__errorReportTail	NOT-ESTABLISHED	v	D	L*	i
-libGLProgrammability	ParseConstantUnion	DEVIATION-TESTED	v	L	L	-
+libGLProgrammability	ParseConstantUnion	DEVIATION-TESTED	v	C	C	i
 libGLProgrammability	ParseFunctionStack__current	VERIFIED-DIFFERENTIAL	v	D	L	i
 libGLProgrammability	ParseFunctionStack__empty	VERIFIED-DIFFERENTIAL	i	D	L	i
 libGLProgrammability	ParseFunctionStack__getCurrentNumParams	VERIFIED-DIFFERENTIAL	v	D	L	i
@@ -8170,7 +8170,7 @@ libGLProgrammability	ParseSymbolTable__AddSymbol	VERIFIED-DIFFERENTIAL	v	L	L	-
 libGLProgrammability	ParseSymbolTable__AddTempFromOutput	NOT-ESTABLISHED	v	D	L*	i
 libGLProgrammability	ParseSymbolTable__ChangeChunk	PROVEN-SEMANTIC	v	D	L	i
 libGLProgrammability	ParseSymbolTable__ClearCompilerTempData	VERIFIED-DIFFERENTIAL	v	D	L	i
-libGLProgrammability	ParseSymbolTable__CopySymbolTable	VERIFIED-DIFFERENTIAL	v	L	L	-
+libGLProgrammability	ParseSymbolTable__CopySymbolTable	VERIFIED-DIFFERENTIAL	v	D	L*	i
 libGLProgrammability	ParseSymbolTable__Dump	VERIFIED-DIFFERENTIAL	v	L*	L*	-
 libGLProgrammability	ParseSymbolTable__FindFirstElement	NOT-ESTABLISHED	i	D	C	i
 libGLProgrammability	ParseSymbolTable__FindGlobalSymbolByName	VERIFIED-DIFFERENTIAL	v	D	L*	i
@@ -8298,7 +8298,7 @@ libGLProgrammability	TIntermTyped__getNominalSize	NOT-ESTABLISHED	v	D	L	i
 libGLProgrammability	TIntermTyped__getSize	NOT-ESTABLISHED	v	D	L	i
 libGLProgrammability	TIntermTyped__getType	VERIFIED-DIFFERENTIAL	v	L	L	-
 libGLProgrammability	TIntermTyped__isVector	NOT-ESTABLISHED	v	D	L	i
-libGLProgrammability	TIntermTyped__setType	VERIFIED-DIFFERENTIAL	v	L	L	-
+libGLProgrammability	TIntermTyped__setType	VERIFIED-DIFFERENTIAL	v	D	L	i
 libGLProgrammability	TIntermUnary__compileNode	NOT-ESTABLISHED	v	D	L*	i
 libGLProgrammability	TIntermUnary__indirectNode	NOT-ESTABLISHED	v	D	L*	i
 libGLProgrammability	TIntermUnary__promote	NOT-ESTABLISHED	v	D	C	i
@@ -8463,7 +8463,7 @@ libGLProgrammability	_CPPversion	NOT-ESTABLISHED	i	D	L*	i
 libGLProgrammability	_CheckRemoveAvailableCopyTable	NOT-ESTABLISHED	v	L	L	-
 libGLProgrammability	_ChkCorrectElseNesting	VERIFIED-DIFFERENTIAL	i	D	L	i
 libGLProgrammability	_ClearDestedOpRegisters	NOT-ESTABLISHED	v	L	L	-
-libGLProgrammability	_ClearDestedRegisters	VERIFIED-DIFFERENTIAL	v	L*	L*	-
+libGLProgrammability	_ClearDestedRegisters	VERIFIED-DIFFERENTIAL	v	C	C	i
 libGLProgrammability	_ClearJumpTable	VERIFIED-DIFFERENTIAL	v	L*	L*	-
 libGLProgrammability	_ClearRegisterState	NOT-ESTABLISHED	v	L*	L*	-
 libGLProgrammability	_ConstantPropagateFold	NOT-ESTABLISHED	v	L*	L*	-
@@ -8495,10 +8495,10 @@ libGLProgrammability	_GetBlock	PROVEN-SEMANTIC	i	D	L	i
 libGLProgrammability	_GetBlockFrom	PROVEN-SEMANTIC	v	D	L	i
 libGLProgrammability	_GetChunkAllocationSize	VERIFIED-DIFFERENTIAL	i	D	L	i
 libGLProgrammability	_GetLineNumber	VERIFIED-DIFFERENTIAL	i	D	L	i
-libGLProgrammability	_GetOpRegs	VERIFIED-DIFFERENTIAL	v	L	L	-
+libGLProgrammability	_GetOpRegs	VERIFIED-DIFFERENTIAL	v	D	L*	i
 libGLProgrammability	_GetOrAddBlock	NOT-ESTABLISHED	v	D*	C	i
 libGLProgrammability	_GetRegister	VERIFIED-DIFFERENTIAL	i	D	L	i
-libGLProgrammability	_GetRegisterIndicies	VERIFIED-DIFFERENTIAL	v	L	L	-
+libGLProgrammability	_GetRegisterIndicies	VERIFIED-DIFFERENTIAL	v	D*	L*	i
 libGLProgrammability	_GetRegisterTypeInfo	NOT-ESTABLISHED	v	L	L	-
 libGLProgrammability	_GetReversedAtom	PROVEN-SEMANTIC	v	D	L	i
 libGLProgrammability	_GetStreamArray_97c06668	VERIFIED-DIFFERENTIAL	i	D	L	i
@@ -8552,16 +8552,16 @@ libGLProgrammability	_InterpreterNoiseGeneratorInterpolatedNoise2D	VERIFIED-DIFF
 libGLProgrammability	_InterpreterNoiseGeneratorInterpolatedNoise3D	VERIFIED-DIFFERENTIAL	d	L*	D	d
 libGLProgrammability	_InterpreterNoiseGeneratorSmoothHermiteCurve	VERIFIED-DIFFERENTIAL	v	L	L	-
 libGLProgrammability	_InterpreterPackPixel	NOT-ESTABLISHED	v	L	L	-
-libGLProgrammability	_InterpreterRasterOpMachineCalculateBlendingFactors	VERIFIED-DIFFERENTIAL	v	L	L	-
+libGLProgrammability	_InterpreterRasterOpMachineCalculateBlendingFactors	VERIFIED-DIFFERENTIAL	v	CL	CL	i
 libGLProgrammability	_InterpreterRasterOpMachineCreate	NOT-ESTABLISHED	v	D	C	i
 libGLProgrammability	_InterpreterRasterOpMachineInitialise	PROVEN-SEMANTIC	v	L	L	-
-libGLProgrammability	_InterpreterRasterOpMachineUpdateStencilBuffer	VERIFIED-DIFFERENTIAL	v	L	L	-
+libGLProgrammability	_InterpreterRasterOpMachineUpdateStencilBuffer	VERIFIED-DIFFERENTIAL	v	CL	CL	i
 libGLProgrammability	_InterpreterRasterOpMachine_AlphaTest	NOT-ESTABLISHED	v	D	L	i
 libGLProgrammability	_InterpreterRasterOpMachine_Blending	NOT-ESTABLISHED	v	L	L	-
 libGLProgrammability	_InterpreterRasterOpMachine_BufferMask	VERIFIED-DIFFERENTIAL	v	L	L	-
 libGLProgrammability	_InterpreterRasterOpMachine_DepthAndStencilTest	NOT-ESTABLISHED	v	D	L*	i
 libGLProgrammability	_InterpreterRasterOpMachine_DepthTest	NOT-ESTABLISHED	v	D	CL	i
-libGLProgrammability	_InterpreterRasterOpMachine_LogicOp	NOT-ESTABLISHED	v	L	L	-
+libGLProgrammability	_InterpreterRasterOpMachine_LogicOp	NOT-ESTABLISHED	v	D	L	i
 libGLProgrammability	_InterpreterRun	NOT-ESTABLISHED	v			-
 libGLProgrammability	_InterpreterTestCR	NOT-ESTABLISHED	i	D	L	i
 libGLProgrammability	_InterpreterTextureSamplerCalculateLambda1D	VERIFIED-DIFFERENTIAL	d	L*	D	d
@@ -8631,7 +8631,7 @@ libGLProgrammability	_PPCRuntimeCompilerInitialise	VERIFIED-DIFFERENTIAL	v			-
 libGLProgrammability	_PPCRuntimeCompilerInitialiseRegisterAllocator	VERIFIED-DIFFERENTIAL	v	D	L	i
 libGLProgrammability	_PPCRuntimeCompilerInitialiseVariableInfo	VERIFIED-DIFFERENTIAL	v	L	L	-
 libGLProgrammability	_PPCRuntimeCompilerLoadRegister	NOT-ESTABLISHED	v	C	C	i
-libGLProgrammability	_PPCRuntimeCompilerLoadSourceAV	VERIFIED-DIFFERENTIAL	v	L	L	-
+libGLProgrammability	_PPCRuntimeCompilerLoadSourceAV	VERIFIED-DIFFERENTIAL	v	D	L*	i
 libGLProgrammability	_PPCRuntimeCompilerLoadSourceNO	NOT-ESTABLISHED	v	L*	L*	-
 libGLProgrammability	_PPCRuntimeCompilerLoop	VERIFIED-DIFFERENTIAL	v	L	L	-
 libGLProgrammability	_PPCRuntimeCompilerRegisterContainsData	NOT-ESTABLISHED	i	D	L	i
@@ -8771,14 +8771,14 @@ libGLProgrammability	_PPStreamChangeBranchTargets	VERIFIED-DIFFERENTIAL	v			-
 libGLProgrammability	_PPStreamChunkCompare	NOT-ESTABLISHED	i	D	L	i
 libGLProgrammability	_PPStreamChunkCreateFromChunk	PROVEN-SEMANTIC	i	D	L*	i
 libGLProgrammability	_PPStreamChunkCreateWithType	NOT-ESTABLISHED	v	D	L	i
-libGLProgrammability	_PPStreamChunkGetStream	FAULT-PATH-TESTED	v	L	L	-
+libGLProgrammability	_PPStreamChunkGetStream	FAULT-PATH-TESTED	v	C	C	i
 libGLProgrammability	_PPStreamChunkListAddChunk	PROVEN-SEMANTIC	v	L	L	-
 libGLProgrammability	_PPStreamChunkListChunkAtIndex	NOT-ESTABLISHED	v	D	L	i
 libGLProgrammability	_PPStreamChunkListCompare	NOT-ESTABLISHED	i	D	L	i
 libGLProgrammability	_PPStreamChunkListCreateFromChunkList	NOT-ESTABLISHED	v	D	L*	i
 libGLProgrammability	_PPStreamChunkListFree	VERIFIED-DIFFERENTIAL	v			-
 libGLProgrammability	_PPStreamChunkListGetMaxIndex	VERIFIED-DIFFERENTIAL	i	D	L	i
-libGLProgrammability	_PPStreamChunkListGetStream	NOT-ESTABLISHED	v	L	L	-
+libGLProgrammability	_PPStreamChunkListGetStream	NOT-ESTABLISHED	v	C	C	i
 libGLProgrammability	_PPStreamChunkListInsertChunkAfterChunk	PROVEN-SEMANTIC	v	L	L	-
 libGLProgrammability	_PPStreamChunkListInsertChunkBeforeChunk	PROVEN-SEMANTIC	v	L	L	-
 libGLProgrammability	_PPStreamChunkListRemoveChunk	VERIFIED-DIFFERENTIAL	i	L*	L*	-
@@ -8790,7 +8790,7 @@ libGLProgrammability	_PPStreamDuplicate	NOT-ESTABLISHED	v	D	L*	i
 libGLProgrammability	_PPStreamFindDuplicateChunk	NOT-ESTABLISHED	v	D	L*	i
 libGLProgrammability	_PPStreamFree	VERIFIED-DIFFERENTIAL	i			-
 libGLProgrammability	_PPStreamGetArray	NOT-ESTABLISHED	v	D	L	i
-libGLProgrammability	_PPStreamGetStream	NOT-ESTABLISHED	v	L*	L*	-
+libGLProgrammability	_PPStreamGetStream	NOT-ESTABLISHED	v	C	C	i
 libGLProgrammability	_PPStreamGetTexOperationCount	NOT-ESTABLISHED	v	D	L	i
 libGLProgrammability	_PPStreamInsertOperationAfterChunk	NOT-ESTABLISHED	v	D	L*	i
 libGLProgrammability	_PPStreamInsertOperationBeforeChunk	NOT-ESTABLISHED	v	D	L*	i
@@ -8807,7 +8807,7 @@ libGLProgrammability	_PopScope	NOT-ESTABLISHED	v	D	L	i
 libGLProgrammability	_PrescanMacroArg	NOT-ESTABLISHED	i	D	L*	i
 libGLProgrammability	_PrintAtomTable	NOT-ESTABLISHED	v	L*	L*	-
 libGLProgrammability	_ProgramFree	VERIFIED-DIFFERENTIAL	v			-
-libGLProgrammability	_ProgramNew	VERIFIED-DIFFERENTIAL	v	L	L	-
+libGLProgrammability	_ProgramNew	VERIFIED-DIFFERENTIAL	v	D	L*	i
 libGLProgrammability	_PushEofSrc	VERIFIED-DIFFERENTIAL	i	L	L	-
 libGLProgrammability	_PushScope	NOT-ESTABLISHED	v	L	L	-
 libGLProgrammability	_ReadFromTokenStream	NOT-ESTABLISHED	v	D	L*	i
@@ -8839,7 +8839,7 @@ libGLProgrammability	_ScanFromString	VERIFIED-DIFFERENTIAL	i	D	L	i
 libGLProgrammability	_SetAtomValue	PROVEN-SEMANTIC	v	L	L	-
 libGLProgrammability	_SetLineNumber	VERIFIED-DIFFERENTIAL	v	L	L	-
 libGLProgrammability	_SetStringNumber	VERIFIED-DIFFERENTIAL	i	D	L	i
-libGLProgrammability	_ShAttributeBindingRequest	PROVEN-SEMANTIC	v	L	L	-
+libGLProgrammability	_ShAttributeBindingRequest	PROVEN-SEMANTIC	v	C	C	i
 libGLProgrammability	_ShCompile	NOT-ESTABLISHED	v	D	L*	i
 libGLProgrammability	_ShConstructCompiler	VERIFIED-DIFFERENTIAL	v	L*	L*	-
 libGLProgrammability	_ShDestruct	NOT-ESTABLISHED	v	D	L*	i
@@ -8874,7 +8874,7 @@ libGLProgrammability	_UnrollConstantLoopsSimple	NOT-ESTABLISHED	v	L*	L*	-
 libGLProgrammability	_UpdateACUsingAvailableCopyTable	VERIFIED-DIFFERENTIAL	i	D	L	i
 libGLProgrammability	_UpdateFunctionIndex	VERIFIED-DIFFERENTIAL	i	D	L	i
 libGLProgrammability	_UpdateFunctionTable	VERIFIED-DIFFERENTIAL	v	L	L	-
-libGLProgrammability	_UpdateScope	VERIFIED-DIFFERENTIAL	v	L	L	-
+libGLProgrammability	_UpdateScope	VERIFIED-DIFFERENTIAL	v	CL	CL	i
 libGLProgrammability	__Z12read_sleb128PKhPi	VERIFIED-DIFFERENTIAL	i	L	L	-
 libGLProgrammability	__Z12read_uleb128PKhPj	VERIFIED-DIFFERENTIAL	i	D	L	i
 libGLProgrammability	__Z15get_ttype_entryP16lsda_header_infoj	VERIFIED-DIFFERENTIAL	i	D	L*	i
@@ -8896,7 +8896,7 @@ libGLProgrammability	__ZN11TIntermNodeD0Ev	VERIFIED-DIFFERENTIAL	v	L	L	-
 libGLProgrammability	__ZN11TIntermNodeD1Ev	VERIFIED-DIFFERENTIAL	v	L	L	-
 libGLProgrammability	__ZN12BindingTableC4Ej	VERIFIED-DIFFERENTIAL	v	L	L	-
 libGLProgrammability	__ZN12BindingTableD4Ev	VERIFIED-DIFFERENTIAL	v			-
-libGLProgrammability	__ZN12ParseOperandC4ERKS_	VERIFIED-DIFFERENTIAL	v	L	L	-
+libGLProgrammability	__ZN12ParseOperandC4ERKS_	VERIFIED-DIFFERENTIAL	v	D*	C	i
 libGLProgrammability	__ZN12ParseOperandC4Ev	PROVEN-SEMANTIC	v	L	L	-
 libGLProgrammability	__ZN12ParseOperandD4Ev	NOT-ESTABLISHED	v	D	L	i
 libGLProgrammability	__ZN12TIntermTypedD0Ev	VERIFIED-DIFFERENTIAL	v	L	L	-
@@ -8937,7 +8937,7 @@ libGLProgrammability	__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOp
 libGLProgrammability	__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_S2_S2_	VERIFIED-DIFFERENTIAL	v	L	L	-
 libGLProgrammability	__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_i	NOT-ESTABLISHED	v	L	L	-
 libGLProgrammability	__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandi	NOT-ESTABLISHED	v	L*	L*	-
-libGLProgrammability	__ZN17TPPStreamCompilerC4E11EShLanguagei	VERIFIED-DIFFERENTIAL	v	L	L	-
+libGLProgrammability	__ZN17TPPStreamCompilerC4E11EShLanguagei	VERIFIED-DIFFERENTIAL	v	D*	C	i
 libGLProgrammability	__ZN17TPPStreamCompilerD4Ev	NOT-ESTABLISHED	v	L*	L*	-
 libGLProgrammability	__ZN17TSymbolTableLevelD4Ev	NOT-ESTABLISHED	v	L	L	-
 libGLProgrammability	__ZN18TemporaryAllocatorC4Ev	VERIFIED-DIFFERENTIAL	v	D	L	i
@@ -9154,7 +9154,7 @@ libGLProgrammability	___deregister_frame	NOT-ESTABLISHED	i	D*	C	i
 libGLProgrammability	___deregister_frame_info_bases	NOT-ESTABLISHED	i	D	L*	i
 libGLProgrammability	___dynamic_cast	NOT-ESTABLISHED	v	D	C	i
 libGLProgrammability	___eprintf	VERIFIED-DIFFERENTIAL	v			-
-libGLProgrammability	___frame_state_for	NOT-ESTABLISHED	v	L	L	-
+libGLProgrammability	___frame_state_for	NOT-ESTABLISHED	v	D	L	i
 libGLProgrammability	___gxx_personality_v0	NOT-ESTABLISHED	v	D	L*	i
 libGLProgrammability	___initialize_Cplusplus	VERIFIED-DIFFERENTIAL	v	C	C	i
 libGLProgrammability	___register_frame	NOT-ESTABLISHED	v	D	L*	i
@@ -9167,7 +9167,7 @@ libGLProgrammability	__cxxabiv1____vmi_class_type_info____do_find_public_src	NOT
 libGLProgrammability	__cxxabiv1____vmi_class_type_info____do_upcast	NOT-ESTABLISHED	v	D	L	i
 libGLProgrammability	__dyld_func_lookup	VERIFIED-DIFFERENTIAL	i			-
 libGLProgrammability	__gxx_exception_cleanup	VERIFIED-DIFFERENTIAL	v			-
-libGLProgrammability	_add_fdes	VERIFIED-DIFFERENTIAL	v	L	L	-
+libGLProgrammability	_add_fdes	VERIFIED-DIFFERENTIAL	v	D	C	i
 libGLProgrammability	_adjustAllocation_97be9cb4	VERIFIED-DIFFERENTIAL	i	D	L	i
 libGLProgrammability	_adjustAllocation_97bf27d4	NOT-ESTABLISHED	v	D	L	i
 libGLProgrammability	_base_from_object	VERIFIED-DIFFERENTIAL	i	D	L*	i
@@ -9185,7 +9185,7 @@ libGLProgrammability	_fde_mixed_encoding_compare	NOT-ESTABLISHED	v	D	L	i
 libGLProgrammability	_fde_single_encoding_compare	NOT-ESTABLISHED	v	D	L	i
 libGLProgrammability	_fde_split	NOT-ESTABLISHED	i	L	L	-
 libGLProgrammability	_fde_unencoded_compare	PROVEN-SEMANTIC	v	D	L	i
-libGLProgrammability	_frame_heapsort	NOT-ESTABLISHED	v	L	L	-
+libGLProgrammability	_frame_heapsort	NOT-ESTABLISHED	v	C	C	i
 libGLProgrammability	_get_cie_encoding	NOT-ESTABLISHED	i	D	L	i
 libGLProgrammability	_glpDCBAlloc	NOT-ESTABLISHED	v	D	L*	i
 libGLProgrammability	_glpDCBRealloc	NOT-ESTABLISHED	v	D	L	i
@@ -9224,8 +9224,8 @@ libGLProgrammability	_glpWriteTextureOperand_97be8478	VERIFIED-DIFFERENTIAL	i	D	
 libGLProgrammability	_glpWriteTextureOperand_97bf37b4	NOT-ESTABLISHED	v	D	L	i
 libGLProgrammability	_glp_dtostr	VERIFIED-DIFFERENTIAL	v			-
 libGLProgrammability	_glp_strtod	NOT-ESTABLISHED	d	L	D	d
-libGLProgrammability	_handleDigit_97bf0d2c	VERIFIED-DIFFERENTIAL	v	L	L	-
-libGLProgrammability	_handleDigit_97c05b70	VERIFIED-DIFFERENTIAL	v	L	L	-
+libGLProgrammability	_handleDigit_97bf0d2c	VERIFIED-DIFFERENTIAL	v	D*	C	i
+libGLProgrammability	_handleDigit_97c05b70	VERIFIED-DIFFERENTIAL	v	D*	C	i
 libGLProgrammability	_idstr	VERIFIED-DIFFERENTIAL	i	D	L	i
 libGLProgrammability	_init_dwarf_reg_size_table	VERIFIED-DIFFERENTIAL	v	L	L	-
 libGLProgrammability	_init_object	NOT-ESTABLISHED	i	L	L	-
@@ -9290,7 +9290,7 @@ libGLProgrammability	generateBuiltInSymbolTable	NOT-ESTABLISHED	v	D	L*	i
 libGLProgrammability	getOpenGLTypeFromTType	NOT-ESTABLISHED	v	D	L	i
 libGLProgrammability	getQualifierString	NOT-ESTABLISHED	i	D	L	i
 libGLProgrammability	get_adjusted_ptr	NOT-ESTABLISHED	i	D	C	i
-libGLProgrammability	handleDigit	VERIFIED-DIFFERENTIAL	v	L	L	-
+libGLProgrammability	handleDigit	VERIFIED-DIFFERENTIAL	v	D*	C	i
 libGLProgrammability	initializeSymbolTable	NOT-ESTABLISHED	v	D	L	i
 libGLProgrammability	ncpy	VERIFIED-DIFFERENTIAL	i	D	C	i
 libGLProgrammability	newQueue	VERIFIED-DIFFERENTIAL	v	L	L	-
