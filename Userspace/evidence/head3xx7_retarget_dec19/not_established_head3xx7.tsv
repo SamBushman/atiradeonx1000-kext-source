@@ -1,0 +1,4 @@
+corpus	function	state_on_head3xx7	reason	plan
+GLDriver	gld_readbackTextureLevel	NOT-ESTABLISHED	changed (compiler effect); no row in full_gld_{rz,ctx,imp}; its head3xx6 credit rows came from the D39 readback-digest family (direct _glgProcessPixels caller)	needs a ledger row from F spec (imp, fill 5a5a5a5a); queue after F supplies
+GLDriver	dyld_stub_binding_helper	NOT-ESTABLISHED	changed (displacement normalisation FAIL: EA unresolved); no row in the GLDriver full ledgers	stub/dyld ledger row from F; queue after F supplies
+libGLProgrammability	__ZN16TIntermAggregate11compileNodeEP17TPPStreamCompiler	NOT-ESTABLISHED	changed; NOT-IN-LEDGER on head3xx6 and no glprog rz/ctx/imp row (needs graph spec, 3 UNRESOLVED words in G v2 checker)	graph spec from F, then head3xx7 run
