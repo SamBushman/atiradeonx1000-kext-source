@@ -4,3 +4,13 @@ _glVertexAttrib3svARB_Exec	ade68	c5e50,c5e84	bl a62c4 ArrayElement_Exec ->b a638
 _glVertexAttrib4NsvARB_Exec	af7e8	c8890,c88c8	bl a6234 ArrayElement_Exec ->b a6388; b afa5c CompExec; bl afa78 ListExec ->li r3,0xc	1134e0
 _glVertexAttrib4ivARB_Exec	ae888	c6630,c6668	bl a61f4 ArrayElement_Exec ->b a6388; b aeabc CompExec; bl aead8 ListExec ->li r3,0x14	1134fc
 _glVertexAttrib4sARB_Exec	acde8	c4080,c40b4	b ad014 in 4sARB_CompExec (tail)	113538
+_glVertexAttrib1svARB_Exec	ad528	c4298	ArrayElement bl a6384 (no r3 read); CompExec b ad6b0 (tail); ListExec bl ad6cc (r3 overwritten)	113528
+_glVertexAttrib2sARB_Exec	ac4b4	c3af8,c3b14	CompExec b ac668 (tail)	113550
+_glVertexAttrib2svARB_Exec	ad99c	c5c20,c5c5c	ArrayElement bl a6324; CompExec b adb5c; ListExec bl adb78	11351c
+_glVertexAttrib3sARB_Exec	ac90c	c3d8c,c3db4	CompExec b acafc (tail)	113544
+_glVertexAttrib4NbvARB_Exec	af520	c8584,c85cc,c860c	ArrayElement bl a6214; CompExec b af7b4; ListExec bl af7d0	1134e4
+_glVertexAttrib4NivARB_Exec	afa90	c8b80,c8bbc,c8bec,c8c1c	ArrayElement bl a6254; CompExec b afd04; ListExec bl afd20	1134dc
+_glVertexAttrib4bvARB_Exec	ae398	c60e4,c611c,c614c,c617c	ArrayElement bl a61b4; CompExec b ae5ec; ListExec bl ae608	113504
+_glVertexAttrib4svARB_Exec	ae620	c6390,c63c4,c63f0,c641c	ArrayElement bl a61d4; CompExec b ae854; ListExec bl ae870	113500
+_glVertexAttrib4uivARB_Exec	aefb8	c68d0,c6900,c6920,c6940 (lwz r3,N(r5): data word being converted, scratch)	ArrayElement bl a6204; CompExec b af1cc; ListExec bl af1e8	1134f0
+_glVertexAttrib4NuivARB_Exec	b0260	c8e30,c8e64,c8e94,c8ec4 (lwz r3,N(r5))	ArrayElement bl a6264; CompExec b b04a4; ListExec bl b04c0	1134d0
