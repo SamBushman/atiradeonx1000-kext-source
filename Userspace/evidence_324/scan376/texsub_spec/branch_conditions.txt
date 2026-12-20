@@ -1,0 +1,43 @@
+246:   if (sourceSurface == (undefined4 *)0x0) {
+253:     if ((levelRecord != 0) &&
+255:       if ((*(byte *)((int)texture + 0x39) & 7) != 0) {
+257:         if (faceArg == 0) goto loopCallPthreadMutexUnlock;
+260:       if (*(char *)(scratchInt22 + 0x16) != '\x06') {
+263:         if ((((depth == 1) && ((int)width < 0x1001)) &&
+1092:   if (srcHwFormat == 0) {
+1100:   if (0x1000 < (int)scratchStack248 >> (srcBytesPerPixel & 0x3f)) {
+1103:   if (0x1000 < (int)height) {
+1108:   if (0x1000 < *(ushort *)(levelStateRecC + 0xa4)) {
+1111:   if (0x1000 < *(ushort *)(levelStateRecC + 0xa6)) {
+1117:   if ((levelRecordB == 0) || ((*(uint *)(levelRecordB + 0x18) & 0x10000) == 0)) goto loopCallPthreadMutexUnlock;
+1121:   if (levelWidth == 0) {
+1130:   if (scratchUint42 == 0) {
+1155:   if (0.0 < scratchFloat7) {
+1160:   if (0.0 < scratchFloat16) {
+1167:   if (!(0.0 <= scratchFloat12)) {
+1171:   if (!(0.0 <= scratchFloat18)) {
+1174:   if (!(0.0 <= -scratchFloat12)) {
+1177:   if (!(0.0 <= -scratchFloat18)) {
+1180:   if ((scratchFloat13 <= scratchFloat6) || (scratchFloat14 <= scratchFloat7)) {
+1184:   if (((((*(byte *)((int)texture + 0x39) & 7) != 0) &&
+1190:   if (*(char *)(scratchInt22 + 0x16) != '\x06') {
+1191:     if (pixelFormat == 0x1908) {
+1192:       if (pixelType != ((unsigned char *)0x00001406)) goto loopCallPthreadMutexUnlock;
+1200:   if (!alignedOk) goto loopCallPthreadMutexUnlock;
+1222:   if ((scratchInt20 == 0) || ((*(byte *)(scratchInt20 + 0x15) & 0x18) == 0)) {
+1230:   if ((scratchInt20 == 0) || (scratchInt32 = 0, *(char *)(scratchInt20 + 0x16) != '\x06')) {
+1234:   if (*(char *)(texture[0xc] + 0x6d) == '\0') {
+1244:   if (2147483648.0 <= scratchFloat17) {
+1253:   if (2147483648.0 <= scratchFloat17) {
+1268:   if (2147483648.0 <= scratchFloat4) {
+1276:   if (2147483648.0 <= scratchFloat5) {
+1290:   if ((storageRecord != 0) && ((*(byte *)(storageRecord + 0x15) & 4) != 0)) {
+1292:     if ((*(byte *)(storageRecord + 0x15) & 0x18) == 0) {
+1302:     if ((scratchInt22 <= *(int *)(*texture + 0xc) >> (scratchUint44 & 0x3f)) &&
+1308:   if (storageRecord != 0) {
+1330:   if (((scratchShort8 != 0x1908) && (scratchShort8 != 0x1906)) && (scratchShort8 != 0x190a)) {
+1334:   if ((*(uint *)(levelRecordB + 0x20) & 0x400000) != 0) {
+1431:   if ((*(uint *)(((unsigned char *)0x0000352c) +
+1442:   if (scratchUint26 == 0) {
+1451:   if ((*(uint *)(((unsigned char *)0x0000352c) +
+1558:   if (((*(uint *)(texture[0xc] + 0x48) & 0x8000) != 0) &&
