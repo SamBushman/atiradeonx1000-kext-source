@@ -1,0 +1,11 @@
+image	row	type	cand1	cand2	cand3	basis
+VA 76ef8913	ava_get_image_descs	rz	ava_emit_state_preamble	ava_get_driver_name	ava_emit_textured_quad	robust (stock-normal>=98 in H head run), ret i, few args
+VA 76ef8913	ava_push_reservation_word	rz	ava_emit_state_preamble	ava_get_driver_name	ava_get_property	same
+VA 76ef8913	ava_get_driver_name	rz	ava_emit_state_preamble	ava_get_property	ava_push_reservation_word	same (row has no args; partners must not need them)
+VA 76ef8913	ava_emit_register_data	rz	ava_emit_state_preamble	ava_get_driver_name	ava_emit_textured_quad	same
+VA 76ef8913	ava_set_macrovision	ctx	_AVAGetRendererInfo	ava_wait_for_stamps	ava_declare_image	ret i partners whose r3 is not the constant the old partner returned (rot DT was 10)
+VA 76ef8913	ava_set_macrovision	imp	ava_wait_for_stamps	_AVAGetRendererInfo	_AVACreateRendererDVDExt	robust imp rows, ret i
+GA 82bb0231	__WaitSurface	rz	__AddRef	__GetCapabilities	__DecodePixelFormat	only robust rz rows (stock-normal 100); __AddRef writes the refcount
+VA 76ef8913	ava_slot20_enqueue	rz	-	-	-	stock-normal 2: needs a directed spec (not a partner); not done
+VA 76ef8913	ava_clear_list_marker	rz	-	-	-	real DT 10 = #387 finding, stays open (H)
+VA 76ef8913	ava_get_property	rz	-	-	-	gates pass; block credit is H's covout check
