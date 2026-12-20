@@ -1,4 +1,4 @@
-# FAMILY spec: GLEngine *_Exec / *_ListExec (615 open rows), fork F Dec 20 (gen_exec.py). ctx = GL context: +0x4a10 short (alt A: >= 0x8000 so `-1 < (short)` fails -> state OK path; alt B: 0..0x7fff), +0x7574 error latch, +0x53e8 list header, +0x4de0/+0x4df8 hook, objfill block at +0x5000. Args typed from decompiled parameter names (pointer-like -> CX_DATA). RUN WITHOUT FNFUZZ_LISTCTX. NOT emulator-verified.
+# FAMILY spec: GLEngine *_Exec / *_ListExec (621 open rows), fork F Dec 20 (gen_exec.py). ctx = GL context: +0x4a10 short (alt A: >= 0x8000 so `-1 < (short)` fails -> state OK path; alt B: 0..0x7fff), +0x7574 error latch, +0x53e8 list header, +0x4de0/+0x4df8 hook, objfill block at +0x5000. Args typed from decompiled parameter names (pointer-like -> CX_DATA). RUN WITHOUT FNFUZZ_LISTCTX. NOT emulator-verified.
 type CX_DATA 0x100
   randfill 0 0x100 0x40000000
 type VXLIST 0x1000
@@ -672,13 +672,13 @@ func _glColorPointer_Exec
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
   arg 2 ptr CX_DATA
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
-  arg 4 pick 0 1 2 3 4 0x1700 0x1701
+  arg 4 ptr CX_DATA
 func _glColorPointer_Exec
   arg 0 ptr EX_CTXBa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
   arg 2 ptr CX_DATA
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
-  arg 4 pick 0 1 2 3 4 0x1700 0x1701
+  arg 4 ptr CX_DATA
 func _glColorSubTable_Exec
   arg 0 ptr EX_CTXAa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
@@ -701,32 +701,12 @@ func _glColorSubTable_ListExec
 func _glColorSubTable_ListExec
   arg 0 ptr EX_CTXBa
   arg 1 ptr CX_DATA
-func _glColorTableParameterfv_Exec
-  arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 ptr CX_DATA
-func _glColorTableParameterfv_Exec
-  arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 ptr CX_DATA
 func _glColorTableParameterfv_ListExec
   arg 0 ptr EX_CTXAa
   arg 1 ptr CX_DATA
 func _glColorTableParameterfv_ListExec
   arg 0 ptr EX_CTXBa
   arg 1 ptr CX_DATA
-func _glColorTableParameteriv_Exec
-  arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 ptr CX_DATA
-func _glColorTableParameteriv_Exec
-  arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 ptr CX_DATA
 func _glColorTable_Exec
   arg 0 ptr EX_CTXAa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
@@ -1691,3 +1671,15 @@ func _glDisableVertexAttribARB_ListExec
 func _glDisableVertexAttribARB_ListExec
   arg 0 ptr EX_CTXBa
   arg 1 ptr CX_DATA
+func _glDisableVertexAttribArrayARB_Exec
+  arg 0 ptr EX_CTXAa
+  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+func _glDisableVertexAttribArrayARB_Exec
+  arg 0 ptr EX_CTXBa
+  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+func _glDisable_Exec
+  arg 0 ptr EX_CTXAa
+  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+func _glDisable_Exec
+  arg 0 ptr EX_CTXBa
+  arg 1 pick 0 1 2 3 4 0x1700 0x1701

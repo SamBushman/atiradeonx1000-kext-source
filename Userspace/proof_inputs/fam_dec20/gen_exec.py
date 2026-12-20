@@ -14,6 +14,7 @@ for f in sorted(glob.glob(W+'/GLEngine/ppc/part_*.c')):
                 mm=re.match(r'(.*?)(\w+)$',d.replace('*',' * '))
                 if mm: ty[mm.group(2)]=d
         decl.setdefault(n,(ps,ty))
+PTRN=re.compile(r'^(v|m|value|values|params|pointer|ptr|data|array|points|matrix|coords|string|names|equation|table|image|pixels|bitmap|lists|indices|textures|buffers|fences|programs|ids|src|dst|out|result|vector|vec|texCoord)$|(Ptr|Data|Array|Matrix|Points|Params|Values)$')
 PTR=re.compile(r'(pixels|data|params|param|ptr|array|textures|buffers|names|values|value|v$|coords|string|bitmap|table|indices|list|lists|image|equation|points|matrix|m$|src|dst|out|result|ids|fences|programs|objects)',re.I)
 rows={}
 for l in open(os.path.expanduser('~/g5logs/proof_ledger/wt/Userspace/PROOF_LEDGER.tsv')):
@@ -37,8 +38,18 @@ for n,c in sorted(rows.items()):
             d=ty.get(p,'')
             fp=bool(re.match(r'\s*(double|float)\b',d))
             if fp: continue
-            if '*' in d or PTR.search(p): out.append('  arg %d ptr CX_DATA'%i)
+            if '*' in d or PTR.search(p) or PTRN.match(p) or (p in('v1','v2') and re.match(r'_glRect[dfis]v_',n)): out.append('  arg %d ptr CX_DATA'%i)
             else: out.append('  arg %d pick 0 1 2 3 4 0x1700 0x1701'%i)
     tsv.append('\t'.join([n,c[2],str(len(ps)),'decl' if n in decl else 'nodecl',c[5]]))
 open('fam_gleng_exec.spec','w').write('\n'.join(out)+'\n'); open('fam_gleng_exec.rows.tsv','w').write('#name\tstock_addr\tnparams\tsrc\tstate\n'+'\n'.join(tsv)+'\n')
 print(len(rows),'rows;',nfound,'with a decompiled declaration')
+
+import re as _re
+parts=_re.split(r'(?m)^(?=func )',open('fam_gleng_exec.spec').read()); hdr=parts[0]; byn={}
+for p in parts[1:]: byn.setdefault(p.split()[1],[]).append(p)
+names=sorted(byn); CH=128
+for f in glob.glob('fam_gleng_exec_*.spec'): os.remove(f)
+with open('fam_gleng_exec.chunks.tsv','w') as o:
+    for i,n in enumerate(names): o.write('%02d\t%s\n'%(i//CH,n))
+for i in range(0,len(names),CH): open('fam_gleng_exec_%02d.spec'%(i//CH),'w').write(hdr+''.join(''.join(byn[n]) for n in names[i:i+CH]))
+os.remove('fam_gleng_exec.spec')

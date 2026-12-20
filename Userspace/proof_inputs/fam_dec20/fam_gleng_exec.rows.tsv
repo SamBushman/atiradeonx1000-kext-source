@@ -54,9 +54,7 @@ _glColorMaterial_ListExec	0x5de60	2	decl	NO-EVIDENCE
 _glColorPointer_Exec	0x4cad4	5	decl	NOT-ESTABLISHED
 _glColorSubTable_Exec	0x60414	7	decl	NO-EVIDENCE
 _glColorSubTable_ListExec	0x5ff8c	2	decl	NO-EVIDENCE
-_glColorTableParameterfv_Exec	0x615f4	4	decl	NOT-ESTABLISHED
 _glColorTableParameterfv_ListExec	0x61538	2	decl	NO-EVIDENCE
-_glColorTableParameteriv_Exec	0x61814	4	decl	NOT-ESTABLISHED
 _glColorTable_Exec	0x5fbd0	7	decl	NOT-ESTABLISHED
 _glColorTable_ListExec	0x5f604	2	decl	NO-EVIDENCE
 _glCombinerInputNV_Exec	0xb3344	7	decl	NOT-ESTABLISHED
@@ -228,7 +226,6 @@ _glGetFinalCombinerInputParameterivNV_Exec	0xb3e3c	4	decl	NOT-ESTABLISHED
 _glGetFloatv_Exec	0x20ff4	3	decl	NOT-ESTABLISHED
 _glGetFramebufferAttachmentParameterivEXT_Exec	0x6726c	5	decl	NOT-ESTABLISHED
 _glGetHistogramParameterfv_Exec	0x6a9d8	4	decl	NO-EVIDENCE
-_glGetHistogramParameteriv_Exec	0x6aa3c	4	decl	NOT-ESTABLISHED
 _glGetHistogram_Exec	0x6a88c	6	decl	NOT-ESTABLISHED
 _glGetInfoLogARB_Exec	0x8e694	5	decl	NOT-ESTABLISHED
 _glGetIntegerv_Exec	0x12a34	3	decl	NOT-ESTABLISHED
@@ -286,6 +283,8 @@ _glHint_Exec	0x17384	3	decl	NOT-ESTABLISHED
 _glHint_ListExec	0x683a8	2	decl	NO-EVIDENCE
 _glHistogram_Exec	0x6ad0c	5	decl	NOT-ESTABLISHED
 _glIndexPointer_Exec	0xa4a50	4	decl	NOT-ESTABLISHED
+_glIndexd_Exec	0x5d5e4	2	decl	NO-EVIDENCE
+_glIndexf_Exec	0x5d770	2	decl	NO-EVIDENCE
 _glInterleavedArrays_Exec	0xa4bac	4	decl	NOT-ESTABLISHED
 _glIsBuffer_Exec	0x58970	2	decl	NOT-ESTABLISHED
 _glIsFenceAPPLE_Exec	0x65a1c	2	decl	NOT-ESTABLISHED
@@ -362,6 +361,10 @@ _glMultTransposeMatrixd_Exec	0x77aa0	2	decl	NOT-ESTABLISHED
 _glMultTransposeMatrixf_Exec	0x77bec	2	decl	NOT-ESTABLISHED
 _glMultiDrawArrays_Exec	0xaa66c	13	decl	NOT-ESTABLISHED
 _glMultiDrawElementArrayAPPLE_Exec	0xaa1c8	13	decl	NOT-ESTABLISHED
+_glMultiTexCoord1d_Exec	0x95658	3	decl	NO-EVIDENCE
+_glMultiTexCoord2d_Exec	0x95800	4	decl	NO-EVIDENCE
+_glMultiTexCoord3d_Exec	0x959e4	5	decl	NO-EVIDENCE
+_glMultiTexCoord4d_Exec	0x95c14	6	decl	NO-EVIDENCE
 _glNewList_Exec	0x33a00	3	decl	NOT-ESTABLISHED
 _glNormalPointer_Exec	0xa3900	4	decl	NOT-ESTABLISHED
 _glOrtho_Exec	0x16190	14	decl	NOT-ESTABLISHED
@@ -480,9 +483,12 @@ _glStencilOp_ListExec	0x902c8	2	decl	NO-EVIDENCE
 _glSwap_Exec	0x4335c	9	decl	NOT-ESTABLISHED
 _glTestFenceAPPLE_Exec	0x6599c	2	decl	NO-EVIDENCE
 _glTestObjectAPPLE_Exec	0x1fb54	3	decl	NOT-ESTABLISHED
-_glTexCoord2f_Exec	0x1d1c8	3	decl	NOT-ESTABLISHED
+_glTexCoord1d_Exec	0x93394	2	decl	NO-EVIDENCE
+_glTexCoord2d_Exec	0x934fc	3	decl	NO-EVIDENCE
+_glTexCoord3d_Exec	0x936a0	4	decl	NO-EVIDENCE
+_glTexCoord4d_Exec	0x93890	5	decl	NO-EVIDENCE
 _glTexCoordPointer_Exec	0x4d16c	5	decl	NOT-ESTABLISHED
-_glTexEnvf_Exec	0x1b758	4	decl	NOT-ESTABLISHED
+_glTexEnvf_Exec	0x1b758	4	decl	NO-EVIDENCE
 _glTexEnvfv_Exec	0x166c0	4	decl	NOT-ESTABLISHED
 _glTexEnvi_Exec	0x1c164	4	decl	NOT-ESTABLISHED
 _glTexEnviv_Exec	0x99fc0	4	decl	NO-EVIDENCE

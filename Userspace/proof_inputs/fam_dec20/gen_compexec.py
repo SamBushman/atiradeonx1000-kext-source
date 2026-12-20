@@ -7,8 +7,12 @@ for f in sorted(glob.glob(W+'/GLEngine/ppc/trace_diff_census_*.tsv')):
     for l in open(f):
         c=l.split('\t')
         if len(c)>4 and c[1].startswith('_gl') and c[3]!='-': S.setdefault(c[1],c[3])
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import famlib
+D=famlib.load(W+'/GLEngine/ppc')
+PTRN=re.compile(r'^(v|m|value|values|params|pointer|ptr|data|array|points|matrix|coords|string|names|equation|table|image|pixels|bitmap|lists|indices|textures|buffers|fences|programs|ids|src|dst|out|result|vector|vec|texCoord)$|(Ptr|Data|Array|Matrix|Points|Params|Values)$')   # singular enum/int names (param, list, name, coord, target, pname, p, s, t) deliberately NOT here
 src={}
-for f in sorted(glob.glob(W+'/GLEngine/ppc/part_*.c')):
+for f in sorted(glob.glob(W+'/GLEngine/ppc/part_*.c'))[:0]:
     t=open(f,errors='replace').read()
     for m in re.finditer(r'^[a-z_ ]*?\**(\w+)\(([^)]*)\)\s*\n',t,re.M):
         n=m.group(1); a=m.group(2).strip(); src.setdefault(n,len([x for x in a.split(',') if x.strip()]))
@@ -30,8 +34,10 @@ for c in rows:
         for i,ch in enumerate(sig[1:],1):
             if ch in 'df': continue
             last_int=(i==len(sig)-1) or all(x in 'df' for x in sig[i+1:])
-            if ch=='p': out.append('  arg %d ptr CX_DATA'%i)
-            elif n.endswith('v_CompExec') and last_int and ch!='p' and n not in OVR: out.append('  arg %d ptr CX_DATA'%i)
+            pn=D[n][0][i] if n in D and i<len(D[n][0]) else ''
+            isptr=(ch=='p') or bool(PTRN.match(pn)) or (pn in('v1','v2') and bool(re.match(r'_glRect[dfis]v_',n))) or (n in D and pn in famlib.ptr_params(D,n)[2] and pn!='glContext') or (n.endswith('v_CompExec') and last_int and n not in OVR and not pn)
+            if isptr: out.append('  arg %d ptr CX_DATA'%i)
+            elif False: out.append('  arg %d ptr CX_DATA'%i)
             else: out.append('  arg %d pick 0 1 2 3 0x1700'%i)
     led.append('\t'.join([n,c[2],sig,c[5]]))
 open('fam_gleng_compexec.spec','w').write('\n'.join(out)+'\n'); open('fam_gleng_compexec.rows.tsv','w').write('#name\tstock_addr\tsig\tstate\n'+'\n'.join(led)+'\n')
