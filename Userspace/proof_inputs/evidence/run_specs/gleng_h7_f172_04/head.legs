@@ -1,0 +1,14 @@
+binary=/Users/bushmas/rung3/proof_h/cov/fnfuzz_cov
+md5=2c4b2106c50718079fe2c91e2dec3631
+seedoff_support=0
+FNFUZZ_ALARM_US=3000000
+FNFUZZ_ARENA_KB=320
+FNFUZZ_COVBLOCKS=/Users/bushmas/rung3/fnf_F/h7/led2137/b172_04.tsv
+FNFUZZ_COVOUT=/Users/bushmas/rung3/gleng_pt/h7_f172_04/covout.txt
+FNFUZZ_FLOATARGS=1
+FNFUZZ_GRAPHSPEC=/Users/bushmas/rung3/fnf_F/h7/famA4f/fam_gleng_exec_04.spec
+FNFUZZ_LISTDIFFS=2
+FNFUZZ_LISTUNINF=1
+FNFUZZ_PROFILE=graph
+FNFUZZ_TRIALLOG_EVERY=20
+args=/Users/bushmas/rung3/gleng_pt/h7_f172_04/ledger.tsv /Users/bushmas/rung3/gleng_fz/GLEngine_stockcopy /Users/bushmas/rung3/gleng_ca8c5050/gleng_link/GLEngine_rebuilt 100
