@@ -8,7 +8,6 @@ ValueKey__initResultLaneValues	0x172f34	124	1	key	NOT-ESTABLISHED
 ValueKey__producerIsOpcode2aFlagged	0x172fb8	96	1	valueKey	NOT-ESTABLISHED
 ValueKey__rewriteDuplicateLanesAsMov	0x173018	332	1	ctx	NOT-ESTABLISHED
 ValueKey__computeSwizzleTo	0x173164	196	3	out,key,otherKey	NOT-ESTABLISHED
-ValueKey__propagateLaneValues	0x173278	184	1	key	NO-EVIDENCE
 ValueKey__canonicalizeCommutativeOperands	0x1733a0	156	1	ctx	NOT-ESTABLISHED
 ValueKey__markRegisterLiveInBlock	0x17343c	304	2	ctx,block	NOT-ESTABLISHED
 ValueKey__allRowsUniform	0x17356c	176	1	ctx	NOT-ESTABLISHED
@@ -16,11 +15,9 @@ ValueKey__eliminateTrivialInst	0x173638	284	1	ctx	NOT-ESTABLISHED
 ValueKey__tryMergeDestWith	0x173754	280	2	ctx,otherKey	NOT-ESTABLISHED
 ValueKey__fillSourceLaneUsage	0x17386c	204	1	ctx	NOT-ESTABLISHED
 ValueKey__init	0x173938	136	3	key,inst,compiler	NO-EVIDENCE
-ValueKey__initCopy	0x1739c0	136	3	key,inst,compiler	NO-EVIDENCE
 ValueKey__laneFlagsAllowDest	0x173af8	160	2	ctx,laneFlags	NOT-ESTABLISHED
 ValueKey__rewriteAsSwizzleMov	0x173cdc	308	2	ctx,inst	NOT-ESTABLISHED
 ValueKey__fill	0x173f1c	1680	1	ctx	NOT-ESTABLISHED
-ValueKey__rebuild	0x1745ac	68	1	valueKey	NOT-ESTABLISHED
 ValueKey__simplifyAll	0x1745f0	216	1	ctx	NOT-ESTABLISHED
 ValueKey__internScopedKey	0x17494c	440	3	ctx,scopeIndexHigh,scopeIndexLow	NOT-ESTABLISHED
 ValueKey__markUsesBetweenBlocks	0x174b04	476	3	ctx,startBlockIndex,endBlockIndex	NOT-ESTABLISHED
@@ -47,7 +44,6 @@ ValueKey__computeLaneRangeClasses	0x1771b0	236	1	ctx	NO-EVIDENCE
 ValueKey__computeLaneCompareCodes	0x17729c	224	1	ctx	NO-EVIDENCE
 ValueKey__sourcesEqualOnWrittenLanes	0x17737c	144	3	ctx,sourceA,sourceB	NOT-ESTABLISHED
 ValueKey__sourceIsSplatOfConstant	0x17740c	156	3	int ctx,int sourceIndex,float constantValue	NO-EVIDENCE
-ValueKey__flagZeroSelectLanes	0x177548	144	1	ctx	NOT-ESTABLISHED
 ValueKey__createLaneRecordsKind20	0x1775d8	224	1	ctx	NOT-ESTABLISHED
 ValueKey__foldLaneToZeroIfSourcesCancel	0x1776b8	144	2	ctx,lane	NOT-ESTABLISHED
 ValueKey__canonicalizeCompareCondition	0x177748	408	1	ctx	NOT-ESTABLISHED

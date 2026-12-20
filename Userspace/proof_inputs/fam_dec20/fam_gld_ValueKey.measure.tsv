@@ -1,5 +1,5 @@
 ValueKey__loadSourceDefinitions	3	{'normal': 3}
-ValueKey__foldMovSources	0	{'SELF-MISS(FAULT Invalid memo': 3}
+ValueKey__foldMovSources	3	{'normal': 3}
 ValueKey__createConstantMov	0	{'SELF-MISS(FAULT Invalid memo': 3}
 ValueKey__anyLaneKeysEqual	3	{'normal': 3}
 ValueKey__maybeRefineSources	3	{'normal': 3}
@@ -7,7 +7,6 @@ ValueKey__initResultLaneValues	3	{'normal': 3}
 ValueKey__producerIsOpcode2aFlagged	3	{'normal': 3}
 ValueKey__rewriteDuplicateLanesAsMov	0	{'SELF-MISS(FAULT Invalid memo': 3}
 ValueKey__computeSwizzleTo	3	{'normal': 3}
-ValueKey__propagateLaneValues	3	{'normal': 3}
 ValueKey__canonicalizeCommutativeOperands	3	{'normal': 3}
 ValueKey__markRegisterLiveInBlock	0	{'SELF-MISS(FAULT Unhandled CP': 3}
 ValueKey__allRowsUniform	3	{'normal': 3}
@@ -15,11 +14,9 @@ ValueKey__eliminateTrivialInst	3	{'normal': 3}
 ValueKey__tryMergeDestWith	3	{'normal': 3}
 ValueKey__fillSourceLaneUsage	3	{'normal': 3}
 ValueKey__init	3	{'normal': 3}
-ValueKey__initCopy	3	{'normal': 3}
 ValueKey__laneFlagsAllowDest	3	{'normal': 3}
 ValueKey__rewriteAsSwizzleMov	3	{'normal': 3}
-ValueKey__fill	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
-ValueKey__rebuild	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
+ValueKey__fill	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
 ValueKey__simplifyAll	3	{'normal': 3}
 ValueKey__internScopedKey	3	{'normal': 3}
 ValueKey__markUsesBetweenBlocks	0	{'SELF-MISS(FAULT Unhandled CP': 3}
@@ -28,7 +25,7 @@ ValueKey__initSourceLaneKinds	3	{'normal': 3}
 ValueKey__rowLanesAllEqual	3	{'normal': 3}
 ValueKey__findOrInsertLiteral	3	{'normal': 3}
 ValueKey__setRowLiteral	0	{'SELF-MISS(FAULT Unhandled CP': 3}
-ValueKey__markUnsetLanesUnknown	1	{'SELF-MISS(FAULT Unhandled CP': 2, 'normal': 1}
+ValueKey__markUnsetLanesUnknown	0	{'SELF-MISS(FAULT Unhandled CP': 3}
 ValueKey__replaceWithMovIfZero	0	{'SELF-MISS(FAULT Unhandled CP': 3}
 ValueKey__allRowsKnown	3	{'normal': 3}
 ValueKey__rowKnown	3	{'normal': 3}
@@ -38,21 +35,20 @@ ValueKey__getRowLaneValue	0	{'SELF-MISS(FAULT Invalid memo': 3}
 ValueKey__evaluateConstantInst	0	{'SELF-MISS(FAULT Invalid memo': 3}
 ValueKey__evaluateConstantLane	0	{'SELF-MISS(FAULT Invalid memo': 3}
 ValueKey__compareClassForValueNumber	2	{'normal': 2, 'SELF-MISS(FAULT Unhandled CP': 1}
-ValueKey__rangeClassForValueNumber	1	{'SELF-MISS(FAULT Unhandled CP': 2, 'normal': 1}
-ValueKey__laneRelationHoldsOnWrittenLanes_176f44	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
+ValueKey__rangeClassForValueNumber	0	{'SELF-MISS(FAULT Unhandled CP': 3}
+ValueKey__laneRelationHoldsOnWrittenLanes_176f44	3	{'normal': 3}
 ValueKey__laneRelationHoldsOnWrittenLanes_176fd4	0	{'SELF-MISS(FAULT Invalid memo': 3}
-ValueKey__commonLaneValue	0	{'SELF-MISS(FAULT Invalid memo': 3}
+ValueKey__commonLaneValue	3	{'normal': 3}
 ValueKey__computeLaneRangeClasses	3	{'normal': 3}
 ValueKey__computeLaneCompareCodes	3	{'normal': 3}
 ValueKey__sourcesEqualOnWrittenLanes	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
 ValueKey__sourceIsSplatOfConstant	0	{'SELF-MISS(FAULT Unhandled CP': 3}
-ValueKey__flagZeroSelectLanes	3	{'normal': 3}
-ValueKey__createLaneRecordsKind20	3	{'normal': 3}
+ValueKey__createLaneRecordsKind20	2	{'normal': 2, 'SELF-MISS(FAULT Unhandled CP': 1}
 ValueKey__foldLaneToZeroIfSourcesCancel	3	{'normal': 3}
 ValueKey__canonicalizeCompareCondition	3	{'normal': 3}
 ValueKey__createLaneRecordsForScaledOutput	3	{'normal': 3}
-ValueKey__createLaneRecordsKind28	2	{'normal': 2, 'SELF-MISS(FAULT Unhandled CP': 1}
-ValueKey__cancelNegatedSourcePair	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
+ValueKey__createLaneRecordsKind28	3	{'normal': 3}
+ValueKey__cancelNegatedSourcePair	3	{'normal': 3}
 ValueKey__insertMovOfOperandLane_177b4c	0	{'SELF-MISS(FAULT Unhandled CP': 3}
 ValueKey__insertMovOfReplacementLane	0	{'SELF-MISS(FAULT Unhandled CP': 3}
 ValueKey__insertBinaryOfOperandsLane	0	{'SELF-MISS(FAULT Unhandled CP': 3}
@@ -68,7 +64,7 @@ ValueKey__dotOperandSplatValue	3	{'normal': 3}
 ValueKey__evalLitLane	0	{'SELF-MISS(FAULT Invalid memo': 3}
 ValueKey__refreshExprRecordForOperand	0	{'SELF-MISS(FAULT Invalid memo': 3}
 ValueKey__insertTempCopyOfOperand	0	{'SELF-MISS(FAULT Invalid memo': 3}
-ValueKey__operandDefinitionIsFlagBit8	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
+ValueKey__operandDefinitionIsFlagBit8	3	{'normal': 3}
 ValueKey__findLaneWithSameValue	0	{'SELF-MISS(FAULT Invalid memo': 3}
 ValueKey__operandLanesEqual	0	{'SELF-MISS(FAULT native _mems': 3}
 ValueKey__forwardSource3LaneIfEqual	3	{'normal': 3}
@@ -89,8 +85,8 @@ ValueKey__foldEqualSourcesCompareToLiteralOperands	3	{'normal': 3}
 ValueKey__foldCompareAgainstZero	3	{'normal': 3}
 ValueKey__foldDotPowerOfTwoIntoOutputScale	3	{'normal': 3}
 ValueKey__insertSplatMov	0	{'SELF-MISS(FAULT Unhandled CP': 3}
-ValueKey__setOperandFromValueKey	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
-ValueKey__commonLaneValue_17af58	0	{'SELF-MISS(FAULT Invalid memo': 3}
+ValueKey__setOperandFromValueKey	3	{'normal': 3}
+ValueKey__commonLaneValue_17af58	3	{'normal': 3}
 ValueKey__sourceDefinedByUniformSelect	0	{'SELF-MISS(FAULT Invalid memo': 3}
 ValueKey__mixLiteralSources	3	{'normal': 3}
 ValueKey__rewriteUniformSwizzle	3	{'normal': 3}
@@ -100,9 +96,9 @@ ValueKey__foldDot4UnitVectorSource	0	{'SELF-MISS(FAULT Unhandled CP': 3}
 ValueKey__rewriteAsMovOfOperand	0	{'SELF-MISS(FAULT Invalid memo': 3}
 ValueKey__replaceWithSource2IfSourcesEqual23	3	{'normal': 3}
 ValueKey__foldModifierDifferenceIntoSource2	0	{'SELF-MISS(FAULT Unhandled CP': 3}
-ValueKey__foldCompareAgainstZeroToSource	3	{'normal': 3}
+ValueKey__foldCompareAgainstZeroToSource	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
 ValueKey__foldMulByPlusMinusOne	0	{'SELF-MISS(FAULT Unhandled CP': 3}
-ValueKey__replaceWithSource1IfSourcesEqual	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
+ValueKey__replaceWithSource1IfSourcesEqual	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
 ValueKey__foldMinOfConstants	3	{'normal': 3}
 ValueKey__foldMaxOfConstants	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
 ValueKey__foldMadZeroMultiplicand	0	{'SELF-MISS(FAULT Unhandled CP': 3}
@@ -110,13 +106,13 @@ ValueKey__foldAddOfZeroSource	0	{'SELF-MISS(FAULT Unhandled CP': 3}
 ValueKey__rewriteAsMovOfReplacement	0	{'SELF-MISS(FAULT Invalid memo': 3}
 ValueKey__rewriteAsMovOfValueKey	0	{'SELF-MISS(FAULT Invalid memo': 3}
 ValueKey__rewriteAsMovOfVec4Constant	0	{'SELF-MISS(FAULT Invalid memo': 3}
-ValueKey__foldCompareSameSourcesToConstant	3	{'normal': 3}
+ValueKey__foldCompareSameSourcesToConstant	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
 ValueKey__replaceWithZeroIfSourcesEqual	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
 ValueKey__foldMulByZero	0	{'SELF-MISS(FAULT Unhandled CP': 3}
-ValueKey__foldOppositeNegatesToZero	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
+ValueKey__foldOppositeNegatesToZero	3	{'normal': 3}
 ValueKey__replaceWithLaneConstants	0	{'SELF-MISS(FAULT Unhandled CP': 3}
-ValueKey__foldCompareOfConstants	2	{'normal': 2, 'SELF-MISS(FAULT Unhandled CP': 1}
-ValueKey__evaluateLaneConstants	2	{'normal': 2, 'SELF-MISS(FAULT Unhandled CP': 1}
+ValueKey__foldCompareOfConstants	3	{'normal': 3}
+ValueKey__evaluateLaneConstants	1	{'SELF-MISS(FAULT Unhandled CP': 2, 'normal': 1}
 ValueKey__rewriteAsMovOfOperandWithScale	0	{'SELF-MISS(FAULT Invalid memo': 3}
 ValueKey__foldMulPowerOfTwoIntoOutputScale	3	{'normal': 3}
 ValueKey__foldEqualSourcesIntoOutputScale	3	{'normal': 3}
@@ -126,11 +122,11 @@ ValueKey__foldMadByPlusMinusOne	0	{'SELF-MISS(FAULT Unhandled CP': 3}
 ValueKey__splitMadIntoMulAdd	0	{'SELF-MISS(FAULT Unhandled CP': 3}
 ValueKey__rewriteAsAdd	0	{'SELF-MISS(FAULT Invalid memo': 3}
 ValueKey__foldDotOfSplatsIntoAdd	3	{'normal': 3}
-ValueKey__foldMulOfConstants	2	{'normal': 2, 'SELF-MISS(FAULT Unhandled CP': 1}
+ValueKey__foldMulOfConstants	3	{'normal': 3}
 ValueKey__foldMinMaxOfNegatedPair	3	{'normal': 3}
 ValueKey__splitDestinationToTemp	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
 ValueKey__splitDestinationIfEligible	3	{'normal': 3}
-ValueKey__simplifyInstruction	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
+ValueKey__simplifyInstruction	3	{'normal': 3}
 ValueKey__createLaneRecordsByOpcode	3	{'normal': 3}
 ValueKey__canonicalizeConstantSources	3	{'normal': 3}
-ValueKey__simplifyModifiersAndAddressing	3	{'normal': 3}
+ValueKey__simplifyModifiersAndAddressing	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}

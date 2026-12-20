@@ -1,4 +1,4 @@
-# FAMILY spec: GLDriver ValueKey__* (136 open rows), fork F Dec 20 (gen_gld_ir.py). Object model in the generator docstring. NOT G5-run; emulator-measured per member in fam_gld_ValueKey.measure.tsv.
+# FAMILY spec: GLDriver ValueKey__* (132 open rows), fork F Dec 20 (gen_gld_ir.py). Object model in the generator docstring. NOT G5-run; emulator-measured per member in fam_gld_ValueKey.measure.tsv.
 type FM_ARENA 0x4000 share
   self 0x8 0x100
   self 0x10 0x3f00
@@ -165,22 +165,22 @@ type FM_VEC 0x40
 type FM_VDATA 0x40
   ptr 0x0 FM_LEAF0
   ptr 0x4 FM_LEAF0
-type FM_VREG 0x300
+type FM_VREG 0x200
   ptr 0x2c FM_VEC
   ptr 0xb0 FM_LEAF
   pick 0x98 0 3 5
   pick 0x178 0 0xffffffff
-type FM_LEAF0 0x300
+type FM_LEAF0 0x100
   ptr 0x0 FM_VT
   ptr 0x88 FM_OPINFO
   set 0x14 0
-type FM_LEAF 0x300
+type FM_LEAF 0x100
   ptr 0x0 FM_VT
   ptr 0x88 FM_OPINFO
   ptr 0x8c FM_VREG 50
   set 0x14 0
-type FM_VKEY 0x300
-  ptr 0xb0 FM_IRI
+type FM_VKEY 0x240
+  ptr 0xb0 FM_IRIL
   ptr 0x238 FM_COMP
   pick 0x224 0 0x01010101
   pick 0x228 0 0x01010101 0x01000000
@@ -191,7 +191,7 @@ type FM_VKEY 0x300
   set 0x170 0xffffffff
 type FM_BLOCK 0x400 share
   ptr 0x0 FM_VT
-type FM_IRI 0x600
+type FM_IRI 0x1c0
   ptr 0x0 FM_VT
   ptr 0x4 FM_IRIL 70
   ptr 0x8 FM_IRIL 70
@@ -215,12 +215,12 @@ type FM_IRI 0x600
   ptr 0x158 FM_BLOCK
   set 0x14c 0x77
 
-type FM_VREG0 0x300
+type FM_VREG0 0x200
   ptr 0x2c FM_VEC
   ptr 0xb0 FM_LEAF0
   pick 0x98 0 3 5
   pick 0x178 0 0xffffffff
-type FM_IRIL 0x600
+type FM_IRIL 0x1c0
   ptr 0x0 FM_VT
   pick 0x14 0 2 0x200
   pick 0x84 0
@@ -274,9 +274,6 @@ func ValueKey__computeSwizzleTo
   arg 0 ptr FM_VKEY
   arg 1 ptr FM_IRI
   arg 2 ptr FM_IRI
-func ValueKey__propagateLaneValues
-  gcall @IS Compiler__initStaticLocals 0
-  arg 0 ptr FM_VKEY
 func ValueKey__canonicalizeCommutativeOperands
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
@@ -302,11 +299,6 @@ func ValueKey__init
   arg 0 ptr FM_VKEY
   arg 1 ptr FM_IRI
   arg 2 ptr FM_COMP
-func ValueKey__initCopy
-  gcall @IS Compiler__initStaticLocals 0
-  arg 0 ptr FM_VKEY
-  arg 1 ptr FM_IRI
-  arg 2 ptr FM_COMP
 func ValueKey__laneFlagsAllowDest
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
@@ -316,9 +308,6 @@ func ValueKey__rewriteAsSwizzleMov
   arg 0 ptr FM_VKEY
   arg 1 ptr FM_IRI
 func ValueKey__fill
-  gcall @IS Compiler__initStaticLocals 0
-  arg 0 ptr FM_VKEY
-func ValueKey__rebuild
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
 func ValueKey__simplifyAll
@@ -430,9 +419,6 @@ func ValueKey__sourceIsSplatOfConstant
   arg 0 ptr FM_VKEY
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
   arg 2 pick 0 1 2 3 4 0x31 0xffffffff
-func ValueKey__flagZeroSelectLanes
-  gcall @IS Compiler__initStaticLocals 0
-  arg 0 ptr FM_VKEY
 func ValueKey__createLaneRecordsKind20
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY

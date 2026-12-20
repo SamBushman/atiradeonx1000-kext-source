@@ -187,22 +187,22 @@ type FM_VEC 0x40
 type FM_VDATA 0x40
   ptr 0x0 FM_LEAF0
   ptr 0x4 FM_LEAF0
-type FM_VREG 0x300
+type FM_VREG 0x200
   ptr 0x2c FM_VEC
   ptr 0xb0 FM_LEAF
   pick 0x98 0 3 5
   pick 0x178 0 0xffffffff
-type FM_LEAF0 0x300
+type FM_LEAF0 0x100
   ptr 0x0 FM_VT
   ptr 0x88 FM_OPINFO
   set 0x14 0
-type FM_LEAF 0x300
+type FM_LEAF 0x100
   ptr 0x0 FM_VT
   ptr 0x88 FM_OPINFO
   ptr 0x8c FM_VREG 50
   set 0x14 0
-type FM_VKEY 0x300
-  ptr 0xb0 FM_IRI
+type FM_VKEY 0x240
+  ptr 0xb0 FM_IRIL
   ptr 0x238 FM_COMP
   pick 0x224 0 0x01010101
   pick 0x228 0 0x01010101 0x01000000
@@ -213,7 +213,7 @@ type FM_VKEY 0x300
   set 0x170 0xffffffff
 type FM_BLOCK 0x400 share
   ptr 0x0 FM_VT
-type FM_IRI 0x600
+type FM_IRI 0x1c0
   ptr 0x0 FM_VT
   ptr 0x4 FM_IRIL 70
   ptr 0x8 FM_IRIL 70
@@ -265,9 +265,9 @@ for c in rows:
             else: out.append('  arg %d pick 0 1 2 3 4 0x31 0xffffffff'%i)
 
 # light IRInst copy for 3rd+ IRInst args (pool): leaves terminal, no recursion
-_m=re.search(r'type FM_IRI 0x600\n(?:  .*\n)+',T+'\n')
-_l=_m.group(0).replace('type FM_IRI 0x600','type FM_IRIL 0x600').replace('FM_VREG','FM_VREG0').replace('FM_LEAF','FM_LEAF0').replace('  ptr 0x4 FM_IRIL 70\n','').replace('  ptr 0x8 FM_IRIL 70\n','')
-T=T+'\ntype FM_VREG0 0x300\n  ptr 0x2c FM_VEC\n  ptr 0xb0 FM_LEAF0\n  pick 0x98 0 3 5\n  pick 0x178 0 0xffffffff\n'+_l
+_m=re.search(r'type FM_IRI 0x1c0\n(?:  .*\n)+',T+'\n')
+_l=_m.group(0).replace('type FM_IRI 0x1c0','type FM_IRIL 0x1c0').replace('FM_VREG','FM_VREG0').replace('FM_LEAF','FM_LEAF0').replace('  ptr 0x4 FM_IRIL 70\n','').replace('  ptr 0x8 FM_IRIL 70\n','')
+T=T+'\ntype FM_VREG0 0x200\n  ptr 0x2c FM_VEC\n  ptr 0xb0 FM_LEAF0\n  pick 0x98 0 3 5\n  pick 0x178 0 0xffffffff\n'+_l
 _o=[];_n=0
 for _x in out:
     if _x.startswith('func '): _n=0
