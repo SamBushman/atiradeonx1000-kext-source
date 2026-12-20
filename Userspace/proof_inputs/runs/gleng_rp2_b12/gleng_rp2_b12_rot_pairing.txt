@@ -1,0 +1,1 @@
+pairchk: 32 rot ledgers (rot ledger row ids = head ledger row ids of the rr_g1..g4 runs; partner addrs = nm addresses of the partner names) vs head ledgers, 0 unpaired; env signature equal (env_sigs/gleng_rr.head vs j50 ENV, 0 differ); trial args equal (argchk first-k integer args, 32 rows, 0 differ); trial counts equal (100); G5 Dec 19 21:2x
