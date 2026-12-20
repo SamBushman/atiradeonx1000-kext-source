@@ -442,23 +442,30 @@ GLEngine	_glColorMaterial_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8f
 GLEngine	_glColorMaterial_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glColorSubTable_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glColorTableParameterfv_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
+GLEngine	_glColorTableParameteriv_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glColorTableParameteriv_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0	0
 GLEngine	_glColorTable_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glCombinerInputNV_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glCombinerInputNV_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glCombinerOutputNV_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
+GLEngine	_glCombinerOutputNV_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glCombinerParameterfNV_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0
 GLEngine	_glCombinerParameterfNV_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0
 GLEngine	_glCombinerParameterfNV_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0	0
+GLEngine	_glCombinerParameterfvNV_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glCombinerParameteriNV_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
+GLEngine	_glCombinerParameteriNV_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0	0
 GLEngine	_glCombinerParameteriNV_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3e00644a:0	0
 GLEngine	_glCombinerParameterivNV_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0	0
+GLEngine	_glCombinerStageParameterfvNV_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glCombinerStageParameterfvNV_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0	0
 GLEngine	_glCompressedTexSubImage1D_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glConvolutionFilter1D_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glConvolutionFilter2D_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glConvolutionParameteri_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
+GLEngine	_glConvolutionParameteriv_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glCopyColorSubTable_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
+GLEngine	_glCopyColorSubTable_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glCopyColorSubTable_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0	0
 GLEngine	_glCopyColorTable_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glCopyColorTable_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
@@ -505,6 +512,8 @@ GLEngine	_glDrawBuffer_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd50
 GLEngine	_glDrawBuffer_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glDrawBuffer_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0	0
 GLEngine	_glDrawBuffersARB_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
+GLEngine	_glDrawBuffersARB_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
+GLEngine	_glDrawElements_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glDrawPixels_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0	0
 GLEngine	_glDrawRangeElementArrayAPPLE_Comp	PROVEN-SEMANTIC	tier2-stream-identical	ea5fcb98:0	0
 GLEngine	_glDrawRangeElementArrayAPPLE_Exec	PROVEN-SEMANTIC	tier2-stream-identical	ea5fcb98:0	0
@@ -545,6 +554,7 @@ GLEngine	_glFinalCombinerInputNV_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identic
 GLEngine	_glFinalCombinerInputNV_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glFinalCombinerInputNV_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0	0
 GLEngine	_glFinishFenceAPPLE_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
+GLEngine	_glFinishFenceAPPLE_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glFinishObjectAPPLE_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glFinishObjectAPPLE_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glFogCoord_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0	0
@@ -611,6 +621,7 @@ GLEngine	_glInitNames_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8f
 GLEngine	_glInitNames_Exec	PROVEN-SEMANTIC	INSUFFICIENT	ea5fcb98:0	0
 GLEngine	_glInitNames_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0	0
 GLEngine	_glLightModelf_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0
+GLEngine	_glLightModelf_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0
 GLEngine	_glLightModelf_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0	0
 GLEngine	_glLightModelfv_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glLightModelfv_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0	0
@@ -676,6 +687,7 @@ GLEngine	_glMapVertexAttrib1fARB_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-ide
 GLEngine	_glMaterialf_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0
 GLEngine	_glMaterialf_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0
 GLEngine	_glMateriali_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
+GLEngine	_glMateriali_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glMateriali_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0	0
 GLEngine	_glMaterialiv_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glMaterialiv_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0	0
@@ -691,6 +703,7 @@ GLEngine	_glMultMatrixf_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd5
 GLEngine	_glMultMatrixf_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glMultMatrixf_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0	0
 GLEngine	_glMultTransposeMatrixd_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
+GLEngine	_glMultTransposeMatrixd_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glMultTransposeMatrixd_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0	0
 GLEngine	_glMultTransposeMatrixf_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glMultTransposeMatrixf_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
@@ -873,6 +886,7 @@ GLEngine	_glPopName_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0
 GLEngine	_glPopName_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glPopName_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0	0
 GLEngine	_glPrioritizeTextures_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
+GLEngine	_glPrioritizeTextures_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glPrioritizeTextures_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0	0
 GLEngine	_glProgramEnvParameter4dARB_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glProgramEnvParameter4dvARB_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
@@ -931,6 +945,7 @@ GLEngine	_glRasterPos3sv_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd
 GLEngine	_glRasterPos3sv_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glRasterPos4d_Comp	PROVEN-STATIC	tier2-stream-identical	ea5fcb98:0	0
 GLEngine	_glRasterPos4dv_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
+GLEngine	_glRasterPos4dv_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glRasterPos4fv_Comp	PROVEN-STATIC	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
 GLEngine	_glRasterPos4fv_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glRasterPos4i_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
@@ -954,6 +969,7 @@ GLEngine	_glRects_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3
 GLEngine	_glRects_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glRectsv_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glResetHistogram_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
+GLEngine	_glResetHistogram_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glResetMinmax_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glResetMinmax_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glRotateXYZ_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
@@ -1133,6 +1149,7 @@ GLEngine	_glTexCoord4s_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd50
 GLEngine	_glTexCoord4s_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glTexCoord4s_Exec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glTexCoord4sv_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
+GLEngine	_glTexCoord4sv_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glTexCoord4sv_Exec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glTexEnvf_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0
 GLEngine	_glTexEnvf_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0
@@ -1147,12 +1164,18 @@ GLEngine	_glTexEnviv_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd
 GLEngine	_glTexGen_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0	0
 GLEngine	_glTexGend_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0
 GLEngine	_glTexGend_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0
+GLEngine	_glTexGend_Exec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0
 GLEngine	_glTexGendv_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glTexGenf_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glTexGenf_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0
+GLEngine	_glTexGenf_Exec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0
 GLEngine	_glTexGenfv_Comp	PROVEN-STATIC	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
 GLEngine	_glTexGeni_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
+GLEngine	_glTexGeni_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
+GLEngine	_glTexGeni_Exec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glTexGeniv_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
+GLEngine	_glTexGeniv_Exec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
+GLEngine	_glTexImage1D_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glTexImage2D_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glTexImage2D_FlushExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glTexImage3D_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
@@ -1160,6 +1183,7 @@ GLEngine	_glTexParameterf_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5f
 GLEngine	_glTexParameterf_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0	0
 GLEngine	_glTexParameteri_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glTexParameteri_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0	0
+GLEngine	_glTexSubImage1D_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glTexSubImage2D_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glTexSubImage2D_FlushExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glTexSubImage3D_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
@@ -1177,6 +1201,7 @@ GLEngine	_glUniform1ivARB_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8f
 GLEngine	_glUniform1ivARB_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glUniform1ivARB_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0	0
 GLEngine	_glUniform2fARB_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0
+GLEngine	_glUniform2fARB_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0
 GLEngine	_glUniform2fvARB_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glUniform2fvARB_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glUniform2iARB_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
@@ -1184,6 +1209,7 @@ GLEngine	_glUniform2iARB_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3
 GLEngine	_glUniform2ivARB_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glUniform2ivARB_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glUniform3fARB_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0
+GLEngine	_glUniform3fARB_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0
 GLEngine	_glUniform3fvARB_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glUniform3fvARB_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glUniform3iARB_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
@@ -1645,6 +1671,7 @@ GLEngine	_gleMultTransposeMatrix	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b
 GLEngine	_gleMultiVtxTextureCoordGenNormalST	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_gleMultiVtxTextureCoordGenNormalSTR	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_gleMultiVtxTextureCoordGenReflectST	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
+GLEngine	_gleMultiVtxTextureCoordGenReflectSTR	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_gleNullMemoryPointers	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_gleOffsetLimitImage	PROVEN-SEMANTIC	tier2-stream-identical	ea5fcb98:0	0
 GLEngine	_gleOptimizeDisplayListCreateHashTable	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
