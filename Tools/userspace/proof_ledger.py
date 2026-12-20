@@ -454,8 +454,14 @@ def main():
                     try: globals()['_DEREFPOS'] = json.load(open(os.path.join(PI, 'evidence', 'deref_positions_dec20.json')))
                     except OSError: globals()['_DEREFPOS'] = {}
                 _dp2 = _DEREFPOS.get(corpus, {})
+                _dx = set()   # coordinator Dec 20 (G withdrew the VOID verdicts): rows RESTORED from native per-trial evidence are exempt from the deref ingest gate (deref_restore.tsv)
+                _dxf = os.path.join(PI, 'deref_restore.tsv')
+                if os.path.exists(_dxf):
+                    for _l in open(_dxf):
+                        _q = _l.rstrip('\n').split('\t')
+                        if len(_q) >= 2 and not _l.startswith('#'): _dx.add((_q[0], _q[1]))
                 for x in sl:
-                    if len(x) >= 6 and x[1] in _dp2 and any(i < len(x[5]) and x[5][i] in 'inf' + 'd' for i in _dp2[x[1]]):
+                    if len(x) >= 6 and (corpus, x[1]) not in _dx and x[1] in _dp2 and any(i < len(x[5]) and x[5][i] in 'inf' + 'd' for i in _dp2[x[1]]):
                         sigref.add(x[1])
             if sigref:
                 SIGREFUSED.append((run_id, corpus, sorted(sigref)))
@@ -707,7 +713,7 @@ def main():
             else:
               f['notes'].append('D38-PENDING (coordinator Dec 20): ' + D38P[(f['corpus'], f['name'])] + (' [was %s]' % st)); f['evid'].append('Userspace/proof_inputs/d38_pending.tsv'); st = 'D38-PENDING'
         if (f['corpus'], f['name']) in DERH and st != 'D38-PENDING':
-            f['notes'].append('credit VOID (G per-row verdict Dec 20, deref_verdicts.tsv): ' + DERH[(f['corpus'], f['name'])] + (' [was %s]' % st)); f['evid'].append('Userspace/proof_inputs/evidence/deref_verdicts_dec20/deref_verdicts.tsv'); st = 'NO-EVIDENCE'
+            f['notes'].append('DEREF-HOLD (G withdrew the VOID verdicts, coordinator Dec 20; native per-trial evidence does not restore it, j143 pending): ' + DERH[(f['corpus'], f['name'])] + (' [was %s]' % st)); f['evid'].append('Userspace/proof_inputs/evidence/deref_restore_dec20/README.md'); st = 'DEREF-HOLD'
         if (f['corpus'], f['name']) in D21C and st not in CLOSED:
             f['notes'].append('DEVIATION-TESTED (D21, inclusive only): ' + D21C[(f['corpus'], f['name'])]); f['evid'].append('Userspace/proof_inputs/evidence/d21_native_dec20/README.md'); st = 'DEVIATION-TESTED'
         if (f['corpus'], f['name']) in PARTIAL and st not in CLOSED and st != 'D38-PENDING':
