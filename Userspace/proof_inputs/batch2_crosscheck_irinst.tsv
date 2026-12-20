@@ -9,3 +9,10 @@ IRInst__dtor_1cf768
 IRInst__dtor_1cfe30
 IRInst__dtor_1cfeac
 IRInst__isOpcodeInSet147398
+#draw2 (coordinator Dec 20, stratified): only 7 of the 82 EMU-CREDITABLE rows are non-dtor; ranked by true-extent block count (b135_IRInst.tsv), top 20 (all 7 qualify), seed=2026122006152 random.sample(top,6), written BEFORE the run. A mismatch in either draw voids the batch. Rows run = union of draw1 and draw2 (isOpcodeInSet147398 is in both).
+draw2	IRInst__countWrittenComponents
+draw2	IRInst__deleting_dtor
+draw2	IRInst__destMaskHasGap
+draw2	IRInst__destSelectLane3IsX
+draw2	IRInst__getCompareCondition
+draw2	IRInst__isOpcodeInSet147398
