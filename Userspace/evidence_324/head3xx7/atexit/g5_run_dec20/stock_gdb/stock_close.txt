@@ -1,0 +1,531 @@
+
+warning: --arch option not supported in this gdb.
+Reading symbols for shared libraries .. done
+Breakpoint 1 at 0x2904: file dlprobe.c, line 7.
+Reading symbols for shared libraries . done
+Reading symbols for shared libraries ............ done
+
+Breakpoint 1, probe_ready (base=0x405000 "˛Ì˙Œ", anchor=0x40b700 "|\b\002¶æÅˇ–|x\033yBü") at dlprobe.c:7
+7	void __attribute__((noinline)) probe_ready(char *base, char *anchor) { __asm__ volatile(""); }
+BASE 405000 ANCHOR 40b700
+Breakpoint 2 at 0x291c: file dlprobe.c, line 8.
+Breakpoint 3 at 0x2934: file dlprobe.c, line 9.
+Breakpoint 4 at 0x294c: file dlprobe.c, line 10.
+Breakpoint 5 at 0x90101fa0
+Breakpoint 6 at 0x4070f4
+CXA wrapper=4067b8 entry=bffff848 dso=bffff848 fn=0
+CXA wrapper=406790 entry=bffff848 dso=bffff848 fn=0
+CXA wrapper=4070f4 entry=300ce0 dso=405000 fn=519bc8
+CXA wrapper=4070f4 entry=300cf0 dso=405000 fn=519b78
+CXA wrapper=4070f4 entry=300d00 dso=405000 fn=519b50
+CXA wrapper=4070f4 entry=300d10 dso=405000 fn=51af78
+CXA wrapper=4070f4 entry=300d20 dso=405000 fn=518a20
+CXA wrapper=4070f4 entry=300d30 dso=405000 fn=519b28
+CXA wrapper=4070f4 entry=300d40 dso=405000 fn=519cb8
+CXA wrapper=4070f4 entry=300d50 dso=405000 fn=518908
+CXA wrapper=4070f4 entry=300d60 dso=405000 fn=518930
+CXA wrapper=4070f4 entry=300d70 dso=405000 fn=519ba0
+CXA wrapper=4070f4 entry=300d80 dso=405000 fn=519c90
+CXA wrapper=4070f4 entry=300d90 dso=405000 fn=519c68
+CXA wrapper=4070f4 entry=300da0 dso=405000 fn=519c40
+CXA wrapper=4070f4 entry=300db0 dso=405000 fn=519c18
+CXA wrapper=4070f4 entry=300dc0 dso=405000 fn=519bf0
+CXA wrapper=4070f4 entry=300dd0 dso=405000 fn=519b00
+CXA wrapper=4070f4 entry=300de0 dso=405000 fn=519ad8
+CXA wrapper=4070f4 entry=300df0 dso=405000 fn=519ab0
+CXA wrapper=4070f4 entry=300e00 dso=405000 fn=519a88
+CXA wrapper=4070f4 entry=300e10 dso=405000 fn=519a60
+CXA wrapper=4070f4 entry=300e20 dso=405000 fn=519a38
+CXA wrapper=4070f4 entry=300e30 dso=405000 fn=519a10
+CXA wrapper=4070f4 entry=300e40 dso=405000 fn=5199e8
+CXA wrapper=4070f4 entry=300e50 dso=405000 fn=5199c0
+CXA wrapper=4070f4 entry=300e60 dso=405000 fn=519998
+CXA wrapper=4070f4 entry=300e70 dso=405000 fn=519970
+CXA wrapper=4070f4 entry=300e80 dso=405000 fn=519948
+CXA wrapper=4070f4 entry=300e90 dso=405000 fn=519920
+CXA wrapper=4070f4 entry=300ea0 dso=405000 fn=518890
+CXA wrapper=4070f4 entry=300eb0 dso=405000 fn=5188b8
+CXA wrapper=4070f4 entry=300ec0 dso=405000 fn=5188e0
+CXA wrapper=4070f4 entry=300ed0 dso=405000 fn=51aac8
+CXA wrapper=4070f4 entry=300ee0 dso=405000 fn=51aaa0
+CXA wrapper=4070f4 entry=300ef0 dso=405000 fn=51aa78
+CXA wrapper=4070f4 entry=300f00 dso=405000 fn=51aa50
+CXA wrapper=4070f4 entry=300f10 dso=405000 fn=51aa28
+CXA wrapper=4070f4 entry=300f20 dso=405000 fn=51aa00
+CXA wrapper=4070f4 entry=300f30 dso=405000 fn=51a9d8
+CXA wrapper=4070f4 entry=300f40 dso=405000 fn=51a9b0
+CXA wrapper=4070f4 entry=300f50 dso=405000 fn=51a988
+CXA wrapper=4070f4 entry=300f60 dso=405000 fn=51a960
+CXA wrapper=4070f4 entry=300f70 dso=405000 fn=51a938
+CXA wrapper=4070f4 entry=300f80 dso=405000 fn=51a910
+CXA wrapper=4070f4 entry=300f90 dso=405000 fn=51a8e8
+CXA wrapper=4070f4 entry=300fa0 dso=405000 fn=51a8c0
+CXA wrapper=4070f4 entry=300fb0 dso=405000 fn=51a898
+CXA wrapper=4070f4 entry=300fc0 dso=405000 fn=51a870
+CXA wrapper=4070f4 entry=300fd0 dso=405000 fn=51a848
+CXA wrapper=4070f4 entry=300fe0 dso=405000 fn=51a820
+CXA wrapper=4070f4 entry=300ff0 dso=405000 fn=51a7f8
+CXA wrapper=4070f4 entry=301000 dso=405000 fn=51a7d0
+CXA wrapper=4070f4 entry=301010 dso=405000 fn=5189f8
+CXA wrapper=4070f4 entry=301020 dso=405000 fn=51af50
+CXA wrapper=4070f4 entry=301030 dso=405000 fn=51a7a8
+CXA wrapper=4070f4 entry=301040 dso=405000 fn=51a780
+CXA wrapper=4070f4 entry=301050 dso=405000 fn=51a758
+CXA wrapper=4070f4 entry=301060 dso=405000 fn=51a730
+CXA wrapper=4070f4 entry=301070 dso=405000 fn=51a708
+CXA wrapper=4070f4 entry=301080 dso=405000 fn=51a6e0
+CXA wrapper=4070f4 entry=301090 dso=405000 fn=51a6b8
+CXA wrapper=4070f4 entry=3010a0 dso=405000 fn=51a690
+CXA wrapper=4070f4 entry=3010b0 dso=405000 fn=51a668
+CXA wrapper=4070f4 entry=3010c0 dso=405000 fn=51a640
+CXA wrapper=4070f4 entry=3010d0 dso=405000 fn=51a618
+CXA wrapper=4070f4 entry=3010e0 dso=405000 fn=51a5f0
+CXA wrapper=4070f4 entry=3010f0 dso=405000 fn=51a5c8
+CXA wrapper=4070f4 entry=301100 dso=405000 fn=51a5a0
+CXA wrapper=4070f4 entry=301110 dso=405000 fn=51a578
+CXA wrapper=4070f4 entry=301120 dso=405000 fn=51a550
+CXA wrapper=4070f4 entry=301130 dso=405000 fn=51a528
+CXA wrapper=4070f4 entry=301140 dso=405000 fn=51a500
+CXA wrapper=4070f4 entry=301150 dso=405000 fn=51a4d8
+CXA wrapper=4070f4 entry=301160 dso=405000 fn=51a4b0
+CXA wrapper=4070f4 entry=301170 dso=405000 fn=51a488
+CXA wrapper=4070f4 entry=301180 dso=405000 fn=51a460
+CXA wrapper=4070f4 entry=301190 dso=405000 fn=51a438
+CXA wrapper=4070f4 entry=3011a0 dso=405000 fn=51a410
+CXA wrapper=4070f4 entry=3011b0 dso=405000 fn=51a3e8
+CXA wrapper=4070f4 entry=3011c0 dso=405000 fn=51a3c0
+CXA wrapper=4070f4 entry=3011d0 dso=405000 fn=51a398
+CXA wrapper=4070f4 entry=3011e0 dso=405000 fn=51a370
+CXA wrapper=4070f4 entry=3011f0 dso=405000 fn=51a348
+CXA wrapper=4070f4 entry=301200 dso=405000 fn=51a320
+CXA wrapper=4070f4 entry=301210 dso=405000 fn=51a2f8
+CXA wrapper=4070f4 entry=301220 dso=405000 fn=51a2d0
+CXA wrapper=4070f4 entry=301230 dso=405000 fn=51a2a8
+CXA wrapper=4070f4 entry=301240 dso=405000 fn=51a280
+CXA wrapper=4070f4 entry=301250 dso=405000 fn=51a258
+CXA wrapper=4070f4 entry=301260 dso=405000 fn=51a230
+CXA wrapper=4070f4 entry=301270 dso=405000 fn=51a208
+CXA wrapper=4070f4 entry=301280 dso=405000 fn=51a1e0
+CXA wrapper=4070f4 entry=301290 dso=405000 fn=51a1b8
+CXA wrapper=4070f4 entry=3012a0 dso=405000 fn=51a190
+CXA wrapper=4070f4 entry=3012b0 dso=405000 fn=51a168
+CXA wrapper=4070f4 entry=3012c0 dso=405000 fn=51a140
+CXA wrapper=4070f4 entry=3012d0 dso=405000 fn=51a118
+CXA wrapper=4070f4 entry=3012e0 dso=405000 fn=51a0f0
+CXA wrapper=4070f4 entry=3012f0 dso=405000 fn=51a0c8
+CXA wrapper=4070f4 entry=301300 dso=405000 fn=51a0a0
+CXA wrapper=4070f4 entry=301310 dso=405000 fn=51a078
+CXA wrapper=4070f4 entry=301320 dso=405000 fn=51a050
+CXA wrapper=4070f4 entry=301330 dso=405000 fn=51a028
+CXA wrapper=4070f4 entry=301340 dso=405000 fn=51a000
+CXA wrapper=4070f4 entry=301350 dso=405000 fn=519fd8
+CXA wrapper=4070f4 entry=301360 dso=405000 fn=519fb0
+CXA wrapper=4070f4 entry=301370 dso=405000 fn=519f88
+CXA wrapper=4070f4 entry=301380 dso=405000 fn=519f60
+CXA wrapper=4070f4 entry=301390 dso=405000 fn=518958
+CXA wrapper=4070f4 entry=3013a0 dso=405000 fn=518980
+CXA wrapper=4070f4 entry=3013b0 dso=405000 fn=518818
+CXA wrapper=4070f4 entry=3013c0 dso=405000 fn=518840
+CXA wrapper=4070f4 entry=3013d0 dso=405000 fn=518868
+CXA wrapper=4070f4 entry=3013e0 dso=405000 fn=519f38
+CXA wrapper=4070f4 entry=3013f0 dso=405000 fn=519f10
+CXA wrapper=4070f4 entry=301400 dso=405000 fn=519ee8
+CXA wrapper=4070f4 entry=301410 dso=405000 fn=519ec0
+CXA wrapper=4070f4 entry=301420 dso=405000 fn=519e98
+CXA wrapper=4070f4 entry=301430 dso=405000 fn=519e70
+CXA wrapper=4070f4 entry=301440 dso=405000 fn=519e48
+CXA wrapper=4070f4 entry=301450 dso=405000 fn=519e20
+CXA wrapper=4070f4 entry=301460 dso=405000 fn=519df8
+CXA wrapper=4070f4 entry=301470 dso=405000 fn=519dd0
+CXA wrapper=4070f4 entry=301480 dso=405000 fn=519da8
+CXA wrapper=4070f4 entry=301490 dso=405000 fn=519d80
+CXA wrapper=4070f4 entry=3014a0 dso=405000 fn=519d58
+CXA wrapper=4070f4 entry=3014b0 dso=405000 fn=519d30
+CXA wrapper=4070f4 entry=3014c0 dso=405000 fn=519d08
+CXA wrapper=4070f4 entry=3014d0 dso=405000 fn=519ce0
+CXA wrapper=4070f4 entry=3014e0 dso=405000 fn=5193f8
+CXA wrapper=4070f4 entry=3014f0 dso=405000 fn=5193d0
+CXA wrapper=4070f4 entry=301500 dso=405000 fn=5193a8
+CXA wrapper=4070f4 entry=301510 dso=405000 fn=519380
+CXA wrapper=4070f4 entry=301520 dso=405000 fn=519358
+CXA wrapper=4070f4 entry=301530 dso=405000 fn=519330
+CXA wrapper=4070f4 entry=301540 dso=405000 fn=519308
+CXA wrapper=4070f4 entry=301550 dso=405000 fn=5192e0
+CXA wrapper=4070f4 entry=301560 dso=405000 fn=5192b8
+CXA wrapper=4070f4 entry=301570 dso=405000 fn=519290
+CXA wrapper=4070f4 entry=301580 dso=405000 fn=519268
+CXA wrapper=4070f4 entry=301590 dso=405000 fn=519240
+CXA wrapper=4070f4 entry=3015a0 dso=405000 fn=519218
+CXA wrapper=4070f4 entry=3015b0 dso=405000 fn=5191f0
+CXA wrapper=4070f4 entry=3015c0 dso=405000 fn=5191c8
+CXA wrapper=4070f4 entry=3015d0 dso=405000 fn=5191a0
+CXA wrapper=4070f4 entry=3015e0 dso=405000 fn=519178
+CXA wrapper=4070f4 entry=3015f0 dso=405000 fn=519150
+CXA wrapper=4070f4 entry=301600 dso=405000 fn=519128
+CXA wrapper=4070f4 entry=301610 dso=405000 fn=519100
+CXA wrapper=4070f4 entry=301620 dso=405000 fn=5190d8
+CXA wrapper=4070f4 entry=301630 dso=405000 fn=5190b0
+CXA wrapper=4070f4 entry=301640 dso=405000 fn=519088
+CXA wrapper=4070f4 entry=301650 dso=405000 fn=519060
+CXA wrapper=4070f4 entry=301660 dso=405000 fn=519038
+CXA wrapper=4070f4 entry=301670 dso=405000 fn=519010
+CXA wrapper=4070f4 entry=301680 dso=405000 fn=518fe8
+CXA wrapper=4070f4 entry=301690 dso=405000 fn=518fc0
+CXA wrapper=4070f4 entry=3016a0 dso=405000 fn=518f98
+CXA wrapper=4070f4 entry=3016b0 dso=405000 fn=518f70
+CXA wrapper=4070f4 entry=3016c0 dso=405000 fn=518f48
+CXA wrapper=4070f4 entry=3016d0 dso=405000 fn=518f20
+CXA wrapper=4070f4 entry=3016e0 dso=405000 fn=518ef8
+CXA wrapper=4070f4 entry=3016f0 dso=405000 fn=518ed0
+CXA wrapper=4070f4 entry=301700 dso=405000 fn=518ea8
+CXA wrapper=4070f4 entry=301710 dso=405000 fn=518e80
+CXA wrapper=4070f4 entry=301720 dso=405000 fn=518e58
+CXA wrapper=4070f4 entry=301730 dso=405000 fn=518e30
+CXA wrapper=4070f4 entry=301740 dso=405000 fn=518e08
+CXA wrapper=4070f4 entry=301750 dso=405000 fn=518de0
+CXA wrapper=4070f4 entry=301760 dso=405000 fn=518db8
+CXA wrapper=4070f4 entry=301770 dso=405000 fn=518d90
+CXA wrapper=4070f4 entry=301780 dso=405000 fn=5189d0
+CXA wrapper=4070f4 entry=301790 dso=405000 fn=5189a8
+CXA wrapper=4070f4 entry=3017a0 dso=405000 fn=518d68
+CXA wrapper=4070f4 entry=3017b0 dso=405000 fn=518d40
+CXA wrapper=4070f4 entry=3017c0 dso=405000 fn=518d18
+CXA wrapper=4070f4 entry=3017d0 dso=405000 fn=518cf0
+CXA wrapper=4070f4 entry=3017e0 dso=405000 fn=518cc8
+CXA wrapper=4070f4 entry=3017f0 dso=405000 fn=518ca0
+CXA wrapper=4070f4 entry=301800 dso=405000 fn=518c78
+CXA wrapper=4070f4 entry=301810 dso=405000 fn=518c50
+CXA wrapper=4070f4 entry=301820 dso=405000 fn=518c28
+CXA wrapper=4070f4 entry=301830 dso=405000 fn=518c00
+CXA wrapper=4070f4 entry=301840 dso=405000 fn=518bd8
+CXA wrapper=4070f4 entry=301850 dso=405000 fn=518bb0
+CXA wrapper=4070f4 entry=301860 dso=405000 fn=518b88
+CXA wrapper=4070f4 entry=301870 dso=405000 fn=518b60
+CXA wrapper=4070f4 entry=301880 dso=405000 fn=518b38
+CXA wrapper=4070f4 entry=301890 dso=405000 fn=518b10
+CXA wrapper=4070f4 entry=3018a0 dso=405000 fn=518ae8
+CXA wrapper=4070f4 entry=3018b0 dso=405000 fn=518ac0
+CXA wrapper=4070f4 entry=3018c0 dso=405000 fn=518a98
+CXA wrapper=4070f4 entry=3018d0 dso=405000 fn=518a70
+CXA wrapper=4070f4 entry=3018e0 dso=405000 fn=518a48
+CXA wrapper=4070f4 entry=3018f0 dso=405000 fn=5198f8
+CXA wrapper=4070f4 entry=301900 dso=405000 fn=5198d0
+CXA wrapper=4070f4 entry=301910 dso=405000 fn=5198a8
+CXA wrapper=4070f4 entry=301920 dso=405000 fn=519880
+CXA wrapper=4070f4 entry=301930 dso=405000 fn=519858
+CXA wrapper=4070f4 entry=301940 dso=405000 fn=519830
+CXA wrapper=4070f4 entry=301950 dso=405000 fn=519808
+CXA wrapper=4070f4 entry=301960 dso=405000 fn=5197e0
+CXA wrapper=4070f4 entry=301970 dso=405000 fn=5197b8
+CXA wrapper=4070f4 entry=301980 dso=405000 fn=519790
+CXA wrapper=4070f4 entry=301990 dso=405000 fn=519768
+CXA wrapper=4070f4 entry=3019a0 dso=405000 fn=519740
+CXA wrapper=4070f4 entry=3019b0 dso=405000 fn=519718
+CXA wrapper=4070f4 entry=3019c0 dso=405000 fn=5196f0
+CXA wrapper=4070f4 entry=3019d0 dso=405000 fn=5196c8
+CXA wrapper=4070f4 entry=3019e0 dso=405000 fn=5196a0
+CXA wrapper=4070f4 entry=3019f0 dso=405000 fn=519678
+CXA wrapper=4070f4 entry=301a00 dso=405000 fn=519650
+CXA wrapper=4070f4 entry=301a10 dso=405000 fn=519628
+CXA wrapper=4070f4 entry=301a20 dso=405000 fn=519600
+CXA wrapper=4070f4 entry=301a30 dso=405000 fn=5195d8
+CXA wrapper=4070f4 entry=301a40 dso=405000 fn=5195b0
+CXA wrapper=4070f4 entry=301a50 dso=405000 fn=519588
+CXA wrapper=4070f4 entry=301a60 dso=405000 fn=519560
+CXA wrapper=4070f4 entry=301a70 dso=405000 fn=519538
+CXA wrapper=4070f4 entry=301a80 dso=405000 fn=519510
+CXA wrapper=4070f4 entry=301a90 dso=405000 fn=5194e8
+CXA wrapper=4070f4 entry=301aa0 dso=405000 fn=5194c0
+CXA wrapper=4070f4 entry=301ab0 dso=405000 fn=519498
+CXA wrapper=4070f4 entry=301ac0 dso=405000 fn=519470
+CXA wrapper=4070f4 entry=301ad0 dso=405000 fn=519448
+CXA wrapper=4070f4 entry=301ae0 dso=405000 fn=519420
+CXA wrapper=4070f4 entry=301af0 dso=405000 fn=51ad48
+CXA wrapper=4070f4 entry=301b00 dso=405000 fn=51ad20
+CXA wrapper=4070f4 entry=301b10 dso=405000 fn=51acf8
+CXA wrapper=4070f4 entry=301b20 dso=405000 fn=51acd0
+CXA wrapper=4070f4 entry=301b30 dso=405000 fn=51aca8
+CXA wrapper=4070f4 entry=301b40 dso=405000 fn=51ac80
+CXA wrapper=4070f4 entry=301b50 dso=405000 fn=51ac58
+CXA wrapper=4070f4 entry=301b60 dso=405000 fn=51ac30
+CXA wrapper=4070f4 entry=301b70 dso=405000 fn=51ac08
+CXA wrapper=4070f4 entry=301b80 dso=405000 fn=51abe0
+CXA wrapper=4070f4 entry=301b90 dso=405000 fn=51abb8
+CXA wrapper=4070f4 entry=301ba0 dso=405000 fn=51ab90
+CXA wrapper=4070f4 entry=301bb0 dso=405000 fn=51ab68
+CXA wrapper=4070f4 entry=301bc0 dso=405000 fn=51ab40
+CXA wrapper=4070f4 entry=301bd0 dso=405000 fn=51ab18
+CXA wrapper=4070f4 entry=301be0 dso=405000 fn=51aaf0
+CXA wrapper=4070f4 entry=301bf0 dso=405000 fn=51ae88
+CXA wrapper=4070f4 entry=301c00 dso=405000 fn=51ae60
+CXA wrapper=4070f4 entry=301c10 dso=405000 fn=51ae38
+CXA wrapper=4070f4 entry=301c20 dso=405000 fn=51ae10
+CXA wrapper=4070f4 entry=301c30 dso=405000 fn=51ade8
+CXA wrapper=4070f4 entry=301c40 dso=405000 fn=51adc0
+CXA wrapper=4070f4 entry=301c50 dso=405000 fn=51ad98
+CXA wrapper=4070f4 entry=301c60 dso=405000 fn=51ad70
+CXA wrapper=4070f4 entry=301c70 dso=405000 fn=51af28
+CXA wrapper=4070f4 entry=301c80 dso=405000 fn=51af00
+CXA wrapper=4070f4 entry=301c90 dso=405000 fn=51aed8
+CXA wrapper=4070f4 entry=301ca0 dso=405000 fn=51aeb0
+PHASE init_done
+PHASE dlclose_begin
+WRAP entry=301ca0 fn=51aeb0
+WRAP entry=301c90 fn=51aed8
+WRAP entry=301c80 fn=51af00
+WRAP entry=301c70 fn=51af28
+WRAP entry=301c60 fn=51ad70
+WRAP entry=301c50 fn=51ad98
+WRAP entry=301c40 fn=51adc0
+WRAP entry=301c30 fn=51ade8
+WRAP entry=301c20 fn=51ae10
+WRAP entry=301c10 fn=51ae38
+WRAP entry=301c00 fn=51ae60
+WRAP entry=301bf0 fn=51ae88
+WRAP entry=301be0 fn=51aaf0
+WRAP entry=301bd0 fn=51ab18
+WRAP entry=301bc0 fn=51ab40
+WRAP entry=301bb0 fn=51ab68
+WRAP entry=301ba0 fn=51ab90
+WRAP entry=301b90 fn=51abb8
+WRAP entry=301b80 fn=51abe0
+WRAP entry=301b70 fn=51ac08
+WRAP entry=301b60 fn=51ac30
+WRAP entry=301b50 fn=51ac58
+WRAP entry=301b40 fn=51ac80
+WRAP entry=301b30 fn=51aca8
+WRAP entry=301b20 fn=51acd0
+WRAP entry=301b10 fn=51acf8
+WRAP entry=301b00 fn=51ad20
+WRAP entry=301af0 fn=51ad48
+WRAP entry=301ae0 fn=519420
+WRAP entry=301ad0 fn=519448
+WRAP entry=301ac0 fn=519470
+WRAP entry=301ab0 fn=519498
+WRAP entry=301aa0 fn=5194c0
+WRAP entry=301a90 fn=5194e8
+WRAP entry=301a80 fn=519510
+WRAP entry=301a70 fn=519538
+WRAP entry=301a60 fn=519560
+WRAP entry=301a50 fn=519588
+WRAP entry=301a40 fn=5195b0
+WRAP entry=301a30 fn=5195d8
+WRAP entry=301a20 fn=519600
+WRAP entry=301a10 fn=519628
+WRAP entry=301a00 fn=519650
+WRAP entry=3019f0 fn=519678
+WRAP entry=3019e0 fn=5196a0
+WRAP entry=3019d0 fn=5196c8
+WRAP entry=3019c0 fn=5196f0
+WRAP entry=3019b0 fn=519718
+WRAP entry=3019a0 fn=519740
+WRAP entry=301990 fn=519768
+WRAP entry=301980 fn=519790
+WRAP entry=301970 fn=5197b8
+WRAP entry=301960 fn=5197e0
+WRAP entry=301950 fn=519808
+WRAP entry=301940 fn=519830
+WRAP entry=301930 fn=519858
+WRAP entry=301920 fn=519880
+WRAP entry=301910 fn=5198a8
+WRAP entry=301900 fn=5198d0
+WRAP entry=3018f0 fn=5198f8
+WRAP entry=3018e0 fn=518a48
+WRAP entry=3018d0 fn=518a70
+WRAP entry=3018c0 fn=518a98
+WRAP entry=3018b0 fn=518ac0
+WRAP entry=3018a0 fn=518ae8
+WRAP entry=301890 fn=518b10
+WRAP entry=301880 fn=518b38
+WRAP entry=301870 fn=518b60
+WRAP entry=301860 fn=518b88
+WRAP entry=301850 fn=518bb0
+WRAP entry=301840 fn=518bd8
+WRAP entry=301830 fn=518c00
+WRAP entry=301820 fn=518c28
+WRAP entry=301810 fn=518c50
+WRAP entry=301800 fn=518c78
+WRAP entry=3017f0 fn=518ca0
+WRAP entry=3017e0 fn=518cc8
+WRAP entry=3017d0 fn=518cf0
+WRAP entry=3017c0 fn=518d18
+WRAP entry=3017b0 fn=518d40
+WRAP entry=3017a0 fn=518d68
+WRAP entry=301790 fn=5189a8
+WRAP entry=301780 fn=5189d0
+WRAP entry=301770 fn=518d90
+WRAP entry=301760 fn=518db8
+WRAP entry=301750 fn=518de0
+WRAP entry=301740 fn=518e08
+WRAP entry=301730 fn=518e30
+WRAP entry=301720 fn=518e58
+WRAP entry=301710 fn=518e80
+WRAP entry=301700 fn=518ea8
+WRAP entry=3016f0 fn=518ed0
+WRAP entry=3016e0 fn=518ef8
+WRAP entry=3016d0 fn=518f20
+WRAP entry=3016c0 fn=518f48
+WRAP entry=3016b0 fn=518f70
+WRAP entry=3016a0 fn=518f98
+WRAP entry=301690 fn=518fc0
+WRAP entry=301680 fn=518fe8
+WRAP entry=301670 fn=519010
+WRAP entry=301660 fn=519038
+WRAP entry=301650 fn=519060
+WRAP entry=301640 fn=519088
+WRAP entry=301630 fn=5190b0
+WRAP entry=301620 fn=5190d8
+WRAP entry=301610 fn=519100
+WRAP entry=301600 fn=519128
+WRAP entry=3015f0 fn=519150
+WRAP entry=3015e0 fn=519178
+WRAP entry=3015d0 fn=5191a0
+WRAP entry=3015c0 fn=5191c8
+WRAP entry=3015b0 fn=5191f0
+WRAP entry=3015a0 fn=519218
+WRAP entry=301590 fn=519240
+WRAP entry=301580 fn=519268
+WRAP entry=301570 fn=519290
+WRAP entry=301560 fn=5192b8
+WRAP entry=301550 fn=5192e0
+WRAP entry=301540 fn=519308
+WRAP entry=301530 fn=519330
+WRAP entry=301520 fn=519358
+WRAP entry=301510 fn=519380
+WRAP entry=301500 fn=5193a8
+WRAP entry=3014f0 fn=5193d0
+WRAP entry=3014e0 fn=5193f8
+WRAP entry=3014d0 fn=519ce0
+WRAP entry=3014c0 fn=519d08
+WRAP entry=3014b0 fn=519d30
+WRAP entry=3014a0 fn=519d58
+WRAP entry=301490 fn=519d80
+WRAP entry=301480 fn=519da8
+WRAP entry=301470 fn=519dd0
+WRAP entry=301460 fn=519df8
+WRAP entry=301450 fn=519e20
+WRAP entry=301440 fn=519e48
+WRAP entry=301430 fn=519e70
+WRAP entry=301420 fn=519e98
+WRAP entry=301410 fn=519ec0
+WRAP entry=301400 fn=519ee8
+WRAP entry=3013f0 fn=519f10
+WRAP entry=3013e0 fn=519f38
+WRAP entry=3013d0 fn=518868
+WRAP entry=3013c0 fn=518840
+WRAP entry=3013b0 fn=518818
+WRAP entry=3013a0 fn=518980
+WRAP entry=301390 fn=518958
+WRAP entry=301380 fn=519f60
+WRAP entry=301370 fn=519f88
+WRAP entry=301360 fn=519fb0
+WRAP entry=301350 fn=519fd8
+WRAP entry=301340 fn=51a000
+WRAP entry=301330 fn=51a028
+WRAP entry=301320 fn=51a050
+WRAP entry=301310 fn=51a078
+WRAP entry=301300 fn=51a0a0
+WRAP entry=3012f0 fn=51a0c8
+WRAP entry=3012e0 fn=51a0f0
+WRAP entry=3012d0 fn=51a118
+WRAP entry=3012c0 fn=51a140
+WRAP entry=3012b0 fn=51a168
+WRAP entry=3012a0 fn=51a190
+WRAP entry=301290 fn=51a1b8
+WRAP entry=301280 fn=51a1e0
+WRAP entry=301270 fn=51a208
+WRAP entry=301260 fn=51a230
+WRAP entry=301250 fn=51a258
+WRAP entry=301240 fn=51a280
+WRAP entry=301230 fn=51a2a8
+WRAP entry=301220 fn=51a2d0
+WRAP entry=301210 fn=51a2f8
+WRAP entry=301200 fn=51a320
+WRAP entry=3011f0 fn=51a348
+WRAP entry=3011e0 fn=51a370
+WRAP entry=3011d0 fn=51a398
+WRAP entry=3011c0 fn=51a3c0
+WRAP entry=3011b0 fn=51a3e8
+WRAP entry=3011a0 fn=51a410
+WRAP entry=301190 fn=51a438
+WRAP entry=301180 fn=51a460
+WRAP entry=301170 fn=51a488
+WRAP entry=301160 fn=51a4b0
+WRAP entry=301150 fn=51a4d8
+WRAP entry=301140 fn=51a500
+WRAP entry=301130 fn=51a528
+WRAP entry=301120 fn=51a550
+WRAP entry=301110 fn=51a578
+WRAP entry=301100 fn=51a5a0
+WRAP entry=3010f0 fn=51a5c8
+WRAP entry=3010e0 fn=51a5f0
+WRAP entry=3010d0 fn=51a618
+WRAP entry=3010c0 fn=51a640
+WRAP entry=3010b0 fn=51a668
+WRAP entry=3010a0 fn=51a690
+WRAP entry=301090 fn=51a6b8
+WRAP entry=301080 fn=51a6e0
+WRAP entry=301070 fn=51a708
+WRAP entry=301060 fn=51a730
+WRAP entry=301050 fn=51a758
+WRAP entry=301040 fn=51a780
+WRAP entry=301030 fn=51a7a8
+WRAP entry=301020 fn=51af50
+WRAP entry=301010 fn=5189f8
+WRAP entry=301000 fn=51a7d0
+WRAP entry=300ff0 fn=51a7f8
+WRAP entry=300fe0 fn=51a820
+WRAP entry=300fd0 fn=51a848
+WRAP entry=300fc0 fn=51a870
+WRAP entry=300fb0 fn=51a898
+WRAP entry=300fa0 fn=51a8c0
+WRAP entry=300f90 fn=51a8e8
+WRAP entry=300f80 fn=51a910
+WRAP entry=300f70 fn=51a938
+WRAP entry=300f60 fn=51a960
+WRAP entry=300f50 fn=51a988
+WRAP entry=300f40 fn=51a9b0
+WRAP entry=300f30 fn=51a9d8
+WRAP entry=300f20 fn=51aa00
+WRAP entry=300f10 fn=51aa28
+WRAP entry=300f00 fn=51aa50
+WRAP entry=300ef0 fn=51aa78
+WRAP entry=300ee0 fn=51aaa0
+WRAP entry=300ed0 fn=51aac8
+WRAP entry=300ec0 fn=5188e0
+WRAP entry=300eb0 fn=5188b8
+WRAP entry=300ea0 fn=518890
+WRAP entry=300e90 fn=519920
+WRAP entry=300e80 fn=519948
+WRAP entry=300e70 fn=519970
+WRAP entry=300e60 fn=519998
+WRAP entry=300e50 fn=5199c0
+WRAP entry=300e40 fn=5199e8
+WRAP entry=300e30 fn=519a10
+WRAP entry=300e20 fn=519a38
+WRAP entry=300e10 fn=519a60
+WRAP entry=300e00 fn=519a88
+WRAP entry=300df0 fn=519ab0
+WRAP entry=300de0 fn=519ad8
+WRAP entry=300dd0 fn=519b00
+WRAP entry=300dc0 fn=519bf0
+WRAP entry=300db0 fn=519c18
+WRAP entry=300da0 fn=519c40
+WRAP entry=300d90 fn=519c68
+WRAP entry=300d80 fn=519c90
+WRAP entry=300d70 fn=519ba0
+WRAP entry=300d60 fn=518930
+WRAP entry=300d50 fn=518908
+WRAP entry=300d40 fn=519cb8
+WRAP entry=300d30 fn=519b28
+WRAP entry=300d20 fn=518a20
+WRAP entry=300d10 fn=51af78
+WRAP entry=300d00 fn=519b50
+WRAP entry=300cf0 fn=519b78
+WRAP entry=300ce0 fn=519bc8
+Cannot remove breakpoints because program is no longer writable.
+It might be running in another process.
+Further execution is probably impossible.
+PHASE dlclose_end
+
+Program exited normally.
