@@ -78,11 +78,11 @@ _gleUpdateMatrixFunc	identical	0xb270	0xb270	2368
 _gleApplyViewScissorTransform	identical	0xaf80	0xaf80	304	
 saveFP	identical	0x12bc80	0x12bc80	80	
 fprStoreLadder_from_f17	identical	0xb0b0	0xb0b0	16	
-fprSaveMillicodeFromF18	identical	0xb0c0	0xb0c0	16	LUMPED(2 functions): 
+fprSaveMillicodeFromF18	identical	0xb0c0	0xb0c0	16	 [split by sizes]
 fprStoreLadder_from_f21	identical	0xb0e0	0xb0e0	16	
-fprSaveMillicodeFromF23	identical	0xb0f0	0xb0f0	16	LUMPED(2 functions): 
+fprSaveMillicodeFromF23	identical	0xb0f0	0xb0f0	16	 [split by sizes]
 fprStoreLadder_from_f25	identical	0xb110	0xb110	16	
-fprSaveMillicodeFromF26	identical	0xb120	0xb120	16	LUMPED(2 functions): 
+fprSaveMillicodeFromF26	identical	0xb120	0xb120	16	 [split by sizes]
 fprStoreLadder_from_f28	identical	0xb140	0xb140	16	
 _gleMultMatrix	identical	0xac30	0xac30	848	
 restFP	identical	0x12bcd0	0x12bcd0	4096	

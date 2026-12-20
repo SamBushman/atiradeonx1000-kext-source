@@ -1,44 +1,44 @@
 row	class	h6_addr	h7_addr	extent_bytes	note
-dyld_stub_binding_helper	displacement-normalised-identical	0xd00	0xc80	48	LUMPED(40 functions): 2 words, EA-resolved
-dyld_func_lookup_stub	displacement-normalised-identical	0xd00	0xc80	48	LUMPED(40 functions): 2 words, EA-resolved
-cxa_atexit_check_2	displacement-normalised-identical	0xd00	0xc80	48	LUMPED(40 functions): 2 words, EA-resolved
-cxa_atexit_check_1	displacement-normalised-identical	0xd00	0xc80	48	LUMPED(40 functions): 2 words, EA-resolved
-check_cxa_atexit	displacement-normalised-identical	0xd00	0xc80	48	LUMPED(40 functions): 2 words, EA-resolved
-find_atexit_10_3	displacement-normalised-identical	0xd00	0xc80	48	LUMPED(40 functions): 2 words, EA-resolved
-_strcmp_stub_00001af4	displacement-normalised-identical	0xd00	0xc80	48	LUMPED(40 functions): 2 words, EA-resolved
-dyld_func_lookup_stub_00001b14	displacement-normalised-identical	0xd00	0xc80	48	LUMPED(40 functions): 2 words, EA-resolved
-get_globals	displacement-normalised-identical	0xd00	0xc80	48	LUMPED(40 functions): 2 words, EA-resolved
-__keymgr_set_and_unlock_processwide_ptr_stub_00001d44	displacement-normalised-identical	0xd00	0xc80	48	LUMPED(40 functions): 2 words, EA-resolved
-check_cxa_atexit_stub_00001d64	displacement-normalised-identical	0xd00	0xc80	48	LUMPED(40 functions): 2 words, EA-resolved
-dlsym_stub_00001d84	displacement-normalised-identical	0xd00	0xc80	48	LUMPED(40 functions): 2 words, EA-resolved
-find_atexit_10_3_stub_00001da4	displacement-normalised-identical	0xd00	0xc80	48	LUMPED(40 functions): 2 words, EA-resolved
-dlopen_stub_00001dc4	displacement-normalised-identical	0xd00	0xc80	48	LUMPED(40 functions): 2 words, EA-resolved
-calloc_stub_00001de4	displacement-normalised-identical	0xd00	0xc80	48	LUMPED(40 functions): 2 words, EA-resolved
-__keymgr_get_and_lock_processwide_ptr_stub_00001e04	displacement-normalised-identical	0xd00	0xc80	48	LUMPED(40 functions): 2 words, EA-resolved
-add_routine	displacement-normalised-identical	0xd00	0xc80	48	LUMPED(40 functions): 2 words, EA-resolved
-__keymgr_set_and_unlock_processwide_ptr_stub_00001f30	displacement-normalised-identical	0xd00	0xc80	48	LUMPED(40 functions): 2 words, EA-resolved
-malloc_stub_00001f50	displacement-normalised-identical	0xd00	0xc80	48	LUMPED(40 functions): 2 words, EA-resolved
-run_routines	displacement-normalised-identical	0xd00	0xc80	48	LUMPED(40 functions): 2 words, EA-resolved
-__keymgr_get_and_lock_processwide_ptr_stub_00002094	displacement-normalised-identical	0xd00	0xc80	48	LUMPED(40 functions): 2 words, EA-resolved
-free_stub_000020b4	displacement-normalised-identical	0xd00	0xc80	48	LUMPED(40 functions): 2 words, EA-resolved
-__keymgr_set_and_unlock_processwide_ptr_stub_000020d4	displacement-normalised-identical	0xd00	0xc80	48	LUMPED(40 functions): 2 words, EA-resolved
-cxa_atexit_wrapper	displacement-normalised-identical	0xd00	0xc80	48	LUMPED(40 functions): 2 words, EA-resolved
-run_routines_stub_0000222c	displacement-normalised-identical	0xd00	0xc80	48	LUMPED(40 functions): 2 words, EA-resolved
-__keymgr_set_and_unlock_processwide_ptr_stub_0000224c	displacement-normalised-identical	0xd00	0xc80	48	LUMPED(40 functions): 2 words, EA-resolved
-__keymgr_get_and_lock_processwide_ptr_stub_0000226c	displacement-normalised-identical	0xd00	0xc80	48	LUMPED(40 functions): 2 words, EA-resolved
-our_atexit	displacement-normalised-identical	0xd00	0xc80	48	LUMPED(40 functions): 2 words, EA-resolved
-__keymgr_set_and_unlock_processwide_ptr_stub_00002348	displacement-normalised-identical	0xd00	0xc80	48	LUMPED(40 functions): 2 words, EA-resolved
-run_routines_stub_00002368	displacement-normalised-identical	0xd00	0xc80	48	LUMPED(40 functions): 2 words, EA-resolved
-__keymgr_get_and_lock_processwide_ptr_stub_00002388	displacement-normalised-identical	0xd00	0xc80	48	LUMPED(40 functions): 2 words, EA-resolved
-atexit_common	displacement-normalised-identical	0xd00	0xc80	48	LUMPED(40 functions): 2 words, EA-resolved
-malloc_stub_00002648	displacement-normalised-identical	0xd00	0xc80	48	LUMPED(40 functions): 2 words, EA-resolved
-__keymgr_set_and_unlock_processwide_ptr_stub_00002668	displacement-normalised-identical	0xd00	0xc80	48	LUMPED(40 functions): 2 words, EA-resolved
-add_routine_stub_00002688	displacement-normalised-identical	0xd00	0xc80	48	LUMPED(40 functions): 2 words, EA-resolved
-get_globals_stub_000026a8	displacement-normalised-identical	0xd00	0xc80	48	LUMPED(40 functions): 2 words, EA-resolved
-cxa_atexit	displacement-normalised-identical	0xd00	0xc80	48	LUMPED(40 functions): 2 words, EA-resolved
-atexit_common_stub_00002728	displacement-normalised-identical	0xd00	0xc80	48	LUMPED(40 functions): 2 words, EA-resolved
-atexit	displacement-normalised-identical	0xd00	0xc80	48	LUMPED(40 functions): 2 words, EA-resolved
-atexit_common_stub_000027a4	displacement-normalised-identical	0xd00	0xc80	48	LUMPED(40 functions): 2 words, EA-resolved
+dyld_stub_binding_helper	displacement-normalised-identical	0xd00	0xc80	48	2 words, EA-resolved [located by stock-signature match, unique in h6 and h7]
+dyld_func_lookup_stub	displacement-normalised-identical	0xd30	0xcb0	32	1 words, EA-resolved [located by stock-signature match, unique in h6 and h7]
+cxa_atexit_check_2	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (10 instr) not found in h6 (h7 matches 0)
+cxa_atexit_check_1	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (30 instr) not found in h6 (h7 matches 0)
+check_cxa_atexit	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (51 instr) not found in h6 (h7 matches 0)
+find_atexit_10_3	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (126 instr) not found in h6 (h7 matches 0)
+_strcmp_stub_00001af4	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+dyld_func_lookup_stub_00001b14	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+get_globals	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (132 instr) not found in h6 (h7 matches 0)
+__keymgr_set_and_unlock_processwide_ptr_stub_00001d44	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+check_cxa_atexit_stub_00001d64	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+dlsym_stub_00001d84	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+find_atexit_10_3_stub_00001da4	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+dlopen_stub_00001dc4	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+calloc_stub_00001de4	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+__keymgr_get_and_lock_processwide_ptr_stub_00001e04	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+add_routine	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (67 instr) not found in h6 (h7 matches 0)
+__keymgr_set_and_unlock_processwide_ptr_stub_00001f30	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+malloc_stub_00001f50	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+run_routines	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (73 instr) not found in h6 (h7 matches 0)
+__keymgr_get_and_lock_processwide_ptr_stub_00002094	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+free_stub_000020b4	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+__keymgr_set_and_unlock_processwide_ptr_stub_000020d4	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+cxa_atexit_wrapper	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (78 instr) not found in h6 (h7 matches 0)
+run_routines_stub_0000222c	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+__keymgr_set_and_unlock_processwide_ptr_stub_0000224c	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+__keymgr_get_and_lock_processwide_ptr_stub_0000226c	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+our_atexit	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (47 instr) not found in h6 (h7 matches 0)
+__keymgr_set_and_unlock_processwide_ptr_stub_00002348	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+run_routines_stub_00002368	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+__keymgr_get_and_lock_processwide_ptr_stub_00002388	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+atexit_common	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (168 instr) not found in h6 (h7 matches 0)
+malloc_stub_00002648	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+__keymgr_set_and_unlock_processwide_ptr_stub_00002668	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+add_routine_stub_00002688	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+get_globals_stub_000026a8	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+cxa_atexit	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (24 instr) not found in h6 (h7 matches 0)
+atexit_common_stub_00002728	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+atexit	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (23 instr) not found in h6 (h7 matches 0)
+atexit_common_stub_000027a4	ambiguous	0xd00	0xc80	48	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
 gld_clearSoftwareColorBuffer	identical	0xe10	0xd90	960	
 glAccum_impl	displacement-normalised-identical	0x2af0	0x2a70	12816	13 words, EA-resolved
 _gldSetInteger	displacement-normalised-identical	0x11d0	0x1150	1088	6 branch words
@@ -224,7 +224,7 @@ gld_buildVertexStreamLayout	displacement-normalised-identical	0x1eac0	0x1ea40	12
 gld_updateScissorRect	displacement-normalised-identical	0x1efb0	0x1ef30	416	1 branch words
 gld_clearBuffers	displacement-normalised-identical	0x1f150	0x1f0d0	256	1 branch words
 gldDisplayNotificationCallback	displacement-normalised-identical	0x1f250	0x1f1d0	1936	54 branch words
-gld_resetNotificationSettings	changed	0x1f9e0	0x1f960	32	different size 32 vs 48
+gld_resetNotificationSettings	changed	0x1f9e0	0x1f960	32	different size 32 vs 48: REAL (common prefix changed, tail not all nops)
 gld_emitCopyRectPacket	displacement-normalised-identical	0x1fa00	0x1f990	576	1 branch words
 gld_emitCopyBlitPacket	displacement-normalised-identical	0x20260	0x201f0	1552	1 branch words
 noop_22280	identical	0x20870	0x20800	16	
@@ -323,7 +323,7 @@ gld_texelBytes	identical	0x314b0	0x31440	64
 gld_getTextureFormatInfo	identical	0x314f0	0x31480	528	
 gldTextureFormatLookup	identical	0x31700	0x31690	192	
 gldTextureFormatEntryForLevel	identical	0x317c0	0x31750	320	
-gld_readbackTextureLevel	changed	0x31900	0x31890	1488	different size 1488 vs 1504
+gld_readbackTextureLevel	changed	0x31900	0x31890	1488	different size 1488 vs 1504: REAL (common prefix changed, tail not all nops)
 _gldGetTextureLevel	displacement-normalised-identical	0x31ed0	0x31e70	176	4 branch words
 gld_uploadTextureLevel	displacement-normalised-identical	0x39130	0x390d0	2528	10 branch words
 gldTextureMakeResident	displacement-normalised-identical	0x39b10	0x39ab0	11712	48 branch words
@@ -556,13 +556,13 @@ extvsEmitFogOutput	identical	0x61c4c	0x61bec	1656
 popFirstNonNull32	identical	0x622c4	0x62264	96	
 extvsAssignVertexInputs	displacement-normalised-identical	0x6ce98	0x6ce3c	3768	3 words, EA-resolved
 extvsRewriteHardwareInstructions	identical	0x62324	0x622c4	648	
-extvsPrepareHardwareProgram	changed	0x6dd50	0x6dcf4	10656	different size 10656 vs 10652
+extvsPrepareHardwareProgram	changed	0x6dd50	0x6dcf4	10656	different size 10656 vs 10652: PADDING-ONLY (common 10652-byte prefix displacement-normalised-identical, tail is nops)
 vpUploadConstantArray	displacement-normalised-identical	0x63328	0x632c8	224	1 branch words
 vpUploadConstantsWithFog	displacement-normalised-identical	0x63408	0x633a8	552	1 branch words
 extvsComputeStateKey	identical	0x63630	0x635d0	232	
 extvsStateFree	identical	0x6378c	0x6372c	272	
 gldLoadUnitFlagBits	identical	0x6389c	0x6383c	92	
-extvsInitLimits	changed	0x638f8	0x63898	36	different size 36 vs 40
+extvsInitLimits	changed	0x638f8	0x63898	36	different size 36 vs 40: REAL (common prefix changed, tail not all nops)
 gldAllocListNode	identical	0x6391c	0x638c0	116	
 gldFreeListNodes	identical	0x63990	0x63934	112	
 gldDestroyListObject	identical	0x63a00	0x639a4	92	
@@ -968,7 +968,7 @@ gld_dropStaleTextureShadow	identical	0xb2650	0xb25f0	96
 gld_clearPacketSlot	identical	0xb26b0	0xb2650	32	
 gld_copyTexCombinerSources	identical	0xb26d0	0xb2670	720	
 gld_updateInverseMatrix	displacement-normalised-identical	0xb29a0	0xb2940	1280	3 branch words
-gld_transformClipPlanes	changed	0xb2ea0	0xb2e40	480	different size 480 vs 496
+gld_transformClipPlanes	changed	0xb2ea0	0xb2e40	480	different size 480 vs 496: REAL (common prefix changed, tail not all nops)
 gld_updateProgramFlags	displacement-normalised-identical	0xb3080	0xb3030	400	1 branch words
 gld_updatePolygonModeFlags	identical	0xb3210	0xb31c0	192	
 gld_updateLightingFlags	identical	0xb32d0	0xb3280	672	
@@ -1063,8 +1063,8 @@ psnAccumulateAlphaSelectRead	displacement-normalised-identical	0xd0bec	0xd0b9c	4
 psnRaReleaseUse	identical	0xd0dcc	0xd0d7c	568	
 psnRaAssignDefinition	identical	0xd1004	0xd0fb4	464	
 psnAnalyzeProgram	displacement-normalised-identical	0xc8e6c	0xc8e1c	1564	1 words, EA-resolved
-psnReallocateTemps	displacement-normalised-identical	0xd11d4	0xd1184	1180	2 branch words [split]
-scCallbackAlloc	displacement-normalised-identical	0xd1670	0xd1620	1360	1 words, EA-resolved [split]
+psnReallocateTemps	displacement-normalised-identical	0xd11d4	0xd1184	2540	3 words, EA-resolved
+scCallbackAlloc	displacement-normalised-identical	0xd1bc0	0xd1b70	12	1 branch words
 scCallbackFree	displacement-normalised-identical	0xd1bcc	0xd1b7c	40	1 branch words
 scCallbackGetFlagZero	identical	0xd1bf4	0xd1ba4	16	
 scCallbackAppendFormatted	displacement-normalised-identical	0xd1c04	0xd1bb4	120	3 branch words
@@ -1331,8 +1331,8 @@ Block__appendInst	displacement-normalised-identical	0xf8eb0	0xf8e60	80	1 branch 
 Block__prependInst	displacement-normalised-identical	0xf8f00	0xf8eb0	80	1 branch words
 Block__insertInstBefore	displacement-normalised-identical	0xf8f50	0xf8f00	64	1 branch words
 Block__insertInstAfter	displacement-normalised-identical	0xf8f90	0xf8f40	64	1 branch words
-Block__isSimple	displacement-normalised-identical	0xf8fd0	0xf8f80	112	LUMPED(2 functions): 1 branch words
-LoopHeader__getKindName	displacement-normalised-identical	0xf8fd0	0xf8f80	112	LUMPED(2 functions): 1 branch words
+Block__isSimple	displacement-normalised-identical	0xf8fd0	0xf8f80	64	1 branch words [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+LoopHeader__getKindName	identical	0xf9010	0xf8fc0	48	 [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
 Scope__setBreakTarget	identical	0xf9040	0xf8ff0	16	
 Block__getBranchInst	identical	0xf9050	0xf9000	240	
 Block__setField0xb8AndChildren	identical	0xf9140	0xf90f0	64	
@@ -1362,8 +1362,8 @@ Block__nextUnvisitedSuccessor	identical	0xf9a90	0xf9a40	80
 Program__allocateBitSetIndex	displacement-normalised-identical	0xf9ae0	0xf9a90	672	1 branch words
 Block__getFirstRealInst	identical	0xf9d80	0xf9d30	144	
 Block__insertAtStart	displacement-normalised-identical	0xf9e10	0xf9dc0	256	1 branch words
-Block__verify	identical	0xf9f10	0xf9ec0	544	 [split]
-LoopHeader__verify	identical	0xfa130	0xfa0e0	400	 [split]
+Block__verify	identical	0xf9f10	0xf9ec0	544	 [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+LoopHeader__verify	identical	0xfa130	0xfa0e0	400	 [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
 IfHeader__canFlatten	displacement-normalised-identical	0xfa2c0	0xfa270	352	2 branch words
 Block__createEntryExitInsts	displacement-normalised-identical	0xfa420	0xfa3d0	176	6 branch words
 Block__initVectors	displacement-normalised-identical	0xfa4d0	0xfa480	384	10 branch words
@@ -1407,13 +1407,13 @@ BreakOrContinueBlock__ctor_eac08	identical	0xfdef0	0xfdea0	96
 BreakOrContinueBlock__ctor_eac60	identical	0xfdf50	0xfdf00	96	
 PostLoopFooter__ctor_eacb8	identical	0xfdfb0	0xfdf60	80	
 PostLoopFooter__clone	displacement-normalised-identical	0xfe000	0xfdfb0	96	1 branch words
-PostLoopFooter__ctor_ead80	identical	0xfe060	0xfe010	80	 [split]
-LoopFooter__ctor_eadd0	identical	0xfe0b0	0xfe060	80	 [split]
-LoopFooter__clone	displacement-normalised-identical	0xfe100	0xfe0b0	96	1 branch words [split]
-LoopFooter__ctor_eae98	identical	0xfe160	0xfe110	80	 [split]
-LoopHeader__ctor_eaee8	identical	0xfe1b0	0xfe160	128	 [split]
-LoopHeader__clone	displacement-normalised-identical	0xfe230	0xfe1e0	96	1 branch words [split]
-LoopHeader__ctor_eafe4	identical	0xfe290	0xfe240	128	 [split]
+PostLoopFooter__ctor_ead80	identical	0xfe060	0xfe010	80	 [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+LoopFooter__ctor_eadd0	identical	0xfe0b0	0xfe060	80	 [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+LoopFooter__clone	displacement-normalised-identical	0xfe100	0xfe0b0	96	1 branch words [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+LoopFooter__ctor_eae98	identical	0xfe160	0xfe110	80	 [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+LoopHeader__ctor_eaee8	identical	0xfe1b0	0xfe160	128	 [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+LoopHeader__clone	displacement-normalised-identical	0xfe230	0xfe1e0	96	1 branch words [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+LoopHeader__ctor_eafe4	identical	0xfe290	0xfe240	128	 [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
 IfFooter__ctor_eb068	identical	0xfe310	0xfe2c0	64	
 IfFooter__clone	displacement-normalised-identical	0xfe350	0xfe300	96	1 branch words
 IfFooter__ctor_eb124	identical	0xfe3b0	0xfe360	64	
@@ -1498,18 +1498,18 @@ Program__propagateMovThroughUses	displacement-normalised-identical	0x104c98	0x10
 pass_assign_slots	displacement-normalised-identical	0x105a54	0x105a04	524	1 branch words
 SelectWord__compose	identical	0x1032ac	0x10325c	188	
 SelectWord__isSplat	identical	0x103ba8	0x103b58	140	
-SelectWord__firstUsedComponent	identical	0x10599c	0x10594c	184	LUMPED(2 functions): 
-Lane__isValid	identical	0x10599c	0x10594c	184	LUMPED(2 functions): 
+SelectWord__firstUsedComponent	ambiguous	0x10599c	0x10594c	184	extent class would be identical; stock signature (23 instr) not found in h6 (h7 matches 0)
+Lane__isValid	ambiguous	0x10599c	0x10594c	184	extent class would be identical; stock signature occurs 10 times in both images (identical copies: 0x103c24,0x107dc4,0x117610,0x127500); pairing by order not decidable per row
 SelectWord__areCompatible	identical	0x105c60	0x105c10	192	
 SelectWord__matches	identical	0x105d20	0x105cd0	128	
-SelectWord__hasNonzeroLaneBytes	identical	0x105da0	0x105d50	416	LUMPED(3 functions): 
-laneBytes__mapTwoThreeToOne	identical	0x105da0	0x105d50	416	LUMPED(3 functions): 
-laneBytes__mergeOneAndTwo	identical	0x105da0	0x105d50	416	LUMPED(3 functions): 
+SelectWord__hasNonzeroLaneBytes	identical	0x105da0	0x105d50	64	 [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+laneBytes__mapTwoThreeToOne	identical	0x105de0	0x105d90	128	 [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+laneBytes__mergeOneAndTwo	identical	0x105e60	0x105e10	224	 [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
 SelectWord__markLanesWhereSecondIsOne	identical	0x105f40	0x105ef0	144	
 SelectWord__mergeWrittenLanes	identical	0x105fd0	0x105f80	144	
 SelectWord__fillUnusedLanes	identical	0x106060	0x106010	128	
-SelectWord__markEqualLanes	identical	0x1060e0	0x106090	144	 [split]
-laneBytes__commonSelect	identical	0x106170	0x106120	128	 [split]
+SelectWord__markEqualLanes	identical	0x1060e0	0x106090	144	 [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+laneBytes__commonSelect	identical	0x106170	0x106120	128	 [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
 SelectWord__firstWrittenComponent	identical	0x1061f0	0x1061a0	96	
 SelectWord__firstUnwrittenComponent	identical	0x106250	0x106200	96	
 IRInst__isLaneWritten	identical	0x1062b0	0x106260	32	
@@ -1525,16 +1525,16 @@ SelectWord__fillUnusedWithFirstUsed	identical	0x106570	0x106520	176
 SelectWord__canonicalize	identical	0x106620	0x1065d0	400	
 IRInst__clearSourceSelectsOfUnwrittenComponents	displacement-normalised-identical	0x1067b0	0x106760	192	1 branch words
 WriteMask__fromUsedComponents	identical	0x106870	0x106820	96	
-WriteMask__fromUsedLanes	changed	0x1068d0	0x106880	96	different size 96 vs 128 [split]
-LaneBytes__buildSelectWordOfZeroLanes	changed	0x106930	0x106900	112	different size 112 vs 128 [split]
-laneBytes__clearSetLanes	changed	0x1069a0	0x106980	96	different size 96 vs 112 [split]
+WriteMask__fromUsedLanes	changed	0x1068d0	0x106880	96	different size 96 vs 128: REAL (common prefix changed, tail not all nops) [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+LaneBytes__buildSelectWordOfZeroLanes	changed	0x106930	0x106900	112	different size 112 vs 128: REAL (common prefix changed, tail not all nops) [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+laneBytes__clearSetLanes	changed	0x1069a0	0x106980	96	different size 96 vs 112: REAL (common prefix changed, tail not all nops) [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
 SelectWord__splatComponent	identical	0x106a00	0x1069f0	96	
 SelectWord__isSingleComponentConstant	identical	0x106a60	0x106a50	96	
-IRInst__destIsSingleComponent	identical	0x106ac0	0x106ab0	16	 [split]
-laneMask__fromSelectBytes	identical	0x106ad0	0x106ac0	128	 [split]
-WriteMask__fromSelectWord	identical	0x106b50	0x106b40	96	 [split]
-laneBytes__selectWhereFirstIsOne	identical	0x106bb0	0x106ba0	128	 [split]
-laneMask__fromUsedLanes	identical	0x106c30	0x106c20	96	 [split]
+IRInst__destIsSingleComponent	identical	0x106ac0	0x106ab0	8	 [split by sizes]
+laneMask__fromSelectBytes	identical	0x106ac8	0x106ab8	136	 [split by sizes]
+WriteMask__fromSelectWord	identical	0x106b50	0x106b40	96	 [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+laneBytes__selectWhereFirstIsOne	identical	0x106bb0	0x106ba0	128	 [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+laneMask__fromUsedLanes	identical	0x106c30	0x106c20	96	 [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
 IRInst__countWrittenComponents	identical	0x106c90	0x106c80	112	
 IRInst__destSelectHasZeroLane	identical	0x106d00	0x106cf0	96	
 IRInst__destSelectLane3IsX	identical	0x106d60	0x106d50	48	
@@ -1895,8 +1895,8 @@ KhanChip__ctor_10e114	displacement-normalised-identical	0x121c30	0x121c20	176	4 
 FudoChip__ctor_10e1d8	displacement-normalised-identical	0x121ce0	0x121cd0	160	4 branch words
 FudoChip__ctor_10e2a0	displacement-normalised-identical	0x121d80	0x121d70	160	4 branch words
 RegKind__laneSourceCount	identical	0x121e20	0x121e10	80	
-Array__firstIndexOfEntry	identical	0x121e70	0x121e60	208	LUMPED(2 functions): 
-Lane__remapValue	identical	0x121e70	0x121e60	208	LUMPED(2 functions): 
+Array__firstIndexOfEntry	identical	0x121e70	0x121e60	112	 [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+Lane__remapValue	identical	0x121ee0	0x121ed0	96	 [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
 PackEntry__computeLaneMap	identical	0x121f40	0x121f30	176	
 Compare__ascendingByWrittenComponents	identical	0x121ff0	0x121fe0	80	
 Index__scaleForMode	identical	0x122040	0x122030	64	
@@ -1905,9 +1905,9 @@ Program__assignHwRegsToVertexLoads	displacement-normalised-identical	0x122090	0x
 IRInst__query68AndWord4fNotIn6_7	identical	0x1221a0	0x122190	112	
 IRInst__query68AndWord4fIs18	identical	0x122210	0x122200	96	
 IRInst__query68AndWord4fIn16_17	identical	0x122270	0x122260	112	
-IRInst__query68AndWord4fNotMasked	identical	0x1222e0	0x1222d0	160	 [split]
-LaneInfo__ctor_10e7b8	changed	0x122380	0x122370	112	13 differing words, 13 unnormalised (first at 0x122384) [split]
-LaneInfo__ctor_10e814	changed	0x1223f0	0x1223e0	112	13 differing words, 13 unnormalised (first at 0x1223f4) [split]
+IRInst__query68AndWord4fNotMasked	identical	0x1222e0	0x1222d0	160	 [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+LaneInfo__ctor_10e7b8	changed	0x122380	0x122370	112	13 differing words, 13 unnormalised (first at 0x122384) [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+LaneInfo__ctor_10e814	changed	0x1223f0	0x1223e0	112	13 differing words, 13 unnormalised (first at 0x1223f4) [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
 Compare__descendingByRemappedKey	identical	0x122460	0x122450	96	
 Compare__descendingByField140	identical	0x1224c0	0x1224b0	32	
 PackEntry__assignLaneSources	identical	0x1224e0	0x1224d0	144	
@@ -2276,21 +2276,21 @@ Resource__ctor_125d08	identical	0x13aeb0	0x13aea0	96
 Resource__ctor_125d60	identical	0x13af10	0x13af00	96	
 PrimitiveIndex__ctor_125db8	displacement-normalised-identical	0x13af70	0x13af60	320	3 branch words
 AddrIndexedSet__ctor_125f40	identical	0x13b0b0	0x13b0a0	80	
-AddrIndexedSet__ctor_125f94	identical	0x13b100	0x13b0f0	80	 [split]
-LoopRegister__ctor_125fe8	identical	0x13b150	0x13b140	80	 [split]
-LoopRegister__ctor_126034	identical	0x13b1a0	0x13b190	80	 [split]
-LoopIndexedOutputSet__ctor_126080	identical	0x13b1f0	0x13b1e0	112	 [split]
+AddrIndexedSet__ctor_125f94	identical	0x13b100	0x13b0f0	80	 [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+LoopRegister__ctor_125fe8	identical	0x13b150	0x13b140	80	 [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+LoopRegister__ctor_126034	identical	0x13b1a0	0x13b190	80	 [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+LoopIndexedOutputSet__ctor_126080	identical	0x13b1f0	0x13b1e0	112	 [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
 ExportAddress__ctor_1260f4	identical	0x13b260	0x13b250	96	
 ExportAddress__ctor_12614c	identical	0x13b2c0	0x13b2b0	96	
 ImmedConstBuffer__ctor_1261a4	identical	0x13b320	0x13b310	64	
 ImmedConstBuffer__ctor_1261e8	identical	0x13b360	0x13b350	64	
 ExportSlot__ctor_12622c	displacement-normalised-identical	0x13b3a0	0x13b390	288	3 branch words
-ExportSlot__ctor_126378	displacement-normalised-identical	0x13b4c0	0x13b4b0	288	3 branch words [split]
-LoopIndexedConstSet__ctor_1264c4	identical	0x13b5e0	0x13b5d0	112	 [split]
-LoopIndexedConstSet__ctor_126538	identical	0x13b650	0x13b640	112	 [split]
-LoopIndexedInputSet__ctor_1265ac	identical	0x13b6c0	0x13b6b0	112	 [split]
-LoopIndexedInputSet__ctor_126620	identical	0x13b730	0x13b720	112	 [split]
-LoopIndexedOutputSet__ctor_126694	identical	0x13b7a0	0x13b790	112	 [split]
+ExportSlot__ctor_126378	displacement-normalised-identical	0x13b4c0	0x13b4b0	288	3 branch words [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+LoopIndexedConstSet__ctor_1264c4	identical	0x13b5e0	0x13b5d0	112	 [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+LoopIndexedConstSet__ctor_126538	identical	0x13b650	0x13b640	112	 [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+LoopIndexedInputSet__ctor_1265ac	identical	0x13b6c0	0x13b6b0	112	 [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+LoopIndexedInputSet__ctor_126620	identical	0x13b730	0x13b720	112	 [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+LoopIndexedOutputSet__ctor_126694	identical	0x13b7a0	0x13b790	112	 [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
 RegKind__flagBit7	identical	0x13b810	0x13b800	32	
 RegKind__flagBit8	identical	0x13b830	0x13b820	32	
 RegKind__flagBit0	identical	0x13b850	0x13b840	32	
@@ -2308,8 +2308,8 @@ ImmedConstBuffer__vslot67	displacement-normalised-identical	0x13bb40	0x13bb30	11
 ImmedConstBuffer__vslot71	displacement-normalised-identical	0x13bbb0	0x13bba0	112	1 branch words
 ImmedConstBuffer__vslot35	displacement-normalised-identical	0x13bc20	0x13bc10	112	1 branch words
 ImmedConstBuffer__vslot167	displacement-normalised-identical	0x13bc90	0x13bc80	112	1 branch words
-ImmedConstBuffer__vslot171	displacement-normalised-identical	0x13bd00	0x13bcf0	112	1 branch words [split]
-LoopIndexedSet__ctor_126de4	displacement-normalised-identical	0x13bd70	0x13bd60	144	1 branch words [split]
+ImmedConstBuffer__vslot171	displacement-normalised-identical	0x13bd00	0x13bcf0	112	1 branch words [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+LoopIndexedSet__ctor_126de4	displacement-normalised-identical	0x13bd70	0x13bd60	144	1 branch words [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
 ImmedConstBuffer__vslot183	displacement-normalised-identical	0x13be00	0x13bdf0	112	1 branch words
 ImmedConstBuffer__vslot179	displacement-normalised-identical	0x13be70	0x13be60	112	1 branch words
 ImmedConstBuffer__vslot175	displacement-normalised-identical	0x13bee0	0x13bed0	112	1 branch words
@@ -2341,8 +2341,8 @@ VRegInfo__new_127994	displacement-normalised-identical	0x13c960	0x13c950	1120	31
 KhanPs__vslot21_appendRegisterBinding	identical	0x13cdc0	0x13cdb0	128	
 KhanPs__vslot78_getLimit_0x20Or0x40	identical	0x13ce40	0x13ce30	24	
 KhanPs__vslot76_getBindingLimit	identical	0x13ce58	0x13ce48	72	
-KhanPs__createSchedModels	displacement-normalised-identical	0x13cea0	0x13ce90	184	LUMPED(2 functions): 3 branch words
-LandingPad__resume_127fd8	displacement-normalised-identical	0x13cea0	0x13ce90	184	LUMPED(2 functions): 3 branch words
+KhanPs__createSchedModels	ambiguous	0x13cea0	0x13ce90	184	extent class would be displacement-normalised-identical; stock signature (45 instr) not found in h6 (h7 matches 0)
+LandingPad__resume_127fd8	ambiguous	0x13cea0	0x13ce90	184	extent class would be displacement-normalised-identical; stock signature (4 instr) not found in h6 (h7 matches 0)
 KhanChip__vslot2_setField2cTo0x100	identical	0x13cf58	0x13cf48	16	
 KhanPs__vslot62_lookupTableEntry	identical	0x13cf68	0x13cf58	20	
 KhanPs__vslot90_isProgramKind1	identical	0x13cf7c	0x13cf6c	20	
@@ -2369,7 +2369,7 @@ KhanVs__vslot99_matchesRegisterMapEntry	identical	0x13d818	0x13d808	48
 KhanVs__vslot35_publishLimitsAndBindingTables	displacement-normalised-identical	0x13d848	0x13d838	596	2 branch words
 KhanVs__getOpcodeTraits	identical	0x13da9c	0x13da8c	12	
 FudoVs__vslot8_failNotSupported	displacement-normalised-identical	0x13daa8	0x13da98	64	1 branch words
-KhanVs__vslot22_appendRegisterBindingWithLaneArrays	changed	0x13dae8	0x13dad8	124	different size 124 vs 128
+KhanVs__vslot22_appendRegisterBindingWithLaneArrays	changed	0x13dae8	0x13dad8	124	different size 124 vs 128: REAL (common prefix changed, tail not all nops)
 KhanVs__vslot21_appendRegisterBinding	identical	0x13db64	0x13db58	148	
 KhanVs__vslot100_appendIdentityRegisterBinding	identical	0x13dbf8	0x13dbec	108	
 KhanVs__vslot58_matchImmediateConstantCode	identical	0x13dc64	0x13dc58	352	
@@ -2387,8 +2387,8 @@ FudoVs__ctor_12a808	displacement-normalised-identical	0x140190	0x140184	276	1 br
 FudoVs__ctor_12a8bc	displacement-normalised-identical	0x1402a4	0x140298	440	4 branch words
 KhanVs__vslot96_installHardwareTables	identical	0x13e800	0x13e7f4	136	
 FudoVs__vslot96_installHardwareTables	identical	0x13e888	0x13e87c	248	
-KhanPs__vslot96_installHardwareTables	identical	0x13d680	0x13d670	16	LUMPED(2 functions): 
-Loop__unrollExceedsLimits	identical	0x13d680	0x13d670	16	LUMPED(2 functions): 
+KhanPs__vslot96_installHardwareTables	ambiguous	0x13d680	0x13d670	16	extent class would be identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+Loop__unrollExceedsLimits	ambiguous	0x13d680	0x13d670	16	extent class would be identical; stock signature (26 instr) not found in h6 (h7 matches 0)
 Compiler__noteUnrollCount	identical	0x13e980	0x13e974	36	
 IRInst__hasOperandKindClass1	displacement-normalised-identical	0x13e9a4	0x13e998	108	1 branch words
 pass_optimize_control_flow	displacement-normalised-identical	0x13ea10	0x13ea04	84	1 branch words
@@ -2400,21 +2400,21 @@ Program__mergeBlockWithSuccessor	displacement-normalised-identical	0x13ed78	0x13
 Block__walkToLoopFooter	displacement-normalised-identical	0x13ee70	0x13ee64	316	1 branch words
 Block__findRegionHeader	displacement-normalised-identical	0x13efac	0x13efa0	228	2 branch words
 Program__emitMovFromField8c	displacement-normalised-identical	0x13f090	0x13f084	152	5 branch words
-Program__emitMovFromFieldA4	displacement-normalised-identical	0x13f128	0x13f11c	140	LUMPED(2 functions): 5 branch words
-LoopInfo__setCounterPhi	displacement-normalised-identical	0x13f128	0x13f11c	140	LUMPED(2 functions): 5 branch words
+Program__emitMovFromFieldA4	ambiguous	0x13f128	0x13f11c	140	extent class would be displacement-normalised-identical; stock signature (33 instr) not found in h6 (h7 matches 0)
+LoopInfo__setCounterPhi	ambiguous	0x13f128	0x13f11c	140	extent class would be displacement-normalised-identical; stock signature (39 instr) not found in h6 (h7 matches 0)
 IRInst__swapCompareOperands	displacement-normalised-identical	0x14045c	0x140450	276	6 words, EA-resolved
 Program__removeUnreachableBlocks	displacement-normalised-identical	0x140570	0x140564	276	3 branch words
-Block__bridgePredecessorToSuccessor	displacement-normalised-identical	0x140684	0x140678	1244	LUMPED(3 functions): 27 branch words
-LoopInfo__convertToHardwareLoop	displacement-normalised-identical	0x140684	0x140678	1244	LUMPED(3 functions): 27 branch words
-LoopInfo__init	displacement-normalised-identical	0x140684	0x140678	1244	LUMPED(3 functions): 27 branch words
+Block__bridgePredecessorToSuccessor	ambiguous	0x140684	0x140678	1244	extent class would be displacement-normalised-identical; stock signature (23 instr) not found in h6 (h7 matches 0)
+LoopInfo__convertToHardwareLoop	ambiguous	0x140684	0x140678	1244	extent class would be displacement-normalised-identical; stock signature (56 instr) not found in h6 (h7 matches 0)
+LoopInfo__init	ambiguous	0x140684	0x140678	1244	extent class would be displacement-normalised-identical; stock signature (60 instr) not found in h6 (h7 matches 0)
 Program__collapseIfRegion	displacement-normalised-identical	0x140b60	0x140b54	1328	16 branch words
 Program__hasKillTexture	identical	0x141090	0x141084	72	
-FudoPs__vslot69_shouldFlattenIf	changed	0x146674	0x146668	524	different size 524 vs 520
+FudoPs__vslot69_shouldFlattenIf	changed	0x146674	0x146668	524	different size 524 vs 520: PADDING-ONLY (common 520-byte prefix displacement-normalised-identical, tail is nops)
 Program__isTrivialBranchRegion	displacement-normalised-identical	0x1410d8	0x1410cc	260	5 branch words
-Program__rebaseInstRegisters	displacement-normalised-identical	0x1411dc	0x1411d0	1428	LUMPED(4 functions): 30 branch words
-LoopInfo__matchCounterInit	displacement-normalised-identical	0x1411dc	0x1411d0	1428	LUMPED(4 functions): 30 branch words
-LoopInfo__matchCounterStep	displacement-normalised-identical	0x1411dc	0x1411d0	1428	LUMPED(4 functions): 30 branch words
-LoopInfo__matchExit	displacement-normalised-identical	0x1411dc	0x1411d0	1428	LUMPED(4 functions): 30 branch words
+Program__rebaseInstRegisters	ambiguous	0x1411dc	0x1411d0	1428	extent class would be displacement-normalised-identical; stock signature (115 instr) not found in h6 (h7 matches 0)
+LoopInfo__matchCounterInit	ambiguous	0x1411dc	0x1411d0	1428	extent class would be displacement-normalised-identical; stock signature (137 instr) not found in h6 (h7 matches 0)
+LoopInfo__matchCounterStep	ambiguous	0x1411dc	0x1411d0	1428	extent class would be displacement-normalised-identical; stock signature (82 instr) not found in h6 (h7 matches 0)
+LoopInfo__matchExit	ambiguous	0x1411dc	0x1411d0	1428	extent class would be displacement-normalised-identical; stock signature (238 instr) not found in h6 (h7 matches 0)
 pass_loop_trans	displacement-normalised-identical	0x145b44	0x145b38	748	9 branch words
 Program__removeDeadRegion	displacement-normalised-identical	0x141770	0x141764	824	3 branch words
 pass_flatten_ifs	displacement-normalised-identical	0x141aa8	0x141a9c	2820	48 branch words
@@ -2508,19 +2508,19 @@ InterferenceGraph__growNodeArray	displacement-normalised-identical	0x149f70	0x14
 InterferenceGraph__addNodes	displacement-normalised-identical	0x149d20	0x149d10	592	6 branch words
 RegAlloc__accumulateUseWeights	displacement-normalised-identical	0x14d0a0	0x14d090	1568	12 branch words
 BitSet__testRegisterLane	identical	0x14d6c0	0x14d6b0	432	
-IRInst__chainContainsOperandSource	identical	0x147420	0x147410	144	LUMPED(2 functions): 
-Liveness__applyInstEffect	identical	0x147420	0x147410	144	LUMPED(2 functions): 
-Program__freeBlockBitsets	displacement-normalised-identical	0x14d870	0x14d860	192	LUMPED(2 functions): 5 branch words
-Liveness__allocLiveTable	displacement-normalised-identical	0x14d870	0x14d860	192	LUMPED(2 functions): 5 branch words
+IRInst__chainContainsOperandSource	ambiguous	0x147420	0x147410	144	extent class would be identical; stock signature (31 instr) not found in h6 (h7 matches 0)
+Liveness__applyInstEffect	ambiguous	0x147420	0x147410	144	extent class would be identical; stock signature (91 instr) not found in h6 (h7 matches 0)
+Program__freeBlockBitsets	ambiguous	0x14d870	0x14d860	192	extent class would be displacement-normalised-identical; stock signature (44 instr) not found in h6 (h7 matches 0)
+Liveness__allocLiveTable	ambiguous	0x14d870	0x14d860	192	extent class would be displacement-normalised-identical; stock signature (68 instr) not found in h6 (h7 matches 0)
 IRInst__laneWrittenInChain	identical	0x147390	0x147380	144	
-IRInst__findLaneDefinition	identical	0x1475e0	0x1475d0	240	LUMPED(2 functions): 
-Liveness__markUsedBits	identical	0x1475e0	0x1475d0	240	LUMPED(2 functions): 
+IRInst__findLaneDefinition	ambiguous	0x1475e0	0x1475d0	240	extent class would be identical; stock signature (54 instr) not found in h6 (h7 matches 0)
+Liveness__markUsedBits	ambiguous	0x1475e0	0x1475d0	240	extent class would be identical; stock signature (193 instr) not found in h6 (h7 matches 0)
 HwLimits__computeBlockLiveness	displacement-normalised-identical	0x14e1f0	0x14e1e0	2480	8 branch words
 Program__finishUsevectorChain	identical	0x14eba0	0x14eb90	96	
 Mask__countSetBits4	identical	0x14ec00	0x14ebf0	64	
 Node__isNotAmong3	identical	0x14ec40	0x14ec30	48	
-IRInst__noUseBetween	identical	0x14ec70	0x14ec60	528	LUMPED(2 functions): 
-LaneStack__topFitsLaneCount	identical	0x14ec70	0x14ec60	528	LUMPED(2 functions): 
+IRInst__noUseBetween	identical	0x14ec70	0x14ec60	352	 [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+LaneStack__topFitsLaneCount	identical	0x14edd0	0x14edc0	176	 [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
 RewriteStack__topOrderFirstLane	identical	0x14ee80	0x14ee70	128	
 Block__findEnclosingIfHeader	displacement-normalised-identical	0x14ef00	0x14eef0	208	1 branch words
 IRInst__isOpcodeInSet139344	displacement-normalised-identical	0x14efd0	0x14efc0	368	1 words, EA-resolved
@@ -2743,8 +2743,8 @@ KeyLaneTable__hashByOpcode	identical	0x18b74c	0x18b73c	48
 KeyLaneTable__eqKeys	identical	0x18b77c	0x18b76c	324	
 ScopedExprTable__hashKey	identical	0x18b8c0	0x18b8b0	168	
 ScopedExprTable__eqKeys	displacement-normalised-identical	0x18b968	0x18b958	56	1 branch words
-returnZero_172dfc	identical	0x18b9a0	0x18b990	96	 [split]
-LaneMatchTable__eqKeys	identical	0x18ba00	0x18b9f0	28	 [split]
+returnZero_172dfc	identical	0x18b9a0	0x18b990	8	 [split by sizes]
+LaneMatchTable__eqKeys	identical	0x18b9a8	0x18b998	116	 [split by sizes]
 SwizzleTable__hashKey	identical	0x18ba1c	0x18ba0c	92	
 Compiler__nextValueNumber	identical	0x18ba78	0x18ba68	20	
 Compiler__nextNegativeValueNumber	identical	0x18ba8c	0x18ba7c	20	
@@ -2954,7 +2954,7 @@ KhanVs__peepholeCombine	displacement-normalised-identical	0x1a06e4	0x1a06d4	1484
 KhanVs__vslot27_optimizeInstruction	displacement-normalised-identical	0x1a0cb0	0x1a0ca0	120	1 branch words
 PackState__reset	identical	0x1a0d28	0x1a0d18	64	
 PackState__copy	identical	0x1a0d68	0x1a0d58	108	
-R520SchedModel__vslot2_reset	changed	0x1a86fc	0x1a86ec	96	different size 96 vs 100
+R520SchedModel__vslot2_reset	changed	0x1a86fc	0x1a86ec	96	different size 96 vs 100: REAL (common prefix changed, tail not all nops)
 KhanPs__vslot31_isNotTextureFetch	identical	0x1a0dd4	0x1a0dc4	60	
 KhanPs__vslot65_isEncodableSourceSwizzle	identical	0x1a0e10	0x1a0e00	152	
 SelectWord__isDefaultAfterCanonicalise	identical	0x1a0ea8	0x1a0e98	124	
@@ -3022,8 +3022,8 @@ TypedValueArray__init	identical	0x1aaf60	0x1aaf54	88
 TypedValueArray__createWrapping	identical	0x1ab058	0x1ab04c	124	
 ArenaObject__freeBuffer	identical	0x1aadd4	0x1aadc8	144	
 TypedValueArray__createForType	identical	0x1aafb8	0x1aafac	160	
-Arena__free	displacement-normalised-identical	0x1aad6c	0x1aad60	104	LUMPED(2 functions): 1 branch words
-List__freeAllNodes	displacement-normalised-identical	0x1aad6c	0x1aad60	104	LUMPED(2 functions): 1 branch words
+Arena__free	ambiguous	0x1aad6c	0x1aad60	104	extent class would be displacement-normalised-identical; stock signature (22 instr) not found in h6 (h7 matches 0)
+List__freeAllNodes	ambiguous	0x1aad6c	0x1aad60	104	extent class would be displacement-normalised-identical; stock signature (31 instr) not found in h6 (h7 matches 0)
 Arena__grow	displacement-normalised-identical	0x1aae64	0x1aae58	148	1 branch words
 Arena__alloc	identical	0x1aaef8	0x1aaeec	104	
 Arena__allocZeroed	displacement-normalised-identical	0x1ab12c	0x1ab120	68	1 branch words
@@ -3031,9 +3031,9 @@ Arena__bytesInUse	identical	0x1ab170	0x1ab164	84
 DList__isEmpty	identical	0x1ab1c4	0x1ab1b8	24	
 DListNode__unlinkAndDelete	identical	0x1ab1dc	0x1ab1d0	36	
 DList__insertBefore	identical	0x1aabc8	0x1aabbc	32	
-DList__pushBack	changed	0x1acefc	0x1acef0	36	different size 36 vs 44
+DList__pushBack	changed	0x1acefc	0x1acef0	36	different size 36 vs 44: REAL (common prefix changed, tail not all nops)
 DList__insertAfter	identical	0x1aac00	0x1aabf4	32	
-DList__pushFront	changed	0x1ae618	0x1ae614	88	different size 88 vs 96
+DList__pushFront	changed	0x1ae618	0x1ae614	88	different size 88 vs 96: REAL (common prefix changed, tail not all nops)
 DList__initSentinel	identical	0x1ab200	0x1ab1f4	16	
 DListNode__clear	identical	0x1ace94	0x1ace88	104	
 DList__unlink	identical	0x1aabe8	0x1aabdc	24	
@@ -3060,8 +3060,8 @@ disjointSetFindRoot	identical	0x1ac4b4	0x1ac4a8	88
 storeIndexedWord	identical	0x1ac50c	0x1ac500	12	
 psnOutputScaleCode	identical	0x1ac518	0x1ac50c	16	
 anyEnabledLaneSelectsW	identical	0x1ac528	0x1ac51c	108	
-anyEnabledLaneSelectsXyz	identical	0x1ac594	0x1ac588	108	LUMPED(2 functions): 
-lanesToRgbMask	identical	0x1ac594	0x1ac588	108	LUMPED(2 functions): 
+anyEnabledLaneSelectsXyz	ambiguous	0x1ac594	0x1ac588	108	extent class would be identical; stock signature (27 instr) not found in h6 (h7 matches 0)
+lanesToRgbMask	ambiguous	0x1ac594	0x1ac588	108	extent class would be identical; stock signature (14 instr) not found in h6 (h7 matches 0)
 packSourceModifier	identical	0x1ae670	0x1ae674	20	
 R300MachineAssembler__vslot12_assembleNodeAndMarkChildren	identical	0x1ae684	0x1ae688	280	
 R300MachineAssembler__vslot6_noOp	identical	0x1ae79c	0x1ae7a0	4	
@@ -3174,7 +3174,7 @@ R300VMachineAssembler__deleting_dtor	displacement-normalised-identical	0x1b40e0	
 R300VMachineAssembler__encodeDestinationWord	displacement-normalised-identical	0x1b4754	0x1b4758	1668	28 branch words
 R300VMachineAssembler__encodeSourceOperand	displacement-normalised-identical	0x1b4dd8	0x1b4ddc	3700	23 branch words
 R300VMachineAssembler__encodeDualMathOperands	displacement-normalised-identical	0x1b5c4c	0x1b5c50	2520	22 branch words
-R300VMachineAssembler__vslot14_assembleInstruction	changed	0x1b71a8	0x1b71ac	568	different size 568 vs 564
+R300VMachineAssembler__vslot14_assembleInstruction	changed	0x1b71a8	0x1b71ac	568	different size 568 vs 564: PADDING-ONLY (common 564-byte prefix displacement-normalised-identical, tail is nops)
 R300VMachineAssembler__getOrAllocateScratchRegister	displacement-normalised-identical	0x1b4194	0x1b4198	76	1 branch words
 R520VMachineAssembler__vslot33_noOp	identical	0x1b41e0	0x1b41e4	4	
 R520VMachineAssembler__vslot12_visitNode	displacement-normalised-identical	0x1b41e4	0x1b41e8	128	1 branch words
@@ -3287,8 +3287,8 @@ IRInst__dtor_1cdba4	identical	0x1bde50	0x1bde50	48
 Block__getKindName	identical	0x1bde80	0x1bde80	16	
 EntryBlock__getKindName	identical	0x1bde90	0x1bde90	16	
 AnyBlock__getKindName	identical	0x1bdea0	0x1bdea0	16	
-ExitBlock__getKindName	identical	0x1bdeb0	0x1bdeb0	16	 [split]
-LoopFooter__getKindName	identical	0x1bdec0	0x1bdec0	16	 [split]
+ExitBlock__getKindName	identical	0x1bdeb0	0x1bdeb0	16	 [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+LoopFooter__getKindName	identical	0x1bdec0	0x1bdec0	16	 [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
 PostLoopFooter__getKindName	identical	0x1bded0	0x1bded0	16	
 IfHeader__getKindName	identical	0x1bdee0	0x1bdee0	16	
 IfHeaderStatic__getKindName	identical	0x1bdef0	0x1bdef0	16	
@@ -3301,11 +3301,11 @@ EntryBlock__deleting_dtor	displacement-normalised-identical	0x1bdf50	0x1bdf50	11
 AnyBlock__dtor	displacement-normalised-identical	0x1bdfc0	0x1bdfc0	32	1 branch words
 AnyBlock__deleting_dtor	displacement-normalised-identical	0x1bdfe0	0x1bdfe0	112	2 branch words
 FuncEndBlock__dtor	displacement-normalised-identical	0x1be050	0x1be050	16	1 branch words
-FuncEndBlock__deleting_dtor	displacement-normalised-identical	0x1be060	0x1be060	368	LUMPED(5 functions): 8 branch words
-LoopHeader__dtor	displacement-normalised-identical	0x1be060	0x1be060	368	LUMPED(5 functions): 8 branch words
-LoopHeader__deleting_dtor	displacement-normalised-identical	0x1be060	0x1be060	368	LUMPED(5 functions): 8 branch words
-LoopFooter__dtor	displacement-normalised-identical	0x1be060	0x1be060	368	LUMPED(5 functions): 8 branch words
-LoopFooter__deleting_dtor	displacement-normalised-identical	0x1be060	0x1be060	368	LUMPED(5 functions): 8 branch words
+FuncEndBlock__deleting_dtor	displacement-normalised-identical	0x1be060	0x1be060	112	2 branch words [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+LoopHeader__dtor	displacement-normalised-identical	0x1be0d0	0x1be0d0	16	1 branch words [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+LoopHeader__deleting_dtor	displacement-normalised-identical	0x1be0e0	0x1be0e0	112	2 branch words [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+LoopFooter__dtor	displacement-normalised-identical	0x1be150	0x1be150	16	1 branch words [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+LoopFooter__deleting_dtor	displacement-normalised-identical	0x1be160	0x1be160	112	2 branch words [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
 PostLoopFooter__dtor	displacement-normalised-identical	0x1be1d0	0x1be1d0	16	1 branch words
 PostLoopFooter__deleting_dtor	displacement-normalised-identical	0x1be1e0	0x1be1e0	112	2 branch words
 IfHeader__dtor_1ce158	displacement-normalised-identical	0x1be250	0x1be250	16	1 branch words
@@ -3978,11 +3978,11 @@ TempValue__dtor_1d7ab8	identical	0x1c4000	0x1c4000	32
 Physical__dtor	identical	0x1c4020	0x1c4020	32	
 Physical__deleting_dtor	displacement-normalised-identical	0x1c4040	0x1c4040	48	1 branch words
 AddrIndexedSet__dtor	identical	0x1c4070	0x1c4070	32	
-AddrIndexedSet__deleting_dtor	displacement-normalised-identical	0x1c4090	0x1c4090	48	1 branch words [split]
-LoopRegister__dtor	identical	0x1c40c0	0x1c40c0	32	 [split]
-LoopRegister__deleting_dtor	displacement-normalised-identical	0x1c40e0	0x1c40e0	48	1 branch words [split]
-LoopIndexedSet__dtor	identical	0x1c4110	0x1c4110	32	 [split]
-LoopIndexedSet__deleting_dtor	displacement-normalised-identical	0x1c4130	0x1c4130	48	1 branch words [split]
+AddrIndexedSet__deleting_dtor	displacement-normalised-identical	0x1c4090	0x1c4090	48	1 branch words [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+LoopRegister__dtor	identical	0x1c40c0	0x1c40c0	32	 [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+LoopRegister__deleting_dtor	displacement-normalised-identical	0x1c40e0	0x1c40e0	48	1 branch words [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+LoopIndexedSet__dtor	identical	0x1c4110	0x1c4110	32	 [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+LoopIndexedSet__deleting_dtor	displacement-normalised-identical	0x1c4130	0x1c4130	48	1 branch words [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
 ExportAddress__dtor	identical	0x1c4160	0x1c4160	32	
 ExportAddress__deleting_dtor	displacement-normalised-identical	0x1c4180	0x1c4180	48	1 branch words
 ExportValue__dtor	identical	0x1c41b0	0x1c41b0	32	
@@ -3999,13 +3999,13 @@ VertexRegister__dtor	identical	0x1c4340	0x1c4340	32
 VertexRegister__deleting_dtor	displacement-normalised-identical	0x1c4360	0x1c4360	48	1 branch words
 FixedValue__dtor	identical	0x1c4390	0x1c4390	32	
 FixedValue__deleting_dtor	displacement-normalised-identical	0x1c43b0	0x1c43b0	48	1 branch words
-ImmedConstBuffer__dtor	identical	0x1c43e0	0x1c43e0	32	 [split]
-LoopIndexedConstSet__dtor	identical	0x1c4400	0x1c4400	48	 [split]
-LoopIndexedConstSet__deleting_dtor	displacement-normalised-identical	0x1c4430	0x1c4430	64	1 branch words [split]
-LoopIndexedInputSet__dtor	identical	0x1c4470	0x1c4470	48	 [split]
-LoopIndexedInputSet__deleting_dtor	displacement-normalised-identical	0x1c44a0	0x1c44a0	64	1 branch words [split]
-LoopIndexedOutputSet__dtor	identical	0x1c44e0	0x1c44e0	48	 [split]
-LoopIndexedOutputSet__deleting_dtor	displacement-normalised-identical	0x1c4510	0x1c4510	64	1 branch words [split]
+ImmedConstBuffer__dtor	identical	0x1c43e0	0x1c43e0	32	 [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+LoopIndexedConstSet__dtor	identical	0x1c4400	0x1c4400	48	 [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+LoopIndexedConstSet__deleting_dtor	displacement-normalised-identical	0x1c4430	0x1c4430	64	1 branch words [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+LoopIndexedInputSet__dtor	identical	0x1c4470	0x1c4470	48	 [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+LoopIndexedInputSet__deleting_dtor	displacement-normalised-identical	0x1c44a0	0x1c44a0	64	1 branch words [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+LoopIndexedOutputSet__dtor	identical	0x1c44e0	0x1c44e0	48	 [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
+LoopIndexedOutputSet__deleting_dtor	displacement-normalised-identical	0x1c4510	0x1c4510	64	1 branch words [split by boundary-count (k-1 function-start candidates in both images; membership by corpus order)]
 KhanPs__deleting_dtor	identical	0x1c4550	0x1c4550	32	
 KhanChip__deleting_dtor	identical	0x1c4570	0x1c4570	32	
 KhanChip__dtor	identical	0x1c4590	0x1c4590	32	

@@ -1,44 +1,44 @@
 row	class	h6_addr	h7_addr	extent_bytes	note
 dyld_stub_binding_helper	identical	0x1464	0x1464	48	
-__dyld_func_lookup	identical	0x1494	0x1494	32	LUMPED(39 functions): 
-_cxa_atexit_check_2	identical	0x1494	0x1494	32	LUMPED(39 functions): 
-_cxa_atexit_check_1	identical	0x1494	0x1494	32	LUMPED(39 functions): 
-_check_cxa_atexit	identical	0x1494	0x1494	32	LUMPED(39 functions): 
-_find_atexit_10_3	identical	0x1494	0x1494	32	LUMPED(39 functions): 
-pic_jump_strcmp_1424	identical	0x1494	0x1494	32	LUMPED(39 functions): 
-pic_jump_dyld_func_lookup_1444	identical	0x1494	0x1494	32	LUMPED(39 functions): 
-_get_globals	identical	0x1494	0x1494	32	LUMPED(39 functions): 
-pic_jump_keymgr_set_and_unlock_processwide_ptr_1674	identical	0x1494	0x1494	32	LUMPED(39 functions): 
-pic_jump_check_cxa_atexit_1694	identical	0x1494	0x1494	32	LUMPED(39 functions): 
-pic_jump_dlsym_16b4	identical	0x1494	0x1494	32	LUMPED(39 functions): 
-pic_jump_find_atexit_10_3_16d4	identical	0x1494	0x1494	32	LUMPED(39 functions): 
-pic_jump_dlopen_16f4	identical	0x1494	0x1494	32	LUMPED(39 functions): 
-pic_jump_calloc_1714	identical	0x1494	0x1494	32	LUMPED(39 functions): 
-pic_jump_keymgr_get_and_lock_processwide_ptr_1734	identical	0x1494	0x1494	32	LUMPED(39 functions): 
-_add_routine	identical	0x1494	0x1494	32	LUMPED(39 functions): 
-pic_jump_keymgr_set_and_unlock_processwide_ptr_1860	identical	0x1494	0x1494	32	LUMPED(39 functions): 
-pic_jump_malloc_1880	identical	0x1494	0x1494	32	LUMPED(39 functions): 
-_run_routines	identical	0x1494	0x1494	32	LUMPED(39 functions): 
-pic_jump_keymgr_get_and_lock_processwide_ptr_19c4	identical	0x1494	0x1494	32	LUMPED(39 functions): 
-pic_jump_free_19e4	identical	0x1494	0x1494	32	LUMPED(39 functions): 
-pic_jump_keymgr_set_and_unlock_processwide_ptr_1a04	identical	0x1494	0x1494	32	LUMPED(39 functions): 
-_cxa_atexit_wrapper	identical	0x1494	0x1494	32	LUMPED(39 functions): 
-pic_jump_run_routines_1b5c	identical	0x1494	0x1494	32	LUMPED(39 functions): 
-pic_jump_keymgr_set_and_unlock_processwide_ptr_1b7c	identical	0x1494	0x1494	32	LUMPED(39 functions): 
-pic_jump_keymgr_get_and_lock_processwide_ptr_1b9c	identical	0x1494	0x1494	32	LUMPED(39 functions): 
-_our_atexit	identical	0x1494	0x1494	32	LUMPED(39 functions): 
-pic_jump_keymgr_set_and_unlock_processwide_ptr_1c78	identical	0x1494	0x1494	32	LUMPED(39 functions): 
-pic_jump_run_routines_1c98	identical	0x1494	0x1494	32	LUMPED(39 functions): 
-pic_jump_keymgr_get_and_lock_processwide_ptr_1cb8	identical	0x1494	0x1494	32	LUMPED(39 functions): 
-_atexit_common	identical	0x1494	0x1494	32	LUMPED(39 functions): 
-pic_jump_malloc_1f78	identical	0x1494	0x1494	32	LUMPED(39 functions): 
-pic_jump_keymgr_set_and_unlock_processwide_ptr_1f98	identical	0x1494	0x1494	32	LUMPED(39 functions): 
-pic_jump_add_routine_1fb8	identical	0x1494	0x1494	32	LUMPED(39 functions): 
-pic_jump_get_globals_1fd8	identical	0x1494	0x1494	32	LUMPED(39 functions): 
-___cxa_atexit	identical	0x1494	0x1494	32	LUMPED(39 functions): 
-pic_jump_atexit_common_2058	identical	0x1494	0x1494	32	LUMPED(39 functions): 
-_atexit	identical	0x1494	0x1494	32	LUMPED(39 functions): 
-pic_jump_atexit_common_20d4	identical	0x1494	0x1494	32	LUMPED(39 functions): 
+__dyld_func_lookup	identical	0x1494	0x1494	32	 [located by stock-signature match, unique in h6 and h7]
+_cxa_atexit_check_2	ambiguous	0x1494	0x1494	32	extent class would be identical; stock signature (10 instr) not found in h6 (h7 matches 0)
+_cxa_atexit_check_1	ambiguous	0x1494	0x1494	32	extent class would be identical; stock signature (30 instr) not found in h6 (h7 matches 0)
+_check_cxa_atexit	ambiguous	0x1494	0x1494	32	extent class would be identical; stock signature (51 instr) not found in h6 (h7 matches 0)
+_find_atexit_10_3	ambiguous	0x1494	0x1494	32	extent class would be identical; stock signature (126 instr) not found in h6 (h7 matches 0)
+pic_jump_strcmp_1424	ambiguous	0x1494	0x1494	32	extent class would be identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+pic_jump_dyld_func_lookup_1444	ambiguous	0x1494	0x1494	32	extent class would be identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+_get_globals	ambiguous	0x1494	0x1494	32	extent class would be identical; stock signature (132 instr) not found in h6 (h7 matches 0)
+pic_jump_keymgr_set_and_unlock_processwide_ptr_1674	ambiguous	0x1494	0x1494	32	extent class would be identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+pic_jump_check_cxa_atexit_1694	ambiguous	0x1494	0x1494	32	extent class would be identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+pic_jump_dlsym_16b4	ambiguous	0x1494	0x1494	32	extent class would be identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+pic_jump_find_atexit_10_3_16d4	ambiguous	0x1494	0x1494	32	extent class would be identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+pic_jump_dlopen_16f4	ambiguous	0x1494	0x1494	32	extent class would be identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+pic_jump_calloc_1714	ambiguous	0x1494	0x1494	32	extent class would be identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+pic_jump_keymgr_get_and_lock_processwide_ptr_1734	ambiguous	0x1494	0x1494	32	extent class would be identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+_add_routine	ambiguous	0x1494	0x1494	32	extent class would be identical; stock signature (67 instr) not found in h6 (h7 matches 0)
+pic_jump_keymgr_set_and_unlock_processwide_ptr_1860	ambiguous	0x1494	0x1494	32	extent class would be identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+pic_jump_malloc_1880	ambiguous	0x1494	0x1494	32	extent class would be identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+_run_routines	ambiguous	0x1494	0x1494	32	extent class would be identical; stock signature (73 instr) not found in h6 (h7 matches 0)
+pic_jump_keymgr_get_and_lock_processwide_ptr_19c4	ambiguous	0x1494	0x1494	32	extent class would be identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+pic_jump_free_19e4	ambiguous	0x1494	0x1494	32	extent class would be identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+pic_jump_keymgr_set_and_unlock_processwide_ptr_1a04	ambiguous	0x1494	0x1494	32	extent class would be identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+_cxa_atexit_wrapper	ambiguous	0x1494	0x1494	32	extent class would be identical; stock signature (78 instr) not found in h6 (h7 matches 0)
+pic_jump_run_routines_1b5c	ambiguous	0x1494	0x1494	32	extent class would be identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+pic_jump_keymgr_set_and_unlock_processwide_ptr_1b7c	ambiguous	0x1494	0x1494	32	extent class would be identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+pic_jump_keymgr_get_and_lock_processwide_ptr_1b9c	ambiguous	0x1494	0x1494	32	extent class would be identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+_our_atexit	ambiguous	0x1494	0x1494	32	extent class would be identical; stock signature (47 instr) not found in h6 (h7 matches 0)
+pic_jump_keymgr_set_and_unlock_processwide_ptr_1c78	ambiguous	0x1494	0x1494	32	extent class would be identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+pic_jump_run_routines_1c98	ambiguous	0x1494	0x1494	32	extent class would be identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+pic_jump_keymgr_get_and_lock_processwide_ptr_1cb8	ambiguous	0x1494	0x1494	32	extent class would be identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+_atexit_common	ambiguous	0x1494	0x1494	32	extent class would be identical; stock signature (168 instr) not found in h6 (h7 matches 0)
+pic_jump_malloc_1f78	ambiguous	0x1494	0x1494	32	extent class would be identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+pic_jump_keymgr_set_and_unlock_processwide_ptr_1f98	ambiguous	0x1494	0x1494	32	extent class would be identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+pic_jump_add_routine_1fb8	ambiguous	0x1494	0x1494	32	extent class would be identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+pic_jump_get_globals_1fd8	ambiguous	0x1494	0x1494	32	extent class would be identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+___cxa_atexit	ambiguous	0x1494	0x1494	32	extent class would be identical; stock signature (24 instr) not found in h6 (h7 matches 0)
+pic_jump_atexit_common_2058	ambiguous	0x1494	0x1494	32	extent class would be identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+_atexit	ambiguous	0x1494	0x1494	32	extent class would be identical; stock signature (23 instr) not found in h6 (h7 matches 0)
+pic_jump_atexit_common_20d4	ambiguous	0x1494	0x1494	32	extent class would be identical; stock signature (8 instr) not found in h6 (h7 matches 0)
 _AVACreateRenderer	identical	0x14b4	0x14b4	1164	
 ava_destroy_renderer	identical	0x1940	0x1940	176	
 _AVACreateRendererDisplayExt	identical	0x19f0	0x19f0	304	
@@ -91,30 +91,30 @@ ava_end_picture	displacement-normalised-identical	0xe21c	0xe21c	2504	2 branch wo
 ava_reserve_list_words	identical	0xebe4	0xebe4	624	
 ava_emit_macroblock	identical	0xee54	0xee54	748	
 ava_begin_reservation	identical	0xf140	0xf140	856	
-ava_clear_list_marker	changed	0xf498	0xf498	64	different size 64 vs 76
+ava_clear_list_marker	changed	0xf498	0xf498	64	different size 64 vs 76: REAL (common prefix changed, tail not all nops)
 ava_emit_mb_motion_vectors	identical	0xf4d8	0xf4e4	10628	
-ava_get_driver_name	changed	0x11e5c	0x11e68	52	1 differing words, 1 unnormalised (first at 0x11e7c)
+ava_get_driver_name	displacement-normalised-identical	0x11e5c	0x11e68	52	1 words, EA-resolved
 ava_noop_9690	identical	0x11e90	0x11e9c	36	
 ava_emit_state_preamble	identical	0x11eb4	0x11ec0	164	
 ava_emit_shader_stage_setup	identical	0x11f58	0x11f64	1024	
 ava_emit_register_data	identical	0x12358	0x12364	160	
 ava_emit_us_vector_data	identical	0x123f8	0x12404	128	
 ava_emit_shader_constants	identical	0x12478	0x12484	424	
-ava_emit_textured_quad	changed	0x12620	0x1262c	1036	6 differing words, 4 unnormalised (first at 0x126c4)
-ava_render_hue_saturation_pass	changed	0x12a58	0x12a64	2808	42 differing words, 36 unnormalised (first at 0x12a88)
-ava_render_brightness_contrast_pass	changed	0x1357c	0x13588	2124	27 differing words, 23 unnormalised (first at 0x135a8)
-ava_render_convert_frame	changed	0x13dc8	0x13dd4	2544	10 differing words, 6 unnormalised (first at 0x13df4)
-ava_render_convert_frame_yuv2	changed	0x147b8	0x147c4	2388	9 differing words, 5 unnormalised (first at 0x147e4)
-ava_render_scale_pass	changed	0x1510c	0x15118	7476	90 differing words, 54 unnormalised (first at 0x15428)
-ava_render_source_rect_pass	changed	0x16e40	0x16e4c	2208	16 differing words, 9 unnormalised (first at 0x16edc)
-ava_render_pass_47	changed	0x176e0	0x176ec	1848	9 differing words, 5 unnormalised (first at 0x17718)
+ava_emit_textured_quad	displacement-normalised-identical	0x12620	0x1262c	1036	6 words, EA-resolved
+ava_render_hue_saturation_pass	displacement-normalised-identical	0x12a58	0x12a64	2808	42 words, EA-resolved
+ava_render_brightness_contrast_pass	displacement-normalised-identical	0x1357c	0x13588	2124	27 words, EA-resolved
+ava_render_convert_frame	displacement-normalised-identical	0x13dc8	0x13dd4	2544	10 words, EA-resolved
+ava_render_convert_frame_yuv2	displacement-normalised-identical	0x147b8	0x147c4	2388	9 words, EA-resolved
+ava_render_scale_pass	displacement-normalised-identical	0x1510c	0x15118	7476	90 words, EA-resolved
+ava_render_source_rect_pass	displacement-normalised-identical	0x16e40	0x16e4c	2208	16 words, EA-resolved
+ava_render_pass_47	displacement-normalised-identical	0x176e0	0x176ec	1848	9 words, EA-resolved
 ava_dcache_flush_range	identical	0x17e18	0x17e24	228	
 ava_dcache_flush_range_sync	identical	0x17efc	0x17f08	236	
-ava_emit_deint_enable_packet	changed	0x17fe8	0x17ff4	944	4 differing words, 2 unnormalised (first at 0x1800c)
-ava_emit_deint_field_quad	changed	0x18398	0x183a4	1516	10 differing words, 8 unnormalised (first at 0x18668)
-ava_render_deinterlace_pass	changed	0x18984	0x18990	3088	38 differing words, 36 unnormalised (first at 0x189b4)
+ava_emit_deint_enable_packet	displacement-normalised-identical	0x17fe8	0x17ff4	944	4 words, EA-resolved
+ava_emit_deint_field_quad	displacement-normalised-identical	0x18398	0x183a4	1516	10 words, EA-resolved
+ava_render_deinterlace_pass	displacement-normalised-identical	0x18984	0x18990	3088	38 words, EA-resolved
 ava_deinterlace_frame	identical	0x19594	0x195a0	168	
-ava_render_subpicture_pass	changed	0x1963c	0x19648	2796	25 differing words, 18 unnormalised (first at 0x196b0)
+ava_render_subpicture_pass	displacement-normalised-identical	0x1963c	0x19648	2796	25 words, EA-resolved
 _savef24	identical	0x1a128	0x1a134	24	
 _savef27	identical	0x1a140	0x1a14c	24	
 _savef28	identical	0x1a158	0x1a164	24	

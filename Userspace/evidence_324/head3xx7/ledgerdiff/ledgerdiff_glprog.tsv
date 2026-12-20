@@ -98,10 +98,10 @@ _PPParserMacroSetReplaceString	displacement-normalised-identical	0xca60	0xca50	8
 _PPParserMacroGetReplaceString	displacement-normalised-identical	0xcc40	0xcc30	416	4 branch words
 _PPParserParseSwizzleCode	identical	0xcde0	0xcdd0	992	
 __dyld_func_lookup	displacement-normalised-identical	0x1198	0x1188	32	1 words, EA-resolved
-___initialize_Cplusplus	displacement-normalised-identical	0x11b8	0x11a8	92	LUMPED(4 functions): 2 words, EA-resolved
-_dyld_func_lookup_call_97b85470	displacement-normalised-identical	0x11b8	0x11a8	92	LUMPED(4 functions): 2 words, EA-resolved
-InitProcess	displacement-normalised-identical	0x11b8	0x11a8	92	LUMPED(4 functions): 2 words, EA-resolved
-DetachProcess	displacement-normalised-identical	0x11b8	0x11a8	92	LUMPED(4 functions): 2 words, EA-resolved
+___initialize_Cplusplus	ambiguous	0x11b8	0x11a8	92	extent class would be displacement-normalised-identical; stock signature (22 instr) not found in h6 (h7 matches 0)
+_dyld_func_lookup_call_97b85470	ambiguous	0x11b8	0x11a8	92	extent class would be displacement-normalised-identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+InitProcess	identical	0xd1c0	0xd1b0	48	
+DetachProcess	identical	0xd1f0	0xd1e0	48	
 _InitStringTable	displacement-normalised-identical	0xd220	0xd210	96	1 branch words
 _FreeStringTable	displacement-normalised-identical	0xd280	0xd270	96	1 branch words
 _HashString	identical	0xd2e0	0xd2d0	80	
@@ -205,160 +205,160 @@ _scan_token	displacement-normalised-identical	0x13e30	0x13e20	304	3 words, EA-re
 _ReadFromTokenStream	displacement-normalised-identical	0x13f60	0x13f50	192	3 words, EA-resolved
 _reget_token__body	displacement-normalised-identical	0x14020	0x14010	112	3 words, EA-resolved
 _UngetToken	displacement-normalised-identical	0x14090	0x14080	176	5 words, EA-resolved
-_DumpTokenStream	displacement-normalised-identical	0x14140	0x14130	352	LUMPED(5 functions): 6 words, EA-resolved
-TBuiltIns__getNumStringArrays	displacement-normalised-identical	0x14140	0x14130	352	LUMPED(5 functions): 6 words, EA-resolved
-TBuiltIns__getStringArray	displacement-normalised-identical	0x14140	0x14130	352	LUMPED(5 functions): 6 words, EA-resolved
-TBuiltIns__getStringSizeArray	displacement-normalised-identical	0x14140	0x14130	352	LUMPED(5 functions): 6 words, EA-resolved
-TBuiltIns__getNumStrings	displacement-normalised-identical	0x14140	0x14130	352	LUMPED(5 functions): 6 words, EA-resolved
+_DumpTokenStream	displacement-normalised-identical	0x14140	0x14130	352	6 words, EA-resolved
+TBuiltIns__getNumStringArrays	identical	0x142a0	0x14290	32	
+TBuiltIns__getStringArray	displacement-normalised-identical	0x142c0	0x142b0	288	9 words, EA-resolved
+TBuiltIns__getStringSizeArray	displacement-normalised-identical	0x143e0	0x143d0	288	9 words, EA-resolved
+TBuiltIns__getNumStrings	identical	0x14500	0x144f0	240	
 __ZN9TBuiltIns10initializeEv	identical	0x145f0	0x145e0	16	
 __ZN9TBuiltIns10initializeERK16TBuiltInResource	identical	0x14600	0x145f0	16	
 __Z16IdentifyBuiltIns11EShLanguageR12TSymbolTable	displacement-normalised-identical	0x14610	0x14600	5360	50 words, EA-resolved
-__Z16IdentifyBuiltIns11EShLanguageR12TSymbolTableRK16TBuiltInResource	displacement-normalised-identical	0x15b00	0x15af0	112	1 words, EA-resolved [split]
-GetPreprocessorBuiltinString	changed	0x15b70	0x15b60	384	6 differing words, 2 unnormalised (first at 0x15bb4) [split]
+__Z16IdentifyBuiltIns11EShLanguageR12TSymbolTableRK16TBuiltInResource	displacement-normalised-identical	0x15b00	0x15af0	496	7 words, EA-resolved
+GetPreprocessorBuiltinString	displacement-normalised-identical	0x15cf0	0x15ce0	32	1 words, EA-resolved
 __ZN13TInfoSinkBase6appendEPKc	displacement-normalised-identical	0x15d10	0x15d00	240	6 words, EA-resolved
 __ZN13TInfoSinkBase6appendEic	displacement-normalised-identical	0x15e00	0x15df0	224	4 words, EA-resolved
 __ZN13TInfoSinkBase6appendERKSs	displacement-normalised-identical	0x15ee0	0x15ed0	240	5 words, EA-resolved
-__ZN13TInfoSinkBase6appendERKSbIcSt11char_traitsIcE14pool_allocatorIcEE	displacement-normalised-identical	0x15fd0	0x15fc0	288	LUMPED(10 functions): 7 words, EA-resolved
-TIntermediate__addSymbol	displacement-normalised-identical	0x15fd0	0x15fc0	288	LUMPED(10 functions): 7 words, EA-resolved
-TIntermediate__addBinaryMath	displacement-normalised-identical	0x15fd0	0x15fc0	288	LUMPED(10 functions): 7 words, EA-resolved
-TIntermediate__addAssign	displacement-normalised-identical	0x15fd0	0x15fc0	288	LUMPED(10 functions): 7 words, EA-resolved
-TIntermediate__addIndex	displacement-normalised-identical	0x15fd0	0x15fc0	288	LUMPED(10 functions): 7 words, EA-resolved
-TIntermediate__addUnaryMath	displacement-normalised-identical	0x15fd0	0x15fc0	288	LUMPED(10 functions): 7 words, EA-resolved
-TIntermediate__setAggregateOperator	displacement-normalised-identical	0x15fd0	0x15fc0	288	LUMPED(10 functions): 7 words, EA-resolved
-TIntermediate__addConversion	displacement-normalised-identical	0x15fd0	0x15fc0	288	LUMPED(10 functions): 7 words, EA-resolved
-TIntermediate__growAggregate	displacement-normalised-identical	0x15fd0	0x15fc0	288	LUMPED(10 functions): 7 words, EA-resolved
-TIntermediate__makeAggregate	displacement-normalised-identical	0x15fd0	0x15fc0	288	LUMPED(10 functions): 7 words, EA-resolved
-__ZN13TIntermediate12addSelectionEP12TIntermTyped15TIntermNodePairi	identical	0x16d90	0x16d80	208	 [split]
-TIntermediate__addComma	changed	0x16e60	0x16e50	224	3 differing words, 3 unnormalised (first at 0x16e80) [split]
-__ZN13TIntermediate12addSelectionEP12TIntermTypedS1_S1_i	displacement-normalised-identical	0x182a0	0x18290	768	LUMPED(4 functions): 5 words, EA-resolved
-TIntermediate__addConstantUnion	displacement-normalised-identical	0x182a0	0x18290	768	LUMPED(4 functions): 5 words, EA-resolved
-TIntermediate__addSwizzle	displacement-normalised-identical	0x182a0	0x18290	768	LUMPED(4 functions): 5 words, EA-resolved
-TIntermediate__addLoop	displacement-normalised-identical	0x182a0	0x18290	768	LUMPED(4 functions): 5 words, EA-resolved
+__ZN13TInfoSinkBase6appendERKSbIcSt11char_traitsIcE14pool_allocatorIcEE	displacement-normalised-identical	0x15fd0	0x15fc0	288	7 words, EA-resolved
+TIntermediate__addSymbol	displacement-normalised-identical	0x160f0	0x160e0	432	5 words, EA-resolved
+TIntermediate__addBinaryMath	displacement-normalised-identical	0x18fe0	0x18fd0	2368	14 words, EA-resolved
+TIntermediate__addAssign	displacement-normalised-identical	0x18d90	0x18d80	592	4 words, EA-resolved
+TIntermediate__addIndex	displacement-normalised-identical	0x162a0	0x16290	336	3 words, EA-resolved
+TIntermediate__addUnaryMath	displacement-normalised-identical	0x185a0	0x18590	2032	20 words, EA-resolved
+TIntermediate__setAggregateOperator	displacement-normalised-identical	0x163f0	0x163e0	896	9 words, EA-resolved
+TIntermediate__addConversion	displacement-normalised-identical	0x175c0	0x175b0	3296	23 words, EA-resolved
+TIntermediate__growAggregate	displacement-normalised-identical	0x168e0	0x168d0	672	6 words, EA-resolved
+TIntermediate__makeAggregate	displacement-normalised-identical	0x16b80	0x16b70	528	5 words, EA-resolved
+__ZN13TIntermediate12addSelectionEP12TIntermTyped15TIntermNodePairi	displacement-normalised-identical	0x16d90	0x16d80	432	3 words, EA-resolved
+TIntermediate__addComma	displacement-normalised-identical	0x16f40	0x16f30	416	2 words, EA-resolved
+__ZN13TIntermediate12addSelectionEP12TIntermTypedS1_S1_i	displacement-normalised-identical	0x182a0	0x18290	768	5 words, EA-resolved
+TIntermediate__addConstantUnion	displacement-normalised-identical	0x16770	0x16760	368	3 words, EA-resolved
+TIntermediate__addSwizzle	displacement-normalised-identical	0x170e0	0x170d0	736	5 words, EA-resolved
+TIntermediate__addLoop	displacement-normalised-identical	0x173c0	0x173b0	144	1 words, EA-resolved
 __ZN13TIntermediate9addBranchE9TOperatori	identical	0x174d0	0x174c0	16	
-__ZN13TIntermediate9addBranchE9TOperatorP12TIntermTypedi	displacement-normalised-identical	0x17450	0x17440	128	LUMPED(12 functions): 1 words, EA-resolved
-TIntermediate__postProcess	displacement-normalised-identical	0x17450	0x17440	128	LUMPED(12 functions): 1 words, EA-resolved
-TIntermediate__remove	displacement-normalised-identical	0x17450	0x17440	128	LUMPED(12 functions): 1 words, EA-resolved
-TIntermOperator__modifiesState	displacement-normalised-identical	0x17450	0x17440	128	LUMPED(12 functions): 1 words, EA-resolved
-TIntermOperator__isConstructor	displacement-normalised-identical	0x17450	0x17440	128	LUMPED(12 functions): 1 words, EA-resolved
-TIntermUnary__promote	displacement-normalised-identical	0x17450	0x17440	128	LUMPED(12 functions): 1 words, EA-resolved
-TIntermBinary__promote	displacement-normalised-identical	0x17450	0x17440	128	LUMPED(12 functions): 1 words, EA-resolved
-compareStructure	displacement-normalised-identical	0x17450	0x17440	128	LUMPED(12 functions): 1 words, EA-resolved
-TIntermConstantUnion__fold	displacement-normalised-identical	0x17450	0x17440	128	LUMPED(12 functions): 1 words, EA-resolved
-TIntermediate__changeAggrToTempConst	displacement-normalised-identical	0x17450	0x17440	128	LUMPED(12 functions): 1 words, EA-resolved
-TIntermediate__copyConstUnion	displacement-normalised-identical	0x17450	0x17440	128	LUMPED(12 functions): 1 words, EA-resolved
-TIntermediate__promoteConstantUnion	displacement-normalised-identical	0x17450	0x17440	128	LUMPED(12 functions): 1 words, EA-resolved
+__ZN13TIntermediate9addBranchE9TOperatorP12TIntermTypedi	displacement-normalised-identical	0x17450	0x17440	128	1 words, EA-resolved
+TIntermediate__postProcess	identical	0x174e0	0x174d0	128	
+TIntermediate__remove	identical	0x17560	0x17550	32	
+TIntermOperator__modifiesState	identical	0x17580	0x17570	64	
+TIntermOperator__isConstructor	identical	0x19920	0x19910	32	
+TIntermUnary__promote	identical	0x19940	0x19930	432	
+TIntermBinary__promote	displacement-normalised-identical	0x19af0	0x19ae0	4288	20 words, EA-resolved
+compareStructure	identical	0x1abb0	0x1aba0	400	
+TIntermConstantUnion__fold	changed	0x215c0	0x215b0	16208	246 differing words, 24 unnormalised (first at 0x2222c)
+TIntermediate__changeAggrToTempConst	displacement-normalised-identical	0x1aee0	0x1aed0	592	2 words, EA-resolved
+TIntermediate__copyConstUnion	displacement-normalised-identical	0x1b130	0x1b120	352	3 words, EA-resolved
+TIntermediate__promoteConstantUnion	displacement-normalised-identical	0x25510	0x25500	1296	18 words, EA-resolved
 __ZN13TIntermediate15removeChildNodeER7TVectorIP11TIntermNodeER5TTypeRiRN9__gnu_cxx17__normal_iteratorIPS2_St6vectorIS2_14pool_allocatorIS2_EEEEP16TIntermAggregate	displacement-normalised-identical	0x1b6d0	0x1b6c0	1120	8 words, EA-resolved
-__ZN13TIntermediate15removeChildNodeEP12TIntermTypedP5TTypeP16TIntermAggregate	displacement-normalised-identical	0x1bb30	0x1bb20	608	LUMPED(24 functions): 3 branch words
-TIntermediate__removeMatrixConstNode	displacement-normalised-identical	0x1bb30	0x1bb20	608	LUMPED(24 functions): 3 branch words
-TIntermAggregate__addToPragmaTable	displacement-normalised-identical	0x1bb30	0x1bb20	608	LUMPED(24 functions): 3 branch words
-TType__getCompleteString	displacement-normalised-identical	0x1bb30	0x1bb20	608	LUMPED(24 functions): 3 branch words
-OutputTreeText	displacement-normalised-identical	0x1bb30	0x1bb20	608	LUMPED(24 functions): 3 branch words
-OutputSymbol	displacement-normalised-identical	0x1bb30	0x1bb20	608	LUMPED(24 functions): 3 branch words
-OutputBinary	displacement-normalised-identical	0x1bb30	0x1bb20	608	LUMPED(24 functions): 3 branch words
-OutputUnary	displacement-normalised-identical	0x1bb30	0x1bb20	608	LUMPED(24 functions): 3 branch words
-OutputAggregate	displacement-normalised-identical	0x1bb30	0x1bb20	608	LUMPED(24 functions): 3 branch words
-OutputSelection	displacement-normalised-identical	0x1bb30	0x1bb20	608	LUMPED(24 functions): 3 branch words
-OutputConstantUnion	displacement-normalised-identical	0x1bb30	0x1bb20	608	LUMPED(24 functions): 3 branch words
-OutputLoop	displacement-normalised-identical	0x1bb30	0x1bb20	608	LUMPED(24 functions): 3 branch words
-OutputBranch	displacement-normalised-identical	0x1bb30	0x1bb20	608	LUMPED(24 functions): 3 branch words
-TIntermediate__outputTree	displacement-normalised-identical	0x1bb30	0x1bb20	608	LUMPED(24 functions): 3 branch words
-TIntermSymbol__traverse	displacement-normalised-identical	0x1bb30	0x1bb20	608	LUMPED(24 functions): 3 branch words
-TIntermConstantUnion__traverse	displacement-normalised-identical	0x1bb30	0x1bb20	608	LUMPED(24 functions): 3 branch words
-TIntermBinary__traverse	displacement-normalised-identical	0x1bb30	0x1bb20	608	LUMPED(24 functions): 3 branch words
-TIntermUnary__traverse	displacement-normalised-identical	0x1bb30	0x1bb20	608	LUMPED(24 functions): 3 branch words
-TIntermAggregate__traverse	displacement-normalised-identical	0x1bb30	0x1bb20	608	LUMPED(24 functions): 3 branch words
-TIntermSelection__traverse	displacement-normalised-identical	0x1bb30	0x1bb20	608	LUMPED(24 functions): 3 branch words
-TIntermLoop__traverse	displacement-normalised-identical	0x1bb30	0x1bb20	608	LUMPED(24 functions): 3 branch words
-TIntermBranch__traverse	displacement-normalised-identical	0x1bb30	0x1bb20	608	LUMPED(24 functions): 3 branch words
-ParseSymbol	displacement-normalised-identical	0x1bb30	0x1bb20	608	LUMPED(24 functions): 3 branch words
-ParseBinary	displacement-normalised-identical	0x1bb30	0x1bb20	608	LUMPED(24 functions): 3 branch words
-ParseBinary__errorReportTail	displacement-normalised-identical	0x1e320	0x1e310	80	1 branch words [split]
-ParseUnary	displacement-normalised-identical	0x1e370	0x1e360	208	2 branch words [split]
-ParseUnary__errorReportTail	displacement-normalised-identical	0x1e610	0x1e600	304	LUMPED(3 functions): 3 branch words
-ParseAggregate	displacement-normalised-identical	0x1e610	0x1e600	304	LUMPED(3 functions): 3 branch words
-ParseSelection	displacement-normalised-identical	0x1e610	0x1e600	304	LUMPED(3 functions): 3 branch words
-ParseSelection__errorReportTail	displacement-normalised-identical	0x1ed70	0x1ed60	304	LUMPED(3 functions): 3 branch words
-ParseConstantUnion	displacement-normalised-identical	0x1ed70	0x1ed60	304	LUMPED(3 functions): 3 branch words
-ParseLoop	displacement-normalised-identical	0x1ed70	0x1ed60	304	LUMPED(3 functions): 3 branch words
-ParseLoop__errorReportTail	displacement-normalised-identical	0x1f5a0	0x1f590	80	1 branch words [split]
-ParseBranch	displacement-normalised-identical	0x1f5f0	0x1f5e0	224	2 branch words [split]
-ParseBranch__errorReportTail	displacement-normalised-identical	0x1f820	0x1f810	304	LUMPED(6 functions): 3 branch words
-TIntermediate__parseConstTree	displacement-normalised-identical	0x1f820	0x1f810	304	LUMPED(6 functions): 3 branch words
-TParseContext__parseVectorFields	displacement-normalised-identical	0x1f820	0x1f810	304	LUMPED(6 functions): 3 branch words
-TParseContext__parseMatrixFields	displacement-normalised-identical	0x1f820	0x1f810	304	LUMPED(6 functions): 3 branch words
-TParseContext__recover	displacement-normalised-identical	0x1f820	0x1f810	304	LUMPED(6 functions): 3 branch words
-TParseContext__error	displacement-normalised-identical	0x1f820	0x1f810	304	LUMPED(6 functions): 3 branch words
-TParseContext__error__tail	displacement-normalised-identical	0x1fff0	0x1ffe0	368	LUMPED(11 functions): 3 branch words
-TParseContext__assignError	displacement-normalised-identical	0x1fff0	0x1ffe0	368	LUMPED(11 functions): 3 branch words
-TParseContext__unaryOpError	displacement-normalised-identical	0x1fff0	0x1ffe0	368	LUMPED(11 functions): 3 branch words
-TParseContext__binaryOpError	displacement-normalised-identical	0x1fff0	0x1ffe0	368	LUMPED(11 functions): 3 branch words
-TParseContext__lValueErrorCheck	displacement-normalised-identical	0x1fff0	0x1ffe0	368	LUMPED(11 functions): 3 branch words
-TParseContext__constErrorCheck	displacement-normalised-identical	0x1fff0	0x1ffe0	368	LUMPED(11 functions): 3 branch words
-TParseContext__integerErrorCheck	displacement-normalised-identical	0x1fff0	0x1ffe0	368	LUMPED(11 functions): 3 branch words
-TParseContext__globalErrorCheck	displacement-normalised-identical	0x1fff0	0x1ffe0	368	LUMPED(11 functions): 3 branch words
-TParseContext__reservedErrorCheck	displacement-normalised-identical	0x1fff0	0x1ffe0	368	LUMPED(11 functions): 3 branch words
-TParseContext__constructorErrorCheck	displacement-normalised-identical	0x1fff0	0x1ffe0	368	LUMPED(11 functions): 3 branch words
-TParseContext__voidErrorCheck	displacement-normalised-identical	0x1fff0	0x1ffe0	368	LUMPED(11 functions): 3 branch words
+__ZN13TIntermediate15removeChildNodeEP12TIntermTypedP5TTypeP16TIntermAggregate	displacement-normalised-identical	0x1bb30	0x1bb20	608	3 branch words
+TIntermediate__removeMatrixConstNode	displacement-normalised-identical	0x1b290	0x1b280	1088	7 words, EA-resolved
+TIntermAggregate__addToPragmaTable	displacement-normalised-identical	0x1bd90	0x1bd80	192	5 words, EA-resolved
+TType__getCompleteString	displacement-normalised-identical	0x1be50	0x1be40	304	13 words, EA-resolved
+OutputTreeText	displacement-normalised-identical	0x1bf80	0x1bf70	272	6 words, EA-resolved
+OutputSymbol	displacement-normalised-identical	0x1c090	0x1c080	384	4 words, EA-resolved
+OutputBinary	displacement-normalised-identical	0x1c210	0x1c200	288	6 words, EA-resolved
+OutputUnary	displacement-normalised-identical	0x1c330	0x1c320	256	5 words, EA-resolved
+OutputAggregate	displacement-normalised-identical	0x1c430	0x1c420	336	7 words, EA-resolved
+OutputSelection	displacement-normalised-identical	0x1c580	0x1c570	592	8 words, EA-resolved
+OutputConstantUnion	displacement-normalised-identical	0x1c7d0	0x1c7c0	960	26 words, EA-resolved
+OutputLoop	displacement-normalised-identical	0x1cb90	0x1cb80	448	8 words, EA-resolved
+OutputBranch	displacement-normalised-identical	0x1cd50	0x1cd40	224	3 words, EA-resolved
+TIntermediate__outputTree	displacement-normalised-identical	0x1ce30	0x1ce20	272	9 words, EA-resolved
+TIntermSymbol__traverse	identical	0x1cf40	0x1cf30	80	
+TIntermConstantUnion__traverse	identical	0x1cf90	0x1cf80	32	
+TIntermBinary__traverse	identical	0x1cfb0	0x1cfa0	368	
+TIntermUnary__traverse	identical	0x1d120	0x1d110	240	
+TIntermAggregate__traverse	identical	0x1d210	0x1d200	384	
+TIntermSelection__traverse	identical	0x1d390	0x1d380	416	
+TIntermLoop__traverse	identical	0x1d530	0x1d520	432	
+TIntermBranch__traverse	identical	0x1d6e0	0x1d6d0	256	
+ParseSymbol	displacement-normalised-identical	0x1d7e0	0x1d7d0	2048	39 words, EA-resolved
+ParseBinary	displacement-normalised-identical	0x1dfe0	0x1dfd0	832	24 words, EA-resolved
+ParseBinary__errorReportTail	displacement-normalised-identical	0x1e320	0x1e310	288	3 branch words
+ParseUnary	displacement-normalised-identical	0x1e440	0x1e430	464	13 words, EA-resolved
+ParseUnary__errorReportTail	displacement-normalised-identical	0x1e610	0x1e600	304	3 branch words
+ParseAggregate	displacement-normalised-identical	0x1e740	0x1e730	1248	15 words, EA-resolved
+ParseSelection	displacement-normalised-identical	0x1ec20	0x1ec10	336	10 words, EA-resolved
+ParseSelection__errorReportTail	displacement-normalised-identical	0x1ed70	0x1ed60	304	3 branch words
+ParseConstantUnion	displacement-normalised-identical	0x1eea0	0x1ee90	1456	6 words, EA-resolved
+ParseLoop	displacement-normalised-identical	0x1f450	0x1f440	336	10 words, EA-resolved
+ParseLoop__errorReportTail	displacement-normalised-identical	0x1f5a0	0x1f590	304	3 branch words
+ParseBranch	displacement-normalised-identical	0x1f6d0	0x1f6c0	336	10 words, EA-resolved
+ParseBranch__errorReportTail	displacement-normalised-identical	0x1f820	0x1f810	304	3 branch words
+TIntermediate__parseConstTree	displacement-normalised-identical	0x1ad40	0x1ad30	416	9 words, EA-resolved
+TParseContext__parseVectorFields	displacement-normalised-identical	0x1fd20	0x1fd10	720	6 words, EA-resolved
+TParseContext__parseMatrixFields	displacement-normalised-identical	0x1fb20	0x1fb10	512	8 words, EA-resolved
+TParseContext__recover	identical	0x1f950	0x1f940	16	
+TParseContext__error	displacement-normalised-identical	0x1f960	0x1f950	448	13 words, EA-resolved
+TParseContext__error__tail	displacement-normalised-identical	0x1fff0	0x1ffe0	368	3 branch words
+TParseContext__assignError	displacement-normalised-identical	0x20160	0x20150	128	3 words, EA-resolved
+TParseContext__unaryOpError	changed	0x201e0	0x201d0	96	4 differing words, 1 unnormalised (first at 0x20204)
+TParseContext__binaryOpError	displacement-normalised-identical	0x20240	0x20230	128	3 words, EA-resolved
+TParseContext__lValueErrorCheck	displacement-normalised-identical	0x202c0	0x202b0	1232	19 words, EA-resolved
+TParseContext__constErrorCheck	displacement-normalised-identical	0x20790	0x20780	176	2 words, EA-resolved
+TParseContext__integerErrorCheck	displacement-normalised-identical	0x20840	0x20830	208	2 words, EA-resolved
+TParseContext__globalErrorCheck	displacement-normalised-identical	0x20910	0x20900	96	2 words, EA-resolved
+TParseContext__reservedErrorCheck	displacement-normalised-identical	0x20970	0x20960	416	8 words, EA-resolved
+TParseContext__constructorErrorCheck	changed	0x20b10	0x20b00	2592	37 differing words, 1 unnormalised (first at 0x2108c)
+TParseContext__voidErrorCheck	displacement-normalised-identical	0x21530	0x21520	144	3 words, EA-resolved
 __ZN13TParseContext14boolErrorCheckEiPK12TIntermTyped	displacement-normalised-identical	0x25a30	0x25a20	272	2 words, EA-resolved
-__ZN13TParseContext14boolErrorCheckEiRK11TPublicType	displacement-normalised-identical	0x25b40	0x25b30	144	LUMPED(26 functions): 2 words, EA-resolved
-TParseContext__samplerErrorCheck	displacement-normalised-identical	0x25b40	0x25b30	144	LUMPED(26 functions): 2 words, EA-resolved
-TParseContext__structQualifierErrorCheck	displacement-normalised-identical	0x25b40	0x25b30	144	LUMPED(26 functions): 2 words, EA-resolved
-TParseContext__parameterSamplerErrorCheck	displacement-normalised-identical	0x25b40	0x25b30	144	LUMPED(26 functions): 2 words, EA-resolved
-TParseContext__containsSampler	displacement-normalised-identical	0x25b40	0x25b30	144	LUMPED(26 functions): 2 words, EA-resolved
-TParseContext__insertBuiltInArrayAtGlobalLevel	displacement-normalised-identical	0x25b40	0x25b30	144	LUMPED(26 functions): 2 words, EA-resolved
-TParseContext__arrayErrorCheck	displacement-normalised-identical	0x25b40	0x25b30	144	LUMPED(26 functions): 2 words, EA-resolved
-TParseContext__arraySetMaxSize	displacement-normalised-identical	0x25b40	0x25b30	144	LUMPED(26 functions): 2 words, EA-resolved
-TParseContext__nonInitErrorCheck	displacement-normalised-identical	0x25b40	0x25b30	144	LUMPED(26 functions): 2 words, EA-resolved
-TParseContext__paramErrorCheck	displacement-normalised-identical	0x25b40	0x25b30	144	LUMPED(26 functions): 2 words, EA-resolved
-TParseContext__extensionErrorCheck	displacement-normalised-identical	0x25b40	0x25b30	144	LUMPED(26 functions): 2 words, EA-resolved
-TParseContext__findFunction	displacement-normalised-identical	0x25b40	0x25b30	144	LUMPED(26 functions): 2 words, EA-resolved
-TParseContext__executeInitializer	displacement-normalised-identical	0x25b40	0x25b30	144	LUMPED(26 functions): 2 words, EA-resolved
-TParseContext__canNodeBeRemoved	displacement-normalised-identical	0x25b40	0x25b30	144	LUMPED(26 functions): 2 words, EA-resolved
-TParseContext__addConstructor	displacement-normalised-identical	0x25b40	0x25b30	144	LUMPED(26 functions): 2 words, EA-resolved
-TParseContext__constructBuiltIn	displacement-normalised-identical	0x25b40	0x25b30	144	LUMPED(26 functions): 2 words, EA-resolved
-TParseContext__constructStruct	displacement-normalised-identical	0x25b40	0x25b30	144	LUMPED(26 functions): 2 words, EA-resolved
-TParseContext__addConstVectorNode	displacement-normalised-identical	0x25b40	0x25b30	144	LUMPED(26 functions): 2 words, EA-resolved
-TParseContext__addConstMatrixNode	displacement-normalised-identical	0x25b40	0x25b30	144	LUMPED(26 functions): 2 words, EA-resolved
-TParseContext__addConstStruct	displacement-normalised-identical	0x25b40	0x25b30	144	LUMPED(26 functions): 2 words, EA-resolved
-TParseContext__initializeExtensionBehavior	displacement-normalised-identical	0x25b40	0x25b30	144	LUMPED(26 functions): 2 words, EA-resolved
-InitializeGlobalPools	displacement-normalised-identical	0x25b40	0x25b30	144	LUMPED(26 functions): 2 words, EA-resolved
-FreeGlobalPools	displacement-normalised-identical	0x25b40	0x25b30	144	LUMPED(26 functions): 2 words, EA-resolved
-GetGlobalPoolAllocator	displacement-normalised-identical	0x25b40	0x25b30	144	LUMPED(26 functions): 2 words, EA-resolved
-SetGlobalPoolAllocatorPtr	displacement-normalised-identical	0x25b40	0x25b30	144	LUMPED(26 functions): 2 words, EA-resolved
-GetCompilerPoolAllocator	displacement-normalised-identical	0x25b40	0x25b30	144	LUMPED(26 functions): 2 words, EA-resolved
+__ZN13TParseContext14boolErrorCheckEiRK11TPublicType	displacement-normalised-identical	0x25b40	0x25b30	144	2 words, EA-resolved
+TParseContext__samplerErrorCheck	displacement-normalised-identical	0x25cd0	0x25cc0	224	4 words, EA-resolved
+TParseContext__structQualifierErrorCheck	displacement-normalised-identical	0x25db0	0x25da0	224	4 words, EA-resolved
+TParseContext__parameterSamplerErrorCheck	displacement-normalised-identical	0x25e90	0x25e80	224	3 words, EA-resolved
+TParseContext__containsSampler	identical	0x25bd0	0x25bc0	256	
+TParseContext__insertBuiltInArrayAtGlobalLevel	displacement-normalised-identical	0x2b900	0x2b8f0	880	13 words, EA-resolved
+TParseContext__arrayErrorCheck	displacement-normalised-identical	0x2ac30	0x2ac20	3280	38 words, EA-resolved
+TParseContext__arraySetMaxSize	displacement-normalised-identical	0x2a7b0	0x2a7a0	1152	23 words, EA-resolved
+TParseContext__nonInitErrorCheck	displacement-normalised-identical	0x2a2a0	0x2a290	1296	15 words, EA-resolved
+TParseContext__paramErrorCheck	displacement-normalised-identical	0x25fa0	0x25f90	256	6 words, EA-resolved
+TParseContext__extensionErrorCheck	displacement-normalised-identical	0x260a0	0x26090	1424	36 words, EA-resolved
+TParseContext__findFunction	displacement-normalised-identical	0x2a0b0	0x2a0a0	496	7 words, EA-resolved
+TParseContext__executeInitializer	displacement-normalised-identical	0x28890	0x28880	5360	46 words, EA-resolved
+TParseContext__canNodeBeRemoved	identical	0x26840	0x26830	256	
+TParseContext__addConstructor	displacement-normalised-identical	0x26d00	0x26cf0	1232	5 words, EA-resolved
+TParseContext__constructBuiltIn	displacement-normalised-identical	0x26b10	0x26b00	496	6 words, EA-resolved
+TParseContext__constructStruct	displacement-normalised-identical	0x26940	0x26930	464	6 words, EA-resolved
+TParseContext__addConstVectorNode	displacement-normalised-identical	0x283b0	0x283a0	1248	19 words, EA-resolved
+TParseContext__addConstMatrixNode	displacement-normalised-identical	0x27f90	0x27f80	1056	11 words, EA-resolved
+TParseContext__addConstStruct	displacement-normalised-identical	0x27b80	0x27b70	1040	8 words, EA-resolved
+TParseContext__initializeExtensionBehavior	displacement-normalised-identical	0x271d0	0x271c0	432	8 words, EA-resolved
+InitializeGlobalPools	displacement-normalised-identical	0x277b0	0x277a0	176	1 words, EA-resolved
+FreeGlobalPools	displacement-normalised-identical	0x27990	0x27980	128	3 words, EA-resolved
+GetGlobalPoolAllocator	displacement-normalised-identical	0x25f70	0x25f60	48	1 words, EA-resolved
+SetGlobalPoolAllocatorPtr	displacement-normalised-identical	0x27430	0x27420	48	1 words, EA-resolved
+GetCompilerPoolAllocator	displacement-normalised-identical	0x27460	0x27450	48	1 words, EA-resolved
 __ZN14TPoolAllocatorC2Ebii	identical	0x27490	0x27480	176	
 __ZN14TPoolAllocatorC1Ebii	identical	0x27380	0x27370	176	
 __ZN14TPoolAllocatorC4Ebii	identical	0x27540	0x27530	176	
 __ZN14TPoolAllocatorD2Ev	identical	0x276f0	0x276e0	16	
 __ZN14TPoolAllocatorD1Ev	identical	0x276e0	0x276d0	16	
-__ZN14TPoolAllocatorD4Ev	displacement-normalised-identical	0x275f0	0x275e0	240	LUMPED(19 functions): 3 branch words
-TAllocation__checkGuardBlock	displacement-normalised-identical	0x275f0	0x275e0	240	LUMPED(19 functions): 3 branch words
-TPoolAllocator__push	displacement-normalised-identical	0x275f0	0x275e0	240	LUMPED(19 functions): 3 branch words
-TPoolAllocator__pop	displacement-normalised-identical	0x275f0	0x275e0	240	LUMPED(19 functions): 3 branch words
-TPoolAllocator__popAll	displacement-normalised-identical	0x275f0	0x275e0	240	LUMPED(19 functions): 3 branch words
-TPoolAllocator__allocate	displacement-normalised-identical	0x275f0	0x275e0	240	LUMPED(19 functions): 3 branch words
-TAllocation__checkAllocList	displacement-normalised-identical	0x275f0	0x275e0	240	LUMPED(19 functions): 3 branch words
-QualifierWritten	displacement-normalised-identical	0x275f0	0x275e0	240	LUMPED(19 functions): 3 branch words
-AliveSymbol	displacement-normalised-identical	0x275f0	0x275e0	240	LUMPED(19 functions): 3 branch words
-AliveSelection	displacement-normalised-identical	0x275f0	0x275e0	240	LUMPED(19 functions): 3 branch words
-RemoveSymbol	displacement-normalised-identical	0x275f0	0x275e0	240	LUMPED(19 functions): 3 branch words
-RemoveBinary	displacement-normalised-identical	0x275f0	0x275e0	240	LUMPED(19 functions): 3 branch words
-RemoveUnary	displacement-normalised-identical	0x275f0	0x275e0	240	LUMPED(19 functions): 3 branch words
-RemoveAggregate	displacement-normalised-identical	0x275f0	0x275e0	240	LUMPED(19 functions): 3 branch words
-RemoveSelection	displacement-normalised-identical	0x275f0	0x275e0	240	LUMPED(19 functions): 3 branch words
-RemoveConstantUnion	displacement-normalised-identical	0x275f0	0x275e0	240	LUMPED(19 functions): 3 branch words
-RemoveAllTreeNodes	displacement-normalised-identical	0x275f0	0x275e0	240	LUMPED(19 functions): 3 branch words
-GetSymbolTable	displacement-normalised-identical	0x275f0	0x275e0	240	LUMPED(19 functions): 3 branch words
-GetResources	displacement-normalised-identical	0x275f0	0x275e0	240	LUMPED(19 functions): 3 branch words
+__ZN14TPoolAllocatorD4Ev	displacement-normalised-identical	0x275f0	0x275e0	240	3 branch words
+TAllocation__checkGuardBlock	identical	0x27700	0x276f0	16	
+TPoolAllocator__push	displacement-normalised-identical	0x27710	0x27700	160	1 branch words
+TPoolAllocator__pop	displacement-normalised-identical	0x27860	0x27850	192	1 branch words
+TPoolAllocator__popAll	identical	0x27920	0x27910	112	
+TPoolAllocator__allocate	displacement-normalised-identical	0x27a10	0x27a00	368	1 words, EA-resolved
+TAllocation__checkAllocList	displacement-normalised-identical	0x2bc70	0x2bc60	128	2 words, EA-resolved
+QualifierWritten	displacement-normalised-identical	0x2bcf0	0x2bce0	176	2 words, EA-resolved
+AliveSymbol	identical	0x2bda0	0x2bd90	96	
+AliveSelection	identical	0x2be00	0x2bdf0	16	
+RemoveSymbol	identical	0x2be10	0x2be00	32	
+RemoveBinary	identical	0x2be30	0x2be20	64	
+RemoveUnary	identical	0x2be70	0x2be60	64	
+RemoveAggregate	identical	0x2beb0	0x2bea0	64	
+RemoveSelection	identical	0x2bef0	0x2bee0	64	
+RemoveConstantUnion	identical	0x2bf30	0x2bf20	32	
+RemoveAllTreeNodes	displacement-normalised-identical	0x2bf50	0x2bf40	192	6 words, EA-resolved
+GetSymbolTable	displacement-normalised-identical	0x2c010	0x2c000	144	3 words, EA-resolved
+GetResources	displacement-normalised-identical	0x2c0a0	0x2c090	192	12 words, EA-resolved
 _ShInitialize	displacement-normalised-identical	0x2c880	0x2c870	400	6 words, EA-resolved
 _ShConstructCompiler	identical	0x2c160	0x2c150	16	
 _ShDestruct	displacement-normalised-identical	0x2c170	0x2c160	240	4 words, EA-resolved
-_ShFinalize	displacement-normalised-identical	0x2c260	0x2c250	128	LUMPED(3 functions): 2 words, EA-resolved
-generateBuiltInSymbolTable	displacement-normalised-identical	0x2c260	0x2c250	128	LUMPED(3 functions): 2 words, EA-resolved
-initializeSymbolTable	displacement-normalised-identical	0x2c260	0x2c250	128	LUMPED(3 functions): 2 words, EA-resolved
+_ShFinalize	displacement-normalised-identical	0x2c260	0x2c250	128	2 words, EA-resolved
+generateBuiltInSymbolTable	identical	0x2c800	0x2c7f0	128	
+initializeSymbolTable	displacement-normalised-identical	0x2c2e0	0x2c2d0	1312	18 words, EA-resolved
 _ShCompile	displacement-normalised-identical	0x2ca10	0x2ca00	2384	36 words, EA-resolved
-_ShLink	displacement-normalised-identical	0x2d360	0x2d350	480	LUMPED(2 functions): 11 words, EA-resolved
-ShSetEncryptionMethod	displacement-normalised-identical	0x2d360	0x2d350	480	LUMPED(2 functions): 11 words, EA-resolved
+_ShLink	displacement-normalised-identical	0x2d360	0x2d350	480	11 words, EA-resolved
+ShSetEncryptionMethod	identical	0x2d540	0x2d530	16	
 _ShGetInfoLog	displacement-normalised-identical	0x2d550	0x2d540	288	1 words, EA-resolved
 _ShGetPPStream	identical	0x2d670	0x2d660	128	
 _ShGetShaderLocalParamRemapTable	identical	0x2d6f0	0x2d6e0	112	
@@ -382,58 +382,58 @@ _ShGetCompilerPPStream	identical	0x2df70	0x2df60	128
 _ShGetLinkerShaderToProgramString	identical	0x2dff0	0x2dfe0	112	
 _ShGetCompilerShaderToProgramString	identical	0x2e060	0x2e050	128	
 _ShGetLinkerBindingTable	identical	0x2e0e0	0x2e0d0	112	
-_ShGetCompilerSymbolTable	identical	0x2e150	0x2e140	128	LUMPED(6 functions): 
-TType__buildMangledName	identical	0x2e150	0x2e140	128	LUMPED(6 functions): 
-TVariable__dump	identical	0x2e150	0x2e140	128	LUMPED(6 functions): 
-TFunction__dump	identical	0x2e150	0x2e140	128	LUMPED(6 functions): 
-TSymbolTableLevel__dump	identical	0x2e150	0x2e140	128	LUMPED(6 functions): 
-TSymbolTable__dump	identical	0x2e150	0x2e140	128	LUMPED(6 functions): 
+_ShGetCompilerSymbolTable	identical	0x2e150	0x2e140	128	
+TType__buildMangledName	displacement-normalised-identical	0x2e1d0	0x2e1c0	816	31 words, EA-resolved
+TVariable__dump	displacement-normalised-identical	0x2e500	0x2e4f0	224	7 words, EA-resolved
+TFunction__dump	displacement-normalised-identical	0x2e5e0	0x2e5d0	224	5 words, EA-resolved
+TSymbolTableLevel__dump	displacement-normalised-identical	0x2e6c0	0x2e6b0	160	1 branch words
+TSymbolTable__dump	displacement-normalised-identical	0x2e760	0x2e750	304	6 words, EA-resolved
 __ZN9TFunctionD2Ev	identical	0x2e9a0	0x2e990	16	
 __ZN9TFunctionD1Ev	identical	0x2e9b0	0x2e9a0	16	
 __ZN9TFunctionD0Ev	identical	0x2e9c0	0x2e9b0	16	
 __ZN9TFunctionD4Ev	displacement-normalised-identical	0x2e890	0x2e880	272	4 words, EA-resolved
 __ZN17TSymbolTableLevelD2Ev	identical	0x2ead0	0x2eac0	16	
 __ZN17TSymbolTableLevelD1Ev	identical	0x2eac0	0x2eab0	16	
-__ZN17TSymbolTableLevelD4Ev	displacement-normalised-identical	0x2e9d0	0x2e9c0	160	1 branch words [split]
-TSymbolTableLevel__relateToOperator	displacement-normalised-identical	0x2ea70	0x2ea60	80	1 branch words [split]
+__ZN17TSymbolTableLevelD4Ev	displacement-normalised-identical	0x2e9d0	0x2e9c0	240	2 branch words
+TSymbolTableLevel__relateToOperator	displacement-normalised-identical	0x2eae0	0x2ead0	176	2 branch words
 __ZN7TSymbolC2ERKS_	displacement-normalised-identical	0x2eb90	0x2eb80	176	3 words, EA-resolved
 __ZN7TSymbolC1ERKS_	displacement-normalised-identical	0x2ec40	0x2ec30	176	3 words, EA-resolved
 __ZN7TSymbolC4ERKS_	displacement-normalised-identical	0x2ecf0	0x2ece0	192	3 words, EA-resolved
 __ZN9TVariableC2ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	displacement-normalised-identical	0x2edb0	0x2eda0	400	10 words, EA-resolved
 __ZN9TVariableC1ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	displacement-normalised-identical	0x2ef40	0x2ef30	400	10 words, EA-resolved
-__ZN9TVariableC4ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	displacement-normalised-identical	0x2f0d0	0x2f0c0	400	LUMPED(2 functions): 10 words, EA-resolved
-TVariable__clone	displacement-normalised-identical	0x2f0d0	0x2f0c0	400	LUMPED(2 functions): 10 words, EA-resolved
+__ZN9TVariableC4ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	displacement-normalised-identical	0x2f0d0	0x2f0c0	400	10 words, EA-resolved
+TVariable__clone	identical	0x2f260	0x2f250	80	
 __ZN9TFunctionC2ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	displacement-normalised-identical	0x2f2b0	0x2f2a0	544	9 words, EA-resolved
 __ZN9TFunctionC1ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	displacement-normalised-identical	0x2f4d0	0x2f4c0	544	9 words, EA-resolved
-__ZN9TFunctionC4ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	displacement-normalised-identical	0x2f6f0	0x2f6e0	544	LUMPED(29 functions): 9 words, EA-resolved
-TFunction__clone	displacement-normalised-identical	0x2f6f0	0x2f6e0	544	LUMPED(29 functions): 9 words, EA-resolved
-TSymbolTableLevel__clone	displacement-normalised-identical	0x2f6f0	0x2f6e0	544	LUMPED(29 functions): 9 words, EA-resolved
-TSymbolTable__copyTable	displacement-normalised-identical	0x2f6f0	0x2f6e0	544	LUMPED(29 functions): 9 words, EA-resolved
-yyparse	displacement-normalised-identical	0x2f6f0	0x2f6e0	544	LUMPED(29 functions): 9 words, EA-resolved
-yylex	displacement-normalised-identical	0x2f6f0	0x2f6e0	544	LUMPED(29 functions): 9 words, EA-resolved
-yy_get_next_buffer	displacement-normalised-identical	0x2f6f0	0x2f6e0	544	LUMPED(29 functions): 9 words, EA-resolved
-yy_get_previous_state	displacement-normalised-identical	0x2f6f0	0x2f6e0	544	LUMPED(29 functions): 9 words, EA-resolved
-yy_try_NUL_trans	displacement-normalised-identical	0x2f6f0	0x2f6e0	544	LUMPED(29 functions): 9 words, EA-resolved
-yyinput	displacement-normalised-identical	0x2f6f0	0x2f6e0	544	LUMPED(29 functions): 9 words, EA-resolved
-yyrestart	displacement-normalised-identical	0x2f6f0	0x2f6e0	544	LUMPED(29 functions): 9 words, EA-resolved
-yy_switch_to_buffer	displacement-normalised-identical	0x2f6f0	0x2f6e0	544	LUMPED(29 functions): 9 words, EA-resolved
-yy_load_buffer_state	displacement-normalised-identical	0x2f6f0	0x2f6e0	544	LUMPED(29 functions): 9 words, EA-resolved
-yy_create_buffer	displacement-normalised-identical	0x2f6f0	0x2f6e0	544	LUMPED(29 functions): 9 words, EA-resolved
-yy_delete_buffer	displacement-normalised-identical	0x2f6f0	0x2f6e0	544	LUMPED(29 functions): 9 words, EA-resolved
-yy_init_buffer	displacement-normalised-identical	0x2f6f0	0x2f6e0	544	LUMPED(29 functions): 9 words, EA-resolved
-yy_flush_buffer	displacement-normalised-identical	0x2f6f0	0x2f6e0	544	LUMPED(29 functions): 9 words, EA-resolved
-yy_scan_buffer	displacement-normalised-identical	0x2f6f0	0x2f6e0	544	LUMPED(29 functions): 9 words, EA-resolved
-yy_scan_string	displacement-normalised-identical	0x2f6f0	0x2f6e0	544	LUMPED(29 functions): 9 words, EA-resolved
-yy_scan_bytes	displacement-normalised-identical	0x2f6f0	0x2f6e0	544	LUMPED(29 functions): 9 words, EA-resolved
-yy_fatal_error	displacement-normalised-identical	0x2f6f0	0x2f6e0	544	LUMPED(29 functions): 9 words, EA-resolved
-yy_flex_alloc	displacement-normalised-identical	0x2f6f0	0x2f6e0	544	LUMPED(29 functions): 9 words, EA-resolved
-yy_flex_realloc	displacement-normalised-identical	0x2f6f0	0x2f6e0	544	LUMPED(29 functions): 9 words, EA-resolved
-yy_flex_free	displacement-normalised-identical	0x2f6f0	0x2f6e0	544	LUMPED(29 functions): 9 words, EA-resolved
-PaParseStrings	displacement-normalised-identical	0x2f6f0	0x2f6e0	544	LUMPED(29 functions): 9 words, EA-resolved
-yyerror	displacement-normalised-identical	0x2f6f0	0x2f6e0	544	LUMPED(29 functions): 9 words, EA-resolved
-PaReservedWord	displacement-normalised-identical	0x2f6f0	0x2f6e0	544	LUMPED(29 functions): 9 words, EA-resolved
-PaIdentOrType	displacement-normalised-identical	0x2f6f0	0x2f6e0	544	LUMPED(29 functions): 9 words, EA-resolved
-PaParseComment	displacement-normalised-identical	0x2f6f0	0x2f6e0	544	LUMPED(29 functions): 9 words, EA-resolved
+__ZN9TFunctionC4ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	displacement-normalised-identical	0x2f6f0	0x2f6e0	544	9 words, EA-resolved
+TFunction__clone	identical	0x2f910	0x2f900	80	
+TSymbolTableLevel__clone	displacement-normalised-identical	0x2f960	0x2f950	464	4 branch words
+TSymbolTable__copyTable	displacement-normalised-identical	0x2fb30	0x2fb20	576	13 words, EA-resolved
+yyparse	changed	0x316e0	0x316d0	49344	519 differing words, 8 unnormalised (first at 0x378a4)
+yylex	changed	0x30570	0x30560	4464	96 differing words, 1 unnormalised (first at 0x30ab4)
+yy_get_next_buffer	displacement-normalised-identical	0x30170	0x30160	704	18 words, EA-resolved
+yy_get_previous_state	displacement-normalised-identical	0x2fde0	0x2fdd0	288	12 words, EA-resolved
+yy_try_NUL_trans	displacement-normalised-identical	0x2ff00	0x2fef0	208	9 words, EA-resolved
+yyinput	displacement-normalised-identical	0x30430	0x30420	320	8 words, EA-resolved
+yyrestart	displacement-normalised-identical	0x30100	0x300f0	112	2 words, EA-resolved
+yy_switch_to_buffer	displacement-normalised-identical	0x2ffd0	0x2ffc0	160	5 words, EA-resolved
+yy_load_buffer_state	displacement-normalised-identical	0x2fd70	0x2fd60	112	6 words, EA-resolved
+yy_create_buffer	displacement-normalised-identical	0x30070	0x30060	144	2 words, EA-resolved
+yy_delete_buffer	displacement-normalised-identical	0x3da80	0x3da70	160	1 words, EA-resolved
+yy_init_buffer	identical	0x3d800	0x3d7f0	80	
+yy_flush_buffer	displacement-normalised-identical	0x3d7a0	0x3d790	96	1 words, EA-resolved
+yy_scan_buffer	displacement-normalised-identical	0x3d8b0	0x3d8a0	208	1 words, EA-resolved
+yy_scan_string	identical	0x3da30	0x3da20	48	
+yy_scan_bytes	displacement-normalised-identical	0x3d980	0x3d970	176	2 words, EA-resolved
+yy_fatal_error	displacement-normalised-identical	0x3d850	0x3d840	80	4 words, EA-resolved
+yy_flex_alloc	displacement-normalised-identical	0x3d8a0	0x3d890	16	1 branch words
+yy_flex_realloc	displacement-normalised-identical	0x3da60	0x3da50	16	1 branch words
+yy_flex_free	displacement-normalised-identical	0x3da70	0x3da60	16	1 branch words
+PaParseStrings	displacement-normalised-identical	0x3db20	0x3db10	496	7 words, EA-resolved
+yyerror	displacement-normalised-identical	0x3dd10	0x3dd00	192	6 words, EA-resolved
+PaReservedWord	displacement-normalised-identical	0x3ddd0	0x3ddc0	128	5 words, EA-resolved
+PaIdentOrType	displacement-normalised-identical	0x3de50	0x3de40	256	1 branch words
+PaParseComment	displacement-normalised-identical	0x3df50	0x3df40	272	4 words, EA-resolved
 _CPPDebugLogMsg	displacement-normalised-identical	0x3e060	0x3e050	96	2 words, EA-resolved
 _CPPWarningToInfoLog	displacement-normalised-identical	0x3e0c0	0x3e0b0	320	11 words, EA-resolved
 _CPPShInfoLogMsg	displacement-normalised-identical	0x3e200	0x3e1f0	112	3 words, EA-resolved
@@ -449,16 +449,16 @@ _StoreStr	displacement-normalised-identical	0x3e6c0	0x3e6b0	512	14 words, EA-res
 _GetStrfromTStr	displacement-normalised-identical	0x3e8c0	0x3e8b0	96	2 words, EA-resolved
 _ResetTString	displacement-normalised-identical	0x3e920	0x3e910	320	8 words, EA-resolved
 _GetBehavior	displacement-normalised-identical	0x3ea60	0x3ea50	560	21 words, EA-resolved
-_updateExtensionBehavior	displacement-normalised-identical	0x3ec90	0x3ec80	1616	LUMPED(10 functions): 47 words, EA-resolved
-setInitialState	displacement-normalised-identical	0x3ec90	0x3ec80	1616	LUMPED(10 functions): 47 words, EA-resolved
-scpy	displacement-normalised-identical	0x3ec90	0x3ec80	1616	LUMPED(10 functions): 47 words, EA-resolved
-handleDigit	displacement-normalised-identical	0x3ec90	0x3ec80	1616	LUMPED(10 functions): 47 words, EA-resolved
-ncpy	displacement-normalised-identical	0x3ec90	0x3ec80	1616	LUMPED(10 functions): 47 words, EA-resolved
-PrintAttribute	displacement-normalised-identical	0x3ec90	0x3ec80	1616	LUMPED(10 functions): 47 words, EA-resolved
-PrintParam	displacement-normalised-identical	0x3ec90	0x3ec80	1616	LUMPED(10 functions): 47 words, EA-resolved
-PrintOutput	displacement-normalised-identical	0x3ec90	0x3ec80	1616	LUMPED(10 functions): 47 words, EA-resolved
-PrintTemp	displacement-normalised-identical	0x3ec90	0x3ec80	1616	LUMPED(10 functions): 47 words, EA-resolved
-Binding__ClearName	displacement-normalised-identical	0x3ec90	0x3ec80	1616	LUMPED(10 functions): 47 words, EA-resolved
+_updateExtensionBehavior	displacement-normalised-identical	0x3ec90	0x3ec80	1616	47 words, EA-resolved
+setInitialState	displacement-normalised-identical	0x3f2e0	0x3f2d0	48	1 words, EA-resolved
+scpy	identical	0x3f310	0x3f300	80	
+handleDigit	identical	0x3f360	0x3f350	128	
+ncpy	identical	0x3f3e0	0x3f3d0	96	
+PrintAttribute	displacement-normalised-identical	0x3f440	0x3f430	528	19 words, EA-resolved
+PrintParam	displacement-normalised-identical	0x3f650	0x3f640	1376	53 words, EA-resolved
+PrintOutput	displacement-normalised-identical	0x3fbb0	0x3fba0	464	17 words, EA-resolved
+PrintTemp	displacement-normalised-identical	0x3fd80	0x3fd70	80	1 branch words
+Binding__ClearName	displacement-normalised-identical	0x3fdd0	0x3fdc0	96	1 branch words
 __ZN7BindingC2Ev	identical	0x3fe30	0x3fe20	80	
 __ZN7BindingC1Ev	identical	0x3fe80	0x3fe70	80	
 __ZN7BindingC4Ev	identical	0x3fed0	0x3fec0	80	
@@ -467,147 +467,147 @@ __ZN7BindingD1Ev	identical	0x3ff90	0x3ff80	16
 __ZN7BindingD4Ev	displacement-normalised-identical	0x3ff20	0x3ff10	96	1 branch words
 __ZN7BindingC2ERKS_	identical	0x403e0	0x403d0	240	
 __ZN7BindingC1ERKS_	identical	0x402f0	0x402e0	240	
-__ZN7BindingC4ERKS_	identical	0x40200	0x401f0	240	LUMPED(2 functions): 
-Binding__operator_	identical	0x40200	0x401f0	240	LUMPED(2 functions): 
-__ZeqRK7BindingS1_	displacement-normalised-identical	0x3ffe0	0x3ffd0	112	LUMPED(27 functions): 1 branch words
-Binding__CatName	displacement-normalised-identical	0x3ffe0	0x3ffd0	112	LUMPED(27 functions): 1 branch words
-Binding__SetName	displacement-normalised-identical	0x3ffe0	0x3ffd0	112	LUMPED(27 functions): 1 branch words
-Binding__SetNameFromArrayName	displacement-normalised-identical	0x3ffe0	0x3ffd0	112	LUMPED(27 functions): 1 branch words
-Binding__RemoveNameBackToChar	displacement-normalised-identical	0x3ffe0	0x3ffd0	112	LUMPED(27 functions): 1 branch words
-Binding__GetHash	displacement-normalised-identical	0x3ffe0	0x3ffd0	112	LUMPED(27 functions): 1 branch words
-Binding__IsClientRequest	displacement-normalised-identical	0x3ffe0	0x3ffd0	112	LUMPED(27 functions): 1 branch words
-Binding__SetClientRequest	displacement-normalised-identical	0x3ffe0	0x3ffd0	112	LUMPED(27 functions): 1 branch words
-Binding__IsBuiltIn	displacement-normalised-identical	0x3ffe0	0x3ffd0	112	LUMPED(27 functions): 1 branch words
-Binding__SetBuiltIn	displacement-normalised-identical	0x3ffe0	0x3ffd0	112	LUMPED(27 functions): 1 branch words
-Binding__GetLocation	displacement-normalised-identical	0x3ffe0	0x3ffd0	112	LUMPED(27 functions): 1 branch words
-Binding__SetLocation	displacement-normalised-identical	0x3ffe0	0x3ffd0	112	LUMPED(27 functions): 1 branch words
-Binding__GetActiveIndex	displacement-normalised-identical	0x3ffe0	0x3ffd0	112	LUMPED(27 functions): 1 branch words
-Binding__SetActiveIndex	displacement-normalised-identical	0x3ffe0	0x3ffd0	112	LUMPED(27 functions): 1 branch words
-Binding__SetOpenGLType	displacement-normalised-identical	0x3ffe0	0x3ffd0	112	LUMPED(27 functions): 1 branch words
-Binding__GetOpenGLType	displacement-normalised-identical	0x3ffe0	0x3ffd0	112	LUMPED(27 functions): 1 branch words
-Binding__GetBindingBasicSize	displacement-normalised-identical	0x3ffe0	0x3ffd0	112	LUMPED(27 functions): 1 branch words
-Binding__GetBindingSlots	displacement-normalised-identical	0x3ffe0	0x3ffd0	112	LUMPED(27 functions): 1 branch words
-Binding__SetDecSize	displacement-normalised-identical	0x3ffe0	0x3ffd0	112	LUMPED(27 functions): 1 branch words
-Binding__SetActualSize	displacement-normalised-identical	0x3ffe0	0x3ffd0	112	LUMPED(27 functions): 1 branch words
-Binding__GetDecSize	displacement-normalised-identical	0x3ffe0	0x3ffd0	112	LUMPED(27 functions): 1 branch words
-Binding__GetActualSize	displacement-normalised-identical	0x3ffe0	0x3ffd0	112	LUMPED(27 functions): 1 branch words
-Binding__GetNextBinding	displacement-normalised-identical	0x3ffe0	0x3ffd0	112	LUMPED(27 functions): 1 branch words
-Binding__GetNextBindingInHash	displacement-normalised-identical	0x3ffe0	0x3ffd0	112	LUMPED(27 functions): 1 branch words
-Binding__SetNextBinding	displacement-normalised-identical	0x3ffe0	0x3ffd0	112	LUMPED(27 functions): 1 branch words
-Binding__SetNextBindingInHash	displacement-normalised-identical	0x3ffe0	0x3ffd0	112	LUMPED(27 functions): 1 branch words
-Binding__GetString	displacement-normalised-identical	0x3ffe0	0x3ffd0	112	LUMPED(27 functions): 1 branch words
+__ZN7BindingC4ERKS_	ambiguous	0x40200	0x401f0	240	extent class would be identical; stock signature (56 instr) not found in h6 (h7 matches 0)
+Binding__operator_	ambiguous	0x40200	0x401f0	240	extent class would be identical; stock signature (58 instr) not found in h6 (h7 matches 0)
+__ZeqRK7BindingS1_	displacement-normalised-identical	0x3ffe0	0x3ffd0	112	1 branch words
+Binding__CatName	displacement-normalised-identical	0x404d0	0x404c0	240	5 branch words
+Binding__SetName	displacement-normalised-identical	0x40050	0x40040	192	3 branch words
+Binding__SetNameFromArrayName	displacement-normalised-identical	0x405c0	0x405b0	432	4 branch words
+Binding__RemoveNameBackToChar	identical	0x40770	0x40760	176	
+Binding__GetHash	identical	0x40820	0x40810	32	
+Binding__IsClientRequest	identical	0x3ffa0	0x3ff90	16	
+Binding__SetClientRequest	identical	0x3ffb0	0x3ffa0	16	
+Binding__IsBuiltIn	identical	0x3ffc0	0x3ffb0	16	
+Binding__SetBuiltIn	identical	0x3ffd0	0x3ffc0	16	
+Binding__GetLocation	identical	0x40840	0x40830	16	
+Binding__SetLocation	identical	0x40850	0x40840	16	
+Binding__GetActiveIndex	identical	0x40860	0x40850	16	
+Binding__SetActiveIndex	identical	0x40870	0x40860	16	
+Binding__SetOpenGLType	identical	0x40880	0x40870	16	
+Binding__GetOpenGLType	identical	0x40890	0x40880	16	
+Binding__GetBindingBasicSize	identical	0x408a0	0x40890	16	
+Binding__GetBindingSlots	identical	0x408b0	0x408a0	16	
+Binding__SetDecSize	identical	0x408c0	0x408b0	16	
+Binding__SetActualSize	identical	0x408d0	0x408c0	16	
+Binding__GetDecSize	identical	0x408e0	0x408d0	16	
+Binding__GetActualSize	identical	0x408f0	0x408e0	16	
+Binding__GetNextBinding	identical	0x40900	0x408f0	16	
+Binding__GetNextBindingInHash	identical	0x40910	0x40900	16	
+Binding__SetNextBinding	identical	0x40920	0x40910	16	
+Binding__SetNextBindingInHash	identical	0x40930	0x40920	16	
+Binding__GetString	displacement-normalised-identical	0x40940	0x40930	288	6 words, EA-resolved
 __ZN12BindingTableC2Ej	identical	0x40a60	0x40a50	352	
 __ZN12BindingTableC1Ej	identical	0x40d20	0x40d10	16	
 __ZN12BindingTableC4Ej	identical	0x40bc0	0x40bb0	352	
 __ZN12BindingTableD2Ev	identical	0x40f30	0x40f20	16	
 __ZN12BindingTableD1Ev	identical	0x40f20	0x40f10	16	
-__ZN12BindingTableD4Ev	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-BindingTable__ClearInternalBindings	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-BindingTable__InsertAttribRequestBinding	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-BindingTable__NextAttribRequestBinding	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-BindingTable__FindAttribRequestBinding	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-BindingTable__FindAttribRequestBindingLocationByName	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-BindingTable__InsertClientAttribBinding	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-BindingTable__InsertAttribBinding	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-BindingTable__NextAttribBinding	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-BindingTable__FindAttribBinding	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-BindingTable__FindAttribBindingLocationByName	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-BindingTable__GetAttribBindingNameByLocation	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-BindingTable__GetAttribBindingByIndex	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-BindingTable__InsertSingleUniform	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-BindingTable__AddSingleUniformReference	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-BindingTable__InsertUniformArray	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-BindingTable__NextUniformBinding	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-BindingTable__FindUniformBinding	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-BindingTable__FindUniformBindingByName	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-BindingTable__FindClientUniformBindingLocationByName	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-BindingTable__FindUniformBindingByLocation	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-BindingTable__FindUniformBindingByIndex	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-BindingTable__GetNumActiveAttributeBindings	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-BindingTable__GetNumActiveUniformBindings	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-BindingTable__GetSizeActiveUserUniforms	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-BindingTable__GetSizeActiveUserAttributes	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-BindingTable__GetSizeActiveVertexUniforms	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-BindingTable__GetSizeActiveFragmentUniforms	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-BindingTable__GetSizeActiveAttributes	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-BindingTable__GetMaxAttributeLength	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-BindingTable__GetMaxUniformLength	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-BindingTable__GetNumActiveVertexSamplers	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-BindingTable__GetNumActiveFragmentSamplers	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-BindingTable__GetString	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-ConstructLinker	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-DeleteLinker	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-UpdateOperations	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-TGenericLinker__FindChunkDelta	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-TGenericLinker__MergeCompilers	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-TGenericLinker__CreateFromStreamWithSymbolTableUpdate	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-TGenericLinker__RemoveUnreachableFunctions	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-TGenericLinker__RenumberLabels	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-TGenericLinker__RemoveUnusedRegisters	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-TGenericLinker__RemoveExtraVertexOutputs	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-TGenericLinker__FixOutputReads	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-TGenericLinker__OptimizeFunctionIO	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-TGenericLinker__GetRemapTableString	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-TGenericLinker__GetBindingTableString	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-TGenericLinker__GetFullTableString	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-TGenericLinker__ReportStats	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-TGenericLinker__InsertClientAttribBinding	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-TGenericLinker__AddAttribBinding	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-TGenericLinker__CollectClientAttributeBindings	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-TGenericLinker__CollectAttributeBindings	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-TGenericLinker__RemapVertexAttributes	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-TGenericLinker__AllocateTextureUnitsForVaryings	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-TGenericLinker__CoalesceCommonUniforms	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-TGenericLinker__BuildUniformRemapTables	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-TGenericLinker__InsertUniformBindingFromSymbol	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-TGenericLinker__CollectUniformBindings	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-TGenericLinker__CreateFunctionTable	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-TGenericLinker__BuildSymbolTableList	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
-TGenericLinker__BuildProcessingComponents	displacement-normalised-identical	0x40e90	0x40e80	144	LUMPED(63 functions): 4 branch words
+__ZN12BindingTableD4Ev	displacement-normalised-identical	0x40e90	0x40e80	144	4 branch words
+BindingTable__ClearInternalBindings	displacement-normalised-identical	0x40d30	0x40d20	352	2 branch words
+BindingTable__InsertAttribRequestBinding	identical	0x40ff0	0x40fe0	304	
+BindingTable__NextAttribRequestBinding	identical	0x40f40	0x40f30	32	
+BindingTable__FindAttribRequestBinding	identical	0x40f60	0x40f50	144	
+BindingTable__FindAttribRequestBindingLocationByName	displacement-normalised-identical	0x41120	0x41110	240	1 branch words
+BindingTable__InsertClientAttribBinding	identical	0x41210	0x41200	432	
+BindingTable__InsertAttribBinding	displacement-normalised-identical	0x413c0	0x413b0	560	2 words, EA-resolved
+BindingTable__NextAttribBinding	identical	0x415f0	0x415e0	32	
+BindingTable__FindAttribBinding	identical	0x41610	0x41600	144	
+BindingTable__FindAttribBindingLocationByName	displacement-normalised-identical	0x416a0	0x41690	720	5 branch words
+BindingTable__GetAttribBindingNameByLocation	identical	0x41970	0x41960	128	
+BindingTable__GetAttribBindingByIndex	identical	0x419f0	0x419e0	112	
+BindingTable__InsertSingleUniform	identical	0x41a60	0x41a50	528	
+BindingTable__AddSingleUniformReference	identical	0x41c70	0x41c60	208	
+BindingTable__InsertUniformArray	displacement-normalised-identical	0x41d40	0x41d30	1040	7 words, EA-resolved
+BindingTable__NextUniformBinding	identical	0x42150	0x42140	32	
+BindingTable__FindUniformBinding	identical	0x42170	0x42160	144	
+BindingTable__FindUniformBindingByName	displacement-normalised-identical	0x42200	0x421f0	128	1 branch words
+BindingTable__FindClientUniformBindingLocationByName	displacement-normalised-identical	0x42280	0x42270	784	9 words, EA-resolved
+BindingTable__FindUniformBindingByLocation	identical	0x42590	0x42580	192	
+BindingTable__FindUniformBindingByIndex	identical	0x42650	0x42640	112	
+BindingTable__GetNumActiveAttributeBindings	identical	0x426c0	0x426b0	16	
+BindingTable__GetNumActiveUniformBindings	identical	0x426d0	0x426c0	16	
+BindingTable__GetSizeActiveUserUniforms	identical	0x426e0	0x426d0	16	
+BindingTable__GetSizeActiveUserAttributes	identical	0x426f0	0x426e0	16	
+BindingTable__GetSizeActiveVertexUniforms	identical	0x42700	0x426f0	16	
+BindingTable__GetSizeActiveFragmentUniforms	identical	0x42710	0x42700	16	
+BindingTable__GetSizeActiveAttributes	identical	0x42720	0x42710	16	
+BindingTable__GetMaxAttributeLength	identical	0x42730	0x42720	16	
+BindingTable__GetMaxUniformLength	identical	0x42740	0x42730	16	
+BindingTable__GetNumActiveVertexSamplers	identical	0x42750	0x42740	16	
+BindingTable__GetNumActiveFragmentSamplers	identical	0x42760	0x42750	16	
+BindingTable__GetString	displacement-normalised-identical	0x42770	0x42760	1216	40 words, EA-resolved
+ConstructLinker	identical	0x42c30	0x42c20	64	
+DeleteLinker	identical	0x42c70	0x42c60	80	
+UpdateOperations	identical	0x42cc0	0x42cb0	640	
+TGenericLinker__FindChunkDelta	displacement-normalised-identical	0x42f40	0x42f30	208	3 words, EA-resolved
+TGenericLinker__MergeCompilers	displacement-normalised-identical	0x430a0	0x43090	3424	79 words, EA-resolved
+TGenericLinker__CreateFromStreamWithSymbolTableUpdate	displacement-normalised-identical	0x43e00	0x43df0	1008	4 words, EA-resolved
+TGenericLinker__RemoveUnreachableFunctions	displacement-normalised-identical	0x441f0	0x441e0	928	23 words, EA-resolved
+TGenericLinker__RenumberLabels	identical	0x44590	0x44580	48	
+TGenericLinker__RemoveUnusedRegisters	displacement-normalised-identical	0x445c0	0x445b0	976	1 branch words
+TGenericLinker__RemoveExtraVertexOutputs	displacement-normalised-identical	0x44990	0x44980	416	12 words, EA-resolved
+TGenericLinker__FixOutputReads	displacement-normalised-identical	0x44b30	0x44b20	1120	4 words, EA-resolved
+TGenericLinker__OptimizeFunctionIO	displacement-normalised-identical	0x44f90	0x44f80	1424	23 words, EA-resolved
+TGenericLinker__GetRemapTableString	displacement-normalised-identical	0x45520	0x45510	496	16 words, EA-resolved
+TGenericLinker__GetBindingTableString	displacement-normalised-identical	0x45710	0x45700	400	11 words, EA-resolved
+TGenericLinker__GetFullTableString	displacement-normalised-identical	0x458a0	0x45890	160	7 words, EA-resolved
+TGenericLinker__ReportStats	identical	0x45940	0x45930	16	
+TGenericLinker__InsertClientAttribBinding	identical	0x45950	0x45940	112	
+TGenericLinker__AddAttribBinding	displacement-normalised-identical	0x459c0	0x459b0	464	12 words, EA-resolved
+TGenericLinker__CollectClientAttributeBindings	displacement-normalised-identical	0x45b90	0x45b80	672	25 words, EA-resolved
+TGenericLinker__CollectAttributeBindings	identical	0x45e30	0x45e20	1056	
+TGenericLinker__RemapVertexAttributes	displacement-normalised-identical	0x46250	0x46240	496	8 words, EA-resolved
+TGenericLinker__AllocateTextureUnitsForVaryings	displacement-normalised-identical	0x46660	0x46650	5488	53 words, EA-resolved
+TGenericLinker__CoalesceCommonUniforms	displacement-normalised-identical	0x47bd0	0x47bc0	480	2 branch words
+TGenericLinker__BuildUniformRemapTables	displacement-normalised-identical	0x47db0	0x47da0	1040	25 words, EA-resolved
+TGenericLinker__InsertUniformBindingFromSymbol	displacement-normalised-identical	0x481c0	0x481b0	496	9 words, EA-resolved
+TGenericLinker__CollectUniformBindings	identical	0x483b0	0x483a0	320	
+TGenericLinker__CreateFunctionTable	displacement-normalised-identical	0x484f0	0x484e0	1296	31 words, EA-resolved
+TGenericLinker__BuildSymbolTableList	displacement-normalised-identical	0x48a00	0x489f0	1104	24 words, EA-resolved
+TGenericLinker__BuildProcessingComponents	identical	0x48e50	0x48e40	224	
 __ZN14TGenericLinkerC2Ei	displacement-normalised-identical	0x48f30	0x48f20	288	2 words, EA-resolved
 __ZN14TGenericLinkerC1Ei	displacement-normalised-identical	0x49050	0x49040	288	2 words, EA-resolved
 __ZN14TGenericLinkerC4Ei	displacement-normalised-identical	0x49170	0x49160	288	2 words, EA-resolved
 __ZN14TGenericLinkerD2Ev	identical	0x49be0	0x49bd0	16	
 __ZN14TGenericLinkerD1Ev	identical	0x49bd0	0x49bc0	16	
 __ZN14TGenericLinkerD0Ev	identical	0x49bc0	0x49bb0	16	
-__ZN14TGenericLinkerD4Ev	displacement-normalised-identical	0x49ab0	0x49aa0	272	LUMPED(20 functions): 5 words, EA-resolved
-TGenericLinker__getShaderLocalParamRemapTable	displacement-normalised-identical	0x49ab0	0x49aa0	272	LUMPED(20 functions): 5 words, EA-resolved
-TGenericLinker__getNumShaderLocalParams	displacement-normalised-identical	0x49ab0	0x49aa0	272	LUMPED(20 functions): 5 words, EA-resolved
-TGenericLinker__attributeBindingRequest	displacement-normalised-identical	0x49ab0	0x49aa0	272	LUMPED(20 functions): 5 words, EA-resolved
-TGenericLinker__getActiveUniform	displacement-normalised-identical	0x49ab0	0x49aa0	272	LUMPED(20 functions): 5 words, EA-resolved
-TGenericLinker__getUniformTypeInfo	displacement-normalised-identical	0x49ab0	0x49aa0	272	LUMPED(20 functions): 5 words, EA-resolved
-TGenericLinker__getActiveAttrib	displacement-normalised-identical	0x49ab0	0x49aa0	272	LUMPED(20 functions): 5 words, EA-resolved
-TGenericLinker__getPPStreamManager	displacement-normalised-identical	0x49ab0	0x49aa0	272	LUMPED(20 functions): 5 words, EA-resolved
-TGenericLinker__reset	displacement-normalised-identical	0x49ab0	0x49aa0	272	LUMPED(20 functions): 5 words, EA-resolved
-TGenericLinker__link	displacement-normalised-identical	0x49ab0	0x49aa0	272	LUMPED(20 functions): 5 words, EA-resolved
-TGenericLinker__getStatsString	displacement-normalised-identical	0x49ab0	0x49aa0	272	LUMPED(20 functions): 5 words, EA-resolved
-TGenericLinker__getPPStreamString	displacement-normalised-identical	0x49ab0	0x49aa0	272	LUMPED(20 functions): 5 words, EA-resolved
-TGenericLinker__getShaderToProgramString	displacement-normalised-identical	0x49ab0	0x49aa0	272	LUMPED(20 functions): 5 words, EA-resolved
-TGenericLinker__getTableString	displacement-normalised-identical	0x49ab0	0x49aa0	272	LUMPED(20 functions): 5 words, EA-resolved
-GetGLStringForType	displacement-normalised-identical	0x49ab0	0x49aa0	272	LUMPED(20 functions): 5 words, EA-resolved
-GetShaderStringForType	displacement-normalised-identical	0x49ab0	0x49aa0	272	LUMPED(20 functions): 5 words, EA-resolved
-GetVec4sForType	displacement-normalised-identical	0x49ab0	0x49aa0	272	LUMPED(20 functions): 5 words, EA-resolved
-GetPPStreamTypeForGLType	displacement-normalised-identical	0x49ab0	0x49aa0	272	LUMPED(20 functions): 5 words, EA-resolved
-GetScalerWidthForType	displacement-normalised-identical	0x49ab0	0x49aa0	272	LUMPED(20 functions): 5 words, EA-resolved
-getOpenGLTypeFromTType	displacement-normalised-identical	0x49ab0	0x49aa0	272	LUMPED(20 functions): 5 words, EA-resolved
+__ZN14TGenericLinkerD4Ev	displacement-normalised-identical	0x49ab0	0x49aa0	272	5 words, EA-resolved
+TGenericLinker__getShaderLocalParamRemapTable	identical	0x49290	0x49280	64	
+TGenericLinker__getNumShaderLocalParams	identical	0x492d0	0x492c0	64	
+TGenericLinker__attributeBindingRequest	displacement-normalised-identical	0x49310	0x49300	224	3 words, EA-resolved
+TGenericLinker__getActiveUniform	displacement-normalised-identical	0x493f0	0x493e0	512	7 branch words
+TGenericLinker__getUniformTypeInfo	identical	0x495f0	0x495e0	192	
+TGenericLinker__getActiveAttrib	displacement-normalised-identical	0x496b0	0x496a0	464	5 branch words
+TGenericLinker__getPPStreamManager	identical	0x49880	0x49870	64	
+TGenericLinker__reset	displacement-normalised-identical	0x498c0	0x498b0	496	10 branch words
+TGenericLinker__link	displacement-normalised-identical	0x49bf0	0x49be0	1504	55 words, EA-resolved
+TGenericLinker__getStatsString	displacement-normalised-identical	0x4a1d0	0x4a1c0	112	4 words, EA-resolved
+TGenericLinker__getPPStreamString	displacement-normalised-identical	0x4a240	0x4a230	720	37 words, EA-resolved
+TGenericLinker__getShaderToProgramString	displacement-normalised-identical	0x4a510	0x4a500	880	43 words, EA-resolved
+TGenericLinker__getTableString	identical	0x4a880	0x4a870	80	
+GetGLStringForType	displacement-normalised-identical	0x4a8d0	0x4a8c0	208	6 words, EA-resolved
+GetShaderStringForType	displacement-normalised-identical	0x46590	0x46580	208	6 words, EA-resolved
+GetVec4sForType	identical	0x43010	0x43000	144	
+GetPPStreamTypeForGLType	identical	0x4a9a0	0x4a990	208	
+GetScalerWidthForType	identical	0x46440	0x46430	336	
+getOpenGLTypeFromTType	identical	0x4aa70	0x4aa60	768	
 __ZN20AddressTempAllocatorC2Ev	identical	0x4ad70	0x4ad60	16	
 __ZN20AddressTempAllocatorC1Ev	identical	0x4ad90	0x4ad80	16	
 __ZN20AddressTempAllocatorC4Ev	identical	0x4ad80	0x4ad70	16	
 __ZN20AddressTempAllocatorD2Ev	identical	0x4adc0	0x4adb0	16	
 __ZN20AddressTempAllocatorD1Ev	identical	0x4add0	0x4adc0	16	
-__ZN20AddressTempAllocatorD4Ev	displacement-normalised-identical	0x4ada0	0x4ad90	32	LUMPED(3 functions): 1 branch words
-AddressTempAllocator__getTemporary	displacement-normalised-identical	0x4ada0	0x4ad90	32	LUMPED(3 functions): 1 branch words
-AddressTempAllocator__releaseTemporary	displacement-normalised-identical	0x4ada0	0x4ad90	32	LUMPED(3 functions): 1 branch words
+__ZN20AddressTempAllocatorD4Ev	displacement-normalised-identical	0x4ada0	0x4ad90	32	1 branch words
+AddressTempAllocator__getTemporary	displacement-normalised-identical	0x4ade0	0x4add0	448	3 branch words
+AddressTempAllocator__releaseTemporary	identical	0x4afa0	0x4af90	32	
 __ZN18TemporaryAllocatorC2Ev	identical	0x4afc0	0x4afb0	48	
 __ZN18TemporaryAllocatorC1Ev	identical	0x4b020	0x4b010	16	
 __ZN18TemporaryAllocatorC4Ev	identical	0x4aff0	0x4afe0	48	
 __ZN18TemporaryAllocatorD2Ev	identical	0x4b0a0	0x4b090	16	
 __ZN18TemporaryAllocatorD1Ev	identical	0x4b090	0x4b080	16	
-__ZN18TemporaryAllocatorD4Ev	displacement-normalised-identical	0x4b030	0x4b020	96	LUMPED(5 functions): 1 branch words
-TemporaryAllocator__getTemporary	displacement-normalised-identical	0x4b030	0x4b020	96	LUMPED(5 functions): 1 branch words
-TemporaryAllocator__releaseTemporary	displacement-normalised-identical	0x4b030	0x4b020	96	LUMPED(5 functions): 1 branch words
-ParseSymbol__ClearName	displacement-normalised-identical	0x4b030	0x4b020	96	LUMPED(5 functions): 1 branch words
-ParseSymbol__ClearDirectIndex	displacement-normalised-identical	0x4b030	0x4b020	96	LUMPED(5 functions): 1 branch words
+__ZN18TemporaryAllocatorD4Ev	displacement-normalised-identical	0x4b030	0x4b020	96	1 branch words
+TemporaryAllocator__getTemporary	displacement-normalised-identical	0x4b150	0x4b140	608	5 words, EA-resolved
+TemporaryAllocator__releaseTemporary	identical	0x4b3b0	0x4b3a0	144	
+ParseSymbol__ClearName	displacement-normalised-identical	0x4b440	0x4b430	96	1 branch words
+ParseSymbol__ClearDirectIndex	displacement-normalised-identical	0x4b4a0	0x4b490	80	1 branch words
 __ZN11ParseSymbolC2Ev	identical	0x4b4f0	0x4b4e0	128	
 __ZN11ParseSymbolC1Ev	identical	0x4b570	0x4b560	128	
 __ZN11ParseSymbolC4Ev	identical	0x4b5f0	0x4b5e0	128	
@@ -616,25 +616,25 @@ __ZN11ParseSymbolD1Ev	identical	0x4b710	0x4b700	16
 __ZN11ParseSymbolD4Ev	displacement-normalised-identical	0x4b670	0x4b660	144	3 branch words
 __ZN11ParseSymbolC2ERKS_	identical	0x4c1e0	0x4c1d0	320	
 __ZN11ParseSymbolC1ERKS_	identical	0x4c0a0	0x4c090	320	
-__ZN11ParseSymbolC4ERKS_	identical	0x4bf60	0x4bf50	320	LUMPED(2 functions): 
-ParseSymbol__operator_	identical	0x4bf60	0x4bf50	320	LUMPED(2 functions): 
-__ZeqRK11ParseSymbolS1_	displacement-normalised-identical	0x4bbe0	0x4bbd0	160	LUMPED(17 functions): 1 branch words
-ParseSymbol__ResolveOpenGLType	displacement-normalised-identical	0x4bbe0	0x4bbd0	160	LUMPED(17 functions): 1 branch words
-ParseSymbol__SetParseTreeType	displacement-normalised-identical	0x4bbe0	0x4bbd0	160	LUMPED(17 functions): 1 branch words
-ParseSymbol__SetChunk	displacement-normalised-identical	0x4bbe0	0x4bbd0	160	LUMPED(17 functions): 1 branch words
-ParseSymbol__SetArrayPositionFromLastIndex	displacement-normalised-identical	0x4bbe0	0x4bbd0	160	LUMPED(17 functions): 1 branch words
-ParseSymbol__CatName	displacement-normalised-identical	0x4bbe0	0x4bbd0	160	LUMPED(17 functions): 1 branch words
-ParseSymbol__SetName	displacement-normalised-identical	0x4bbe0	0x4bbd0	160	LUMPED(17 functions): 1 branch words
-ParseSymbol__RemoveNameBackToChar	displacement-normalised-identical	0x4bbe0	0x4bbd0	160	LUMPED(17 functions): 1 branch words
-ParseSymbol__ChangeArrayNameForArrayIndex	displacement-normalised-identical	0x4bbe0	0x4bbd0	160	LUMPED(17 functions): 1 branch words
-ParseSymbol__RemoveArrayIndex	displacement-normalised-identical	0x4bbe0	0x4bbd0	160	LUMPED(17 functions): 1 branch words
-ParseSymbol__TrimNameToBase	displacement-normalised-identical	0x4bbe0	0x4bbd0	160	LUMPED(17 functions): 1 branch words
-ParseSymbol__AddDirectIndex	displacement-normalised-identical	0x4bbe0	0x4bbd0	160	LUMPED(17 functions): 1 branch words
-ParseSymbol__PopDirectIndex	displacement-normalised-identical	0x4bbe0	0x4bbd0	160	LUMPED(17 functions): 1 branch words
-ParseSymbol__RemoveDirectIndex	displacement-normalised-identical	0x4bbe0	0x4bbd0	160	LUMPED(17 functions): 1 branch words
-ParseSymbol__GetDirectIndex	displacement-normalised-identical	0x4bbe0	0x4bbd0	160	LUMPED(17 functions): 1 branch words
-ParseSymbol__GetString	displacement-normalised-identical	0x4bbe0	0x4bbd0	160	LUMPED(17 functions): 1 branch words
-ParseOperand__ClearDirectIndex	displacement-normalised-identical	0x4bbe0	0x4bbd0	160	LUMPED(17 functions): 1 branch words
+__ZN11ParseSymbolC4ERKS_	ambiguous	0x4bf60	0x4bf50	320	extent class would be identical; stock signature (74 instr) not found in h6 (h7 matches 0)
+ParseSymbol__operator_	ambiguous	0x4bf60	0x4bf50	320	extent class would be identical; stock signature (82 instr) not found in h6 (h7 matches 0)
+__ZeqRK11ParseSymbolS1_	displacement-normalised-identical	0x4bbe0	0x4bbd0	160	1 branch words
+ParseSymbol__ResolveOpenGLType	identical	0x4b720	0x4b710	832	
+ParseSymbol__SetParseTreeType	identical	0x4ba60	0x4ba50	144	
+ParseSymbol__SetChunk	displacement-normalised-identical	0x4bc80	0x4bc70	96	1 branch words
+ParseSymbol__SetArrayPositionFromLastIndex	identical	0x4bce0	0x4bcd0	80	
+ParseSymbol__CatName	displacement-normalised-identical	0x4c320	0x4c310	240	5 branch words
+ParseSymbol__SetName	displacement-normalised-identical	0x4bd30	0x4bd20	192	3 branch words
+ParseSymbol__RemoveNameBackToChar	identical	0x4c410	0x4c400	176	
+ParseSymbol__ChangeArrayNameForArrayIndex	displacement-normalised-identical	0x4c4c0	0x4c4b0	560	6 words, EA-resolved
+ParseSymbol__RemoveArrayIndex	identical	0x4c6f0	0x4c6e0	32	
+ParseSymbol__TrimNameToBase	identical	0x4c710	0x4c700	272	
+ParseSymbol__AddDirectIndex	displacement-normalised-identical	0x4bb00	0x4baf0	224	3 branch words
+ParseSymbol__PopDirectIndex	identical	0x4c820	0x4c810	80	
+ParseSymbol__RemoveDirectIndex	identical	0x4c870	0x4c860	16	
+ParseSymbol__GetDirectIndex	identical	0x4baf0	0x4bae0	16	
+ParseSymbol__GetString	displacement-normalised-identical	0x4c880	0x4c870	752	32 words, EA-resolved
+ParseOperand__ClearDirectIndex	displacement-normalised-identical	0x4cb70	0x4cb60	80	1 branch words
 __ZN12ParseOperandC2Ev	identical	0x4cbc0	0x4cbb0	64	
 __ZN12ParseOperandC1Ev	identical	0x4cc00	0x4cbf0	64	
 __ZN12ParseOperandC4Ev	identical	0x4cc40	0x4cc30	64	
@@ -643,184 +643,184 @@ __ZN12ParseOperandC1ERKS_	identical	0x4d090	0x4d080	16
 __ZN12ParseOperandC4ERKS_	identical	0x4cf70	0x4cf60	288	
 __ZN12ParseOperandD2Ev	identical	0x4d1c0	0x4d1b0	16	
 __ZN12ParseOperandD1Ev	identical	0x4d1b0	0x4d1a0	16	
-__ZN12ParseOperandD4Ev	displacement-normalised-identical	0x4d0a0	0x4d090	272	LUMPED(2 functions): 5 words, EA-resolved
-ParseOperand__operator_	displacement-normalised-identical	0x4d0a0	0x4d090	272	LUMPED(2 functions): 5 words, EA-resolved
-__ZeqRK12ParseOperandS1_	identical	0x4d420	0x4d410	368	LUMPED(17 functions): 
-ParseOperand__Clear	identical	0x4d420	0x4d410	368	LUMPED(17 functions): 
-ParseOperand__AddDirectIndex	identical	0x4d420	0x4d410	368	LUMPED(17 functions): 
-ParseOperand__PopDirectIndex	identical	0x4d420	0x4d410	368	LUMPED(17 functions): 
-ParseOperand__RemoveDirectIndex	identical	0x4d420	0x4d410	368	LUMPED(17 functions): 
-ParseOperand__GetDirectIndex	identical	0x4d420	0x4d410	368	LUMPED(17 functions): 
-ParseOperand__GetAsDestVar	identical	0x4d420	0x4d410	368	LUMPED(17 functions): 
-ParseOperand__GetAsSourceVar	identical	0x4d420	0x4d410	368	LUMPED(17 functions): 
-ParseOperand__IsMatrix	identical	0x4d420	0x4d410	368	LUMPED(17 functions): 
-ParseOperand__GetBaseSize	identical	0x4d420	0x4d410	368	LUMPED(17 functions): 
-ParseOperand__GetLogicalSize	identical	0x4d420	0x4d410	368	LUMPED(17 functions): 
-ParseOperand__isWriteable	identical	0x4d420	0x4d410	368	LUMPED(17 functions): 
-ParseOperand__AddSwizzle	identical	0x4d420	0x4d410	368	LUMPED(17 functions): 
-ParseOperand__RemoveSwizzle	identical	0x4d420	0x4d410	368	LUMPED(17 functions): 
-ParseOperand__GetSwizzle	identical	0x4d420	0x4d410	368	LUMPED(17 functions): 
-ParseOperand__ClearSwizzles	identical	0x4d420	0x4d410	368	LUMPED(17 functions): 
-ParseOperand__GetString	identical	0x4d420	0x4d410	368	LUMPED(17 functions): 
+__ZN12ParseOperandD4Ev	ambiguous	0x4d0a0	0x4d090	272	extent class would be displacement-normalised-identical; stock signature (58 instr) not found in h6 (h7 matches 0)
+ParseOperand__operator_	ambiguous	0x4d0a0	0x4d090	272	extent class would be displacement-normalised-identical; stock signature (55 instr) not found in h6 (h7 matches 0)
+__ZeqRK12ParseOperandS1_	identical	0x4d420	0x4d410	368	
+ParseOperand__Clear	identical	0x4d320	0x4d310	96	
+ParseOperand__AddDirectIndex	displacement-normalised-identical	0x4cc90	0x4cc80	224	3 branch words
+ParseOperand__PopDirectIndex	identical	0x4d380	0x4d370	80	
+ParseOperand__RemoveDirectIndex	identical	0x4d3d0	0x4d3c0	16	
+ParseOperand__GetDirectIndex	identical	0x4cc80	0x4cc70	16	
+ParseOperand__GetAsDestVar	identical	0x4d590	0x4d580	880	
+ParseOperand__GetAsSourceVar	identical	0x4d9a0	0x4d990	864	
+ParseOperand__IsMatrix	identical	0x4d2e0	0x4d2d0	64	
+ParseOperand__GetBaseSize	identical	0x4d3e0	0x4d3d0	64	
+ParseOperand__GetLogicalSize	identical	0x4d900	0x4d8f0	160	
+ParseOperand__isWriteable	identical	0x4dd00	0x4dcf0	128	
+ParseOperand__AddSwizzle	displacement-normalised-identical	0x4cd70	0x4cd60	224	3 branch words
+ParseOperand__RemoveSwizzle	identical	0x4dd80	0x4dd70	16	
+ParseOperand__GetSwizzle	identical	0x4dd90	0x4dd80	16	
+ParseOperand__ClearSwizzles	displacement-normalised-identical	0x4dda0	0x4dd90	80	1 branch words
+ParseOperand__GetString	displacement-normalised-identical	0x4ddf0	0x4dde0	688	22 words, EA-resolved
 __ZN16ParseSymbolTableC2Ej	identical	0x4e0a0	0x4e090	208	
 __ZN16ParseSymbolTableC1Ej	identical	0x4e170	0x4e160	208	
 __ZN16ParseSymbolTableC4Ej	identical	0x4e240	0x4e230	208	
 __ZN16ParseSymbolTableD2Ev	identical	0x4e390	0x4e380	16	
 __ZN16ParseSymbolTableD1Ev	identical	0x4e380	0x4e370	16	
-__ZN16ParseSymbolTableD4Ev	displacement-normalised-identical	0x4e310	0x4e300	112	LUMPED(39 functions): 2 branch words
-ParseSymbolTable__processOperand	displacement-normalised-identical	0x4e310	0x4e300	112	LUMPED(39 functions): 2 branch words
-ParseSymbolTable__AddSymbol	displacement-normalised-identical	0x4e310	0x4e300	112	LUMPED(39 functions): 2 branch words
-ParseSymbolTable__InsertSingleSymbol	displacement-normalised-identical	0x4e310	0x4e300	112	LUMPED(39 functions): 2 branch words
-ParseSymbolTable__FinishArrayAddition	displacement-normalised-identical	0x4e310	0x4e300	112	LUMPED(39 functions): 2 branch words
-ParseSymbolTable__AddTempFromOutput	displacement-normalised-identical	0x4e310	0x4e300	112	LUMPED(39 functions): 2 branch words
-ParseSymbolTable__AddFromExternalSymbol	displacement-normalised-identical	0x4e310	0x4e300	112	LUMPED(39 functions): 2 branch words
-ParseSymbolTable__InsertSymbol	displacement-normalised-identical	0x4e310	0x4e300	112	LUMPED(39 functions): 2 branch words
-ParseSymbolTable__FindFirstElement	displacement-normalised-identical	0x4e310	0x4e300	112	LUMPED(39 functions): 2 branch words
-ParseSymbolTable__FindSymbol	displacement-normalised-identical	0x4e310	0x4e300	112	LUMPED(39 functions): 2 branch words
-ParseSymbolTable__NextSymbol	displacement-normalised-identical	0x4e310	0x4e300	112	LUMPED(39 functions): 2 branch words
-ParseSymbolTable__NextSymbolInHash	displacement-normalised-identical	0x4e310	0x4e300	112	LUMPED(39 functions): 2 branch words
-ParseSymbolTable__FirstSymbolInHash	displacement-normalised-identical	0x4e310	0x4e300	112	LUMPED(39 functions): 2 branch words
-ParseSymbolTable__FindGlobalSymbolByName	displacement-normalised-identical	0x4e310	0x4e300	112	LUMPED(39 functions): 2 branch words
-ParseSymbolTable__FindSymbolByName	displacement-normalised-identical	0x4e310	0x4e300	112	LUMPED(39 functions): 2 branch words
-ParseSymbolTable__FindNextParamSymbolByName	displacement-normalised-identical	0x4e310	0x4e300	112	LUMPED(39 functions): 2 branch words
-ParseSymbolTable__RemoveSymbol	displacement-normalised-identical	0x4e310	0x4e300	112	LUMPED(39 functions): 2 branch words
-ParseSymbolTable__RemoveEndSymbol	displacement-normalised-identical	0x4e310	0x4e300	112	LUMPED(39 functions): 2 branch words
-ParseSymbolTable__CopySymbolTable	displacement-normalised-identical	0x4e310	0x4e300	112	LUMPED(39 functions): 2 branch words
-ParseSymbolTable__ChangeChunk	displacement-normalised-identical	0x4e310	0x4e300	112	LUMPED(39 functions): 2 branch words
-ParseSymbolTable__ClearCompilerTempData	displacement-normalised-identical	0x4e310	0x4e300	112	LUMPED(39 functions): 2 branch words
-ParseSymbolTable__Dump	displacement-normalised-identical	0x4e310	0x4e300	112	LUMPED(39 functions): 2 branch words
-ParseSymbolTable__GetString	displacement-normalised-identical	0x4e310	0x4e300	112	LUMPED(39 functions): 2 branch words
-TIntermSymbol__compileNode	displacement-normalised-identical	0x4e310	0x4e300	112	LUMPED(39 functions): 2 branch words
-TIntermConstantUnion__compileNode	displacement-normalised-identical	0x4e310	0x4e300	112	LUMPED(39 functions): 2 branch words
-TIntermBinary__compileNode	displacement-normalised-identical	0x4e310	0x4e300	112	LUMPED(39 functions): 2 branch words
-TIntermUnary__compileNode	displacement-normalised-identical	0x4e310	0x4e300	112	LUMPED(39 functions): 2 branch words
-TIntermAggregate__compileNode	displacement-normalised-identical	0x4e310	0x4e300	112	LUMPED(39 functions): 2 branch words
-TIntermSelection__compileNode	displacement-normalised-identical	0x4e310	0x4e300	112	LUMPED(39 functions): 2 branch words
-TIntermLoop__compileNode	displacement-normalised-identical	0x4e310	0x4e300	112	LUMPED(39 functions): 2 branch words
-TIntermBranch__compileNode	displacement-normalised-identical	0x4e310	0x4e300	112	LUMPED(39 functions): 2 branch words
-TIntermSymbol__indirectNode	displacement-normalised-identical	0x4e310	0x4e300	112	LUMPED(39 functions): 2 branch words
-TIntermConstantUnion__indirectNode	displacement-normalised-identical	0x4e310	0x4e300	112	LUMPED(39 functions): 2 branch words
-TIntermBinary__indirectNode	displacement-normalised-identical	0x4e310	0x4e300	112	LUMPED(39 functions): 2 branch words
-TIntermUnary__indirectNode	displacement-normalised-identical	0x4e310	0x4e300	112	LUMPED(39 functions): 2 branch words
-TIntermAggregate__indirectNode	displacement-normalised-identical	0x4e310	0x4e300	112	LUMPED(39 functions): 2 branch words
-TIntermSelection__indirectNode	displacement-normalised-identical	0x4e310	0x4e300	112	LUMPED(39 functions): 2 branch words
-TIntermLoop__indirectNode	displacement-normalised-identical	0x4e310	0x4e300	112	LUMPED(39 functions): 2 branch words
-TIntermBranch__indirectNode	displacement-normalised-identical	0x4e310	0x4e300	112	LUMPED(39 functions): 2 branch words
+__ZN16ParseSymbolTableD4Ev	displacement-normalised-identical	0x4e310	0x4e300	112	2 branch words
+ParseSymbolTable__processOperand	displacement-normalised-identical	0x4f570	0x4f560	256	1 branch words
+ParseSymbolTable__AddSymbol	identical	0x4e3a0	0x4e390	160	
+ParseSymbolTable__InsertSingleSymbol	displacement-normalised-identical	0x4e440	0x4e430	1728	4 branch words
+ParseSymbolTable__FinishArrayAddition	identical	0x4eb00	0x4eaf0	256	
+ParseSymbolTable__AddTempFromOutput	displacement-normalised-identical	0x4ec00	0x4ebf0	368	1 branch words
+ParseSymbolTable__AddFromExternalSymbol	displacement-normalised-identical	0x4ed70	0x4ed60	1136	2 branch words
+ParseSymbolTable__InsertSymbol	displacement-normalised-identical	0x4f670	0x4f660	1072	8 words, EA-resolved
+ParseSymbolTable__FindFirstElement	displacement-normalised-identical	0x4f280	0x4f270	752	12 words, EA-resolved
+ParseSymbolTable__FindSymbol	identical	0x4f1e0	0x4f1d0	160	
+ParseSymbolTable__NextSymbol	identical	0x4faa0	0x4fa90	32	
+ParseSymbolTable__NextSymbolInHash	identical	0x4fac0	0x4fab0	32	
+ParseSymbolTable__FirstSymbolInHash	identical	0x4fae0	0x4fad0	32	
+ParseSymbolTable__FindGlobalSymbolByName	displacement-normalised-identical	0x4fb00	0x4faf0	240	2 branch words
+ParseSymbolTable__FindSymbolByName	displacement-normalised-identical	0x4fbf0	0x4fbe0	224	2 branch words
+ParseSymbolTable__FindNextParamSymbolByName	displacement-normalised-identical	0x4fcd0	0x4fcc0	208	2 branch words
+ParseSymbolTable__RemoveSymbol	identical	0x4fda0	0x4fd90	736	
+ParseSymbolTable__RemoveEndSymbol	identical	0x50080	0x50070	848	
+ParseSymbolTable__CopySymbolTable	identical	0x503d0	0x503c0	240	
+ParseSymbolTable__ChangeChunk	identical	0x504c0	0x504b0	160	
+ParseSymbolTable__ClearCompilerTempData	identical	0x50560	0x50550	48	
+ParseSymbolTable__Dump	displacement-normalised-identical	0x50590	0x50580	128	2 words, EA-resolved
+ParseSymbolTable__GetString	displacement-normalised-identical	0x50610	0x50600	1120	36 words, EA-resolved
+TIntermSymbol__compileNode	displacement-normalised-identical	0x50a70	0x50a60	384	1 words, EA-resolved
+TIntermConstantUnion__compileNode	displacement-normalised-identical	0x50bf0	0x50be0	416	3 words, EA-resolved
+TIntermBinary__compileNode	displacement-normalised-identical	0x50d90	0x50d80	4592	23 words, EA-resolved
+TIntermUnary__compileNode	displacement-normalised-identical	0x51f80	0x51f70	2208	4 words, EA-resolved
+TIntermAggregate__compileNode	changed	0x528b0	0x528a0	7328	32 differing words, 3 unnormalised (first at 0x52c4c)
+TIntermSelection__compileNode	displacement-normalised-identical	0x54550	0x54540	2896	18 words, EA-resolved
+TIntermLoop__compileNode	displacement-normalised-identical	0x550a0	0x55090	3936	38 words, EA-resolved
+TIntermBranch__compileNode	displacement-normalised-identical	0x56000	0x55ff0	1792	6 words, EA-resolved
+TIntermSymbol__indirectNode	displacement-normalised-identical	0x56700	0x566f0	384	1 words, EA-resolved
+TIntermConstantUnion__indirectNode	displacement-normalised-identical	0x56880	0x56870	416	3 words, EA-resolved
+TIntermBinary__indirectNode	displacement-normalised-identical	0x56a20	0x56a10	1296	15 words, EA-resolved
+TIntermUnary__indirectNode	displacement-normalised-identical	0x56f30	0x56f20	128	1 branch words
+TIntermAggregate__indirectNode	displacement-normalised-identical	0x56fb0	0x56fa0	288	3 branch words
+TIntermSelection__indirectNode	displacement-normalised-identical	0x570d0	0x570c0	240	3 branch words
+TIntermLoop__indirectNode	displacement-normalised-identical	0x571c0	0x571b0	224	3 branch words
+TIntermBranch__indirectNode	displacement-normalised-identical	0x572a0	0x57290	112	1 branch words
 __ZN22ConstantAllocationListC2Ev	identical	0x57310	0x57300	16	
 __ZN22ConstantAllocationListC1Ev	identical	0x57320	0x57310	16	
 __ZN22ConstantAllocationListC4Ev	identical	0x57330	0x57320	16	
 __ZN22ConstantAllocationListD2Ev	identical	0x57360	0x57350	16	
 __ZN22ConstantAllocationListD1Ev	identical	0x57370	0x57360	16	
-__ZN22ConstantAllocationListD4Ev	displacement-normalised-identical	0x57340	0x57330	32	LUMPED(9 functions): 1 branch words
-ConstantAllocationList__clear	displacement-normalised-identical	0x57340	0x57330	32	LUMPED(9 functions): 1 branch words
-ConstantAllocationList__addConstant	displacement-normalised-identical	0x57340	0x57330	32	LUMPED(9 functions): 1 branch words
-ConstantAllocationList__updateConstant	displacement-normalised-identical	0x57340	0x57330	32	LUMPED(9 functions): 1 branch words
-ConstantAllocationList__getConstantUsage	displacement-normalised-identical	0x57340	0x57330	32	LUMPED(9 functions): 1 branch words
-newQueue	displacement-normalised-identical	0x57340	0x57330	32	LUMPED(9 functions): 1 branch words
-size	displacement-normalised-identical	0x57340	0x57330	32	LUMPED(9 functions): 1 branch words
-store	displacement-normalised-identical	0x57340	0x57330	32	LUMPED(9 functions): 1 branch words
-fetch	displacement-normalised-identical	0x57340	0x57330	32	LUMPED(9 functions): 1 branch words
+__ZN22ConstantAllocationListD4Ev	displacement-normalised-identical	0x57340	0x57330	32	1 branch words
+ConstantAllocationList__clear	displacement-normalised-identical	0x57380	0x57370	80	1 branch words
+ConstantAllocationList__addConstant	displacement-normalised-identical	0x573d0	0x573c0	368	3 branch words
+ConstantAllocationList__updateConstant	identical	0x57540	0x57530	176	
+ConstantAllocationList__getConstantUsage	identical	0x575f0	0x575e0	160	
+newQueue	identical	0x57690	0x57680	32	
+size	identical	0x52820	0x52810	16	
+store	displacement-normalised-identical	0x52830	0x52820	128	1 branch words
+fetch	displacement-normalised-identical	0x576b0	0x576a0	112	1 branch words
 __ZN19ParseWhileLoopStackC2Ev	identical	0x57720	0x57710	16	
 __ZN19ParseWhileLoopStackC1Ev	identical	0x57730	0x57720	16	
-__ZN19ParseWhileLoopStackC4Ev	identical	0x57740	0x57730	16	LUMPED(6 functions): 
-ParseWhileLoopStack__empty	identical	0x57740	0x57730	16	LUMPED(6 functions): 
-ParseWhileLoopStack__push	identical	0x57740	0x57730	16	LUMPED(6 functions): 
-ParseWhileLoopStack__pop	identical	0x57740	0x57730	16	LUMPED(6 functions): 
-ParseWhileLoopStack__continueLabel	identical	0x57740	0x57730	16	LUMPED(6 functions): 
-ParseWhileLoopStack__breakLabel	identical	0x57740	0x57730	16	LUMPED(6 functions): 
+__ZN19ParseWhileLoopStackC4Ev	identical	0x57740	0x57730	16	
+ParseWhileLoopStack__empty	identical	0x57750	0x57740	16	
+ParseWhileLoopStack__push	identical	0x57760	0x57750	80	
+ParseWhileLoopStack__pop	displacement-normalised-identical	0x577b0	0x577a0	80	1 branch words
+ParseWhileLoopStack__continueLabel	identical	0x57800	0x577f0	32	
+ParseWhileLoopStack__breakLabel	identical	0x57820	0x57810	32	
 __ZN18ParseFunctionStackC2Ev	identical	0x57840	0x57830	16	
 __ZN18ParseFunctionStackC1Ev	identical	0x57850	0x57840	16	
-__ZN18ParseFunctionStackC4Ev	identical	0x57860	0x57850	16	LUMPED(32 functions): 
-ParseFunctionStack__empty	identical	0x57860	0x57850	16	LUMPED(32 functions): 
-ParseFunctionStack__push	identical	0x57860	0x57850	16	LUMPED(32 functions): 
-ParseFunctionStack__pop	identical	0x57860	0x57850	16	LUMPED(32 functions): 
-ParseFunctionStack__current	identical	0x57860	0x57850	16	LUMPED(32 functions): 
-ParseFunctionStack__getCurrentNumParams	identical	0x57860	0x57850	16	LUMPED(32 functions): 
-ParseFunctionStack__setCurrentNumParams	identical	0x57860	0x57850	16	LUMPED(32 functions): 
-ParseFunctionStack__getLastParamOpIndex	identical	0x57860	0x57850	16	LUMPED(32 functions): 
-ParseFunctionStack__setLastParamOpIndex	identical	0x57860	0x57850	16	LUMPED(32 functions): 
-ParseFunctionStack__getCurrentParamList	identical	0x57860	0x57850	16	LUMPED(32 functions): 
-ParseFunctionStack__setCurrentParamList	identical	0x57860	0x57850	16	LUMPED(32 functions): 
-TPPStreamCompiler__getVertex	identical	0x57860	0x57850	16	LUMPED(32 functions): 
-TPPStreamCompiler__getPosition	identical	0x57860	0x57850	16	LUMPED(32 functions): 
-TPPStreamCompiler__getMVP	identical	0x57860	0x57850	16	LUMPED(32 functions): 
-TPPStreamCompiler__newNodeFromOperand	identical	0x57860	0x57850	16	LUMPED(32 functions): 
-TPPStreamCompiler__newTemporary	identical	0x57860	0x57850	16	LUMPED(32 functions): 
-TPPStreamCompiler__newAddressTemp	identical	0x57860	0x57850	16	LUMPED(32 functions): 
-TPPStreamCompiler__newReturnValue	identical	0x57860	0x57850	16	LUMPED(32 functions): 
-TPPStreamCompiler__newParam	identical	0x57860	0x57850	16	LUMPED(32 functions): 
-TPPStreamCompiler__newIndirectOperandFromConstant	identical	0x57860	0x57850	16	LUMPED(32 functions): 
-TPPStreamCompiler__equalOperands	identical	0x57860	0x57850	16	LUMPED(32 functions): 
-TPPStreamCompiler__duplicateDestinationSource	identical	0x57860	0x57850	16	LUMPED(32 functions): 
-TPPStreamCompiler__assignOperands	identical	0x57860	0x57850	16	LUMPED(32 functions): 
-TPPStreamCompiler__getArrayOffset	identical	0x57860	0x57850	16	LUMPED(32 functions): 
-TPPStreamCompiler__constructReplicate	identical	0x57860	0x57850	16	LUMPED(32 functions): 
-TPPStreamCompiler__constructDiagonal	identical	0x57860	0x57850	16	LUMPED(32 functions): 
-TPPStreamCompiler__constructElement	identical	0x57860	0x57850	16	LUMPED(32 functions): 
-TPPStreamCompiler__constructFromOperand	identical	0x57860	0x57850	16	LUMPED(32 functions): 
-TPPStreamCompiler__construct	identical	0x57860	0x57850	16	LUMPED(32 functions): 
-TPPStreamCompiler__FinishScalerSelect	identical	0x57860	0x57850	16	LUMPED(32 functions): 
-TPPStreamCompiler__LastOperationIndex	identical	0x57860	0x57850	16	LUMPED(32 functions): 
-TPPStreamCompiler__AddOperation	identical	0x57860	0x57850	16	LUMPED(32 functions): 
+__ZN18ParseFunctionStackC4Ev	identical	0x57860	0x57850	16	
+ParseFunctionStack__empty	identical	0x57870	0x57860	16	
+ParseFunctionStack__push	identical	0x57880	0x57870	96	
+ParseFunctionStack__pop	displacement-normalised-identical	0x578e0	0x578d0	96	1 branch words
+ParseFunctionStack__current	identical	0x57940	0x57930	32	
+ParseFunctionStack__getCurrentNumParams	identical	0x57960	0x57950	32	
+ParseFunctionStack__setCurrentNumParams	identical	0x57980	0x57970	32	
+ParseFunctionStack__getLastParamOpIndex	identical	0x579a0	0x57990	32	
+ParseFunctionStack__setLastParamOpIndex	identical	0x579c0	0x579b0	32	
+ParseFunctionStack__getCurrentParamList	identical	0x579e0	0x579d0	32	
+ParseFunctionStack__setCurrentParamList	identical	0x57a00	0x579f0	32	
+TPPStreamCompiler__getVertex	displacement-normalised-identical	0x57a20	0x57a10	240	2 words, EA-resolved
+TPPStreamCompiler__getPosition	displacement-normalised-identical	0x57b10	0x57b00	240	2 words, EA-resolved
+TPPStreamCompiler__getMVP	displacement-normalised-identical	0x57c00	0x57bf0	224	2 words, EA-resolved
+TPPStreamCompiler__newNodeFromOperand	displacement-normalised-identical	0x57ce0	0x57cd0	576	1 words, EA-resolved
+TPPStreamCompiler__newTemporary	displacement-normalised-identical	0x57f20	0x57f10	480	3 words, EA-resolved
+TPPStreamCompiler__newAddressTemp	displacement-normalised-identical	0x58100	0x580f0	272	3 words, EA-resolved
+TPPStreamCompiler__newReturnValue	displacement-normalised-identical	0x58210	0x58200	416	1 words, EA-resolved
+TPPStreamCompiler__newParam	displacement-normalised-identical	0x583b0	0x583a0	480	6 words, EA-resolved
+TPPStreamCompiler__newIndirectOperandFromConstant	displacement-normalised-identical	0x5e6d0	0x5e6c0	3072	7 words, EA-resolved
+TPPStreamCompiler__equalOperands	displacement-normalised-identical	0x5b270	0x5b260	3184	24 words, EA-resolved
+TPPStreamCompiler__duplicateDestinationSource	identical	0x58590	0x58580	640	
+TPPStreamCompiler__assignOperands	displacement-normalised-identical	0x5a070	0x5a060	2336	23 words, EA-resolved
+TPPStreamCompiler__getArrayOffset	displacement-normalised-identical	0x58810	0x58800	512	4 words, EA-resolved
+TPPStreamCompiler__constructReplicate	identical	0x5d4d0	0x5d4c0	720	
+TPPStreamCompiler__constructDiagonal	identical	0x5cea0	0x5ce90	1584	
+TPPStreamCompiler__constructElement	identical	0x5c4b0	0x5c4a0	2544	
+TPPStreamCompiler__constructFromOperand	displacement-normalised-identical	0x5d7a0	0x5d790	1984	26 words, EA-resolved
+TPPStreamCompiler__construct	displacement-normalised-identical	0x5df60	0x5df50	416	1 branch words
+TPPStreamCompiler__FinishScalerSelect	displacement-normalised-identical	0x5afa0	0x5af90	592	2 branch words
+TPPStreamCompiler__LastOperationIndex	identical	0x58a10	0x58a00	48	
+TPPStreamCompiler__AddOperation	identical	0x5b1f0	0x5b1e0	128	
 __ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandi	displacement-normalised-identical	0x5a990	0x5a980	1088	3 branch words
 __ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_	identical	0x5bee0	0x5bed0	112	
 __ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_S2_	identical	0x5af20	0x5af10	128	
 __ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_S2_S2_	identical	0x5ae90	0x5ae80	144	
-__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_i	identical	0x5add0	0x5adc0	192	LUMPED(9 functions): 
-TPPStreamCompiler__getNewConstantSourceVar	identical	0x5add0	0x5adc0	192	LUMPED(9 functions): 
-TPPStreamCompiler__getConstantAsSourceVar	identical	0x5add0	0x5adc0	192	LUMPED(9 functions): 
-TPPStreamCompiler__generateAddressLoad	identical	0x5add0	0x5adc0	192	LUMPED(9 functions): 
-TPPStreamCompiler__getOperandAsDestVar	identical	0x5add0	0x5adc0	192	LUMPED(9 functions): 
-TPPStreamCompiler__getOperandAsSourceVar	identical	0x5add0	0x5adc0	192	LUMPED(9 functions): 
-TPPStreamCompiler__removeOrphanedCompilerTemp	identical	0x5add0	0x5adc0	192	LUMPED(9 functions): 
-TPPStreamCompiler__copyPropagateCompilerTemp	identical	0x5add0	0x5adc0	192	LUMPED(9 functions): 
-TPPStreamCompiler__parseIntermediateTree	identical	0x5add0	0x5adc0	192	LUMPED(9 functions): 
+__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_i	identical	0x5add0	0x5adc0	192	
+TPPStreamCompiler__getNewConstantSourceVar	displacement-normalised-identical	0x58a40	0x58a30	480	1 branch words
+TPPStreamCompiler__getConstantAsSourceVar	displacement-normalised-identical	0x58c20	0x58c10	1568	4 words, EA-resolved
+TPPStreamCompiler__generateAddressLoad	displacement-normalised-identical	0x59480	0x59470	256	1 branch words
+TPPStreamCompiler__getOperandAsDestVar	identical	0x59580	0x59570	80	
+TPPStreamCompiler__getOperandAsSourceVar	displacement-normalised-identical	0x59240	0x59230	576	2 words, EA-resolved
+TPPStreamCompiler__removeOrphanedCompilerTemp	displacement-normalised-identical	0x595d0	0x595c0	608	1 branch words
+TPPStreamCompiler__copyPropagateCompilerTemp	displacement-normalised-identical	0x59830	0x59820	2112	5 words, EA-resolved
+TPPStreamCompiler__parseIntermediateTree	displacement-normalised-identical	0x5e100	0x5e0f0	560	7 words, EA-resolved
 __ZN17TPPStreamCompilerC2E11EShLanguagei	displacement-normalised-identical	0x5e330	0x5e320	304	3 words, EA-resolved
 __ZN17TPPStreamCompilerC1E11EShLanguagei	displacement-normalised-identical	0x5e460	0x5e450	304	3 words, EA-resolved
 __ZN17TPPStreamCompilerC4E11EShLanguagei	displacement-normalised-identical	0x5e590	0x5e580	304	3 words, EA-resolved
 __ZN17TPPStreamCompilerD2Ev	identical	0x5e6c0	0x5e6b0	16	
 __ZN17TPPStreamCompilerD1Ev	identical	0x62990	0x62980	16	
 __ZN17TPPStreamCompilerD0Ev	identical	0x62980	0x62970	16	
-__ZN17TPPStreamCompilerD4Ev	displacement-normalised-identical	0x62760	0x62750	544	LUMPED(17 functions): 15 words, EA-resolved
-TPPStreamCompiler__error	displacement-normalised-identical	0x62760	0x62750	544	LUMPED(17 functions): 15 words, EA-resolved
-TPPStreamCompiler__warning	displacement-normalised-identical	0x62760	0x62750	544	LUMPED(17 functions): 15 words, EA-resolved
-TPPStreamCompiler__getSymbolTableString	displacement-normalised-identical	0x62760	0x62750	544	LUMPED(17 functions): 15 words, EA-resolved
-TPPStreamCompiler__dumpSymbolTableInfo	displacement-normalised-identical	0x62760	0x62750	544	LUMPED(17 functions): 15 words, EA-resolved
-TPPStreamCompiler__reportStats	displacement-normalised-identical	0x62760	0x62750	544	LUMPED(17 functions): 15 words, EA-resolved
-TPPStreamCompiler__reset	displacement-normalised-identical	0x62760	0x62750	544	LUMPED(17 functions): 15 words, EA-resolved
-TPPStreamCompiler__compile	displacement-normalised-identical	0x62760	0x62750	544	LUMPED(17 functions): 15 words, EA-resolved
-TPPStreamCompiler__getStatsString	displacement-normalised-identical	0x62760	0x62750	544	LUMPED(17 functions): 15 words, EA-resolved
-TPPStreamCompiler__getPPStreamString	displacement-normalised-identical	0x62760	0x62750	544	LUMPED(17 functions): 15 words, EA-resolved
-TPPStreamCompiler__getShaderToProgramString	displacement-normalised-identical	0x62760	0x62750	544	LUMPED(17 functions): 15 words, EA-resolved
-TPPStreamCompiler__getTableString	displacement-normalised-identical	0x62760	0x62750	544	LUMPED(17 functions): 15 words, EA-resolved
-ConstructCompiler	displacement-normalised-identical	0x62760	0x62750	544	LUMPED(17 functions): 15 words, EA-resolved
-DeleteCompiler	displacement-normalised-identical	0x62760	0x62750	544	LUMPED(17 functions): 15 words, EA-resolved
-GetBuiltInInitialSwizzle	displacement-normalised-identical	0x62760	0x62750	544	LUMPED(17 functions): 15 words, EA-resolved
-GetBuiltInChunkForSymbol	displacement-normalised-identical	0x62760	0x62750	544	LUMPED(17 functions): 15 words, EA-resolved
-GetChunkForSymbol	displacement-normalised-identical	0x62760	0x62750	544	LUMPED(17 functions): 15 words, EA-resolved
+__ZN17TPPStreamCompilerD4Ev	displacement-normalised-identical	0x62760	0x62750	544	15 words, EA-resolved
+TPPStreamCompiler__error	displacement-normalised-identical	0x5f2e0	0x5f2d0	320	12 words, EA-resolved
+TPPStreamCompiler__warning	displacement-normalised-identical	0x5f420	0x5f410	320	12 words, EA-resolved
+TPPStreamCompiler__getSymbolTableString	displacement-normalised-identical	0x5f560	0x5f550	224	7 words, EA-resolved
+TPPStreamCompiler__dumpSymbolTableInfo	displacement-normalised-identical	0x5f640	0x5f630	224	5 words, EA-resolved
+TPPStreamCompiler__reportStats	identical	0x5f720	0x5f710	16	
+TPPStreamCompiler__reset	displacement-normalised-identical	0x625e0	0x625d0	384	6 branch words
+TPPStreamCompiler__compile	displacement-normalised-identical	0x5f730	0x5f720	400	4 words, EA-resolved
+TPPStreamCompiler__getStatsString	displacement-normalised-identical	0x5f8c0	0x5f8b0	112	4 words, EA-resolved
+TPPStreamCompiler__getPPStreamString	displacement-normalised-identical	0x5f930	0x5f920	160	5 words, EA-resolved
+TPPStreamCompiler__getShaderToProgramString	displacement-normalised-identical	0x5f9d0	0x5f9c0	160	5 words, EA-resolved
+TPPStreamCompiler__getTableString	identical	0x5fa70	0x5fa60	80	
+ConstructCompiler	identical	0x5fac0	0x5fab0	80	
+DeleteCompiler	identical	0x5fb10	0x5fb00	80	
+GetBuiltInInitialSwizzle	identical	0x5fb60	0x5fb50	864	
+GetBuiltInChunkForSymbol	displacement-normalised-identical	0x5fec0	0x5feb0	9072	83 branch words
+GetChunkForSymbol	displacement-normalised-identical	0x62230	0x62220	720	5 words, EA-resolved
 __ZN13FunctionTableC2Ev	identical	0x62500	0x624f0	16	
 __ZN13FunctionTableC1Ev	identical	0x62520	0x62510	16	
 __ZN13FunctionTableC4Ev	identical	0x62510	0x62500	16	
 __ZN13FunctionTableD2Ev	identical	0x629a0	0x62990	16	
 __ZN13FunctionTableD1Ev	identical	0x625d0	0x625c0	16	
-__ZN13FunctionTableD4Ev	identical	0x625c0	0x625b0	16	LUMPED(18 functions): 
-FunctionTable__clear	identical	0x625c0	0x625b0	16	LUMPED(18 functions): 
-FunctionTable__addFunction	identical	0x625c0	0x625b0	16	LUMPED(18 functions): 
-FunctionTable__removeFunction	identical	0x625c0	0x625b0	16	LUMPED(18 functions): 
-FunctionTable__setReturnVal	identical	0x625c0	0x625b0	16	LUMPED(18 functions): 
-FunctionTable__setEmpty	identical	0x625c0	0x625b0	16	LUMPED(18 functions): 
-FunctionTable__setNumParams	identical	0x625c0	0x625b0	16	LUMPED(18 functions): 
-FunctionTable__setFirstOp	identical	0x625c0	0x625b0	16	LUMPED(18 functions): 
-FunctionTable__setLastOp	identical	0x625c0	0x625b0	16	LUMPED(18 functions): 
-FunctionTable__updateForRemovingChunk	identical	0x625c0	0x625b0	16	LUMPED(18 functions): 
-FunctionTable__findFunction	identical	0x625c0	0x625b0	16	LUMPED(18 functions): 
-FunctionTable__getFunctionName	identical	0x625c0	0x625b0	16	LUMPED(18 functions): 
-FunctionTable__getReturnVal	identical	0x625c0	0x625b0	16	LUMPED(18 functions): 
-FunctionTable__getEmpty	identical	0x625c0	0x625b0	16	LUMPED(18 functions): 
-FunctionTable__getNumParams	identical	0x625c0	0x625b0	16	LUMPED(18 functions): 
-FunctionTable__getFirstOp	identical	0x625c0	0x625b0	16	LUMPED(18 functions): 
-FunctionTable__getLastOp	identical	0x625c0	0x625b0	16	LUMPED(18 functions): 
-FunctionTable__dump	identical	0x625c0	0x625b0	16	LUMPED(18 functions): 
+__ZN13FunctionTableD4Ev	identical	0x625c0	0x625b0	16	
+FunctionTable__clear	displacement-normalised-identical	0x62530	0x62520	144	2 branch words
+FunctionTable__addFunction	displacement-normalised-identical	0x629b0	0x629a0	304	6 branch words
+FunctionTable__removeFunction	displacement-normalised-identical	0x62ae0	0x62ad0	176	1 branch words
+FunctionTable__setReturnVal	identical	0x62b90	0x62b80	32	
+FunctionTable__setEmpty	identical	0x62bb0	0x62ba0	32	
+FunctionTable__setNumParams	identical	0x62bd0	0x62bc0	32	
+FunctionTable__setFirstOp	identical	0x62bf0	0x62be0	32	
+FunctionTable__setLastOp	identical	0x62c10	0x62c00	32	
+FunctionTable__updateForRemovingChunk	identical	0x62c30	0x62c20	208	
+FunctionTable__findFunction	displacement-normalised-identical	0x62d00	0x62cf0	160	1 branch words
+FunctionTable__getFunctionName	identical	0x62da0	0x62d90	16	
+FunctionTable__getReturnVal	identical	0x62db0	0x62da0	32	
+FunctionTable__getEmpty	identical	0x62dd0	0x62dc0	32	
+FunctionTable__getNumParams	identical	0x62df0	0x62de0	32	
+FunctionTable__getFirstOp	identical	0x62e10	0x62e00	32	
+FunctionTable__getLastOp	identical	0x62e30	0x62e20	32	
+FunctionTable__dump	identical	0x62e50	0x62e40	16	
 _InterpreterCreate	displacement-normalised-identical	0x62ec0	0x62eb0	64	1 branch words
 _InterpreterFree	displacement-normalised-identical	0x62f10	0x62f00	48	1 branch words
 _InterpreterInit	displacement-normalised-identical	0x62e70	0x62e60	80	1 branch words
@@ -968,7 +968,7 @@ _PPEmulatorEmulateSingleOp	identical	0x7e890	0x7e880	16
 _PPEmulatorRun	displacement-normalised-identical	0x7e8a0	0x7e890	128	1 words, EA-resolved
 _PPEmulatorBuild	displacement-normalised-identical	0x7e920	0x7e910	752	5 words, EA-resolved
 _PPEmulatorRunNoop	identical	0x7ec10	0x7ec00	16	
-_PPEmulatorVariableSwizzleFromMask	changed	0x7ec20	0x7ec10	128	different size 128 vs 144
+_PPEmulatorVariableSwizzleFromMask	changed	0x7ec20	0x7ec10	128	different size 128 vs 144: REAL (common prefix changed, tail not all nops)
 _PPEmulatorVariableMaskFromSwizzle	identical	0x7eca0	0x7eca0	80	
 _ncpy_97be5f58	identical	0x7ed70	0x7ed70	160	
 _glpWriteSizeTypePrecision	identical	0x7ee10	0x7ee10	976	
@@ -1178,20 +1178,20 @@ _PPParserExpandMacro	displacement-normalised-identical	0xaff50	0xaff50	752	12 br
 _PPParserBuildErrorString	displacement-normalised-identical	0xafab0	0xafab0	1184	4 branch words
 _pow_10	identical	0xb0240	0xb0240	256	
 _glp_strtod	identical	0xb0ab0	0xb0ab0	1024	
-_glp_dtostr	identical	0xb0340	0xb0340	1488	LUMPED(14 functions): 
-std____throw_bad_exception	identical	0xb0340	0xb0340	1488	LUMPED(14 functions): 
-std____throw_bad_alloc	identical	0xb0340	0xb0340	1488	LUMPED(14 functions): 
-std____throw_bad_cast	identical	0xb0340	0xb0340	1488	LUMPED(14 functions): 
-std____throw_bad_typeid	identical	0xb0340	0xb0340	1488	LUMPED(14 functions): 
-std____throw_logic_error	identical	0xb0340	0xb0340	1488	LUMPED(14 functions): 
-std____throw_domain_error	identical	0xb0340	0xb0340	1488	LUMPED(14 functions): 
-std____throw_invalid_argument	identical	0xb0340	0xb0340	1488	LUMPED(14 functions): 
-std____throw_length_error	identical	0xb0340	0xb0340	1488	LUMPED(14 functions): 
-std____throw_out_of_range	identical	0xb0340	0xb0340	1488	LUMPED(14 functions): 
-std____throw_runtime_error	identical	0xb0340	0xb0340	1488	LUMPED(14 functions): 
-std____throw_range_error	identical	0xb0340	0xb0340	1488	LUMPED(14 functions): 
-std____throw_overflow_error	identical	0xb0340	0xb0340	1488	LUMPED(14 functions): 
-std____throw_underflow_error	identical	0xb0340	0xb0340	1488	LUMPED(14 functions): 
+_glp_dtostr	identical	0xb0340	0xb0340	1488	
+std____throw_bad_exception	displacement-normalised-identical	0xb0910	0xb0910	96	1 branch words
+std____throw_bad_alloc	displacement-normalised-identical	0x1218	0x1208	72	2 branch words
+std____throw_bad_cast	displacement-normalised-identical	0xb0970	0xb0970	96	1 branch words
+std____throw_bad_typeid	displacement-normalised-identical	0xb09d0	0xb09d0	96	1 branch words
+std____throw_logic_error	displacement-normalised-identical	0x1260	0x1250	140	4 branch words
+std____throw_domain_error	displacement-normalised-identical	0x12ec	0x12dc	140	4 branch words
+std____throw_invalid_argument	displacement-normalised-identical	0x1378	0x1368	140	4 branch words
+std____throw_length_error	displacement-normalised-identical	0x1404	0x13f4	140	4 branch words
+std____throw_out_of_range	displacement-normalised-identical	0x1490	0x1480	140	4 branch words
+std____throw_runtime_error	displacement-normalised-identical	0x151c	0x150c	140	4 branch words
+std____throw_range_error	displacement-normalised-identical	0x15a8	0x1598	140	4 branch words
+std____throw_overflow_error	displacement-normalised-identical	0x1634	0x1624	140	4 branch words
+std____throw_underflow_error	displacement-normalised-identical	0x16c0	0x16b0	140	5 branch words
 __ZNKSs7_M_dataEv	identical	0xb0a30	0xb0a30	16	
 __ZNSs7_M_dataEPc	identical	0xb0a40	0xb0a40	16	
 __ZNKSs6_M_repEv	identical	0xb0a50	0xb0a50	16	
@@ -1199,8 +1199,8 @@ __ZNKSs9_M_ibeginEv	identical	0xb0a60	0xb0a60	16
 __ZNKSs4sizeEv	identical	0xb0a70	0xb0a70	16	
 __ZNKSs7_M_iendEv	identical	0xb0a80	0xb0a80	32	
 __ZNKSs4_Rep12_M_is_leakedEv	identical	0xb0aa0	0xb0aa0	16	
-__ZNSs7_M_leakEv	identical	0xb6a20	0xb6a20	32	LUMPED(2 functions): 
-std__string___M_check	identical	0xb6a20	0xb6a20	32	LUMPED(2 functions): 
+__ZNSs7_M_leakEv	ambiguous	0xb6a20	0xb6a20	32	extent class would be identical; stock signature (5 instr) not found in h6 (h7 matches 0)
+std__string___M_check	ambiguous	0xb6a20	0xb6a20	32	extent class would be identical; stock signature (28 instr) not found in h6 (h7 matches 0)
 __ZNKSs7_M_foldEmm	identical	0xb6850	0xb6850	112	
 __ZNSs13_S_copy_charsEPcS_S_	identical	0xb68c0	0xb68c0	16	
 __ZNSs13_S_copy_charsEPcN9__gnu_cxx17__normal_iteratorIS_SsEES2_	identical	0xb68d0	0xb68d0	16	
@@ -1213,8 +1213,8 @@ __ZNSs4_Rep10_M_refdataEv	identical	0xb6940	0xb6940	16
 __ZNSs4_Rep10_M_disposeERKSaIcE	displacement-normalised-identical	0xb6950	0xb6950	64	1 branch words
 __ZNSs4_Rep15_M_set_sharableEv	identical	0xb6990	0xb6990	16	
 __ZNSs9_M_mutateEmmm	displacement-normalised-identical	0x174c	0x173c	344	4 branch words
-__ZNSs4_Rep13_M_set_leakedEv	identical	0xb69a0	0xb69a0	16	LUMPED(2 functions): 
-std__string___M_leak_hard	identical	0xb69a0	0xb69a0	16	LUMPED(2 functions): 
+__ZNSs4_Rep13_M_set_leakedEv	ambiguous	0xb69a0	0xb69a0	16	extent class would be identical; stock signature occurs 4 times in both images (identical copies: 0x1f950,0xb6990,0xb69a0,0xca850); pairing by order not decidable per row
+std__string___M_leak_hard	ambiguous	0xb69a0	0xb69a0	16	extent class would be identical; stock signature (21 instr) not found in h6 (h7 matches 0)
 __ZNSs12_S_empty_repEv	identical	0xb6a40	0xb6a40	32	
 __ZNSsC2Ev	identical	0xb6ae0	0xb6ae0	16	
 __ZNSsC1Ev	identical	0xb6ad0	0xb6ad0	16	
@@ -1283,8 +1283,8 @@ __ZNSspLEc	identical	0xb8a70	0xb8a70	16
 __ZNSs6appendERKSs	displacement-normalised-identical	0xb7cf0	0xb7cf0	160	1 branch words
 __ZNSs6appendERKSsmm	displacement-normalised-identical	0xb7da0	0xb7da0	240	1 branch words
 __ZNSs6appendEPKcm	displacement-normalised-identical	0xb7bf0	0xb7bf0	128	1 branch words
-__ZNSs6appendEmc	displacement-normalised-identical	0xb89f0	0xb89f0	128	LUMPED(2 functions): 1 branch words
-std__string__push_back	displacement-normalised-identical	0xb89f0	0xb89f0	128	LUMPED(2 functions): 1 branch words
+__ZNSs6appendEmc	ambiguous	0xb89f0	0xb89f0	128	extent class would be displacement-normalised-identical; stock signature (32 instr) not found in h6 (h7 matches 0)
+std__string__push_back	ambiguous	0xb89f0	0xb89f0	128	extent class would be displacement-normalised-identical; stock signature (24 instr) not found in h6 (h7 matches 0)
 __ZNSs6assignERKSs	displacement-normalised-identical	0x1aa8	0x1a98	184	4 branch words
 __ZNSs6assignERKSsmm	displacement-normalised-identical	0xb7e90	0xb7e90	128	1 branch words
 __ZNSs6insertEN9__gnu_cxx17__normal_iteratorIPcSsEEmc	identical	0xb8980	0xb8980	16	
@@ -1306,9 +1306,9 @@ __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKc	identical	0xb86e0	0xb
 __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_mc	displacement-normalised-identical	0xb8730	0xb8730	208	2 branch words
 __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcS4_	identical	0xb8c80	0xb8c80	96	
 __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S2_S2_	identical	0xb8ce0	0xb8ce0	96	
-__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_NS0_IPKcSsEES5_	identical	0xb8d40	0xb8d40	96	LUMPED(3 functions): 
-std__string___S_construct	identical	0xb8d40	0xb8d40	96	LUMPED(3 functions): 
-std__string__copy	identical	0xb8d40	0xb8d40	96	LUMPED(3 functions): 
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_NS0_IPKcSsEES5_	ambiguous	0xb8d40	0xb8d40	96	extent class would be identical; stock signature (24 instr) not found in h6 (h7 matches 0)
+std__string___S_construct	ambiguous	0xb8d40	0xb8d40	96	extent class would be identical; stock signature (35 instr) not found in h6 (h7 matches 0)
+std__string__copy	ambiguous	0xb8d40	0xb8d40	96	extent class would be identical; stock signature (33 instr) not found in h6 (h7 matches 0)
 __ZNSs4swapERSs	identical	0xb8ee0	0xb8ee0	160	
 __ZNKSs5c_strEv	identical	0xb8f80	0xb8f80	48	
 __ZNKSs4dataEv	identical	0xb8fb0	0xb8fb0	16	
@@ -1335,8 +1335,8 @@ __ZNKSs17find_first_not_ofEcm	identical	0xb9630	0xb9630	112
 __ZNKSs16find_last_not_ofERKSsm	identical	0xb9750	0xb9750	16	
 __ZNKSs16find_last_not_ofEPKcmm	identical	0xb96a0	0xb96a0	176	
 __ZNKSs16find_last_not_ofEPKcm	identical	0xb9760	0xb9760	80	
-__ZNKSs16find_last_not_ofEcm	identical	0xb97b0	0xb97b0	96	 [split]
-std__string__substr	identical	0xb9810	0xb9810	32	 [split]
+__ZNKSs16find_last_not_ofEcm	ambiguous	0xb97b0	0xb97b0	128	extent class would be identical; stock signature (21 instr) not found in h6 (h7 matches 0)
+std__string__substr	ambiguous	0xb97b0	0xb97b0	128	extent class would be identical; stock signature (28 instr) not found in h6 (h7 matches 0)
 __ZNKSs7compareERKSs	identical	0xb98b0	0xb98b0	112	
 __ZNKSs7compareEmmRKSs	displacement-normalised-identical	0xb9920	0xb9920	224	1 branch words
 __ZNKSs7compareEmmRKSsmm	displacement-normalised-identical	0xb9a00	0xb9a00	272	1 branch words
@@ -1363,21 +1363,21 @@ __ZNSsC1IN9__gnu_cxx17__normal_iteratorIPcSsEEEET_S4_RKSaIcE	identical	0xb9f90	0
 __ZNSsC4IN9__gnu_cxx17__normal_iteratorIPcSsEEEET_S4_RKSaIcE	identical	0xb9f30	0xb9f30	80	
 __ZNSsC2IN9__gnu_cxx17__normal_iteratorIPKcSsEEEET_S5_RKSaIcE	identical	0xba190	0xba190	16	
 __ZNSsC1IN9__gnu_cxx17__normal_iteratorIPKcSsEEEET_S5_RKSaIcE	identical	0xba1a0	0xba1a0	80	
-__ZNSsC4IN9__gnu_cxx17__normal_iteratorIPKcSsEEEET_S5_RKSaIcE	identical	0xba140	0xba140	80	LUMPED(4 functions): 
-std__string___M_replace___gnu_cxx____normal_iterator_char__std__string__	identical	0xba140	0xba140	80	LUMPED(4 functions): 
-std__string___M_replace___gnu_cxx____normal_iterator_char_const__std__string__	identical	0xba140	0xba140	80	LUMPED(4 functions): 
-std__string___M_replace_char__	identical	0xba140	0xba140	80	LUMPED(4 functions): 
+__ZNSsC4IN9__gnu_cxx17__normal_iteratorIPKcSsEEEET_S5_RKSaIcE	ambiguous	0xba140	0xba140	80	extent class would be identical; stock signature (20 instr) not found in h6 (h7 matches 0)
+std__string___M_replace___gnu_cxx____normal_iterator_char__std__string__	ambiguous	0xba140	0xba140	80	extent class would be identical; stock signature (27 instr) not found in h6 (h7 matches 0)
+std__string___M_replace___gnu_cxx____normal_iterator_char_const__std__string__	ambiguous	0xba140	0xba140	80	extent class would be identical; stock signature (27 instr) not found in h6 (h7 matches 0)
+std__string___M_replace_char__	ambiguous	0xba140	0xba140	80	extent class would be identical; stock signature (27 instr) not found in h6 (h7 matches 0)
 __ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag	displacement-normalised-identical	0x2150	0x2140	176	7 branch words
-__ZNSs15_M_replace_safeIN9__gnu_cxx17__normal_iteratorIPcSsEEEERSsS3_S3_T_S5_	displacement-normalised-identical	0xb9fe0	0xb9fe0	176	LUMPED(3 functions): 2 branch words
-std__string___M_replace_safe___gnu_cxx____normal_iterator_char_const__std__string__	displacement-normalised-identical	0xb9fe0	0xb9fe0	176	LUMPED(3 functions): 2 branch words
-std__string___M_replace_safe_char__	displacement-normalised-identical	0xb9fe0	0xb9fe0	176	LUMPED(3 functions): 2 branch words
+__ZNSs15_M_replace_safeIN9__gnu_cxx17__normal_iteratorIPcSsEEEERSsS3_S3_T_S5_	ambiguous	0xb9fe0	0xb9fe0	176	extent class would be displacement-normalised-identical; stock signature (42 instr) not found in h6 (h7 matches 0)
+std__string___M_replace_safe___gnu_cxx____normal_iterator_char_const__std__string__	ambiguous	0xb9fe0	0xb9fe0	176	extent class would be displacement-normalised-identical; stock signature (42 instr) not found in h6 (h7 matches 0)
+std__string___M_replace_safe_char__	ambiguous	0xb9fe0	0xb9fe0	176	extent class would be displacement-normalised-identical; stock signature (41 instr) not found in h6 (h7 matches 0)
 __ZNSs15_M_replace_safeIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_	displacement-normalised-identical	0xba350	0xba350	176	2 branch words
-__ZNSs12_S_constructIN9__gnu_cxx17__normal_iteratorIPcSsEEEES2_T_S4_RKSaIcESt20forward_iterator_tag	displacement-normalised-identical	0xb9e80	0xb9e80	176	LUMPED(3 functions): 1 branch words
-std__string___S_construct___gnu_cxx____normal_iterator_char_const__std__string__	displacement-normalised-identical	0xb9e80	0xb9e80	176	LUMPED(3 functions): 1 branch words
-std__string___S_construct_char__	displacement-normalised-identical	0xb9e80	0xb9e80	176	LUMPED(3 functions): 1 branch words
+__ZNSs12_S_constructIN9__gnu_cxx17__normal_iteratorIPcSsEEEES2_T_S4_RKSaIcESt20forward_iterator_tag	ambiguous	0xb9e80	0xb9e80	176	extent class would be displacement-normalised-identical; stock signature (38 instr) not found in h6 (h7 matches 0)
+std__string___S_construct___gnu_cxx____normal_iterator_char_const__std__string__	ambiguous	0xb9e80	0xb9e80	176	extent class would be displacement-normalised-identical; stock signature (38 instr) not found in h6 (h7 matches 0)
+std__string___S_construct_char__	ambiguous	0xb9e80	0xb9e80	176	extent class would be displacement-normalised-identical; stock signature (44 instr) not found in h6 (h7 matches 0)
 __ZNSs12_S_constructIPKcEEPcT_S3_RKSaIcESt20forward_iterator_tag	displacement-normalised-identical	0xba400	0xba400	208	2 branch words
-__ZSt13__destroy_auxIPSsEvT_S1_12__false_type	identical	0xba700	0xba700	80	LUMPED(2 functions): 
-operator_new	identical	0xba700	0xba700	80	LUMPED(2 functions): 
+__ZSt13__destroy_auxIPSsEvT_S1_12__false_type	ambiguous	0xba700	0xba700	80	extent class would be identical; stock signature (19 instr) not found in h6 (h7 matches 0)
+operator_new	ambiguous	0xba700	0xba700	80	extent class would be identical; stock signature (36 instr) not found in h6 (h7 matches 0)
 ___cxa_pure_virtual	displacement-normalised-identical	0xba750	0xba750	112	1 branch words
 __ZdlPv	identical	0xba7c0	0xba7c0	16	
 __ZNSaIcEC2Ev	identical	0xba7d0	0xba7d0	16	
@@ -1399,11 +1399,11 @@ __ZNSt24__default_alloc_templateILb1ELi0EE5_LockC4Ev	identical	0xba8a0	0xba8a0	3
 __ZNSt24__default_alloc_templateILb1ELi0EE5_LockD2Ev	identical	0xba910	0xba910	16	
 __ZNSt24__default_alloc_templateILb1ELi0EE5_LockD1Ev	identical	0xba900	0xba900	16	
 __ZNSt24__default_alloc_templateILb1ELi0EE5_LockD4Ev	identical	0xba8e0	0xba8e0	32	
-__ZNSt24__default_alloc_templateILb1ELi0EE11_S_round_upEm	identical	0xba920	0xba920	16	LUMPED(5 functions): 
-std____default_alloc_template_true_0___allocate	identical	0xba920	0xba920	16	LUMPED(5 functions): 
-std__allocator_char___allocate	identical	0xba920	0xba920	16	LUMPED(5 functions): 
-std____default_alloc_template_true_0___deallocate	identical	0xba920	0xba920	16	LUMPED(5 functions): 
-std__allocator_char___deallocate	identical	0xba920	0xba920	16	LUMPED(5 functions): 
+__ZNSt24__default_alloc_templateILb1ELi0EE11_S_round_upEm	identical	0xba920	0xba920	12	 [located by stock-signature match, unique in h6 and h7]
+std____default_alloc_template_true_0___allocate	ambiguous	0xba920	0xba920	16	extent class would be identical; stock signature (57 instr) not found in h6 (h7 matches 0)
+std__allocator_char___allocate	ambiguous	0xba920	0xba920	16	extent class would be identical; stock signature (59 instr) not found in h6 (h7 matches 0)
+std____default_alloc_template_true_0___deallocate	ambiguous	0xba920	0xba920	16	extent class would be identical; stock signature (34 instr) not found in h6 (h7 matches 0)
+std__allocator_char___deallocate	ambiguous	0xba920	0xba920	16	extent class would be identical; stock signature (35 instr) not found in h6 (h7 matches 0)
 __ZNSaIcE9constructEPcRKc	identical	0xbaa50	0xbaa50	32	
 __ZNSaIcE7destroyEPc	identical	0xbaa70	0xbaa70	16	
 __ZNSaIwEC2Ev	identical	0xbaa80	0xbaa80	16	
@@ -1417,16 +1417,16 @@ __ZNSaIwED1Ev	identical	0xbab00	0xbab00	16
 __ZNSaIwED4Ev	identical	0xbaae0	0xbaae0	16	
 __ZNKSaIwE7addressERw	identical	0xbab10	0xbab10	16	
 __ZNKSaIwE7addressERKw	identical	0xbab20	0xbab20	16	
-__ZNKSaIwE8max_sizeEv	identical	0xbab30	0xbab30	16	LUMPED(2 functions): 
-std__allocator_wchar_t___allocate	identical	0xbab30	0xbab30	16	LUMPED(2 functions): 
+__ZNKSaIwE8max_sizeEv	ambiguous	0xbab30	0xbab30	16	extent class would be identical; stock signature occurs 2 times in both images (identical copies: 0xb7070,0xbab30); pairing by order not decidable per row
+std__allocator_wchar_t___allocate	ambiguous	0xbab30	0xbab30	16	extent class would be identical; stock signature (22 instr) not found in h6 (h7 matches 0)
 __ZNSaIwE10deallocateEPwm	identical	0xbaba0	0xbaba0	16	
 __ZNSaIwE9constructEPwRKw	identical	0xbabb0	0xbabb0	32	
-__ZNSaIwE7destroyEPw	identical	0xbabd0	0xbabd0	16	LUMPED(4 functions): 
-std____default_alloc_template_true_0____S_refill	identical	0xbabd0	0xbabd0	16	LUMPED(4 functions): 
-std____default_alloc_template_true_0____S_chunk_alloc	identical	0xbabd0	0xbabd0	16	LUMPED(4 functions): 
-std____default_alloc_template_true_0___reallocate	identical	0xbabd0	0xbabd0	16	LUMPED(4 functions): 
-__ZdaPv	identical	0xbaf80	0xbaf80	16	LUMPED(2 functions): 
-operator_new__	identical	0xbaf80	0xbaf80	16	LUMPED(2 functions): 
+__ZNSaIwE7destroyEPw	ambiguous	0xbabd0	0xbabd0	16	extent class would be identical; stock signature occurs 1721 times in both images (identical copies: 0x1210,0x1214,0x18a0,0x1938); pairing by order not decidable per row
+std____default_alloc_template_true_0____S_refill	ambiguous	0xbabd0	0xbabd0	16	extent class would be identical; stock signature (38 instr) not found in h6 (h7 matches 0)
+std____default_alloc_template_true_0____S_chunk_alloc	ambiguous	0xbabd0	0xbabd0	16	extent class would be identical; stock signature (92 instr) not found in h6 (h7 matches 0)
+std____default_alloc_template_true_0___reallocate	ambiguous	0xbabd0	0xbabd0	16	extent class would be identical; stock signature (43 instr) not found in h6 (h7 matches 0)
+__ZdaPv	ambiguous	0xbaf80	0xbaf80	16	extent class would be identical; stock signature (8 instr) not found in h6 (h7 matches 0)
+operator_new__	identical	0x24fc	0x24ec	20	 [located by stock-signature match, unique in h6 and h7]
 __ZNSt11logic_errorC2ERKSs	identical	0xbaf90	0xbaf90	48	
 __ZNSt11logic_errorC1ERKSs	displacement-normalised-identical	0xbafc0	0xbafc0	16	1 branch words
 __ZNSt11logic_errorC4ERKSs	displacement-normalised-identical	0x2530	0x2520	96	3 branch words
@@ -1496,14 +1496,14 @@ __ZN10__cxxabiv121__vmi_class_type_infoD4Ev	identical	0xbb880	0xbb880	128
 __ZNK10__cxxabiv117__class_type_info10__do_catchEPKSt9type_infoPPvj	identical	0xbb930	0xbb930	144	
 __ZNK10__cxxabiv117__class_type_info11__do_upcastEPKS0_PPv	identical	0xbb9c0	0xbb9c0	128	
 __ZNK10__cxxabiv117__class_type_info20__do_find_public_srcEiPKvPKS0_S2_	identical	0xbba40	0xbba40	32	
-__ZNK10__cxxabiv120__si_class_type_info20__do_find_public_srcEiPKvPKNS_17__class_type_infoES2_	identical	0xbba60	0xbba60	128	 [split]
-__cxxabiv1____vmi_class_type_info____do_find_public_src	identical	0xbbae0	0xbbae0	32	 [split]
+__ZNK10__cxxabiv120__si_class_type_info20__do_find_public_srcEiPKvPKNS_17__class_type_infoES2_	identical	0xbba60	0xbba60	160	
+__cxxabiv1____vmi_class_type_info____do_find_public_src	identical	0xbbb00	0xbbb00	288	
 __ZNK10__cxxabiv117__class_type_info12__do_dyncastEiNS0_10__sub_kindEPKS0_PKvS3_S5_RNS0_16__dyncast_resultE	identical	0xbbc20	0xbbc20	144	
-__ZNK10__cxxabiv120__si_class_type_info12__do_dyncastEiNS_17__class_type_info10__sub_kindEPKS1_PKvS4_S6_RNS1_16__dyncast_resultE	identical	0xbbcb0	0xbbcb0	272	LUMPED(2 functions): 
-__cxxabiv1____vmi_class_type_info____do_dyncast	identical	0xbbcb0	0xbbcb0	272	LUMPED(2 functions): 
+__ZNK10__cxxabiv120__si_class_type_info12__do_dyncastEiNS_17__class_type_info10__sub_kindEPKS1_PKvS4_S6_RNS1_16__dyncast_resultE	identical	0xbbcb0	0xbbcb0	272	
+__cxxabiv1____vmi_class_type_info____do_dyncast	identical	0xbbdc0	0xbbdc0	1328	
 __ZNK10__cxxabiv117__class_type_info11__do_upcastEPKS0_PKvRNS0_15__upcast_resultE	identical	0xbc2f0	0xbc2f0	96	
-__ZNK10__cxxabiv120__si_class_type_info11__do_upcastEPKNS_17__class_type_infoEPKvRNS1_15__upcast_resultE	identical	0xbc350	0xbc350	96	 [split]
-__cxxabiv1____vmi_class_type_info____do_upcast	identical	0xbc3b0	0xbc3b0	32	 [split]
+__ZNK10__cxxabiv120__si_class_type_info11__do_upcastEPKNS_17__class_type_infoEPKvRNS1_15__upcast_resultE	identical	0xbc350	0xbc350	128	
+__cxxabiv1____vmi_class_type_info____do_upcast	identical	0xbc3d0	0xbc3d0	624	
 ___dynamic_cast	identical	0xbc640	0xbc640	336	
 __ZNSt9exceptionD2Ev	identical	0xbc7e0	0xbc7e0	16	
 __ZNSt9exceptionD1Ev	identical	0xbc7d0	0xbc7d0	16	
@@ -1513,33 +1513,33 @@ __ZNSt13bad_exceptionD2Ev	identical	0xbc870	0xbc870	16
 __ZNSt13bad_exceptionD1Ev	identical	0xbc880	0xbc880	16	
 __ZNSt13bad_exceptionD0Ev	identical	0xbc890	0xbc890	16	
 __ZNSt13bad_exceptionD4Ev	identical	0xbc7f0	0xbc7f0	128	
-__ZNKSt9exception4whatEv	identical	0xbc8a0	0xbc8a0	16	LUMPED(2 functions): 
-std__set_new_handler	identical	0xbc8a0	0xbc8a0	16	LUMPED(2 functions): 
+__ZNKSt9exception4whatEv	identical	0xbc8a0	0xbc8a0	16	
+std__set_new_handler	displacement-normalised-identical	0x25f0	0x25e0	116	3 branch words
 __ZNSt9bad_allocD2Ev	identical	0xbc930	0xbc930	16	
 __ZNSt9bad_allocD1Ev	identical	0xbc940	0xbc940	16	
 __ZNSt9bad_allocD0Ev	identical	0xbc950	0xbc950	16	
 __ZNSt9bad_allocD4Ev	identical	0xbc8b0	0xbc8b0	128	
 ___cxa_allocate_exception_97c1913c	displacement-normalised-identical	0x2664	0x2654	228	4 branch words
-___cxa_free_exception	identical	0xbc960	0xbc960	160	 [split]
-__gxx_exception_cleanup	identical	0xbca00	0xbca00	32	 [split]
+___cxa_free_exception	identical	0xbc960	0xbc960	192	
+__gxx_exception_cleanup	displacement-normalised-identical	0xbca20	0xbca20	112	1 branch words
 ___cxa_throw	displacement-normalised-identical	0xbd9b0	0xbd9b0	352	2 branch words
 __Z21size_of_encoded_valueh	identical	0xbca90	0xbca90	160	
 __Z21base_of_encoded_valuehP15_Unwind_Context	identical	0xbcb40	0xbcb40	224	
 __Z12read_uleb128PKhPj	identical	0xbcc20	0xbcc20	64	
 __Z12read_sleb128PKhPi	identical	0xbcc60	0xbcc60	96	
-__Z28read_encoded_value_with_basehjPKhPj	identical	0xbccc0	0xbccc0	432	LUMPED(2 functions): 
-parse_lsda_header	identical	0xbccc0	0xbccc0	432	LUMPED(2 functions): 
-__Z15get_ttype_entryP16lsda_header_infoj	identical	0xbcf70	0xbcf70	96	LUMPED(3 functions): 
-get_adjusted_ptr	identical	0xbcf70	0xbcf70	96	LUMPED(3 functions): 
-check_exception_spec	identical	0xbcf70	0xbcf70	96	LUMPED(3 functions): 
+__Z28read_encoded_value_with_basehjPKhPj	identical	0xbccc0	0xbccc0	432	
+parse_lsda_header	identical	0xbce70	0xbce70	256	
+__Z15get_ttype_entryP16lsda_header_infoj	identical	0xbcf70	0xbcf70	96	
+get_adjusted_ptr	identical	0xbcfd0	0xbcfd0	176	
+check_exception_spec	identical	0xbd080	0xbd080	192	
 ___gxx_personality_v0	displacement-normalised-identical	0xbd590	0xbd590	1056	1 branch words
-___cxa_call_unexpected_97c19d00	displacement-normalised-identical	0x2790	0x2780	240	LUMPED(7 functions): 11 branch words
-__cxxabiv1____terminate	displacement-normalised-identical	0x2790	0x2780	240	LUMPED(7 functions): 11 branch words
-std__terminate	displacement-normalised-identical	0x2790	0x2780	240	LUMPED(7 functions): 11 branch words
-__cxxabiv1____unexpected	displacement-normalised-identical	0x2790	0x2780	240	LUMPED(7 functions): 11 branch words
-std__unexpected	displacement-normalised-identical	0x2790	0x2780	240	LUMPED(7 functions): 11 branch words
-std__set_terminate	displacement-normalised-identical	0x2790	0x2780	240	LUMPED(7 functions): 11 branch words
-std__set_unexpected	displacement-normalised-identical	0x2790	0x2780	240	LUMPED(7 functions): 11 branch words
+___cxa_call_unexpected_97c19d00	displacement-normalised-identical	0x2790	0x2780	240	11 branch words
+__cxxabiv1____terminate	displacement-normalised-identical	0x2880	0x2870	40	2 branch words
+std__terminate	displacement-normalised-identical	0x28a8	0x2898	60	2 branch words
+__cxxabiv1____unexpected	displacement-normalised-identical	0xbd150	0xbd150	208	1 branch words
+std__unexpected	identical	0xbd220	0xbd220	192	
+std__set_terminate	displacement-normalised-identical	0x28e4	0x28d4	116	3 branch words
+std__set_unexpected	displacement-normalised-identical	0x2958	0x2948	116	3 branch words
 ___cxa_begin_catch	identical	0xbd520	0xbd520	112	
 ___cxa_end_catch	identical	0xbd320	0xbd320	176	
 __ZSt18uncaught_exceptionv	identical	0xbd4f0	0xbd4f0	48	
@@ -1608,100 +1608,100 @@ _live_image_destructor	identical	0xc0db0	0xc0db0	256
 __Unwind_Find_FDE	identical	0xc1a40	0xc1a40	256	
 _init_object	identical	0xc1010	0xc1010	864	
 _examine_objects	identical	0xc17c0	0xc17c0	640	
-_fde_split	identical	0xc0eb0	0xc0eb0	112	 [split]
-save_world	identical	0xc0f20	0xc0f20	176	 [split]
-eh_rest_world_r10	identical	0xc0fd0	0xc0fd0	64	 [split]
+_fde_split	ambiguous	0xc0eb0	0xc0eb0	352	extent class would be identical; stock signature (74 instr) not found in h6 (h7 matches 0)
+save_world	ambiguous	0xc0eb0	0xc0eb0	352	extent class would be identical; stock signature (63 instr) not found in h6 (h7 matches 0)
+eh_rest_world_r10	ambiguous	0xc0eb0	0xc0eb0	352	extent class would be identical; stock signature (66 instr) not found in h6 (h7 matches 0)
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1EPKcRKS2_	identical	0xc2a00	0xc2a00	16	
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4EPKcRKS2_	identical	0xc2990	0xc2990	112	
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_	identical	0xc28a0	0xc28a0	16	
-__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4ERKS3_	displacement-normalised-identical	0xc2800	0xc2800	96	1 branch words [split]
-std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol______insert_unique	identical	0xc2860	0xc2860	64	 [split]
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4ERKS3_	ambiguous	0xc2800	0xc2800	160	extent class would be displacement-normalised-identical; stock signature (37 instr) not found in h6 (h7 matches 0)
+std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol______insert_unique	ambiguous	0xc2800	0xc2800	160	extent class would be displacement-normalised-identical; stock signature (97 instr) not found in h6 (h7 matches 0)
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep10_M_destroyERKS2_	identical	0xc2740	0xc2740	16	
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE12_S_constructIPKcEEPcT_S8_RKS2_St20forward_iterator_tag	displacement-normalised-identical	0xc28b0	0xc28b0	224	2 branch words
-__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep8_M_cloneERKS2_m	identical	0xc2750	0xc2750	128	 [split]
-std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol_______M_insert	identical	0xc27d0	0xc27d0	48	 [split]
-__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep9_S_createEmRKS2_	displacement-normalised-identical	0xc2a10	0xc2a10	192	LUMPED(4 functions): 2 branch words
-std___Rb_tree_base_iterator___M_decrement	displacement-normalised-identical	0xc2a10	0xc2a10	192	LUMPED(4 functions): 2 branch words
-std___Rb_tree_rebalance	displacement-normalised-identical	0xc2a10	0xc2a10	192	LUMPED(4 functions): 2 branch words
-TType__getTypeName	displacement-normalised-identical	0xc2a10	0xc2a10	192	LUMPED(4 functions): 2 branch words
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep8_M_cloneERKS2_m	ambiguous	0xc2750	0xc2750	176	extent class would be identical; stock signature (37 instr) not found in h6 (h7 matches 0)
+std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol_______M_insert	ambiguous	0xc2750	0xc2750	176	extent class would be identical; stock signature (89 instr) not found in h6 (h7 matches 0)
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep9_S_createEmRKS2_	displacement-normalised-identical	0xc2a10	0xc2a10	192	2 branch words
+std___Rb_tree_base_iterator___M_decrement	identical	0xc2ad0	0xc2ad0	176	
+std___Rb_tree_rebalance	identical	0xc2c60	0xc2c60	400	
+TType__getTypeName	identical	0xc2f80	0xc2f80	16	
 __ZN5TTypeD1Ev	identical	0xc2f90	0xc2f90	32	
-__ZN5TTypeD0Ev	identical	0xc2fb0	0xc2fb0	32	LUMPED(5 functions): 
-TType__isArray	identical	0xc2fb0	0xc2fb0	32	LUMPED(5 functions): 
-TType__getInstanceSize	identical	0xc2fb0	0xc2fb0	32	LUMPED(5 functions): 
-TType__isMatrix	identical	0xc2fb0	0xc2fb0	32	LUMPED(5 functions): 
-TType__isVector	identical	0xc2fb0	0xc2fb0	32	LUMPED(5 functions): 
+__ZN5TTypeD0Ev	identical	0xc2fb0	0xc2fb0	32	
+TType__isArray	identical	0xc2fd0	0xc2fd0	16	
+TType__getInstanceSize	identical	0xc2fe0	0xc2fe0	48	
+TType__isMatrix	identical	0xc3010	0xc3010	16	
+TType__isVector	identical	0xc3020	0xc3020	48	
 __ZN5TType7setTypeE10TBasicTypeibbi	identical	0xc3050	0xc3050	64	
-__ZN5TType7setTypeE10TBasicTypeibPS_	identical	0xc3090	0xc3090	64	LUMPED(10 functions): 
-TType__setTypeName	identical	0xc3090	0xc3090	64	LUMPED(10 functions): 
-TType__setFieldName	identical	0xc3090	0xc3090	64	LUMPED(10 functions): 
-TType__getFieldName	identical	0xc3090	0xc3090	64	LUMPED(10 functions): 
-TType__getBasicType	identical	0xc3090	0xc3090	64	LUMPED(10 functions): 
-TType__getQualifier	identical	0xc3090	0xc3090	64	LUMPED(10 functions): 
-TType__changeQualifier	identical	0xc3090	0xc3090	64	LUMPED(10 functions): 
-TType__getNominalSize	identical	0xc3090	0xc3090	64	LUMPED(10 functions): 
-std___Rb_tree_rotate_left	identical	0xc3090	0xc3090	64	LUMPED(10 functions): 
-std___Rb_tree_rotate_right	identical	0xc3090	0xc3090	64	LUMPED(10 functions): 
-__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6assignERKS3_	identical	0xc3270	0xc3270	240	LUMPED(26 functions): 
-std__vector_TIntermNode__pool_allocator_TIntermNode______M_insert_aux	identical	0xc3270	0xc3270	240	LUMPED(26 functions): 
-std__vector_TIntermNode__pool_allocator_TIntermNode_____erase	identical	0xc3270	0xc3270	240	LUMPED(26 functions): 
-std__vector_TIntermNode__pool_allocator_TIntermNode_____insert	identical	0xc3270	0xc3270	240	LUMPED(26 functions): 
-std__vector_TIntermNode__pool_allocator_TIntermNode______M_range_insert___gnu_cxx____normal_iterator_TIntermNode___std__vector_TIntermNode__pool_allocator_TIntermNode_____	identical	0xc3270	0xc3270	240	LUMPED(26 functions): 
-std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string_____operator_	identical	0xc3270	0xc3270	240	LUMPED(26 functions): 
-std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string______M_copy	identical	0xc3270	0xc3270	240	LUMPED(26 functions): 
-TType__setStructSize	identical	0xc3270	0xc3270	240	LUMPED(26 functions): 
-TIntermNode__getLine	identical	0xc3270	0xc3270	240	LUMPED(26 functions): 
-TIntermNode__setLine	identical	0xc3270	0xc3270	240	LUMPED(26 functions): 
-TIntermNode__getAsConstantUnion	identical	0xc3270	0xc3270	240	LUMPED(26 functions): 
-TIntermNode__getAsAggregate	identical	0xc3270	0xc3270	240	LUMPED(26 functions): 
-TIntermNode__getAsBinaryNode	identical	0xc3270	0xc3270	240	LUMPED(26 functions): 
-TIntermNode__getAsSelectionNode	identical	0xc3270	0xc3270	240	LUMPED(26 functions): 
-TIntermNode__getAsSymbolNode	identical	0xc3270	0xc3270	240	LUMPED(26 functions): 
-TIntermTyped__getAsTyped	identical	0xc3270	0xc3270	240	LUMPED(26 functions): 
-TIntermTyped__setType	identical	0xc3270	0xc3270	240	LUMPED(26 functions): 
-TIntermTyped__getType	identical	0xc3270	0xc3270	240	LUMPED(26 functions): 
-TIntermTyped__getTypePointer	identical	0xc3270	0xc3270	240	LUMPED(26 functions): 
-TIntermTyped__getBasicType	identical	0xc3270	0xc3270	240	LUMPED(26 functions): 
-TIntermTyped__getQualifier	identical	0xc3270	0xc3270	240	LUMPED(26 functions): 
-TIntermTyped__getNominalSize	identical	0xc3270	0xc3270	240	LUMPED(26 functions): 
-TIntermTyped__getSize	identical	0xc3270	0xc3270	240	LUMPED(26 functions): 
-TIntermTyped__isMatrix	identical	0xc3270	0xc3270	240	LUMPED(26 functions): 
-TIntermTyped__isArray	identical	0xc3270	0xc3270	240	LUMPED(26 functions): 
-TIntermTyped__isVector	identical	0xc3270	0xc3270	240	LUMPED(26 functions): 
+__ZN5TType7setTypeE10TBasicTypeibPS_	identical	0xc3090	0xc3090	64	
+TType__setTypeName	displacement-normalised-identical	0xc30d0	0xc30d0	160	3 branch words
+TType__setFieldName	displacement-normalised-identical	0xc3170	0xc3170	160	3 branch words
+TType__getFieldName	identical	0xc3210	0xc3210	16	
+TType__getBasicType	identical	0xc3220	0xc3220	16	
+TType__getQualifier	identical	0xc3230	0xc3230	16	
+TType__changeQualifier	identical	0xc3240	0xc3240	32	
+TType__getNominalSize	identical	0xc3260	0xc3260	16	
+std___Rb_tree_rotate_left	identical	0xc2b80	0xc2b80	112	
+std___Rb_tree_rotate_right	identical	0xc2bf0	0xc2bf0	112	
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6assignERKS3_	ambiguous	0xc3270	0xc3270	240	extent class would be identical; stock signature (50 instr) not found in h6 (h7 matches 0)
+std__vector_TIntermNode__pool_allocator_TIntermNode______M_insert_aux	ambiguous	0xc3270	0xc3270	240	extent class would be identical; stock signature (63 instr) not found in h6 (h7 matches 0)
+std__vector_TIntermNode__pool_allocator_TIntermNode_____erase	ambiguous	0xc3270	0xc3270	240	extent class would be identical; stock signature (24 instr) not found in h6 (h7 matches 0)
+std__vector_TIntermNode__pool_allocator_TIntermNode_____insert	ambiguous	0xc3270	0xc3270	240	extent class would be identical; stock signature (38 instr) not found in h6 (h7 matches 0)
+std__vector_TIntermNode__pool_allocator_TIntermNode______M_range_insert___gnu_cxx____normal_iterator_TIntermNode___std__vector_TIntermNode__pool_allocator_TIntermNode_____	ambiguous	0xc3270	0xc3270	240	extent class would be identical; stock signature (106 instr) not found in h6 (h7 matches 0)
+std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string_____operator_	ambiguous	0xc3270	0xc3270	240	extent class would be identical; stock signature (70 instr) not found in h6 (h7 matches 0)
+std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string______M_copy	ambiguous	0xc3270	0xc3270	240	extent class would be identical; stock signature (70 instr) not found in h6 (h7 matches 0)
+TType__setStructSize	identical	0xc3ae0	0xc3ae0	336	
+TIntermNode__getLine	identical	0xc3c30	0xc3c30	16	
+TIntermNode__setLine	identical	0xc3c40	0xc3c40	16	
+TIntermNode__getAsConstantUnion	identical	0xc3c50	0xc3c50	16	
+TIntermNode__getAsAggregate	identical	0xc3c60	0xc3c60	16	
+TIntermNode__getAsBinaryNode	identical	0xc3c70	0xc3c70	16	
+TIntermNode__getAsSelectionNode	identical	0xc3c80	0xc3c80	16	
+TIntermNode__getAsSymbolNode	identical	0xc3c90	0xc3c90	16	
+TIntermTyped__getAsTyped	identical	0xc3ca0	0xc3ca0	16	
+TIntermTyped__setType	identical	0xc3cb0	0xc3cb0	224	
+TIntermTyped__getType	identical	0xc3d90	0xc3d90	256	
+TIntermTyped__getTypePointer	identical	0xc3e90	0xc3e90	16	
+TIntermTyped__getBasicType	identical	0xc3ea0	0xc3ea0	16	
+TIntermTyped__getQualifier	identical	0xc3eb0	0xc3eb0	16	
+TIntermTyped__getNominalSize	identical	0xc3ec0	0xc3ec0	16	
+TIntermTyped__getSize	identical	0xc3ed0	0xc3ed0	48	
+TIntermTyped__isMatrix	identical	0xc3f00	0xc3f00	16	
+TIntermTyped__isArray	identical	0xc3f10	0xc3f10	16	
+TIntermTyped__isVector	identical	0xc3f20	0xc3f20	48	
 __ZN12TIntermTypedD1Ev	identical	0xc3f50	0xc3f50	48	
-__ZN12TIntermTypedD0Ev	identical	0xc3f80	0xc3f80	48	LUMPED(3 functions): 
-std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string______M_erase	identical	0xc3f80	0xc3f80	48	LUMPED(3 functions): 
-TIntermNode__getAsTyped	identical	0xc3f80	0xc3f80	48	LUMPED(3 functions): 
+__ZN12TIntermTypedD0Ev	ambiguous	0xc3f80	0xc3f80	48	extent class would be identical; stock signature (13 instr) not found in h6 (h7 matches 0)
+std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string______M_erase	ambiguous	0xc3f80	0xc3f80	48	extent class would be identical; stock signature (48 instr) not found in h6 (h7 matches 0)
+TIntermNode__getAsTyped	identical	0xc3fb0	0xc3fb0	16	
 __ZN11TIntermNodeD1Ev	identical	0xc3fc0	0xc3fc0	32	
-__ZN11TIntermNodeD0Ev	identical	0xc3fe0	0xc3fe0	32	LUMPED(15 functions): 
-getQualifierString	identical	0xc3fe0	0xc3fe0	32	LUMPED(15 functions): 
-TType__getBasicString	identical	0xc3fe0	0xc3fe0	32	LUMPED(15 functions): 
-TIntermSymbol__getId	identical	0xc3fe0	0xc3fe0	32	LUMPED(15 functions): 
-TIntermSymbol__getSymbol	identical	0xc3fe0	0xc3fe0	32	LUMPED(15 functions): 
-TIntermSymbol__getAsSymbolNode	identical	0xc3fe0	0xc3fe0	32	LUMPED(15 functions): 
-TIntermConstantUnion__getAsConstantUnion	identical	0xc3fe0	0xc3fe0	32	LUMPED(15 functions): 
-TIntermOperator__promote	identical	0xc3fe0	0xc3fe0	32	LUMPED(15 functions): 
-TIntermBinary__setLeft	identical	0xc3fe0	0xc3fe0	32	LUMPED(15 functions): 
-TIntermBinary__setRight	identical	0xc3fe0	0xc3fe0	32	LUMPED(15 functions): 
-TIntermBinary__getLeft	identical	0xc3fe0	0xc3fe0	32	LUMPED(15 functions): 
-TIntermBinary__getRight	identical	0xc3fe0	0xc3fe0	32	LUMPED(15 functions): 
-TIntermBinary__getAsBinaryNode	identical	0xc3fe0	0xc3fe0	32	LUMPED(15 functions): 
-TIntermUnary__setOperand	identical	0xc3fe0	0xc3fe0	32	LUMPED(15 functions): 
-TIntermUnary__getOperand	identical	0xc3fe0	0xc3fe0	32	LUMPED(15 functions): 
+__ZN11TIntermNodeD0Ev	identical	0xc3fe0	0xc3fe0	32	
+getQualifierString	identical	0xc4000	0xc4000	368	
+TType__getBasicString	identical	0xc4170	0xc4170	288	
+TIntermSymbol__getId	identical	0xc4290	0xc4290	16	
+TIntermSymbol__getSymbol	identical	0xc42a0	0xc42a0	16	
+TIntermSymbol__getAsSymbolNode	identical	0xc42b0	0xc42b0	16	
+TIntermConstantUnion__getAsConstantUnion	identical	0xc42c0	0xc42c0	16	
+TIntermOperator__promote	identical	0xca780	0xca780	16	
+TIntermBinary__setLeft	identical	0xca790	0xca790	16	
+TIntermBinary__setRight	identical	0xca7a0	0xca7a0	16	
+TIntermBinary__getLeft	identical	0xca7b0	0xca7b0	16	
+TIntermBinary__getRight	identical	0xca7c0	0xca7c0	16	
+TIntermBinary__getAsBinaryNode	identical	0xca7d0	0xca7d0	16	
+TIntermUnary__setOperand	identical	0xca7e0	0xca7e0	16	
+TIntermUnary__getOperand	identical	0xca7f0	0xca7f0	16	
 __ZN16TIntermAggregateD1Ev	identical	0xca9e0	0xca9e0	176	
-__ZN16TIntermAggregateD0Ev	identical	0xca930	0xca930	176	LUMPED(14 functions): 
-TIntermAggregate__getAsAggregate	identical	0xca930	0xca930	176	LUMPED(14 functions): 
-TIntermAggregate__setOperator	identical	0xca930	0xca930	176	LUMPED(14 functions): 
-TIntermAggregate__getSequence	identical	0xca930	0xca930	176	LUMPED(14 functions): 
-TIntermAggregate__setName	identical	0xca930	0xca930	176	LUMPED(14 functions): 
-TIntermAggregate__getName	identical	0xca930	0xca930	176	LUMPED(14 functions): 
-TIntermAggregate__setUserDefined	identical	0xca930	0xca930	176	LUMPED(14 functions): 
-TIntermAggregate__isUserDefined	identical	0xca930	0xca930	176	LUMPED(14 functions): 
-TIntermAggregate__getQualifier	identical	0xca930	0xca930	176	LUMPED(14 functions): 
-TIntermSelection__getCondition	identical	0xca930	0xca930	176	LUMPED(14 functions): 
-TIntermSelection__getTrueBlock	identical	0xca930	0xca930	176	LUMPED(14 functions): 
-TIntermSelection__getFalseBlock	identical	0xca930	0xca930	176	LUMPED(14 functions): 
-TIntermSelection__getAsSelectionNode	identical	0xca930	0xca930	176	LUMPED(14 functions): 
-std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string_____clear	identical	0xca930	0xca930	176	LUMPED(14 functions): 
+__ZN16TIntermAggregateD0Ev	identical	0xca930	0xca930	176	
+TIntermAggregate__getAsAggregate	identical	0xca800	0xca800	16	
+TIntermAggregate__setOperator	identical	0xca810	0xca810	16	
+TIntermAggregate__getSequence	identical	0xca820	0xca820	16	
+TIntermAggregate__setName	identical	0xca830	0xca830	16	
+TIntermAggregate__getName	identical	0xca840	0xca840	16	
+TIntermAggregate__setUserDefined	identical	0xca850	0xca850	16	
+TIntermAggregate__isUserDefined	identical	0xca860	0xca860	16	
+TIntermAggregate__getQualifier	identical	0xca870	0xca870	16	
+TIntermSelection__getCondition	identical	0xca880	0xca880	16	
+TIntermSelection__getTrueBlock	identical	0xca890	0xca890	16	
+TIntermSelection__getFalseBlock	identical	0xca8a0	0xca8a0	16	
+TIntermSelection__getAsSelectionNode	ambiguous	0xca8b0	0xca8b0	16	extent class would be identical; stock signature occurs 1721 times in both images (identical copies: 0x1210,0x1214,0x18a0,0x1938); pairing by order not decidable per row
+std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string_____clear	ambiguous	0xca8b0	0xca8b0	16	extent class would be identical; stock signature (24 instr) not found in h6 (h7 matches 0)
 __ZN13TIntermBranchD1Ev	identical	0xcaa90	0xcaa90	32	
 __ZN13TIntermBranchD0Ev	identical	0xcaab0	0xcaab0	32	
 __ZN11TIntermLoopD1Ev	identical	0xcaad0	0xcaad0	32	
@@ -1715,75 +1715,75 @@ __ZN13TIntermBinaryD0Ev	identical	0xcac00	0xcac00	48
 __ZN20TIntermConstantUnionD1Ev	identical	0xcac30	0xcac30	48	
 __ZN20TIntermConstantUnionD0Ev	identical	0xcac60	0xcac60	48	
 __ZN13TIntermSymbolD1Ev	identical	0xcac90	0xcac90	144	
-__ZN13TIntermSymbolD0Ev	identical	0xcad20	0xcad20	144	LUMPED(2 functions): 
-std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol______find	identical	0xcad20	0xcad20	144	LUMPED(2 functions): 
+__ZN13TIntermSymbolD0Ev	ambiguous	0xcad20	0xcad20	144	extent class would be identical; stock signature (37 instr) not found in h6 (h7 matches 0)
+std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol______find	ambiguous	0xcad20	0xcad20	144	extent class would be identical; stock signature (69 instr) not found in h6 (h7 matches 0)
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_mm	identical	0xcb1c0	0xcb1c0	16	
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4ERKS3_mm	displacement-normalised-identical	0xcb100	0xcb100	192	3 branch words
 __ZNKSbIcSt11char_traitsIcE14pool_allocatorIcEE7compareEPKc	identical	0xcaef0	0xcaef0	128	
-__ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0_T1_EPKS4_RKS7_	displacement-normalised-identical	0xcbd70	0xcbd70	240	2 branch words [split]
-std___Rb_tree_std__string_std__pair_std__string_const_TBehavior__std___Select1st_std__pair_std__string_const_TBehavior___std__less_std__string__pool_allocator_std__pair_std__string_const_TBehavior_____lower_bound	identical	0xcbe60	0xcbe60	64	 [split]
+__ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0_T1_EPKS4_RKS7_	ambiguous	0xcbd70	0xcbd70	304	extent class would be displacement-normalised-identical; stock signature (85 instr) not found in h6 (h7 matches 0)
+std___Rb_tree_std__string_std__pair_std__string_const_TBehavior__std___Select1st_std__pair_std__string_const_TBehavior___std__less_std__string__pool_allocator_std__pair_std__string_const_TBehavior_____lower_bound	ambiguous	0xcbd70	0xcbd70	304	extent class would be displacement-normalised-identical; stock signature (44 instr) not found in h6 (h7 matches 0)
 __ZNSt8_Rb_treeISbIcSt11char_traitsIcE14pool_allocatorIcEESt4pairIKS4_9TBehaviorESt10_Select1stIS8_ESt4lessIS4_ES2_IS8_EE13insert_uniqueESt17_Rb_tree_iteratorIS8_RS8_PS8_ERKS8_	identical	0xcb630	0xcb630	592	
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendEPKcm	identical	0xcbbe0	0xcbbe0	112	
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendERKS3_	identical	0xcbab0	0xcbab0	144	
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE12_S_constructIN9__gnu_cxx17__normal_iteratorIPcS3_EEEES7_T_S9_RKS2_St20forward_iterator_tag	displacement-normalised-identical	0xcb040	0xcb040	192	1 branch words
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE7reserveEm	displacement-normalised-identical	0xcb1d0	0xcb1d0	240	1 branch words
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE15_M_replace_safeIPKcEERS3_N9__gnu_cxx17__normal_iteratorIPcS3_EESB_T_SC_	displacement-normalised-identical	0xcbb40	0xcbb40	160	1 branch words
-__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE10_M_replaceIPKcEERS3_N9__gnu_cxx17__normal_iteratorIPcS3_EESB_T_SC_St18input_iterator_tag	displacement-normalised-identical	0xcbcb0	0xcbcb0	192	LUMPED(2 functions): 1 branch words
-std___Rb_tree_std__string_std__pair_std__string_const_TBehavior__std___Select1st_std__pair_std__string_const_TBehavior___std__less_std__string__pool_allocator_std__pair_std__string_const_TBehavior______M_insert	displacement-normalised-identical	0xcbcb0	0xcbcb0	192	LUMPED(2 functions): 1 branch words
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE10_M_replaceIPKcEERS3_N9__gnu_cxx17__normal_iteratorIPcS3_EESB_T_SC_St18input_iterator_tag	ambiguous	0xcbcb0	0xcbcb0	192	extent class would be displacement-normalised-identical; stock signature (43 instr) not found in h6 (h7 matches 0)
+std___Rb_tree_std__string_std__pair_std__string_const_TBehavior__std___Select1st_std__pair_std__string_const_TBehavior___std__less_std__string__pool_allocator_std__pair_std__string_const_TBehavior______M_insert	ambiguous	0xcbcb0	0xcbcb0	192	extent class would be displacement-normalised-identical; stock signature (89 instr) not found in h6 (h7 matches 0)
 __ZNSt8_Rb_treeISbIcSt11char_traitsIcE14pool_allocatorIcEESt4pairIKS4_9TBehaviorESt10_Select1stIS8_ESt4lessIS4_ES2_IS8_EE13insert_uniqueERKS8_	identical	0xcb450	0xcb450	480	
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE15_M_replace_safeIN9__gnu_cxx17__normal_iteratorIPcS3_EEEERS3_S8_S8_T_SA_	displacement-normalised-identical	0xcba10	0xcba10	160	1 branch words
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE9_M_mutateEmmm	identical	0xcb880	0xcb880	400	
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1IPKcEET_S7_RKS2_	identical	0xcbca0	0xcbca0	16	
-__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4IPKcEET_S7_RKS2_	identical	0xcbc50	0xcbc50	80	LUMPED(5 functions): 
-std__vector_TPoolAllocator__tAllocState_std__allocator_TPoolAllocator__tAllocState_____M_insert_aux	identical	0xcbc50	0xcbc50	80	LUMPED(5 functions): 
-std____uninitialized_copy_aux___gnu_cxx____normal_iterator_TPoolAllocator__tAllocState__std__vector_TPoolAllocator__tAllocState_std__allocator_TPoolAllocator__tAllocState______gnu_cxx____normal_iterator_TPoolAllocator__tAllocState__std__vector_TPoolAllocator__tAllocState_std__allocator_TPoolAllocator__tAllocState____	identical	0xcbc50	0xcbc50	80	LUMPED(5 functions): 
-std___Rb_tree_std__string_std__pair_std__string_const_TBehavior__std___Select1st_std__pair_std__string_const_TBehavior___std__less_std__string__pool_allocator_std__pair_std__string_const_TBehavior______M_erase	identical	0xcbc50	0xcbc50	80	LUMPED(5 functions): 
-std__vector_TSymbolTableLevel__std__allocator_TSymbolTableLevel______M_insert_aux	identical	0xcbc50	0xcbc50	80	LUMPED(5 functions): 
-__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendEmc	identical	0xcc840	0xcc840	112	LUMPED(4 functions): 
-std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol_______M_erase	identical	0xcc840	0xcc840	112	LUMPED(4 functions): 
-std__vector_TParameter_pool_allocator_TParameter_____M_insert_aux	identical	0xcc840	0xcc840	112	LUMPED(4 functions): 
-std___Rb_tree_TVector_TTypeLine___std__pair_TVector_TTypeLine__const_TVector_TTypeLine____std___Select1st_std__pair_TVector_TTypeLine__const_TVector_TTypeLine_____std__less_TVector_TTypeLine____std__allocator_std__pair_TVector_TTypeLine__const_TVector_TTypeLine________M_erase	identical	0xcc840	0xcc840	112	LUMPED(4 functions): 
-__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE7replaceEN9__gnu_cxx17__normal_iteratorIPcS3_EES7_mc	displacement-normalised-identical	0xcc790	0xcc790	176	LUMPED(4 functions): 1 branch words
-std____uninitialized_copy_aux___gnu_cxx____normal_iterator_TParameter__std__vector_TParameter_pool_allocator_TParameter______gnu_cxx____normal_iterator_TParameter__std__vector_TParameter_pool_allocator_TParameter____	displacement-normalised-identical	0xcc790	0xcc790	176	LUMPED(4 functions): 1 branch words
-std___Rb_tree_base_iterator___M_increment	displacement-normalised-identical	0xcc790	0xcc790	176	LUMPED(4 functions): 1 branch words
-TType__copyType	displacement-normalised-identical	0xcc790	0xcc790	176	LUMPED(4 functions): 1 branch words
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4IPKcEET_S7_RKS2_	ambiguous	0xcbc50	0xcbc50	80	extent class would be identical; stock signature (19 instr) not found in h6 (h7 matches 0)
+std__vector_TPoolAllocator__tAllocState_std__allocator_TPoolAllocator__tAllocState_____M_insert_aux	ambiguous	0xcbc50	0xcbc50	80	extent class would be identical; stock signature (160 instr) not found in h6 (h7 matches 0)
+std____uninitialized_copy_aux___gnu_cxx____normal_iterator_TPoolAllocator__tAllocState__std__vector_TPoolAllocator__tAllocState_std__allocator_TPoolAllocator__tAllocState______gnu_cxx____normal_iterator_TPoolAllocator__tAllocState__std__vector_TPoolAllocator__tAllocState_std__allocator_TPoolAllocator__tAllocState____	ambiguous	0xcbc50	0xcbc50	80	extent class would be identical; stock signature (23 instr) not found in h6 (h7 matches 0)
+std___Rb_tree_std__string_std__pair_std__string_const_TBehavior__std___Select1st_std__pair_std__string_const_TBehavior___std__less_std__string__pool_allocator_std__pair_std__string_const_TBehavior______M_erase	ambiguous	0xcbc50	0xcbc50	80	extent class would be identical; stock signature (32 instr) not found in h6 (h7 matches 0)
+std__vector_TSymbolTableLevel__std__allocator_TSymbolTableLevel______M_insert_aux	ambiguous	0xcbc50	0xcbc50	80	extent class would be identical; stock signature (129 instr) not found in h6 (h7 matches 0)
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendEmc	ambiguous	0xcc840	0xcc840	112	extent class would be identical; stock signature (27 instr) not found in h6 (h7 matches 0)
+std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol_______M_erase	ambiguous	0xcc840	0xcc840	112	extent class would be identical; stock signature (32 instr) not found in h6 (h7 matches 0)
+std__vector_TParameter_pool_allocator_TParameter_____M_insert_aux	ambiguous	0xcc840	0xcc840	112	extent class would be identical; stock signature (96 instr) not found in h6 (h7 matches 0)
+std___Rb_tree_TVector_TTypeLine___std__pair_TVector_TTypeLine__const_TVector_TTypeLine____std___Select1st_std__pair_TVector_TTypeLine__const_TVector_TTypeLine_____std__less_TVector_TTypeLine____std__allocator_std__pair_TVector_TTypeLine__const_TVector_TTypeLine________M_erase	ambiguous	0xcc840	0xcc840	112	extent class would be identical; stock signature (22 instr) not found in h6 (h7 matches 0)
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE7replaceEN9__gnu_cxx17__normal_iteratorIPcS3_EES7_mc	ambiguous	0xcc790	0xcc790	176	extent class would be displacement-normalised-identical; stock signature (40 instr) not found in h6 (h7 matches 0)
+std____uninitialized_copy_aux___gnu_cxx____normal_iterator_TParameter__std__vector_TParameter_pool_allocator_TParameter______gnu_cxx____normal_iterator_TParameter__std__vector_TParameter_pool_allocator_TParameter____	ambiguous	0xcc790	0xcc790	176	extent class would be displacement-normalised-identical; stock signature (23 instr) not found in h6 (h7 matches 0)
+std___Rb_tree_base_iterator___M_increment	identical	0xcc8b0	0xcc8b0	176	
+TType__copyType	displacement-normalised-identical	0xccce0	0xccce0	976	14 branch words
 __ZN7TSymbolD1Ev	identical	0xcc9f0	0xcc9f0	32	
-__ZN7TSymbolD0Ev	identical	0xcca10	0xcca10	32	LUMPED(4 functions): 
-TSymbol__getMangledName	identical	0xcca10	0xcca10	32	LUMPED(4 functions): 
-TSymbol__isFunction	identical	0xcca10	0xcca10	32	LUMPED(4 functions): 
-TSymbol__isVariable	identical	0xcca10	0xcca10	32	LUMPED(4 functions): 
+__ZN7TSymbolD0Ev	identical	0xcca10	0xcca10	32	
+TSymbol__getMangledName	identical	0xcca30	0xcca30	16	
+TSymbol__isFunction	identical	0xcca40	0xcca40	16	
+TSymbol__isVariable	identical	0xcca50	0xcca50	16	
 __ZN9TVariableD1Ev	identical	0xcca60	0xcca60	48	
-__ZN9TVariableD0Ev	identical	0xcca90	0xcca90	48	LUMPED(7 functions): 
-TVariable__isVariable	identical	0xcca90	0xcca90	48	LUMPED(7 functions): 
-TFunction__isFunction	identical	0xcca90	0xcca90	48	LUMPED(7 functions): 
-TFunction__getMangledName	identical	0xcca90	0xcca90	48	LUMPED(7 functions): 
-std___Rb_tree_TVector_TTypeLine___std__pair_TVector_TTypeLine__const_TVector_TTypeLine____std___Select1st_std__pair_TVector_TTypeLine__const_TVector_TTypeLine_____std__less_TVector_TTypeLine____std__allocator_std__pair_TVector_TTypeLine__const_TVector_TTypeLine_______find	identical	0xcca90	0xcca90	48	LUMPED(7 functions): 
-std__vector_TTypeLine_pool_allocator_TTypeLine_____M_insert_aux	identical	0xcca90	0xcca90	48	LUMPED(7 functions): 
-std____uninitialized_copy_aux___gnu_cxx____normal_iterator_TTypeLine__std__vector_TTypeLine_pool_allocator_TTypeLine______gnu_cxx____normal_iterator_TTypeLine__std__vector_TTypeLine_pool_allocator_TTypeLine____	identical	0xcca90	0xcca90	48	LUMPED(7 functions): 
-__ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0_T1_ERKS7_S9_	identical	0xcd0b0	0xcd0b0	64	LUMPED(3 functions): 
-std__vector_int_pool_allocator_int_____M_insert_aux	identical	0xcd0b0	0xcd0b0	64	LUMPED(3 functions): 
-std___Rb_tree_std__string_std__pair_std__string_const_TBehavior__std___Select1st_std__pair_std__string_const_TBehavior___std__less_std__string__pool_allocator_std__pair_std__string_const_TBehavior_____find	identical	0xcd0b0	0xcd0b0	64	LUMPED(3 functions): 
+__ZN9TVariableD0Ev	identical	0xcca90	0xcca90	48	
+TVariable__isVariable	identical	0xccac0	0xccac0	16	
+TFunction__isFunction	identical	0xccad0	0xccad0	16	
+TFunction__getMangledName	ambiguous	0xccae0	0xccae0	16	extent class would be identical; stock signature occurs 15 times in h6, 16 in h7
+std___Rb_tree_TVector_TTypeLine___std__pair_TVector_TTypeLine__const_TVector_TTypeLine____std___Select1st_std__pair_TVector_TTypeLine__const_TVector_TTypeLine_____std__less_TVector_TTypeLine____std__allocator_std__pair_TVector_TTypeLine__const_TVector_TTypeLine_______find	ambiguous	0xccae0	0xccae0	16	extent class would be identical; stock signature (27 instr) not found in h6 (h7 matches 0)
+std__vector_TTypeLine_pool_allocator_TTypeLine_____M_insert_aux	ambiguous	0xccae0	0xccae0	16	extent class would be identical; stock signature (96 instr) not found in h6 (h7 matches 0)
+std____uninitialized_copy_aux___gnu_cxx____normal_iterator_TTypeLine__std__vector_TTypeLine_pool_allocator_TTypeLine______gnu_cxx____normal_iterator_TTypeLine__std__vector_TTypeLine_pool_allocator_TTypeLine____	ambiguous	0xccae0	0xccae0	16	extent class would be identical; stock signature (23 instr) not found in h6 (h7 matches 0)
+__ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0_T1_ERKS7_S9_	ambiguous	0xcd0b0	0xcd0b0	64	extent class would be identical; stock signature (16 instr) not found in h6 (h7 matches 0)
+std__vector_int_pool_allocator_int_____M_insert_aux	ambiguous	0xcd0b0	0xcd0b0	64	extent class would be identical; stock signature (63 instr) not found in h6 (h7 matches 0)
+std___Rb_tree_std__string_std__pair_std__string_const_TBehavior__std___Select1st_std__pair_std__string_const_TBehavior___std__less_std__string__pool_allocator_std__pair_std__string_const_TBehavior_____find	ambiguous	0xcd0b0	0xcd0b0	64	extent class would be identical; stock signature (72 instr) not found in h6 (h7 matches 0)
 __ZN13TShHandleBaseD1Ev	identical	0xcd360	0xcd360	32	
-__ZN13TShHandleBaseD0Ev	identical	0xcd380	0xcd380	32	LUMPED(4 functions): 
-TShHandleBase__getAsCompiler	identical	0xcd380	0xcd380	32	LUMPED(4 functions): 
-TShHandleBase__getAsLinker	identical	0xcd380	0xcd380	32	LUMPED(4 functions): 
-TGenericLinker__getAsLinker	identical	0xcd380	0xcd380	32	LUMPED(4 functions): 
+__ZN13TShHandleBaseD0Ev	identical	0xcd380	0xcd380	32	
+TShHandleBase__getAsCompiler	identical	0xcd3a0	0xcd3a0	16	
+TShHandleBase__getAsLinker	identical	0xcd3b0	0xcd3b0	16	
+TGenericLinker__getAsLinker	identical	0xcd3c0	0xcd3c0	16	
 __ZN9TCompilerD1Ev	displacement-normalised-identical	0xcd3d0	0xcd3d0	80	1 branch words
-__ZN9TCompilerD0Ev	displacement-normalised-identical	0xcd420	0xcd420	96	LUMPED(15 functions): 1 branch words
-TCompiler__getInfoSink	displacement-normalised-identical	0xcd420	0xcd420	96	LUMPED(15 functions): 1 branch words
-TCompiler__getPPStream	displacement-normalised-identical	0xcd420	0xcd420	96	LUMPED(15 functions): 1 branch words
-TCompiler__getAsCompiler	displacement-normalised-identical	0xcd420	0xcd420	96	LUMPED(15 functions): 1 branch words
-TCompiler__linkable	displacement-normalised-identical	0xcd420	0xcd420	96	LUMPED(15 functions): 1 branch words
-TCompiler__getStatsString	displacement-normalised-identical	0xcd420	0xcd420	96	LUMPED(15 functions): 1 branch words
-TCompiler__getPPStreamString	displacement-normalised-identical	0xcd420	0xcd420	96	LUMPED(15 functions): 1 branch words
-TCompiler__getShaderToProgramString	displacement-normalised-identical	0xcd420	0xcd420	96	LUMPED(15 functions): 1 branch words
-TCompiler__getTableString	displacement-normalised-identical	0xcd420	0xcd420	96	LUMPED(15 functions): 1 branch words
-TCompiler__setOpimizationLevel	displacement-normalised-identical	0xcd420	0xcd420	96	LUMPED(15 functions): 1 branch words
-TCompiler__setDebugOptions	displacement-normalised-identical	0xcd420	0xcd420	96	LUMPED(15 functions): 1 branch words
-TCompiler__getNewCompilationAllocator	displacement-normalised-identical	0xcd420	0xcd420	96	LUMPED(15 functions): 1 branch words
-TPPStreamCompiler__setOpimizationLevel	displacement-normalised-identical	0xcd420	0xcd420	96	LUMPED(15 functions): 1 branch words
-TPPStreamCompiler__setDebugOptions	displacement-normalised-identical	0xcd420	0xcd420	96	LUMPED(15 functions): 1 branch words
-TPPStreamCompiler__getPPStream	displacement-normalised-identical	0xcd420	0xcd420	96	LUMPED(15 functions): 1 branch words
+__ZN9TCompilerD0Ev	displacement-normalised-identical	0xcd420	0xcd420	96	1 branch words
+TCompiler__getInfoSink	identical	0xcd480	0xcd480	16	
+TCompiler__getPPStream	identical	0xcd490	0xcd490	16	
+TCompiler__getAsCompiler	identical	0xcd4a0	0xcd4a0	16	
+TCompiler__linkable	identical	0xcd4b0	0xcd4b0	16	
+TCompiler__getStatsString	identical	0xcd4c0	0xcd4c0	16	
+TCompiler__getPPStreamString	identical	0xcd4d0	0xcd4d0	16	
+TCompiler__getShaderToProgramString	identical	0xcd4e0	0xcd4e0	16	
+TCompiler__getTableString	identical	0xcd4f0	0xcd4f0	16	
+TCompiler__setOpimizationLevel	identical	0xcd500	0xcd500	16	
+TCompiler__setDebugOptions	identical	0xcd510	0xcd510	16	
+TCompiler__getNewCompilationAllocator	displacement-normalised-identical	0xcd520	0xcd520	64	2 branch words
+TPPStreamCompiler__setOpimizationLevel	identical	0xcd560	0xcd560	16	
+TPPStreamCompiler__setDebugOptions	identical	0xcd570	0xcd570	16	
+TPPStreamCompiler__getPPStream	identical	0xcd580	0xcd580	16	
 __ZNSt12domain_errorD1Ev	displacement-normalised-identical	0x29cc	0x29bc	64	1 branch words
 __ZNSt16invalid_argumentD1Ev	displacement-normalised-identical	0x2a0c	0x29fc	64	1 branch words
 __ZNSt12length_errorD1Ev	displacement-normalised-identical	0x2a4c	0x2a3c	64	1 branch words

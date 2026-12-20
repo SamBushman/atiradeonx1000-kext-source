@@ -39,12 +39,30 @@ seqset=set(seq)
 extra=[n for n in rows if n not in seqset]
 so=[x[0] for x in nmo];sn=[x[0] for x in nmn]
 no={x[1]:x[0] for x in nmo};nn={x[1]:x[0] for x in nmn}
+import subprocess
+def demkey(nm):
+    names=[x[1] for x in nm]
+    dm=subprocess.run(['c++filt'],input='\n'.join(n[1:] for n in names),capture_output=True,text=True).stdout.split('\n')
+    key=collections.defaultdict(list)
+    for x,d in zip(nm,dm):
+        key[re.sub(r'\(.*$','',d).replace('::','__').replace('~','dtor_')].append(x)
+    return key
+ko=demkey(nmo);kn=demkey(nmn);ALN={}
+for r in rows:
+    if r in no and r in nn: continue
+    if len(ko.get(r,[]))==1 and len(kn.get(r,[]))==1:
+        no[r]=ko[r][0][0];nn[r]=kn[r][0][0];ALN[r]=ko[r][0][1]
 def nxt(nm,addr):
     i=bisect.bisect_right([x[0] for x in nm],addr); return nm[i][0] if i<len(nm) else addr+0x1000
 def is_nop(m): return m=='nop'
 def instrs(I,a,e): return [(x,)+I[x] for x in range(a,e,4) if x in I]
 def boundaries(I,a,e):
     L=instrs(I,a,e);b=[]
+    tg=set()
+    for ad,m,o in L:
+        if m.startswith('b') and m not in('bctr','bctrl','blr','bl','bctrl'):
+            try: tg.add(int(o.split(',')[-1],0))
+            except Exception: pass
     for k in range(1,len(L)):
         ad,m,o=L[k]
         if is_nop(m): continue
@@ -53,7 +71,7 @@ def boundaries(I,a,e):
         if j<0: continue
         pm=L[j][1]
         if pm in('blr','bctr') or (pm=='b'): 
-            if ad%16==0: b.append(ad)
+            if ad%16==0 and ad not in tg: b.append(ad)
     return b
 def prolog(I,ad):
     seq_=[I.get(ad+4*i,('','')) for i in range(3)]
@@ -77,7 +95,15 @@ for n in seq:
     else: members.setdefault('_pre',[]).append(n)
 cls={}
 def cmp_extent(ao,eo,an,en):
-    if (eo-ao)!=(en-an): return 'changed','different size %d vs %d'%(eo-ao,en-an)
+    if (eo-ao)!=(en-an):
+        m=min(eo-ao,en-an)
+        if ao is not None:
+            tail_o=[Io.get(x,('',''))[0] for x in range(ao+m,eo,4)];tail_n=[In.get(x,('',''))[0] for x in range(an+m,en,4)]
+            tail_nop=all(x=='nop' for x in tail_o+tail_n)
+            c0,w0=cmp_extent(ao,ao+m,an,an+m)
+            if tail_nop and c0 in('identical','displacement-normalised-identical'):
+                return 'changed','different size %d vs %d: PADDING-ONLY (common %d-byte prefix %s, tail is nops)'%(eo-ao,en-an,m,c0)
+            return 'changed','different size %d vs %d: REAL (common prefix %s%s)'%(eo-ao,en-an,c0,'' if tail_nop else ', tail not all nops')
     a=M.rd(imgo,ao,eo-ao);b=M.rd(imgn,an,en-an)
     Lo=instrs(Io,ao,eo);Ln=instrs(In,an,en)
     if len(Lo)==len(Ln):
@@ -116,9 +142,9 @@ def cmp_extent(ao,eo,an,en):
                 except Exception: return None
             e1=eaw(S1,{x[1]:x[0] for x in nmo},p,o);e2=eaw(S2,{x[1]:x[0] for x in nmn},q,o2)
             if e1 is None or e2 is None: continue
-            if e1==e2: continue
-            x_=D.symoff(nmo,so,e1);y_=D.symoff(nmn,sn,e2)
-            if x_==y_ and TO[0]<=e1<=TO[1] and TN[0]<=e2<=TN[1]: continue
+            it1=TO[0]<=e1<=TO[1];it2=TN[0]<=e2<=TN[1]
+            if not it1 and not it2 and e1==e2: continue
+            if it1 and it2 and D.symoff(nmo,so,e1)==D.symoff(nmn,sn,e2): continue
             mm.append(p)
         if mm: return 'changed','%d PIC-resolved EA(s) differ (first at %#x)'%(len(mm),mm[0])
     if a==b: return 'identical',''
@@ -174,12 +200,13 @@ def cmp_extent(ao,eo,an,en):
                 e1=ea(SA,{x[1]:x[0] for x in nmo},p,oo);e2=ea(SB,{x[1]:x[0] for x in nmn},q,oo2)
                 if e1 is not None and e2 is not None:
                     x=D.symoff(nmo,so,e1);y=D.symoff(nmn,sn,e2)
-                    ok=(x==y and (e1==e2 or (TO[0]<=e1<=TO[1] and TN[0]<=e2<=TN[1])))
+                    it1=TO[0]<=e1<=TO[1];it2=TN[0]<=e2<=TN[1];ok=(x==y) if (it1 and it2) else (e1==e2 and not it1 and not it2)
         except Exception: ok=False
         if not ok: left.append((kind,p))
     if not left: return 'displacement-normalised-identical','%d words, EA-resolved'%nd
     return 'changed','%d differing words, %d unnormalised (first at %#x)'%(nd,len(left),left[0][1])
 TO=(min(Io),max(Io)+3);TN=(min(In),max(In)+3)
+ALNSET0=set(n for n in rows if n in no and n in nn)
 res=[]
 for anchor,mem in members.items():
     if anchor=='_pre':
@@ -193,16 +220,87 @@ for anchor,mem in members.items():
         c,why=cmp_extent(ao,eo,an,en)
         if anchor in rows: res.append((anchor,c,hex(ao),hex(an),eo-ao,why))
         continue
-    bo=split(Io,ao,eo,k);bn=split(In,an,en,k)
+    mem=[n for n in mem if n in rows]
+    szs=[int(rows[n][3]) for n in mem]
+    def cum_split(I,a,e):
+        for al in (4,16):
+            offs=[0];ok=True
+            for z in szs[:-1]:
+                offs.append(((offs[-1]+z)+al-1)//al*al)
+            last=offs[-1]+szs[-1]
+            if not (e-a-15<=((last+al-1)//al*al)<=e-a+0 or abs((e-a)-last)<=15): continue
+            bs=[a+o for o in offs[1:]]
+            # every internal boundary must follow blr/b/bctr (last non-nop) 
+            good=True
+            for b in bs:
+                p=b-4
+                while p>=a and I.get(p,('',''))[0]=='nop': p-=4
+                if p<a or I.get(p,('',''))[0] not in('blr','b','bctr'): good=False;break
+            if good: return bs
+        return None
+    bo=cum_split(Io,ao,eo)
+    bn=cum_split(In,an,en)
+    how='sizes'
+    if bo is None or bn is None:
+        bo=split(Io,ao,eo,k);bn=split(In,an,en,k);how='boundary-count (k-1 function-start candidates in both images; membership by corpus order)'
+    if bn is None and bo is not None and (en-an)==(eo-ao): bn=[an+(x-ao) for x in bo]
+    if bo is None or bn is None:
+        bo2=split(Io,ao,eo,k);bn2=split(In,an,en,k)
+        if bo is None and bo2 is not None and bn is None and bn2 is not None and len(bo2)==len(bn2): bo,bn=bo2,bn2;how='boundaries'
     if bo is None or bn is None or len(bo)!=len(bn):
         c,why=cmp_extent(ao,eo,an,en)
+        reason=('h6 ' if bo is None else '')+('h7 ' if bn is None else '')
         for n in mem:
-            if n in rows: res.append((n,c,hex(ao),hex(an),eo-ao,'LUMPED(%d functions): '%k+why))
+            if n in rows: res.append((n,'ambiguous',hex(ao),hex(an),eo-ao,'extent class would be %s; row membership/split not established (%d rows in extent of %s, sum ledger sizes %d vs extent %d/%d; no consistent split in: %s)'%(c,k,anchor,sum(szs),eo-ao,en-an,reason.strip())))
         continue
     so_=[ao]+bo+[eo];sn_=[an]+bn+[en]
     for i,n in enumerate(mem):
         c,why=cmp_extent(so_[i],so_[i+1],sn_[i],sn_[i+1])
-        if n in rows: res.append((n,c,hex(so_[i]),hex(sn_[i]),so_[i+1]-so_[i],why+' [split]'))
+        if n in rows: res.append((n,c,hex(so_[i]),hex(sn_[i]),so_[i+1]-so_[i],why+' [split by %s]'%how))
+# ---- second pass: ambiguous rows located by instruction-signature match of the stock disassembly (stock addr+size from the ledger)
+STOCKDIS={'gld':'stock_gld.dis','glprog':'stock_glprog.dis','va':'stock_va.dis','gleng':None}[t]
+def norm(m,o):
+    o=re.sub(r'0x[0-9a-f]+','#',o); o=re.sub(r'(?<![a-z0-9_])[-]?\d+(?![a-z0-9_])','#',o)
+    o=re.sub(r'[A-Za-z_][A-Za-z_0-9.]*(?![A-Za-z_0-9(])',lambda mo: mo.group(0) if re.match(r'^(r\d+|f\d+|cr\d|v\d+|lr|ctr|xer|cr)$',mo.group(0)) else '#',o)
+    return m+' '+o
+def sigs(I):
+    keys=sorted(I);return keys,[norm(*I[k]) for k in keys]
+if STOCKDIS:
+    SD=insmap('/home/sam/g5logs/final_eval/fnfuzz/'+STOCKDIS)
+    ko_,so_sig=sigs(Io);kn_,sn_sig=sigs(In)
+    def finder(keys,sg):
+        idx=collections.defaultdict(list)
+        for ix,v in enumerate(sg): idx[v].append(ix)
+        def find(pat,n):
+            out=[]
+            for ix in idx.get(pat[0],[]):
+                if sg[ix:ix+n]==pat and all(keys[ix+q]==keys[ix]+4*q for q in range(n)): out.append(keys[ix])
+            return out
+        return find
+    findo=finder(ko_,so_sig);findn=finder(kn_,sn_sig)
+    for i,r in enumerate(res):
+        if r[1]!='ambiguous': continue
+        n=r[0];S=stock_key(n) if False else None
+        try: S=int(rows[n][2],16);z=int(rows[n][3])
+        except Exception: continue
+        ins=[SD.get(S+4*q) for q in range(z//4)]
+        if any(x is None for x in ins):
+            res[i]=r[:5]+(r[5].split(';')[0]+'; stock disassembly lacks the row',);continue
+        pat=[norm(*x) for x in ins]
+        co=findo(pat,len(pat));cn=findn(pat,len(pat))
+        # same-size-only match: rows whose size changed are found only if some window matches; otherwise try prefix 8 instrs to locate and report
+        if len(co)==1 and len(cn)==1:
+            c,why=cmp_extent(co[0],co[0]+z,cn[0],cn[0]+z)
+            res[i]=(n,c,hex(co[0]),hex(cn[0]),z,why+' [located by stock-signature match, unique in h6 and h7]')
+        elif len(co)==1 and len(cn)==0:
+            res[i]=(n,'changed',hex(co[0]),'',z,'stock signature found uniquely in h6 but not in h7 (function code differs or moved/resized)')
+        elif len(co)==0:
+            res[i]=r[:5]+(r[5].split(';')[0]+'; stock signature (%d instr) not found in h6 (h7 matches %d)'%(len(pat),len(cn)),)
+        else:
+            # several equal copies: pair them in address order if same count
+            if len(co)==len(cn): 
+                res[i]=r[:5]+(r[5].split(';')[0]+'; stock signature occurs %d times in both images (identical copies: %s); pairing by order not decidable per row'%(len(co),','.join(hex(x) for x in co[:4])),)
+            else: res[i]=r[:5]+(r[5].split(';')[0]+'; stock signature occurs %d times in h6, %d in h7'%(len(co),len(cn)),)
 ALIAS={'saveFP_from_f19':'saveFP','saveFP_from_f24':'saveFP','saveFP_from_f27':'saveFP'}
 for n in extra:
     base=ALIAS.get(n,n)
