@@ -1,0 +1,6 @@
+function	stock_addr	head_rebuilt_r3_writes	callers_post_call_r3	dispatch_slot
+_glVertexAttrib1sARB_Exec	ac0d4	c3978	b ac250 in 1sARB_CompExec (tail)	11355c
+_glVertexAttrib3svARB_Exec	ade68	c5e50,c5e84	bl a62c4 ArrayElement_Exec ->b a6388; b ae064 CompExec; bl ae080 ListExec ->li r3,0xa	113510
+_glVertexAttrib4NsvARB_Exec	af7e8	c8890,c88c8	bl a6234 ArrayElement_Exec ->b a6388; b afa5c CompExec; bl afa78 ListExec ->li r3,0xc	1134e0
+_glVertexAttrib4ivARB_Exec	ae888	c6630,c6668	bl a61f4 ArrayElement_Exec ->b a6388; b aeabc CompExec; bl aead8 ListExec ->li r3,0x14	1134fc
+_glVertexAttrib4sARB_Exec	acde8	c4080,c40b4	b ad014 in 4sARB_CompExec (tail)	113538
