@@ -1443,7 +1443,7 @@ type R23x61_EX_CTXBa 0x5600
   set 0x5400 0x1c
   set 0x4a6c 0
   pick 0x310 0x0 0x1 0xffffffff
-type R24x65_R24x64_R24x63_R24x62_EX_CTXAa 0x5600
+type R24x65_R24x64_R24x63_5e0a4ddd 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -1474,7 +1474,7 @@ type R24x65_R24x64_R24x63_R24x62_EX_CTXAa 0x5600
   u8 0x2ef 0 1
   pick 0x324 0x0 0x1 0xffffffff
   pick 0x4e1c 0x0 0x1bff 0x1c00 0x1c01
-type R24x69_R24x68_R24x67_R24x66_EX_CTXBa 0x5600
+type R24x69_R24x68_R24x67_58933fa3 0x5600
   fnq 0x4884 4 0 1
   fnq 0x28 5 0 1
   fnq 0x4de0 6 0 1
@@ -2656,10 +2656,10 @@ func _glCopyPixels_Exec
   arg 4 pick 0 0xffffffff
   arg 5 pick 0 0x1800 0x17ff 0x1801
 func _glCopyPixels_ListExec
-  arg 0 ptr R24x65_R24x64_R24x63_R24x62_EX_CTXAa
+  arg 0 ptr R24x65_R24x64_R24x63_5e0a4ddd
   arg 1 ptr CX_DATA
 func _glCopyPixels_ListExec
-  arg 0 ptr R24x69_R24x68_R24x67_R24x66_EX_CTXBa
+  arg 0 ptr R24x69_R24x68_R24x67_58933fa3
   arg 1 ptr CX_DATA
 func _glCopyTexImage1D_Exec
   arg 0 ptr R25x71_R25x70_EX_CTXAa
