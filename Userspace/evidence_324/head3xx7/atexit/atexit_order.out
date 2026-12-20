@@ -1,0 +1,6 @@
+stock registrations 253 head3xx7 registrations 253
+position-wise equal 253 of 253 | identical sequences: True
+first mismatches []
+control remove-one: detected (differs)
+control swap-two: detected (differs)
+control wrong-last: detected (differs)
