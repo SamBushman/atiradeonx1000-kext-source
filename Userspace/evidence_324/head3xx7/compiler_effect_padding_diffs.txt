@@ -1,0 +1,51 @@
+### gld_readbackTextureLevel (SIZE, 12 hunks)
+  old: beq cr7 J342
+  new: beq cr7 J346
+  old: beq cr7 J338
+  new: beq cr7 J342
+  old: bne cr7 J256
+  new: bne cr7 J260
+  old: beq  J234
+  new: beq  J238
+  old: b J208
+  new: b J212
+  old: beq cr7 J145
+  new: beq cr7 J149
+  old: (none)
+  new: stw r11,0x94(r1) ; stw r14,0x70(r1)
+  old: stw r14,0x70(r1)
+  new: stw r0,0x74(r1)
+  old: stw r0,0x74(r1)
+  new: (none)
+  old: beq cr7 J67
+  new: beq cr7 J70
+  old: beq cr7 J42
+  new: beq cr7 J45
+  old: (none)
+  new: nop  ; nop  ; nop 
+### IRInst__query68AndWord4fNotMasked (STREAM, 8 hunks)
+  old: stw r31,-4(r1) ; mr r31,r3
+  new: stmw r29,-0xc(r1) ; mr r29,r3
+  old: li r2,4
+  new: li r9,4 ; mr r2,r29
+  old: stw r3,0x18(r31) ; mtctr r2 ; b J3 ; nop  ; mr r31,r3 ; stw r0,0x1c(r31) ; stw r0,4(r31) ; addi r3,r31,4
+  new: stw r3,0x18(r29) ; mtctr r9 ; b J2 ; mr r2,r29 ; stw r0,0x1c(r2) ; stw r0,4(r2) ; addi r29,r2,4
+  old: lwz r31,-4(r1)
+  new: lmw r29,-0xc(r1)
+  old: stw r31,-4(r1) ; mr r31,r3
+  new: stmw r29,-0xc(r1) ; mr r29,r3
+  old: li r2,4
+  new: li r9,4 ; mr r2,r29
+  old: stw r3,0x18(r31) ; mtctr r2 ; b J3 ; nop  ; mr r31,r3 ; stw r0,0x1c(r31) ; stw r0,4(r31) ; addi r3,r31,4
+  new: stw r3,0x18(r29) ; mtctr r9 ; b J2 ; mr r2,r29 ; stw r0,0x1c(r2) ; stw r0,4(r2) ; addi r29,r2,4
+  old: lwz r31,-4(r1)
+  new: lmw r29,-0xc(r1)
+### FudoPs__vslot69_shouldFlattenIf (SIZE, 1 hunks)
+  old: nop 
+  new: (none)
+### R300VMachineAssembler__vslot14_assembleInstruction (SIZE, 1 hunks)
+  old: nop 
+  new: (none)
+### extvsPrepareHardwareProgram (SIZE, 1 hunks)
+  old: nop 
+  new: (none)

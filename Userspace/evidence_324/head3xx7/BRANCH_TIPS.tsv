@@ -1,0 +1,20 @@
+issue	branch	tip_commit	fix_commits	in_head3xx7	note
+#371-#375	(head3xx base, g371..g375 frame-audit fixes)	-	671dbada 4d488007 + others	yes (in 1d30c6ac base)	built into head3xx before head3xx7
+#376	gld-sched-selectnext-uninit-376	a2d39837	66207bf2	yes	GLDriver head3xx2 onwards
+#377/#378	glprog-dynindex-struct-uniform-377	cc9e4c8d	cc9e4c8d	yes	in 97d5170e chain
+#379	glprog-uniform-struct-wholeuse-379	97d5170e	97d5170e	yes	base of head3xx7-glprog
+#380	(gld chain, be4f9f5c)	be4f9f5c	be4f9f5c	yes	glBitmap xorig/yorig
+#381/#382	gleng-texenvf-param-381	443dec6c	b12a5097	yes	base of head3xx7-gleng
+#383 (PIC base)	gld-pic-base-texsub-383	f058e37b	f058e37b	yes	via gld-r383e-zeroinit-exp
+#383 (readback desc zero-init)	gld-r383e-zeroinit-exp	2ca5a886	2ca5a886 (+f058e37b)	yes	base of head3xx7-gld; the variant branch gld-readback-desc-pad-383 a5b9bbe4 is NOT in head3xx7 (different commit, same intent)
+#383 (makeResident lookupBlk[24])	gld-makeresident-lookupblk-383	c6d7507b	f3b5e0d4 c6d7507b	NO	not in head3xx6 or head3xx7; coordinator decision pending
+#384 (DXT padding words)	-	-	-	no fix	stock defect; closeout pending
+#385	-	-	-	no fix	stock defect (address-dependent pixels); documented
+#386	gld-return-cursor-lane-386	b5fe59a9	3a7b3728	yes	cherry-picked to head3xx7-gld
+#388	gld-return-cursor-lane-386	b5fe59a9	37dd9ec0	yes	same branch
+#390	gld-return-cursor-lane-386	b5fe59a9	ac63c4bf b5fe59a9	yes	same branch
+#387	va-return-ctx-offset-387	01b15ca0	01b15ca0	yes	head3xx7-va 858efb14
+#389	glprog-return-match-389	37192bca	37192bca	yes	head3xx7-glprog f7e3be71
+#391	gleng-return-f1-391	a5f3956f	b64a72db a5f3956f(cast fix)	yes	head3xx7-gleng ca8c5050 carries 4eb10859 + ca8c5050 equivalents
+#392	gleng-return-f1-391	a5f3956f	81c763f1 c3bf2596	yes	head3xx7-gleng
+head3xx7 (built tips)	head3xx7-gld / -gleng / -glprog / -va	c04971f4 / ca8c5050 / f7e3be71 / 858efb14	-	built	md5s in README.md
