@@ -104,6 +104,27 @@ def compare(ss,hh):
     if not eq(ss['ctr'],hh['ctr']): d.append('ctr')
     if not eq(ss['lr'],hh['lr']): d.append('lr')
     return d
+def _load_stock_text():
+    D={}; L=[]
+    for l in open('/home/sam/g5logs/g181/stock_gleng.dis',errors='replace'):
+        m=re.match(r'([0-9a-f]{8})\t(\S+)\t?(.*)',l)
+        if m: L.append((int(m.group(1),16),m.group(2),m.group(3).split(';')[0].strip()))
+    return L
+BRX=re.compile(r'x')
+def hnorm(m,a):
+    if m.startswith('b') and not (m.endswith('lr') or m.endswith('ctr') or m.endswith('ctrl') or m.endswith('lrl')):
+        p=a.split(','); p[-1]='T'; return (m,','.join(p))
+    a=re.sub(r'(?<![A-Za-z0-9_])(?!r\d|f\d|cr\d|lr|ctr|0x)[A-Za-z_][A-Za-z_0-9\.\$]*','S',a)
+    a=re.sub(r'0x[0-9a-f]{5,}','A',a); return (m,a)
+SL=_load_stock_text(); SD=SL and {a:(a,m,o) for a,m,o in SL}; sidx={a:a for a in SD}; SD=SD
+HD=[]
+for l in open('ifd/ifd_gleng_new.dis',errors='replace'):
+    m=re.match(r'([0-9a-f]{8})\t(\S+)\t?(.*)',l)
+    if m: HD.append((int(m.group(1),16),m.group(2),m.group(3).split(';')[0].strip()))
+HN=[hnorm(m,a) for _,m,a in HD]
+import collections
+HIDX=collections.defaultdict(list)
+for i,x in enumerate(HN): HIDX[x].append(i)
 if __name__=='__main__':
     out=open(sys.argv[1],'w'); N=int(sys.argv[2]) if len(sys.argv)>2 else 8
     cmp_={}
@@ -121,14 +142,24 @@ if __name__=='__main__':
             out.write('%s\t%x\t%d\t-\t%s\t0\t0\t0\tno h7 location (no static match): not run\n'%(name,s,sz,c[2] if c else '?')); continue
         if sz<8:
             out.write('%s\t%x\t%d\t%x\t%s\t0\t0\t0\tsingle word: a position-free site match, execution not informative (exit target is another function by construction): static compare only\n'%(name,s,sz,int(c[3],16),c[2])); continue
-        h=int(c[3],16); same=0; fl=0; diffs=set(); lay=0
-        for t in range(N):
-            ss=run(STK,s,s+sz,1000+t); hh=run(H7,h,h+sz,1000+t); d=compare(ss,hh)
-            if ss['imgread'] or hh['imgread']:
-                lay+=1
-                if d: diffs.add('LAYOUT-DEP:'+d[0].split(' ')[0]); continue
-            if not d: same+=1
-            else: diffs.update(d)
-            if ss['kind']=='fault' and hh['kind']=='fault': fl+=1
+        sites=[int(c[3],16)]
+        if name.startswith('unsym_'):
+            ins=[SD[sidx[a]] for a in range(s,s+sz,4)]; pat=[hnorm(m,a) for _,m,a in ins]; n=len(pat)
+            sites=[HD[ci][0] for ci in HIDX.get(pat[0],[]) if HN[ci:ci+n]==pat][:12] or sites
+        best=None
+        for h in sites:
+            same=0; fl=0; diffs=set(); lay=0
+            for t in range(N):
+                ss=run(STK,s,s+sz,1000+t); hh=run(H7,h,h+sz,1000+t); d=compare(ss,hh)
+                if ss['imgread'] or hh['imgread']:
+                    lay+=1
+                    if d: diffs.add('LAYOUT-DEP:'+d[0].split(' ')[0]); continue
+                if not d: same+=1
+                else: diffs.update(d)
+                if ss['kind']=='fault' and hh['kind']=='fault': fl+=1
+            sc=(same+lay-len([x for x in diffs if x.startswith('LAYOUT')]) if False else same,)
+            if best is None or same>best[0]: best=(same,fl,diffs,lay,h)
+        same,fl,diffs,lay,h=best
+        c=list(c); c[2]=c[2]+' (%d candidate sites tried, best chosen)'%len(sites)
         out.write('%s\t%x\t%d\t%x\t%s\t%d\t%d\t%d\t%s\n'%(name,s,sz,h,c[2],N,same,fl,(','.join(sorted(diffs)))+(' [trials reading image data/text: %d]'%lay if lay else '')))
         out.flush()
