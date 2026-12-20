@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""gen_exec.py (fork F, Dec 20): ONE graph spec for the GLEngine *_Exec / *_ListExec families (open ledger rows). ctx = GL context (0x7600 bytes): state-valid byte/short fields (+0x4a10 short < 0 passes the 'no begin' guard; +0x7574 error latch), list ctx fields of the CompExec spec, plus an objfill block so pointer fields dereference. Args typed from the decompiled parameter NAMES (pointer-like names -> ptr CX_DATA, enums/sizes -> small picks). Alt A: +0x4a10 high bit set (state OK); alt B: +0x4a10 = 0 and +0x7574 = 0x501 latch variants."""
+import os,re,sys,glob
+W=os.path.expanduser('~/wt_perf_p2/Userspace')
+decl={}
+for f in sorted(glob.glob(W+'/GLEngine/ppc/part_*.c')):
+    t=open(f,errors='replace').read()
+    for m in re.finditer(r'^(?:[a-z_0-9 ]+?[ *])(_?\w+)\(([^)\n]*)\)\s*\n((?:  [^\n]*;\n)*)\{',t,re.M):
+        n=m.group(1); ps=[p.strip() for p in m.group(2).split(',') if p.strip()]
+        ty={}
+        for d in m.group(3).split(';\n'):
+            d=d.strip()
+            if d: 
+                mm=re.match(r'(.*?)(\w+)$',d.replace('*',' * '))
+                if mm: ty[mm.group(2)]=d
+        decl.setdefault(n,(ps,ty))
+PTR=re.compile(r'(pixels|data|params|param|ptr|array|textures|buffers|names|values|value|v$|coords|string|bitmap|table|indices|list|lists|image|equation|points|matrix|m$|src|dst|out|result|ids|fences|programs|objects)',re.I)
+rows={}
+for l in open(os.path.expanduser('~/g5logs/proof_ledger/wt/Userspace/PROOF_LEDGER.tsv')):
+    c=l.rstrip('\n').split('\t')
+    if c[0]=='GLEngine' and c[5] in('NOT-ESTABLISHED','NO-EVIDENCE') and re.search(r'_(Exec|ListExec)$',c[1]): rows[c[1]]=c
+base=open(W+'/proof_inputs/gleng_carry_dec20/fr_glColor3d_CompExec.spec').read().split('func _glColor3d_CompExec')[0]
+base=re.sub(r'(?m)^#.*\n','',base).replace('C3_CTX','EX_CTX')
+base=base.replace('  u16 0x4a10 0 65535\n','  u16 0x4a10 {A410}\n').replace('  pick 0x7574 0 0x502\n','  pick 0x7574 0 0x501\n  objfill 0x5000 0x400\n')
+out=['# FAMILY spec: GLEngine *_Exec / *_ListExec (%d open rows), fork F Dec 20 (gen_exec.py). ctx = GL context: +0x4a10 short (alt A: >= 0x8000 so `-1 < (short)` fails -> state OK path; alt B: 0..0x7fff), +0x7574 error latch, +0x53e8 list header, +0x4de0/+0x4df8 hook, objfill block at +0x5000. Args typed from decompiled parameter names (pointer-like -> CX_DATA). RUN WITHOUT FNFUZZ_LISTCTX. NOT emulator-verified.'%len(rows),'type CX_DATA 0x100\n  randfill 0 0x100 0x40000000']
+shared,_,rest=base.partition('type EX_CTXA ')
+rest='type EX_CTXA '+rest
+out.append(shared)
+for a,tag in (('0x8000 0xffff','A'),('0 0x7fff','B')): out.append(rest.replace('EX_CTXA','EX_CTX%sa'%tag).replace('EX_CTXB','EX_CTX%sb'%tag).replace('{A410}',a))
+tsv=[]; nfound=0
+for n,c in sorted(rows.items()):
+    ps,ty=decl.get(n,([],{})); nfound+=bool(ps)
+    if not ps: ps=['ctx','a','b']
+    for alt in 'AB':
+        out.append('func %s\n  arg 0 ptr EX_CTX%sa'%(n,alt))
+        for i,p in enumerate(ps[1:],1):
+            d=ty.get(p,'')
+            fp=bool(re.match(r'\s*(double|float)\b',d))
+            if fp: continue
+            if '*' in d or PTR.search(p): out.append('  arg %d ptr CX_DATA'%i)
+            else: out.append('  arg %d pick 0 1 2 3 4 0x1700 0x1701'%i)
+    tsv.append('\t'.join([n,c[2],str(len(ps)),'decl' if n in decl else 'nodecl',c[5]]))
+open('fam_gleng_exec.spec','w').write('\n'.join(out)+'\n'); open('fam_gleng_exec.rows.tsv','w').write('#name\tstock_addr\tnparams\tsrc\tstate\n'+'\n'.join(tsv)+'\n')
+print(len(rows),'rows;',nfound,'with a decompiled declaration')
