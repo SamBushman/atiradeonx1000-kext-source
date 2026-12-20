@@ -4,3 +4,5 @@ ROW Program__laneKindOfIlType EMU-CREDITABLE trials 1000 inf 1000 diffs 0 same_d
 ROW Program__laneKindOfInterpSlot EMU-CREDITABLE trials 1000 inf 1000 diffs 0 same_dt 0/1000 rot_dt 1000 rot_bn 1000 sto
 ROW Program__renumberExportInsts DIFF trials 1000 inf 0 diffs 293 same_dt 0/502 rot_dt 222 rot_bn 12 stock_normal 293 ud
 ROW Program__bindLinkRecordsToSlots DIFF trials 1000 inf 0 diffs 297 same_dt 0/1000 rot_dt 297 rot_bn 0 stock_normal 297
+ROW Compiler__applyRequestFlags EMU-CREDITABLE trials 1000 inf 1000 diffs 0 same_dt 0/1000 rot_dt 1000 rot_bn 1000 stock
+ROW Compiler__timerOutputFileName EMU-CREDITABLE trials 1000 inf 1000 diffs 0 same_dt 0/1000 rot_dt 1000 rot_bn 1000 sto
