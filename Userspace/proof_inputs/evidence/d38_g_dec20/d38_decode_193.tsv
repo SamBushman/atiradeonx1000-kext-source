@@ -1,0 +1,194 @@
+row	verdict	stock_sites	head_sites
+_glColorTableParameterfv_Exec	D38-ELIGIBLE	ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 ENTRY CTX+0x7574
+_glColorTableParameteriv_Exec	INELIGIBLE: head r3 outside {ENTRY, CTX+0x7574}	ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 OTHER:COPY(r2)<-OTHER:addis r2,r2,0x8000 CTX+0x7574
+_glGetHistogramParameteriv_Exec	INELIGIBLE: head r3 outside {ENTRY, CTX+0x7574}	ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 OTHER:lbz r3,0x338e(r3)|OTHER:lhz r3,0x338c(r3)|OTHER:li r3,0x20|OTHER:lwz r3,0x3388(r3) CTX+0x7574
+_glAccum_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path	OTHER:CALL	CTX+0x7574
+_glActiveStencilFace_Exec	D38-ELIGIBLE	ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574 ENTRY
+_glActiveStencilFace_ListExec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:li r3,0x4	OTHER:li r3,0x4
+_glActiveTexture_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN)	ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574 ENTRY
+_glAlphaFunc_Exec	D38-ELIGIBLE	ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574 ENTRY
+_glAreTexturesResident_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:COPY(r26)<-OTHER:li r26,0x1|OTHER:COPY(r26)<-OTHER:li r26,__mh_bundle_header|OTHER:li r3,__mh_bundle_header	OTHER:COPY(r29)<-OTHER:li r29,0x1|OTHER:COPY(r29)<-OTHER:li r29,__mh_bundle_header
+_glArrayElement_NoopExec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:ADD+30068(r3)<-CALL|OTHER:CALL
+_glBegin_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path	OTHER:CALL	CTX+0x7574
+_glBegin_NoopExec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:ADD+30068(r3)<-CALL
+_glBindBuffer_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN)	ENTRY	CTX+0x7574
+_glBindFramebufferEXT_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN)	ENTRY	CTX+0x7574
+_glBindProgramARB_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN)	ENTRY	CTX+0x7574
+_glBindRenderbufferEXT_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN)	ENTRY	CTX+0x7574
+_glBindTexture_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN)	ENTRY	CTX+0x7574
+_glBlendEquationSeparateEXT_Exec	D38-ELIGIBLE	ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 ENTRY CTX+0x7574
+_glBlendEquation_Exec	D38-ELIGIBLE	ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574 ENTRY
+_glBlendFuncSeparate_Exec	D38-ELIGIBLE	ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 ENTRY CTX+0x7574
+_glBlendFunc_Exec	D38-ELIGIBLE	ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 ENTRY CTX+0x7574
+_glCheckFramebufferStatusEXT_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:COPY(r29)<-COPY(r3)<-CALL|OTHER:li r3,__mh_bundle_header|OTHER:ori r3,r3,0x8cd5	OTHER:COPY(r31)<-COPY(r3)<-CALL|OTHER:COPY(r31)<-OTHER:li r31,__mh_bundle_header|OTHER:COPY(r31)<-OTHER:ori r31,r31,0x8cd5
+_glClear_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path	OTHER:CALL	CTX+0x7574
+_glClientActiveTexture_Exec	D38-ELIGIBLE	ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574 ENTRY
+_glClipPlane_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:CALL
+_glColorMaterial_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:CALL
+_glColorPointer_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:ori r3,r3,0x10	CTX+0x7574|OTHER:CALL
+_glCombinerInputNV_Exec	D38-ELIGIBLE	ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574 ENTRY
+_glCombinerParameterfvNV_Exec	INELIGIBLE: head r3 outside {ENTRY, CTX+0x7574}	ENTRY ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574 OTHER:COPY(r2)<-OTHER:addis r2,r2,0x8000 CTX+0x7574
+_glCombinerParameterivNV_Exec	INELIGIBLE: head r3 outside {ENTRY, CTX+0x7574}	ENTRY ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574 OTHER:COPY(r2)<-OTHER:addis r2,r2,0x8000 CTX+0x7574
+_glCombinerStageParameterfvNV_Exec	D38-ELIGIBLE	ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574 ENTRY
+_glCompressedTexImage1D_Comp	D38-ELIGIBLE	ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574
+_glCompressedTexImage1D_Exec	D38-ELIGIBLE	ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574
+_glCompressedTexImage2D_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:CALL
+_glCompressedTexSubImage1D_Comp	D38-ELIGIBLE	ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574
+_glCompressedTexSubImage1D_Exec	D38-ELIGIBLE	ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574
+_glConvolutionParameterfv_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN)	ENTRY ENTRY ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 ENTRY ENTRY ENTRY CTX+0x7574
+_glConvolutionParameteri_Exec	D38-ELIGIBLE	ENTRY ENTRY ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574 ENTRY ENTRY ENTRY
+_glConvolutionParameteriv_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574 CTX+0x7574 OTHER:COPY(r2)<-OTHER:addis r2,r2,0x8000 OTHER:COPY(r2)<-OTHER:addis r2,r2,0x8000 OTHER:COPY(r2)<-OTHER:addis r2,r2,0x8000 CTX+0x7574
+_glCopyPixels_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path	OTHER:CALL	CTX+0x7574
+_glDeleteBuffers_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL|OTHER:ori r3,r3,0x10	CTX+0x7574|OTHER:CALL
+_glDeleteFencesAPPLE_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:CALL
+_glDeleteFramebuffersEXT_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:CALL
+_glDeleteProgramsARB_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:CALL
+_glDeleteQueries_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:CALL
+_glDeleteRenderbuffersEXT_Exec_body	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:CALL
+_glDeleteTextures_Exec_body	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:CALL
+_glDeleteVertexArraysEXT_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:CALL
+_glDisableVertexAttribARB_Exec	D38-ELIGIBLE	ENTRY ENTRY ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574 CTX+0x7574 ENTRY ENTRY
+_glDisableVertexAttribArrayARB_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:CALL
+_glDisable_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN)	ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574
+_glDrawArraysOrElements_ListExec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:ADD+64(r2)<-OTHER:mullw r2,r28,r27	OTHER:ADD+64(r3)<-OTHER:mullw r3,r29,r22
+_glDrawArrays_NoopExec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:ADD+30068(r3)<-CALL
+_glDrawBuffer_Exec	D38-ELIGIBLE	ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 ENTRY CTX+0x7574
+_glDrawBuffersARB_Exec	D38-ELIGIBLE	ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 ENTRY CTX+0x7574
+_glDrawElementArrayAPPLE_NoopExec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:ADD+30068(r3)<-CALL
+_glDrawElements_NoopExec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:ADD+30068(r3)<-CALL
+_glDrawRangeElementArrayAPPLE_NoopExec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:ADD+30068(r3)<-CALL
+_glDrawRangeElements_CVA_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN)	ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574
+_glDrawRangeElements_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN)	ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574
+_glDrawRangeElements_IMM_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN)	ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574
+_glDrawRangeElements_NoopExec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:ADD+30068(r3)<-CALL
+_glDrawRangeElements_VAR_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN)	ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574
+_glDrawRangeElements_VBO_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN)	ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574
+_glEdgeFlagPointer_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:ori r3,r3,0x10	CTX+0x7574|OTHER:CALL
+_glElementPointerAPPLE_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:ori r3,r3,0x10	CTX+0x7574|OTHER:CALL
+_glEnableVertexAttribARB_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:addis r3,r3,0x1	CTX+0x7574|OTHER:addis r3,r3,0x1
+_glEnableVertexAttribArrayARB_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:CALL
+_glEnable_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN)	ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574
+_glEvalMesh1_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	OTHER:ADD+30068(r3)<-CALL
+_glEvalMesh2_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	OTHER:ADD+30068(r3)<-CALL|OTHER:ADD+30068(r30)<-COPY(r3)<-CALL|OTHER:CALL
+_glFeedbackBuffer_Exec	D38-ELIGIBLE	ENTRY ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 ENTRY CTX+0x7574 CTX+0x7574
+_glFinalCombinerInputNV_Exec	D38-ELIGIBLE	ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574 ENTRY
+_glFinishObjectAPPLE_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); head r3 outside {ENTRY, CTX+0x7574}	ENTRY ENTRY ENTRY ENTRY	CTX+0x7574|OTHER:CALL
+_glFinish_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:CALL
+_glFlush_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path	OTHER:CALL	CTX+0x7574
+_glFogCoordPointer_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:ori r3,r3,0x10	CTX+0x7574|OTHER:CALL
+_glFogf_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path	OTHER:CALL	CTX+0x7574
+_glFogi_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path	OTHER:CALL	CTX+0x7574
+_glFrustum_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	OTHER:ADD+30068(r3)<-CALL|OTHER:CALL
+_glGenBuffers_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:COPY(r3)<-CALL	CTX+0x7574|OTHER:CALL
+_glGenFencesAPPLE_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:COPY(r3)<-CALL	CTX+0x7574|OTHER:CALL
+_glGenFramebuffersEXT_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:CALL
+_glGenProgramsARB_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:CALL
+_glGenQueries_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:COPY(r3)<-CALL	CTX+0x7574|OTHER:CALL
+_glGenRenderbuffersEXT_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:CALL
+_glGenTextures_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:CALL
+_glGenVertexArraysEXT_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:CALL
+_glGetBufferParameteriv_Exec	D38-ELIGIBLE	ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574 ENTRY
+_glGetBufferPointerv_Exec	D38-ELIGIBLE	ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574 ENTRY
+_glGetBufferSubData_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:CALL
+_glGetConvolutionFilter_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path	OTHER:CALL	CTX+0x7574
+_glGetConvolutionParameterfv_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:COPY(r2)<-OTHER:addis r2,r2,0x8000
+_glGetConvolutionParameteriv_Exec	D38-ELIGIBLE	ENTRY ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 ENTRY ENTRY CTX+0x7574
+_glGetFramebufferAttachmentParameterivEXT_Exec	D38-ELIGIBLE	ENTRY ENTRY ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574 ENTRY ENTRY
+_glGetHistogram_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL|OTHER:lwz r3,0x44(r1)	CTX+0x7574|OTHER:CALL
+_glGetLightfv_Exec	D38-ELIGIBLE	ENTRY ENTRY ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 ENTRY ENTRY ENTRY CTX+0x7574
+_glGetLightiv_Exec	D38-ELIGIBLE	ENTRY ENTRY ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 ENTRY ENTRY ENTRY CTX+0x7574
+_glGetMinmaxParameteriv_Exec	INELIGIBLE: head r3 outside {ENTRY, CTX+0x7574}	ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574 OTHER:lbz r3,0x3382(r3)|OTHER:lhz r3,_glePreInitNormalize(r3)
+_glGetMinmax_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path	OTHER:CALL|OTHER:lwz r3,0x44(r1)	CTX+0x7574
+_glGetPointerv_Exec	INELIGIBLE: head r3 outside {ENTRY, CTX+0x7574}	ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574 OTHER:lwz r3,0x30(r9)|OTHER:lwz r3,0x344(r9)|OTHER:lwz r3,0x48(r9)|OTHER:lwz r3,0x48e0(r3)|OTHER:lwz r3,0x4e20(r3)|OTHER:lwz r3,0x4fcc(r3)|OTHER:lwz r3,0x60(r9)|OTHER:lwz r3,0x78(r9)|OTHER:lwz r3,0x90(r9)|OTHER:lwz r3,0xa8(r9)|OTHER:lwz r3,0xc0(r9)|OTHER:lwz r3,0xd8(r9)|OTHER:lwz r3,0xf0(r2)
+_glGetQueryiv_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:lwz r3,0x7444(r3) OTHER:lwz r3,0x7444(r3) ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574 OTHER:lwz r3,0x4(r3)|OTHER:lwz r3,0x7444(r3)|OTHER:lwz r3,0xa8(r2)
+_glGetSeparableFilter_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path	OTHER:CALL|OTHER:lwz r3,0x44(r1)	CTX+0x7574
+_glGetString_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	CTX+0x759e|OTHER:ADD+29948(r3)<-OTHER:addis r3,r31,0xf|OTHER:ADD+8848(r3)<-OTHER:addis r3,r31,0x10|OTHER:CALL|OTHER:COPY(r30)<-COPY(r3)<-CALL|OTHER:li r3,__mh_bundle_header|OTHER:lwz r3,0x5418(r3)	CTX+0x759e|OTHER:COPY(r29)<-ADD+13560(r2)<-OTHER:lis r2,0x13|OTHER:COPY(r29)<-ADD+32368(r29)<-OTHER:lis r29,0x13|OTHER:COPY(r29)<-COPY(r3)<-CALL|OTHER:COPY(r29)<-OTHER:li r29,__mh_bundle_header|OTHER:COPY(r29)<-OTHER:lwz r29,0x5418(r3)
+_glGetVertexAttribPointervARB_Exec	D38-ELIGIBLE	ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574 ENTRY
+_glHint_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:CALL
+_glHistogram_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:CALL
+_glIndexPointer_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:CALL
+_glInterleavedArrays_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN)	ENTRY	CTX+0x7574
+_glLightModelf_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:CALL
+_glLightModelfv_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:CALL
+_glLightModeli_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:CALL
+_glLightModeliv_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:CALL
+_glLogicOp_Exec	D38-ELIGIBLE	ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574 ENTRY
+_glMap1d_Comp	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:CALL
+_glMap2d_Comp	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:ADD+30068(r3)<-CALL|OTHER:CALL
+_glMap2f_Comp	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:ADD+30068(r3)<-CALL
+_glMapGrid1d_Exec	INELIGIBLE: head r3 outside {ENTRY, CTX+0x7574}	ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574 OTHER:COPY(r2)<-OTHER:addis r2,r4,0x8000
+_glMapGrid1f_Exec	INELIGIBLE: head r3 outside {ENTRY, CTX+0x7574}	ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574 OTHER:COPY(r2)<-OTHER:addis r2,r4,0x8000
+_glMapGrid2d_Comp	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL|OTHER:COPY(r3)<-CALL	CTX+0x7574|OTHER:ADD+30068(r3)<-CALL|OTHER:CALL|OTHER:COPY(r2)<-OTHER:addis r2,r30,0x8000
+_glMapGrid2d_Exec	INELIGIBLE: head r3 outside {ENTRY, CTX+0x7574}	ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574 OTHER:COPY(r2)<-OTHER:addis r2,r9,0x8000
+_glMapGrid2f_Comp	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL|OTHER:COPY(r3)<-CALL	CTX+0x7574|OTHER:ADD+30068(r3)<-CALL|OTHER:CALL|OTHER:COPY(r2)<-OTHER:addis r2,r30,0x8000
+_glMapGrid2f_Exec	INELIGIBLE: head r3 outside {ENTRY, CTX+0x7574}	ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574 OTHER:COPY(r2)<-OTHER:addis r2,r4,0x8000
+_glMatrixMode_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN)	ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574
+_glMultiDrawArrays_NoopExec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:ADD+30068(r3)<-CALL
+_glMultiDrawElementArrayAPPLE_NoopExec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:ADD+30068(r3)<-CALL
+_glMultiDrawElements_NoopExec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:ADD+30068(r3)<-CALL
+_glMultiDrawRangeElementArrayAPPLE_NoopExec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:ADD+30068(r3)<-CALL
+_glNormalPointer_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:ori r3,r3,0x10	CTX+0x7574|OTHER:CALL
+_glOrtho_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	OTHER:ADD+30068(r3)<-CALL|OTHER:CALL
+_glPNTrianglesiATIX_Exec	D38-ELIGIBLE	ENTRY ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574 CTX+0x7574 ENTRY
+_glPixelTransferf_Exec	D38-ELIGIBLE	ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 ENTRY CTX+0x7574
+_glPixelTransferi_Exec	INELIGIBLE: head r3 outside {ENTRY, CTX+0x7574}	ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 OTHER:COPY(r2)<-OTHER:addis r2,r5,0x8000 CTX+0x7574
+_glPointSize_Exec	D38-ELIGIBLE	ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574 ENTRY
+_glPolygonMode_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN)	ENTRY	CTX+0x7574
+_glPopAttrib_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN)	ENTRY	CTX+0x7574
+_glPopClientAttrib_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN)	ENTRY	CTX+0x7574
+_glPopName_Exec	D38-ELIGIBLE	ENTRY ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 ENTRY CTX+0x7574 ENTRY
+_glPrioritizeTextures_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:addis r3,r3,0x1	CTX+0x7574|OTHER:addis r3,r3,0x1
+_glProgramEnvParameter4dvARB_Exec	D38-ELIGIBLE	ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 ENTRY CTX+0x7574
+_glProgramEnvParameter4fARB_Exec	D38-ELIGIBLE	ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 ENTRY CTX+0x7574
+_glProgramEnvParameter4fvARB_Exec	D38-ELIGIBLE	ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 ENTRY CTX+0x7574
+_glProgramStringARB_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:CALL
+_glPushAttrib_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:CALL
+_glPushClientAttrib_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:CALL
+_glPushName_Exec	D38-ELIGIBLE	ENTRY ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 ENTRY CTX+0x7574 ENTRY
+_glRasterPos2d_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path	OTHER:CALL	CTX+0x7574
+_glRasterPos2dv_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path	OTHER:CALL	CTX+0x7574
+_glRasterPos2f_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path	OTHER:CALL	CTX+0x7574
+_glRasterPos2fv_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path	OTHER:CALL	CTX+0x7574
+_glRasterPos2i_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path	OTHER:CALL	CTX+0x7574
+_glRasterPos2iv_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path	OTHER:CALL	CTX+0x7574
+_glRasterPos2s_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path	OTHER:CALL	CTX+0x7574
+_glRasterPos2sv_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path	OTHER:CALL	CTX+0x7574
+_glRasterPos3d_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path	OTHER:CALL	CTX+0x7574
+_glRasterPos3dv_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path	OTHER:CALL	CTX+0x7574
+_glRasterPos3f_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path	OTHER:CALL	CTX+0x7574
+_glRasterPos3fv_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path	OTHER:CALL	CTX+0x7574
+_glRasterPos3i_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path	OTHER:CALL	CTX+0x7574
+_glRasterPos3iv_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path	OTHER:CALL	CTX+0x7574
+_glRasterPos3s_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path	OTHER:CALL	CTX+0x7574
+_glRasterPos3sv_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path	OTHER:CALL	CTX+0x7574
+_glRasterPos4d_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:ADD+30068(r3)<-CALL
+_glRasterPos4dv_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path	OTHER:CALL	CTX+0x7574
+_glRasterPos4f_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:ADD+30068(r3)<-CALL
+_glRasterPos4fv_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path	OTHER:CALL	CTX+0x7574
+_glRasterPos4i_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path	OTHER:CALL	CTX+0x7574
+_glRasterPos4iv_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path	OTHER:CALL	CTX+0x7574
+_glRasterPos4s_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path	OTHER:CALL	CTX+0x7574
+_glRasterPos4sv_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path	OTHER:CALL	CTX+0x7574
+_glReadBuffer_Exec	D38-ELIGIBLE	ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 ENTRY CTX+0x7574
+_glResetMinmax_Exec	D38-ELIGIBLE	ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574 ENTRY
+_glScissor_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:CALL
+_glSecondaryColorPointer_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:ori r3,r3,0x10	CTX+0x7574|OTHER:CALL
+_glSelectBuffer_Exec	D38-ELIGIBLE	ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574 ENTRY
+_glShadeModel_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL	CTX+0x7574|OTHER:CALL
+_glStencilFuncSeparateATI_Exec	D38-ELIGIBLE	ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574 ENTRY
+_glStencilFuncSeparate_Exec	D38-ELIGIBLE	ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 ENTRY CTX+0x7574
+_glStencilMaskSeparate_Exec	D38-ELIGIBLE	ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 ENTRY CTX+0x7574
+_glStencilOpSeparateATI_Exec	D38-ELIGIBLE	ENTRY ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 ENTRY CTX+0x7574
+_glTexEnvf_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL|OTHER:COPY(r3)<-CALL	CTX+0x320|CTX+0x7574|OTHER:CALL|OTHER:lwz r3,0x320(r3)|OTHER:lwz r3,0x320(r31)
+_glTexEnvfv_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL|OTHER:COPY(r3)<-CALL	CTX+0x7574|OTHER:CALL|OTHER:lwz r3,0x320(r3)|OTHER:lwz r3,0x320(r31)
+_glTexEnvi_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL|OTHER:COPY(r3)<-CALL	CTX+0x320|CTX+0x7574|OTHER:CALL|OTHER:COPY(r2)<-OTHER:addis r2,r6,0x8000
+_glTexEnviv_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL|OTHER:COPY(r3)<-CALL	CTX+0x7574|OTHER:CALL|OTHER:COPY(r2)<-OTHER:addis r2,r2,0x8000
+_glVertexArrayParameteriEXT_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path	OTHER:ori r3,r3,0x4	CTX+0x7574
+_glVertexPointer_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:ori r3,r3,0x10	CTX+0x7574|OTHER:CALL
+_glViewport_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN)	ENTRY ENTRY ENTRY	CTX+0x7574 CTX+0x7574 CTX+0x7574
+_glWeightPointerARB_Exec	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:ori r3,r3,0x10	CTX+0x7574|OTHER:CALL
+_gleCheckCompressedTexImageArgs	INELIGIBLE: stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:li r3,0x1 OTHER:li r3,__mh_bundle_header	OTHER:COPY(r11)<-OTHER:li r11,0x1|OTHER:COPY(r11)<-OTHER:li r11,__mh_bundle_header
+_gleDrawArraysOrElements_CVA_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL|OTHER:rlwinm r3,r3,0,15,15	CTX+0x7574|OTHER:ADD+30068(r3)<-CALL|OTHER:CALL
+_gleDrawArraysOrElements_IMM_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL|OTHER:rlwinm r3,r3,0,15,15	CTX+0x7574|OTHER:CALL
+_gleDrawArraysOrElements_VAR_Exec	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path; head r3 outside {ENTRY, CTX+0x7574}	OTHER:CALL|OTHER:rlwinm r3,r3,0,15,15	CTX+0x7574|OTHER:ADD+30068(r3)<-CALL|OTHER:CALL
+_gliSwapBuffers	INELIGIBLE: tail/bctr exit (UNKNOWN); stock r3 not ENTRY on every path	OTHER:CALL	CTX+0x7574

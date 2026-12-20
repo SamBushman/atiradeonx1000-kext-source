@@ -566,6 +566,11 @@ def main():
     if os.path.exists(_dp):
         for _p in read_tsv(_dp):
             if len(_p) >= 3: D38P[(_p[0], _p[1])] = _p[2]
+    D38E = {}   # D38-ELIGIBLE by G's d38_r3class.py + criterion 4 verified from the row's own head leg: DEVIATION-TESTED, inclusive line only
+    _de = os.path.join(PI, 'd38_eligible.tsv')
+    if os.path.exists(_de):
+        for _p in read_tsv(_de):
+            if len(_p) >= 3: D38E[(_p[0], _p[1])] = _p[2]
     ISOH = {}
     _ip = os.path.join(PI, 'isolation_tested_holes.tsv')
     if os.path.exists(_ip):
@@ -667,7 +672,10 @@ def main():
                 f['notes'].append('DEVIATION-TESTED: the deviation test passes, but no differential/static evidence for the non-deviated part (was %s)' % st)
                 st = 'DEVIATION-TESTED'
         if (f['corpus'], f['name']) in D38P:
-            f['notes'].append('D38-PENDING (coordinator Dec 20): ' + D38P[(f['corpus'], f['name'])] + (' [was %s]' % st)); f['evid'].append('Userspace/proof_inputs/d38_pending.tsv'); st = 'D38-PENDING'
+            if (f['corpus'], f['name']) in D38E:
+                f['notes'].append('DEVIATION-TESTED (D38, inclusive only): ' + D38E[(f['corpus'], f['name'])]); f['evid'].append('Userspace/proof_inputs/evidence/d38_g_dec20/d38_decode_193.tsv'); st = 'DEVIATION-TESTED'
+            else:
+              f['notes'].append('D38-PENDING (coordinator Dec 20): ' + D38P[(f['corpus'], f['name'])] + (' [was %s]' % st)); f['evid'].append('Userspace/proof_inputs/d38_pending.tsv'); st = 'D38-PENDING'
         if (f['corpus'], f['name']) in PARTIAL and st not in CLOSED and st != 'D38-PENDING':
             f['notes'].append('DEVIATION-PARTIAL (coordinator Dec 20): ' + PARTIAL[(f['corpus'], f['name'])]); f['evid'].append('Userspace/proof_inputs/deviations_partial.tsv'); st = 'DEVIATION-PARTIAL'
         if (f['corpus'], f['name']) in ISOH and st not in CLOSED and st != 'D38-PENDING':
