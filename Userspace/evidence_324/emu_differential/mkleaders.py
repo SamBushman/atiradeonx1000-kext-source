@@ -14,7 +14,7 @@ with open(out, 'a') as o:
         p = l.rstrip('\n').split('\t')
         if l.startswith('#') or len(p) < 6: continue
         name, a, size = p[1], int(p[col], 16), int(p[4])
-        if size == 0 or col == 3 and os.environ.get('GAPSIZE'): size = gap(a) & ~3
+        if size == 0 or os.environ.get('GAPSIZE'): size = gap(a) & ~3
         words = list(struct.unpack('>%dI' % (size // 4), I.mem[a:a + size]))
         L = proof_cov.cfg(words, a)
         L = L[0] if isinstance(L, tuple) else L
