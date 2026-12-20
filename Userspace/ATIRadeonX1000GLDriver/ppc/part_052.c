@@ -1244,6 +1244,7 @@ int R300VMachineAssembler__logStatistics(this, quiet)
 int R300VMachineAssembler__copyControlFlowToOutput(this)
   int this;
 {
+  int stockRetArg0 = (int)this;   /* stock r3 at exit = arg0 (#388) */
   undefined4 srcWord5;
   undefined4 srcWord4;
   undefined4 *srcEntryWords;
@@ -1257,7 +1258,7 @@ int R300VMachineAssembler__copyControlFlowToOutput(this)
   
   **(undefined4 **)(this + 0x54) = *(undefined4 *)(this + 0x5c);
   if (*(int *)(this + 0x5c) < 1) {
-    return;
+    return stockRetArg0;
   }
   loopIndex = 0;
   entryOffset = 0;
@@ -1280,7 +1281,7 @@ int R300VMachineAssembler__copyControlFlowToOutput(this)
     *(undefined4 *)(dstEntry + 0x14) = srcWord4;
     *(undefined4 *)(dstEntry + 0x18) = srcWord5;
   } while (loopIndex < *(int *)(this + 0x5c));
-  return;
+  return stockRetArg0;
 }
 
 /* R300VMachineAssembler__vslot_noOp_19a508 @ 0x19a508 (4 bytes) */

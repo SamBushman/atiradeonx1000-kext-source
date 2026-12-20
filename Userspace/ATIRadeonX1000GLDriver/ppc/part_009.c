@@ -3942,12 +3942,13 @@ int gldLoadUnitFlagBits(glContext, programEntry, useUnitFlags)
 int extvsInitLimits(ctx)
   int ctx;
 {
+  int stockRetArg0 = (int)ctx;   /* stock r3 at exit = arg0+0x1168 (#388) */
   *(undefined4 *)(((unsigned char *)0x000011c4) + ctx) = 0x100;
   *(undefined4 *)(((unsigned char *)0x000011b8) + ctx) = 0x100;
   *(undefined4 *)(((unsigned char *)0x000011bc) + ctx) = 0x10;
   *(undefined4 *)(((unsigned char *)0x000011c8) + ctx) = 0x20;
   *(undefined4 *)(((unsigned char *)0x000011c0) + ctx) = 0x100;
-  return;
+  return stockRetArg0 + 0x1168;
 }
 
 /* gldAllocListNode @ 0x62410 (116 bytes) */

@@ -4616,6 +4616,7 @@ int extvsGetSymbolStorageInfo(ctx, symbolId, outInfo)
   int symbolId;
   undefined4 *outInfo;
 {
+  int stockRetArg0 = (int)ctx;   /* stock r3 at exit = arg0 (#388) */
   int entriesLeft;
   int matchedRecord;
   int entryCursor;
@@ -4630,7 +4631,7 @@ loopStoreOutInfo:
       outInfo[1] = 0;
       outInfo[2] = 0;
       outInfo[3] = 0;
-      return;
+      return stockRetArg0;
     }
     entryCursor = *(int *)(*(int *)(((unsigned char *)0x0000116c) + ctx) + 0xc);
     do {
@@ -4651,7 +4652,7 @@ loopStoreOutInfo:
   outInfo[2] = *(undefined4 *)(matchedRecord + 100);
   outInfo[3] = *(undefined4 *)(matchedRecord + 0x58);
   outInfo[4] = *(undefined4 *)(matchedRecord + 0x68);
-  return;
+  return stockRetArg0;
 }
 
 /* extvsEnabledInputMask @ 0x53190 (116 bytes) */

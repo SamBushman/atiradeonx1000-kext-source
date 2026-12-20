@@ -630,6 +630,7 @@ int WriteMask__fromUsedLanes(result, selectWord)
   undefined4 *result;
   undefined4 selectWord;
 {
+  int stockRetArg0 = (int)result;   /* stock r3 at exit = arg0 (#388) */
   unsigned int ghidra_home[8] = { result, selectWord, 0, 0, 0, 0, 0, 0 };   /* r3..r10 as spilled at entry-sp + 0x18..0x34 (fix_home_slots) */
   char *laneCursor;
   int loopCounter;
@@ -646,7 +647,7 @@ int WriteMask__fromUsedLanes(result, selectWord)
     result = (undefined4 *)((int)result + 1);
     loopCounter = loopCounter + -1;
   } while (loopCounter != 0);
-  return;
+  return stockRetArg0;
 }
 
 /* LaneBytes__buildSelectWordOfZeroLanes @ 0xf370c (88 bytes) */
