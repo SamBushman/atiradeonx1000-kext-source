@@ -32,7 +32,7 @@ void _gleMap1Vertex4dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4
 }
 
 /* _gleMap1ColordLoad @ 0xde5bc (156 bytes) */
-void _gleMap1ColordLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int stride,int order,int points,int *mapData,double u1,double u2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+double _gleMap1ColordLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int stride,int order,int points,int *mapData,double u1,double u2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
 {
   int pointByteOffset;
   int pointElementOffset;
@@ -57,9 +57,9 @@ void _gleMap1ColordLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 u
       mapData = mapData + 4;
       order = order + -1;
     } while (order != 0);
-    return;
+    return (double)(float)u1;   /* stock f1 at exit = the frsp-rounded u1 (#391) */
   }
-  return;
+  return (double)(float)u1;   /* stock f1 at exit = the frsp-rounded u1 (#391) */
 }
 
 /* _gleMap1IndexdLoad @ 0xde658 (112 bytes) */
@@ -309,7 +309,7 @@ void _gleMap1VertexAttrib3dLoad(undefined4 unusedArg1,undefined4 unusedArg2,unde
 }
 
 /* _gleMap1VertexAttrib4dLoad @ 0xdeae4 (156 bytes) */
-void _gleMap1VertexAttrib4dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int stride,int order,int points,int *mapData,double u1,double u2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+double _gleMap1VertexAttrib4dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int stride,int order,int points,int *mapData,double u1,double u2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
 {
   int pointByteOffset;
   int pointElementOffset;
@@ -334,9 +334,9 @@ void _gleMap1VertexAttrib4dLoad(undefined4 unusedArg1,undefined4 unusedArg2,unde
       mapData = mapData + 4;
       order = order + -1;
     } while (order != 0);
-    return;
+    return (double)(float)u1;   /* stock f1 at exit = the frsp-rounded u1 (#391) */
   }
-  return;
+  return (double)(float)u1;   /* stock f1 at exit = the frsp-rounded u1 (#391) */
 }
 
 /* _gleMap1Vertex3fLoad @ 0xdeb80 (112 bytes) */
