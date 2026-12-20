@@ -11,11 +11,6 @@ for l in open(ext):
     q = l.rstrip('\n').split('\t')
     if not l.startswith('#') and len(q) >= 6: gap[(q[0], int(q[1], 16))] = (int(q[4]), q[5])
 imgs = {}
-OVR = {}   # optional 3rd arg: corpus<TAB>name<TAB>true_total<TAB>reason (functions whose code continues in a shared tail outside the gap, e.g. DList push b-into-shared-tail; F c8a1eadc)
-if len(sys.argv) > 3:
-    for l in open(sys.argv[3]):
-        q = l.rstrip('\n').split('\t')
-        if not l.startswith('#') and len(q) >= 3: OVR[(q[0], q[1])] = int(q[2])
 print('corpus\tname\taddr\tledger_size\tgap\tclass\tcredited_total\ttrue_total\tverdict')
 for l in open('Userspace/PROOF_LEDGER.tsv'):
     p = l.rstrip('\n').split('\t')
@@ -27,5 +22,5 @@ for l in open('Userspace/PROOF_LEDGER.tsv'):
     raw = im.read(ad, g); ws = list(struct.unpack('>%dI' % (g // 4), raw[:g // 4 * 4]))
     while ws and ws[-1] == 0x60000000: ws.pop()
     L, fl = proof_cov.cfg(ws, ad)
-    tt = OVR.get((c, p[1]), len(L))
+    tt = len(L)
     print('\t'.join(map(str, (c, p[1], p[2], sz, g, cls, cr, tt, 'OK' if cr == tt else ('NO-COVERAGE-NOTE' if cr < 0 else 'MISMATCH')))))
