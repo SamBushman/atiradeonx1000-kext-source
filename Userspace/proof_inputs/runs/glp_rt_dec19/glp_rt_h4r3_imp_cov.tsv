@@ -1,0 +1,5 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+0	BindingTable__FindUniformBindingByName	9	9	-	-
+1	BindingTable__InsertClientAttribBinding	31	31	-	-
+2	ParseSymbolTable__FindGlobalSymbolByName	19	19	-	-
+3	ParseSymbolTable__FindSymbolByName	18	18	-	-

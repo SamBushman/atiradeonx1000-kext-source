@@ -1,0 +1,4 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+0	BindingTable__FindUniformBindingByIndex	7	7	-	-
+1	BindingTable__GetAttribBindingByIndex	7	7	-	-
+2	BindingTable__GetAttribBindingNameByLocation	8	8	-	-

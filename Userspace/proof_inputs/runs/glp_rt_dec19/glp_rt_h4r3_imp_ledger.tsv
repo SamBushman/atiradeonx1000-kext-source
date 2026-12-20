@@ -1,0 +1,4 @@
+0	BindingTable__FindUniformBindingByName	-	-	-	-	-
+1	BindingTable__InsertClientAttribBinding	-	-	-	-	-
+2	ParseSymbolTable__FindGlobalSymbolByName	-	-	-	-	-
+3	ParseSymbolTable__FindSymbolByName	-	-	-	-	-
