@@ -1,0 +1,4 @@
+ROTDIFF	gld_rt2_ctx	ConstBank__storeBoolLane
+ROTDIFF	gld_rt2_ctx	_gldDestroyFramebuffer
+ROTDIFF	gld_rt2_ctx	gldAllocQueryRecord
+ROTDIFF	gld_rt2_ctx	gld_freeProgramImage

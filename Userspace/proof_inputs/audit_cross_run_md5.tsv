@@ -4,6 +4,7 @@ GLDriver	Arena__alloc	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	Arena__allocZeroed	VERIFIED-DIFFERENTIAL	tier2-stream-identical	2f9b2c2f:0	0
 GLDriver	Arena__free	VERIFIED-DIFFERENTIAL	tier2-stream-identical	2f9b2c2f:0,bb5744bd:0	0
 GLDriver	BitSet__clearBit	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
+GLDriver	BitSet__initDefault	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	BitSet__setBit	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	BitSet__setBit42c	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	BitSet__testBit	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
@@ -15,6 +16,7 @@ GLDriver	Block__hasDominatedChildren	PROVEN-STATIC	tier2-stream-identical	bb5744
 GLDriver	Block__hasMultiplePredecessors	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	Block__hasMultipleSuccessors	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	Block__hasSuccessors	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
+GLDriver	Block__insertInstAfter	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	Block__setField0xb8AndChildren	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	Block__vectorD4NonEmpty	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	Block__vectorF8NonEmpty	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
@@ -40,6 +42,7 @@ GLDriver	Compiler__setDefaultOptions	VERIFIED-DIFFERENTIAL	tier2-stream-identica
 GLDriver	Compiler__setOptionBit	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	Compiler__setSamplerCaps	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	Compiler__setTableEntry534	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
+GLDriver	ConstBank__storeBoolLane	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	DListNode__clear	VERIFIED-DIFFERENTIAL	tier2-stream-identical	2f9b2c2f:0,bb5744bd:0	0
 GLDriver	DList__initSentinel	PROVEN-STATIC	tier2-stream-identical	2f9b2c2f:0,bb5744bd:0	0
 GLDriver	DList__insertAfter	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
@@ -48,6 +51,7 @@ GLDriver	DList__isEmpty	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	DList__unlink	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	EncoderState__sinkIsOverflowed	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	ExprRecordTable__eqByValueNumber	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
+GLDriver	ExprRecordTable__hashByValueNumber	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	FudoChip__vslot2	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	FudoPs__vslot96_installHardwareTables	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	HwLimits__installDefaults	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
@@ -72,6 +76,7 @@ GLDriver	IRInst__readLastOperand	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0
 GLDriver	IRInst__replaceExtraData	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	IRInst__restoreCounters	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	IRInst__saveCounters	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
+GLDriver	IRInst__scaleByOutputScale	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	IRInst__setHardwareRegisterAndAdd	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	IRInst__storeInvertedDestMask	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	IRInst__unlinkAndClearFlag0	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
@@ -81,9 +86,11 @@ GLDriver	IRInst__writesAllLanes	PROVEN-SEMANTIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	IRInst__writesTrackedRegister	PROVEN-SEMANTIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	IRLoadInterp__setLane	PROVEN-SEMANTIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	IRLoadInterp__setLaneKindAndIndex	PROVEN-SEMANTIC	INSUFFICIENT	bb5744bd:0	0
+GLDriver	IROperand__copyModifiersAndSelect	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	IROperand__copyRegisterAndSelect	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	IROperand__setModifierBits	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	IRVertexFetch__initSemantics	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
+GLDriver	Inst__operandModifiersAndSelectMatch	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	InterferenceGraph__resolveNode	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	InterferenceGraph__storeAliasEntry	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	KhanPs__vslot21_appendRegisterBinding	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
@@ -186,6 +193,7 @@ GLDriver	SchedModel__resetCounters	PROVEN-SEMANTIC	tier2-stream-identical	bb5744
 GLDriver	Scope__setBreakTarget	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	TempValue__ctor_124938	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	TempValue__ctor_124e04	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
+GLDriver	TypedValueArray__init	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	VRegKey__hash	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	VReg__popDefinition	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	ValueKey__callTargetHook12c	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
@@ -199,10 +207,14 @@ GLDriver	Vector__elementRefGrow	VERIFIED-DIFFERENTIAL	tier2-stream-identical	2f9
 GLDriver	Vector__insertAt	VERIFIED-DIFFERENTIAL	tier2-stream-identical	2f9b2c2f:0	0
 GLDriver	Vector__removeAt	PROVEN-SEMANTIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	_gldCreateTextureLevel	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
+GLDriver	_gldDestroyFramebuffer	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
+GLDriver	_gldDestroyQuery	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	_gldFreeVertexBuffer	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	_gldGetError	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	_gldGetMemoryPluginData	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
+GLDriver	_gldGetTextureLevel	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	_gldIsTextureResident	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
+GLDriver	_gldModifyPipelineProgram	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	_gldModifyTexture	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	_gldSetMemoryPluginData	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	arbEmitRecord1Src_op02	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
@@ -251,6 +263,7 @@ GLDriver	ffvpSetOutputRoute	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744b
 GLDriver	fpilClassifyDestination	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	fpilTranslateSource	VERIFIED-DIFFERENTIAL	tier2-stream-identical	1d4ef550:0	0
 GLDriver	fpilTranslateSourceWithSwizzle	VERIFIED-DIFFERENTIAL	tier2-stream-identical	1d4ef550:0,bb5744bd:0	0
+GLDriver	fragmentTranslateFfw	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	freeAndNullField	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	glGenFragmentShadersATI_impl	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	gldAllocQueryRecord	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
@@ -260,6 +273,7 @@ GLDriver	gldEmitCurrentAttributeRegistersMasked	VERIFIED-DIFFERENTIAL	tier2-stre
 GLDriver	gldEmitProgramStatePacket	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	gldEmitScissorRegs	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	gldEmitViewportAndGuardBand	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
+GLDriver	gldLoadUnitFlagBits	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	gldResetProgramEntryDefaults	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	gldSaveRasterState	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	gld_buildTextureStatePacket	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
@@ -267,6 +281,7 @@ GLDriver	gld_clearPacketSlot	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	gld_clearStateBit28MarkDirty	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	gld_drawPixelsAtRasterPos	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	gld_fillMaxPixelFormat	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
+GLDriver	gld_freeProgramImage	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	gld_initListHead	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	gld_latchValue178	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	gld_markDirty10	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
@@ -279,6 +294,7 @@ GLDriver	ilRecordDefinedConstantPrimary	VERIFIED-DIFFERENTIAL	tier2-stream-ident
 GLDriver	ilRecordDefinedConstantSecondary	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	ilRecordInputSemantic	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	ilSkipRelativeAddressWords	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
+GLDriver	ildisDisassembleBody	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	ildisPrintProgram	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	ildisSetIndent	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	ildisSkipToken	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
@@ -289,15 +305,19 @@ GLDriver	laneMask__fromUsedLanes	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb
 GLDriver	lanesToRgbMask	VERIFIED-DIFFERENTIAL	tier2-stream-identical	2f9b2c2f:0	0
 GLDriver	opcodeInfoIsVsFlagBit2	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	operandsHaveSameConstant	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
+GLDriver	psnDecCanFoldIntoSlot	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	psnDecFirstFreeAddressSlot	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	psnLiteralAddressFromRegisterWord	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	recordCombinedWriteMask	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	recordMarkPairEmitted	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	regBindingClear	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
+GLDriver	scDumpPixelProgramPsn	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	scShaderStateFlag	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	scStoreIntConstantComponent	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	setSelectedConstantWord	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	vec4StoreAtIndex	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
+GLDriver	vsDisassemble	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
+GLDriver	vsdisPrintShaderData	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLEngine	_LFSParserFree	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0,M
 GLEngine	_LFSStreamChunkListAddChunk	PROVEN-STATIC	INSUFFICIENT	ea5fcb98:0	0
 GLEngine	_glActiveStencilFace_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0,M
