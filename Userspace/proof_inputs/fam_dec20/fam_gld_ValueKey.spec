@@ -15,6 +15,11 @@ type FM_TARGET 0x80 share
   pick 0x2c 1 100
 type FM_PROG 0x4000 share
   ptr 0x8 FM_COMP
+  ptr 0x384 FM_BLKA
+  ptr 0x388 FM_BLKB
+  ptr 0x394 FM_PDATA 50
+  ptr 0x398 FM_PDATA 50
+  ptr 0x3bc FM_BITSET
   pick 0xa8 0 1 100
   set 0x3a0 0
   pick 0x3ac 0
@@ -208,8 +213,33 @@ type FM_VKEY 0x240
   u32 0x24 0 3
   u32 0x28 0 3
   u32 0x2c 0 3
+type FM_BLKB 0x400
+  ptr 0x0 FM_VT
+  ptr 0xcc FM_DLN
+  ptr 0xf4 FM_VECT
+  ptr 0xf8 FM_VECT
+type FM_BLKA 0x400
+  ptr 0x0 FM_VT
+  ptr 0x8 FM_BLKB
+  ptr 0xcc FM_DLN
+  ptr 0xf4 FM_VECT
+  ptr 0xf8 FM_VECT
+type FM_VECT 0x20
+  set 0x0 0x20
+  set 0x4 0
+  ptr 0x8 FM_VDAT
+type FM_VDAT 0x100
+type FM_DLN 0x40
+type FM_PDATA 0x100
+type FM_BITSET 0x100
+  u32 0x0 1 3
+  u32 0x4 0 40
 type FM_BLOCK 0x400 share
   ptr 0x0 FM_VT
+  ptr 0x8 FM_BLKB
+  ptr 0xcc FM_DLN
+  ptr 0xf4 FM_VECT
+  ptr 0xf8 FM_VECT
 type FM_IRI 0x1c0
   ptr 0x0 FM_VT
   ptr 0x4 FM_IRIL 70
@@ -509,7 +539,36 @@ type R6x22_R6x21_FM_VKEY 0x240
   u32 0x28 0 3
   u32 0x2c 0 3
   pick 0x178 0x0 0x1 0xffffffff
-type R7x23_FM_IRIL 0x1c0
+type R7x24_R7x23_FM_VKEY 0x240
+  ptr 0xb0 FM_IRIL
+  ptr 0x238 FM_COMP
+  pick 0x224 0 0x01010101
+  pick 0x228 0 0x01010101 0x01000000
+  pick 0x22c 0 0x01010101
+  pick 0x230 0 0x01010101
+  pick 0xa0 0 1 4
+  pick 0xa4 0 1 4
+  set 0x170 0xffffffff
+  pick 0x168 0 1 2 0xffffffff
+  pick 0x16c 0 1 2 0xffffffff
+  pick 0x174 0 1 2 0xffffffff
+  pick 0x17c 0 1 2 0xffffffff
+  pick 0x180 0 1 2 0xffffffff
+  pick 0x184 0 1 2 0xffffffff
+  pick 0x188 0 1 2 0xffffffff
+  pick 0x18c 0 1 2 0xffffffff
+  pick 0x190 0 1 2 0xffffffff
+  pick 0x194 0 1 2 0xffffffff
+  pick 0x198 0 1 2 0xffffffff
+  pick 0x19c 0 1 2 0xffffffff
+  pick 0x1a0 0 1 2 0xffffffff
+  pick 0x1a4 0 1 2 0xffffffff
+  u32 0x20 0 3
+  u32 0x24 0 3
+  u32 0x28 0 3
+  u32 0x2c 0 3
+  pick 0x178 0x0 0x1 0xffffffff
+type R8x25_FM_IRIL 0x1c0
   ptr 0x0 FM_VT
   pick 0x14 0 2 0x200
   pick 0x84 0
@@ -531,8 +590,8 @@ type R7x23_FM_IRIL 0x1c0
   ptr 0x158 FM_BLOCK
   set 0x14c 0x77
   pick 0x120 0x0 0x1 0xffffffff
-type R7x23_FM_VKEY 0x240
-  ptr 0xb0 R7x23_FM_IRIL
+type R8x25_FM_VKEY 0x240
+  ptr 0xb0 R8x25_FM_IRIL
   ptr 0x238 FM_COMP
   pick 0x224 0 0x01010101
   pick 0x228 0 0x01010101 0x01000000
@@ -560,7 +619,7 @@ type R7x23_FM_VKEY 0x240
   u32 0x24 0 3
   u32 0x28 0 3
   u32 0x2c 0 3
-type R8x26_R8x25_FM_VKEY 0x240
+type R9x28_R9x27_FM_VKEY 0x240
   ptr 0xb0 FM_IRIL
   ptr 0x238 FM_COMP
   pick 0x224 0 0x01010101
@@ -590,14 +649,14 @@ type R8x26_R8x25_FM_VKEY 0x240
   u32 0x28 0 3
   u32 0x2c 0 3
   pick 0x40 0x0 0x1 0xffffffff
-type R9x27_FM_OPINFO 0x40
+type R10x29_FM_OPINFO 0x40
   ptr 0xc FM_COMP
   pick 0x8 0x0 0x8b 0x8c 0x8d
-type R9x27_FM_IRIL 0x1c0
+type R10x29_FM_IRIL 0x1c0
   ptr 0x0 FM_VT
   pick 0x14 0 2 0x200
   pick 0x84 0
-  ptr 0x88 R9x27_FM_OPINFO
+  ptr 0x88 R10x29_FM_OPINFO
   ptr 0x8c FM_VREG0
   ptr 0x90 FM_LEAF0 70
   pick 0x94 0 0x3039
@@ -614,8 +673,8 @@ type R9x27_FM_IRIL 0x1c0
   pick 0x10 0 0x01010101 0x00010101
   ptr 0x158 FM_BLOCK
   set 0x14c 0x77
-type R9x27_FM_VKEY 0x240
-  ptr 0xb0 R9x27_FM_IRIL
+type R10x29_FM_VKEY 0x240
+  ptr 0xb0 R10x29_FM_IRIL
   ptr 0x238 FM_COMP
   pick 0x224 0 0x01010101
   pick 0x228 0 0x01010101 0x01000000
@@ -643,23 +702,23 @@ type R9x27_FM_VKEY 0x240
   u32 0x24 0 3
   u32 0x28 0 3
   u32 0x2c 0 3
-type R10x30_FM_VEC 0x40
+type R11x32_FM_VEC 0x40
   set 0x0 4
   ptr 0x8 FM_VDATA
   pick 0x4 0x0 0x1 0xffffffff
-type R10x30_FM_VREG 0x200
-  ptr 0x2c R10x30_FM_VEC
+type R11x32_FM_VREG 0x200
+  ptr 0x2c R11x32_FM_VEC
   ptr 0xb0 FM_LEAF
   pick 0x98 0 3 5
   pick 0x178 0 0xffffffff
-type R10x30_FM_IRI 0x1c0
+type R11x32_FM_IRI 0x1c0
   ptr 0x0 FM_VT
   ptr 0x4 FM_IRIL 70
   ptr 0x8 FM_IRIL 70
   pick 0x14 0 2 0x200
   pick 0x84 0
   ptr 0x88 FM_OPINFO
-  ptr 0x8c R10x30_FM_VREG
+  ptr 0x8c R11x32_FM_VREG
   ptr 0x90 FM_LEAF 70
   pick 0x94 0 0x3039
   pick 0x98 0 3 5
@@ -675,14 +734,14 @@ type R10x30_FM_IRI 0x1c0
   pick 0x10 0 0x01010101 0x00010101
   ptr 0x158 FM_BLOCK
   set 0x14c 0x77
-type R11x33_FM_OPINFO 0x40
+type R12x35_FM_OPINFO 0x40
   ptr 0xc FM_COMP
   pick 0x8 0x0 0x31 0x32 0x33
-type R11x33_FM_IRIL 0x1c0
+type R12x35_FM_IRIL 0x1c0
   ptr 0x0 FM_VT
   pick 0x14 0 2 0x200
   pick 0x84 0
-  ptr 0x88 R11x33_FM_OPINFO
+  ptr 0x88 R12x35_FM_OPINFO
   ptr 0x8c FM_VREG0
   ptr 0x90 FM_LEAF0 70
   pick 0x94 0 0x3039
@@ -699,8 +758,8 @@ type R11x33_FM_IRIL 0x1c0
   pick 0x10 0 0x01010101 0x00010101
   ptr 0x158 FM_BLOCK
   set 0x14c 0x77
-type R11x33_FM_VKEY 0x240
-  ptr 0xb0 R11x33_FM_IRIL
+type R12x35_FM_VKEY 0x240
+  ptr 0xb0 R12x35_FM_IRIL
   ptr 0x238 FM_COMP
   pick 0x224 0 0x01010101
   pick 0x228 0 0x01010101 0x01000000
@@ -787,7 +846,7 @@ func ValueKey__init
   arg 2 ptr FM_COMP
 func ValueKey__laneFlagsAllowDest
   gcall @IS Compiler__initStaticLocals 0
-  arg 0 ptr R7x23_FM_VKEY
+  arg 0 ptr R8x25_FM_VKEY
   arg 1 ptr FM_IRI
 func ValueKey__rewriteAsSwizzleMov
   gcall @IS Compiler__initStaticLocals 0
@@ -832,7 +891,7 @@ func ValueKey__setRowLiteral
   arg 2 ptr FM_IRI
 func ValueKey__markUnsetLanesUnknown
   gcall @IS Compiler__initStaticLocals 0
-  arg 0 ptr R8x26_R8x25_FM_VKEY
+  arg 0 ptr R9x28_R9x27_FM_VKEY
 func ValueKey__replaceWithMovIfZero
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
@@ -965,7 +1024,7 @@ func ValueKey__sourcesHaveNoModifiers
   arg 0 ptr FM_VKEY
 func ValueKey__sourceSignKnown
   gcall @IS Compiler__initStaticLocals 0
-  arg 0 ptr R11x33_FM_VKEY
+  arg 0 ptr R12x35_FM_VKEY
   arg 1 pick 0 1 2 3 4 0x31 0xffffffff
 func ValueKey__allDotInputsConstant
   gcall @IS Compiler__initStaticLocals 0
@@ -1058,7 +1117,7 @@ func ValueKey__setLiteralVec4Operand
   arg 3 ptr FM_COMP
 func ValueKey__setLiteralOperandsForOpcode
   gcall @IS Compiler__initStaticLocals 0
-  arg 0 ptr R9x27_FM_VKEY
+  arg 0 ptr R10x29_FM_VKEY
   arg 2 ptr FM_COMP
 func ValueKey__foldCompareOfFloatConstants
   gcall @IS Compiler__initStaticLocals 0
@@ -1081,7 +1140,7 @@ func ValueKey__setOperandFromValueKey
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY
   arg 1 pick 0 1 2 3
-  arg 2 ptr R10x30_FM_IRI
+  arg 2 ptr R11x32_FM_IRI
   arg 3 pick 0 1 2 3 4 0x31 0xffffffff
   arg 4 pick 0 1
   arg 5 pick 0 1 2 3 4 0x31 0xffffffff
@@ -1175,7 +1234,7 @@ func ValueKey__replaceWithLaneConstants
   arg 0 ptr FM_VKEY
 func ValueKey__foldCompareOfConstants
   gcall @IS Compiler__initStaticLocals 0
-  arg 0 ptr FM_VKEY
+  arg 0 ptr R7x24_R7x23_FM_VKEY
 func ValueKey__evaluateLaneConstants
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_VKEY

@@ -3,7 +3,7 @@ Block__callVtable84OnInstsExceptOpcode57	3	{'normal': 3}
 Block__materializePendingMovs	3	{'normal': 3}
 Block__appendInst	3	{'normal': 3}
 Block__prependInst	3	{'normal': 3}
-Block__insertInstBefore	3	{'normal': 3}
+Block__insertInstBefore	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
 Block__isSimple	3	{'normal': 3}
 Block__getBranchInst	3	{'normal': 3}
 Block__isAncestorOf	3	{'normal': 3}
@@ -31,16 +31,16 @@ Block__loopUnrollCount	0	{'SELF-MISS(FAULT Invalid memo': 3}
 Block__addDominatedChild	3	{'normal': 3}
 Block__appendPredecessor	3	{'normal': 3}
 Block__appendSuccessor	3	{'normal': 3}
-Block__connect	0	{'SELF-MISS(FAULT Invalid memo': 3}
+Block__connect	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
 Block__replaceRegionEdges	0	{'SELF-MISS(FAULT Invalid memo': 3}
 Block__addDominanceFrontier	3	{'normal': 3}
 Block__getPredecessor	3	{'normal': 3}
 Block__getSuccessor	3	{'normal': 3}
-Block__bypass	3	{'normal': 3}
-Block__bypassAndDetach	0	{'SELF-MISS(FAULT Invalid memo': 2, 'SELF-MISS(instruction budget': 1}
+Block__bypass	1	{'SELF-MISS(instruction budget': 2, 'normal': 1}
+Block__bypassAndDetach	0	{'SELF-MISS(FAULT Invalid memo': 3}
 Block__splitOutgoingEdge	0	{'SELF-MISS(instruction budget': 3}
-Block__splitEdgeAndConnect	1	{'SELF-MISS(FAULT Invalid memo': 2, 'normal': 1}
-Block__splitIncomingEdge	1	{'SELF-MISS(instruction budget': 2, 'normal': 1}
+Block__splitEdgeAndConnect	0	{'SELF-MISS(FAULT Invalid memo': 2, 'SELF-MISS(instruction budget': 1}
+Block__splitIncomingEdge	3	{'normal': 3}
 Block__splitEdge	0	{'SELF-MISS(instruction budget': 3}
 Block__recordDefinition	3	{'normal': 3}
 Block__loopBodyHasAllLaneFlags	0	{'SELF-MISS(FAULT Invalid memo': 3}
@@ -59,8 +59,7 @@ Block__walkToLoopFooter	0	{'SELF-MISS(FAULT Invalid memo': 3}
 Block__findRegionHeader	0	{'SELF-MISS(FAULT Invalid memo': 3}
 Block__bridgePredecessorToSuccessor	0	{'SELF-MISS(FAULT Invalid memo': 3}
 Block__findEnclosingIfHeader	3	{'normal': 3}
-Block__scanBranchConeForFetchAndInterp	3	{'normal': 3}
+Block__scanBranchConeForFetchAndInterp	2	{'normal': 2, 'SELF-MISS(FAULT Invalid memo': 1}
 Block__flattenAndRebuildAddMulTree	0	{'SELF-MISS(FAULT Invalid memo': 3}
 Block__rebuildAddMulTreesWhereProfitable	0	{'SELF-MISS(FAULT Invalid memo': 3}
 Block__moveProducersBefore	0	{'SELF-MISS(FAULT Invalid memo': 3}
-Block__getKindName	3	{'normal': 3}
