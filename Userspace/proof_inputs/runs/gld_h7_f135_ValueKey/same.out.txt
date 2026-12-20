@@ -1,0 +1,36 @@
+UNINF ValueKey__rewriteDuplicateLanesAsMov     173018 (p->i) every one of 100 trials ended in a signal in both images
+UNINF ValueKey__computeSwizzleTo               173164 (ppp->i) every one of 100 trials ended in a signal in both images
+UNINF ValueKey__setRowLiteral                  1765a4 (pin->i) every one of 100 trials ended in a signal in both images
+UNINF ValueKey__replaceWithMovIfZero           1766bc (p->i) every one of 100 trials ended in a signal in both images
+UNINF ValueKey__getRowLaneValue                1769f4 (ppn->i) every one of 100 trials ended in a signal in both images
+UNINF ValueKey__commonLaneValue                1770e4 (ppn->i) every one of 100 trials ended in a signal in both images
+UNINF ValueKey__sourceIsSplatOfConstant        17740c (iid->i) every one of 100 trials ended in a signal in both images
+UNINF ValueKey__insertMovOfOperandLane_177b4c  177b4c (pnp->i) every one of 100 trials ended in a signal in both images
+UNINF ValueKey__insertMovOfReplacementLane     177cd0 (ppp->i) every one of 100 trials ended in a signal in both images
+UNINF ValueKey__insertBinaryOfOperandsLane     177e14 (pinnp->i) every one of 100 trials ended in a signal in both images
+UNINF ValueKey__insertMovOfOperandLane         178024 (pnpi->i) every one of 100 trials ended in a signal in both images
+UNINF ValueKey__dotOperandSplatValue           178d78 (ppn->i) every one of 100 trials ended in a signal in both images
+UNINF ValueKey__evalLitLane                    178e90 (iiin->i) every one of 100 trials ended in a signal in both images
+UNINF ValueKey__findLaneWithSameValue          1793d8 (pni->i) every one of 100 trials ended in a signal in both images
+UNINF ValueKey__operandLanesEqual              179608 (ppnn->i) every one of 100 trials ended in a signal in both images
+UNINF ValueKey__setLiteralVec4Operand          17a130 (nppp->i) every one of 100 trials ended in a signal in both images
+UNINF ValueKey__insertSplatMov                 17ad24 (pip->i) every one of 100 trials ended in a signal in both images
+UNINF ValueKey__commonLaneValue_17af58         17af58 (ppn->i) every one of 100 trials ended in a signal in both images
+UNINF ValueKey__rewriteAsMovOfOperandLane      17bd78 (pnpi->i) every one of 100 trials ended in a signal in both images
+UNINF ValueKey__foldDot4UnitVectorSource       17c0f8 (p->i) every one of 100 trials ended in a signal in both images
+UNINF ValueKey__rewriteAsMovOfOperand          17c244 (pn->i) every one of 100 trials ended in a signal in both images
+UNINF ValueKey__foldMulByPlusMinusOne          17c774 (p->i) every one of 100 trials ended in a signal in both images
+UNINF ValueKey__foldMadZeroMultiplicand        17cd18 (p->i) every one of 100 trials ended in a signal in both images
+UNINF ValueKey__foldAddOfZeroSource            17cdbc (p->i) every one of 100 trials ended in a signal in both images
+UNINF ValueKey__rewriteAsMovOfReplacement      17ce7c (pp->i) every one of 100 trials ended in a signal in both images
+UNINF ValueKey__rewriteAsMovOfValueKey         17d06c (pppi->i) every one of 100 trials ended in a signal in both images
+UNINF ValueKey__rewriteAsMovOfVec4Constant     17d26c (pi->i) every one of 100 trials ended in a signal in both images
+UNINF ValueKey__foldMulByZero                  17d57c (p->i) every one of 100 trials ended in a signal in both images
+UNINF ValueKey__rewriteAsMovOfOperandWithScale 17e02c (pni->v) every one of 100 trials ended in a signal in both images
+UNINF ValueKey__rewriteAsBinaryOfOperands      17e3f4 (pinn->v) every one of 100 trials ended in a signal in both images
+UNINF ValueKey__foldMadZeroAddend              17e658 (p->i) every one of 100 trials ended in a signal in both images
+UNINF ValueKey__foldMadByPlusMinusOne          17e6c8 (p->i) every one of 100 trials ended in a signal in both images
+UNINF ValueKey__rewriteAsAdd                   17ebb0 (ppii->v) every one of 100 trials ended in a signal in both images
+lazystock2: 8800 second stock runs skipped (trials where stock and rebuilt agreed)
+fnfuzz: 88 functions, 8800 trials (each: stock twice + rebuilt); 0 differ, 33 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
