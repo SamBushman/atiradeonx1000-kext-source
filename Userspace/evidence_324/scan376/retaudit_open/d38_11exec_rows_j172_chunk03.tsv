@@ -1,0 +1,12 @@
+entry	decl_return	src_sites	site_kinds	stock_asm_callers
+_glRasterPos2d_Exec	void	0	{}	_glRasterPos2d_CompExec tail TAIL (caller returns it)
+_glRasterPos2f_Exec	void	0	{}	_glRasterPos2f_CompExec tail TAIL (caller returns it)
+_glRasterPos3d_Exec	void	0	{}	_glRasterPos3d_CompExec tail TAIL (caller returns it)
+_glRasterPos3f_Exec	void	0	{}	_glRasterPos3f_CompExec tail TAIL (caller returns it)
+_glRenderbufferStorageEXT_Exec	void	0	{}	none (table/slot only)
+_glUniform1fARB_Exec	void	0	{}	_glUniform1fARB_CompExec tail TAIL (caller returns it)
+_glUniform2fARB_Exec	void	0	{}	_glUniform2fARB_CompExec tail TAIL (caller returns it)
+_glUniform3fARB_Exec	void	0	{}	_glUniform3fARB_CompExec tail TAIL (caller returns it)
+_glReadPixels_Exec	void	0	{}	none (table/slot only)
+_glSeparableFilter2D_Exec	void	0	{}	_glSeparableFilter2D_CompExec tail TAIL (caller returns it)
+_glTextureRangeAPPLE_Exec	void	0	{}	none (table/slot only)
