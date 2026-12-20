@@ -1,0 +1,2 @@
+#row	head_run	qualifying_partners(all 7: DT 100 both-normal 100)
+_gleCreateColorTableLevel	gleng_pt/cctl (fnfuzz_cov + F directed spec fr_gleng_createcolortablelevel.spec, 100 trials, blocks 8/8 per-trial, real DT 0, same-copy 0 DT)	_gleFeedbackPoints,_glRasterPos2i_Comp,_glAlphaFunc_ListExec,_glClearColor_ListExec,_gleBeginPointsSelectFeedback,_gleExtractPixel_RGBA_1555Rev,_LFSParserParseOperation

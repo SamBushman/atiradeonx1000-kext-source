@@ -1,0 +1,7 @@
+_gleCreateColorTableLevel _gleFeedbackPoints DT=100 bothnormal=100
+_gleCreateColorTableLevel _glRasterPos2i_Comp DT=100 bothnormal=100
+_gleCreateColorTableLevel _glAlphaFunc_ListExec DT=100 bothnormal=100
+_gleCreateColorTableLevel _glClearColor_ListExec DT=100 bothnormal=100
+_gleCreateColorTableLevel _gleBeginPointsSelectFeedback DT=100 bothnormal=100
+_gleCreateColorTableLevel _gleExtractPixel_RGBA_1555Rev DT=100 bothnormal=100
+_gleCreateColorTableLevel _LFSParserParseOperation DT=100 bothnormal=100
