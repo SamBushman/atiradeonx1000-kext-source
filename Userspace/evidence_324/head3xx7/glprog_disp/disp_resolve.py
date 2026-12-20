@@ -61,6 +61,8 @@ def run(ins):
             else:
                 if o and re.match(r'r\d+$',o[0]) and mn not in('cmpw','cmpwi','cmplw','cmplwi','b','bl','bc','stw','stmw','mtspr','mtcrf'): R[o[0]]=None
         except Exception: pass
+    global LAST_DEFS
+    LAST_DEFS=DEFS
     out=[]
     for a,mn,t,e in ev:
         if e is None:
