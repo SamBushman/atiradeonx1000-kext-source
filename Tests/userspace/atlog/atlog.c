@@ -39,7 +39,7 @@ static int record(int via, void (*fn)(void *), void *arg, void *dso) {
     char f[40], a[40], d[40]; int n;
     if (nreg >= MAXREG - 1) return -1;
     n = ++nreg; R[n].fn = fn; R[n].arg = arg; R[n].dso = dso; R[n].idx = n;
-    relhex(f, (void *)fn); relhex(a, arg); relhex(d, dso);
+    relhex(f, (void *)fn); relhex(a, arg); if (!dso) strcpy(d, "NULL"); else if (dso == (void *)base) strcpy(d, "IMGBASE"); else relhex(d, dso);
     if (!real_cxa_atexit) real_cxa_atexit = (int (*)(void (*)(void *), void *, void *))dlsym(RTLD_NEXT, "__cxa_atexit");
     printf("REG %d via=%s fn=%s arg=%s dso=%s\n", n, via ? "atexit" : "__cxa_atexit", f, a, d); fflush(stdout);
     if (drop && n == drop) return 0;                   /* control: swallow registration N */

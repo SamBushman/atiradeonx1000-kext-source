@@ -9,7 +9,7 @@ H7_GLD=${H7_GLD:-$R/swap_head/head3xx7/gld_ATIRadeonX1000GLDriver}      # md5 20
 STOCK_VA=${STOCK_VA:-$R/stock_copy_va}; H7_VA=${H7_VA:-$R/swap_head/head3xx7/va_ATIRadeonX1000VADriver}   # 9765732e...
 STOCK_GP=${STOCK_GP:-$R/stock_copy_glprog}; H7_GP=${H7_GP:-$R/swap_head/head3xx7/libGLProgrammability.dylib}  # 076704cf...
 # GLDriver: ANCHOR _gldCreateContext, INIT_OFF = Compiler__initStaticLocals - _gldCreateContext (stock: ledger addresses 0x115fa0 / 0x6700; head3xx7: object map 0x129bc8 / 0x2230)
-ANCH=${ANCH:-_gldCreateContext}
+ANCH=${ANCH:-gldCreateContext}
 INIT_STOCK=${INIT_STOCK:-0x10f8a0}   # stock Compiler__initStaticLocals 0x115fa0 - stock _gldCreateContext 0x6700
 INIT_H7=${INIT_H7:-0x127998}     # head3xx7: Compiler__initStaticLocals 0x129bc8 - _gldCreateContext 0x2230
 run() { # tag image anchor init mode [drop]
@@ -21,7 +21,7 @@ done
 # CONTROL: head3xx7 with registration 57 swallowed must differ from stock
 run gld_h7_close_drop57 $H7_GLD $ANCH $INIT_H7 close 57
 for mode in close exit; do
-  run va_stock_$mode $STOCK_VA _AVACreateRenderer - $mode ; run va_h7_$mode $H7_VA _AVACreateRenderer - $mode
-  run glp_stock_$mode $STOCK_GP _PPEmulatorCreate - $mode ; run glp_h7_$mode $H7_GP _PPEmulatorCreate - $mode
+  run va_stock_$mode $STOCK_VA AVACreateRenderer - $mode ; run va_h7_$mode $H7_VA AVACreateRenderer - $mode
+  run glp_stock_$mode $STOCK_GP PPEmulatorCreate - $mode ; run glp_h7_$mode $H7_GP PPEmulatorCreate - $mode
 done
 python3 atlog_compare.py "$OUT" > "$OUT/compare.txt" 2>&1; cat "$OUT/compare.txt"

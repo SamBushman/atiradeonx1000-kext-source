@@ -1,0 +1,13 @@
+gld_stock_close rc=0
+gld_h7_close rc=0
+gld_stock_exit rc=0
+gld_h7_exit rc=0
+gld_h7_close_drop57 rc=0
+va_stock_close rc=0
+va_h7_close rc=0
+glp_stock_close rc=0
+glp_h7_close rc=0
+va_stock_exit rc=0
+va_h7_exit rc=0
+glp_stock_exit rc=0
+glp_h7_exit rc=0
