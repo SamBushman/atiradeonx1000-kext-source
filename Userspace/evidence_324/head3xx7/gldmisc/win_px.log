@@ -1,0 +1,13 @@
+22:41:28 start; installed before: SET=gl2
+22:41:28 swap -> head3xx7
+22:41:30 ran pixels head3xx7 fill 00000000 rc=0
+22:41:33 ran pixels head3xx7 fill 5a5a5a5a rc=0
+22:41:34 ran pixels head3xx7 fill a5a5a5a5 rc=0
+22:41:35 swap -> stock
+22:41:37 ran pixels stock fill 00000000 rc=0
+22:41:39 ran pixels stock fill 5a5a5a5a rc=0
+22:41:41 ran pixels stock fill a5a5a5a5 rc=0
+22:41:41 swap -> gl2
+22:41:42 RESTORE VERIFIED (gl2)
+22:41:43 installed after: SET=gl2
+PX7DONE
