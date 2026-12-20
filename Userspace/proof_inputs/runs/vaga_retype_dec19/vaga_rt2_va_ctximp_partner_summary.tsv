@@ -1,0 +1,6 @@
+ctx ava_set_macrovision _AVAGetRendererInfo DT=100 bothnormal=100
+ctx ava_set_macrovision ava_wait_for_stamps DT=100 bothnormal=100
+ctx ava_set_macrovision ava_declare_image DT=100 bothnormal=100
+imp ava_set_macrovision ava_wait_for_stamps DT=100 bothnormal=98
+imp ava_set_macrovision _AVAGetRendererInfo DT=100 bothnormal=100
+imp ava_set_macrovision _AVACreateRendererDVDExt DT=100 bothnormal=100
