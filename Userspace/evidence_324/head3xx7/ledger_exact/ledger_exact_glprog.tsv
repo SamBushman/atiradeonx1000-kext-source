@@ -98,7 +98,7 @@ _PPParserMacroSetReplaceString	displacement-normalised-identical	0xca60	0xca50	8
 _PPParserMacroGetReplaceString	displacement-normalised-identical	0xcc40	0xcc30	416	4 branch words [exact: obj part_001.o]
 _PPParserParseSwizzleCode	identical	0xcde0	0xcdd0	992	 [exact: obj part_001.o]
 __dyld_func_lookup	displacement-normalised-identical	0x1198	0x1188	32	1 words, EA-resolved [located by image nm name/demangle/split; no object-symbol address]
-___initialize_Cplusplus	ambiguous	0x11b8	0x11a8	92	NOT PLACED: no object-symbol address and no unique image symbol; rev3 extent class ambiguous not used (containment unproven)
+___initialize_Cplusplus	displacement-normalised-identical	0x11b8	0x11a8	88	2 words, EA-resolved [located by image nm symbol (not in .o under this name); 88-byte ledger range]
 _dyld_func_lookup_call_97b85470	absent-from-head-image				crt/atexit/stub code of the stock binary: no corpus object symbol in either build and its stock signature is absent from both head images (no head3xx6/7 code for this row); nothing to carry
 InitProcess	identical	0xd1c0	0xd1b0	48	 [exact: obj part_001.o]
 DetachProcess	identical	0xd1f0	0xd1e0	48	 [exact: obj part_001.o]
@@ -1369,12 +1369,12 @@ std__string___M_replace___gnu_cxx____normal_iterator_char_const__std__string__	d
 std__string___M_replace_char__	displacement-normalised-identical	0x20a0	0x2090	56	1 branch words [exact: obj code.o]
 __ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag	identical	0x2150	0x2140	0	 [exact: obj code.o]
 __ZNSs15_M_replace_safeIN9__gnu_cxx17__normal_iteratorIPcSsEEEERSsS3_S3_T_S5_	displacement-normalised-identical	0xb9fe0	0xb9fe0	176	2 branch words [exact: obj part_022.o]
-std__string___M_replace_safe___gnu_cxx____normal_iterator_char_const__std__string__	ambiguous	0xb9fe0	0xb9fe0	176	NOT PLACED: no object-symbol address and no unique image symbol; rev3 extent class ambiguous not used (containment unproven)
-std__string___M_replace_safe_char__	ambiguous	0xb9fe0	0xb9fe0	176	NOT PLACED: no object-symbol address and no unique image symbol; rev3 extent class ambiguous not used (containment unproven)
+std__string___M_replace_safe___gnu_cxx____normal_iterator_char_const__std__string__	displacement-normalised-identical	0xba1f0	0xba1f0	176	2 branch words [exact: obj part_022.o]
+std__string___M_replace_safe_char__	displacement-normalised-identical	0xba2a0	0xba2a0	176	2 branch words [exact: obj part_022.o]
 __ZNSs15_M_replace_safeIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_	displacement-normalised-identical	0xba350	0xba350	176	2 branch words [exact: obj part_022.o]
 __ZNSs12_S_constructIN9__gnu_cxx17__normal_iteratorIPcSsEEEES2_T_S4_RKSaIcESt20forward_iterator_tag	displacement-normalised-identical	0xb9e80	0xb9e80	176	1 branch words [exact: obj part_022.o]
-std__string___S_construct___gnu_cxx____normal_iterator_char_const__std__string__	ambiguous	0xb9e80	0xb9e80	176	NOT PLACED: no object-symbol address and no unique image symbol; rev3 extent class ambiguous not used (containment unproven)
-std__string___S_construct_char__	ambiguous	0xb9e80	0xb9e80	176	NOT PLACED: no object-symbol address and no unique image symbol; rev3 extent class ambiguous not used (containment unproven)
+std__string___S_construct___gnu_cxx____normal_iterator_char_const__std__string__	displacement-normalised-identical	0xba090	0xba090	176	1 branch words [exact: obj part_022.o]
+std__string___S_construct_char__	displacement-normalised-identical	0xba580	0xba580	208	2 branch words [exact: obj part_022.o]
 __ZNSs12_S_constructIPKcEEPcT_S3_RKSaIcESt20forward_iterator_tag	displacement-normalised-identical	0xba400	0xba400	208	2 branch words [exact: obj part_022.o]
 __ZSt13__destroy_auxIPSsEvT_S1_12__false_type	identical	0xba700	0xba700	80	 [exact: obj part_022.o]
 operator_new	identical	0x2200	0x21f0	16	 [exact: obj code.o]
@@ -1609,8 +1609,8 @@ __Unwind_Find_FDE	identical	0xc1a40	0xc1a40	256	 [exact: obj part_026.o]
 _init_object	identical	0xc1010	0xc1010	864	 [exact: obj part_026.o]
 _examine_objects	identical	0xc17c0	0xc17c0	640	 [exact: obj part_026.o]
 _fde_split	identical	0xc0eb0	0xc0eb0	352	 [exact: obj part_026.o]
-save_world	ambiguous	0xc0eb0	0xc0eb0	352	NOT PLACED: no object-symbol address and no unique image symbol; rev3 extent class ambiguous not used (containment unproven)
-eh_rest_world_r10	ambiguous	0xc0eb0	0xc0eb0	352	NOT PLACED: no object-symbol address and no unique image symbol; rev3 extent class ambiguous not used (containment unproven)
+save_world	absent-from-head-image				stock bytes == libgcc.a(darwin-world.o) (gcc 4.0.1 build 5370) statically linked; rebuilt images (h6/h7) do not contain it (stock signature absent); see TOOLCHAIN_PROVIDED.md
+eh_rest_world_r10	absent-from-head-image				stock bytes == libgcc.a(darwin-world.o) (gcc 4.0.1 build 5370) statically linked; rebuilt images (h6/h7) do not contain it (stock signature absent); see TOOLCHAIN_PROVIDED.md
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1EPKcRKS2_	identical	0xc2a00	0xc2a00	16	 [exact: obj part_026.o]
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4EPKcRKS2_	identical	0xc2990	0xc2990	112	 [exact: obj part_026.o]
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_	identical	0xc28a0	0xc28a0	16	 [exact: obj part_026.o]
@@ -1645,7 +1645,7 @@ __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6assignERKS3_	identical	0xc3270	0x
 std__vector_TIntermNode__pool_allocator_TIntermNode______M_insert_aux	displacement-normalised-identical	0xc3360	0xc3360	304	1 branch words [exact: obj part_027.o]
 std__vector_TIntermNode__pool_allocator_TIntermNode_____erase	identical	0xc3490	0xc3490	112	 [exact: obj part_027.o]
 std__vector_TIntermNode__pool_allocator_TIntermNode_____insert	identical	0xc3500	0xc3500	176	 [exact: obj part_027.o]
-std__vector_TIntermNode__pool_allocator_TIntermNode______M_range_insert___gnu_cxx____normal_iterator_TIntermNode___std__vector_TIntermNode__pool_allocator_TIntermNode_____	ambiguous	0xc3270	0xc3270	240	NOT PLACED: no object-symbol address and no unique image symbol; rev3 extent class ambiguous not used (containment unproven)
+std__vector_TIntermNode__pool_allocator_TIntermNode______M_range_insert___gnu_cxx____normal_iterator_TIntermNode___std__vector_TIntermNode__pool_allocator_TIntermNode_____	displacement-normalised-identical	0xc35b0	0xc35b0	432	1 branch words [exact: obj part_027.o]
 std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string_____operator_	identical	0xc39a0	0xc39a0	320	 [exact: obj part_027.o]
 std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string______M_copy	displacement-normalised-identical	0xc3850	0xc3850	336	2 branch words [exact: obj part_027.o]
 TType__setStructSize	identical	0xc3ae0	0xc3ae0	336	 [exact: obj part_027.o]
@@ -1736,7 +1736,7 @@ __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE9_M_mutateEmmm	identical	0xcb880	0
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1IPKcEET_S7_RKS2_	identical	0xcbca0	0xcbca0	16	 [exact: obj part_028.o]
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4IPKcEET_S7_RKS2_	identical	0xcbc50	0xcbc50	80	 [exact: obj part_028.o]
 std__vector_TPoolAllocator__tAllocState_std__allocator_TPoolAllocator__tAllocState_____M_insert_aux	displacement-normalised-identical	0xcbef0	0xcbef0	704	2 branch words [exact: obj part_028.o]
-std____uninitialized_copy_aux___gnu_cxx____normal_iterator_TPoolAllocator__tAllocState__std__vector_TPoolAllocator__tAllocState_std__allocator_TPoolAllocator__tAllocState______gnu_cxx____normal_iterator_TPoolAllocator__tAllocState__std__vector_TPoolAllocator__tAllocState_std__allocator_TPoolAllocator__tAllocState____	ambiguous	0xcbc50	0xcbc50	80	NOT PLACED: no object-symbol address and no unique image symbol; rev3 extent class ambiguous not used (containment unproven)
+std____uninitialized_copy_aux___gnu_cxx____normal_iterator_TPoolAllocator__tAllocState__std__vector_TPoolAllocator__tAllocState_std__allocator_TPoolAllocator__tAllocState______gnu_cxx____normal_iterator_TPoolAllocator__tAllocState__std__vector_TPoolAllocator__tAllocState_std__allocator_TPoolAllocator__tAllocState____	identical	0xcbea0	0xcbea0	80	 [exact: obj part_028.o]
 std___Rb_tree_std__string_std__pair_std__string_const_TBehavior__std___Select1st_std__pair_std__string_const_TBehavior___std__less_std__string__pool_allocator_std__pair_std__string_const_TBehavior______M_erase	identical	0xcc1b0	0xcc1b0	160	 [exact: obj part_028.o]
 std__vector_TSymbolTableLevel__std__allocator_TSymbolTableLevel______M_insert_aux	displacement-normalised-identical	0xcc250	0xcc250	592	2 branch words [exact: obj part_028.o]
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendEmc	identical	0xcc840	0xcc840	112	 [exact: obj part_029.o]
@@ -1744,7 +1744,7 @@ std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_
 std__vector_TParameter_pool_allocator_TParameter_____M_insert_aux	displacement-normalised-identical	0xcc590	0xcc590	416	1 branch words [exact: obj part_029.o]
 std___Rb_tree_TVector_TTypeLine___std__pair_TVector_TTypeLine__const_TVector_TTypeLine____std___Select1st_std__pair_TVector_TTypeLine__const_TVector_TTypeLine_____std__less_TVector_TTypeLine____std__allocator_std__pair_TVector_TTypeLine__const_TVector_TTypeLine________M_erase	identical	0xcc730	0xcc730	96	 [exact: obj part_029.o]
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE7replaceEN9__gnu_cxx17__normal_iteratorIPcS3_EES7_mc	displacement-normalised-identical	0xcc790	0xcc790	176	1 branch words [exact: obj part_029.o]
-std____uninitialized_copy_aux___gnu_cxx____normal_iterator_TParameter__std__vector_TParameter_pool_allocator_TParameter______gnu_cxx____normal_iterator_TParameter__std__vector_TParameter_pool_allocator_TParameter____	ambiguous	0xcc790	0xcc790	176	NOT PLACED: no object-symbol address and no unique image symbol; rev3 extent class ambiguous not used (containment unproven)
+std____uninitialized_copy_aux___gnu_cxx____normal_iterator_TParameter__std__vector_TParameter_pool_allocator_TParameter______gnu_cxx____normal_iterator_TParameter__std__vector_TParameter_pool_allocator_TParameter____	identical	0xcc540	0xcc540	80	 [exact: obj part_029.o]
 std___Rb_tree_base_iterator___M_increment	identical	0xcc8b0	0xcc8b0	176	 [exact: obj part_029.o]
 TType__copyType	displacement-normalised-identical	0xccce0	0xccce0	976	14 branch words [exact: obj part_029.o]
 __ZN7TSymbolD1Ev	identical	0xcc9f0	0xcc9f0	32	 [exact: obj part_029.o]
@@ -1759,7 +1759,7 @@ TFunction__isFunction	identical	0xccad0	0xccad0	16	 [exact: obj part_029.o]
 TFunction__getMangledName	identical	0xccae0	0xccae0	16	 [exact: obj part_029.o]
 std___Rb_tree_TVector_TTypeLine___std__pair_TVector_TTypeLine__const_TVector_TTypeLine____std___Select1st_std__pair_TVector_TTypeLine__const_TVector_TTypeLine_____std__less_TVector_TTypeLine____std__allocator_std__pair_TVector_TTypeLine__const_TVector_TTypeLine_______find	identical	0xcc960	0xcc960	144	 [exact: obj part_029.o]
 std__vector_TTypeLine_pool_allocator_TTypeLine_____M_insert_aux	displacement-normalised-identical	0xccb40	0xccb40	416	1 branch words [exact: obj part_029.o]
-std____uninitialized_copy_aux___gnu_cxx____normal_iterator_TTypeLine__std__vector_TTypeLine_pool_allocator_TTypeLine______gnu_cxx____normal_iterator_TTypeLine__std__vector_TTypeLine_pool_allocator_TTypeLine____	ambiguous	0xccae0	0xccae0	16	NOT PLACED: no object-symbol address and no unique image symbol; rev3 extent class ambiguous not used (containment unproven)
+std____uninitialized_copy_aux___gnu_cxx____normal_iterator_TTypeLine__std__vector_TTypeLine_pool_allocator_TTypeLine______gnu_cxx____normal_iterator_TTypeLine__std__vector_TTypeLine_pool_allocator_TTypeLine____	identical	0xccaf0	0xccaf0	80	 [exact: obj part_029.o]
 __ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0_T1_ERKS7_S9_	identical	0xcd0b0	0xcd0b0	64	 [exact: obj part_029.o]
 std__vector_int_pool_allocator_int_____M_insert_aux	displacement-normalised-identical	0xcd0f0	0xcd0f0	304	1 branch words [exact: obj part_029.o]
 std___Rb_tree_std__string_std__pair_std__string_const_TBehavior__std___Select1st_std__pair_std__string_const_TBehavior___std__less_std__string__pool_allocator_std__pair_std__string_const_TBehavior_____find	identical	0xcd220	0xcd220	320	 [exact: obj part_029.o]
