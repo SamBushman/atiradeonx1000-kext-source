@@ -1,0 +1,8 @@
+# GLDriver carry list (G's changed rows, Dec 20) — fork F
+Rows: led_gld_carry.tsv (`id name stock head size sig ret`; ids 9160-9171 placeholders; head addresses from the head3xx7 symbol table, or located by code for the four unsymbolised rows; sizes to the next symbol where padded). Specs are one per row; all verified in the stock emulator (pickcov.py: every `pick` sampled by hand, 60-80 samples; leaders compared with the PROOF_LEDGER unhit lists) — NOT a G5 run.
+- LaneInfo__ctor_10e7b8 / _10e814: head 0x122370 / 0x1223e0 (INSIDE the symbol span of IRInst__query68AndWord4fNotMasked 0x1222d0; no nm symbol). fr_laneinfo_ctor_*.spec (source+0x13c picks regKind 0x18/5/0x16/3/0 -> laneSourceCount 3/1/2/0).
+- LaneBytes__buildSelectWordOfZeroLanes head 0x106900, laneBytes__clearSetLanes head 0x106980 (both unsymbolised, inside WriteMask__fromUsedLanes 0x106880). fr_lanebytes_{build,clearset}.spec: all 16 zero/nonzero byte patterns over two alternatives. Both return arg0 unchanged in stock and head (r3 never written).
+- R300 setTemp/setOutput, R520 vslot72/73/74: fr_r300_*.spec, fr_vslot7{2,3,4}_*.spec (gen_dest.py). Emulator reaches every ledger-unhit block (R300 setOutput 8/8, vslot73 11/11, vslot74 17/17, setTemp/vslot72 3/3).
+- DList__pushBack/pushFront: fr_dlist_push.spec (list+0x8 / +0x10 non-NULL 50%). pushBack stock returns node.
+- R520SchedModel__vslot2_reset: plain pointer row; rot partner = R300VSchedModel__vslot2_reset (stock 0x18f824, head 0x1a527c): different offsets written (+0x28..+0x34 vs +4/+0x24/+0x64/+0x18..) and r3 = arg (vs arg+0x34), so a swap must DIFF.
+- DList rot partners: pushBack <-> pushFront (stock 193f64 <-> 193f94, head 1acef0 <-> 1ae614): insertBefore(list+0xc) vs insertAfter(list), different cells written.
