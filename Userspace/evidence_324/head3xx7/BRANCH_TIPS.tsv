@@ -6,8 +6,8 @@ issue	branch	tip_commit	fix_commits	in_head3xx7	note
 #380	(gld chain, be4f9f5c)	be4f9f5c	be4f9f5c	yes	glBitmap xorig/yorig
 #381/#382	gleng-texenvf-param-381	443dec6c	b12a5097	yes	base of head3xx7-gleng
 #383 (PIC base)	gld-pic-base-texsub-383	f058e37b	f058e37b	yes	via gld-r383e-zeroinit-exp
-#383 (readback desc zero-init)	gld-r383e-zeroinit-exp	2ca5a886	2ca5a886 (+f058e37b)	yes	base of head3xx7-gld; the variant branch gld-readback-desc-pad-383 a5b9bbe4 is NOT in head3xx7 (different commit, same intent)
-#383 (makeResident lookupBlk[24])	gld-makeresident-lookupblk-383	c6d7507b	f3b5e0d4 c6d7507b	NO	not in head3xx6 or head3xx7; coordinator decision pending
+#383 (readback desc zero-init)	gld-r383e-zeroinit-exp	2ca5a886	2ca5a886 (+f058e37b)	yes	base of head3xx7-gld; the variant branch gld-readback-desc-pad-383 a5b9bbe4 is a DOCUMENTED EXPERIMENT, not in the head (coordinator ruling Dec 19, stock uninitialised-read behaviour preserved)
+#383 (makeResident lookupBlk[24])	gld-makeresident-lookupblk-383	c6d7507b	f3b5e0d4 c6d7507b	NO	DOCUMENTED EXPERIMENT, not in the head (coordinator ruling Dec 19): stock uninitialised-read behaviour (#384 family) is preserved; no further work unless the user asks to fix stock bugs
 #384 (DXT padding words)	-	-	-	no fix	stock defect; closeout pending
 #385	-	-	-	no fix	stock defect (address-dependent pixels); documented
 #386	gld-return-cursor-lane-386	b5fe59a9	3a7b3728	yes	cherry-picked to head3xx7-gld
