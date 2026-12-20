@@ -1,0 +1,13 @@
+spec f4f58/fam_gleng_exec_01.spec md5 0f9146821ded42ade6140ec0912d229f
+rows 122 trials 100 elapsed 59s
+    57 COVERAGE-GAP
+    26 UNSUPPORTED
+    17 DIFF
+    11 EMU-CREDITABLE
+     3 ROT-WEAK
+     3 ROT-WEAK-DTB
+     3 UNINIT-DEP
+     1 EMU-CREDITABLE+ASU-DROPPED
+     1 LOW-INFORMATIVE
+cmd /usr/bin/python3 /home/sam/g5logs/g181/emu/emurun.py sd_out/n_chunk01/ledger_sel.tsv /home/sam/g5logs/g181/emu/j137/GLEngine_stockcopy gleng_h7 100 --full --jobs 10 --leaders-s sd_out/n_chunk01/lead_s.tsv --leaders-h sd_out/n_chunk01/lead_h.tsv --env FLOATARGS PROFILE_GRAPH GRAPHSPEC=/home/sam/g5logs/g181/emu/f4f58/fam_gleng_exec_01.spec FPEXACT ARENA_KB=256 --out sd_out/n_chunk01/raw.txt
+

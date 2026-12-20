@@ -11,6 +11,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--spec', required=True); ap.add_argument('--ledger', required=True)
 ap.add_argument('--corpus', default='gld', choices=['gld', 'gleng']); ap.add_argument('--rows'); ap.add_argument('--trials', type=int, default=100); ap.add_argument('--dis')
 ap.add_argument('--jobs', type=int, default=12); ap.add_argument('--out', default='specdev_out'); ap.add_argument('--stock'); ap.add_argument('--head'); ap.add_argument('--env', default='')
+ap.add_argument('--blocks-s', help='H true-extent stock blocks (b135 format: id<TAB>comma leaders, ids = ledger col 1): replaces the generated stock leaders; verdicts are then not DEV-ONLY')
 a = ap.parse_args()
 dflt = {'gld': (EMU + '/gld/stock_gld', EMU + '/gld/h7_gld', 'FLOATARGS NANCANON PROFILE_GRAPH ARENA_KB=160'),
         'gleng': (EMU + '/j137/GLEngine_stockcopy', EMU + '/j137/GLEngine_rebuilt', 'FLOATARGS PROFILE_GRAPH')}
@@ -32,11 +33,17 @@ ls, lh = os.path.join(a.out, 'lead_s.tsv'), os.path.join(a.out, 'lead_h.tsv')
 for p_ in (ls, lh):
     if os.path.exists(p_): os.remove(p_)
 subprocess.check_call([sys.executable, EMU + '/mkleaders.py', led, stock, ls, '2']); subprocess.check_call([sys.executable, EMU + '/mkleaders.py', led, head, lh, '3'])
+if a.blocks_s:
+    B = {l.split('\t')[0]: l.rstrip('\n').split('\t')[1] for l in open(a.blocks_s) if '\t' in l}
+    with open(ls, 'w') as f:
+        for p in rows:
+            L = B.get(p[0], '')
+            f.write('gld\t%s\t%s\t%d\t%s\t%d\t\n' % (p[1], p[2], len(L.split(',')) if L else 0, L, len(L.split(',')) if L else 0))
 env = dflt[a.corpus][2] + ' GRAPHSPEC=' + os.path.abspath(a.spec) + ' FPEXACT ' + a.env
 cmd = [sys.executable, EMU + '/emurun.py', led, stock, head, str(a.trials), '--full', '--jobs', str(a.jobs), '--leaders-s', ls, '--leaders-h', lh, '--env', env, '--out', os.path.join(a.out, 'raw.txt')]
 t0 = time.time(); subprocess.call(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 pat = re.compile(r'^ROW (\S+) (\S+) trials (\d+) inf (\d+) diffs (\d+) same_dt (\d+)/(\d+) rot_dt (\d+) rot_bn (\d+) stock_normal (\d+) ud (\d+) asu (\d+) unsup (\d+) cov_s (\d+)/(\d+) cov_all (\d+)/(\d+) cov_raw (\d+)/(\d+) cov_h (\d+)/(\d+) partner (\S+) uncov (\S*)')
-DEV = bool(os.environ.get('GAPSIZE'))
+DEV = bool(os.environ.get('GAPSIZE')) and not a.blocks_s
 if DEV: open(os.path.join(a.out, 'DEV-ONLY.txt'), 'w').write('leaders built from next-symbol gaps (GAPSIZE): include padding/unowned neighbours; spec-development only, never credit. Credit uses H true-extent block lists (proof_extent_audit.py gate).\n')
 cnt = {}; out = open(os.path.join(a.out, 'table.tsv'), 'w')
 ff = {}
