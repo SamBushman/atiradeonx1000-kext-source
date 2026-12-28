@@ -2531,3 +2531,34 @@ GLEngine	_gleSelectPointsPtr	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H De
 GLEngine	_gleSelectPolygonPtr	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H Dec 27 bucket C (original controls not recorded numerically + rerun xrr2g04 fails rotboth<20); coordinator ruling Dec 27 23:40
 GLEngine	_gleSelectTriangles	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H Dec 27 bucket C (original controls not recorded numerically + rerun xrr2g04 fails rotboth<20); coordinator ruling Dec 27 23:40
 VA	_AVAGetRendererInfo	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H Dec 27 bucket C (original controls not recorded numerically + rerun xsmp_va fails rotboth<20); coordinator ruling Dec 27 23:40
+GLEngine	_glBlendEquation_Exec	NOT-ESTABLISHED	RETURN-UNCOMPARED-NO-CONSUMER	H Dec 27 G audit rchain (f852dd9f0): rerun DT r3-only, all chain terminals SLOT-ONLY/overwritten, no reader of r3
+GLEngine	_glBlendFuncSeparate_Exec	NOT-ESTABLISHED	RETURN-UNCOMPARED-NO-CONSUMER	H Dec 27 G audit rchain (f852dd9f0): rerun DT r3-only, all chain terminals SLOT-ONLY/overwritten, no reader of r3
+GLEngine	_glCompressedTexImage1D_Exec	NOT-ESTABLISHED	RETURN-UNCOMPARED-NO-CONSUMER	H Dec 27 G audit rchain (f852dd9f0): rerun DT r3-only, all chain terminals SLOT-ONLY/overwritten, no reader of r3
+GLEngine	_glCompressedTexSubImage1D_Exec	NOT-ESTABLISHED	RETURN-UNCOMPARED-NO-CONSUMER	H Dec 27 G audit rchain (f852dd9f0): rerun DT r3-only, all chain terminals SLOT-ONLY/overwritten, no reader of r3
+GLEngine	_glLogicOp_Exec	NOT-ESTABLISHED	RETURN-UNCOMPARED-NO-CONSUMER	H Dec 27 G audit rchain (f852dd9f0): rerun DT r3-only, all chain terminals SLOT-ONLY/overwritten, no reader of r3
+GLEngine	_glMapGrid2d_Exec	NOT-ESTABLISHED	RETURN-UNCOMPARED-NO-CONSUMER	H Dec 27 G audit rchain (f852dd9f0): rerun DT r3-only, all chain terminals SLOT-ONLY/overwritten, no reader of r3
+GLEngine	_glShadeModel_Exec	NOT-ESTABLISHED	RETURN-UNCOMPARED-NO-CONSUMER	H Dec 27 G audit rchain (f852dd9f0): rerun DT r3-only, all chain terminals SLOT-ONLY/overwritten, no reader of r3
+GLEngine	_glTexGeni_Exec	NOT-ESTABLISHED	RETURN-UNCOMPARED-NO-CONSUMER	H Dec 27 G audit rchain (f852dd9f0): rerun DT r3-only, all chain terminals SLOT-ONLY/overwritten, no reader of r3
+GLEngine	_glTexGeniv_Exec	NOT-ESTABLISHED	RETURN-UNCOMPARED-NO-CONSUMER	H Dec 27 G audit rchain (f852dd9f0): rerun DT r3-only, all chain terminals SLOT-ONLY/overwritten, no reader of r3
+GLEngine	_glVertexAttrib1sARB_Exec	NOT-ESTABLISHED	RETURN-UNCOMPARED-NO-CONSUMER	H Dec 27 G audit rchain (f852dd9f0): rerun DT r3-only, all chain terminals SLOT-ONLY/overwritten, no reader of r3
+GLEngine	_glVertexAttrib1svARB_Exec	NOT-ESTABLISHED	RETURN-UNCOMPARED-NO-CONSUMER	H Dec 27 G audit rchain (f852dd9f0): rerun DT r3-only, all chain terminals SLOT-ONLY/overwritten, no reader of r3
+GLEngine	_glVertexAttrib2sARB_Exec	NOT-ESTABLISHED	RETURN-UNCOMPARED-NO-CONSUMER	H Dec 27 G audit rchain (f852dd9f0): rerun DT r3-only, all chain terminals SLOT-ONLY/overwritten, no reader of r3
+GLEngine	_glVertexAttrib2svARB_Exec	NOT-ESTABLISHED	RETURN-UNCOMPARED-NO-CONSUMER	H Dec 27 G audit rchain (f852dd9f0): rerun DT r3-only, all chain terminals SLOT-ONLY/overwritten, no reader of r3
+GLEngine	_glVertexAttrib3sARB_Exec	NOT-ESTABLISHED	RETURN-UNCOMPARED-NO-CONSUMER	H Dec 27 G audit rchain (f852dd9f0): rerun DT r3-only, all chain terminals SLOT-ONLY/overwritten, no reader of r3
+GLEngine	_glVertexAttrib3svARB_Exec	NOT-ESTABLISHED	RETURN-UNCOMPARED-NO-CONSUMER	H Dec 27 G audit rchain (f852dd9f0): rerun DT r3-only, all chain terminals SLOT-ONLY/overwritten, no reader of r3
+GLEngine	_glVertexAttrib4NbvARB_Exec	NOT-ESTABLISHED	RETURN-UNCOMPARED-NO-CONSUMER	H Dec 27 G audit rchain (f852dd9f0): rerun DT r3-only, all chain terminals SLOT-ONLY/overwritten, no reader of r3
+GLEngine	_glVertexAttrib4NivARB_Exec	NOT-ESTABLISHED	RETURN-UNCOMPARED-NO-CONSUMER	H Dec 27 G audit rchain (f852dd9f0): rerun DT r3-only, all chain terminals SLOT-ONLY/overwritten, no reader of r3
+GLEngine	_glVertexAttrib4NsvARB_Exec	NOT-ESTABLISHED	RETURN-UNCOMPARED-NO-CONSUMER	H Dec 27 G audit rchain (f852dd9f0): rerun DT r3-only, all chain terminals SLOT-ONLY/overwritten, no reader of r3
+GLEngine	_glVertexAttrib4NuivARB_Exec	NOT-ESTABLISHED	RETURN-UNCOMPARED-NO-CONSUMER	H Dec 27 G audit rchain (f852dd9f0): rerun DT r3-only, all chain terminals SLOT-ONLY/overwritten, no reader of r3
+GLEngine	_glVertexAttrib4bvARB_Exec	NOT-ESTABLISHED	RETURN-UNCOMPARED-NO-CONSUMER	H Dec 27 G audit rchain (f852dd9f0): rerun DT r3-only, all chain terminals SLOT-ONLY/overwritten, no reader of r3
+GLEngine	_glVertexAttrib4ivARB_Exec	NOT-ESTABLISHED	RETURN-UNCOMPARED-NO-CONSUMER	H Dec 27 G audit rchain (f852dd9f0): rerun DT r3-only, all chain terminals SLOT-ONLY/overwritten, no reader of r3
+GLEngine	_glVertexAttrib4sARB_Exec	NOT-ESTABLISHED	RETURN-UNCOMPARED-NO-CONSUMER	H Dec 27 G audit rchain (f852dd9f0): rerun DT r3-only, all chain terminals SLOT-ONLY/overwritten, no reader of r3
+GLEngine	_glVertexAttrib4svARB_Exec	NOT-ESTABLISHED	RETURN-UNCOMPARED-NO-CONSUMER	H Dec 27 G audit rchain (f852dd9f0): rerun DT r3-only, all chain terminals SLOT-ONLY/overwritten, no reader of r3
+GLEngine	_glVertexAttrib4uivARB_Exec	NOT-ESTABLISHED	RETURN-UNCOMPARED-NO-CONSUMER	H Dec 27 G audit rchain (f852dd9f0): rerun DT r3-only, all chain terminals SLOT-ONLY/overwritten, no reader of r3
+GLEngine	_glWeightfvARB_Exec	NOT-ESTABLISHED	RETURN-UNCOMPARED-NO-CONSUMER	H Dec 27 G audit rchain (f852dd9f0): rerun DT r3-only, all chain terminals SLOT-ONLY/overwritten, no reader of r3
+GLEngine	_glWeightsvARB_Exec	NOT-ESTABLISHED	RETURN-UNCOMPARED-NO-CONSUMER	H Dec 27 G audit rchain (f852dd9f0): rerun DT r3-only, all chain terminals SLOT-ONLY/overwritten, no reader of r3
+GLEngine	_glWeightubvARB_Exec	NOT-ESTABLISHED	RETURN-UNCOMPARED-NO-CONSUMER	H Dec 27 G audit rchain (f852dd9f0): rerun DT r3-only, all chain terminals SLOT-ONLY/overwritten, no reader of r3
+GLEngine	_glWeightuivARB_Exec	NOT-ESTABLISHED	RETURN-UNCOMPARED-NO-CONSUMER	H Dec 27 G audit rchain (f852dd9f0): rerun DT r3-only, all chain terminals SLOT-ONLY/overwritten, no reader of r3
+GLEngine	_glWeightusvARB_Exec	NOT-ESTABLISHED	RETURN-UNCOMPARED-NO-CONSUMER	H Dec 27 G audit rchain (f852dd9f0): rerun DT r3-only, all chain terminals SLOT-ONLY/overwritten, no reader of r3
+GLEngine	_gleGetSeparableFilter	NOT-ESTABLISHED	RETURN-UNCOMPARED-NO-CONSUMER	H Dec 27 G audit rchain (f852dd9f0): rerun DT r3-only, all chain terminals SLOT-ONLY/overwritten, no reader of r3
+GLEngine	_gleInvertMatrices	NOT-ESTABLISHED	RETURN-UNCOMPARED-NO-CONSUMER	H Dec 27 G audit rchain (f852dd9f0): rerun DT r3-only, all chain terminals SLOT-ONLY/overwritten, no reader of r3
