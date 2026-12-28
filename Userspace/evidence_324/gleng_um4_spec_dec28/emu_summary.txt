@@ -1,0 +1,4 @@
+spec /home/sam/g5logs/g181/um4/spec_um4.txt md5 55c3369f7ca0039fa85f9a9369f9cd92
+rows 1 trials 200 elapsed 6s
+     1 DIFF
+cmd /usr/bin/python3 /home/sam/g5logs/g181/emu/emurun.py /home/sam/g5logs/g181/um4/out2/ledger_sel.tsv /home/sam/g5logs/g181/emu/j137/GLEngine_stockcopy /home/sam/g5logs/g181/emu/j137/GLEngine_rebuilt 200 --full --jobs 4 --leaders-s /home/sam/g5logs/g181/um4/out2/lead_s.tsv --leaders-h /home/sam/g5logs/g181/um4/out2/lead_h.tsv --env FLOATARGS PROFILE_GRAPH GRAPHSPEC=/home/sam/g5logs/g181/um4/spec_um4.txt FPEXACT  --out /home/sam/g5logs/g181/um4/out2/raw.txt
