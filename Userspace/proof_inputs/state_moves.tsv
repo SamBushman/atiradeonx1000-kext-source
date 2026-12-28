@@ -2664,3 +2664,4 @@ libGLProgrammability	_PPStreamChunkGetStream	FAULT-PATH-TESTED	NOT-ESTABLISHED	H
 libGLProgrammability	_PopEofSrc	NOT-ESTABLISHED	RETURN-UNCOMPARED-NO-CONSUMER	H Dec 28 G audit (0db3f0b7f): _PopEofSrc is 80 B and instruction-identical (20 insns, PIC slots/branches by symbol) in d230ada0 and 076704cf; only 730e7255 differs; d230ada0 evidence carries
 GLEngine	_glUniformMatrix4fvARB_CompExec	DEVIATION-TESTED	NOT-ESTABLISHED	H Dec 28 G audit 0db3f0b7f: evidence on ea5fcb98 only, function code changed on 6a22a35c
 GLEngine	_glUniformMatrix4fvARB_CompExec	NOT-ESTABLISHED	DEVIATION-TESTED	H Dec 28 j327 head-image rerun on 6a22a35c (D21 basis native test; inclusive only)
+GLEngine	_glUniformMatrix2fvARB_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_f333_um2 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
