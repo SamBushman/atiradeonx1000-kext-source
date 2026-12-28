@@ -149,13 +149,16 @@ def base_of(p):
 def from_table(p):
     if not os.environ.get('TBLFILTER'): return True
     b=base_of(p); q=p-4
+    for k4 in (4,8):
+        nx=DEC.get(p+k4)
+        if nx and nx[0].mnemonic=='addic' and nx[0].op_str.endswith('-1'): return False  # install-merge null test, not a call
     for _ in range(40):
         if q not in DEC: return False
         i=DEC[q][0]
         mm=re.match(r'^(r\d+), (-?0x[0-9a-f]+|-?\d+)\((r\d+)\)$',i.op_str) if i.mnemonic=='lwz' else None
         if mm and mm.group(1)==b:
-            return imm(mm.group(2)) in (0x4680,0x4684,0x4688,0x468c)
-        if i.mnemonic in('or','andc','and','mr') and i.op_str.split(',')[0].strip()==b: return True
+            return imm(mm.group(2)) in (0x4680,0x4684,0x4688)
+        if os.environ.get('TBLFILTER')=='2' and i.mnemonic in('or','andc','and','mr') and i.op_str.split(',')[0].strip()==b: return True
         if i.mnemonic in('blr',): return False
         q-=4
     return False

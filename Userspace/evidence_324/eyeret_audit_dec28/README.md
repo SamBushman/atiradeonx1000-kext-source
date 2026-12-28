@@ -26,3 +26,9 @@ Terminal rule assumption: `_gl*_Exec/_Comp/_CompExec` API entries are void (exce
 Verdict: Eye need-i rows (r3): no reachable consumer -> RETURN-UNCOMPARED-NO-CONSUMER, inclusive only, never strict.
 Eye need-d rows (f1) and anything unproven: DEVIATION-TESTED (D38-class, native DT j409, consumer not excluded), separately disclosed, never strict. Clip r3 is consumed and matches (rows typed i correct).
 JIT generator bounded (_gleBuildInterpolateFunc + fixed *AVRTC chunks) and only affects the callee at the slots, not the static rows' consumers. No issue filed (no consumer found).
+
+## Exec-level audit of the 20 j410 r3-DT rows (Dec 28, `TBLFILTER=1 closure.py IMG side fn:<rows+Exec/Comp twins> r3`)
+Roots: the 17 distinct API families (Exec, CompExec, Comp) of AlphaFunc, Fogf, LightModelf, Map1d, Map1f, MapVertexAttrib1dARB, Materialf, Normal3d, PixelTransferf, PointSize, RasterPos2f/3f, Uniform1f/2f/3fARB, TexGend, TexGenf, RotateXYZ.
+Dispatch-table loads counted only when the base register comes from ctx+0x4680/0x4684/0x4688 and the loaded word is not the install-merge null test (`addic r,r,-1`). Result (files closure_{stock,head}_j410rows_r3_tbl.txt): CONSUMERS 0 on stock and head; terminals are void GL API entries (glRotated/glRotatef); remaining entries are the CompExec rows having no static caller inside GLEngine (called from outside the image through the compile dispatch) and one non-call load (head 0x22764, list pointer).
+Without the base filter the stock showed 2 may-consumers (_gleOptimizeDisplayList via _EstablishVertexFormat): shown to be offset-collision false positives (tiny slot offsets 4/0xc matched unrelated structs).
+Classification: native DT shown (j410, D38-class r3 leftover), no in-image consumer in stock or head, external callers are void GL API clients -> DEVIATION-TESTED documented deviation, separately disclosed, never strict. No issue filed (no consumer).
