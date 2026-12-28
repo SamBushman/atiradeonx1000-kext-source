@@ -1,0 +1,6 @@
+UNINF _glEvalCoord1d_CompExec                  64854 (id->i) every one of 100 trials ended in a signal in both images
+UNINF _glEvalCoord1f_CompExec                  649a8 (if->i) every one of 100 trials ended in a signal in both images
+UNINF _glEvalCoord2d_CompExec                  64b1c (idddddddddddd->i) every one of 100 trials ended in a signal in both images
+UNINF _glEvalCoord2f_CompExec                  64cb4 (iff->i) every one of 100 trials ended in a signal in both images
+fnfuzz: 46 functions, 4600 trials (each: stock twice + rebuilt); 0 differ, 4 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS

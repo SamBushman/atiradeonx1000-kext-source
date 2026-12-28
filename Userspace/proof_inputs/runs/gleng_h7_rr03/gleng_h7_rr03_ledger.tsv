@@ -1,0 +1,16 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+2	_glMinmax_CompExec	6b360	77360	72	iiii	i	-
+3	_glResetHistogram_CompExec	6b3a8	773b0	56	ii	i	-
+5	_glLightf_CompExec	6b798	79bc0	80	iiid	i	-
+6	_glLightfv_CompExec	6b90c	77590	72	iiii	i	-
+7	_glLighti_CompExec	6bcec	78a90	72	iiii	i	-
+8	_glLightiv_CompExec	6c75c	79610	72	iiii	i	-
+19	_glStencilMask_CompExec	7607c	800a0	56	ii	i	-
+24	_glLoadIdentity_Comp	77410	80b00	32	i	i	-
+26	_glLoadMatrixd_CompExec	774e8	80bf0	56	ii	i	-
+34	_glMultTransposeMatrixf_CompExec	77c78	864b0	56	ii	i	-
+38	_glNormal3fv_CompExec	78224	86730	56	ii	i	-
+42	_glNormal3sv_CompExec	7888c	88070	56	ii	i	-
+43	_glBeginQuery_CompExec	790f4	87140	64	iii	i	-
+44	_glEndQuery_CompExec	79134	87180	56	ii	i	-
+45	_glOrtho_Comp	79558	88230	364	iddddddddddddd	i	-

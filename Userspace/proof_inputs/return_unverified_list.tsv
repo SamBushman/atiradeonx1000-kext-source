@@ -477,18 +477,14 @@ GLEngine	_gleExtractPixel_R_Short
 GLEngine	_gleExtractPixel_R_Ubyte
 GLEngine	_gleExtractPixel_R_Uint
 GLEngine	_gleExtractPixel_R_Ushort
-GLEngine	_gleFPChanged
-GLEngine	_gleFPDisable
 GLEngine	_gleFeedbackLineLoop
 GLEngine	_gleFeedbackLinesPtr
 GLEngine	_gleFeedbackPoints
 GLEngine	_gleFeedbackPointsPtr
-GLEngine	_gleFeedbackQuadStrip
 GLEngine	_gleFloatFilter3
 GLEngine	_gleFreePixelMap
 GLEngine	_gleGetSeparableFilter
 GLEngine	_gleGetTransposeMatrixd
-GLEngine	_gleGetTransposeMatrixf
 GLEngine	_gleImageSize
 GLEngine	_gleImagingPackData
 GLEngine	_gleImagingUnpackData
@@ -545,7 +541,6 @@ GLEngine	_gleSelectLinesPtr
 GLEngine	_gleSelectPoints
 GLEngine	_gleSelectPointsPtr
 GLEngine	_gleSelectPolygonPtr
-GLEngine	_gleSelectQuadStrip
 GLEngine	_gleSelectTriangles
 GLEngine	_gleSelectVertexAddMaterialFunc
 GLEngine	_gleSetClipInterpFunc

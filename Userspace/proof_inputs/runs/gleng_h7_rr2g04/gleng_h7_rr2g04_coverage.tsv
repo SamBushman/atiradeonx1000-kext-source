@@ -1,0 +1,6 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+21	_gleFeedbackQuadStrip	42	42	-	-
+22	_gleFPChanged	3	3	-	-
+23	_gleFPDisable	3	3	-	-
+26	_gleGetTransposeMatrixf	1	1	-	-
+38	_gleSelectQuadStrip	7	7	-	-

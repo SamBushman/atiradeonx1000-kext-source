@@ -1,0 +1,16 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+2	_glMinmax_CompExec	2	2	-	-
+3	_glResetHistogram_CompExec	2	2	-	-
+5	_glLightf_CompExec	2	2	-	-
+6	_glLightfv_CompExec	2	2	-	-
+7	_glLighti_CompExec	2	2	-	-
+8	_glLightiv_CompExec	2	2	-	-
+19	_glStencilMask_CompExec	2	2	-	-
+24	_glLoadIdentity_Comp	2	2	-	-
+26	_glLoadMatrixd_CompExec	2	2	-	-
+34	_glMultTransposeMatrixf_CompExec	2	2	-	-
+38	_glNormal3fv_CompExec	2	2	-	-
+42	_glNormal3sv_CompExec	2	2	-	-
+43	_glBeginQuery_CompExec	2	2	-	-
+44	_glEndQuery_CompExec	2	2	-	-
+45	_glOrtho_Comp	20	20	-	-

@@ -1,0 +1,6 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+21	_gleFeedbackQuadStrip	cd114	e6fe0	552	innn	i	-
+22	_gleFPChanged	d2290	ed770	76	n	i	-
+23	_gleFPDisable	d231c	ed800	64	n	i	-
+26	_gleGetTransposeMatrixf	dceac	f9c70	132	pp	i	-
+38	_gleSelectQuadStrip	f3fb8	1165d0	116	inn	i	-

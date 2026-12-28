@@ -2312,3 +2312,33 @@ libGLProgrammability	_glpWriteSizeType	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PE
 libGLProgrammability	_glpWriteTextureOperand_97be8478	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H Dec 27 coordinator check of j230 re-credit: original coverage run (image b3f46dfb) body differs from head 17b6fbb0 in data-address immediates; coverage leg j244 pending (evidence/glp_j230_image_check_dec27)
 libGLProgrammability	_PPCRasterOpMachineCalculateBlendingFactorsRTCAV	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H Dec 27 j244 per-trial coverage on j230 trials incomplete (evidence/glp_j244_cov_dec27)
 libGLProgrammability	_PPCRasterOpMachineUpdateStencilBufferRTCAV	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H Dec 27 j244 per-trial coverage on j230 trials incomplete (evidence/glp_j244_cov_dec27)
+GLEngine	_glSecondaryColor3usv_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr02 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glColorSubTable_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr02 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glCopyColorSubTable_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr02 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glDepthFunc_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr02 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glDepthBoundsEXT_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr02 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glCallLists_Comp	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr02 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glCallLists_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr02 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glListBase_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr02 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glPassThrough_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr02 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glFinishFenceAPPLE_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr02 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glFogCoordf_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr02 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glFogCoordd_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr02 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glFogCoorddv_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr02 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glFrontFace_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr02 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glFrustum_Comp	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr02 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glMinmax_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr03 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glResetHistogram_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr03 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glLightf_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr03 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glLightfv_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr03 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glLighti_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr03 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glLightiv_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr03 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glStencilMask_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr03 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glLoadIdentity_Comp	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr03 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glLoadMatrixd_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr03 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glMultTransposeMatrixf_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr03 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glNormal3fv_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr03 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glNormal3sv_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr03 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glBeginQuery_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr03 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glEndQuery_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr03 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glOrtho_Comp	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr03 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion

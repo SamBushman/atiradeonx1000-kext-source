@@ -1,0 +1,16 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+0	_glSecondaryColor3usv_CompExec	5f2e4	6cbe0	56	ii	i	-
+4	_glColorSubTable_CompExec	606a0	6a8e0	96	iiiiiii	i	-
+6	_glCopyColorSubTable_CompExec	6118c	6b570	88	iiiiii	i	-
+10	_glDepthFunc_CompExec	62590	6d690	56	ii	i	-
+12	_glDepthBoundsEXT_CompExec	6294c	70210	80	idd	i	-
+13	_glCallLists_Comp	62a88	6d850	164	inni	i	-
+14	_glCallLists_CompExec	62e50	6dd10	72	iiii	i	-
+15	_glListBase_CompExec	62f88	6de60	56	ii	i	-
+27	_glPassThrough_CompExec	658c4	705c0	64	id	i	-
+28	_glFinishFenceAPPLE_CompExec	65b8c	708b0	56	ii	i	-
+34	_glFogCoordf_CompExec	67e94	73a30	64	id	i	-
+36	_glFogCoordd_CompExec	67f0c	73ab0	64	id	i	-
+37	_glFogCoorddv_CompExec	67f4c	73af0	56	ii	i	-
+38	_glFrontFace_CompExec	67ff8	73bb0	56	ii	i	-
+39	_glFrustum_Comp	68198	73d70	408	iddddddddddddd	i	-

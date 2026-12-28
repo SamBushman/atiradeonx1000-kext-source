@@ -78,3 +78,8 @@ GLDriver	IRInst__storeInvertedDestMask
 GLDriver	IRVertexFetch__initSemantics
 GLDriver	SelectWord__clearReferencedLanes
 GLDriver	noop_e0ea0
+GLEngine	_gleFPChanged
+GLEngine	_gleFPDisable
+GLEngine	_gleFeedbackQuadStrip
+GLEngine	_gleGetTransposeMatrixf
+GLEngine	_gleSelectQuadStrip
