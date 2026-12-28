@@ -5,3 +5,6 @@ Hand check (disassembly of exit path + one caller): GLEngine 24 LEFTOVER/REAL, l
 
 ## Extension (coordinator request)
 Hand-reviewed all 46 LEFTOVER rows that have in-image callers (37 GLEngine, 8 GLDriver, 1 VA): each caller's post-call instructions show r3 written before read or tail-call propagation with no reader; 0 errors. GLDriver: all 10 LEFTOVER + all 11 REAL-RETURN checked (0 errors). libGLProgrammability LEFTOVER = 28 ABI-void dtors/delete + 1 passthrough; no caller reads r3 (consumed()=False for all). WEAK resolved with weak_resolve.py: 1 -> REAL, 2 -> LEFTOVER, rest -> UNDETERMINED (class725_v2.tsv). POSSIBLE/UNDETERMINED address-taken rows stay open: slot-offset matching is not discriminating (offset 0 matches ~99 sites); resolving needs table-identity tracking, send to typed reruns.
+
+## Dec 28 afternoon
+- LoopHeader__getKindName: applied as LEFTOVER by the address-taken slot heuristic (unsound: the 16 sites at slot offset 4 belong to unrelated classes). Function returns a computed const char* (addis/addi at return) -> REAL-RETURN. It is the only applied LEFTOVER that relied on that rule.

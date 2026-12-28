@@ -1,0 +1,4 @@
+97b9ff54	GetGlobalPoolAllocator	-	-	-	-	i
+97bbb7a0	ParseOperand__GetDirectIndex	-	-	-	-	i
+97b8feb0	TIntermediate__addConstantUnion	-	-	-	-	i
+97bc41b0	TPPStreamCompiler__newTemporary	-	-	-	-	i

@@ -1,0 +1,7 @@
+1900	_glCombinerParameteriNV_ListExec	-	-	-	-	i
+595	_glCopyColorSubTable_ListExec	-	-	-	-	i
+1478	_glCopyTexSubImage1D_ListExec	-	-	-	-	i
+613	_glDepthRange_ListExec	-	-	-	-	i
+799	_glLightfv_ListExec	-	-	-	-	i
+802	_glLighti_ListExec	-	-	-	-	i
+806	_glLightiv_ListExec	-	-	-	-	i

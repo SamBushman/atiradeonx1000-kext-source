@@ -1,0 +1,7 @@
+7101	_glBindProgramARB_ListExec	-	-	-	-	i
+7164	_glCombinerParameterfNV_ListExec	-	-	-	-	i
+7011	_glMapGrid2_ListExec	-	-	-	-	i
+7104	_glPixelMapfv_ListExec	-	-	-	-	i
+7107	_glPixelTransferi_ListExec	-	-	-	-	i
+7122	_glStencilFuncSeparateATI_ListExec	-	-	-	-	i
+7140	_glTexParameterf_ListExec	-	-	-	-	i

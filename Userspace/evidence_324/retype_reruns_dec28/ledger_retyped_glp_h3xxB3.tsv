@@ -1,0 +1,6 @@
+97bb042c	Binding__GetHash	-	-	-	-	i
+97bc3ba4	ParseFunctionStack__empty	-	-	-	-	i
+97bbbd54	ParseOperand__GetBaseSize	-	-	-	-	i
+97bbbda0	ParseOperand__GetLogicalSize	-	-	-	-	i
+97bc9c5c	TPPStreamCompiler__getSymbolTableString	-	-	-	-	i
+97c0b4d0	_AddTempRegister	-	-	-	-	i

@@ -1,0 +1,3 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b090
+42034	recordSetWriteMask	798f0	7dfa0	28	pi	v
+42001	gldDepthBitsToFormatMask	7ec0	6c90	256	i	i

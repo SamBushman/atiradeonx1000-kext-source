@@ -1,0 +1,8 @@
+7116	_glInitNames_ListExec	-	-	-	-	i
+7095	_glLoadMatrixf_ListExec	-	-	-	-	i
+7096	_glLoadTransposeMatrixd_ListExec	-	-	-	-	i
+7085	_glMap2Vertex3_ListExec	-	-	-	-	i
+7118	_glPopName_ListExec	-	-	-	-	i
+7039	_glPushMatrix_ListExec	-	-	-	-	i
+7138	_glTexEnviv_ListExec	-	-	-	-	i
+7158	_glVertexAttrib4fvARB_ListExec	-	-	-	-	i

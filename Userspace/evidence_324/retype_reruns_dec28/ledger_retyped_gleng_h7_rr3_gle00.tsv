@@ -1,0 +1,11 @@
+26	_glActiveTexture_ListExec	56c8c	60520	40	ip	i
+29	_glBindTexture_ListExec	911c4	a3b40	44	ip	i
+30	_glBindVertexArrayEXT_ListExec	abe08	c2920	40	ip	i
+31	_glBlendColor_ListExec	57ecc	613f0	52	ip	i
+32	_glBlendEquationSeparateEXT_ListExec	583b0	619c0	44	ip	i
+33	_glBlendEquation_ListExec	580a0	615a0	40	ip	i
+34	_glBlendFuncSeparate_ListExec	581cc	617d0	56	ip	i
+35	_glBlendFunc_ListExec	57e0c	61210	44	ip	i
+36	_glCallLists_ListExec	62a48	6dcc0	64	ip	i
+38	_glClearColor_ListExec	59c6c	63db0	52	ip	i
+39	_glClearDepth_ListExec	59d5c	63eb0	40	ip	i
