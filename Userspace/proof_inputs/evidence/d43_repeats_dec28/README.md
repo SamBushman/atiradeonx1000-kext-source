@@ -18,3 +18,6 @@ Addendum: j414 vs j415 Local4d: 0 differences on 200 common lines. So j412 is th
 
 ## j418 (h7_f418_cfc01rep), same-spec repeat of j417 cfc01 (G5 13:44; DONE, rc 0/0/0, md5 stable x2, local==G5)
 Same spec 19e67faf, ledger 1fccec8a, image 6a22a35c, ARENA 256, 200 trials. Per (trial id, mode) stock st/r3/digest/args, j417 vs j418, head leg (cfc01_j417_vs_j418_head.txt) and rot leg (..._rot.txt): 0 differences on all 15 rows and every common trial. All 15 PASS again (same gates). D43 clean: the 15 cfc01 credits stand.
+
+## j420 (h7_f420_cfc02rep) same-spec repeat of j417 cfc02, and j423 (h7_f423_cf4drep) same-spec repeat of j419 cf4d (G5 14:08; both DONE, rc 0/0/0, md5 stable x2, local==G5)
+Per (row, trial id, mode) stock st/r3/digest/args, first run vs repeat, head leg and rot leg (cfc02_j417_vs_j420_*.txt, cf4d_j419_vs_j423_*.txt): 0 differences on every common trial of all 19 cfc02 rows (200 each, incl. NO1110w) and all 11 cf4d rows (200 each). D43 clean: the 18 typed-i cfc02 credits and the 10 typed-v cf4d credits stand.

@@ -1,0 +1,11 @@
+_gleByteFilter2                    common 200  stock st diff   0 r3 diff   0 dg diff   0 args diff   0
+_gleFloatFilter1                   common 200  stock st diff   0 r3 diff   0 dg diff   0 args diff   0
+_gleFloatFilter2                   common 200  stock st diff   0 r3 diff   0 dg diff   0 args diff   0
+_gleInsertPixel_ABGR_EXT_Int       common 200  stock st diff   0 r3 diff   0 dg diff   0 args diff 200
+_gleInsertPixel_BGRA_EXT_Int       common 200  stock st diff   0 r3 diff   0 dg diff   0 args diff 200
+_gleInsertPixel_BGR_EXT_Int        common 200  stock st diff   0 r3 diff   0 dg diff   0 args diff 200
+_gleInsertPixel_RGBA_Int           common 200  stock st diff   0 r3 diff   0 dg diff   0 args diff 200
+_gleInsertPixel_RGB_Int            common 200  stock st diff   0 r3 diff   0 dg diff   0 args diff 200
+_gleShortFilter1                   common 200  stock st diff   0 r3 diff   0 dg diff   0 args diff   0
+_gleVtxTextureCoordGenEyeST        common 128  stock st diff   0 r3 diff   0 dg diff   0 args diff   0
+_gleVtxTextureCoordGenObjectST     common 200  stock st diff   0 r3 diff   0 dg diff   0 args diff   0
