@@ -1,0 +1,15 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+21103	_glEndQuery_ListExec	79198	87220	40	iidddddddd	i
+21002	_glEnd_Exec	3a100	407b0	128	n	i
+21098	_glEnd_ListExec	440a4	48230	36	idddddddd	i
+21014	_glEvalCoord1f_ListExec	64928	6fc40	40	ip	i
+21107	_glEvalMesh1_Exec	64e30	727e0	296	iiiidddddddd	v
+21026	_glEvalPoint1_Exec	655f4	732b0	132	iid	v
+21027	_glEvalPoint1_ListExec	65580	73380	40	iid	i
+21116	_glEvalPoint2_ListExec	656b0	73570	44	iidddddddddddd	i
+21016	_glFinishFenceAPPLE_ListExec	65c2c	70960	40	ip	i
+21017	_glFinishObjectAPPLE_ListExec	65c54	70990	44	ip	i
+21019	_glFogfv_ListExec	6763c	73670	48	ip	i
+21117	_glFrustum_Exec	31220	37420	660	iddddddddddddd	v
+21071	_glGetMinmaxParameteriv_Exec	6ac28	76c30	128	nnnp	v
+22003	_glHint_ListExec	683a8	73f90	44	ip	i
