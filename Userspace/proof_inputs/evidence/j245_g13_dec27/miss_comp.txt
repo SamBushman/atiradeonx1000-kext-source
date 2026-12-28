@@ -1,0 +1,2 @@
+Compiler__getOrCreateLoadConstN 10/23 missing: f5120,f5138,f515c,f5164,f5174,f5184,f5190,f51ac,f51b4,f51dc,f51ec,f51fc,f5220
+Compiler__getOrCreateConstVectorN 11/22 missing: f6388,f639c,f63a8,f63b8,f63c0,f63c8,f63e8,f63f0,f6418,f6428,f6438
