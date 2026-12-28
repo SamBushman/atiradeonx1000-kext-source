@@ -545,3 +545,5 @@ GLEngine	_glNormal3i_CompExec	Userspace/proof_inputs/evidence/return_unverified_
 GLEngine	_gleSetFunctionIDToList	Userspace/proof_inputs/evidence/j310_dec28/README.md	SLOT-ONLY
 GLEngine	_glTexGend_Exec	Userspace/proof_inputs/evidence/j297_dec28/README.md	SLOT-ONLY
 GLEngine	_glTexGenf_Exec	Userspace/proof_inputs/evidence/j297_dec28/README.md	SLOT-ONLY
+GLEngine	_gleSetEnable_SCISSOR_TEST	Userspace/proof_inputs/evidence/j312_scissor_dec28/README.md	SLOT-ONLY
+libGLProgrammability	TParseContext__initializeExtensionBehavior	Userspace/proof_inputs/evidence/j312_scissor_dec28/README.md	NO-READ
