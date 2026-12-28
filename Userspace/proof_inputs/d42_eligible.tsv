@@ -1,0 +1,1 @@
+GLDriver	vsDisassemble	jn_solo_scanB (Dec 28): flagged on stock and head (F5/Ff differ; stock digest differs across fills on 1/100 trials, trial 92); rebuilt == stock on all 100 lines per fill, DT 0; stock-normal 10/100 < 20 under each fill; coordinator D42 closure rule	Userspace/proof_inputs/evidence/solo_stackfill_scan_dec28/jn_solo_scanB/flagged_rows_fill_table.txt

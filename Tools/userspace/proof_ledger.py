@@ -634,6 +634,11 @@ def main():
         for _p in read_tsv(_de):
             if len(_p) >= 3: D38E[(_p[0], _p[1])] = _p[2]
             if len(_p) >= 4 and _p[3]: D38EV[(_p[0], _p[1])] = _p[3]   # optional per-row evidence file (replaces the generic d38_decode_193.tsv citation)
+    D42E = {}   # coordinator Dec 28: D42-class (stock-origin stack-fill dependence, rebuilt reproduces): DEVIATION-TESTED, inclusive only. columns: corpus function note evidence_file
+    _d42 = os.path.join(PI, 'd42_eligible.tsv')
+    if os.path.exists(_d42):
+        for _p in read_tsv(_d42):
+            if len(_p) >= 4: D42E[(_p[0], _p[1])] = (_p[2], _p[3])
     D21C = {}   # coordinator Dec 20: native-test deviation credit (inclusive only) for a row whose own coverage condition is met
     _dc = os.path.join(PI, 'd21_credit.tsv')
     if os.path.exists(_dc):
@@ -754,6 +759,8 @@ def main():
                 f['notes'].append('DEVIATION-TESTED (D38, inclusive only): ' + D38E[(f['corpus'], f['name'])]); f['evid'].append(D38EV.get((f['corpus'], f['name']), 'Userspace/proof_inputs/evidence/d38_g_dec20/d38_decode_193.tsv')); st = 'DEVIATION-TESTED'
             else:
               f['notes'].append('D38-PENDING (coordinator Dec 20): ' + D38P[(f['corpus'], f['name'])] + (' [was %s]' % st)); f['evid'].append('Userspace/proof_inputs/d38_pending.tsv'); st = 'D38-PENDING'
+        if (f['corpus'], f['name']) in D42E:
+            f['notes'].append('DEVIATION-TESTED (D42, inclusive only): ' + D42E[(f['corpus'], f['name'])][0]); f['evid'].append(D42E[(f['corpus'], f['name'])][1]); st = 'DEVIATION-TESTED'
         if (f['corpus'], f['name']) in DERH and st != 'D38-PENDING':
             f['notes'].append('DEREF-HOLD (G withdrew the VOID verdicts, coordinator Dec 20; native per-trial evidence does not restore it, j143 pending): ' + DERH[(f['corpus'], f['name'])] + (' [was %s]' % st)); f['evid'].append('Userspace/proof_inputs/evidence/deref_restore_dec20/README.md'); st = 'DEREF-HOLD'
         if (f['corpus'], f['name']) in D21C and st not in CLOSED:
@@ -978,6 +985,7 @@ def main():
     print('  CARRIED-WITH-OWNER (reachable chunk of an owner row; static support recorded, owner credit is per-trial hits; own line, NOT strict, NOT in the headline): %d' % nc.get('CARRIED-WITH-OWNER', 0))
     print('  DEREF-HOLD (stock dereferences an arg typed non-pointer in the credited run ledger; held outside strict and inclusive pending fact check): %d' % nc.get('DEREF-HOLD', 0))
     print('  D38-PENDING (real DT with rebuilt r3 = stock r3 + 0x7574 in some run; held outside strict and inclusive until G eligibility tool): %d' % nc.get('D38-PENDING', 0))
+    print('  of which DEVIATION-TESTED rows classed D42 (stock-origin stack-fill dependence, rebuilt reproduces; inclusive only, never strict): %d' % len(D42E))
     print('  ARGUMENT-DOMAIN-RESTRICTED (stock out-of-bounds read outside the domain every direct stock call site uses; own line, NOT strict, NOT in the headline): %d' % nc.get('ARGUMENT-DOMAIN-RESTRICTED', 0))
     print('  ISOLATION-TESTED-HOLE (unowned text hole executed stock vs head3xx7 in isolation; own line, NOT strict, NOT in the headline): %d' % nc.get('ISOLATION-TESTED-HOLE', 0))
     _ru = set()
