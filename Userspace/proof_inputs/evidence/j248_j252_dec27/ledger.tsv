@@ -1,0 +1,6 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b090
+1001	Scheduler__updateFetchBatchMode	164a74	17c478	312	iii	i
+1037	Scheduler__updateSuccessorsAfterIssue	170bcc	18614c	468	ii	i
+1029	Scheduler__tryReuseAddressRegister	16d538	18779c	1996	pi	i
+1017	Scheduler__insertOperandCopy	167ef4	17fac4	1396	pi	i
+1019	Scheduler__transformDotProduct	168d80	1809f4	2668	pi	i

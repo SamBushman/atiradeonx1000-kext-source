@@ -1,0 +1,6 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict
+Scheduler__updateFetchBatchMode	100	0	100	0	100	0	11/22	164a9c,164aa4,164aac,164ab8,164ac8,164ad0	fail
+Scheduler__updateSuccessorsAfterIssue	100	0	100	0	100	100	18/29	170c24,170c44,170c58,170c64,170c9c,170cbc	fail
+Scheduler__tryReuseAddressRegister	100	0	100	0	100	27	14/119	16d56c,16d57c,16d5a0,16d604,16d60c,16d618	fail
+Scheduler__insertOperandCopy	100	0	23	0	66	13	28/93	167f58,167f64,167f78,167f80,167f8c,167f94	fail
+Scheduler__transformDotProduct	100	0	53	0	100	53	4/168	168dd4,168df4,168e04,168e14,168e24,168e38	fail

@@ -1,0 +1,4 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict
+Compiler__getOrCreateConstVector2	100	0	25	0	38	14	3/3	-	fail
+Compiler__getOrCreateConstVector1	100	0	35	0	46	29	3/3	-	PASS
+Compiler__getOrCreateConstVector4	100	0	27	0	38	19	2/2	-	fail

@@ -1,0 +1,5 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict
+Compiler__getOrCreateLoadConst4	100	0	38	0	51	19	2/2	-	fail
+Compiler__getOrCreateLoadConst3	100	0	32	0	50	18	3/3	-	fail
+Compiler__getOrCreateLoadConst2	100	0	31	0	45	16	3/3	-	fail
+Compiler__getOrCreateLoadConst1	100	0	27	0	32	16	3/3	-	fail
