@@ -869,7 +869,6 @@ libGLProgrammability	TIntermTyped__getType	VERIFIED-DIFFERENTIAL	tier2-stream-id
 libGLProgrammability	TIntermTyped__isVector	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,cc02624b:0,fbb8ab13:0	0
 libGLProgrammability	TIntermTyped__setType	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
 libGLProgrammability	TIntermediate__addConstantUnion	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
-libGLProgrammability	TPPStreamCompiler__getPosition	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
 libGLProgrammability	TPPStreamCompiler__getSymbolTableString	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
 libGLProgrammability	TPPStreamCompiler__getTableString	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,cc02624b:0,fbb8ab13:0	0
 libGLProgrammability	TPPStreamCompiler__newTemporary	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
