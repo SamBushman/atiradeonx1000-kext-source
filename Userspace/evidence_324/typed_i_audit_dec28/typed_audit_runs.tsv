@@ -1,0 +1,311 @@
+run	corpus	status	added	rows	detail
+gleng_plain27a	GLEngine	NO-LEDGER			
+gleng_plain27b	GLEngine	NO-LEDGER			
+gleng_ctx30	GLEngine	NO-LEDGER			
+gleng_imp3_rd_a	GLEngine	NO-LEDGER			
+gleng_imp3_rd_b	GLEngine	NO-LEDGER			
+gleng_imp3_rg_a	GLEngine	NO-LEDGER			
+gleng_imp3_rg_b	GLEngine	NO-LEDGER			
+head_ga_rz	GA	NO-LEDGER			
+head_ga_ctx	GA	NO-LEDGER			
+head_ga_imp	GA	NO-LEDGER			
+head_va_rz	VA	NO-LEDGER			
+head_va_ctx	VA	NO-LEDGER			
+head_va_imp	VA	NO-LEDGER			
+head_libgl_rz	libGL	NO-LEDGER			
+head_libgl_ctx	libGL	NO-LEDGER			
+head_libgl_imp	libGL	NO-LEDGER			
+head_ga_hand	GA	NO-LEDGER			
+head_va_hand	VA	NO-LEDGER			
+head_ga_rz_cov	GA	NO-LEDGER			
+head_ga_ctx_cov	GA	NO-LEDGER			
+head_ga_imp_cov	GA	NO-LEDGER			
+head_ga_hand_cov	GA	NO-LEDGER			
+head_va_rz_cov	VA	NO-LEDGER			
+head_va_ctx_cov	VA	NO-LEDGER			
+head_va_imp_cov	VA	NO-LEDGER			
+head_va_hand_cov	VA	NO-LEDGER			
+solo_gldptr_imp_nameid	GLDriver	NO-LEDGER			
+gleng_plain27_all	GLEngine	NO-LEDGER			
+solo_gldptr_ctx	GLDriver	NO-LEDGER			
+gleng_plain60	GLEngine	NO-LEDGER			
+solo_gldptr_rz	GLDriver	NO-LEDGER			
+gleng_jt60	GLEngine	NO-LEDGER			
+gleng_ctx30_60	GLEngine	NO-LEDGER			
+gleng_dir300_plain	GLEngine	NO-LEDGER			
+gleng_dir300_ctx	GLEngine	NO-LEDGER			
+gld_dir300_rz	GLDriver	NO-LEDGER			
+glprog_g1_ctx	libGLProgrammability	NO-LEDGER			
+glprogb7_inproc_rz	libGLProgrammability	NO-LEDGER			
+glprogb7_inproc_ctx	libGLProgrammability	NO-LEDGER			
+glprogb7_inproc_imp	libGLProgrammability	NO-LEDGER			
+glprog_g3_rz	libGLProgrammability	NO-LEDGER			
+glprog_g2_ctx	libGLProgrammability	NO-LEDGER			
+glprog_g2_imp	libGLProgrammability	NO-LEDGER			
+glprog_g2_rz	libGLProgrammability	NO-LEDGER			
+glprog_d230_rz	libGLProgrammability	NO-LEDGER			
+glprog_g2b_ctx	libGLProgrammability	NO-LEDGER			
+glprog_g2b_imp	libGLProgrammability	NO-LEDGER			
+glprog_gcall	libGLProgrammability	NO-LEDGER			
+glprog_lat	libGLProgrammability	NO-LEDGER			
+g11_plain27	GLEngine	NO-LEDGER			
+g11_ctx30	GLEngine	NO-LEDGER			
+gld_gld59	GLDriver	NO-LEDGER			
+gld_gld59_nn	GLDriver	NO-LEDGER			
+gld_gld59_nn2	GLDriver	NO-LEDGER			
+gld_operand_nn	GLDriver	NO-LEDGER			
+gld_dlist_nn	GLDriver	NO-LEDGER			
+gld_dlist2_nn	GLDriver	NO-LEDGER			
+gld_l3739_nn	GLDriver	NO-LEDGER			
+gld_ffvp_nn	GLDriver	NO-LEDGER			
+gld_gld59_init3	GLDriver	NO-LEDGER			
+glp354_rz	libGLProgrammability	NO-LEDGER			
+glp354_ctx	libGLProgrammability	NO-LEDGER			
+glp354_imp	libGLProgrammability	NO-LEDGER			
+g11_all_plain27	GLEngine	NO-LEDGER			
+g11_all_ctx30	GLEngine	NO-LEDGER			
+glprog_solver_p46	libGLProgrammability	NO-LEDGER			
+glprog_solver_cu354	libGLProgrammability	NO-LEDGER			
+g11_imp3_cov2	GLEngine	NO-LEDGER			
+g11_img_valid	GLEngine	NO-LEDGER			
+glp355b_iu	libGLProgrammability	NO-LEDGER			
+glp_trvc	libGLProgrammability	UNVERIFIABLE	2026-12-19	5	
+glp_validc	libGLProgrammability	UNVERIFIABLE	2026-12-19	1	
+glp_m2c	libGLProgrammability	UNVERIFIABLE	2026-12-19	1	
+glp_pctc	libGLProgrammability	UNVERIFIABLE	2026-12-19	1	
+glp_h3xxA3	libGLProgrammability	UNVERIFIABLE	2026-12-19	91	
+glp_h3xxB3	libGLProgrammability	UNVERIFIABLE	2026-12-19	88	
+glp_valid2	libGLProgrammability	UNVERIFIABLE	2026-12-19	2	
+glp_trv2	libGLProgrammability	UNVERIFIABLE	2026-12-19	2	
+glp_valid2r	libGLProgrammability	UNVERIFIABLE	2026-12-19	1	
+glp_valid3	libGLProgrammability	UNVERIFIABLE	2026-12-19	1	
+glp_m23d	libGLProgrammability	UNVERIFIABLE	2026-12-19	3	
+glp_h3xxP1	libGLProgrammability	UNVERIFIABLE	2026-12-19	54	
+glp_h4P2	libGLProgrammability	UNVERIFIABLE	2026-12-19	45	
+gleng_p1a_b12	GLEngine	UNVERIFIABLE	2026-12-19	122	
+gleng_p1c_b12	GLEngine	UNVERIFIABLE	2026-12-19	10	
+gld_fi_dec19	GLDriver	UNVERIFIABLE	2026-12-19	3	
+gleng_p1b_b12	GLEngine	UNVERIFIABLE	2026-12-19	121	
+gleng_p2_05_b12	GLEngine	UNVERIFIABLE	2026-12-19	120	
+gleng_p2_09_b12	GLEngine	UNVERIFIABLE	2026-12-19	120	
+gleng_p2_12_b12	GLEngine	UNVERIFIABLE	2026-12-19	13	
+gleng_p2_13_b12	GLEngine	UNVERIFIABLE	2026-12-19	1	
+gleng_p2_14_b12	GLEngine	UNVERIFIABLE	2026-12-19	6	
+gleng_p2_01_b12	GLEngine	UNVERIFIABLE	2026-12-19	120	
+gleng_p2_10_b12	GLEngine	UNVERIFIABLE	2026-12-19	54	
+gleng_p2_02_b12	GLEngine	UNVERIFIABLE	2026-12-19	120	
+gleng_p2_06_b12	GLEngine	UNVERIFIABLE	2026-12-19	120	
+gleng_p2_16_b12	GLEngine	UNVERIFIABLE	2026-12-19	13	
+gleng_p2_17_b12	GLEngine	UNVERIFIABLE	2026-12-19	6	
+gleng_p2_07_b12	GLEngine	UNVERIFIABLE	2026-12-19	120	
+gleng_p2_03_b12	GLEngine	UNVERIFIABLE	2026-12-19	120	
+gleng_p2_08_b12	GLEngine	UNVERIFIABLE	2026-12-19	120	
+gleng_p2_04_b12	GLEngine	UNVERIFIABLE	2026-12-19	120	
+gleng_p2_15_b12	GLEngine	UNVERIFIABLE	2026-12-19	2	
+gleng_p2_11_b12	GLEngine	UNVERIFIABLE	2026-12-19	34	
+glp_h4P2s	libGLProgrammability	UNVERIFIABLE	2026-12-19	4	
+gleng_rr_g1_b12	GLEngine	UNVERIFIABLE	2026-12-19	70	
+gleng_rr_g2_b12	GLEngine	UNVERIFIABLE	2026-12-19	70	
+gleng_rr_g3_b12	GLEngine	UNVERIFIABLE	2026-12-19	70	
+gld_init3_h6b	GLDriver	UNVERIFIABLE	2026-12-19	1	
+vaga_rt_ga_rz	GA	NO-LEDGER			
+vaga_rt_ga_imp	GA	NO-LEDGER			
+vaga_rt_va_ctx	VA	NO-LEDGER			
+vaga_rt_va_imp	VA	NO-LEDGER			
+glp_rt_a_rz	libGLProgrammability	NO-LEDGER			
+glp_rt_h4r3_rz	libGLProgrammability	NO-LEDGER			
+glp_rt_h4r3_imp	libGLProgrammability	NO-LEDGER			
+gld_rt2_rz	GLDriver	NO-LEDGER			
+gld_rt2_ctx	GLDriver	NO-LEDGER			
+gld_rt2_imp	GLDriver	NO-LEDGER			
+gleng_rr_g4_b12	GLEngine	UNVERIFIABLE	2026-12-19	5	
+gleng_lx_sn	GLEngine	UNVERIFIABLE	2026-12-19	13	
+vaga_rt2_ga_rz	GA	NO-LEDGER			
+vaga_rt2_va_rz	VA	NO-LEDGER			
+vaga_rt2_va_ctx	VA	NO-LEDGER			
+vaga_rt2_va_imp	VA	NO-LEDGER			
+gleng_rp1_b12	GLEngine	UNVERIFIABLE	2026-12-19	7	
+vaga_rt3_va_rz	VA	NO-LEDGER			
+gleng_rp2_b12	GLEngine	UNVERIFIABLE	2026-12-19	32	
+gleng_cctl_b12	GLEngine	UNVERIFIABLE	2026-12-19	1	
+gld_ks_h6	GLDriver	UNVERIFIABLE	2026-12-19	1	
+gleng_vc_b12	GLEngine	UNVERIFIABLE	2026-12-19	45	
+gleng_rp3_b12	GLEngine	UNVERIFIABLE	2026-12-19	3	
+glp_rt_b_rz	libGLProgrammability	NO-LEDGER			
+gleng_h7_gle	GLEngine	UNVERIFIABLE	2026-12-19	5	
+gld_h7_rz	GLDriver	UNVERIFIABLE	2026-12-19	3	
+gld_h7_sp_gld_updatetexturetargetdirtymask	GLDriver	UNVERIFIABLE	2026-12-20	1	
+gld_h7_sp_gld_resetprogramentrydefaults	GLDriver	UNVERIFIABLE	2026-12-20	1	
+gld_h7_sp_gld_removeprogramfromlist	GLDriver	UNVERIFIABLE	2026-12-20	1	
+gld_h7_sp_extvs_getsymbolstorageinfo	GLDriver	UNVERIFIABLE	2026-12-20	1	
+gld_h7_sp_gld_transformclipplanes	GLDriver	UNVERIFIABLE	2026-12-20	1	
+gld_h7_sp_r300vma_copycontrolflowtooutput	GLDriver	UNVERIFIABLE	2026-12-20	1	
+gld_h7_sp_r520ma_settexcompareflags	GLDriver	UNVERIFIABLE	2026-12-20	1	
+gld_h7_sp_extvs_preparehardwareprogram	GLDriver	UNVERIFIABLE	2026-12-20	1	
+gld_h7_sp_extvs_preparehardwareprogram_b	GLDriver	UNVERIFIABLE	2026-12-20	1	
+gld_h7_sp_irinst_query68andword4fnotmasked	GLDriver	UNVERIFIABLE	2026-12-20	1	
+gld_h7_sp_r300vma_assembleinstruction	GLDriver	UNVERIFIABLE	2026-12-20	1	
+gleng_ov_trueext_dec20	GLEngine	UNVERIFIABLE	2026-12-20	4	
+gld_h7_sp2_dlist_pushback	GLDriver	UNVERIFIABLE	2026-12-20	1	
+gld_h7_sp2_dlist_pushfront	GLDriver	UNVERIFIABLE	2026-12-20	1	
+gld_h7_sp2_r300_setoutputdest	GLDriver	UNVERIFIABLE	2026-12-20	1	
+gld_h7_sp2_r300_settempdest	GLDriver	UNVERIFIABLE	2026-12-20	1	
+gld_h7_sp2_r520_vslot23	GLDriver	UNVERIFIABLE	2026-12-20	1	
+gld_h7_sp2_r520_vslot72	GLDriver	UNVERIFIABLE	2026-12-20	1	
+gld_h7_sp2_r520_vslot73	GLDriver	UNVERIFIABLE	2026-12-20	1	
+gld_h7_sp2_r520_vslot74	GLDriver	UNVERIFIABLE	2026-12-20	1	
+gleng_h7_ov2	GLEngine	OK	2026-12-20	4	bad=0 absent=0 src=h7/j98
+gld_h7_sp2_lane_buildselect	GLDriver	UNVERIFIABLE	2026-12-20	1	
+gld_h7_sp2_lane_clearset	GLDriver	UNVERIFIABLE	2026-12-20	1	
+gld_h7_sp2_laneinfo_10e7b8	GLDriver	UNVERIFIABLE	2026-12-20	1	
+gld_h7_sp2_laneinfo_10e814	GLDriver	UNVERIFIABLE	2026-12-20	1	
+va_h7_sp_deint_field_quad	VA	UNVERIFIABLE	2026-12-20	1	
+va_h7_sp_textured_quad	VA	UNVERIFIABLE	2026-12-20	1	
+gleng_h7_c3d	GLEngine	OK	2026-12-20	4	bad=0 absent=0 src=h7/j106
+gleng_h7_c3ub	GLEngine	OK	2026-12-20	3	bad=0 absent=0 src=h7/j113
+va_h7_sp_clear_list_marker	VA	UNVERIFIABLE	2026-12-20	1	
+gleng_h7_fam1	GLEngine	UNVERIFIABLE	2026-12-20	21	
+gleng_h7_bulk0	GLEngine	UNVERIFIABLE	2026-12-20	5	
+gleng_h7_deref31	GLEngine	OK	2026-12-20	18	bad=0 absent=0 src=h7/x143
+gleng_h7_f138	GLEngine	OK	2026-12-20	34	bad=0 absent=0 src=h7/x138
+gleng_h7_deref4b	GLEngine	OK	2026-12-20	4	bad=0 absent=0 src=h7/x155a+x155b+x155c
+gleng_h7_deref7a	GLEngine	OK	2026-12-20	6	bad=0 absent=0 src=h7/x154a+x154b+x154c
+gld_h7_f135_ValueKey	GLDriver	OK	2026-12-20	4	bad=0 absent=0 src=h7/x135vk
+gleng_h7_f161_00	GLEngine	OK	2026-12-20	35	bad=0 absent=0 src=h7/x161
+gld_h7_f159_Program	GLDriver	OK	2026-12-20	3	bad=0 absent=0 src=h7/x597Program
+gld_h7_f159_Block	GLDriver	OK	2026-12-20	1	bad=0 absent=0 src=h7/x597Block
+gleng_h7_pre162	GLEngine	OK	2026-12-20	1	bad=0 absent=0 src=h7/x162
+gld_h7_f159_Compiler	GLDriver	OK	2026-12-20	2	bad=0 absent=0 src=h7/x597Compiler
+gld_h7_f164_IRInst	GLDriver	OK	2026-12-20	8	bad=0 absent=0 src=h7/x164IRInst
+gleng_h7_f172_03	GLEngine	OK	2026-12-20	21	bad=0 absent=0 src=h7/x172_03
+gleng_h7_f172_00	GLEngine	OK	2026-12-20	32	bad=0 absent=0 src=h7/x172_00p
+gleng_h7_f172_04	GLEngine	OK	2026-12-20	36	bad=0 absent=0 src=h7/x172_04p
+gleng_h7_f172_01	GLEngine	OK	2026-12-27	13	bad=0 absent=0 src=h7/x172_01p
+gleng_h7_f172_02	GLEngine	OK	2026-12-27	25	bad=0 absent=0 src=h7/x172_02p
+gld_h7_f173_IRInst68	GLDriver	OK	2026-12-27	4	bad=0 absent=0 src=h7/x173p
+gleng_h7_f176_00	GLEngine	OK	2026-12-27	7	bad=0 absent=0 src=h7/x176_00p
+gleng_h7_f177_04	GLEngine	OK	2026-12-27	6	bad=0 absent=0 src=h7/x177_04p
+gld_h7_f123_b0	GLDriver	OK	2026-12-27	7	bad=0 absent=0 src=h7/x123_0
+gld_h7_f123_b1	GLDriver	OK	2026-12-27	44	bad=0 absent=0 src=h7/x123_1
+gld_h7_f123_b2	GLDriver	OK	2026-12-27	4	bad=0 absent=0 src=h7/x123_2
+gld_h7_f123_b3	GLDriver	OK	2026-12-27	9	bad=0 absent=0 src=h7/x123_3
+gld_h7_f123_b4	GLDriver	OK	2026-12-27	8	bad=0 absent=0 src=h7/x123_4
+gld_h7_f123_b5	GLDriver	OK	2026-12-27	9	bad=0 absent=0 src=h7/x123_5
+libgl_h7_f180_dyld	libGL	OK	2026-12-27	2	bad=0 absent=0 src=h7/x180
+gld_h7_f183_retv	GLDriver	OK	2026-12-27	12	bad=0 absent=0 src=h7/x183
+gleng_h7_f184_00	GLEngine	OK	2026-12-27	3	bad=0 absent=0 src=h7/x184_00+x184_00p
+gld_h7_f187_retv	GLDriver	OK	2026-12-27	1	bad=0 absent=0 src=h7/x187
+gleng_h7_f186_f138	GLEngine	OK	2026-12-27	17	bad=0 absent=0 src=h7/x186_f138+x186_f138p
+gleng_h7_f186_fam1	GLEngine	OK	2026-12-27	16	bad=0 absent=0 src=h7/x186_fam1+x186_fam1p
+gleng_h7_f186_e00	GLEngine	OK	2026-12-27	5	bad=0 absent=0 src=h7/x186_e00+x186_e00p
+gld_h7_f198_valuekey	GLDriver	OK	2026-12-27	2	bad=0 absent=0 src=h7/x198
+gleng_h7_f186_e04	GLEngine	OK	2026-12-27	9	bad=0 absent=0 src=h7/x186_e04p
+gld_h7_f196_centroid	GLDriver	OK	2026-12-27	2	bad=0 absent=0 src=h7/x196
+gleng_h7_rr10	GLEngine	OK	2026-12-27	10	bad=0 absent=0 src=h7/xrr10
+gleng_h7_rr00	GLEngine	OK	2026-12-27	26	bad=0 absent=0 src=h7/xrr00
+gleng_h7_rr01	GLEngine	OK	2026-12-27	16	bad=0 absent=0 src=h7/xrr01
+glp_h7_f230_read9	libGLProgrammability	UNVERIFIABLE	2026-12-27	5	
+gld_h7_f245_compconst	GLDriver	OK	2026-12-27	2	bad=0 absent=0 src=h7/x245c
+gld_h7_f252_compvec1	GLDriver	OK	2026-12-27	1	bad=0 absent=0 src=h7/x_CompB+x252b
+gld_h7_f254A_comprot300	GLDriver	OK	2026-12-27	4	bad=0 absent=0 src=h7/x254_CompA+x254A
+gld_h7_f254B_comprot300	GLDriver	OK	2026-12-27	3	bad=0 absent=0 src=h7/x254_CompB+x254B
+gleng_h7_rr2g00	GLEngine	OK	2026-12-27	11	bad=0 absent=0 src=h7/xrr2g00
+gleng_h7_rr2g01	GLEngine	OK	2026-12-27	20	bad=0 absent=0 src=h7/xrr2g01
+gleng_h7_rr2g02	GLEngine	OK	2026-12-27	22	bad=0 absent=0 src=h7/xrr2g02
+gleng_h7_rr2g03	GLEngine	OK	2026-12-27	19	bad=0 absent=0 src=h7/xrr2g03
+gld_h7_f238_rr2g01	GLDriver	OK	2026-12-27	8	bad=0 absent=0 src=h7/xg01
+gld_h7_f257X1_gen4	GLDriver	OK	2026-12-27	1	bad=0 absent=0 src=h7/x257X1
+gld_h7_f257X3_gen4	GLDriver	OK	2026-12-27	3	bad=0 absent=0 src=h7/x257X3
+gleng_h7_rr02	GLEngine	OK	2026-12-27	15	bad=0 absent=0 src=h7/xrr02
+gleng_h7_rr03	GLEngine	OK	2026-12-27	15	bad=0 absent=0 src=h7/xrr03
+gleng_h7_rr2g04	GLEngine	OK	2026-12-27	5	bad=0 absent=0 src=h7/xrr2g04
+gleng_h7_rr04	GLEngine	OK	2026-12-27	13	bad=0 absent=0 src=h7/xrr04
+gleng_h7_rr05	GLEngine	OK	2026-12-27	19	bad=0 absent=0 src=h7/xrr05
+ga_h7_smp	GA	UNVERIFIABLE	2026-12-27	3	
+va_h7_smp	VA	UNVERIFIABLE	2026-12-27	6	
+gleng_h7_rr06	GLEngine	OK	2026-12-27	20	bad=0 absent=0 src=h7/xrr06
+gleng_h7_rr07	GLEngine	OK	2026-12-27	18	bad=0 absent=0 src=h7/xrr07
+gleng_h7_rr08	GLEngine	OK	2026-12-27	22	bad=0 absent=0 src=h7/xrr08
+gld_h7_smp226	GLDriver	OK	2026-12-27	4	bad=0 absent=0 src=h7/xsmp_gld
+gld_h7_f260Y1	GLDriver	OK	2026-12-27	2	bad=0 absent=0 src=h7/x260Y1
+gld_h7_f260Y2	GLDriver	OK	2026-12-27	2	bad=0 absent=0 src=h7/x260Y2
+gld_h7_f260Y4	GLDriver	OK	2026-12-27	1	bad=0 absent=0 src=h7/x260Y4
+gld_h7_f260Y5	GLDriver	OK	2026-12-27	2	bad=0 absent=0 src=h7/x260Y5
+ga_h7_j223_cov	GA	OK	2026-12-27	2	bad=0 absent=0 src=h7/xga_cov
+gld_h7_f222_FudoPs__dtor	GLDriver	OK	2026-12-27	1	bad=0 absent=0 src=h7/xop_FudoPs__dtor
+gld_h7_f222_KhanVs__getOpcodeTraits	GLDriver	OK	2026-12-27	2	bad=0 absent=0 src=h7/xop_KhanVs__getOpcodeTraits
+gld_h7_f222_R300SchedModel__dtor	GLDriver	OK	2026-12-27	1	bad=0 absent=0 src=h7/xop_R300SchedModel__dtor
+gld_h7_f222_scDumpShaderToString	GLDriver	OK	2026-12-27	1	bad=0 absent=0 src=h7/xop_scDumpShaderToString
+gld_h7_f216_rz600	GLDriver	OK	2026-12-27	3	bad=0 absent=0 src=h7/xrz600
+gleng_h7_rr09	GLEngine	OK	2026-12-27	13	bad=0 absent=0 src=h7/xrr09
+gleng_h7_sib_g00	GLEngine	OK	2026-12-28	8	bad=0 absent=0 src=h7/xsib00+xsibi00 AMBIGUOUS(identical head.out, listings differ; one matches the ingested ledger)
+gleng_h7_sib_g01	GLEngine	OK	2026-12-28	2	bad=0 absent=0 src=h7/xsib01+xsibi01 AMBIGUOUS(identical head.out, listings differ; one matches the ingested ledger)
+gleng_h7_sib_g02	GLEngine	OK	2026-12-28	2	bad=0 absent=0 src=h7/xsib02+xsibi02 AMBIGUOUS(identical head.out, listings differ; one matches the ingested ledger)
+gleng_h7_sib_g03	GLEngine	OK	2026-12-28	2	bad=0 absent=0 src=h7/xsib03+xsibi03 AMBIGUOUS(identical head.out, listings differ; one matches the ingested ledger)
+gleng_h7_sib_g04	GLEngine	OK	2026-12-28	2	bad=0 absent=0 src=h7/xsib04+xsibi04 AMBIGUOUS(identical head.out, listings differ; one matches the ingested ledger)
+gleng_h7_sib_g05	GLEngine	OK	2026-12-28	4	bad=0 absent=0 src=h7/xsib05+xsibi05 AMBIGUOUS(identical head.out, listings differ; one matches the ingested ledger)
+gleng_h7_sib_g07	GLEngine	OK	2026-12-28	1	bad=0 absent=0 src=h7/xsib07+xsibi07 AMBIGUOUS(identical head.out, listings differ; one matches the ingested ledger)
+gleng_h7_sib_g08	GLEngine	OK	2026-12-28	1	bad=0 absent=0 src=h7/xsib08+xsibi08 AMBIGUOUS(identical head.out, listings differ; one matches the ingested ledger)
+gleng_h7_sib_g09	GLEngine	OK	2026-12-28	2	bad=0 absent=0 src=h7/xsib09
+gleng_h7_sib_g11	GLEngine	OK	2026-12-28	2	bad=0 absent=0 src=h7/xsib11+xsibi11 AMBIGUOUS(identical head.out, listings differ; one matches the ingested ledger)
+gleng_h7_sib_g13	GLEngine	OK	2026-12-28	1	bad=0 absent=0 src=h7/xsib13+xsibi13 AMBIGUOUS(identical head.out, listings differ; one matches the ingested ledger)
+gleng_h7_sib_g15	GLEngine	OK	2026-12-28	1	bad=0 absent=0 src=h7/xsib15+xsibi15 AMBIGUOUS(identical head.out, listings differ; one matches the ingested ledger)
+gleng_h7_sib_g16	GLEngine	OK	2026-12-28	2	bad=0 absent=0 src=h7/xsib16+xsibi16 AMBIGUOUS(identical head.out, listings differ; one matches the ingested ledger)
+gleng_h7_sib_g17	GLEngine	OK	2026-12-28	2	bad=0 absent=0 src=h7/xsib17
+gleng_h7_sib_g21	GLEngine	OK	2026-12-28	1	bad=0 absent=0 src=h7/xsib21+xsibi21 AMBIGUOUS(identical head.out, listings differ; one matches the ingested ledger)
+gleng_h7_sib_g23	GLEngine	OK	2026-12-28	2	bad=0 absent=0 src=h7/xsib23+xsibi23 AMBIGUOUS(identical head.out, listings differ; one matches the ingested ledger)
+gleng_h7_sib_g24	GLEngine	OK	2026-12-28	1	bad=0 absent=0 src=h7/xsib24
+gleng_h7_sib_g25	GLEngine	OK	2026-12-28	1	bad=0 absent=0 src=h7/xsib25+xsibi25 AMBIGUOUS(identical head.out, listings differ; one matches the ingested ledger)
+gleng_h7_sib_g26	GLEngine	OK	2026-12-28	2	bad=0 absent=0 src=h7/xsib26
+va_h7_j290sib	VA	OK	2026-12-28	2	bad=0 absent=0 src=h7/xj290VA
+gld_h7_j288B	GLDriver	OK	2026-12-28	1	bad=0 absent=0 src=h7/xj288B
+gleng_h7_rotfix	GLEngine	OK	2026-12-28	25	bad=0 absent=0 src=h7/xrotfix
+gleng_h7_rotfixi	GLEngine	OK	2026-12-28	25	bad=0 absent=0 src=h7/xrotfixi
+gleng_h7_sibi_g00	GLEngine	OK	2026-12-28	8	bad=0 absent=0 src=h7/xsib00+xsibi00 AMBIGUOUS(identical head.out, listings differ; one matches the ingested ledger)
+gleng_h7_sibi_g01	GLEngine	OK	2026-12-28	2	bad=0 absent=0 src=h7/xsib01+xsibi01 AMBIGUOUS(identical head.out, listings differ; one matches the ingested ledger)
+gleng_h7_sibi_g02	GLEngine	OK	2026-12-28	2	bad=0 absent=0 src=h7/xsib02+xsibi02 AMBIGUOUS(identical head.out, listings differ; one matches the ingested ledger)
+gleng_h7_sibi_g03	GLEngine	OK	2026-12-28	2	bad=0 absent=0 src=h7/xsib03+xsibi03 AMBIGUOUS(identical head.out, listings differ; one matches the ingested ledger)
+gleng_h7_sibi_g04	GLEngine	OK	2026-12-28	2	bad=0 absent=0 src=h7/xsib04+xsibi04 AMBIGUOUS(identical head.out, listings differ; one matches the ingested ledger)
+gleng_h7_sibi_g05	GLEngine	OK	2026-12-28	4	bad=0 absent=0 src=h7/xsib05+xsibi05 AMBIGUOUS(identical head.out, listings differ; one matches the ingested ledger)
+gleng_h7_sibi_g07	GLEngine	OK	2026-12-28	1	bad=0 absent=0 src=h7/xsib07+xsibi07 AMBIGUOUS(identical head.out, listings differ; one matches the ingested ledger)
+gleng_h7_sibi_g08	GLEngine	OK	2026-12-28	1	bad=0 absent=0 src=h7/xsib08+xsibi08 AMBIGUOUS(identical head.out, listings differ; one matches the ingested ledger)
+gleng_h7_sibi_g09	GLEngine	OK	2026-12-28	1	bad=0 absent=0 src=h7/xsibi09
+gleng_h7_sibi_g11	GLEngine	OK	2026-12-28	2	bad=0 absent=0 src=h7/xsib11+xsibi11 AMBIGUOUS(identical head.out, listings differ; one matches the ingested ledger)
+gleng_h7_sibi_g13	GLEngine	OK	2026-12-28	1	bad=0 absent=0 src=h7/xsib13+xsibi13 AMBIGUOUS(identical head.out, listings differ; one matches the ingested ledger)
+gleng_h7_sibi_g15	GLEngine	OK	2026-12-28	1	bad=0 absent=0 src=h7/xsib15+xsibi15 AMBIGUOUS(identical head.out, listings differ; one matches the ingested ledger)
+gleng_h7_sibi_g16	GLEngine	OK	2026-12-28	2	bad=0 absent=0 src=h7/xsib16+xsibi16 AMBIGUOUS(identical head.out, listings differ; one matches the ingested ledger)
+gleng_h7_sibi_g17	GLEngine	OK	2026-12-28	1	bad=0 absent=0 src=h7/xsibi17
+gleng_h7_sibi_g21	GLEngine	OK	2026-12-28	1	bad=0 absent=0 src=h7/xsib21+xsibi21 AMBIGUOUS(identical head.out, listings differ; one matches the ingested ledger)
+gleng_h7_sibi_g23	GLEngine	OK	2026-12-28	2	bad=0 absent=0 src=h7/xsib23+xsibi23 AMBIGUOUS(identical head.out, listings differ; one matches the ingested ledger)
+gleng_h7_sibi_g24	GLEngine	OK	2026-12-28	2	bad=0 absent=0 src=h7/xsibi24
+gleng_h7_sibi_g25	GLEngine	OK	2026-12-28	1	bad=0 absent=0 src=h7/xsib25+xsibi25 AMBIGUOUS(identical head.out, listings differ; one matches the ingested ledger)
+gleng_h7_sibi_g26	GLEngine	OK	2026-12-28	1	bad=0 absent=0 src=h7/xsibi26
+gleng_h7_sibi_g29	GLEngine	OK	2026-12-28	2	bad=0 absent=0 src=h7/xsib29+xsibi29 AMBIGUOUS(identical head.out, listings differ; one matches the ingested ledger)
+gleng_h7_rr3_gle00	GLEngine	OK	2026-12-28	26	bad=0 absent=0 src=h7/xrr3g00
+gld_h7_j296rs	GLDriver	OK	2026-12-28	2	bad=0 absent=0 src=h7/xj296
+gleng_h7_f310	GLEngine	OK	2026-12-28	14	bad=0 absent=0 src=h7/xf310
+gld_h7_j314lane	GLDriver	OK	2026-12-28	7	bad=0 absent=0 src=h7/xj314
+gleng_h7_f297	GLEngine	OK	2026-12-28	36	bad=0 absent=0 src=h7/xf297
+gleng_h7_rr3_gle01	GLEngine	OK	2026-12-28	26	bad=0 absent=0 src=h7/xrr3g01
+gleng_h7_rr3_gle02	GLEngine	OK	2026-12-28	27	bad=0 absent=0 src=h7/xrr3g02
+gleng_h7_rr3_gle03	GLEngine	OK	2026-12-28	34	bad=0 absent=0 src=h7/xrr3g03
+gleng_h7_rr3_gle04	GLEngine	OK	2026-12-28	22	bad=0 absent=0 src=h7/xrr3g04
+gleng_h7_rr3_gle05	GLEngine	OK	2026-12-28	38	bad=0 absent=0 src=h7/xrr3g05
+gleng_h7_rr3_gle06	GLEngine	OK	2026-12-28	37	bad=0 absent=0 src=h7/xrr3g06
+gleng_h7_rr3_gle07	GLEngine	OK	2026-12-28	32	bad=0 absent=0 src=h7/xrr3g07
+gleng_h7_rr3_gle08	GLEngine	OK	2026-12-28	27	bad=0 absent=0 src=h7/xrr3g08
+gleng_h7_rr3_gle09	GLEngine	OK	2026-12-28	21	bad=0 absent=0 src=h7/xrr3g09
+glp_h7_f312_tpc	libGLProgrammability	UNVERIFIABLE	2026-12-28	1	
+gleng_h7_f333_um2	GLEngine	OK	2026-12-28	1	bad=0 absent=0 src=h7/xf333_2
+gleng_h7_f333_um3	GLEngine	OK	2026-12-28	1	bad=0 absent=0 src=h7/xf333_3
+gld_h7_f276_rr4	GLDriver	OK	2026-12-28	11	bad=0 absent=0 src=h7/xj276
+glp_h7_f335_rra2	libGLProgrammability	UNVERIFIABLE	2026-12-28	15	
+glp_h7_f336_rrb2	libGLProgrammability	UNVERIFIABLE	2026-12-28	18	
+glp_h7_f338_rrd2	libGLProgrammability	UNVERIFIABLE	2026-12-28	8	
+gleng_h7_f277_00	GLEngine	OK	2026-12-28	33	bad=0 absent=0 src=h7/xf277
+glp_h7_f343_h8p	libGLProgrammability	UNVERIFIABLE	2026-12-28	1	
+glp_h7_f344_h8n	libGLProgrammability	UNVERIFIABLE	2026-12-28	4	
+glp_h7_f343b_h8p	libGLProgrammability	UNVERIFIABLE	2026-12-28	1	
+glp_h7_f344b_h8n	libGLProgrammability	UNVERIFIABLE	2026-12-28	4	
+glp_h7_f345_h8s	libGLProgrammability	UNVERIFIABLE	2026-12-28	3	
+glp_h7_f337_rrc2	libGLProgrammability	UNVERIFIABLE	2026-12-28	12	

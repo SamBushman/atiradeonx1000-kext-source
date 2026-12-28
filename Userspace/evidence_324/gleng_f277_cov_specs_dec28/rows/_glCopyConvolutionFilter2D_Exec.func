@@ -1,0 +1,16 @@
+func _glCopyConvolutionFilter2D_Exec
+  arg 0 ptr PRE_CTXA
+  arg 1 pick 0x8011 0x8011 0x8010 0
+  arg 2 pick 0x1903 0x1906 0x1907 0x1908 0x8040 0x8049
+  arg 3 pick 0 1 2
+  arg 4 pick 0 1 2
+  arg 5 pick 0 1 2 3 4
+  arg 6 pick 0 1 2 3
+func _glCopyConvolutionFilter2D_Exec
+  arg 0 ptr PRE_CTXB
+  arg 1 pick 0x8011 0
+  arg 2 pick 0x1907 0x1908
+  arg 3 pick 0 1
+  arg 4 pick 0 1
+  arg 5 pick 0 1
+  arg 6 pick 0 1
