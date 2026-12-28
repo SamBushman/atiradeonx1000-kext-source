@@ -1,0 +1,9 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b090
+17	OpcodeSetup__mode5	113690	127c40	84	0	i	-
+16	OpcodeSetup__mode8	11363c	127be0	84	0	i	-
+9	TempValue__ctor_124938	124938	139cc0	100	0	i	-
+30	VertexRegister__ctor_1248a0	1248a0	139c20	76	0	i	-
+10	TempValue__ctor_124e04	124e04	13a0a0	100	0	i	-
+31	VertexRegister__ctor_1248ec	1248ec	139c70	76	0	i	-
+40	R300VMachineAssembler__vslot44_endLoopBody	19a954	1b6ff4	92	0	i	-
+41	R300VMachineAssembler__vslot46_leaveLoop	19aa7c	1b6f90	92	0	i	-

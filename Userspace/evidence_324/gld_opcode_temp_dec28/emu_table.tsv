@@ -1,0 +1,9 @@
+row	verdict	trials	informative	diffs	same_dt	rot_dt	rot_both_normal	blocks_hit	blocks_total	missing_blocks	first_stock_fault	note
+OpcodeSetup__mode5	EMU-CREDITABLE	100	100	0	0/100	100	100	2	2	-		
+OpcodeSetup__mode8	ROT-WEAK	100	100	0	0/100	73	0	2	2	-		rot partner gives too few both-normal DT trials: choose another partner
+TempValue__ctor_124938	EMU-CREDITABLE	100	100	0	0/100	100	100	3	3	-		
+VertexRegister__ctor_1248a0	EMU-CREDITABLE	100	100	0	0/100	100	100	3	3	-		
+TempValue__ctor_124e04	EMU-CREDITABLE	100	100	0	0/100	100	100	3	3	-		
+VertexRegister__ctor_1248ec	EMU-CREDITABLE	100	100	0	0/100	100	100	3	3	-		
+R300VMachineAssembler__vslot44_endLoopBody	EMU-CREDITABLE	100	55	0	0/100	27	55	4	4	-	trial 1 pc_off 19a37c addr 53: stb r0, 3(r2)	
+R300VMachineAssembler__vslot46_leaveLoop	LOW-INFORMATIVE	100	40	0	0/100	29	0	4	4	-	trial 0 pc_off 19a37c addr 143: stb r0, 3(r2)	stock runs normally in only 40/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
