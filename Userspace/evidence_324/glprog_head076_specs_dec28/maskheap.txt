@@ -1,0 +1,1 @@
+158:0,160:0,158:168,160:168,ac:54,ac:58,ac:5c,ac:60,ac:64,ac:68,ac:6c,ac:70,ac:74,ac:78,ac:7c,ac:80,ac:84,ac:88,ac:8c,ac:90,ac:94,ac:98,ac:9c,ac:a0,ac:a4,ac:a8

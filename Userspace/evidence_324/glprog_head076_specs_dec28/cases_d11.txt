@@ -1,0 +1,9 @@
+%version~120^float~f~=~1;^
+%version~110^float~f~=~1;^
+%version~120^float~f~=~1.0;^
+%version~120^float~a[2]~=~float[2](1.0,2.0);^
+%version~110^float~a[2]~=~float[2](1.0,2.0);^
+%version~120^int~i~=~1;^
+%version~120^float~f;^
+%version~120^void~g(float~x){}~void~h(){g(1);}^
+%version~110^void~g(float~x){}~void~h(){g(1);}^

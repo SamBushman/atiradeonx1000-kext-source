@@ -1,0 +1,16 @@
+# glprog head-of-record 076704cf (sbs 17b6fbb0) retargets of two directed/G1 specs (fork G, Dec 28 04:10)
+Head images: ~/rung3/us_f7e3be71/glprog/libGLProgrammability.dylib = 076704cf, ~/rung3/us_f7e3be71/sbs/... = 17b6fbb0 (same code and data, differ only in install name / string table). All rebuilt addresses below are the same-named symbols in that image's symbol table (for the VT_*/TTYPE_* cells: the PTR_*_a7b7xxxx symbol with the stock address suffix). NOT run (G5 busy with H's j320/j321 scans); static address resolution only.
+Data cells moved 8 bytes against the earlier d230ada0/fbb8ab13 files (_cpp 0xeae40 -> 0xeae38, _gPollAllocThreadData 0xeb848 -> 0xeb840, _yytext 0xeb8c8 -> 0xeb8c0, ptrTo_eofScan 0xeae3c -> 0xeae34, VT_* 0xec14c.. -> 0xec144.., TTYPE_VT 0xec140 -> 0xec138, TTYPE_CFF8 0xe93a0 -> 0xe9398); the _yy_* cells did not move.
+
+## yyparse D11/D12 directed run (G aa40012a, retargeted)
+Unchanged from aa40012a (copied, same md5): cases_d11.txt 790eb3e8ccd6204aa4bb56eccc7bd561, spec_d11_tpl.txt 715d0b62c917c642f53dcd139431f59b, dr_drive.py 35f6f03c93e3b70ce77a8625d9fefc03, maskheap.txt 75fa35bbc95cbc7f072c1cdd8e3f6344.
+Harness: G5 ~/rung3/g181_g1/fnfuzz_gcall2 md5 3956280df83eadf4ab9a678c175f0141 (source fnfuzz_gcall2.c 8cbfd92c796a49b0c9830f6133fed325), driven by gc_run.sh via dr_drive.py (this is the aa40012a harness; it is NOT fnfuzz_cov).
+New for the head: led_d11r_h076.tsv 5182c889ed75d28fca66d1338a29402e (rows' rebuilt addresses: _AddAtom 0xdb40 (#anchor), _InitCPP 0xec70, _InitPreprocessor 0x112a0, _ScanFromString 0x11410, yyparse 0x316d0, _ResetPreprocessor 0x11040), data_g2_h076.tsv 88cafb2b97579b659c36d87cf424fe36, data_g2sc_h076.tsv f4120603c973ef67ca01c48e5d380143 (= existing data_g2sc.tsv, the sc control is stock-vs-stock-copy).
+Invocation (as in aa40012a, run from ~/rung3/g181_g1 with these files copied there): `DATA=data_g2_h076.tsv GB=$HOME/rung3/us_f7e3be71/glprog/libGLProgrammability.dylib MH=$(cat maskheap.txt) python3 dr_drive.py d11 spec_d11_tpl.txt led_d11r_h076.tsv $GB yyparse 1 <ROTOFF>` (positional args: TAG SPECTPL LED GB ROWS IMP ROTOFF). ROTOFF = a head offset of a different function (aa40012a used the value in README out/summary). The sc leg reads data_g2sc.tsv hard-coded in gc_run.sh (file identical, md5 above).
+Anchor: the `#anchor _AddAtom` line carries the head address 0xdb40; a wrong anchor makes every trial fault (earlier lesson).
+Reminder: this run covers 278/1694 yyparse blocks stock-side and is not a differential for the rest of the function (ledger note); r3 status differs between stock and head by design for the D12 array cases.
+
+## _PopEofSrc glp_g1 (G c4eed96b, retargeted)
+Spec unchanged: glp_g1_spec.txt c72b4ff6d30108957836c04c50a55083 (cells are named, resolved through the data file).
+New: data_glp2_h076.tsv c58d587a35ec6e44d12e0f2de6b9b960 (use in place of data_glp2_b7.tsv; the sc control file data_glp2_b7sc.tsv 85343ff8d22c9fec490166f33036abb1 is unchanged), led_rzpop_h076.tsv 601a05f5773b50bbc502e85b42ac238f (#anchor _AddAtom 0xdb40, _ChkCorrectElseNesting 0xe1b0, _PopEofSrc 0xf6f0; stock addrs unchanged).
+Note: the head _PopEofSrc is 128 bytes (stock 80 / fbb8ab13 64): the earlier tail-call fix result (real 0 differ on d230ada0) does not transfer; the head leg must be rerun and the control rot leg too.
