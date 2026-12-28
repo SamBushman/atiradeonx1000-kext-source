@@ -1,0 +1,47 @@
+# j285 (v5 15 rows + v3 8 rows, spec md5 443f8c62 / ee35c8ad, data tpc_h7b.data) coverage evaluation by glp_cov_eval.py + status digests (real/sc/rot: count stock_st rebuilt_st)
+TParseContext__addConstMatrixNode trials 54 realDT 54 stock0 0 blocks 31/44 uncov ['97b9f778', '97b9f838', '97b9f850', '97b9f860', '97b9f868']
+TParseContext__addConstStruct trials 100 realDT 100 stock0 0 blocks 5/47 uncov ['97b9fa1c', '97b9fa34', '97b9fa58', '97b9fa5c', '97b9fa68']
+TParseContext__arrayErrorCheck trials 98 realDT 6 stock0 0 blocks 14/104 uncov ['97b9c294', '97b9c2a8', '97b9c2c4', '97b9c2e0', '97b9c2e8']
+TParseContext__canNodeBeRemoved trials 51 realDT 51 stock0 0 blocks 6/15 uncov ['97b9e99c', '97b9e9b0', '97b9e9c4', '97b9e9d0', '97b9e9e4']
+TParseContext__constructBuiltIn trials 100 realDT 0 stock0 100 blocks 7/24 uncov ['97b9ee18', '97b9ee70', '97b9ee78', '97b9ee80', '97b9eeb0']
+TParseContext__constructStruct trials 70 realDT 70 stock0 0 blocks 21/21 uncov []
+TParseContext__containsSampler trials 100 realDT 0 stock0 100 blocks 6/11 uncov ['97b9be40', '97b9be4c', '97b9be5c', '97b9be68', '97b9be6c']
+TParseContext__executeInitializer trials 37 realDT 37 stock0 0 blocks 21/166 uncov ['97b9dc90', '97b9dca4', '97b9dcc0', '97b9dce0', '97b9dce8']
+TParseContext__extensionErrorCheck trials 0 realDT 0 stock0 0 blocks 0/55 uncov ['97b9d4b0', '97b9d4b8', '97b9d4d8', '97b9d4fc', '97b9d50c']
+TParseContext__findFunction trials 100 realDT 100 stock0 0 blocks 11/19 uncov ['97b9da94', '97b9dac8', '97b9daf8', '97b9db0c', '97b9db18']
+TParseContext__globalErrorCheck trials 100 realDT 0 stock0 100 blocks 5/5 uncov []
+TParseContext__initializeExtensionBehavior trials 50 realDT 50 stock0 0 blocks 19/23 uncov ['97b9fd64', '97b9fd80', '97b9fdf8', '97b9fe38']
+TParseContext__insertBuiltInArrayAtGlobalLevel trials 0 realDT 0 stock0 0 blocks 0/30 uncov ['97b9be9c', '97b9bea4', '97b9bebc', '97b9bec8', '97b9bed8']
+TParseContext__integerErrorCheck trials 100 realDT 0 stock0 100 blocks 7/9 uncov ['97b9af94', '97b9afa8']
+TParseContext__lValueErrorCheck trials 64 realDT 64 stock0 0 blocks 27/62 uncov ['97b9ab44', '97b9ab4c', '97b9ab54', '97b9ab58', '97b9ab68']
+TParseContext__nonInitErrorCheck trials 47 realDT 47 stock0 0 blocks 20/36 uncov ['97b9d01c', '97b9d034', '97b9d0fc', '97b9d110', '97b9d12c']
+TParseContext__paramErrorCheck trials 100 realDT 0 stock0 100 blocks 15/16 uncov ['97b9d478']
+TParseContext__parameterSamplerErrorCheck trials 100 realDT 0 stock0 100 blocks 4/11 uncov ['97b9bd60', '97b9bd74', '97b9bd7c', '97b9bd90', '97b9bd9c']
+TParseContext__parseMatrixFields trials 0 realDT 0 stock0 0 blocks 0/27 uncov ['97b9a5e8', '97b9a600', '97b9a630', '97b9a650', '97b9a660']
+TParseContext__parseVectorFields trials 0 realDT 0 stock0 0 blocks 0/42 uncov ['97b9a31c', '97b9a32c', '97b9a350', '97b9a36c', '97b9a394']
+TParseContext__samplerErrorCheck trials 100 realDT 0 stock0 100 blocks 4/12 uncov ['97b9bc00', '97b9bc08', '97b9bc14', '97b9bc1c', '97b9bc48']
+TParseContext__structQualifierErrorCheck trials 100 realDT 0 stock0 100 blocks 8/11 uncov ['97b9bcc0', '97b9bcc8', '97b9bce8']
+TParseContext__unaryOpError trials 0 realDT 0 stock0 0 blocks 0/2 uncov ['97b9aa14', '97b9aa1c']
+DIGEST TParseContext__addConstMatrixNode real:   3 0 10;  10 10 10;  44 31 10; | sc:   3 0 0;  10 10 10;  44 31 31; | rot:   3 0 10;  10 10 10;  44 31 10;
+DIGEST TParseContext__addConstStruct real:  57 10 10;  43 31 10; | sc:  57 10 10;  43 31 31; | rot:  57 10 10;  43 31 10;
+DIGEST TParseContext__arrayErrorCheck real:   2 0 10;  92 10 10;   6 31 10; | sc:   2 0 0;  92 10 10;   6 31 31; | rot:   2 0 10;  92 10 10;   6 31 10;
+DIGEST TParseContext__canNodeBeRemoved real:  49 0 10;  51 31 10; | sc:  49 0 0;  51 31 31; | rot:  49 0 10;  51 31 10;
+DIGEST TParseContext__constructBuiltIn real: 100 0 0; | sc: 100 0 0; | rot:  79 0 0;  21 0 11;
+DIGEST TParseContext__constructStruct real:  10 0 10;  18 10 10;  52 31 10; | sc:  10 0 0;  18 10 10;  52 31 31; | rot:  10 0 10;  18 10 10;  52 31 10;
+DIGEST TParseContext__containsSampler real: 100 0 0; | sc: 100 0 0; | rot:  50 0 0;  50 0 10;
+DIGEST TParseContext__executeInitializer real:  63 0 10;  37 10 10; | sc:  63 0 0;  37 10 10; | rot:  63 0 10;  37 10 10;
+DIGEST TParseContext__extensionErrorCheck real: 100 0 10; | sc: 100 0 0; | rot: 100 0 10;
+DIGEST TParseContext__findFunction real:  57 10 10;  43 31 10; | sc:  57 10 10;  43 31 31; | rot:  57 10 10;  43 31 10;
+DIGEST TParseContext__globalErrorCheck real: 100 0 0; | sc: 100 0 0; | rot: 100 0 10;
+DIGEST TParseContext__initializeExtensionBehavior real:  50 0 10;  50 10 10; | sc:  50 0 0;  50 10 10; | rot:  50 0 10;  50 10 10;
+DIGEST TParseContext__insertBuiltInArrayAtGlobalLevel real: 100 0 10; | sc: 100 0 0; | rot: 100 0 10;
+DIGEST TParseContext__integerErrorCheck real: 100 0 0; | sc: 100 0 0; | rot: 100 0 0;
+DIGEST TParseContext__lValueErrorCheck real:  36 0 10;  12 10 10;  52 31 10; | sc:  36 0 0;  12 10 10;  52 31 31; | rot:  36 0 10;  12 10 10;  52 31 10;
+DIGEST TParseContext__nonInitErrorCheck real:  53 0 10;  47 10 10; | sc:  53 0 0;  47 10 10; | rot:  53 0 10;  47 10 10;
+DIGEST TParseContext__paramErrorCheck real: 100 0 0; | sc: 100 0 0; | rot: 100 0 0;
+DIGEST TParseContext__parameterSamplerErrorCheck real: 100 0 0; | sc: 100 0 0; | rot:  80 0 0;  14 0 10;   5 0 11;   1 0 31;
+DIGEST TParseContext__parseMatrixFields real: 100 0 10; | sc: 100 0 0; | rot: 100 0 10;
+DIGEST TParseContext__parseVectorFields real: 100 0 10; | sc: 100 0 0; | rot: 100 0 10;
+DIGEST TParseContext__samplerErrorCheck real: 100 0 0; | sc: 100 0 0; | rot: 100 0 0;
+DIGEST TParseContext__structQualifierErrorCheck real: 100 0 0; | sc: 100 0 0; | rot: 100 0 0;
+DIGEST TParseContext__unaryOpError real: 100 0 10; | sc: 100 0 0; | rot: 100 0 10;

@@ -1,0 +1,7 @@
+# j309 (v6 spec cdde7545, data tpc_h7v6.data: SRD_a7b7ba1c a7b7ba1c eb840 + _cpp a7b7b014 000eae38 (head nm / disassembly-verified cell)); status digests real/sc/rot
+findFunction real:   57 10 10;  43 31 31;
+findFunction sc:   57 10 10;  43 31 31;
+findFunction rot:   57 10 0;  43 31 10;
+initializeExtensionBehavior real:   50 0 0;  50 10 10;
+initializeExtensionBehavior sc:   50 0 0;  50 10 10;
+initializeExtensionBehavior rot:   35 0 10;  13 0 11;   2 0 31;  34 10 10;  10 10 11;   6 10 31;
