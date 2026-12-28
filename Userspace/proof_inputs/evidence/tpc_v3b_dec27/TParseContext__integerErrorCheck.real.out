@@ -1,0 +1,36 @@
+AT TParseContext__integerErrorCheck         trial 0 mode 0: stock st=0 r3=00000001 dg=ea36ac9d | rebuilt st=0 r3=00000001 dg=ea36ac9d | args 50001000 50001b60 50001d60 46c 4000000
+AT TParseContext__integerErrorCheck         trial 1 mode 0: stock st=0 r3=00000001 dg=d5a25e70 | rebuilt st=0 r3=00000001 dg=d5a25e70 | args 50001000 50001b60 50001d60 664 fffffff5
+AT TParseContext__integerErrorCheck         trial 2 mode 0: stock st=0 r3=00000001 dg=5eb314e6 | rebuilt st=0 r3=00000001 dg=5eb314e6 | args 50001000 50001b60 50001d60 3 62a13a1e
+AT TParseContext__integerErrorCheck         trial 3 mode 0: stock st=0 r3=00000001 dg=9d422ddf | rebuilt st=0 r3=00000001 dg=9d422ddf | args 50001000 50001b60 50001d60 0 1
+AT TParseContext__integerErrorCheck         trial 4 mode 0: stock st=0 r3=00000001 dg=5aecc239 | rebuilt st=0 r3=00000001 dg=5aecc239 | args 50001000 50001b60 50001d60 3b3c985a e95dfb2a
+AT TParseContext__integerErrorCheck         trial 5 mode 0: stock st=0 r3=00000001 dg=6b7abc85 | rebuilt st=0 r3=00000001 dg=6b7abc85 | args 50001000 50001b60 50001d60 367c768a fffffffa
+AT TParseContext__integerErrorCheck         trial 6 mode 0: stock st=0 r3=00000001 dg=92ebc0fc | rebuilt st=0 r3=00000001 dg=92ebc0fc | args 50001000 50001b60 50001d60 0 43d
+AT TParseContext__integerErrorCheck         trial 7 mode 0: stock st=0 r3=00000001 dg=c93bc338 | rebuilt st=0 r3=00000001 dg=c93bc338 | args 50001000 50001b60 50001d60 0 0
+AT TParseContext__integerErrorCheck         trial 8 mode 0: stock st=0 r3=00000001 dg=8faaab09 | rebuilt st=0 r3=00000001 dg=8faaab09 | args 50001000 50001b60 50001d60 80000000 c0b7c114
+AT TParseContext__integerErrorCheck         trial 9 mode 0: stock st=0 r3=00000001 dg=26d87e98 | rebuilt st=0 r3=00000001 dg=26d87e98 | args 50001000 50001b60 50001d60 ff 500bbbe0
+AT TParseContext__integerErrorCheck         trial 10 mode 0: stock st=0 r3=00000001 dg=c9250d23 | rebuilt st=0 r3=00000001 dg=c9250d23 | args 50001000 50001b60 50001d60 fffffff7 5017289c
+AT TParseContext__integerErrorCheck         trial 11 mode 0: stock st=0 r3=00000001 dg=7e2fae48 | rebuilt st=0 r3=00000001 dg=7e2fae48 | args 50001000 50001b60 50001d60 0 5017f0cc
+AT TParseContext__integerErrorCheck         trial 12 mode 0: stock st=0 r3=00000001 dg=d5f2cff0 | rebuilt st=0 r3=00000001 dg=d5f2cff0 | args 50001000 50001b60 50001d60 1e4c3d2d 7f
+AT TParseContext__integerErrorCheck         trial 13 mode 0: stock st=0 r3=00000001 dg=6cff57c4 | rebuilt st=0 r3=00000001 dg=6cff57c4 | args 50001000 50001b60 50001d60 1000 20000000
+AT TParseContext__integerErrorCheck         trial 14 mode 0: stock st=0 r3=00000001 dg=ebb03dbc | rebuilt st=0 r3=00000001 dg=ebb03dbc | args 50001000 50001b60 50001d60 0 10
+AT TParseContext__integerErrorCheck         trial 15 mode 0: stock st=0 r3=00000001 dg=6d7e9e1f | rebuilt st=0 r3=00000001 dg=6d7e9e1f | args 50001000 50001b60 50001d60 2000000 4
+AT TParseContext__integerErrorCheck         trial 16 mode 0: stock st=0 r3=00000001 dg=2f6561f8 | rebuilt st=0 r3=00000001 dg=2f6561f8 | args 50001000 50001b60 50001d60 7 6e82e211
+AT TParseContext__integerErrorCheck         trial 17 mode 0: stock st=0 r3=00000001 dg=17b14c89 | rebuilt st=0 r3=00000001 dg=17b14c89 | args 50001000 50001b60 50001d60 0 8000000
+AT TParseContext__integerErrorCheck         trial 18 mode 0: stock st=0 r3=00000001 dg=bab77e09 | rebuilt st=0 r3=00000001 dg=bab77e09 | args 50001000 50001b60 50001d60 fffffff1 0
+AT TParseContext__integerErrorCheck         trial 19 mode 0: stock st=0 r3=00000001 dg=e1c952e2 | rebuilt st=0 r3=00000001 dg=e1c952e2 | args 50001000 50001b60 50001d60 10000000 80000
+AT TParseContext__integerErrorCheck         trial 20 mode 0: stock st=0 r3=00000001 dg=e94a3fa8 | rebuilt st=0 r3=00000001 dg=e94a3fa8 | args 50001000 50001b60 50001d60 0 f80
+AT TParseContext__integerErrorCheck         trial 21 mode 0: stock st=0 r3=00000001 dg=8651eb58 | rebuilt st=0 r3=00000001 dg=8651eb58 | args 50001000 50001b60 50001d60 dc4aa986 4f5
+AT TParseContext__integerErrorCheck         trial 22 mode 0: stock st=0 r3=00000001 dg=0654edda | rebuilt st=0 r3=00000001 dg=0654edda | args 50001000 50001b60 50001d60 9 cbebcf5d
+AT TParseContext__integerErrorCheck         trial 23 mode 0: stock st=0 r3=00000001 dg=0f597851 | rebuilt st=0 r3=00000001 dg=0f597851 | args 50001000 50001b60 50001d60 fffffff8 1ffff
+AT TParseContext__integerErrorCheck         trial 24 mode 0: stock st=0 r3=00000001 dg=f1e344c5 | rebuilt st=0 r3=00000001 dg=f1e344c5 | args 50001000 50001b60 50001d60 0 50483754
+AT TParseContext__integerErrorCheck         trial 25 mode 0: stock st=0 r3=00000001 dg=9e8dd01a | rebuilt st=0 r3=00000001 dg=9e8dd01a | args 50001000 50001b60 50001d60 7b5 2
+AT TParseContext__integerErrorCheck         trial 26 mode 0: stock st=0 r3=00000001 dg=2de7055e | rebuilt st=0 r3=00000001 dg=2de7055e | args 50001000 50001b60 50001d60 3ffffff 0
+AT TParseContext__integerErrorCheck         trial 27 mode 0: stock st=0 r3=00000001 dg=adec6155 | rebuilt st=0 r3=00000001 dg=adec6155 | args 50001000 50001b60 50001d60 3ffff f
+AT TParseContext__integerErrorCheck         trial 28 mode 0: stock st=0 r3=00000001 dg=f0568902 | rebuilt st=0 r3=00000001 dg=f0568902 | args 50001000 50001b60 50001d60 1 40000000
+AT TParseContext__integerErrorCheck         trial 29 mode 0: stock st=0 r3=00000001 dg=6b29e2aa | rebuilt st=0 r3=00000001 dg=6b29e2aa | args 50001000 50001b60 50001d60 0 c
+RUN TParseContext__integerErrorCheck         30/30 trials ran to the end in both images (0 trials needed patches)
+IMP TParseContext__integerErrorCheck         live 30/30 trials (0 ended in a fault in both images), 534 calls, imports: malloc pthread_mutex_unlock pthread_mutex_lock
+lazystock2: 30 second stock runs skipped (trials where stock and rebuilt agreed)
+interposer: 1 of 1 functions reached at least one stubbed import in a trial that ended normally in both images
+fnfuzz: 1 functions, 30 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS

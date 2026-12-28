@@ -1,0 +1,37 @@
+AT TParseContext__initializeExtensionBehavior trial 0 mode 0: stock st=10 r3=00000000 dg=385e48e7 | rebuilt st=10 r3=00000000 dg=385e48e7 | args 50001000 5040c6c0 440 6 0
+AT TParseContext__initializeExtensionBehavior trial 1 mode 0: stock st=10 r3=00000000 dg=d8f12fa7 | rebuilt st=10 r3=00000000 dg=d8f12fa7 | args 50001000 50343170 0 20ceb03b 0
+AT TParseContext__initializeExtensionBehavior trial 2 mode 0: stock st=10 r3=00000000 dg=f93bca2a | rebuilt st=10 r3=00000000 dg=f93bca2a | args 50001000 501240d0 eb5 e07 fffffff9
+AT TParseContext__initializeExtensionBehavior trial 3 mode 0: stock st=10 r3=00000000 dg=cb0bbd5d | rebuilt st=10 r3=00000000 dg=cb0bbd5d | args 50001000 50147640 b3b8cc5 0 0
+AT TParseContext__initializeExtensionBehavior trial 4 mode 0: stock st=10 r3=00000000 dg=2b98ce4d | rebuilt st=10 r3=00000000 dg=2b98ce4d | args 50001000 50412f20 504acac0 ffffffff 3ff
+AT TParseContext__initializeExtensionBehavior trial 5 mode 0: stock st=10 r3=00000000 dg=b69c1883 | rebuilt st=10 r3=00000000 dg=b69c1883 | args 50001000 5044dd70 569 0 503e0b94
+AT TParseContext__initializeExtensionBehavior trial 6 mode 0: stock st=10 r3=00000000 dg=df8dd71b | rebuilt st=10 r3=00000000 dg=df8dd71b | args 50001000 d6e 5019f5a0 3 0
+AT TParseContext__initializeExtensionBehavior trial 7 mode 0: stock st=10 r3=00000000 dg=96d5c67c | rebuilt st=10 r3=00000000 dg=96d5c67c | args 50001000 400000 505 3ffff c39d7e51
+AT TParseContext__initializeExtensionBehavior trial 8 mode 0: stock st=10 r3=00000000 dg=26f8f168 | rebuilt st=10 r3=00000000 dg=26f8f168 | args 50001000 919 80 501c13a0 20000000
+AT TParseContext__initializeExtensionBehavior trial 9 mode 0: stock st=10 r3=00000000 dg=4f4d5536 | rebuilt st=10 r3=00000000 dg=4f4d5536 | args 50001000 d8f15ba3 9259f0fa 5000e140 fffffff6
+AT TParseContext__initializeExtensionBehavior trial 10 mode 0: stock st=10 r3=00000000 dg=c8991a1a | rebuilt st=10 r3=00000000 dg=c8991a1a | args 50001000 50339d60 5047af30 fffffff2 f
+AT TParseContext__initializeExtensionBehavior trial 11 mode 0: stock st=10 r3=00000000 dg=3b5f78ca | rebuilt st=10 r3=00000000 dg=3b5f78ca | args 50001000 501a89f0 0 0 80000000
+AT TParseContext__initializeExtensionBehavior trial 12 mode 0: stock st=10 r3=00000000 dg=0fe46456 | rebuilt st=10 r3=00000000 dg=0fe46456 | args 50001000 5049b6f0 814d1461 3 79269e05
+AT TParseContext__initializeExtensionBehavior trial 13 mode 0: stock st=10 r3=00000000 dg=8e66fa86 | rebuilt st=10 r3=00000000 dg=8e66fa86 | args 50001000 5045b220 8 8 0
+AT TParseContext__initializeExtensionBehavior trial 14 mode 0: stock st=10 r3=00000000 dg=beac28f9 | rebuilt st=10 r3=00000000 dg=beac28f9 | args 50001000 20 50147c40 0 7
+AT TParseContext__initializeExtensionBehavior trial 15 mode 0: stock st=10 r3=00000000 dg=ad1016b3 | rebuilt st=10 r3=00000000 dg=ad1016b3 | args 50001000 5004b7cc 501ad8d0 503c241c 43200f11
+AT TParseContext__initializeExtensionBehavior trial 16 mode 0: stock st=10 r3=00000000 dg=9112d06f | rebuilt st=10 r3=00000000 dg=9112d06f | args 50001000 fffffff 1ffffff 502c5330 0
+AT TParseContext__initializeExtensionBehavior trial 17 mode 0: stock st=10 r3=00000000 dg=5ca4f7b2 | rebuilt st=10 r3=00000000 dg=5ca4f7b2 | args 50001000 502ff2d0 10000 7 0
+AT TParseContext__initializeExtensionBehavior trial 18 mode 0: stock st=10 r3=00000000 dg=ef007f58 | rebuilt st=10 r3=00000000 dg=ef007f58 | args 50001000 50326460 503deda0 2de fe5
+AT TParseContext__initializeExtensionBehavior trial 19 mode 0: stock st=10 r3=00000000 dg=4abec022 | rebuilt st=10 r3=00000000 dg=4abec022 | args 50001000 50080840 10000 6 cd6
+AT TParseContext__initializeExtensionBehavior trial 20 mode 0: stock st=10 r3=00000000 dg=ceeb2a79 | rebuilt st=10 r3=00000000 dg=ceeb2a79 | args 50001000 10e54cbf 70136ec8 50387410 fffffff6
+AT TParseContext__initializeExtensionBehavior trial 21 mode 0: stock st=10 r3=00000000 dg=e1c339e7 | rebuilt st=10 r3=00000000 dg=e1c339e7 | args 50001000 5036e4b8 ce4 502105d4 504df340
+AT TParseContext__initializeExtensionBehavior trial 22 mode 0: stock st=10 r3=00000000 dg=d81504a2 | rebuilt st=10 r3=00000000 dg=d81504a2 | args 50001000 50495270 20 b 502c0ce4
+AT TParseContext__initializeExtensionBehavior trial 23 mode 0: stock st=10 r3=00000000 dg=73cd58d2 | rebuilt st=10 r3=00000000 dg=73cd58d2 | args 50001000 e6b85860 20000 800000 1000
+AT TParseContext__initializeExtensionBehavior trial 24 mode 0: stock st=10 r3=00000000 dg=37c2f3d9 | rebuilt st=10 r3=00000000 dg=37c2f3d9 | args 50001000 5012a780 0 80000000 0
+AT TParseContext__initializeExtensionBehavior trial 25 mode 0: stock st=10 r3=00000000 dg=9b68616b | rebuilt st=10 r3=00000000 dg=9b68616b | args 50001000 50195220 3 812 fffffffb
+AT TParseContext__initializeExtensionBehavior trial 26 mode 0: stock st=10 r3=00000000 dg=09687d98 | rebuilt st=10 r3=00000000 dg=09687d98 | args 50001000 500136e0 a 3fff ffffffff
+AT TParseContext__initializeExtensionBehavior trial 27 mode 0: stock st=10 r3=00000000 dg=052a86c1 | rebuilt st=10 r3=00000000 dg=052a86c1 | args 50001000 503010a0 10 200 200
+AT TParseContext__initializeExtensionBehavior trial 28 mode 0: stock st=10 r3=00000000 dg=32ee0e33 | rebuilt st=10 r3=00000000 dg=32ee0e33 | args 50001000 50443460 3c2508a6 501934c8 7f
+AT TParseContext__initializeExtensionBehavior trial 29 mode 0: stock st=10 r3=00000000 dg=f4af81f8 | rebuilt st=10 r3=00000000 dg=f4af81f8 | args 50001000 50071760 2 fffff 0
+RUN TParseContext__initializeExtensionBehavior 0/30 trials ran to the end in both images (27 trials needed patches)
+IMP TParseContext__initializeExtensionBehavior live 0/30 trials (30 ended in a fault in both images), 0 calls, imports: -
+UNINF TParseContext__initializeExtensionBehavior 97b9fcd8 (p->i) every one of 30 trials ended in a signal in both images
+lazystock2: 30 second stock runs skipped (trials where stock and rebuilt agreed)
+interposer: 0 of 1 functions reached at least one stubbed import in a trial that ended normally in both images
+fnfuzz: 1 functions, 30 trials (each: stock twice + rebuilt); 0 differ, 1 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS

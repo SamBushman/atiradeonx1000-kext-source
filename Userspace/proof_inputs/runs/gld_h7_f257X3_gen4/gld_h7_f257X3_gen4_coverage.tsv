@@ -1,0 +1,4 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+1013	Compiler__setBitInSelectedBlock98	2	2	-	-
+1011	Compiler__setBitInSelectedBlockB8	2	2	-	-
+1012	Compiler__setBitInSelectedBlockD8	2	2	-	-

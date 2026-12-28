@@ -1,0 +1,36 @@
+AT TParseContext__constructBuiltIn          trial 0 mode 0: stock st=0 r3=00000000 dg=6738776a | rebuilt st=0 r3=00000000 dg=6738776a | args 50001000 50001b60 1700 50001d60 50001f60
+AT TParseContext__constructBuiltIn          trial 1 mode 0: stock st=0 r3=00000000 dg=9259d6dd | rebuilt st=0 r3=00000000 dg=9259d6dd | args 50001000 50001b60 0 50001d60 50001f60
+AT TParseContext__constructBuiltIn          trial 2 mode 0: stock st=0 r3=00000000 dg=aefae58b | rebuilt st=0 r3=00000000 dg=aefae58b | args 50001000 50001b60 1700 50001d60 50001f60
+AT TParseContext__constructBuiltIn          trial 3 mode 0: stock st=0 r3=00000000 dg=3eb780b4 | rebuilt st=0 r3=00000000 dg=3eb780b4 | args 50001000 50001b60 3 50001d60 50001f60
+AT TParseContext__constructBuiltIn          trial 4 mode 0: stock st=0 r3=00000000 dg=71c0dedd | rebuilt st=0 r3=00000000 dg=71c0dedd | args 50001000 50001b60 0 50001d60 50001f60
+AT TParseContext__constructBuiltIn          trial 5 mode 0: stock st=0 r3=00000000 dg=08258c0b | rebuilt st=0 r3=00000000 dg=08258c0b | args 50001000 50001b60 1 50001d60 50001f60
+AT TParseContext__constructBuiltIn          trial 6 mode 0: stock st=0 r3=00000000 dg=06d9bcd1 | rebuilt st=0 r3=00000000 dg=06d9bcd1 | args 50001000 50001b60 4 50001d60 50001f60
+AT TParseContext__constructBuiltIn          trial 7 mode 0: stock st=0 r3=00000000 dg=1427f3f1 | rebuilt st=0 r3=00000000 dg=1427f3f1 | args 50001000 50001b60 2 50001d60 50001f60
+AT TParseContext__constructBuiltIn          trial 8 mode 0: stock st=0 r3=00000000 dg=989a7d5a | rebuilt st=0 r3=00000000 dg=989a7d5a | args 50001000 50001b60 3 50001d60 50001f60
+AT TParseContext__constructBuiltIn          trial 9 mode 0: stock st=0 r3=00000000 dg=da00a750 | rebuilt st=0 r3=00000000 dg=da00a750 | args 50001000 50001b60 0 50001d60 50001f60
+AT TParseContext__constructBuiltIn          trial 10 mode 0: stock st=0 r3=00000000 dg=60828c7e | rebuilt st=0 r3=00000000 dg=60828c7e | args 50001000 50001b60 1700 50001d60 50001f60
+AT TParseContext__constructBuiltIn          trial 11 mode 0: stock st=0 r3=00000000 dg=2df481ca | rebuilt st=0 r3=00000000 dg=2df481ca | args 50001000 50001b60 3 50001d60 50001f60
+AT TParseContext__constructBuiltIn          trial 12 mode 0: stock st=0 r3=00000000 dg=8fe8c33a | rebuilt st=0 r3=00000000 dg=8fe8c33a | args 50001000 50001b60 1 50001d60 50001f60
+AT TParseContext__constructBuiltIn          trial 13 mode 0: stock st=0 r3=00000000 dg=6db09dc5 | rebuilt st=0 r3=00000000 dg=6db09dc5 | args 50001000 50001b60 1700 50001d60 50001f60
+AT TParseContext__constructBuiltIn          trial 14 mode 0: stock st=0 r3=00000000 dg=4233fd59 | rebuilt st=0 r3=00000000 dg=4233fd59 | args 50001000 50001b60 3 50001d60 50001f60
+AT TParseContext__constructBuiltIn          trial 15 mode 0: stock st=0 r3=00000000 dg=9b39bdc7 | rebuilt st=0 r3=00000000 dg=9b39bdc7 | args 50001000 50001b60 1700 50001d60 50001f60
+AT TParseContext__constructBuiltIn          trial 16 mode 0: stock st=0 r3=00000000 dg=32a17909 | rebuilt st=0 r3=00000000 dg=32a17909 | args 50001000 50001b60 1700 50001d60 50001f60
+AT TParseContext__constructBuiltIn          trial 17 mode 0: stock st=0 r3=00000000 dg=243f6833 | rebuilt st=0 r3=00000000 dg=243f6833 | args 50001000 50001b60 1700 50001d60 50001f60
+AT TParseContext__constructBuiltIn          trial 18 mode 0: stock st=0 r3=00000000 dg=07055c0d | rebuilt st=0 r3=00000000 dg=07055c0d | args 50001000 50001b60 0 50001d60 50001f60
+AT TParseContext__constructBuiltIn          trial 19 mode 0: stock st=0 r3=00000000 dg=96ff384c | rebuilt st=0 r3=00000000 dg=96ff384c | args 50001000 50001b60 2 50001d60 50001f60
+AT TParseContext__constructBuiltIn          trial 20 mode 0: stock st=0 r3=00000000 dg=ae14b2f2 | rebuilt st=0 r3=00000000 dg=ae14b2f2 | args 50001000 50001b60 2 50001d60 50001f60
+AT TParseContext__constructBuiltIn          trial 21 mode 0: stock st=0 r3=00000000 dg=82290ca8 | rebuilt st=0 r3=00000000 dg=82290ca8 | args 50001000 50001b60 4 50001d60 50001f60
+AT TParseContext__constructBuiltIn          trial 22 mode 0: stock st=0 r3=00000000 dg=3b7e44b4 | rebuilt st=0 r3=00000000 dg=3b7e44b4 | args 50001000 50001b60 1 50001d60 50001f60
+AT TParseContext__constructBuiltIn          trial 23 mode 0: stock st=0 r3=00000000 dg=4148c544 | rebuilt st=0 r3=00000000 dg=4148c544 | args 50001000 50001b60 0 50001d60 50001f60
+AT TParseContext__constructBuiltIn          trial 24 mode 0: stock st=0 r3=00000000 dg=959a5737 | rebuilt st=0 r3=00000000 dg=959a5737 | args 50001000 50001b60 1700 50001d60 50001f60
+AT TParseContext__constructBuiltIn          trial 25 mode 0: stock st=0 r3=00000000 dg=d0bc0963 | rebuilt st=0 r3=00000000 dg=d0bc0963 | args 50001000 50001b60 1 50001d60 50001f60
+AT TParseContext__constructBuiltIn          trial 26 mode 0: stock st=0 r3=00000000 dg=bdef2901 | rebuilt st=0 r3=00000000 dg=bdef2901 | args 50001000 50001b60 4 50001d60 50001f60
+AT TParseContext__constructBuiltIn          trial 27 mode 0: stock st=0 r3=00000000 dg=db9c759f | rebuilt st=0 r3=00000000 dg=db9c759f | args 50001000 50001b60 1700 50001d60 50001f60
+AT TParseContext__constructBuiltIn          trial 28 mode 0: stock st=0 r3=00000000 dg=220753ce | rebuilt st=0 r3=00000000 dg=220753ce | args 50001000 50001b60 2 50001d60 50001f60
+AT TParseContext__constructBuiltIn          trial 29 mode 0: stock st=0 r3=00000000 dg=98338b95 | rebuilt st=0 r3=00000000 dg=98338b95 | args 50001000 50001b60 0 50001d60 50001f60
+RUN TParseContext__constructBuiltIn          30/30 trials ran to the end in both images (0 trials needed patches)
+IMP TParseContext__constructBuiltIn          live 30/30 trials (0 ended in a fault in both images), 390 calls, imports: malloc pthread_mutex_unlock pthread_mutex_lock
+lazystock2: 30 second stock runs skipped (trials where stock and rebuilt agreed)
+interposer: 1 of 1 functions reached at least one stubbed import in a trial that ended normally in both images
+fnfuzz: 1 functions, 30 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS

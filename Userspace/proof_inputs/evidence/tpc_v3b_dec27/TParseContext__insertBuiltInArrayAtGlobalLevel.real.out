@@ -1,0 +1,36 @@
+AT TParseContext__insertBuiltInArrayAtGlobalLevel trial 0 mode 0: stock st=11 r3=00000000 dg=898b075d | rebuilt st=11 r3=00000000 dg=898b075d | args 50001000 fffffff9 0 b fffffff3
+AT TParseContext__insertBuiltInArrayAtGlobalLevel trial 1 mode 0: stock st=0 r3=00000001 dg=c87937b3 | rebuilt st=0 r3=00000001 dg=c87937b3 | args 50001000 0 8000 b4fb94c4 0
+AT TParseContext__insertBuiltInArrayAtGlobalLevel trial 2 mode 0: stock st=0 r3=00000001 dg=5d01f9e2 | rebuilt st=0 r3=00000001 dg=5d01f9e2 | args 50001000 cf037f0e 7ffffff fffffffd 4000000
+AT TParseContext__insertBuiltInArrayAtGlobalLevel trial 3 mode 0: stock st=11 r3=00000000 dg=dac864a9 | rebuilt st=11 r3=00000000 dg=dac864a9 | args 50001000 500762c8 2 fffffff5 0
+AT TParseContext__insertBuiltInArrayAtGlobalLevel trial 4 mode 0: stock st=10 r3=00000000 dg=fff19d3b | rebuilt st=10 r3=00000000 dg=fff19d3b | args 50001000 50218508 502aedb0 5006fd2c bbf54d6f
+AT TParseContext__insertBuiltInArrayAtGlobalLevel trial 5 mode 0: stock st=10 r3=00000000 dg=f4c138e1 | rebuilt st=10 r3=00000000 dg=f4c138e1 | args 50001000 200000 504b5ea0 7ff fffffff2
+AT TParseContext__insertBuiltInArrayAtGlobalLevel trial 6 mode 0: stock st=10 r3=00000000 dg=73d0e8ab | rebuilt st=10 r3=00000000 dg=73d0e8ab | args 50001000 50434260 a 0 6da23fc8
+AT TParseContext__insertBuiltInArrayAtGlobalLevel trial 7 mode 0: stock st=11 r3=00000000 dg=01981ad5 | rebuilt st=11 r3=00000000 dg=01981ad5 | args 50001000 5035d2b8 100 e36a32d0 0
+AT TParseContext__insertBuiltInArrayAtGlobalLevel trial 8 mode 0: stock st=10 r3=00000000 dg=58cdcaad | rebuilt st=10 r3=00000000 dg=58cdcaad | args 50001000 501c1b50 2 8 3
+AT TParseContext__insertBuiltInArrayAtGlobalLevel trial 9 mode 0: stock st=0 r3=00000001 dg=9049effc | rebuilt st=0 r3=00000001 dg=9049effc | args 50001000 47061a7a fffffffe 5045c8f8 c7016004
+AT TParseContext__insertBuiltInArrayAtGlobalLevel trial 10 mode 0: stock st=0 r3=00000001 dg=fbedc7d7 | rebuilt st=0 r3=00000001 dg=fbedc7d7 | args 50001000 0 a7a52f6d 0 d
+AT TParseContext__insertBuiltInArrayAtGlobalLevel trial 11 mode 0: stock st=10 r3=00000000 dg=e5579079 | rebuilt st=10 r3=00000000 dg=e5579079 | args 50001000 501d98a0 434ff88f 411ccae6 7
+AT TParseContext__insertBuiltInArrayAtGlobalLevel trial 12 mode 0: stock st=10 r3=00000000 dg=498e2f28 | rebuilt st=10 r3=00000000 dg=498e2f28 | args 50001000 400 5009daa0 800000 2
+AT TParseContext__insertBuiltInArrayAtGlobalLevel trial 13 mode 0: stock st=10 r3=00000000 dg=49dded6b | rebuilt st=10 r3=00000000 dg=49dded6b | args 50001000 78e1625b 501d5a40 fffffff9 b6bd3536
+AT TParseContext__insertBuiltInArrayAtGlobalLevel trial 14 mode 0: stock st=0 r3=00000001 dg=f628ad77 | rebuilt st=0 r3=00000001 dg=f628ad77 | args 50001000 0 0 387 80000000
+AT TParseContext__insertBuiltInArrayAtGlobalLevel trial 15 mode 0: stock st=10 r3=00000000 dg=4484d9f1 | rebuilt st=10 r3=00000000 dg=4484d9f1 | args 50001000 504db9b0 504897b8 7c8 0
+AT TParseContext__insertBuiltInArrayAtGlobalLevel trial 16 mode 0: stock st=0 r3=00000001 dg=24a8b99e | rebuilt st=0 r3=00000001 dg=24a8b99e | args 50001000 3fff 50179814 502cdc3c 5045bcec
+AT TParseContext__insertBuiltInArrayAtGlobalLevel trial 17 mode 0: stock st=0 r3=00000001 dg=a37b8724 | rebuilt st=0 r3=00000001 dg=a37b8724 | args 50001000 80000000 0 ff f
+AT TParseContext__insertBuiltInArrayAtGlobalLevel trial 18 mode 0: stock st=10 r3=00000000 dg=4c5f1978 | rebuilt st=10 r3=00000000 dg=4c5f1978 | args 50001000 9b2119a3 df4a7b68 723f2ea5 50113b40
+AT TParseContext__insertBuiltInArrayAtGlobalLevel trial 19 mode 0: stock st=0 r3=00000001 dg=3cecc91e | rebuilt st=0 r3=00000001 dg=3cecc91e | args 50001000 f6439cee 80000000 fffffff5 0
+AT TParseContext__insertBuiltInArrayAtGlobalLevel trial 20 mode 0: stock st=10 r3=00000000 dg=b18e6d29 | rebuilt st=10 r3=00000000 dg=b18e6d29 | args 50001000 504c33e0 1fff 0 ffffffff
+AT TParseContext__insertBuiltInArrayAtGlobalLevel trial 21 mode 0: stock st=10 r3=00000000 dg=ec6c6dc2 | rebuilt st=10 r3=00000000 dg=ec6c6dc2 | args 50001000 503658d0 80000000 6c11f7d7 2
+AT TParseContext__insertBuiltInArrayAtGlobalLevel trial 22 mode 0: stock st=0 r3=00000001 dg=adb567f7 | rebuilt st=0 r3=00000001 dg=adb567f7 | args 50001000 b748e548 8 b 8000
+AT TParseContext__insertBuiltInArrayAtGlobalLevel trial 23 mode 0: stock st=11 r3=00000000 dg=7725b488 | rebuilt st=11 r3=00000000 dg=7725b488 | args 50001000 c0b97fd4 6 6 20000
+AT TParseContext__insertBuiltInArrayAtGlobalLevel trial 24 mode 0: stock st=0 r3=00000001 dg=639b4ac0 | rebuilt st=0 r3=00000001 dg=639b4ac0 | args 50001000 0 0 0 90e6b235
+AT TParseContext__insertBuiltInArrayAtGlobalLevel trial 25 mode 0: stock st=0 r3=00000001 dg=ff35ef1f | rebuilt st=0 r3=00000001 dg=ff35ef1f | args 50001000 a 502ca2ec 7fff 0
+AT TParseContext__insertBuiltInArrayAtGlobalLevel trial 26 mode 0: stock st=0 r3=00000001 dg=3af23541 | rebuilt st=0 r3=00000001 dg=3af23541 | args 50001000 7 e 10 0
+AT TParseContext__insertBuiltInArrayAtGlobalLevel trial 27 mode 0: stock st=10 r3=00000000 dg=f76c6964 | rebuilt st=10 r3=00000000 dg=f76c6964 | args 50001000 50028ee0 0 10 de031823
+AT TParseContext__insertBuiltInArrayAtGlobalLevel trial 28 mode 0: stock st=10 r3=00000000 dg=4fec1197 | rebuilt st=10 r3=00000000 dg=4fec1197 | args 50001000 501bd7f0 50435530 d85a0b26 fffff
+AT TParseContext__insertBuiltInArrayAtGlobalLevel trial 29 mode 0: stock st=10 r3=00000000 dg=85f75bec | rebuilt st=10 r3=00000000 dg=85f75bec | args 50001000 50053550 5005afd0 20000000 fffffff0
+RUN TParseContext__insertBuiltInArrayAtGlobalLevel 12/30 trials ran to the end in both images (30 trials needed patches)
+IMP TParseContext__insertBuiltInArrayAtGlobalLevel live 12/30 trials (18 ended in a fault in both images), 380 calls, imports: malloc pthread_mutex_unlock pthread_mutex_lock
+lazystock2: 30 second stock runs skipped (trials where stock and rebuilt agreed)
+interposer: 1 of 1 functions reached at least one stubbed import in a trial that ended normally in both images
+fnfuzz: 1 functions, 30 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS

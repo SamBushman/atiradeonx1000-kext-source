@@ -1,0 +1,36 @@
+AT TParseContext__executeInitializer        trial 0 mode 0: stock st=10 r3=00000000 dg=cf26d7e8 | rebuilt st=31 r3=00000000 dg=cf26d7e8 | args 50001000 4 50001b60 50001d60 50001f60
+AT TParseContext__executeInitializer        trial 1 mode 0: stock st=11 r3=00000000 dg=aeb505b4 | rebuilt st=11 r3=00000000 dg=aeb505b4 | args 50001000 1700 50001b60 50001d60 50001f60
+AT TParseContext__executeInitializer        trial 2 mode 0: stock st=31 r3=50344590 dg=e481d300 | rebuilt st=31 r3=50344590 dg=e481d300 | args 50001000 2 50001b60 50001d60 50001f60
+AT TParseContext__executeInitializer        trial 3 mode 0: stock st=6 r3=00000000 dg=6ace35aa | rebuilt st=6 r3=00000000 dg=6ace35aa | args 50001000 0 50001b60 50001d60 50001f60
+AT TParseContext__executeInitializer        trial 4 mode 0: stock st=11 r3=00000000 dg=addf4970 | rebuilt st=31 r3=7f800000 dg=addf4970 | args 50001000 1700 50001b60 50001d60 50001f60
+AT TParseContext__executeInitializer        trial 5 mode 0: stock st=10 r3=00000000 dg=bddc45fe | rebuilt st=10 r3=00000000 dg=bddc45fe | args 50001000 5032a850 50001b60 50001d60 50001f60
+AT TParseContext__executeInitializer        trial 6 mode 0: stock st=10 r3=00000000 dg=c1b10410 | rebuilt st=10 r3=00000000 dg=c1b10410 | args 50001000 5023e840 50001b60 50001d60 50001f60
+AT TParseContext__executeInitializer        trial 7 mode 0: stock st=10 r3=00000000 dg=8bba1fab | rebuilt st=10 r3=00000000 dg=8bba1fab | args 50001000 2 50001b60 50001d60 50001f60
+AT TParseContext__executeInitializer        trial 8 mode 0: stock st=10 r3=00000000 dg=5ba17adf | rebuilt st=10 r3=00000000 dg=5ba17adf | args 50001000 50268c60 50001b60 50001d60 50001f60
+AT TParseContext__executeInitializer        trial 9 mode 0: stock st=10 r3=00000000 dg=8eaed303 | rebuilt st=10 r3=00000000 dg=8eaed303 | args 50001000 1700 50001b60 50001d60 50001f60
+AT TParseContext__executeInitializer        trial 10 mode 0: stock st=10 r3=00000000 dg=732f3432 | rebuilt st=10 r3=00000000 dg=732f3432 | args 50001000 500cb920 50001b60 50001d60 50001f60
+AT TParseContext__executeInitializer        trial 11 mode 0: stock st=10 r3=00000000 dg=5fe1ac94 | rebuilt st=10 r3=00000000 dg=5fe1ac94 | args 50001000 502e1940 50001b60 50001d60 50001f60
+AT TParseContext__executeInitializer        trial 12 mode 0: stock st=10 r3=00000000 dg=f1f07552 | rebuilt st=10 r3=00000000 dg=f1f07552 | args 50001000 4 50001b60 50001d60 50001f60
+AT TParseContext__executeInitializer        trial 13 mode 0: stock st=10 r3=00000000 dg=f0683d2b | rebuilt st=10 r3=00000000 dg=f0683d2b | args 50001000 1 50001b60 50001d60 50001f60
+AT TParseContext__executeInitializer        trial 14 mode 0: stock st=10 r3=00000000 dg=5e974da9 | rebuilt st=10 r3=00000000 dg=5e974da9 | args 50001000 503bdee0 50001b60 50001d60 50001f60
+AT TParseContext__executeInitializer        trial 15 mode 0: stock st=6 r3=00000000 dg=184cd93d | rebuilt st=6 r3=00000000 dg=184cd93d | args 50001000 4 50001b60 50001d60 50001f60
+AT TParseContext__executeInitializer        trial 16 mode 0: stock st=10 r3=00000000 dg=b799339c | rebuilt st=10 r3=00000000 dg=b799339c | args 50001000 50445040 50001b60 50001d60 50001f60
+AT TParseContext__executeInitializer        trial 17 mode 0: stock st=10 r3=00000000 dg=ab322a6a | rebuilt st=10 r3=00000000 dg=ab322a6a | args 50001000 503378d0 50001b60 50001d60 50001f60
+AT TParseContext__executeInitializer        trial 18 mode 0: stock st=10 r3=00000000 dg=0160303a | rebuilt st=10 r3=00000000 dg=0160303a | args 50001000 4 50001b60 50001d60 50001f60
+AT TParseContext__executeInitializer        trial 19 mode 0: stock st=10 r3=00000000 dg=03224174 | rebuilt st=31 r3=0000002c dg=03224174 | args 50001000 0 50001b60 50001d60 50001f60
+AT TParseContext__executeInitializer        trial 20 mode 0: stock st=10 r3=00000000 dg=0cf9dba2 | rebuilt st=10 r3=00000000 dg=0cf9dba2 | args 50001000 500c16c0 50001b60 50001d60 50001f60
+AT TParseContext__executeInitializer        trial 21 mode 0: stock st=10 r3=00000000 dg=c2335243 | rebuilt st=10 r3=00000000 dg=c2335243 | args 50001000 50477870 50001b60 50001d60 50001f60
+AT TParseContext__executeInitializer        trial 22 mode 0: stock st=10 r3=00000000 dg=62d847bd | rebuilt st=31 r3=00000000 dg=62d847bd | args 50001000 0 50001b60 50001d60 50001f60
+AT TParseContext__executeInitializer        trial 23 mode 0: stock st=10 r3=00000000 dg=b386f2c5 | rebuilt st=10 r3=00000000 dg=b386f2c5 | args 50001000 2 50001b60 50001d60 50001f60
+AT TParseContext__executeInitializer        trial 24 mode 0: stock st=10 r3=00000000 dg=203cb4b4 | rebuilt st=10 r3=00000000 dg=203cb4b4 | args 50001000 1700 50001b60 50001d60 50001f60
+AT TParseContext__executeInitializer        trial 25 mode 0: stock st=6 r3=00000000 dg=610a9546 | rebuilt st=6 r3=00000000 dg=610a9546 | args 50001000 1700 50001b60 50001d60 50001f60
+AT TParseContext__executeInitializer        trial 26 mode 0: stock st=10 r3=00000000 dg=05c7e7c5 | rebuilt st=10 r3=00000000 dg=05c7e7c5 | args 50001000 501ff720 50001b60 50001d60 50001f60
+AT TParseContext__executeInitializer        trial 27 mode 0: stock st=6 r3=00000000 dg=ee0a91df | rebuilt st=6 r3=00000000 dg=ee0a91df | args 50001000 1 50001b60 50001d60 50001f60
+AT TParseContext__executeInitializer        trial 28 mode 0: stock st=10 r3=00000000 dg=0398a8fd | rebuilt st=31 r3=00000038 dg=0398a8fd | args 50001000 4 50001b60 50001d60 50001f60
+AT TParseContext__executeInitializer        trial 29 mode 0: stock st=10 r3=00000000 dg=4a4b556f | rebuilt st=10 r3=00000000 dg=4a4b556f | args 50001000 50311d10 50001b60 50001d60 50001f60
+RUN TParseContext__executeInitializer        0/30 trials ran to the end in both images (30 trials needed patches)
+IMP TParseContext__executeInitializer        live 0/30 trials (25 ended in a fault in both images), 0 calls, imports: -
+lazystock2: 30 second stock runs skipped (trials where stock and rebuilt agreed)
+interposer: 0 of 1 functions reached at least one stubbed import in a trial that ended normally in both images
+fnfuzz: 1 functions, 30 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS

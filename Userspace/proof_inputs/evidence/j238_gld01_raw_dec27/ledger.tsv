@@ -1,0 +1,24 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b090
+0	vec4StoreAtIndex	9bbf0	a4f00	28	0	i	-
+1	gld_transformClipPlanes	a8a00	b2e40	488	0	i	-
+2	gld_selectProgramCallback	ab900	b3520	60	0	i	-
+3	ilRecordDefinedConstantPrimary	c7290	d1f3c	88	0	i	-
+4	ilRecordDefinedConstantSecondary	c72f0	d1fb0	88	0	i	-
+5	Compiler__clearOptionBit	e07b8	f3100	36	0	i	-
+6	Compiler__setDefaultOptions	e0850	f31c0	1112	0	i	-
+7	noop_e0ea0	e0ea0	f38a0	28	iiiiiiii	i	-
+8	Compiler__resetPerStageState	e13b4	f3dc0	152	0	i	-
+9	SelectWord__clearReferencedLanes	f32cc	106400	116	pn	i	-
+10	WriteMask__fromSelectWord	f3908	106b40	96	pn	i	-
+11	IRInst__storeInvertedDestMask	f472c	107a00	124	0	i	-
+12	IRVertexFetch__initSemantics	104330	117b40	52	0	i	-
+13	HwLimits__dtor_10db58	10db58	1215e0	128	p	i	-
+14	BitSet__clearBit	10dbfc	121680	36	0	i	-
+15	HwLimits__installDefaults	10dd54	121800	120	0	i	-
+16	OpcodeSetup__mode8	11363c	127be0	84	0	i	-
+17	OpcodeSetup__mode5	113690	127c40	84	0	i	-
+18	KhanPs__vslot96_installHardwareTables	12aa58	13d670	32	0	i	-
+19	Program__markHwRegUsed	130444	144dc4	52	0	i	-
+20	RegAlloc__clearBit430	130bd4	1451c8	40	0	i	-
+21	Arena__free	193cc0	1aad60	88	0	i	-
+22	DListNode__init	1940a8	1ab260	72	p	i	-

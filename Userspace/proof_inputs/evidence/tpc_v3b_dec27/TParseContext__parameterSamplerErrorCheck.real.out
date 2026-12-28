@@ -1,0 +1,36 @@
+AT TParseContext__parameterSamplerErrorCheck trial 0 mode 0: stock st=0 r3=00000000 dg=3aea1c6f | rebuilt st=0 r3=00000000 dg=3aea1c6f | args 50001000 3 0 50001b60 6
+AT TParseContext__parameterSamplerErrorCheck trial 1 mode 0: stock st=0 r3=00000000 dg=69db4cce | rebuilt st=0 r3=00000000 dg=69db4cce | args 50001000 2 1 50001b60 4
+AT TParseContext__parameterSamplerErrorCheck trial 2 mode 0: stock st=0 r3=00000000 dg=5a55f447 | rebuilt st=0 r3=00000000 dg=5a55f447 | args 50001000 1700 4 50001b60 50157708
+AT TParseContext__parameterSamplerErrorCheck trial 3 mode 0: stock st=0 r3=00000000 dg=5d148ba0 | rebuilt st=0 r3=00000000 dg=5d148ba0 | args 50001000 1700 4 50001b60 50453b9c
+AT TParseContext__parameterSamplerErrorCheck trial 4 mode 0: stock st=0 r3=00000000 dg=851bde02 | rebuilt st=0 r3=00000000 dg=851bde02 | args 50001000 2 4 50001b60 4
+AT TParseContext__parameterSamplerErrorCheck trial 5 mode 0: stock st=0 r3=00000000 dg=b02342f5 | rebuilt st=0 r3=00000000 dg=b02342f5 | args 50001000 3 3 50001b60 fffffff6
+AT TParseContext__parameterSamplerErrorCheck trial 6 mode 0: stock st=0 r3=00000000 dg=5fe3e41b | rebuilt st=0 r3=00000000 dg=5fe3e41b | args 50001000 4 1700 50001b60 e77
+AT TParseContext__parameterSamplerErrorCheck trial 7 mode 0: stock st=0 r3=00000000 dg=b7bc7acc | rebuilt st=0 r3=00000000 dg=b7bc7acc | args 50001000 0 0 50001b60 0
+AT TParseContext__parameterSamplerErrorCheck trial 8 mode 0: stock st=0 r3=00000000 dg=b016a957 | rebuilt st=0 r3=00000000 dg=b016a957 | args 50001000 3 4 50001b60 fffffff7
+AT TParseContext__parameterSamplerErrorCheck trial 9 mode 0: stock st=0 r3=00000000 dg=6b662e83 | rebuilt st=0 r3=00000000 dg=6b662e83 | args 50001000 1 0 50001b60 0
+AT TParseContext__parameterSamplerErrorCheck trial 10 mode 0: stock st=0 r3=00000000 dg=7d73e19c | rebuilt st=0 r3=00000000 dg=7d73e19c | args 50001000 4 3 50001b60 0
+AT TParseContext__parameterSamplerErrorCheck trial 11 mode 0: stock st=0 r3=00000000 dg=3cc72c62 | rebuilt st=0 r3=00000000 dg=3cc72c62 | args 50001000 1700 4 50001b60 689c16f1
+AT TParseContext__parameterSamplerErrorCheck trial 12 mode 0: stock st=0 r3=00000000 dg=dcceba12 | rebuilt st=0 r3=00000000 dg=dcceba12 | args 50001000 4 3 50001b60 fffffff4
+AT TParseContext__parameterSamplerErrorCheck trial 13 mode 0: stock st=0 r3=00000000 dg=3b04e98b | rebuilt st=0 r3=00000000 dg=3b04e98b | args 50001000 3 0 50001b60 20
+AT TParseContext__parameterSamplerErrorCheck trial 14 mode 0: stock st=0 r3=00000000 dg=6d5d932c | rebuilt st=0 r3=00000000 dg=6d5d932c | args 50001000 0 2 50001b60 502bacc0
+AT TParseContext__parameterSamplerErrorCheck trial 15 mode 0: stock st=0 r3=00000000 dg=feeaabdd | rebuilt st=0 r3=00000000 dg=feeaabdd | args 50001000 2 1 50001b60 fffffffc
+AT TParseContext__parameterSamplerErrorCheck trial 16 mode 0: stock st=0 r3=00000000 dg=005f35bd | rebuilt st=0 r3=00000000 dg=005f35bd | args 50001000 2 1 50001b60 a7b8347b
+AT TParseContext__parameterSamplerErrorCheck trial 17 mode 0: stock st=0 r3=00000000 dg=12d73275 | rebuilt st=0 r3=00000000 dg=12d73275 | args 50001000 3 4 50001b60 fffffffc
+AT TParseContext__parameterSamplerErrorCheck trial 18 mode 0: stock st=0 r3=00000000 dg=aca2c907 | rebuilt st=0 r3=00000000 dg=aca2c907 | args 50001000 1 0 50001b60 0
+AT TParseContext__parameterSamplerErrorCheck trial 19 mode 0: stock st=0 r3=00000000 dg=089c9bdd | rebuilt st=0 r3=00000000 dg=089c9bdd | args 50001000 2 2 50001b60 1798dcf
+AT TParseContext__parameterSamplerErrorCheck trial 20 mode 0: stock st=0 r3=00000000 dg=e0af3b19 | rebuilt st=0 r3=00000000 dg=e0af3b19 | args 50001000 1 2 50001b60 503dc744
+AT TParseContext__parameterSamplerErrorCheck trial 21 mode 0: stock st=0 r3=00000000 dg=d7c2695c | rebuilt st=0 r3=00000000 dg=d7c2695c | args 50001000 4 1 50001b60 0
+AT TParseContext__parameterSamplerErrorCheck trial 22 mode 0: stock st=0 r3=00000000 dg=12736aa1 | rebuilt st=0 r3=00000000 dg=12736aa1 | args 50001000 3 1700 50001b60 0
+AT TParseContext__parameterSamplerErrorCheck trial 23 mode 0: stock st=0 r3=00000000 dg=00155974 | rebuilt st=0 r3=00000000 dg=00155974 | args 50001000 1700 3 50001b60 faa6388b
+AT TParseContext__parameterSamplerErrorCheck trial 24 mode 0: stock st=0 r3=00000000 dg=e3c8fccc | rebuilt st=0 r3=00000000 dg=e3c8fccc | args 50001000 3 3 50001b60 e17cc678
+AT TParseContext__parameterSamplerErrorCheck trial 25 mode 0: stock st=0 r3=00000000 dg=1a372df8 | rebuilt st=0 r3=00000000 dg=1a372df8 | args 50001000 4 2 50001b60 fffffffc
+AT TParseContext__parameterSamplerErrorCheck trial 26 mode 0: stock st=0 r3=00000000 dg=aebd130c | rebuilt st=0 r3=00000000 dg=aebd130c | args 50001000 0 0 50001b60 0
+AT TParseContext__parameterSamplerErrorCheck trial 27 mode 0: stock st=0 r3=00000000 dg=99f3475d | rebuilt st=0 r3=00000000 dg=99f3475d | args 50001000 4 0 50001b60 fffffff7
+AT TParseContext__parameterSamplerErrorCheck trial 28 mode 0: stock st=0 r3=00000000 dg=018c4dca | rebuilt st=0 r3=00000000 dg=018c4dca | args 50001000 0 0 50001b60 10
+AT TParseContext__parameterSamplerErrorCheck trial 29 mode 0: stock st=0 r3=00000000 dg=1d679aa3 | rebuilt st=0 r3=00000000 dg=1d679aa3 | args 50001000 2 1 50001b60 0
+RUN TParseContext__parameterSamplerErrorCheck 30/30 trials ran to the end in both images (0 trials needed patches)
+IMP TParseContext__parameterSamplerErrorCheck live 0/30 trials (0 ended in a fault in both images), 0 calls, imports: -
+lazystock2: 30 second stock runs skipped (trials where stock and rebuilt agreed)
+interposer: 0 of 1 functions reached at least one stubbed import in a trial that ended normally in both images
+fnfuzz: 1 functions, 30 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
