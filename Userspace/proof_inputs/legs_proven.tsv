@@ -68,3 +68,6 @@ gleng_h7_rr04	gleng_pt_real_legs.sh head/same/rot legs (head.legs same.legs rot.
 gleng_h7_rr05	gleng_pt_real_legs.sh head/same/rot legs (head.legs same.legs rot.legs copied), one script, identical env; inflight "sup started"
 ga_h7_smp	fnfuzz_cov head leg + fnfuzz_F344b same/rot legs in ONE script (j227_smp_gava), identical env FNFUZZ_*; inflight "sup started"
 va_h7_smp	fnfuzz_cov head leg + fnfuzz_F344b same/rot legs in ONE script (j227_smp_gava), identical env FNFUZZ_*; inflight "sup started"
+gleng_h7_rr06	gleng_pt_real_legs.sh head/same/rot legs (head.legs same.legs rot.legs copied), one script, identical env; inflight "sup started"
+gleng_h7_rr07	gleng_pt_real_legs.sh head/same/rot legs (head.legs same.legs rot.legs copied), one script, identical env; inflight "sup started"
+gleng_h7_rr08	gleng_pt_real_legs.sh head/same/rot legs (head.legs same.legs rot.legs copied), one script, identical env; inflight "sup started"

@@ -1,0 +1,19 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+1	_glMultiTexCoord1f_CompExec	95ec8	a9400	72	iid	i	-
+3	_glMultiTexCoord2f_CompExec	96048	a94e0	88	iidd	i	-
+5	_glMultiTexCoord3f_CompExec	96224	aa220	104	iiddd	i	-
+6	_glMultiTexCoord3fv_CompExec	96334	a95f0	64	iii	i	-
+7	_glMultiTexCoord4f_Comp	963a0	aa290	104	iidddd	i	-
+12	_glMultiTexCoord2iv_CompExec	969c8	aa770	64	iii	i	-
+17	_glMultiTexCoord1s_CompExec	971ac	aae30	64	iii	i	-
+21	_glMultiTexCoord3s_CompExec	97700	ab290	80	iiiii	i	-
+22	_glMultiTexCoord3sv_CompExec	978a8	ab400	64	iii	i	-
+25	_glCopyTexSubImage1D_CompExec	982cc	abdb0	96	iiiiiii	i	-
+26	_glCopyTexSubImage2D_CompExec	98c88	ac920	116	iiiiiiiii	i	-
+27	_glCopyTexSubImage3D_CompExec	99644	ad4c0	128	iiiiiiiiii	i	-
+32	_glTexGend_Comp	9c150	b2130	40	iiid	i	-
+36	_glTexGenf_Comp	9c280	b2020	36	iiid	i	-
+41	_glCopyTexImage1D_CompExec	9d4e4	afed0	104	iiiiiiii	i	-
+42	_glCopyTexImage2D_CompExec	9d8cc	b03d0	116	iiiiiiiii	i	-
+43	_glTexImage1D_CompExec	9edc8	b35e0	116	iiiiiiiii	i	-
+45	_glTexImage2D_CompExec	9f424	b3d00	128	iiiiiiiiii	i	-
