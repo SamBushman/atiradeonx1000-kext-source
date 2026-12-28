@@ -213,3 +213,5 @@ libGLProgrammability	__ZNSt16invalid_argumentD1Ev	Userspace/proof_inputs/evidenc
 libGLProgrammability	__ZNSt9exceptionD4Ev	Userspace/proof_inputs/evidence/retclass_dec28/class725.tsv	LEFTOVER
 libGLProgrammability	__ZdaPv	Userspace/proof_inputs/evidence/retclass_dec28/class725.tsv	LEFTOVER
 libGLProgrammability	__ZdlPv	Userspace/proof_inputs/evidence/retclass_dec28/class725.tsv	LEFTOVER
+libGLProgrammability	TPoolAllocator__popAll	Userspace/proof_inputs/evidence/retclass_dec28/class725_v2.tsv	LEFTOVER
+libGLProgrammability	_glpWritePrecision	Userspace/proof_inputs/evidence/retclass_dec28/class725_v2.tsv	LEFTOVER

@@ -744,7 +744,6 @@ libGLProgrammability	FunctionTable__setReturnVal	VERIFIED-DIFFERENTIAL	tier2-str
 libGLProgrammability	FunctionTable__updateForRemovingChunk	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,cc02624b:0,fbb8ab13:0	0
 libGLProgrammability	GetCompilerPoolAllocator	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,cc02624b:0,fbb8ab13:0	0
 libGLProgrammability	GetPreprocessorBuiltinString	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
-libGLProgrammability	GetResources	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
 libGLProgrammability	InitProcess	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
 libGLProgrammability	ParseFunctionStack__current	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,cc02624b:0,fbb8ab13:0	0
 libGLProgrammability	ParseFunctionStack__getCurrentNumParams	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,cc02624b:0,fbb8ab13:0	0
@@ -790,7 +789,6 @@ libGLProgrammability	TIntermTyped__setType	VERIFIED-DIFFERENTIAL	tier2-stream-id
 libGLProgrammability	TPPStreamCompiler__getTableString	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,cc02624b:0,fbb8ab13:0	0
 libGLProgrammability	TPPStreamCompiler__reset	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
 libGLProgrammability	TParseContext__recover	VERIFIED-DIFFERENTIAL	tier2-stream-identical	e548fc14:0	0
-libGLProgrammability	TPoolAllocator__popAll	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
 libGLProgrammability	TPoolAllocator__push	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
 libGLProgrammability	TType__changeQualifier	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
 libGLProgrammability	TType__getInstanceSize	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,cc02624b:0,fbb8ab13:0	0
@@ -998,7 +996,6 @@ libGLProgrammability	___register_frame_info_table_bases	VERIFIED-DIFFERENTIAL	ti
 libGLProgrammability	_add_fdes	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
 libGLProgrammability	_clearFuncInfoList	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
 libGLProgrammability	_fde_unencoded_compare	PROVEN-SEMANTIC	tier2-stream-identical	fbb8ab13:0	0
-libGLProgrammability	_glpWritePrecision	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
 libGLProgrammability	_glpWriteSourceOperandSwizzle	NOT-ESTABLISHED	INSUFFICIENT	fbb8ab13:1	1
 libGLProgrammability	_handleDigit_97bf0d2c	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
 libGLProgrammability	_handleDigit_97c05b70	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0

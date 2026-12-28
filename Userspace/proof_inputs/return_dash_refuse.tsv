@@ -254,3 +254,4 @@ libGLProgrammability	_size_of_encoded_value_97c1a2c8	REAL-RETURN
 libGLProgrammability	ncpy	REAL-RETURN
 libGLProgrammability	scpy	REAL-RETURN
 libGLProgrammability	yy_try_NUL_trans	REAL-RETURN
+libGLProgrammability	GetResources	REAL-RETURN
