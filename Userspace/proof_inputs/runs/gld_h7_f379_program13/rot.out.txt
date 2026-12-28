@@ -1,0 +1,113 @@
+DIFF Program__forwardMulOperandToUsers        e1c50 (i->i, 100 trials: 30 differ, 70 agree) trial 0 mode 0: stock st=10 r3=00000000 f1=0000000000000000 dg=7f302d46 | rebuilt st=0 r3=50001000 f1=0000000000000000 dg=7f302d46 | args 50001000 fffffffe c fccfba0e 321a3ff7 | dargs 3f4f969e3c968943 bff2c00000000000 40b6cf9249249249 0000000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DIFF Program__freeWorkArrays                  ec2e8 (i->i, 100 trials: 100 differ, 0 agree) trial 0 mode 0: stock st=0 r3=50001000 f1=0000000000000000 dg=32e40496 | rebuilt st=10 r3=00000000 f1=0000000000000000 dg=f5c45c44 | args 50001000 0 0 fffffffd 50023454 | dargs 3fe0000000000000 0000000000000000 3ff0000000000000 0000000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DT Program__ctor_ee29c                      trial 0 mode 0: stock st=0 r3=500064b4 dg=fe0ac281 | rebuilt st=0 r3=50001000 dg=4b295272 | args 50001000 50005000 8a057bc5 9a17b212 fffffff5
+DT Program__ctor_ee29c                      trial 1 mode 0: stock st=0 r3=500064b4 dg=253acef1 | rebuilt st=0 r3=50001000 dg=8d889acc | args 50001000 50005000 48d 0 24b
+DT Program__ctor_ee29c                      trial 2 mode 0: stock st=0 r3=500064b4 dg=1a9f4336 | rebuilt st=0 r3=50001000 dg=d0581917 | args 50001000 50005000 0 247 7eee6a1d
+DT Program__ctor_ee29c                      trial 3 mode 0: stock st=0 r3=500064b4 dg=84a4cc20 | rebuilt st=0 r3=50001000 dg=212efe5f | args 50001000 50005000 0 50015358 100
+DT Program__ctor_ee29c                      trial 4 mode 0: stock st=0 r3=500064b4 dg=ef1ad904 | rebuilt st=0 r3=50001000 dg=3bafa90d | args 50001000 50005000 8 a1575090 f
+DT Program__ctor_ee29c                      trial 5 mode 0: stock st=0 r3=500064b4 dg=847d3a9c | rebuilt st=31 r3=00000000 dg=c2c8d594 | args 50001000 50005000 50004484 fffffff5 de6519cd
+DT Program__ctor_ee29c                      trial 6 mode 0: stock st=0 r3=500064b4 dg=2c02c4b0 | rebuilt st=0 r3=50001000 dg=c8048268 | args 50001000 50005000 0 9e23682f fffffff7
+DT Program__ctor_ee29c                      trial 7 mode 0: stock st=0 r3=500064b4 dg=49d6799f | rebuilt st=31 r3=00000000 dg=f78f2a2a | args 50001000 50005000 500087d8 100 0
+DT Program__ctor_ee29c                      trial 8 mode 0: stock st=0 r3=500064b4 dg=9e7f1342 | rebuilt st=0 r3=50001000 dg=bc016c8f | args 50001000 50005000 f 0 50024b10
+DT Program__ctor_ee29c                      trial 9 mode 0: stock st=0 r3=500064b4 dg=8058c001 | rebuilt st=0 r3=50001000 dg=7262ef04 | args 50001000 50005000 0 fffff 4
+DT Program__ctor_ee29c                      trial 10 mode 0: stock st=0 r3=500064b4 dg=5c31c995 | rebuilt st=0 r3=50001000 dg=00a04064 | args 50001000 50005000 400000 0 4
+DT Program__ctor_ee29c                      trial 11 mode 0: stock st=0 r3=500064b4 dg=757d9cd3 | rebuilt st=0 r3=50001000 dg=e2b3455a | args 50001000 50005000 50012028 3ef63c7 54ce019
+DT Program__ctor_ee29c                      trial 12 mode 0: stock st=0 r3=500064b4 dg=ffa49441 | rebuilt st=0 r3=50001000 dg=66f37f33 | args 50001000 50005000 f 7dc9c68f 0
+DT Program__ctor_ee29c                      trial 13 mode 0: stock st=0 r3=500064b4 dg=2de9c36e | rebuilt st=0 r3=50001000 dg=d3df9397 | args 50001000 50005000 fffffff0 6 fffffff5
+DT Program__ctor_ee29c                      trial 14 mode 0: stock st=0 r3=500064b4 dg=201ba165 | rebuilt st=0 r3=50001000 dg=3948e3eb | args 50001000 50005000 0 0 5d537c91
+DT Program__ctor_ee29c                      trial 15 mode 0: stock st=0 r3=500064b4 dg=84004d5d | rebuilt st=0 r3=50001000 dg=55f141ad | args 50001000 50005000 fffffffd 1 7
+DT Program__ctor_ee29c                      trial 16 mode 0: stock st=0 r3=500064b4 dg=3fd8835b | rebuilt st=0 r3=50001000 dg=664d2882 | args 50001000 50005000 0 fffffff5 3ffffff
+DT Program__ctor_ee29c                      trial 17 mode 0: stock st=0 r3=500064b4 dg=02e90c3d | rebuilt st=0 r3=50001000 dg=14fbff70 | args 50001000 50005000 10 50006ddc 7f
+DT Program__ctor_ee29c                      trial 18 mode 0: stock st=0 r3=500064b4 dg=943feb9a | rebuilt st=0 r3=50001000 dg=82dadc65 | args 50001000 50005000 0 0 800
+DT Program__ctor_ee29c                      trial 19 mode 0: stock st=0 r3=500064b4 dg=70b28314 | rebuilt st=0 r3=50001000 dg=020421a7 | args 50001000 50005000 3 b32f0330 5001a824
+DT Program__ctor_ee29c                      trial 20 mode 0: stock st=0 r3=500064b4 dg=04c66048 | rebuilt st=0 r3=50001000 dg=02781569 | args 50001000 50005000 50012198 2e25468a fffffff6
+DT Program__ctor_ee29c                      trial 21 mode 0: stock st=0 r3=500064b4 dg=478b5081 | rebuilt st=0 r3=50001000 dg=920d75a4 | args 50001000 50005000 99c59365 2 b62b4c60
+DT Program__ctor_ee29c                      trial 22 mode 0: stock st=0 r3=500064b4 dg=012971af | rebuilt st=0 r3=50001000 dg=f1a26bcc | args 50001000 50005000 fffffffb 400000 50012e14
+DT Program__ctor_ee29c                      trial 23 mode 0: stock st=0 r3=500064b4 dg=98651d41 | rebuilt st=0 r3=50001000 dg=2f64b255 | args 50001000 50005000 0 0 bd9e99d0
+DT Program__ctor_ee29c                      trial 24 mode 0: stock st=0 r3=500064b4 dg=d48d7029 | rebuilt st=0 r3=50001000 dg=4663a9ce | args 50001000 50005000 4 4aaaf8bd 1fffffff
+DT Program__ctor_ee29c                      trial 25 mode 0: stock st=0 r3=500064b4 dg=3216e50e | rebuilt st=0 r3=50001000 dg=aad98c42 | args 50001000 50005000 0 8dd217c7 0
+DT Program__ctor_ee29c                      trial 26 mode 0: stock st=0 r3=500064b4 dg=af80df7f | rebuilt st=0 r3=50001000 dg=4a486d16 | args 50001000 50005000 100 1 2000000
+DT Program__ctor_ee29c                      trial 27 mode 0: stock st=0 r3=500064b4 dg=d4a90013 | rebuilt st=0 r3=50001000 dg=587c0b58 | args 50001000 50005000 6c73e88a 9b828016 2
+DT Program__ctor_ee29c                      trial 28 mode 0: stock st=0 r3=500064b4 dg=6a8a30a9 | rebuilt st=0 r3=50001000 dg=3accd360 | args 50001000 50005000 1 2000 8
+DT Program__ctor_ee29c                      trial 29 mode 0: stock st=0 r3=500064b4 dg=fc93dc67 | rebuilt st=0 r3=50001000 dg=23e5c101 | args 50001000 50005000 80000000 16e8cc2c 74d1b0e3
+DT Program__ctor_ee29c                      trial 30 mode 0: stock st=0 r3=500064b4 dg=d6311d21 | rebuilt st=0 r3=50001000 dg=3a58dc34 | args 50001000 50005000 e 6 3cf9171d
+DT Program__ctor_ee29c                      trial 31 mode 0: stock st=0 r3=500064b4 dg=1fdcbecb | rebuilt st=0 r3=50001000 dg=9bf26523 | args 50001000 50005000 b 1 400
+DT Program__ctor_ee29c                      trial 32 mode 0: stock st=0 r3=500064b4 dg=38c81197 | rebuilt st=0 r3=50001000 dg=da3f7305 | args 50001000 50005000 b a fd268a3e
+DT Program__ctor_ee29c                      trial 33 mode 0: stock st=0 r3=500064b4 dg=4995a4fd | rebuilt st=31 r3=00000000 dg=619b9fe1 | args 50001000 50005000 80000 fffffffd 4
+DT Program__ctor_ee29c                      trial 34 mode 0: stock st=0 r3=500064b4 dg=614e63d1 | rebuilt st=0 r3=50001000 dg=a8f631b9 | args 50001000 50005000 50019050 fff 40000000
+DT Program__ctor_ee29c                      trial 35 mode 0: stock st=0 r3=500064b4 dg=90224264 | rebuilt st=0 r3=50001000 dg=4ab8a721 | args 50001000 50005000 5000e608 5a5 f39444b7
+DT Program__ctor_ee29c                      trial 36 mode 0: stock st=0 r3=500064b4 dg=1a022703 | rebuilt st=0 r3=50001000 dg=1b47a574 | args 50001000 50005000 fffffff4 4 0
+DT Program__ctor_ee29c                      trial 37 mode 0: stock st=0 r3=500064b4 dg=14b2e9b0 | rebuilt st=0 r3=50001000 dg=66be55d7 | args 50001000 50005000 0 0 0
+DT Program__ctor_ee29c                      trial 38 mode 0: stock st=0 r3=500064b4 dg=97492dbd | rebuilt st=0 r3=50001000 dg=04cb3bd4 | args 50001000 50005000 576943cb 800 0
+DT Program__ctor_ee29c                      trial 39 mode 0: stock st=0 r3=500064b4 dg=8448ea6b | rebuilt st=0 r3=50001000 dg=1d4755df | args 50001000 50005000 1 5001d370 500118ec
+DT Program__ctor_ee29c                      trial 40 mode 0: stock st=0 r3=500064b4 dg=6b1168e5 | rebuilt st=31 r3=00000000 dg=abd067b9 | args 50001000 50005000 40000 fffffffc 0
+DT Program__ctor_ee29c                      trial 41 mode 0: stock st=0 r3=500064b4 dg=7c891b62 | rebuilt st=0 r3=50001000 dg=d25261a7 | args 50001000 50005000 fffffffd 1a2047d8 3ea
+DT Program__ctor_ee29c                      trial 42 mode 0: stock st=0 r3=500064b4 dg=9d0809b2 | rebuilt st=0 r3=50001000 dg=0752a363 | args 50001000 50005000 0 0 e
+DT Program__ctor_ee29c                      trial 43 mode 0: stock st=0 r3=500064b4 dg=ed7eb605 | rebuilt st=0 r3=50001000 dg=12870d09 | args 50001000 50005000 0 fc3c45a0 fffffff8
+DT Program__ctor_ee29c                      trial 44 mode 0: stock st=0 r3=500064b4 dg=e6446c05 | rebuilt st=0 r3=50001000 dg=7d588734 | args 50001000 50005000 a fffff 5
+DT Program__ctor_ee29c                      trial 45 mode 0: stock st=0 r3=500064b4 dg=0b202e1b | rebuilt st=0 r3=50001000 dg=42d96d25 | args 50001000 50005000 d5abd4f2 fffffff5 0
+DT Program__ctor_ee29c                      trial 46 mode 0: stock st=0 r3=500064b4 dg=b46b99a2 | rebuilt st=0 r3=50001000 dg=07883503 | args 50001000 50005000 fffffff3 b 500036a0
+DT Program__ctor_ee29c                      trial 47 mode 0: stock st=0 r3=500064b4 dg=2d9a3129 | rebuilt st=0 r3=50001000 dg=63baeb65 | args 50001000 50005000 200000 fa5f4242 200
+DT Program__ctor_ee29c                      trial 48 mode 0: stock st=0 r3=500064b4 dg=6284cd8a | rebuilt st=0 r3=50001000 dg=160e0d05 | args 50001000 50005000 8000000 0 fffffffd
+DT Program__ctor_ee29c                      trial 49 mode 0: stock st=0 r3=500064b4 dg=c43a4bb9 | rebuilt st=0 r3=50001000 dg=eb99084d | args 50001000 50005000 759bcd5d 4c5cf0f8 0
+DT Program__ctor_ee29c                      trial 50 mode 0: stock st=0 r3=500064b4 dg=d368a19f | rebuilt st=0 r3=50001000 dg=d65d526a | args 50001000 50005000 fffffffb b880d0cc 0
+DT Program__ctor_ee29c                      trial 51 mode 0: stock st=0 r3=500064b4 dg=d80158bb | rebuilt st=31 r3=00000000 dg=aa3b0422 | args 50001000 50005000 fffffffb 1 a9f74d8b
+DT Program__ctor_ee29c                      trial 52 mode 0: stock st=0 r3=500064b4 dg=086a8d2c | rebuilt st=0 r3=50001000 dg=b76c670c | args 50001000 50005000 0 0 b9265226
+DT Program__ctor_ee29c                      trial 53 mode 0: stock st=0 r3=500064b4 dg=8e74d49a | rebuilt st=0 r3=50001000 dg=15fbaed9 | args 50001000 50005000 b 10000000 0
+DT Program__ctor_ee29c                      trial 54 mode 0: stock st=0 r3=500064b4 dg=c3649d7e | rebuilt st=0 r3=50001000 dg=9c505503 | args 50001000 50005000 9 50004f38 b00df0c8
+DT Program__ctor_ee29c                      trial 55 mode 0: stock st=0 r3=500064b4 dg=f671faef | rebuilt st=0 r3=50001000 dg=c99fc2c8 | args 50001000 50005000 e 646 1
+DT Program__ctor_ee29c                      trial 56 mode 0: stock st=0 r3=500064b4 dg=70a9fd64 | rebuilt st=0 r3=50001000 dg=5b279f7f | args 50001000 50005000 f91 5 a1f4ae9c
+DT Program__ctor_ee29c                      trial 57 mode 0: stock st=0 r3=500064b4 dg=3a5d5250 | rebuilt st=0 r3=50001000 dg=be8c584f | args 50001000 50005000 500159e4 f ac7
+DT Program__ctor_ee29c                      trial 58 mode 0: stock st=0 r3=500064b4 dg=3d821270 | rebuilt st=31 r3=00000000 dg=51ac700f | args 50001000 50005000 1 4000000 800
+DT Program__ctor_ee29c                      trial 59 mode 0: stock st=0 r3=500064b4 dg=ee12e204 | rebuilt st=0 r3=50001000 dg=c277255c | args 50001000 50005000 fffffff5 0 2000
+DT Program__ctor_ee29c                      trial 60 mode 0: stock st=0 r3=500064b4 dg=4da83280 | rebuilt st=0 r3=50001000 dg=0ddad0a6 | args 50001000 50005000 df2df22b 4 6b0
+DT Program__ctor_ee29c                      trial 61 mode 0: stock st=0 r3=500064b4 dg=07f25336 | rebuilt st=0 r3=50001000 dg=1a9c8f0c | args 50001000 50005000 40 0 50024f78
+DT Program__ctor_ee29c                      trial 62 mode 0: stock st=0 r3=500064b4 dg=e25e67fa | rebuilt st=0 r3=50001000 dg=63632e39 | args 50001000 50005000 0 fff 2
+DT Program__ctor_ee29c                      trial 63 mode 0: stock st=0 r3=500064b4 dg=75f9c472 | rebuilt st=0 r3=50001000 dg=a689cc37 | args 50001000 50005000 ff 404 0
+DT Program__ctor_ee29c                      trial 64 mode 0: stock st=0 r3=500064b4 dg=3823ad84 | rebuilt st=0 r3=50001000 dg=48efc475 | args 50001000 50005000 0 0 a
+DT Program__ctor_ee29c                      trial 65 mode 0: stock st=0 r3=500064b4 dg=f26917c1 | rebuilt st=0 r3=50001000 dg=7c501e57 | args 50001000 50005000 0 a 0
+DT Program__ctor_ee29c                      trial 66 mode 0: stock st=0 r3=500064b4 dg=da5e2860 | rebuilt st=0 r3=50001000 dg=35aac9cb | args 50001000 50005000 bfb7ac4e 0 10
+DT Program__ctor_ee29c                      trial 67 mode 0: stock st=0 r3=500064b4 dg=2b3824f6 | rebuilt st=0 r3=50001000 dg=c5efd09b | args 50001000 50005000 5001af58 0 6967b064
+DT Program__ctor_ee29c                      trial 68 mode 0: stock st=0 r3=500064b4 dg=a8338cce | rebuilt st=0 r3=50001000 dg=d30b5c92 | args 50001000 50005000 fffffff6 1fff fffffff4
+DT Program__ctor_ee29c                      trial 69 mode 0: stock st=0 r3=500064b4 dg=c1f5f061 | rebuilt st=31 r3=00000000 dg=bfe1b3f5 | args 50001000 50005000 0 7 0
+DT Program__ctor_ee29c                      trial 70 mode 0: stock st=0 r3=500064b4 dg=8e6e8aca | rebuilt st=0 r3=50001000 dg=8bccb404 | args 50001000 50005000 f fffffffb d
+DT Program__ctor_ee29c                      trial 71 mode 0: stock st=0 r3=500064b4 dg=f599a534 | rebuilt st=0 r3=50001000 dg=08ff71dc | args 50001000 50005000 0 5583c1ad d
+DT Program__ctor_ee29c                      trial 72 mode 0: stock st=0 r3=500064b4 dg=87c98cb1 | rebuilt st=0 r3=50001000 dg=57f9e331 | args 50001000 50005000 7 7 0
+DT Program__ctor_ee29c                      trial 73 mode 0: stock st=0 r3=500064b4 dg=f92b29ef | rebuilt st=0 r3=50001000 dg=283efea2 | args 50001000 50005000 3 5001ab0c 40000000
+DT Program__ctor_ee29c                      trial 74 mode 0: stock st=0 r3=500064b4 dg=ad64b104 | rebuilt st=0 r3=50001000 dg=02f43641 | args 50001000 50005000 fffffffd 3ff 0
+DT Program__ctor_ee29c                      trial 75 mode 0: stock st=0 r3=500064b4 dg=92019aa3 | rebuilt st=0 r3=50001000 dg=e8b3ff1c | args 50001000 50005000 400 0 decd83bf
+DT Program__ctor_ee29c                      trial 76 mode 0: stock st=0 r3=500064b4 dg=2b848888 | rebuilt st=0 r3=50001000 dg=288e6e41 | args 50001000 50005000 5001ca30 6 5001f890
+DT Program__ctor_ee29c                      trial 77 mode 0: stock st=0 r3=500064b4 dg=28c4170b | rebuilt st=0 r3=50001000 dg=37c0e546 | args 50001000 50005000 fffffff4 9ddeb746 81d55893
+DT Program__ctor_ee29c                      trial 78 mode 0: stock st=0 r3=500064b4 dg=dd688a4a | rebuilt st=0 r3=50001000 dg=31089f25 | args 50001000 50005000 4 7296de8d 3
+DT Program__ctor_ee29c                      trial 79 mode 0: stock st=0 r3=500064b4 dg=1936b34b | rebuilt st=0 r3=50001000 dg=39350369 | args 50001000 50005000 e 0 4
+DT Program__ctor_ee29c                      trial 80 mode 0: stock st=0 r3=500064b4 dg=52dec726 | rebuilt st=0 r3=50001000 dg=7c97ccb8 | args 50001000 50005000 fffffffd 1 1fff
+DT Program__ctor_ee29c                      trial 81 mode 0: stock st=0 r3=500064b4 dg=0feb1194 | rebuilt st=0 r3=50001000 dg=7201a544 | args 50001000 50005000 53857d35 1 0
+DT Program__ctor_ee29c                      trial 82 mode 0: stock st=0 r3=500064b4 dg=a60f2154 | rebuilt st=0 r3=50001000 dg=6d0a2fb2 | args 50001000 50005000 1 0 1
+DT Program__ctor_ee29c                      trial 83 mode 0: stock st=0 r3=500064b4 dg=083f2e88 | rebuilt st=31 r3=00000000 dg=5dbf5a7d | args 50001000 50005000 0 fffffff2 e2a743fc
+DT Program__ctor_ee29c                      trial 84 mode 0: stock st=0 r3=500064b4 dg=f8f57324 | rebuilt st=0 r3=50001000 dg=6aae8190 | args 50001000 50005000 5000130c 4b90aa13 fffffff8
+DT Program__ctor_ee29c                      trial 85 mode 0: stock st=0 r3=500064b4 dg=91224418 | rebuilt st=0 r3=50001000 dg=4f1fe4ce | args 50001000 50005000 1 c5fe113 1ff
+DT Program__ctor_ee29c                      trial 86 mode 0: stock st=0 r3=500064b4 dg=ecd5a97a | rebuilt st=0 r3=50001000 dg=9f5da1db | args 50001000 50005000 b 7ffffff 1fffff
+DT Program__ctor_ee29c                      trial 87 mode 0: stock st=0 r3=500064b4 dg=b49bb427 | rebuilt st=0 r3=50001000 dg=96a14c91 | args 50001000 50005000 1ffff 4269ad91 5001857c
+DT Program__ctor_ee29c                      trial 88 mode 0: stock st=0 r3=500064b4 dg=1346988d | rebuilt st=0 r3=50001000 dg=982b2b9c | args 50001000 50005000 0 0 5d7
+DT Program__ctor_ee29c                      trial 89 mode 0: stock st=0 r3=500064b4 dg=86574fb1 | rebuilt st=0 r3=50001000 dg=ed1144d2 | args 50001000 50005000 5 4 4
+DT Program__ctor_ee29c                      trial 90 mode 0: stock st=0 r3=500064b4 dg=407c1561 | rebuilt st=0 r3=50001000 dg=f4df609b | args 50001000 50005000 b fffffff2 50005f3c
+DT Program__ctor_ee29c                      trial 91 mode 0: stock st=0 r3=500064b4 dg=4fc30c88 | rebuilt st=31 r3=00000000 dg=01a84f78 | args 50001000 50005000 0 5000b538 0
+DT Program__ctor_ee29c                      trial 92 mode 0: stock st=0 r3=500064b4 dg=be1b7b92 | rebuilt st=31 r3=00000000 dg=8e004993 | args 50001000 50005000 4204a3d 500239a0 0
+DT Program__ctor_ee29c                      trial 93 mode 0: stock st=0 r3=500064b4 dg=597515df | rebuilt st=0 r3=50001000 dg=cd83ff15 | args 50001000 50005000 0 800000 0
+DT Program__ctor_ee29c                      trial 94 mode 0: stock st=0 r3=500064b4 dg=42ff451a | rebuilt st=0 r3=50001000 dg=5385b391 | args 50001000 50005000 e4f2ad5b 9 fffffffd
+DT Program__ctor_ee29c                      trial 95 mode 0: stock st=0 r3=500064b4 dg=ebbd29eb | rebuilt st=0 r3=50001000 dg=110efdb9 | args 50001000 50005000 0 8 100000
+DT Program__ctor_ee29c                      trial 96 mode 0: stock st=0 r3=500064b4 dg=812b7f23 | rebuilt st=0 r3=50001000 dg=ff0907f5 | args 50001000 50005000 62 697 ece37160
+DT Program__ctor_ee29c                      trial 97 mode 0: stock st=0 r3=500064b4 dg=2670353b | rebuilt st=0 r3=50001000 dg=6e12e05d | args 50001000 50005000 4b190f40 4 e
+DT Program__ctor_ee29c                      trial 98 mode 0: stock st=0 r3=500064b4 dg=55e19637 | rebuilt st=0 r3=50001000 dg=37011fd9 | args 50001000 50005000 a 401 99127b56
+DT Program__ctor_ee29c                      trial 99 mode 0: stock st=0 r3=500064b4 dg=90025255 | rebuilt st=0 r3=50001000 dg=b76210e1 | args 50001000 50005000 d fffffff f
+DIFF Program__ctor_ee29c                      ee29c (pi->i, 100 trials: 100 differ, 0 agree) trial 0 mode 0: stock st=0 r3=500064b4 f1=0000000000000000 dg=fe0ac281 | rebuilt st=0 r3=50001000 f1=0000000000000000 dg=4b295272 | args 50001000 50005000 8a057bc5 9a17b212 fffffff5 | dargs bffc800000000000 4023d80000000000 3ff0000000000000 c006000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DIFF Program__pinInputRegisters               eea24 (i->i, 100 trials: 100 differ, 0 agree) trial 0 mode 0: stock st=0 r3=50001000 f1=0000000000000000 dg=5d44e39d | rebuilt st=0 r3=00000000 f1=0000000000000000 dg=eac3db95 | args 50001000 c 0 3 7 | dargs 0000000000000000 c01d100000000000 0000000000000000 c020000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DIFF Program__splitExports                    ef204 (i->i, 100 trials: 100 differ, 0 agree) trial 0 mode 0: stock st=0 r3=00000000 f1=0000000000000000 dg=db91e9e0 | rebuilt st=0 r3=50001000 f1=0000000000000000 dg=74817f64 | args 50001000 4000 e 40000000 33f | dargs 3f27dae81882adc4 3fe0000000000000 3fe0000000000000 bff0000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DIFF Program__trimOutputChain                 f019c (i->i, 100 trials: 81 differ, 19 agree) trial 1 mode 0: stock st=0 r3=50001000 f1=0000000000000000 dg=e4184288 | rebuilt st=10 r3=00000000 f1=0000000000000000 dg=e4184288 | args 50001000 5001c020 f 0 37256c60 | dargs 0000000000000000 4000000000000000 0000000000000000 0000000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DIFF Program__lowerDestinationToken           f9a58 (iipii->i, 100 trials: 99 differ, 1 agree) trial 0 mode 0: stock st=0 r3=00000000 f1=0000000000000000 dg=9112c699 | rebuilt st=10 r3=00000000 f1=0000000000000000 dg=9112c699 | args 50001000 31 5000bc80 1 ffffffff | dargs 3ff2400000000000 bff8000000000000 0000000000000000 3ff0000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DIFF Program__countUsedInterpolatorSlots      10f704 (ipi->i, 100 trials: 98 differ, 2 agree) trial 0 mode 0: stock st=0 r3=00000000 f1=0000000000000000 dg=8c4acd6f | rebuilt st=0 r3=00000000 f1=0000000000000000 dg=c871b611 | args 50001000 5000bc80 50005000 fffffff4 0 | dargs 3ff0000000000000 3fe0000000000000 40977e4924924925 4024580000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DIFF Program__isTrivialBranchRegion           12c2dc (ii->i, 100 trials: 100 differ, 0 agree) trial 0 mode 0: stock st=0 r3=00000000 f1=0000000000000000 dg=892b7a9b | rebuilt st=0 r3=5000bc80 f1=0000000000000000 dg=7278ba64 | args 50001000 5000bc80 ff 0 40000000 | dargs c004e00000000000 3fe0000000000000 3ff0000000000000 40c7dfa492492492 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DIFF Program__findOrInsertEquivalentInst      165604 (ip->i, 100 trials: 99 differ, 1 agree) trial 1 mode 0: stock st=0 r3=5000bc80 f1=0000000000000000 dg=730dc2c0 | rebuilt st=0 r3=50001000 f1=0000000000000000 dg=cb672e5d | args 50001000 5000bc80 315355a5 50018d68 fffffff4 | dargs 3fe0000000000000 4028f80000000000 0000000000000000 3ff0000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+lazystock2: 393 second stock runs skipped (trials where stock and rebuilt agreed)
+fnfuzz: 13 functions, 1300 trials (each: stock twice + rebuilt); 10 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL

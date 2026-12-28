@@ -1,0 +1,14 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b090
+1000	Program__forwardMulOperandToUsers	e1c50	f47c0	916	i	i
+1004	Program__freeWorkArrays	ec2e8	ff30c	136	i	i
+1019	Program__ctor_edd98	edd98	100a38	1216	pi	i
+1020	Program__ctor_ee29c	ee29c	100ef0	1216	pi	i
+1023	Program__pinInputRegisters	eea24	101610	556	i	i
+1026	Program__splitExports	ef204	10201c	660	i	i
+1032	Program__trimOutputChain	f019c	102f64	292	i	i
+1044	Program__lowerDestinationToken	f9a58	10c760	2736	iipii	i
+1054	Program__countUsedInterpolatorSlots	10f704	123500	376	ipi	i
+1061	Program__isPreassignedHwReg	11e948	133a50	64	ii	i
+1063	Program__tryEliminateRedundantCopy	11f2f8	1347e0	640	ipi	i
+1077	Program__isTrivialBranchRegion	12c2dc	1410cc	244	ii	i
+1102	Program__findOrInsertEquivalentInst	165604	17d00c	388	ip	i

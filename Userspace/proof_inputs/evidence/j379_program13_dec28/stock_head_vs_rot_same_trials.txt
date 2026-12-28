@@ -1,0 +1,13 @@
+Program__countUsedInterpolatorSlots           trials  98 stock st eq  98 r3 eq  98 dg eq   0 identical-stock-normal   0
+Program__ctor_edd98                           trials   0 stock st eq   0 r3 eq   0 dg eq   0 identical-stock-normal   0
+Program__ctor_ee29c                           trials 100 stock st eq 100 r3 eq 100 dg eq   0 identical-stock-normal   0
+Program__findOrInsertEquivalentInst           trials  99 stock st eq  99 r3 eq  99 dg eq   0 identical-stock-normal   0
+Program__forwardMulOperandToUsers             trials  30 stock st eq  30 r3 eq  30 dg eq   0 identical-stock-normal   0
+Program__freeWorkArrays                       trials 100 stock st eq 100 r3 eq 100 dg eq   0 identical-stock-normal   0
+Program__isPreassignedHwReg                   trials   0 stock st eq   0 r3 eq   0 dg eq   0 identical-stock-normal   0
+Program__isTrivialBranchRegion                trials 100 stock st eq 100 r3 eq 100 dg eq   0 identical-stock-normal   0
+Program__lowerDestinationToken                trials  99 stock st eq  99 r3 eq  99 dg eq   0 identical-stock-normal   0
+Program__pinInputRegisters                    trials 100 stock st eq 100 r3 eq 100 dg eq   0 identical-stock-normal   0
+Program__splitExports                         trials 100 stock st eq 100 r3 eq 100 dg eq   0 identical-stock-normal   0
+Program__trimOutputChain                      trials  81 stock st eq  81 r3 eq  81 dg eq   0 identical-stock-normal   0
+Program__tryEliminateRedundantCopy            trials   0 stock st eq   0 r3 eq   0 dg eq   0 identical-stock-normal   0

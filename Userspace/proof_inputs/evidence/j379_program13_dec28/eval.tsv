@@ -1,0 +1,14 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict
+Program__forwardMulOperandToUsers	100	0	70	0	30	0	4/67	e1c78,e1c88,e1c94,e1ca4,e1cb0,e1cc0	fail
+Program__freeWorkArrays	100	0	100	0	100	1	4/10	ec308,ec314,ec328,ec334,ec348,ec354	fail
+Program__ctor_edd98	100	0	100	0	0	0	24/24	-	fail
+Program__ctor_ee29c	100	0	100	0	100	90	24/24	-	PASS
+Program__pinInputRegisters	100	0	84	0	100	84	2/36	eea44,eea60,eea6c,eea80,eea8c,eea98	fail
+Program__splitExports	100	0	100	0	100	71	7/46	ef254,ef268,ef274,ef28c,ef294,ef2a0	fail
+Program__trimOutputChain	100	0	74	0	81	10	3/55	f01c4,f01d8,f01dc,f01e0,f01ec,f01f8	fail
+Program__lowerDestinationToken	100	0	99	0	99	0	23/220	f9a9c,f9aac,f9ae0,f9aec,f9b00,f9b38	fail
+Program__countUsedInterpolatorSlots	100	0	98	0	98	98	12/24	10f768,10f76c,10f778,10f784,10f7a4,10f7b0	fail
+Program__isPreassignedHwReg	100	0	99	0	0	0	3/5	11e960,11e968	fail
+Program__tryEliminateRedundantCopy	100	0	100	0	0	0	4/53	11f328,11f340,11f348,11f34c,11f364,11f36c	fail
+Program__isTrivialBranchRegion	100	0	100	0	100	100	4/18	12c308,12c314,12c320,12c328,12c334,12c348	fail
+Program__findOrInsertEquivalentInst	100	0	99	0	99	67	4/27	165634,16564c,16565c,16566c,165678,165688	fail
