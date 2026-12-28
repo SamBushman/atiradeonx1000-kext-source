@@ -1,0 +1,5 @@
+0	_PPCRasterOpMachineCalculateBlendingFactorsRTCAV	-	-	-	-	i
+1	_PPCRasterOpMachineUpdateStencilBufferRTCAV	-	-	-	-	i
+2	_glpWriteSizeType	-	-	-	-	i
+3	_glpWriteSizeTypePrecision	-	-	-	-	i
+4	_glpWriteTextureOperand_97be8478	-	-	-	-	i
