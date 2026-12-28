@@ -1,0 +1,9 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b090
+42015	gld_decodeProgramOperandOffset_frag_000098c8	98c8	8b40	16	iip	v
+42006	gld_decodeProgramOperandOffset_frag_0000979c	979c	8a20	16	iip	v
+42007	gld_decodeProgramOperandOffset_frag_000097ac	97ac	8a30	16	iip	v
+42008	gld_decodeProgramOperandOffset_frag_000097bc	97bc	8a40	16	iip	v
+42009	gld_decodeProgramOperandOffset_frag_000097cc	97cc	8a50	16	iip	v
+42010	gld_decodeProgramOperandOffset_frag_000097dc	97dc	8a60	16	iip	v
+42011	gld_decodeProgramOperandOffset_frag_000097ec	97ec	8a70	16	iip	v
+42012	gld_decodeProgramOperandOffset_frag_000097fc	97fc	8a80	16	iip	v

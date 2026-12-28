@@ -1,0 +1,3 @@
+# j432: native run of G's 8 gld_decodeProgramOperandOffset_frag_* rows (G5 15:43 Dec 28)
+Inputs: gld_leaf_dec28 ledger_gld_leaf_frags c9ee92b9, blocks 029c8dbc, spec e886dfc6 (G dcd97b7d4); head GLDriver 20782dd9, graph profile, 200 trials, runs a and b are same-spec repeats (head.out and rot.out md5 identical across a and b).
+Result: NOT credited. Every row shows a real DT on 200/200 trials in the head leg (stock and rebuilt return the same r3, e.g. r3=00000004, but the digest dg differs: stock 72375cd0 vs rebuilt 8844dadf on trial 0 of 000098c8). Same-copy DT 0, rot both-normal 200, blocks 1/1. G's emulator predicted 0 diffs. The diff is deterministic across the repeat, so it is not noise; cause not yet analysed (digest content differs; r3 equal).
