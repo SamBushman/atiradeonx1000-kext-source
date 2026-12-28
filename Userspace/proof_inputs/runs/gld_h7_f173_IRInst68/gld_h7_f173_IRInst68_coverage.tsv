@@ -1,0 +1,5 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+488	IRInst__replaceBodyKeepLinks	8	8	-	-
+506	IRInst__query68AndWord4fNotIn6_7	5	5	-	-
+584	IRInst__hasOperandKindClass1	8	8	-	-
+666	IRInst__getOperandSourceThroughMix	5	5	-	-

@@ -1,0 +1,5 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b090
+488	IRInst__replaceBodyKeepLinks	10ae20	11e600	200	ppp	i
+506	IRInst__query68AndWord4fNotIn6_7	10e634	122190	92	p	i
+584	IRInst__hasOperandKindClass1	12ab04	13e998	108	p	i
+666	IRInst__getOperandSourceThroughMix	1466f4	15b6a0	104	ii	i
