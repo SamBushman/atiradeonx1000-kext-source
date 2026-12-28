@@ -1,0 +1,13 @@
+ _glRotateX_Comp: NO-EVIDENCE -> VERIFIED-DIFFERENTIAL; stock-normal 100, rot both-normal 53, blocks 5/5, typed i
+ _glColor3usv_Exec: NO-EVIDENCE -> VERIFIED-DIFFERENTIAL; stock-normal 100, rot both-normal 100, blocks 4/4, typed i
+ _glColor4usv_Exec: NO-EVIDENCE -> VERIFIED-DIFFERENTIAL; stock-normal 100, rot both-normal 100, blocks 4/4, typed i
+ _glIndexf_Exec: NO-EVIDENCE -> VERIFIED-DIFFERENTIAL; stock-normal 200, rot both-normal 200, blocks 2/2, typed d
+ _glRotateZ_Comp: NO-EVIDENCE -> VERIFIED-DIFFERENTIAL; stock-normal 100, rot both-normal 100, blocks 5/5, typed i
+ _glTexCoord1d_Exec: NO-EVIDENCE -> VERIFIED-DIFFERENTIAL; stock-normal 200, rot both-normal 200, blocks 1/1, typed d
+ _glTexCoord2d_Exec: NO-EVIDENCE -> VERIFIED-DIFFERENTIAL; stock-normal 200, rot both-normal 200, blocks 1/1, typed d
+ _glTexCoord3d_Exec: NO-EVIDENCE -> VERIFIED-DIFFERENTIAL; stock-normal 200, rot both-normal 200, blocks 1/1, typed d
+ _glTexCoord4d_Exec: NO-EVIDENCE -> VERIFIED-DIFFERENTIAL; stock-normal 200, rot both-normal 200, blocks 1/1, typed d
+ _glMultiTexCoord1d_Exec: NO-EVIDENCE -> VERIFIED-DIFFERENTIAL; stock-normal 200, rot both-normal 200, blocks 1/1, typed d
+ _glMultiTexCoord2d_Exec: NO-EVIDENCE -> VERIFIED-DIFFERENTIAL; stock-normal 200, rot both-normal 200, blocks 1/1, typed d
+ _glMultiTexCoord3d_Exec: NO-EVIDENCE -> VERIFIED-DIFFERENTIAL; stock-normal 200, rot both-normal 200, blocks 1/1, typed d
+ _glMultiTexCoord4d_Exec: NO-EVIDENCE -> VERIFIED-DIFFERENTIAL; stock-normal 200, rot both-normal 200, blocks 1/1, typed d
