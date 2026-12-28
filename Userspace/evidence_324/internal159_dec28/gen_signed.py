@@ -41,5 +41,5 @@ res=[];hdr=src[:next(i for i,x in enumerate(src) if x.startswith(('type ','func 
 res+=hdr
 for b in blocks:
     if b[0].startswith('type '): res+=types[b[0].split()[1]]
-    else: res+=funcs[b[0].split()[1]]
+    elif b[0].startswith('func '): res+=funcs[b[0].split()[1]]
 open(out,'w').write('\n'.join(res)+'\n'); print(out,'added',added,'lines')

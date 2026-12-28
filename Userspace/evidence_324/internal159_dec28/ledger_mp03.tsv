@@ -1,0 +1,9 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+40172	_gleGetFrac	e1eb4	101030	208	f	i
+40173	_gleModifyPixelStencil	e6448	105480	196	ppiiiiii	i
+40174	_gleModifyPixelDepth	e650c	105570	84	pp	v
+40175	_gleModifyPixelR	e6560	107970	200	ppddddddddddd	v
+40176	_gleModifyPixelG	e6628	107a50	200	ppddddddddddd	v
+40177	_gleModifyPixelB	e66f0	107b30	200	ppddddddddddd	v
+40178	_gleModifyPixelA	e67b8	107c10	200	ppddddddddddd	v
+40179	_gleModifyPixelRGB	e6880	107cf0	488	pp	v

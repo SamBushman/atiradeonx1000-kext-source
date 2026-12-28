@@ -1,0 +1,11 @@
+_gleInsertPixel_RGBA_Int
+_gleByteFilter2
+_gleInsertPixel_ABGR_EXT_Int
+_gleShortFilter1
+_gleInsertPixel_BGRA_EXT_Int
+_gleFloatFilter1
+_gleInsertPixel_BGR_EXT_Int
+_gleFloatFilter2
+_gleInsertPixel_RGB_Int
+_gleVtxTextureCoordGenEyeST
+_gleVtxTextureCoordGenObjectST
