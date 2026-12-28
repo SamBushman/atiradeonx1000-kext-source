@@ -1,0 +1,5 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+30060	_glWindowPos2_ListExec	b18a4	c8060	68	ipdddddddd	i
+30061	_glWindowPos3_ListExec	b18e8	c80a0	48	ipdddddddd	i
+30062	_gleDrawArraysOrElementsOutOfLine_ListExec	45384	49670	1496	ipdddddddd	i
+30064	_gleSetupAndDrawArraysOrElementsOutOfLine_ListExec	44210	48e40	1568	ipdddddddd	i
