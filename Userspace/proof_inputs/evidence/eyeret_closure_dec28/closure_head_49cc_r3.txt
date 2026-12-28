@@ -1,0 +1,10 @@
+decoded 305278 words, 1375 undecodable (data/padding)
+ROOT slot 49cc site 59d4c (_gleClipPoly): 1 result items
+ROOT slot 49cc site 59d98 (_gleClipPoly): 1 result items
+ROOT slot 49cc site f4460 (_gleClipLines): 1 result items
+ROOT slot 49cc site f44bc (_gleClipLines): 1 result items
+SUMMARY head r3 slots=49cc: CONSUMERS 4, UNPROVEN/ENTRY 0, void-API terminals 0
+   CONSUMER READ@59dbc:or r0, r3, r23 via root slot 49cc call@59d68 in _gleClipPoly
+   CONSUMER READ@59dbc:or r0, r3, r23 via root slot 49cc call@59db4 in _gleClipPoly
+   CONSUMER READ@f4488:or r3, r3, r2 via root slot 49cc call@f4480 in _gleClipLines
+   CONSUMER READ@f44ec:or r3, r3, r0 via root slot 49cc call@f44dc in _gleClipLines
