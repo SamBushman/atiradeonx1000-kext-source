@@ -1,0 +1,72 @@
+GLEngine	_glColor4ub_Exec	0x1b708	CHAINED-UNRESOLVED(rerun i)	{'tail-in(caller returns it)': 1}	1
+GLEngine	_glMaterialfv_CompExec	0x39604	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glColor4f_CompExec	0x397ec	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glEnd_CompExec	0x3a0b0	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glBitmap_CompExec	0x57adc	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glBlendColor_CompExec	0x58040	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glClearAccum_CompExec	0x59c0c	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glClearColor_CompExec	0x59cfc	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glColor3dv_Exec	0x5a8ec	CHAINED-UNRESOLVED(rerun i)	{'tail-in(caller returns it)': 1, 'overwritten': 1}	1
+GLEngine	_glColor3f_CompExec	0x5aa1c	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glColor3fv_CompExec	0x5ab6c	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glColor3ub_CompExec	0x5b3f0	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glColor3ubv_Exec	0x5b4b4	CHAINED-UNRESOLVED(rerun i)	{'tail-in(caller returns it)': 1, 'overwritten': 1}	1
+GLEngine	_glColor3ubv_CompExec	0x5b50c	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glColor4d_CompExec	0x5c0dc	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glColor4dv_Exec	0x5c1b4	CHAINED-UNRESOLVED(rerun i)	{'tail-in(caller returns it)': 1, 'overwritten': 1}	1
+GLEngine	_glColor4ub_CompExec	0x5cc30	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glColor4ubv_Exec	0x5cd0c	CHAINED-UNRESOLVED(rerun i)	{'tail-in(caller returns it)': 1, 'overwritten': 1}	1
+GLEngine	_glColor4ubv_CompExec	0x5cd6c	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glIndexfv_CompExec	0x5d858	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glIndexiv_CompExec	0x5da48	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glIndexsv_CompExec	0x5dc38	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glEvalCoord1d_CompExec	0x64854	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glEvalCoord1dv_CompExec	0x648f0	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glEvalCoord1f_CompExec	0x649a8	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glEvalCoord1fv_CompExec	0x64a40	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glEvalCoord2d_CompExec	0x64b1c	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glEvalCoord2dv_CompExec	0x64be0	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glEvalCoord2f_CompExec	0x64cb4	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glEvalCoord2fv_CompExec	0x64d68	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glEvalPoint2_CompExec	0x65808	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glSetFenceAPPLE_CompExec	0x65b54	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glConvolutionParameterfv_CompExec	0x6b10c	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glConvolutionParameteri_CompExec	0x6b154	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glMap2f_CompExec	0x71890	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glMapVertexAttrib2dARB_CompExec	0x72258	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glMapGrid1f_CompExec	0x757e0	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glNormal3d_CompExec	0x7807c	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glProgramLocalParameter4dvARB_CompExec	0x7a514	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glProgramLocalParameter4fARB_CompExec	0x7a55c	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glRasterPos4f_CompExec	0x83210	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glRectf_CompExec	0x847ec	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glRectdv_CompExec	0x84c9c	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glRectfv_CompExec	0x84e0c	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glRectsv_CompExec	0x850ec	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glUniform4fARB_CompExec	0x8c60c	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glUniformMatrix3fvARB_CompExec	0x8dd60	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glCompressedTexImage1D_CompExec	0x93120	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glTexCoord1fv_CompExec	0x93b9c	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glTexCoord4f_CompExec	0x93ecc	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glDrawRangeElements_IMM_Exec	0xa9000	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glDrawRangeElementArrayAPPLE_CompExec	0xa96c4	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glVertexAttrib1fARB_Exec	0xac254	CHAINED-UNRESOLVED(rerun i)	{'tail-in(caller returns it)': 1}	1
+GLEngine	_glVertexAttrib4fARB_CompExec	0xad0fc	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glVertexAttrib1fvARB_Exec	0xad6e4	CHAINED-UNRESOLVED(rerun i)	{'overwritten': 2, 'tail-in(caller returns it)': 1}	1
+GLEngine	_glVertexAttrib1fvARB_CompExec	0xad7cc	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glVertexAttrib1dvARB_Exec	0xad83c	CHAINED-UNRESOLVED(rerun i)	{'overwritten': 2, 'tail-in(caller returns it)': 1}	1
+GLEngine	_glVertexAttrib2svARB_CompExec	0xadb20	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glVertexAttrib2fvARB_Exec	0xadb90	CHAINED-UNRESOLVED(rerun i)	{'overwritten': 2, 'tail-in(caller returns it)': 1}	1
+GLEngine	_glVertexAttrib2dvARB_Exec	0xadcf4	CHAINED-UNRESOLVED(rerun i)	{'overwritten': 2, 'tail-in(caller returns it)': 1}	1
+GLEngine	_glVertexAttrib3fvARB_Exec	0xae098	CHAINED-UNRESOLVED(rerun i)	{'overwritten': 2, 'tail-in(caller returns it)': 1}	1
+GLEngine	_glVertexAttrib3dvARB_Exec	0xae20c	CHAINED-UNRESOLVED(rerun i)	{'overwritten': 2, 'tail-in(caller returns it)': 1}	1
+GLEngine	_glVertexAttrib4uivARB_CompExec	0xaf190	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glVertexAttrib4fvARB_Exec	0xaf200	CHAINED-UNRESOLVED(rerun i)	{'overwritten': 2, 'tail-in(caller returns it)': 1}	1
+GLEngine	_glVertexAttrib4dvARB_Exec	0xaf380	CHAINED-UNRESOLVED(rerun i)	{'overwritten': 2, 'tail-in(caller returns it)': 1}	1
+GLEngine	_glWindowPos2dv_CompExec	0xb1acc	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glWindowPos2iv_CompExec	0xb2324	SLOT-ONLY(inclusive candidate)	{}	1
+GLEngine	_glWindowPos2sv_CompExec	0xb2920	SLOT-ONLY(inclusive candidate)	{}	1
+GLDriver	ildisPrintCentroidFlag	0xdca3c	NO-READ(inclusive candidate)	{'overwritten': 5}	0
+GLDriver	HwLimits__vslot24_resetBindingTables	0x10da84	SLOT-ONLY(inclusive candidate)	{}	5
+GLDriver	ValueKey__initCopy	0x1739c0	NO-REFS-UNKNOWN(rerun i)	{}	0
+GLDriver	ValueKey__rebuild	0x1745ac	CHAINED-UNRESOLVED(rerun i)	{'overwritten': 37, 'tail-in(caller returns it)': 2}	0

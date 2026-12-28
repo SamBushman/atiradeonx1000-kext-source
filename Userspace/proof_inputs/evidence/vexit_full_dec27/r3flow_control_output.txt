@@ -1,0 +1,37 @@
+PASS mr r4,r3 ['READ']
+PASS stw r3,0(r1) ['READ']
+PASS cmpwi r3,0 ['READ']
+PASS lwz r5,0(r3) base ['READ']
+PASS stw r4,8(r3) base ['READ']
+PASS addi r4,r3,1 ['READ']
+PASS addi r3,r3,1 ['READ']
+PASS lwz r3,4(r3) ['READ']
+PASS mtctr r3 ['READ']
+PASS li r3 overwrite ['overwritten']
+PASS mr r3,r4 overwrite ['overwritten']
+PASS lwz r3,0(r1) overwr ['overwritten']
+PASS unrelated then li ['overwritten']
+PASS blr leftover ['returned']
+PASS unrelated then blr ['returned']
+PASS cond read one branch ['READ', 'overwritten']
+PASS cond both overwrite ['overwritten']
+PASS cond taken reads ['READ', 'overwritten']
+PASS read after near b ['READ']
+PASS overwrite after near b ['overwritten']
+PASS far b tail ['tail-jump']
+PASS bctr ['indirect-jump']
+PASS beqlr then li ['overwritten', 'returned']
+PASS second call live ['CALL-LIVE']
+PASS invalid word ['invalid']
+PASS empty tail ['window-end']
+PASS loop reads ['READ']
+PASS stmw covers r3 ['READ']
+PASS lmw writes r3 ['overwritten']
+PASS scan: caller reads r3 -> READ READ-NEEDS-RERUN {'READ': 1}
+PASS scan: caller overwrites -> NO-READ NO-READ(inclusive candidate) {'overwritten': 1}
+PASS scan: caller returns leftover -> CHAINED CHAINED-UNRESOLVED(rerun i) {'returned/unresolved': 1}
+PASS scan: b tail-in -> CHAINED CHAINED-UNRESOLVED(rerun i) {'tail-in(caller returns it)': 1}
+PASS scan: no callers, refs=0 -> NO-REFS NO-REFS-UNKNOWN(rerun i) {}
+PASS scan: mixed overwrite+read -> READ READ-NEEDS-RERUN {'overwritten': 1, 'READ': 1}
+PASS scan: slot-only SLOT-ONLY(inclusive candidate)
+CONTROL SUITE: 36 cases, 0 failures
