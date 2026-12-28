@@ -1,0 +1,53 @@
+AddressTempAllocator__releaseTemporary rz real: retchk ok (0 rows not in table) | sc: retchk ok (0 rows not in table) | rot: retchk ok (0 rows not in table)
+AliveSymbol ctx real: retchk ok (0 rows not in table) | sc: retchk ok (0 rows not in table) | rot: retchk ok (0 rows not in table)
+BindingTable__ClearInternalBindings ctx NOROW
+BindingTable__ClearInternalBindings imp NOROW
+BindingTable__FindUniformBindingByIndex rz real: retchk ok (0 rows not in table) | sc: retchk ok (0 rows not in table) | rot: retchk ok (0 rows not in table)
+BindingTable__FindUniformBindingByLocation rz real: retchk ok (0 rows not in table) | sc: retchk ok (0 rows not in table) | rot: retchk ok (0 rows not in table)
+BindingTable__GetAttribBindingByIndex rz real: retchk ok (0 rows not in table) | sc: retchk ok (0 rows not in table) | rot: retchk ok (0 rows not in table)
+BindingTable__GetAttribBindingNameByLocation rz real: retchk ok (0 rows not in table) | sc: retchk ok (0 rows not in table) | rot: retchk ok (0 rows not in table)
+BindingTable__InsertClientAttribBinding ctx NOROW
+BindingTable__InsertClientAttribBinding imp NOROW
+Binding__RemoveNameBackToChar rz real: retchk ok (0 rows not in table) | sc: retchk ok (0 rows not in table) | rot: retchk ok (0 rows not in table)
+Binding__SetName ctx NOROW
+Binding__SetName imp NOROW
+ConstantAllocationList__addConstant ctx NOROW
+ConstantAllocationList__addConstant imp NOROW
+ConstantAllocationList__clear ctx NOROW
+ConstantAllocationList__clear imp NOROW
+ConstructCompiler ctx real: retchk ok (0 rows not in table) | sc: retchk ok (0 rows not in table) | rot: retchk ok (0 rows not in table)
+ConstructCompiler imp real: retchk ok (0 rows not in table) | sc: retchk ok (0 rows not in table) | rot: retchk ok (0 rows not in table)
+FunctionTable__addFunction ctx NOROW
+FunctionTable__addFunction imp NOROW
+FunctionTable__removeFunction ctx NOROW
+FunctionTable__removeFunction imp NOROW
+FunctionTable__setEmpty rz real: retchk ok (0 rows not in table) | sc: retchk ok (0 rows not in table) | rot: retchk ok (0 rows not in table)
+FunctionTable__setFirstOp rz real: retchk ok (0 rows not in table) | sc: retchk ok (0 rows not in table) | rot: retchk ok (0 rows not in table)
+FunctionTable__setLastOp rz real: retchk ok (0 rows not in table) | sc: retchk ok (0 rows not in table) | rot: retchk ok (0 rows not in table)
+FunctionTable__setNumParams rz real: retchk ok (0 rows not in table) | sc: retchk ok (0 rows not in table) | rot: retchk ok (0 rows not in table)
+FunctionTable__setReturnVal rz real: retchk ok (0 rows not in table) | sc: retchk ok (0 rows not in table) | rot: retchk ok (0 rows not in table)
+FunctionTable__updateForRemovingChunk rz real: retchk ok (0 rows not in table) | sc: retchk ok (0 rows not in table) | rot: retchk ok (0 rows not in table)
+GetPreprocessorBuiltinString rz real: retchk ok (0 rows not in table) | sc: retchk ok (0 rows not in table) | rot: retchk ok (0 rows not in table)
+InitProcess ctx real: retchk ok (0 rows not in table) | sc: retchk ok (0 rows not in table) | rot: retchk ok (0 rows not in table)
+InitProcess imp real: retchk ok (0 rows not in table) | sc: retchk ok (0 rows not in table) | rot: retchk ok (0 rows not in table)
+ParseFunctionStack__current rz real: retchk ok (0 rows not in table) | sc: retchk ok (0 rows not in table) | rot: retchk ok (0 rows not in table)
+ParseFunctionStack__getCurrentNumParams rz real: retchk ok (0 rows not in table) | sc: retchk ok (0 rows not in table) | rot: retchk ok (0 rows not in table)
+ParseFunctionStack__getCurrentParamList rz real: retchk ok (0 rows not in table) | sc: retchk ok (0 rows not in table) | rot: retchk ok (0 rows not in table)
+ParseFunctionStack__push ctx NOROW
+ParseFunctionStack__push imp NOROW
+ParseFunctionStack__setCurrentParamList rz real: retchk ok (0 rows not in table) | sc: retchk ok (0 rows not in table) | rot: retchk ok (0 rows not in table)
+ParseFunctionStack__setLastParamOpIndex rz real: retchk ok (0 rows not in table) | sc: retchk ok (0 rows not in table) | rot: retchk ok (0 rows not in table)
+ParseOperand__RemoveDirectIndex rz real: retchk ok (0 rows not in table) | sc: retchk ok (0 rows not in table) | rot: retchk ok (0 rows not in table)
+ParseSymbolTable__AddSymbol rz real: retchk ok (0 rows not in table) | sc: retchk ok (0 rows not in table) | rot: retchk ok (0 rows not in table)
+ParseSymbolTable__ClearCompilerTempData rz real: retchk ok (0 rows not in table) | sc: retchk ok (0 rows not in table) | rot: retchk ok (0 rows not in table)
+ParseSymbolTable__CopySymbolTable ctx NOROW
+ParseSymbolTable__CopySymbolTable imp NOROW
+ParseSymbolTable__FindGlobalSymbolByName ctx NOROW
+ParseSymbolTable__FindGlobalSymbolByName imp NOROW
+ParseSymbolTable__FindSymbolByName ctx NOROW
+ParseSymbolTable__FindSymbolByName imp NOROW
+ParseSymbol__ClearDirectIndex ctx NOROW
+ParseSymbol__ClearDirectIndex imp NOROW
+ParseSymbol__TrimNameToBase rz real: retchk ok (0 rows not in table) | sc: retchk ok (0 rows not in table) | rot: retchk ok (0 rows not in table)
+ParseWhileLoopStack__breakLabel rz real: retchk ok (0 rows not in table) | sc: retchk ok (0 rows not in table) | rot: retchk ok (0 rows not in table)
+ParseWhileLoopStack__pop ctx NOROW

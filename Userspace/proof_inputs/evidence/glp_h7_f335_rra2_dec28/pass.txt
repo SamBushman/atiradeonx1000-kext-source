@@ -1,0 +1,12 @@
+AliveSymbol ctx
+BindingTable__GetAttribBindingByIndex rz
+FunctionTable__setEmpty rz
+FunctionTable__setFirstOp rz
+FunctionTable__setLastOp rz
+FunctionTable__setReturnVal rz
+FunctionTable__updateForRemovingChunk rz
+ParseFunctionStack__current rz
+ParseFunctionStack__getCurrentNumParams rz
+ParseFunctionStack__getCurrentParamList rz
+ParseFunctionStack__setLastParamOpIndex rz
+ParseSymbol__TrimNameToBase rz

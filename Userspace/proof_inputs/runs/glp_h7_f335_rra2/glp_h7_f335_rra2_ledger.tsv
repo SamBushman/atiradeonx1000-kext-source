@@ -1,0 +1,12 @@
+0	AliveSymbol	-	-	-	-	i
+1	BindingTable__GetAttribBindingByIndex	-	-	-	-	i
+2	FunctionTable__setEmpty	-	-	-	-	i
+3	FunctionTable__setFirstOp	-	-	-	-	i
+4	FunctionTable__setLastOp	-	-	-	-	i
+5	FunctionTable__setReturnVal	-	-	-	-	i
+6	FunctionTable__updateForRemovingChunk	-	-	-	-	i
+7	ParseFunctionStack__current	-	-	-	-	i
+8	ParseFunctionStack__getCurrentNumParams	-	-	-	-	i
+9	ParseFunctionStack__getCurrentParamList	-	-	-	-	i
+10	ParseFunctionStack__setLastParamOpIndex	-	-	-	-	i
+11	ParseSymbol__TrimNameToBase	-	-	-	-	i
