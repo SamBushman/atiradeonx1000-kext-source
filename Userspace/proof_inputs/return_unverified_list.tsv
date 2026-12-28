@@ -409,7 +409,6 @@ GLEngine	_gleExtractPixel_R_Short
 GLEngine	_gleExtractPixel_R_Ubyte
 GLEngine	_gleExtractPixel_R_Uint
 GLEngine	_gleExtractPixel_R_Ushort
-GLEngine	_gleFeedbackLineLoop
 GLEngine	_gleFeedbackLinesPtr
 GLEngine	_gleGetSeparableFilter
 GLEngine	_gleImagingPackData
@@ -453,7 +452,6 @@ GLEngine	_gleMap1Vertex3fLoad
 GLEngine	_gleMultiVtxTextureCoordGenNormalSTR
 GLEngine	_gleMultiVtxTextureCoordGenReflectST
 GLEngine	_gleMultiVtxTextureCoordGenReflectSTR
-GLEngine	_glePreEvaluateWithDeriv
 GLEngine	_gleSetClipInterpFunc
 GLEngine	_gleSetEnable_AUTO_NORMAL
 GLEngine	_gleSetEnable_CLIP_PLANE

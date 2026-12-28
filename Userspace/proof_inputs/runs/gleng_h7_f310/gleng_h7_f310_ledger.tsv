@@ -1,0 +1,15 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+3	_glRasterPos3s_Comp	82174	93a20	132	innn	i	-
+5	_gleCullPolygonStack	ebc00	10c2f0	192	npnnp	i	-
+6	_gleFeedbackLineLoop	cc394	ec1a0	344	innn	i	-
+12	_gleSelectPoints	f3ae0	115fd0	84	inn	i	-
+18	_gleFloatFilter3	f7e70	11a910	156	ppnnppii	i	-
+19	_gleGetTransposeMatrixd	dcf30	f9d00	132	pp	i	-
+21	_gleLoadMatrixf	4f188	57a40	132	pp	i	-
+24	_gleMultMatrixd	48ae4	503d0	900	ppp	i	-
+26	_glePreEvaluateWithDeriv	dda70	fbbe0	356	iiiiiddddddddddddd	i	-
+29	_gleShortFilter2	f7918	11a740	80	ppnnp	v	-
+30	_gleShortFilter3	f7968	11a7a0	148	ppnnpp	v	-
+31	_gleUpdateClipPlane	7d98	9840	108	piii	v	-
+33	_gleCheckTexSubImageRange	1f88c	22d70	76	nnnnn	i	-
+34	_gleMultiVtxTextureCoordGenNormalST	f7370	119050	68	ipnn	i	-

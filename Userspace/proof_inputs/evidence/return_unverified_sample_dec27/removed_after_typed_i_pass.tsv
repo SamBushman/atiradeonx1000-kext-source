@@ -179,3 +179,5 @@ GLEngine	_gleShareEnableHashTable
 GLEngine	_gleUpdateEvalData
 GLDriver	R520MachineAssembler__setRsColorFields
 GLDriver	R520MachineAssembler__setRsTexCoordFields
+GLEngine	_gleFeedbackLineLoop
+GLEngine	_glePreEvaluateWithDeriv
