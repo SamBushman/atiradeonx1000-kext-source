@@ -1,0 +1,79 @@
+_glAccum_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+   CHAIN via:_glAccum_CompExec>SLOT-ONLY
+_glAttachObjectARB_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glBegin_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+   CHAIN via:_glBegin_CompExec>SLOT-ONLY
+   CHAIN via:_glBegin_NoopExec>SLOT-ONLY
+_glBindAttribLocationARB_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glBindBuffer_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+_glBindFramebufferEXT_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glBindProgramARB_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+   CHAIN via:_glBindProgramARB_CompExec>SLOT-ONLY
+_glBindTexture_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+   CHAIN via:_glBindTexture_CompExec>SLOT-ONLY
+_glClear_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+   CHAIN via:_glClear_CompExec>SLOT-ONLY
+   CHAIN via:_glClear_NoopExec>SLOT-ONLY
+_glCompileShaderARB_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glConvolutionFilter1D_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+   CHAIN via:_glConvolutionFilter1D_CompExec>SLOT-ONLY
+   CHAIN via:_glCopyConvolutionFilter1D_Exec>ok-overwritten
+   CHAIN via:_glCopyConvolutionFilter1D_Exec>via:_glCopyConvolutionFilter1D_CompExec>SLOT-ONLY
+_glConvolutionFilter2D_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+   CHAIN via:_glConvolutionFilter2D_CompExec>SLOT-ONLY
+   CHAIN via:_glCopyConvolutionFilter2D_Exec>ok-overwritten
+   CHAIN via:_glCopyConvolutionFilter2D_Exec>via:_glCopyConvolutionFilter2D_CompExec>SLOT-ONLY
+_glCopyColorTable_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+   CHAIN via:_glCopyColorTable_CompExec>SLOT-ONLY
+_glCopyPixels_Exec	INCLUSIVE
+   CHAIN via:_glCopyPixels_CompExec>SLOT-ONLY
+   CHAIN via:_glCopyPixels_NoopExec>SLOT-ONLY
+_glDeleteBuffers_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glDeleteFencesAPPLE_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glDeleteFramebuffersEXT_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glDeleteObjectARB_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glDeleteProgramsARB_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glDeleteQueries_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glDeleteVertexArraysEXT_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glDetachObjectARB_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glDisableVertexAttribArrayARB_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glDisable_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+   CHAIN via:_glDisable_CompExec>SLOT-ONLY
+_glDrawPixels_Exec	INCLUSIVE
+   CHAIN via:_glDrawPixels_CompExec>SLOT-ONLY
+   CHAIN via:_glDrawPixels_NoopExec>SLOT-ONLY
+_glEdgeFlagPointer_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+_glElementPointerAPPLE_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+_glEnableVertexAttribARB_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+   CHAIN via:_glEnableVertexAttribARB_CompExec>SLOT-ONLY
+_glEnableVertexAttribArrayARB_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glEnable_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+   CHAIN via:_glEnable_CompExec>SLOT-ONLY
