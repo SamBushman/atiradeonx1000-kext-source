@@ -1,0 +1,56 @@
+Binding__ClearName	ctx	real MISSING	sc DT=MISSING	rot DT=MISSING both=-	
+Binding__ClearName	imp	real MISSING	sc DT=MISSING	rot DT=MISSING both=-	
+ConstantAllocationList__updateConstant	rz	real MISSING	sc DT=MISSING	rot DT=MISSING both=-	
+DetachProcess	ctx	real MISSING	sc DT=MISSING	rot DT=MISSING both=-	
+DetachProcess	imp	real MISSING	sc DT=MISSING	rot DT=MISSING both=-	
+ParseOperand__ClearDirectIndex	ctx	real MISSING	sc DT=MISSING	rot DT=MISSING both=-	
+ParseOperand__ClearDirectIndex	imp	real MISSING	sc DT=MISSING	rot DT=MISSING both=-	
+ParseOperand__IsMatrix	rz	real MISSING	sc DT=MISSING	rot DT=MISSING both=-	
+ParseSymbol__ClearName	ctx	real MISSING	sc DT=MISSING	rot DT=MISSING both=-	
+ParseSymbol__ClearName	imp	real MISSING	sc DT=MISSING	rot DT=MISSING both=-	
+ParseSymbol__SetName	ctx	real MISSING	sc DT=MISSING	rot DT=MISSING both=-	
+ParseSymbol__SetName	imp	real MISSING	sc DT=MISSING	rot DT=MISSING both=-	
+ParseWhileLoopStack__continueLabel	rz	real MISSING	sc DT=MISSING	rot DT=MISSING both=-	
+ParseWhileLoopStack__push	ctx	real MISSING	sc DT=MISSING	rot DT=MISSING both=-	
+ParseWhileLoopStack__push	imp	real MISSING	sc DT=MISSING	rot DT=MISSING both=-	
+TType__setTypeName	rz	real MISSING	sc DT=MISSING	rot DT=MISSING both=-	
+TemporaryAllocator__releaseTemporary	rz	real MISSING	sc DT=MISSING	rot DT=MISSING both=-	
+_BlockAdd	ctx	real DT=0 sn=17	sc DT=0	rot DT=21 both=1	
+_BlockAdd	imp	real DT=0 sn=16	sc DT=0	rot DT=20 both=0	
+_BuildGenKill	ctx	real DT=0 sn=29	sc DT=0	rot DT=0 both=29	
+_BuildGenKill	imp	real DT=0 sn=30	sc DT=0	rot DT=0 both=30	
+_FreeHashTable	ctx	real DT=0 sn=100	sc DT=0	rot DT=97 both=99	
+_FreeHashTable	imp	real DT=0 sn=100	sc DT=0	rot DT=97 both=100	
+_FreeStringTable	ctx	real DT=0 sn=100	sc DT=0	rot DT=100 both=4	
+_FreeStringTable	imp	real DT=0 sn=100	sc DT=0	rot DT=100 both=4	
+_GetLineNumber	rz	real DT=0 sn=100	sc DT=0	rot DT=72 both=100	
+_HashString	rz	real DT=0 sn=100	sc DT=0	rot DT=36 both=100	
+_InterpreterCreate	ctx	real DT=0 sn=100	sc DT=0	rot DT=100 both=12	
+_InterpreterCreate	imp	real DT=0 sn=100	sc DT=0	rot DT=100 both=16	
+_PPCNoiseGeneratorCalculate2DAVRTC	rz	real DT=0 sn=100	sc DT=0	rot DT=100 both=100	
+_PPCRuntimeCompilerInitialiseVariableInfo	ctx	real DT=0 sn=32	sc DT=0	rot DT=38 both=2	
+_PPCRuntimeCompilerInitialiseVariableInfo	imp	real DT=0 sn=37	sc DT=0	rot DT=87 both=37	
+_PPParserGetPart	ctx	real DT=0 sn=21	sc DT=0	rot DT=37 both=3	
+_PPParserGetPart	imp	real DT=0 sn=24	sc DT=0	rot DT=32 both=24	
+_PPParserScopeAttachStream	rz	real DT=0 sn=46	sc DT=0	rot DT=70 both=20	
+_RecordFunctionEdge	rz	real DT=0 sn=76	sc DT=0	rot DT=39 both=61	
+_UnrollConstantLoopSimple	imp	real DT=0 sn=2	sc DT=0	rot DT=2 both=0	
+__ZN12TIntermTypedD0Ev	rz	real DT=0 sn=100	sc DT=0	rot DT=100 both=100	
+__ZN16TIntermAggregateD1Ev	rz	real DT=6 sn=10	sc DT=0	rot DT=6 both=10	
+__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_	rz	real DT=0 sn=1	sc DT=0	rot DT=1 both=0	
+__ZN18TemporaryAllocatorD4Ev	ctx	real DT=0 sn=100	sc DT=0	rot DT=60 both=100	
+__ZN18TemporaryAllocatorD4Ev	imp	real DT=0 sn=100	sc DT=0	rot DT=70 both=100	
+__ZN7BindingC4ERKS_	rz	real DT=0 sn=65	sc DT=0	rot DT=100 both=65	
+__ZNSt12length_errorC4ERKSs	rz	real DT=0 sn=24	sc DT=0	rot DT=0 both=24	
+__ZNSt14overflow_errorD1Ev	rz	real DT=0 sn=23	sc DT=0	rot DT=0 both=23	
+_base_from_object	imp	real DT=0 sn=75	sc DT=0	rot DT=76 both=2	
+_check_EOF	ctx	real DT=0 sn=97	sc DT=0	rot DT=97 both=7	
+_check_EOF	imp	real DT=0 sn=100	sc DT=0	rot DT=100 both=2	
+_glpWriteClampSat	rz	real DT=0 sn=100	sc DT=0	rot DT=100 both=4	
+_idstr	ctx	real DT=0 sn=28	sc DT=0	rot DT=28 both=13	
+_idstr	imp	real DT=0 sn=35	sc DT=0	rot DT=35 both=20	
+_init_dwarf_reg_size_table	rz	real DT=0 sn=100	sc DT=0	rot DT=100 both=2	
+_lAddByte	rz	real DT=0 sn=26	sc DT=0	rot DT=57 both=12	
+_read_sleb128_97c1a41c	rz	real DT=0 sn=100	sc DT=0	rot DT=100 both=14	
+newQueue	rz	real MISSING	sc DT=MISSING	rot DT=MISSING both=-	
+yy_fatal_error	imp	real MISSING	sc DT=MISSING	rot DT=MISSING both=-	

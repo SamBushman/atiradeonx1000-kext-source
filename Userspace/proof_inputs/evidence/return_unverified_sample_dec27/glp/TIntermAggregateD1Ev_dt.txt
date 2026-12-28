@@ -1,0 +1,6 @@
+DT __ZN16TIntermAggregateD1Ev               trial 40 mode 0: stock st=0 r3=50027b70 dg=2eaa9a9e | rebuilt st=0 r3=50027b7c dg=2eaa9a9e | args 5002e960 0 800 fffffff7 5003013c
+DT __ZN16TIntermAggregateD1Ev               trial 55 mode 0: stock st=0 r3=50009490 dg=0ffb5fd7 | rebuilt st=0 r3=5000949c dg=0ffb5fd7 | args 5001de30 c 1000 5006a3e8 5003fdd4
+DT __ZN16TIntermAggregateD1Ev               trial 69 mode 0: stock st=0 r3=5006d1f8 dg=90d8f1e5 | rebuilt st=0 r3=5006d204 dg=90d8f1e5 | args 50062c78 50045810 0 fffffff6 4f5ff07d
+DT __ZN16TIntermAggregateD1Ev               trial 81 mode 0: stock st=0 r3=50076be4 dg=82f9b66a | rebuilt st=0 r3=50076bf0 dg=82f9b66a | args 50028294 20433637 cff68b42 fffffff9 0
+DT __ZN16TIntermAggregateD1Ev               trial 82 mode 0: stock st=0 r3=5001e720 dg=699a986a | rebuilt st=0 r3=5001e72c dg=699a986a | args 50074f14 2000 f 85e1d16d 934f5ead
+DT __ZN16TIntermAggregateD1Ev               trial 97 mode 0: stock st=0 r3=5004eb9c dg=2611458f | rebuilt st=0 r3=5004eba8 dg=2611458f | args 5001c908 0 fffffff7 0 0
