@@ -1,0 +1,6 @@
+ROTDIFF	gleng_h7_f177_04	_glUseProgramObjectARB_ListExec
+ROTDIFF	gleng_h7_f177_04	_glVertexAttrib4NubvARB_ListExec
+ROTDIFF	gleng_h7_f177_04	_glVertexAttrib4NusvARB_ListExec
+ROTDIFF	gleng_h7_f177_04	_glVertexAttrib4ubvARB_ListExec
+ROTDIFF	gleng_h7_f177_04	_glVertexAttrib4usvARB_ListExec
+ROTDIFF	gleng_h7_f177_04	_glViewport_ListExec

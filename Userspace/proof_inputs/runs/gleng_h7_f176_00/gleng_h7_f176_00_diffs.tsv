@@ -1,0 +1,7 @@
+ROTDIFF	gleng_h7_f176_00	_glAccum_ListExec
+ROTDIFF	gleng_h7_f176_00	_glBegin_ListExec
+ROTDIFF	gleng_h7_f176_00	_glClear_ListExec
+ROTDIFF	gleng_h7_f176_00	_glClipPlane_ListExec
+ROTDIFF	gleng_h7_f176_00	_glCombinerParameterivNV_ListExec
+ROTDIFF	gleng_h7_f176_00	_glCopyTexSubImage2D_ListExec
+ROTDIFF	gleng_h7_f176_00	_glCopyTexSubImage3D_ListExec

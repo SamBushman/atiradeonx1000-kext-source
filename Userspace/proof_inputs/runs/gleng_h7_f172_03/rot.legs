@@ -1,0 +1,12 @@
+binary=/Users/bushmas/rung3/fnf_F/fnfuzz_F344b
+md5=1d1160c37beaefadfd963dc206694cbb
+seedoff_support=0
+FNFUZZ_ALARM_US=3000000
+FNFUZZ_ARENA_KB=320
+FNFUZZ_FLOATARGS=1
+FNFUZZ_GRAPHSPEC=/Users/bushmas/rung3/fnf_F/h7/famA4f/fam_gleng_exec_03.spec
+FNFUZZ_LISTDIFFS=1
+FNFUZZ_LISTUNINF=1
+FNFUZZ_PROFILE=graph
+FNFUZZ_TRIALLOG_EVERY=20
+args=/Users/bushmas/rung3/gleng_pt/h7_f172_03/rot.tsv /Users/bushmas/rung3/gleng_fz/GLEngine_stockcopy /Users/bushmas/rung3/gleng_ca8c5050/gleng_link/GLEngine_rebuilt 100

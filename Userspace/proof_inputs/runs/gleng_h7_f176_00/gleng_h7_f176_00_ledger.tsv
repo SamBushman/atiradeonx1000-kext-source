@@ -1,0 +1,8 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+20100	_glAccum_ListExec	568d0	61a90	44	ipd	i
+20102	_glBegin_ListExec	44004	48070	76	ip	i
+20105	_glClear_ListExec	597bc	637e0	40	ip	i
+20011	_glClipPlane_ListExec	5a010	64420	44	ip	i
+20112	_glCombinerParameterivNV_ListExec	b45bc	cca90	48	ipdd	i
+20109	_glCopyTexSubImage2D_ListExec	985d4	ac8d0	76	ip	i
+20110	_glCopyTexSubImage3D_ListExec	98fb4	ad460	84	ip	i
