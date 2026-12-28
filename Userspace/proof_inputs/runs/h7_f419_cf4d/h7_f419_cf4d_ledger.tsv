@@ -1,0 +1,11 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+40186	_gleInsertPixel_RGBA_Int	e80d4	106570	124	ppddddddddddddd	v
+40204	_gleByteFilter2	f76b8	11a460	96	ppiii	v
+40205	_gleShortFilter1	f78dc	11a6f0	60	ppii	v
+40188	_gleInsertPixel_BGRA_EXT_Int	e8e1c	1091b0	124	ppddddddddddddd	v
+40206	_gleFloatFilter1	f7db4	11a850	84	ppiiiii	v
+40189	_gleInsertPixel_BGR_EXT_Int	e973c	109c00	100	ppddddddddddddd	v
+40207	_gleFloatFilter2	f7e08	11a8a0	104	ppiiiii	v
+40190	_gleInsertPixel_RGB_Int	e9a3c	109f50	100	ppddddddddddddd	v
+40198	_gleVtxTextureCoordGenEyeST	f6450	1186b0	140	ppi	v
+40199	_gleVtxTextureCoordGenObjectST	f64dc	118740	140	ppi	v

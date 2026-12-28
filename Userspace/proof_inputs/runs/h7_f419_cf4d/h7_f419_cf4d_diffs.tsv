@@ -1,0 +1,10 @@
+ROTDIFF	h7_f419_cf4d	_gleByteFilter2
+ROTDIFF	h7_f419_cf4d	_gleFloatFilter1
+ROTDIFF	h7_f419_cf4d	_gleFloatFilter2
+ROTDIFF	h7_f419_cf4d	_gleInsertPixel_BGRA_EXT_Int
+ROTDIFF	h7_f419_cf4d	_gleInsertPixel_BGR_EXT_Int
+ROTDIFF	h7_f419_cf4d	_gleInsertPixel_RGBA_Int
+ROTDIFF	h7_f419_cf4d	_gleInsertPixel_RGB_Int
+ROTDIFF	h7_f419_cf4d	_gleShortFilter1
+ROTDIFF	h7_f419_cf4d	_gleVtxTextureCoordGenEyeST
+ROTDIFF	h7_f419_cf4d	_gleVtxTextureCoordGenObjectST
