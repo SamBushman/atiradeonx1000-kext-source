@@ -1,0 +1,6 @@
+decoded 305278 words, 1375 undecodable (data/padding)
+ROOT slot 49c4 site f67e0 (_gleVAClipLine): 0 result items
+ROOT slot 49c4 site f6820 (_gleVAClipLine): 0 result items
+ROOT slot 49c4 site f69ec (_gleVAClipPoly): 0 result items
+ROOT slot 49c4 site f6acc (_gleVAClipPoly): 0 result items
+SUMMARY head r3 slots=49c4: CONSUMERS 0, UNPROVEN/ENTRY 0, void-API terminals 0

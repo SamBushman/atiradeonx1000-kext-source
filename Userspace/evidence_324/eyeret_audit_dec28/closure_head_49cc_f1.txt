@@ -1,0 +1,122 @@
+decoded 305278 words, 1375 undecodable (data/padding)
+ROOT slot 49cc site 59d4c (_gleClipPoly): 96 result items
+ROOT slot 49cc site 59d98 (_gleClipPoly): 96 result items
+ROOT slot 49cc site f4460 (_gleClipLines): 17 result items
+ROOT slot 49cc site f44bc (_gleClipLines): 17 result items
+SUMMARY head f1 slots=49cc: CONSUMERS 0, UNPROVEN/ENTRY 115, void-API terminals 1
+   ENTRY-NO-STATIC-CALLER:_gleHalfFloatFilter1 (path _gleClipPoly<-_gleVPRenderTriangles_body)
+   ENTRY-NO-STATIC-CALLER:_gleInsertPixel_Index_Float (path _gleClipPoly<-_gleFeedbackPolygonFunc_body)
+   ENTRY-NO-STATIC-CALLER:_gleSelectLinesFunc (path _gleClipLines)
+   ENTRY-NO-STATIC-CALLER:_gleVPRenderLineLoop (path _gleClipLines)
+   ENTRY-NO-STATIC-CALLER:_gleVPRenderLineStrip (path _gleClipLines)
+   ENTRY-NO-STATIC-CALLER:_gleVPRenderLines (path _gleClipLines)
+   ENTRY-NO-STATIC-CALLER:_gleVPRenderPolygon (path _gleClipPoly)
+   UNPROVEN CALLI@10c9b0 via bl@10c934 in _gleFeedbackPolygonFunc_body
+   UNPROVEN CALLI@10d018 via bl@10cf70 in _gleFeedbackTrianglesFunc_body
+   UNPROVEN CALLI@10d7a0 via bl@10d690 in _gleFeedbackTriangleStripFunc_body
+   UNPROVEN CALLI@10dec0 via bl@10dddc in _gleFeedbackTriangleFanFunc_body
+   UNPROVEN CALLI@10e570 via bl@10e48c in _gleFeedbackQuadStripFunc_body
+   UNPROVEN CALLI@10e924 via bl@10e8b4 in _gleRenderSmoothPolygonFunc_body
+   UNPROVEN CALLI@10ea54 via bl@10e8b4 in _gleRenderSmoothPolygonFunc_body
+   UNPROVEN CALLI@10ee48 via bl@10ede4 in _gleRenderFlatPolygonFunc_body
+   UNPROVEN CALLI@10ee84 via bl@10ede4 in _gleRenderFlatPolygonFunc_body
+   UNPROVEN CALLI@10eed4 via bl@10ede4 in _gleRenderFlatPolygonFunc_body
+   UNPROVEN CALLI@10f418 via bl@10f370 in _gleRenderSmoothTrianglesFunc_body
+   UNPROVEN CALLI@10f470 via bl@10f370 in _gleRenderSmoothTrianglesFunc_body
+   UNPROVEN CALLI@10fa40 via bl@10f9b4 in _gleRenderFlatTrianglesFunc_body
+   UNPROVEN CALLI@10fa88 via bl@10f9b4 in _gleRenderFlatTrianglesFunc_body
+   UNPROVEN CALLI@10faf0 via bl@10f9b4 in _gleRenderFlatTrianglesFunc_body
+   UNPROVEN CALLI@1101a0 via bl@110090 in _gleRenderSmoothTriangleStripFunc_body
+   UNPROVEN CALLI@1101f0 via bl@110090 in _gleRenderSmoothTriangleStripFunc_body
+   UNPROVEN CALLI@11089c via bl@1107f4 in _gleRenderFlatTriangleStripFunc_body
+   UNPROVEN CALLI@110900 via bl@1107f4 in _gleRenderFlatTriangleStripFunc_body
+   UNPROVEN CALLI@110f0c via bl@110e2c in _gleRenderSmoothTriangleFanFunc_body
+   UNPROVEN CALLI@110f44 via bl@110e2c in _gleRenderSmoothTriangleFanFunc_body
+   UNPROVEN CALLI@1114ec via bl@111440 in _gleRenderFlatTriangleFanFunc_body
+   UNPROVEN CALLI@111550 via bl@111440 in _gleRenderFlatTriangleFanFunc_body
+   UNPROVEN CALLI@111ab8 via bl@111a10 in _gleRenderSmoothQuadsFunc_body
+   UNPROVEN CALLI@111b10 via bl@111a10 in _gleRenderSmoothQuadsFunc_body
+   UNPROVEN CALLI@1120f0 via bl@112064 in _gleRenderFlatQuadsFunc_body
+   UNPROVEN CALLI@112138 via bl@112064 in _gleRenderFlatQuadsFunc_body
+   UNPROVEN CALLI@1121a0 via bl@112064 in _gleRenderFlatQuadsFunc_body
+   UNPROVEN CALLI@11276c via bl@112680 in _gleRenderSmoothQuadStripFunc_body
+   UNPROVEN CALLI@1127a4 via bl@112680 in _gleRenderSmoothQuadStripFunc_body
+   UNPROVEN CALLI@112d50 via bl@112ce0 in _gleRenderFlatQuadStripFunc_body
+   UNPROVEN CALLI@112d98 via bl@112ce0 in _gleRenderFlatQuadStripFunc_body
+   UNPROVEN CALLI@112e00 via bl@112ce0 in _gleRenderFlatQuadStripFunc_body
+   UNPROVEN CALLI@128170 via bl@128080 in _gleVPRenderTriangles_body
+   UNPROVEN CALLI@128690 via bl@128580 in _gleVPRenderTriangleStrip_body
+   UNPROVEN CALLI@128b00 via bl@1289f0 in _gleVPRenderTriangleFan_body
+   UNPROVEN CALLI@128f60 via bl@128e70 in _gleVPRenderQuads_body
+   UNPROVEN CALLI@1293b0 via bl@1292a0 in _gleVPRenderQuadStrip_body
+   UNPROVEN CALLI@1296f8 via bl@129624 in _gleVPRenderPolygon
+   UNPROVEN CALLI@59d68 via bl@10cf70 in _gleFeedbackTrianglesFunc_body
+   UNPROVEN CALLI@59d68 via bl@10d690 in _gleFeedbackTriangleStripFunc_body
+   UNPROVEN CALLI@59d68 via bl@10dddc in _gleFeedbackTriangleFanFunc_body
+   UNPROVEN CALLI@59d68 via bl@10e48c in _gleFeedbackQuadStripFunc_body
+   UNPROVEN CALLI@59d68 via bl@10f370 in _gleRenderSmoothTrianglesFunc_body
+   UNPROVEN CALLI@59d68 via bl@10f9b4 in _gleRenderFlatTrianglesFunc_body
+   UNPROVEN CALLI@59d68 via bl@110090 in _gleRenderSmoothTriangleStripFunc_body
+   UNPROVEN CALLI@59d68 via bl@1107f4 in _gleRenderFlatTriangleStripFunc_body
+   UNPROVEN CALLI@59d68 via bl@110e2c in _gleRenderSmoothTriangleFanFunc_body
+   UNPROVEN CALLI@59d68 via bl@111440 in _gleRenderFlatTriangleFanFunc_body
+   UNPROVEN CALLI@59d68 via bl@111a10 in _gleRenderSmoothQuadsFunc_body
+   UNPROVEN CALLI@59d68 via bl@112064 in _gleRenderFlatQuadsFunc_body
+   UNPROVEN CALLI@59d68 via bl@112680 in _gleRenderSmoothQuadStripFunc_body
+   UNPROVEN CALLI@59d68 via bl@112ce0 in _gleRenderFlatQuadStripFunc_body
+   UNPROVEN CALLI@59d68 via bl@113480 in _gleSelectTrianglesFunc_body
+   UNPROVEN CALLI@59d68 via bl@113950 in _gleSelectTriangleStripFunc_body
+   UNPROVEN CALLI@59d68 via bl@113d90 in _gleSelectTriangleFanFunc_body
+   UNPROVEN CALLI@59d68 via bl@114200 in _gleSelectQuadsFunc_body
+   UNPROVEN CALLI@59d68 via bl@114630 in _gleSelectQuadStripFunc_body
+   UNPROVEN CALLI@59d68 via bl@128080 in _gleVPRenderTriangles_body
+   UNPROVEN CALLI@59d68 via bl@128580 in _gleVPRenderTriangleStrip_body
+   UNPROVEN CALLI@59d68 via bl@1289f0 in _gleVPRenderTriangleFan_body
+   UNPROVEN CALLI@59d68 via bl@128e70 in _gleVPRenderQuads_body
+   UNPROVEN CALLI@59d68 via bl@1292a0 in _gleVPRenderQuadStrip_body
+   UNPROVEN CALLI@59d68 via bl@5e000 in _gleFeedbackQuadsFunc_body
+   UNPROVEN CALLI@59d68 via root slot 49cc call@59d68 in _gleClipPoly
+   UNPROVEN CALLI@59d68 via root slot 49cc call@59db4 in _gleClipPoly
+   UNPROVEN CALLI@59db4 via bl@10cf70 in _gleFeedbackTrianglesFunc_body
+   UNPROVEN CALLI@59db4 via bl@10d690 in _gleFeedbackTriangleStripFunc_body
+   UNPROVEN CALLI@59db4 via bl@10dddc in _gleFeedbackTriangleFanFunc_body
+   UNPROVEN CALLI@59db4 via bl@10e48c in _gleFeedbackQuadStripFunc_body
+   UNPROVEN CALLI@59db4 via bl@10f370 in _gleRenderSmoothTrianglesFunc_body
+   UNPROVEN CALLI@59db4 via bl@10f9b4 in _gleRenderFlatTrianglesFunc_body
+   UNPROVEN CALLI@59db4 via bl@110090 in _gleRenderSmoothTriangleStripFunc_body
+   UNPROVEN CALLI@59db4 via bl@1107f4 in _gleRenderFlatTriangleStripFunc_body
+   UNPROVEN CALLI@59db4 via bl@110e2c in _gleRenderSmoothTriangleFanFunc_body
+   UNPROVEN CALLI@59db4 via bl@111440 in _gleRenderFlatTriangleFanFunc_body
+   UNPROVEN CALLI@59db4 via bl@111a10 in _gleRenderSmoothQuadsFunc_body
+   UNPROVEN CALLI@59db4 via bl@112064 in _gleRenderFlatQuadsFunc_body
+   UNPROVEN CALLI@59db4 via bl@112680 in _gleRenderSmoothQuadStripFunc_body
+   UNPROVEN CALLI@59db4 via bl@112ce0 in _gleRenderFlatQuadStripFunc_body
+   UNPROVEN CALLI@59db4 via bl@113480 in _gleSelectTrianglesFunc_body
+   UNPROVEN CALLI@59db4 via bl@113950 in _gleSelectTriangleStripFunc_body
+   UNPROVEN CALLI@59db4 via bl@113d90 in _gleSelectTriangleFanFunc_body
+   UNPROVEN CALLI@59db4 via bl@114200 in _gleSelectQuadsFunc_body
+   UNPROVEN CALLI@59db4 via bl@114630 in _gleSelectQuadStripFunc_body
+   UNPROVEN CALLI@59db4 via bl@128080 in _gleVPRenderTriangles_body
+   UNPROVEN CALLI@59db4 via bl@128580 in _gleVPRenderTriangleStrip_body
+   UNPROVEN CALLI@59db4 via bl@1289f0 in _gleVPRenderTriangleFan_body
+   UNPROVEN CALLI@59db4 via bl@128e70 in _gleVPRenderQuads_body
+   UNPROVEN CALLI@59db4 via bl@1292a0 in _gleVPRenderQuadStrip_body
+   UNPROVEN CALLI@59db4 via bl@5e000 in _gleFeedbackQuadsFunc_body
+   UNPROVEN CALLI@59db4 via root slot 49cc call@59d68 in _gleClipPoly
+   UNPROVEN CALLI@59db4 via root slot 49cc call@59db4 in _gleClipPoly
+   UNPROVEN CALLI@5de60 via bl@5decc in _gleFeedbackQuadsFunc_body
+   UNPROVEN CALLI@5e0a8 via bl@5e000 in _gleFeedbackQuadsFunc_body
+   UNPROVEN CALLI@f4480 via root slot 49cc call@f4480 in _gleClipLines
+   UNPROVEN CALLI@f4480 via root slot 49cc call@f44dc in _gleClipLines
+   UNPROVEN CALLI@f44dc via root slot 49cc call@f4480 in _gleClipLines
+   UNPROVEN CALLI@f44dc via root slot 49cc call@f44dc in _gleClipLines
+   UNPROVEN CALLI@f4a48 via bl@f4a14 in _gleFeedbackLinesFunc_body
+   UNPROVEN CALLI@f4e04 via bl@f4dc8 in _gleRenderSmoothLinesFunc_body
+   UNPROVEN CALLI@f5154 via bl@f5124 in _gleRenderSmoothLineStripFunc_body
+   UNPROVEN CALLI@f5504 via bl@f54d4 in _gleRenderSmoothLineLoopFunc_body
+   UNPROVEN CALLI@f58ac via bl@f5848 in _gleRenderFlatLinesFunc_body
+   UNPROVEN CALLI@f5c2c via bl@f5bd4 in _gleRenderFlatLineStripFunc_body
+   UNPROVEN CALLI@f600c via bl@f5fb4 in _gleRenderFlatLineLoopFunc_body
+   UNPROVEN CALLI@fae38 via bl@fae04 in _gleFeedbackLineStripFunc_body
+   UNPROVEN CALLI@fb3e8 via bl@fb3b4 in _gleFeedbackLineLoopFunc_body
+   TERMINAL-API-VOID:_glMaterialf_Exec

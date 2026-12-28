@@ -1,0 +1,16 @@
+decoded 268468 words, 1457 undecodable (data/padding)
+ROOT slot 49c8 site d7dc4 (_gleClipLinesPlane): 0 result items
+ROOT slot 49c8 site ebb0c (_gleClipPolyPlane): 11 result items
+ROOT slot 49c8 site ebb44 (_gleClipPolyPlane): 11 result items
+SUMMARY stock r3 slots=49c8: CONSUMERS 0, UNPROVEN/ENTRY 0, void-API terminals 11
+   TERMINAL-API-VOID:_glEndNoMat_Exec
+   TERMINAL-API-VOID:_glEvalCoord1d_Exec
+   TERMINAL-API-VOID:_glEvalCoord1dv_Exec
+   TERMINAL-API-VOID:_glEvalCoord1f_Comp
+   TERMINAL-API-VOID:_glEvalCoord1fv_Exec
+   TERMINAL-API-VOID:_glEvalCoord2d_Exec
+   TERMINAL-API-VOID:_glEvalCoord2dv_Exec
+   TERMINAL-API-VOID:_glEvalCoord2f_Comp
+   TERMINAL-API-VOID:_glEvalCoord2fv_Exec
+   TERMINAL-API-VOID:_glEvalPoint1_Exec
+   TERMINAL-API-VOID:_glEvalPoint2_Exec

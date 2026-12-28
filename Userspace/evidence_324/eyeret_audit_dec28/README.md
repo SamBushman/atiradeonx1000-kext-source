@@ -13,3 +13,16 @@ f1 loop-invariance note: the Clip/0x49c4 call loops (e.g. stock 0x514e8..0x51580
 ## ret_need heuristic issue (to record, coordinator Dec 28)
 ret_need.tsv (ret_type_audit_dec19) marks a row D when r3 (or f1) is written inside a bounded 12-instruction window before a blr, with no CFG and no consumer analysis (its own README: "a void function that happens to write r3 before returning counts as D"). Void functions that use r3/f1 as scratch (InterpolEye NO0200w: stock `lwz r3,0x5150(r3)` is a bit-test scratch; NO1000: stock `lfs f1,0x38(r4)`) therefore get need i/d, which forces the typed-i/d ledgers whose credits then fail on harmless scratch differences, or (when typed i/d and the run passes) would assert a return value the program never uses. Rule: a typed-i/d credit on a row whose r3/f1 write is scratch-only (no READ at any caller, per this audit) must not be read as proof of a return value; such rows need the consumer audit (RUC class, inclusive only) instead of the need=i/d typing.
 Emulator check (Dec 28 11:50): Clip rows NO0000/NO0200/NO1000 typed d, 60 trials: 0 stock-vs-rebuilt f1 differences (coverage gap only) -> Clip interpolators leave f1 identically in both images; the loop-carried f1 dependency is consistent between stock and head (emulator evidence only).
+
+## Closure result (Dec 28, closure.py, per-word CFG walk, stock + head)
+Roots: every `bctrl` through ctx+0x49c4/0x49c8/0x49cc; callers, tail-branches and ctx+0x4a08 slot installs/loads followed upward to GL API terminals.
+| slot | reg | stock | head |
+|---|---|---|---|
+| 49c8 Eye | r3 | 0 consumers, 0 unproven, 11 void-API terminals | 0 / 0 / 13 |
+| 49c4 array | r3 | 0 / 0 / 0 | 0 / 0 / 0 |
+| 49cc Clip | r3 | 4 READ consumers (`or r3,..,r3` in _gleClipPoly/_gleClipLines) | 4 READ consumers |
+| 49c8 Eye | f1 | NOT CLOSED (1961 reads reached via callee-argument model, ~25k unresolved indirect calls) | NOT CLOSED |
+Terminal rule assumption: `_gl*_Exec/_Comp/_CompExec` API entries are void (except Gen/Is/Create/Get*...), listed in closure_*_r3.txt as TERMINAL-API-VOID.
+Verdict: Eye need-i rows (r3): no reachable consumer -> RETURN-UNCOMPARED-NO-CONSUMER, inclusive only, never strict.
+Eye need-d rows (f1) and anything unproven: DEVIATION-TESTED (D38-class, native DT j409, consumer not excluded), separately disclosed, never strict. Clip r3 is consumed and matches (rows typed i correct).
+JIT generator bounded (_gleBuildInterpolateFunc + fixed *AVRTC chunks) and only affects the callee at the slots, not the static rows' consumers. No issue filed (no consumer found).

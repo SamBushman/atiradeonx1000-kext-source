@@ -124,6 +124,8 @@ for p,rx,off in sites():
     res.append((classify(r3)+'/'+classify(f1),p))
 print('SUMMARY',len(res),{k:sum(1 for r in res if r[0]==k) for k in {r[0] for r in res}})
 
+import os
+if os.environ.get('NOTRANS'): sys.exit(0)
 # ---- transitive: enclosing functions of forwarded (RET/TAIL) events and their callers ----
 FN=[]
 for l in open('/home/sam/g5logs/proof_ledger/wt/Userspace/proof_inputs/static/GLEngine.tsv'):
