@@ -1,0 +1,85 @@
+row	unreached_leader	guard_branch	side	compare	guard_block_unreached
+Scheduler__updateFetchBatchMode	164a9c	164a98: beq cr7,0x164b08	fall	164a94: cmpwi cr7,r0,0x0	no
+Scheduler__updateFetchBatchMode	164aa4	164aa0: bl 0x193f08	fall	-	yes
+Scheduler__updateFetchBatchMode	164aac	164aa8: beq cr7,0x164ab8	fall	164aa4: cmpwi cr7,r3,0x0	yes
+Scheduler__updateFetchBatchMode	164ab8	164aa8: beq cr7,0x164ab8	taken	164aa4: cmpwi cr7,r3,0x0	yes
+Scheduler__updateFetchBatchMode	164ac8	164ac4: blt cr7,0x164af0	fall	164ac0: cmpw cr7,r0,r2	yes
+Scheduler__updateFetchBatchMode	164ad0	164acc: bl 0x193f08	fall	-	yes
+Scheduler__updateFetchBatchMode	164ad8	164ad4: bne cr7,0x164af0	fall	164ad0: cmpwi cr7,r3,0x0	yes
+Scheduler__updateFetchBatchMode	164af0	164aec: stw r0,0x118(r30)	fall	-	yes
+Scheduler__updateFetchBatchMode	164af0	164ab4: b 0x164af0	taken	-	yes
+Scheduler__updateFetchBatchMode	164af0	164ac4: blt cr7,0x164af0	taken	164ac0: cmpw cr7,r0,r2	yes
+Scheduler__updateFetchBatchMode	164af0	164ad4: bne cr7,0x164af0	taken	164ad0: cmpwi cr7,r3,0x0	yes
+Scheduler__updateFetchBatchMode	164afc	164af8: bne cr7,0x164b98	fall	164af4: cmpwi cr7,r0,0x0	yes
+Scheduler__updateFetchBatchMode	164b38	164b34: bge cr7,0x164b44	fall	164b30: cmpw cr7,r0,r2	no
+Scheduler__updateFetchBatchMode	164b58	164b54: ble cr7,0x164b64	fall	164b50: cmpwi cr7,r2,0x7	no
+Scheduler__updateFetchBatchMode	164b58	164b14: bne cr7,0x164b58	taken	164b10: cmpwi cr7,r3,0x0	no
+Scheduler__hasOtherFlaggedProducer	166a38	166b74: bne 0x166a38	taken	166b70: andi. r2,r0,0x40	yes
+Scheduler__hasOtherFlaggedProducer	166a5c	166a58: blt cr7,0x166a84	fall	166a54: cmplw cr7,r27,r3	no
+Scheduler__hasOtherFlaggedProducer	166a7c	166a78: bl 0x1a3760	fall	-	yes
+Scheduler__hasOtherFlaggedProducer	166a94	166a4c: ble cr7,0x166a94	taken	166a48: cmplw cr7,r0,r27	no
+Scheduler__hasOtherFlaggedProducer	166ae8	166ae4: bgt cr7,0x166b10	fall	166ae0: cmplw cr7,r3,r29	no
+Scheduler__hasOtherFlaggedProducer	166b08	166b04: bl 0x1a3760	fall	-	yes
+Scheduler__hasOtherFlaggedProducer	166b20	166ad8: ble cr7,0x166b20	taken	166ad4: cmplw cr7,r0,r29	no
+Scheduler__hasOtherFlaggedProducer	166b48	166b44: beq cr7,0x166b78	fall	166b40: cmpw cr7,r24,r9	no
+Scheduler__hasOtherFlaggedProducer	166b58	166b54: bne cr7,0x166b78	fall	166b50: cmpw cr7,r0,r2	yes
+Scheduler__hasOtherFlaggedProducer	166b68	166b64: bne cr7,0x166b78	fall	166b60: cmpw cr7,r0,r2	yes
+Scheduler__isNodeReady	166c28	166c24: bgt cr7,0x166c50	fall	166c20: cmplw cr7,r3,r29	no
+Scheduler__isNodeReady	166c48	166c44: bl 0x1a3760	fall	-	yes
+Scheduler__isNodeReady	166c60	166c18: ble cr7,0x166c60	taken	166c14: cmplw cr7,r0,r29	no
+Scheduler__isNodeReady	166c94	166c90: bne cr7,0x166cd0	fall	166c8c: cmpw cr7,r2,r0	no
+Scheduler__isNodeReady	166cac	166ca8: bctrl 	fall	-	yes
+Scheduler__isNodeReady	166cb4	166cb0: beq cr7,0x166cd0	fall	166cac: cmpwi cr7,r3,0x0	yes
+Scheduler__isNodeReady	166cc0	166cbc: beq cr7,0x166cd0	fall	166cb8: cmpwi cr7,r0,0x0	yes
+Scheduler__transformDotProduct	168dd4	168dd0: beq 0x169b58	fall	168dcc: or. r22,r3,r3	no
+Scheduler__transformDotProduct	168df4	168df0: bl 0x165d3c	fall	-	yes
+Scheduler__transformDotProduct	168e04	168e00: bl 0x105594	fall	-	yes
+Scheduler__transformDotProduct	168e14	168e10: bl 0x105594	fall	-	yes
+Scheduler__transformDotProduct	168e24	168e20: bl 0x1054ec	fall	-	yes
+Scheduler__transformDotProduct	168e38	168e34: bl 0x1054ec	fall	-	yes
+Scheduler__transformDotProduct	168e4c	168e48: bl 0x1054ec	fall	-	yes
+Scheduler__transformDotProduct	168ea8	168ea4: beq 0x168eb8	fall	?	yes
+Scheduler__transformDotProduct	168eb4	168eb0: bl 0x105594	fall	-	yes
+Scheduler__transformDotProduct	168eb8	168eb4: stw r3,0x48(r1)	fall	-	yes
+Scheduler__transformDotProduct	168eb8	168ea4: beq 0x168eb8	taken	?	yes
+Scheduler__transformDotProduct	168ec8	168ec4: bne cr7,0x1692a0	fall	168ec0: cmpwi cr7,r0,0x13	yes
+Scheduler__transformDotProduct	168ed4	168ed0: bl 0x17212c	fall	-	yes
+Scheduler__tryReuseAddressRegister	16d56c	16d568: bge cr7,0x16d5b0	fall	16d564: cmpwi cr7,r0,0x0	no
+Scheduler__tryReuseAddressRegister	16d57c	16d578: bne cr7,0x16d5a0	fall	16d574: cmpwi cr7,r0,0x3a	yes
+Scheduler__tryReuseAddressRegister	16d5a0	16d578: bne cr7,0x16d5a0	taken	16d574: cmpwi cr7,r0,0x3a	yes
+Scheduler__tryReuseAddressRegister	16d604	16d600: ble cr7,0x16d7d8	fall	16d5fc: cmpwi cr7,r0,0x0	no
+Scheduler__tryReuseAddressRegister	16d60c	16d608: li r28,0x0	fall	-	yes
+Scheduler__tryReuseAddressRegister	16d60c	16d7cc: blt cr7,0x16d60c	taken	16d7c8: cmpw cr7,r28,r0	no
+Scheduler__tryReuseAddressRegister	16d618	16d614: beq cr7,0x16d7c0	fall	16d610: cmpwi cr7,r2,0x0	yes
+Scheduler__tryReuseAddressRegister	16d624	16d620: bl 0x105594	fall	-	yes
+Scheduler__tryReuseAddressRegister	16d634	16d630: bl 0x105594	fall	-	yes
+Scheduler__tryReuseAddressRegister	16d63c	16d638: bne cr7,0x16d7bc	fall	16d634: cmpw cr7,r29,r3	yes
+Scheduler__tryReuseAddressRegister	16d660	16d65c: bl 0x1054ec	fall	-	yes
+Scheduler__tryReuseAddressRegister	16d670	16d66c: bne cr7,0x16d7bc	fall	16d668: cmpw cr7,r21,r0	yes
+Scheduler__tryReuseAddressRegister	16d688	16d684: bctrl 	fall	-	yes
+Scheduler__splitAddressRegisterUses	16e1cc	16e1c8: ble cr7,0x16e594	fall	16e1c4: cmpwi cr7,r9,0x0	no
+Scheduler__splitAddressRegisterUses	16e1d4	16e1d0: li r21,0x0	fall	-	yes
+Scheduler__splitAddressRegisterUses	16e1d4	16e590: blt cr7,0x16e1d4	taken	16e58c: cmpw cr7,r21,r9	no
+Scheduler__splitAddressRegisterUses	16e1f0	16e1ec: beq cr7,0x16e584	fall	16e1e4: cmpwi cr7,r26,0x0	yes
+Scheduler__splitAddressRegisterUses	16e200	16e1fc: bge cr7,0x16e584	fall	16e1f8: cmpw cr7,r0,r2	yes
+Scheduler__splitAddressRegisterUses	16e21c	16e218: ble cr7,0x16e584	fall	16e214: cmpwi cr7,r0,0x0	yes
+Scheduler__splitAddressRegisterUses	16e228	16e224: beq cr7,0x16e584	fall	16e220: cmpwi cr7,r28,0x0	yes
+Scheduler__splitAddressRegisterUses	16e230	16e22c: lwz r16,0xd0a4(r2)	fall	-	yes
+Scheduler__splitAddressRegisterUses	16e230	16e57c: bne cr7,0x16e230	taken	16e578: cmpwi cr7,r28,0x0	no
+Scheduler__splitAddressRegisterUses	16e23c	16e238: bl 0x1054ec	fall	-	yes
+Scheduler__splitAddressRegisterUses	16e24c	16e248: bne cr7,0x16e574	fall	16e244: cmpw cr7,r2,r0	yes
+Scheduler__splitAddressRegisterUses	16e258	16e254: mtspr ctr,r0	fall	-	yes
+Scheduler__splitAddressRegisterUses	16e258	16e268: bdnz 0x16e258	taken	?	yes
+Scheduler__splitAddressRegisterUses	16e264	16e260: bgt cr7,0x16e270	fall	16e25c: cmpwi cr7,r0,0x0	yes
+Scheduler__splitAddressRegisterUses	16e26c	16e268: bdnz 0x16e258	fall	?	yes
+Scheduler__updateSuccessorsAfterIssue	170c24	170c20: blt cr7,0x170c4c	fall	170c1c: cmplw cr7,r28,r0	no
+Scheduler__updateSuccessorsAfterIssue	170c44	170c40: bl 0x1a3760	fall	-	yes
+Scheduler__updateSuccessorsAfterIssue	170c58	170c14: ble cr7,0x170c58	taken	170c10: cmplw cr7,r0,r28	no
+Scheduler__updateSuccessorsAfterIssue	170c64	170c60: bl 0x19423c	fall	-	yes
+Scheduler__updateSuccessorsAfterIssue	170c9c	170c98: blt cr7,0x170cc0	fall	170c94: cmplw cr7,r28,r3	no
+Scheduler__updateSuccessorsAfterIssue	170cbc	170cb8: bl 0x1a3760	fall	-	yes
+Scheduler__updateSuccessorsAfterIssue	170ccc	170c8c: ble cr7,0x170ccc	taken	170c88: cmplw cr7,r0,r28	yes
+Scheduler__updateSuccessorsAfterIssue	170d0c	170d08: blt cr7,0x170d30	fall	170d04: cmplw cr7,r28,r3	no
+Scheduler__updateSuccessorsAfterIssue	170d2c	170d28: bl 0x1a3760	fall	-	yes
+Scheduler__updateSuccessorsAfterIssue	170d3c	170cfc: bge cr7,0x170d3c	taken	170cf8: cmplw cr7,r28,r0	no
+Scheduler__updateSuccessorsAfterIssue	170d6c	170d68: bne cr7,0x170d78	fall	170d64: cmpwi cr7,r0,0x0	no
