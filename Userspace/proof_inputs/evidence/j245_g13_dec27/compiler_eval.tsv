@@ -1,0 +1,11 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict
+Compiler__getOrCreateLoadConstN	100	0	22	0	33	16	9/23	f510c,f5120,f5138,f515c,f5164,f5174	fail
+Compiler__getOrCreateLoadConst4	100	0	38	0	51	19	2/2	-	fail
+Compiler__getOrCreateLoadConst3	100	0	32	0	50	18	3/3	-	fail
+Compiler__getOrCreateLoadConst2	100	0	31	0	45	16	3/3	-	fail
+Compiler__getOrCreateLoadConst1	100	0	27	0	27	0	3/3	-	fail
+Compiler__getOrCreateConstVectorN	100	0	25	0	30	19	10/22	f6374,f6388,f639c,f63a8,f63b8,f63c0	fail
+Compiler__getOrCreateConstVector4	100	0	27	0	36	22	2/2	-	PASS
+Compiler__getOrCreateConstVector3	100	0	31	0	43	25	3/3	-	PASS
+Compiler__getOrCreateConstVector2	100	0	25	0	38	14	3/3	-	fail
+Compiler__getOrCreateConstVector1	100	0	35	0	35	0	3/3	-	fail

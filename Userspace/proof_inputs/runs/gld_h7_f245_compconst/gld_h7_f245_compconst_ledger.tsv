@@ -1,0 +1,3 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b090
+1029	Compiler__getOrCreateConstVector4	f645c	109440	376	ii	i
+1030	Compiler__getOrCreateConstVector3	f65d4	1094c0	396	ii	i

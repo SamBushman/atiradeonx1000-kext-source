@@ -1,0 +1,3 @@
+# j244 coverage leg for the 5 j230 glprog rows (Dec 27)
+Same trials as j230 (SEEDOFF 7800, 100 trials, head 17b6fbb0, cov17 real mode, true-extent blocks b7cb03f4 from proof_cov blocks --extent). Per-trial credit (blocks hit by stock-normal trials, last record of non-normal trials dropped), glp_cov_eval.py. See eval.txt.
+Result: only _glpWriteTextureOperand_97be8478 hits all 37 blocks (realDT 0, stock-normal 74). The other four miss blocks on the j230 trials (CalculateBlendingFactors 18/21, UpdateStencilBuffer 14/16, SizeTypePrecision 34/38, SizeType 22/24), so none of them is credited on per-trial coverage: the two byte-identical rows are also moved to COVERED-CONTROLS-PENDING (original coverage came from different, typed-v trials).

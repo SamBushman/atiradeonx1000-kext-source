@@ -1,0 +1,4 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict
+Scheduler__compareNodes	100	0	38	0	38	38	16/29	1648fc,16490c,16491c,16492c,164938,164968	fail
+Scheduler__hasOtherFlaggedProducer	100	0	100	0	67	67	19/29	166a38,166a5c,166a7c,166a94,166ae8,166b08	fail
+Scheduler__isNodeReady	100	0	100	0	100	24	15/22	166c28,166c48,166c60,166c94,166cac,166cb4	fail

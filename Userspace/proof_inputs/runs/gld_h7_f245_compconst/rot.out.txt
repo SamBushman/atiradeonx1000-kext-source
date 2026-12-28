@@ -1,0 +1,92 @@
+DIFF Compiler__getOrCreateLoadConstN          f4fdc (pii->i, 100 trials: 33 differ, 67 agree) trial 6 mode 0: stock st=0 r3=50012480 f1=0000000000000000 dg=269a06b2 | rebuilt st=0 r3=50015700 f1=0000000000000000 dg=85b71dbf | args 50001000 3 a029d614 50002810 0 | dargs 0000000000000000 3fe0000000000000 0000000000000000 3ffc000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DIFF Compiler__getOrCreateLoadConst4          f5248 (ii->i, 100 trials: 51 differ, 49 agree) trial 1 mode 0: stock st=10 r3=00000000 f1=0000000000000000 dg=ffb78745 | rebuilt st=0 r3=50012480 f1=0000000000000000 dg=c483eb94 | args 50001000 7a8765b0 4 0 6 | dargs 402ef00000000000 c020000000000000 3ff0000000000000 c001a00000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DIFF Compiler__getOrCreateLoadConst3          f53c0 (ii->i, 100 trials: 50 differ, 50 agree) trial 0 mode 0: stock st=0 r3=50012480 f1=0000000000000000 dg=67b230b9 | rebuilt st=0 r3=5000f200 f1=0000000000000000 dg=7baebe90 | args 50001000 80e9c7cb 4 fffffffd fffffffc | dargs 0000000000000000 3ff0000000000000 c011000000000000 4003200000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DIFF Compiler__getOrCreateLoadConst2          f554c (ii->i, 100 trials: 45 differ, 55 agree) trial 1 mode 0: stock st=10 r3=00000000 f1=0000000000000000 dg=0c960050 | rebuilt st=0 r3=5000bf80 f1=0000000000000000 dg=7bfc7bfa | args 50001000 b82000cf 50024a3c 10000 2000 | dargs 0000000000000000 3fe0000000000000 c015600000000000 3fe0000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DIFF Compiler__getOrCreateLoadConst1          f56ac (ii->i, 100 trials: 27 differ, 73 agree) trial 3 mode 0: stock st=0 r3=5000a280 f1=0000000000000000 dg=671f93a4 | rebuilt st=11 r3=00000000 f1=0000000000000000 dg=44099b17 | args 50001000 b128df8c 0 589e3b12 c77b3d8 | dargs 40b936b6db6db6db 40cb6c36db6db6db 4028d00000000000 c0c32f4924924925 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DIFF Compiler__getOrCreateConstVectorN        f6248 (iii->i, 100 trials: 30 differ, 70 agree) trial 0 mode 0: stock st=0 r3=00000000 f1=0000000000000000 dg=ec80171a | rebuilt st=0 r3=00000000 f1=0000000000000000 dg=1587338d | args 50001000 1 d84f2943 3 0 | dargs c017000000000000 bff0000000000000 0000000000000000 3f4b2a27f1b69121 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DT Compiler__getOrCreateConstVector4        trial 0 mode 0: stock st=0 r3=00000000 dg=3fb42ed5 | rebuilt st=10 r3=00000000 dg=968c3e39 | args 50001000 62414de7 c2787858 f0911512 50012f0c
+DT Compiler__getOrCreateConstVector4        trial 4 mode 0: stock st=10 r3=00000000 dg=d50db4ee | rebuilt st=0 r3=00000000 dg=252cfbad | args 50001000 3870f50d 53583185 1 b
+DT Compiler__getOrCreateConstVector4        trial 5 mode 0: stock st=0 r3=00000000 dg=6be0dc30 | rebuilt st=0 r3=00000000 dg=185e8545 | args 50001000 7542c1c7 0 f 50024524
+DT Compiler__getOrCreateConstVector4        trial 6 mode 0: stock st=10 r3=00000000 dg=3e82fbc4 | rebuilt st=0 r3=00000000 dg=5a275d47 | args 50001000 3ec829ee 0 80 608
+DT Compiler__getOrCreateConstVector4        trial 13 mode 0: stock st=0 r3=00000000 dg=41986d28 | rebuilt st=0 r3=00000000 dg=eceed023 | args 50001000 4016ef0c 6 4 19f0aa02
+DT Compiler__getOrCreateConstVector4        trial 15 mode 0: stock st=10 r3=00000000 dg=2dfbad71 | rebuilt st=0 r3=00000000 dg=df7e56a8 | args 50001000 78cdd407 50013114 3 0
+DT Compiler__getOrCreateConstVector4        trial 18 mode 0: stock st=0 r3=00000000 dg=b3614b02 | rebuilt st=0 r3=00000000 dg=de734515 | args 50001000 8530288d 0 1fca0995 40000
+DT Compiler__getOrCreateConstVector4        trial 23 mode 0: stock st=0 r3=00000000 dg=2acb342f | rebuilt st=0 r3=00000000 dg=e853a2f3 | args 50001000 675efb9 3 fffffff3 0
+DT Compiler__getOrCreateConstVector4        trial 24 mode 0: stock st=10 r3=00000000 dg=d6803c99 | rebuilt st=0 r3=00000000 dg=da22ba09 | args 50001000 196b1cc7 40 0 7ff738f9
+DT Compiler__getOrCreateConstVector4        trial 27 mode 0: stock st=0 r3=00000000 dg=f0ecd99c | rebuilt st=0 r3=00000000 dg=6698094a | args 50001000 22fdb17c fffffff7 0 100000
+DT Compiler__getOrCreateConstVector4        trial 28 mode 0: stock st=0 r3=00000000 dg=b922d651 | rebuilt st=0 r3=00000000 dg=bd7a4136 | args 50001000 8bb20c81 9013a9ef 2 5001d638
+DT Compiler__getOrCreateConstVector4        trial 31 mode 0: stock st=0 r3=00000000 dg=c53e39df | rebuilt st=10 r3=00000000 dg=b17e8c5e | args 50001000 505bd250 6 255ea100 fffffffe
+DT Compiler__getOrCreateConstVector4        trial 36 mode 0: stock st=10 r3=00000000 dg=53f280f6 | rebuilt st=0 r3=00000000 dg=60715fce | args 50001000 a10a9f1f 0 5 3123cbbc
+DT Compiler__getOrCreateConstVector4        trial 39 mode 0: stock st=10 r3=00000000 dg=0e714616 | rebuilt st=0 r3=00000000 dg=6181cdc2 | args 50001000 6a1ae690 a 100000 10
+DT Compiler__getOrCreateConstVector4        trial 44 mode 0: stock st=0 r3=00000000 dg=41d4b1ef | rebuilt st=0 r3=00000000 dg=c04f91d9 | args 50001000 2e1e73ad 50023d5c fffffff7 20
+DT Compiler__getOrCreateConstVector4        trial 53 mode 0: stock st=0 r3=00000000 dg=810dedb2 | rebuilt st=0 r3=00000000 dg=220d8943 | args 50001000 63c72957 1fffff fffffff4 fffffff6
+DT Compiler__getOrCreateConstVector4        trial 54 mode 0: stock st=0 r3=00000000 dg=cd8b023c | rebuilt st=0 r3=00000000 dg=c63421e3 | args 50001000 90a8c6b 0 0 fffffffb
+DT Compiler__getOrCreateConstVector4        trial 57 mode 0: stock st=0 r3=00000000 dg=ca0675ad | rebuilt st=0 r3=00000000 dg=55249d96 | args 50001000 25308fc9 172fe788 0 4e61e7e6
+DT Compiler__getOrCreateConstVector4        trial 60 mode 0: stock st=0 r3=00000000 dg=1943c39c | rebuilt st=0 r3=00000000 dg=e66d3934 | args 50001000 82633502 d6f 6 9
+DT Compiler__getOrCreateConstVector4        trial 62 mode 0: stock st=10 r3=00000000 dg=aee9703b | rebuilt st=0 r3=00000000 dg=d18867a1 | args 50001000 9e1d919f 3 50010464 fde7d8d0
+DT Compiler__getOrCreateConstVector4        trial 65 mode 0: stock st=0 r3=00000000 dg=cd63c136 | rebuilt st=0 r3=00000000 dg=1d77943a | args 50001000 c8e9a6b0 d61022a1 2e8969e1 50012928
+DT Compiler__getOrCreateConstVector4        trial 66 mode 0: stock st=10 r3=00000000 dg=fec70f95 | rebuilt st=0 r3=00000000 dg=552fb3ef | args 50001000 d10aa8cf 93959afd ffffffff a
+DT Compiler__getOrCreateConstVector4        trial 67 mode 0: stock st=0 r3=00000000 dg=141de6fd | rebuilt st=10 r3=00000000 dg=0b3cbb39 | args 50001000 572d27fe 20000000 4 5aad10fa
+DT Compiler__getOrCreateConstVector4        trial 71 mode 0: stock st=0 r3=00000000 dg=e5338205 | rebuilt st=10 r3=00000000 dg=fa329108 | args 50001000 e13e3820 0 3 8ca
+DT Compiler__getOrCreateConstVector4        trial 74 mode 0: stock st=0 r3=00000000 dg=85ea3230 | rebuilt st=0 r3=00000000 dg=65bbc62a | args 50001000 7745e59 fffffffe 13e 50020644
+DT Compiler__getOrCreateConstVector4        trial 75 mode 0: stock st=0 r3=00000000 dg=eb634d96 | rebuilt st=0 r3=00000000 dg=fbc3c3c7 | args 50001000 2f93d3f1 7 2 0
+DT Compiler__getOrCreateConstVector4        trial 77 mode 0: stock st=0 r3=00000000 dg=1ca8be0f | rebuilt st=0 r3=00000000 dg=24ded9dd | args 50001000 2d427871 0 5000a484 fffffff1
+DT Compiler__getOrCreateConstVector4        trial 78 mode 0: stock st=0 r3=00000000 dg=da810fc4 | rebuilt st=0 r3=00000000 dg=f36291c1 | args 50001000 bf312376 50021568 8 2
+DT Compiler__getOrCreateConstVector4        trial 79 mode 0: stock st=10 r3=00000000 dg=22feeefe | rebuilt st=0 r3=00000000 dg=7585ffe6 | args 50001000 a4d5a762 fffffff1 fffffffa 24478fd3
+DT Compiler__getOrCreateConstVector4        trial 82 mode 0: stock st=0 r3=00000000 dg=4470b79f | rebuilt st=0 r3=00000000 dg=4c44d70c | args 50001000 c2b4ef61 0 fffffffe fffffff6
+DT Compiler__getOrCreateConstVector4        trial 83 mode 0: stock st=0 r3=00000000 dg=5dcdce18 | rebuilt st=10 r3=00000000 dg=b373ee55 | args 50001000 7fae99aa 0 2835d4af 0
+DT Compiler__getOrCreateConstVector4        trial 84 mode 0: stock st=0 r3=00000000 dg=a8b3dfda | rebuilt st=0 r3=00000000 dg=4b5650d5 | args 50001000 da87fc0f 142 fffffffe d
+DT Compiler__getOrCreateConstVector4        trial 86 mode 0: stock st=0 r3=00000000 dg=06314bc4 | rebuilt st=0 r3=00000000 dg=fd2cfe3c | args 50001000 1f437a59 10000 1ffff 67509224
+DT Compiler__getOrCreateConstVector4        trial 90 mode 0: stock st=0 r3=00000000 dg=40a26d08 | rebuilt st=0 r3=00000000 dg=e61b4111 | args 50001000 3461f071 1 50016f88 10000000
+DT Compiler__getOrCreateConstVector4        trial 96 mode 0: stock st=0 r3=00000000 dg=8066c99a | rebuilt st=0 r3=00000000 dg=17e9224c | args 50001000 78cbd85b 0 0 d
+DT Compiler__getOrCreateConstVector4        trial 99 mode 0: stock st=0 r3=00000000 dg=c4a65cbd | rebuilt st=0 r3=00000000 dg=7643f68f | args 50001000 b4e47248 fffffff3 c31e9d55 20000
+DIFF Compiler__getOrCreateConstVector4        f645c (ii->i, 100 trials: 36 differ, 64 agree) trial 0 mode 0: stock st=0 r3=00000000 f1=0000000000000000 dg=3fb42ed5 | rebuilt st=10 r3=00000000 f1=0000000000000000 dg=968c3e39 | args 50001000 62414de7 c2787858 f0911512 50012f0c | dargs c0b9d79249249249 c015000000000000 3ff0000000000000 3f35f45e0b4e11dc | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DT Compiler__getOrCreateConstVector3        trial 0 mode 0: stock st=10 r3=00000000 dg=b78884bf | rebuilt st=0 r3=00000000 dg=6983542c | args 50001000 b800397a 0 9 10
+DT Compiler__getOrCreateConstVector3        trial 8 mode 0: stock st=10 r3=00000000 dg=ee433720 | rebuilt st=0 r3=00000000 dg=009826a3 | args 50001000 42a0cb30 1 0 2
+DT Compiler__getOrCreateConstVector3        trial 9 mode 0: stock st=10 r3=00000000 dg=9333fa73 | rebuilt st=0 r3=00000000 dg=07d8b0e2 | args 50001000 55fad761 5001663c afe 9
+DT Compiler__getOrCreateConstVector3        trial 10 mode 0: stock st=0 r3=00000000 dg=9a85c892 | rebuilt st=0 r3=00000000 dg=bd0709ee | args 50001000 5dcb843b e 0 0
+DT Compiler__getOrCreateConstVector3        trial 11 mode 0: stock st=0 r3=00000000 dg=b81096d0 | rebuilt st=10 r3=00000000 dg=b044858a | args 50001000 a83cc86b 7 50017a10 5001f598
+DT Compiler__getOrCreateConstVector3        trial 16 mode 0: stock st=10 r3=00000000 dg=29a95919 | rebuilt st=0 r3=00000000 dg=ed106bf6 | args 50001000 7c862d9e 9 d70 7
+DT Compiler__getOrCreateConstVector3        trial 17 mode 0: stock st=0 r3=00000000 dg=5d2d4227 | rebuilt st=10 r3=00000000 dg=0f3ee0b7 | args 50001000 22f365b9 3f 50004ba8 bae
+DT Compiler__getOrCreateConstVector3        trial 18 mode 0: stock st=0 r3=00000000 dg=3adeaaed | rebuilt st=10 r3=00000000 dg=9f4c9838 | args 50001000 7862f7e7 dc775f87 fffffff9 c
+DT Compiler__getOrCreateConstVector3        trial 19 mode 0: stock st=10 r3=00000000 dg=27fe27a1 | rebuilt st=0 r3=00000000 dg=ade3c449 | args 50001000 3278d21f 8 5001d99c 5cad50f5
+DT Compiler__getOrCreateConstVector3        trial 20 mode 0: stock st=0 r3=00000000 dg=2a51f543 | rebuilt st=0 r3=00000000 dg=df849dc5 | args 50001000 bb27d2a4 7 fffffffb 3fff
+DT Compiler__getOrCreateConstVector3        trial 21 mode 0: stock st=0 r3=00000000 dg=9564b64a | rebuilt st=0 r3=00000000 dg=01e3a0eb | args 50001000 ffd9625f 2000000 2dc 0
+DT Compiler__getOrCreateConstVector3        trial 27 mode 0: stock st=0 r3=00000000 dg=9d9c507f | rebuilt st=0 r3=00000000 dg=2ae65ec7 | args 50001000 e2563d1b fffffffe d245c8a6 5ff
+DT Compiler__getOrCreateConstVector3        trial 29 mode 0: stock st=0 r3=00000000 dg=cf40bd8a | rebuilt st=0 r3=00000000 dg=0cf1e5ca | args 50001000 68cb0cb 0 0 3ffffff
+DT Compiler__getOrCreateConstVector3        trial 30 mode 0: stock st=0 r3=00000000 dg=5583b87b | rebuilt st=0 r3=00000000 dg=8fbda074 | args 50001000 4b7a7d4e d35 3 7d3f52bd
+DT Compiler__getOrCreateConstVector3        trial 31 mode 0: stock st=0 r3=00000000 dg=2c01bfab | rebuilt st=10 r3=00000000 dg=8793b312 | args 50001000 7c135017 0 ff 0
+DT Compiler__getOrCreateConstVector3        trial 33 mode 0: stock st=10 r3=00000000 dg=ecc19fad | rebuilt st=0 r3=00000000 dg=94bd91a2 | args 50001000 8ed4d8ba 50024dd4 0 0
+DT Compiler__getOrCreateConstVector3        trial 36 mode 0: stock st=0 r3=00000000 dg=674cd9c6 | rebuilt st=0 r3=00000000 dg=d4a4e315 | args 50001000 ffc35e39 0 7ff 0
+DT Compiler__getOrCreateConstVector3        trial 37 mode 0: stock st=0 r3=00000000 dg=f5da36c8 | rebuilt st=0 r3=00000000 dg=69ced2f3 | args 50001000 39770e42 0 3 5001412c
+DT Compiler__getOrCreateConstVector3        trial 38 mode 0: stock st=0 r3=00000000 dg=3ec7825d | rebuilt st=0 r3=00000000 dg=c3f5146c | args 50001000 5d774881 0 d b
+DT Compiler__getOrCreateConstVector3        trial 42 mode 0: stock st=0 r3=00000000 dg=601b37fb | rebuilt st=0 r3=00000000 dg=a5f8146d | args 50001000 aa98f9bf 7fffffff 5002563c 0
+DT Compiler__getOrCreateConstVector3        trial 48 mode 0: stock st=10 r3=00000000 dg=6a4a9fd8 | rebuilt st=0 r3=00000000 dg=d34dc93a | args 50001000 175830aa 0 4000000 7ffff
+DT Compiler__getOrCreateConstVector3        trial 49 mode 0: stock st=0 r3=00000000 dg=25971e3e | rebuilt st=10 r3=00000000 dg=d5a480ea | args 50001000 355bff1d fffffff7 1000000 0
+DT Compiler__getOrCreateConstVector3        trial 51 mode 0: stock st=0 r3=00000000 dg=7172f4e9 | rebuilt st=0 r3=00000000 dg=8fe80f42 | args 50001000 d02695f4 3ffffff fffffffa 8
+DT Compiler__getOrCreateConstVector3        trial 52 mode 0: stock st=0 r3=00000000 dg=ee1025a1 | rebuilt st=0 r3=00000000 dg=9957bc24 | args 50001000 193f8686 ffffffff 0 4000000
+DT Compiler__getOrCreateConstVector3        trial 53 mode 0: stock st=10 r3=00000000 dg=d4f58ba4 | rebuilt st=0 r3=00000000 dg=665c08a0 | args 50001000 fadf551b 0 80000 0
+DT Compiler__getOrCreateConstVector3        trial 55 mode 0: stock st=0 r3=00000000 dg=1228b321 | rebuilt st=0 r3=00000000 dg=75d75721 | args 50001000 e2cab918 d7bfea92 0 fffffff7
+DT Compiler__getOrCreateConstVector3        trial 58 mode 0: stock st=0 r3=00000000 dg=e09753b4 | rebuilt st=0 r3=00000000 dg=b5d97f70 | args 50001000 e3f03a85 0 f4f3a8c9 10000000
+DT Compiler__getOrCreateConstVector3        trial 61 mode 0: stock st=10 r3=00000000 dg=3cb64767 | rebuilt st=0 r3=00000000 dg=f4621b3a | args 50001000 77cc7fc6 0 50005160 0
+DT Compiler__getOrCreateConstVector3        trial 67 mode 0: stock st=0 r3=00000000 dg=4a9eed65 | rebuilt st=0 r3=00000000 dg=4cf01a7d | args 50001000 c10c2d90 8 285f3780 0
+DT Compiler__getOrCreateConstVector3        trial 68 mode 0: stock st=0 r3=00000000 dg=e127610b | rebuilt st=0 r3=00000000 dg=7df5f8b0 | args 50001000 3e75255f 50022c18 0 9
+DT Compiler__getOrCreateConstVector3        trial 69 mode 0: stock st=0 r3=00000000 dg=3fcb3b4a | rebuilt st=0 r3=00000000 dg=46f474e8 | args 50001000 acc99fd7 fffffff0 f0a328b2 5000eb2c
+DT Compiler__getOrCreateConstVector3        trial 77 mode 0: stock st=0 r3=00000000 dg=c981ce46 | rebuilt st=0 r3=00000000 dg=6ed38074 | args 50001000 7957394b d 5 5001dcc4
+DT Compiler__getOrCreateConstVector3        trial 78 mode 0: stock st=0 r3=00000000 dg=047335ad | rebuilt st=0 r3=00000000 dg=e91415f2 | args 50001000 18475c0d 0 b 4
+DT Compiler__getOrCreateConstVector3        trial 79 mode 0: stock st=10 r3=00000000 dg=ddeee796 | rebuilt st=0 r3=00000000 dg=b28776d6 | args 50001000 5b8871f7 fff 639be41 0
+DT Compiler__getOrCreateConstVector3        trial 82 mode 0: stock st=0 r3=00000000 dg=85983c24 | rebuilt st=10 r3=00000000 dg=4f8dccfa | args 50001000 d1a75e10 83fb12ab 0 a
+DT Compiler__getOrCreateConstVector3        trial 84 mode 0: stock st=0 r3=00000000 dg=72e28ab6 | rebuilt st=0 r3=00000000 dg=ccf7c352 | args 50001000 60c796dd 5001c020 fffffffa f
+DT Compiler__getOrCreateConstVector3        trial 85 mode 0: stock st=10 r3=00000000 dg=066921ef | rebuilt st=0 r3=00000000 dg=9f6b8bd6 | args 50001000 1d835c7a 9b465518 2ff1f541 d
+DT Compiler__getOrCreateConstVector3        trial 88 mode 0: stock st=0 r3=00000000 dg=4b7eaaba | rebuilt st=0 r3=00000000 dg=b26b421b | args 50001000 c3e35bef b8082b59 d3ec77ab 0
+DT Compiler__getOrCreateConstVector3        trial 93 mode 0: stock st=0 r3=00000000 dg=23a0e525 | rebuilt st=0 r3=00000000 dg=d67f64c3 | args 50001000 e4414032 3 aec6dd39 0
+DT Compiler__getOrCreateConstVector3        trial 96 mode 0: stock st=10 r3=00000000 dg=1bc5e1df | rebuilt st=0 r3=00000000 dg=49f864da | args 50001000 e49d4974 fffffff9 0 500056dc
+DT Compiler__getOrCreateConstVector3        trial 97 mode 0: stock st=0 r3=00000000 dg=2598aa6e | rebuilt st=0 r3=00000000 dg=8a0619d2 | args 50001000 d181a0a2 896 50001d60 5001a578
+DT Compiler__getOrCreateConstVector3        trial 98 mode 0: stock st=0 r3=00000000 dg=3f71d4cb | rebuilt st=0 r3=00000000 dg=641a9f0e | args 50001000 b3d88b59 100000 0 0
+DT Compiler__getOrCreateConstVector3        trial 99 mode 0: stock st=0 r3=00000000 dg=6822dc16 | rebuilt st=0 r3=00000000 dg=cc71cf36 | args 50001000 9cb39fcd dffeb5ea 10 a
+DIFF Compiler__getOrCreateConstVector3        f65d4 (ii->i, 100 trials: 43 differ, 57 agree) trial 0 mode 0: stock st=10 r3=00000000 f1=0000000000000000 dg=b78884bf | rebuilt st=0 r3=00000000 f1=0000000000000000 dg=6983542c | args 50001000 b800397a 0 9 10 | dargs 3fe0000000000000 c01d000000000000 c0b394db6db6db6e 4020000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DIFF Compiler__getOrCreateConstVector2        f6760 (ii->i, 100 trials: 38 differ, 62 agree) trial 2 mode 0: stock st=0 r3=00000000 f1=0000000000000000 dg=470bb1b3 | rebuilt st=10 r3=00000000 f1=0000000000000000 dg=c218fe86 | args 50001000 e7e1310a 4 1 0 | dargs 3fe0000000000000 3f4565c2d2780778 402a200000000000 c028300000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DIFF Compiler__getOrCreateConstVector1        f68c0 (ii->i, 100 trials: 35 differ, 65 agree) trial 3 mode 0: stock st=0 r3=00000000 f1=0000000000000000 dg=670e8aea | rebuilt st=11 r3=00000000 f1=0000000000000000 dg=54d78aec | args 50001000 ef66bf6a 5000d504 d6c4ab96 0 | dargs c0bcd8b6db6db6db 3fe0000000000000 c010000000000000 4015000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+lazystock2: 612 second stock runs skipped (trials where stock and rebuilt agreed)
+fnfuzz: 10 functions, 1000 trials (each: stock twice + rebuilt); 10 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL

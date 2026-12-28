@@ -1,0 +1,11 @@
+#id	name	stock_addr	size	nblocks	flags
+1023	Compiler__getOrCreateLoadConstN	f4fdc	620	23	-
+1024	Compiler__getOrCreateLoadConst4	f5248	376	2	-
+1025	Compiler__getOrCreateLoadConst3	f53c0	396	3	-
+1026	Compiler__getOrCreateLoadConst2	f554c	352	3	-
+1027	Compiler__getOrCreateLoadConst1	f56ac	324	3	-
+1028	Compiler__getOrCreateConstVectorN	f6248	532	22	-
+1029	Compiler__getOrCreateConstVector4	f645c	376	2	-
+1030	Compiler__getOrCreateConstVector3	f65d4	396	3	-
+1031	Compiler__getOrCreateConstVector2	f6760	352	3	-
+1032	Compiler__getOrCreateConstVector1	f68c0	324	3	-
