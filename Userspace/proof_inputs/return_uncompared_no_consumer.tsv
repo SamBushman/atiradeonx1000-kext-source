@@ -543,3 +543,5 @@ GLEngine	_gleGetSeparableFilter	Userspace/proof_inputs/evidence/rerun_gate_failu
 GLEngine	_gleInvertMatrices	Userspace/proof_inputs/evidence/rerun_gate_failures_dec27/audit_a32_rerun_demoted_dec27_G.md	SLOT-ONLY
 GLEngine	_glNormal3i_CompExec	Userspace/proof_inputs/evidence/return_unverified_sample_dec27/audit_j291_normal3i_G_dec28.md	SLOT-ONLY
 GLEngine	_gleSetFunctionIDToList	Userspace/proof_inputs/evidence/j310_dec28/README.md	SLOT-ONLY
+GLEngine	_glTexGend_Exec	Userspace/proof_inputs/evidence/j297_dec28/README.md	SLOT-ONLY
+GLEngine	_glTexGenf_Exec	Userspace/proof_inputs/evidence/j297_dec28/README.md	SLOT-ONLY
