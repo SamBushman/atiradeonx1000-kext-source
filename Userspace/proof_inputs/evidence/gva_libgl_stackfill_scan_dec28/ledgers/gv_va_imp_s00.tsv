@@ -1,0 +1,7 @@
+#anchor	_AVACreateRenderer	2100	2100
+1	ava_destroy_renderer	2340	2340	108	n	v
+3	_AVACreateRendererDVDExt	2450	2450	164	p	v
+4	_AVAGetRendererInfo	2500	2500	108	p	v
+6	ava_delete_image	2930	2930	132	ppn	v
+10	ava_wait_for_stamps	2d00	2d00	120	pin	v
+18	ava_set_macrovision	5280	5280	108	pi	v
