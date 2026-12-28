@@ -1,0 +1,12 @@
+DIFF	h7_f415_fix9typi	_glAccum_CompExec
+DIFF	h7_f415_fix9typi	_glColor3d_CompExec
+DIFF	h7_f415_fix9typi	_glFogf_CompExec
+DIFF	h7_f415_fix9typi	_glMapVertexAttrib1fARB_CompExec
+DIFF	h7_f415_fix9typi	_glNormal3d_CompExec
+DIFF	h7_f415_fix9typi	_glPointSize_CompExec
+DIFF	h7_f415_fix9typi	_glProgramEnvParameter4dARB_Comp
+DIFF	h7_f415_fix9typi	_glProgramEnvParameter4fARB_Comp
+DIFF	h7_f415_fix9typi	_glRasterPos2d_CompExec
+DIFF	h7_f415_fix9typi	_glRasterPos3d_CompExec
+DIFF	h7_f415_fix9typi	_glUniform3fARB_CompExec
+DIFF	h7_f415_fix9typi	_glVertex4d_Comp
