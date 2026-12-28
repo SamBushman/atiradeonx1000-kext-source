@@ -1,0 +1,51 @@
+DIFF _gleFeedbackLinesPtr                     cc4ec (ipnn->i, 100 trials: 47 differ, 53 agree) trial 1 mode 0: stock st=0 r3=50001000 f1=0000000000000000 dg=7358b893 | rebuilt st=11 r3=00000000 f1=0000000000000000 dg=7358b893 | args 5001d9a4 50015d98 ae476c4f 3c4ee2e1 0 | dargs 4013000000000000 0000000000000000 0000000000000000 4028080000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DT _gleMultiVtxTextureCoordGenNormalST      trial 1 mode 0: stock st=11 r3=00000000 dg=ee699ec7 | rebuilt st=0 r3=50001000 dg=ee699ec7 | args 0 5000fdf8 901009e9 9635affc fffffffd
+DT _gleMultiVtxTextureCoordGenNormalST      trial 3 mode 0: stock st=10 r3=00000000 dg=895ac4f1 | rebuilt st=0 r3=50001000 dg=fe269e87 | args 5 50008e38 1f 2000 19d
+DT _gleMultiVtxTextureCoordGenNormalST      trial 4 mode 0: stock st=11 r3=00000000 dg=5e5a1a6f | rebuilt st=0 r3=50001000 dg=bf3e1d4d | args 4 5000589c fd3 314d4931 fffffffe
+DT _gleMultiVtxTextureCoordGenNormalST      trial 6 mode 0: stock st=0 r3=50001000 dg=883f719f | rebuilt st=0 r3=50001000 dg=65af84b2 | args 5000582c 50006e98 5 0 0
+DT _gleMultiVtxTextureCoordGenNormalST      trial 7 mode 0: stock st=0 r3=50001000 dg=24fcf9c4 | rebuilt st=0 r3=50001000 dg=96ec1572 | args f 5001e598 8 0 20000
+DT _gleMultiVtxTextureCoordGenNormalST      trial 13 mode 0: stock st=10 r3=00000000 dg=65a496f0 | rebuilt st=0 r3=50001000 dg=cd1d0e7e | args fffffff7 5000f2f0 7ff 6 0
+DT _gleMultiVtxTextureCoordGenNormalST      trial 15 mode 0: stock st=0 r3=50001000 dg=95a5c1c9 | rebuilt st=0 r3=50001000 dg=74030cc8 | args 10000 5000a614 f 0 fffffffb
+DT _gleMultiVtxTextureCoordGenNormalST      trial 17 mode 0: stock st=0 r3=50001000 dg=9e212e90 | rebuilt st=0 r3=50001000 dg=f1499b06 | args a13 50008080 f c 0
+DT _gleMultiVtxTextureCoordGenNormalST      trial 18 mode 0: stock st=0 r3=50001000 dg=48b04548 | rebuilt st=0 r3=50001000 dg=ffcf3c80 | args 0 50017660 2 0 0
+DT _gleMultiVtxTextureCoordGenNormalST      trial 19 mode 0: stock st=10 r3=00000000 dg=6cf8d458 | rebuilt st=0 r3=50001000 dg=4d00b09a | args 9 5000c244 3ff 0 1ff
+DT _gleMultiVtxTextureCoordGenNormalST      trial 20 mode 0: stock st=0 r3=50001000 dg=9d1687e5 | rebuilt st=0 r3=50001000 dg=37e271d1 | args ffffffff 50019b14 75f4f224 e4ee64fe 0
+DT _gleMultiVtxTextureCoordGenNormalST      trial 24 mode 0: stock st=10 r3=00000000 dg=cfab2e1a | rebuilt st=0 r3=50001000 dg=7b6e0938 | args 5 5001cf70 b71 1 f7130290
+DT _gleMultiVtxTextureCoordGenNormalST      trial 25 mode 0: stock st=0 r3=50001000 dg=2c25c7a5 | rebuilt st=0 r3=50001000 dg=20a3c9e4 | args 0 5001bc98 2 0 0
+DT _gleMultiVtxTextureCoordGenNormalST      trial 26 mode 0: stock st=0 r3=50001000 dg=5f84adce | rebuilt st=0 r3=50001000 dg=114c4ebf | args fffffffb 500075bc 8 9 bf835499
+DT _gleMultiVtxTextureCoordGenNormalST      trial 27 mode 0: stock st=10 r3=00000000 dg=abe851c5 | rebuilt st=0 r3=50001000 dg=93dde441 | args d074c3a7 5000a058 363384ec 0 5000afe8
+DT _gleMultiVtxTextureCoordGenNormalST      trial 30 mode 0: stock st=0 r3=50001000 dg=292e3dcd | rebuilt st=0 r3=50001000 dg=fadea797 | args 8000000 5001ca68 2 1 0
+DT _gleMultiVtxTextureCoordGenNormalST      trial 32 mode 0: stock st=0 r3=50001000 dg=34725fa0 | rebuilt st=0 r3=50001000 dg=ae651538 | args 3ff 5001eb18 3 fffffff3 14ffde76
+DT _gleMultiVtxTextureCoordGenNormalST      trial 37 mode 0: stock st=11 r3=00000000 dg=46e09c61 | rebuilt st=0 r3=50001000 dg=a95538f0 | args 0 50006eec 2000 100000 f
+DT _gleMultiVtxTextureCoordGenNormalST      trial 38 mode 0: stock st=10 r3=00000000 dg=f062986c | rebuilt st=0 r3=50001000 dg=2271b482 | args fffffff8 50004f24 4000 bd6 3
+DT _gleMultiVtxTextureCoordGenNormalST      trial 43 mode 0: stock st=10 r3=00000000 dg=16fde2ee | rebuilt st=0 r3=50001000 dg=f706c15d | args fffffffe 50011df0 ce1 88c 400
+DT _gleMultiVtxTextureCoordGenNormalST      trial 44 mode 0: stock st=10 r3=00000000 dg=053e8f50 | rebuilt st=0 r3=50001000 dg=88ddace9 | args 0 5000baa8 668 0 e
+DT _gleMultiVtxTextureCoordGenNormalST      trial 46 mode 0: stock st=0 r3=50001000 dg=ff47127b | rebuilt st=0 r3=50001000 dg=e446cb2a | args c 500130c0 8 6 4000000
+DT _gleMultiVtxTextureCoordGenNormalST      trial 50 mode 0: stock st=0 r3=50001000 dg=2a59104d | rebuilt st=0 r3=50001000 dg=329c6369 | args 50013e2c 5001242c d 0 50013028
+DT _gleMultiVtxTextureCoordGenNormalST      trial 51 mode 0: stock st=0 r3=50001000 dg=a977ccc9 | rebuilt st=0 r3=50001000 dg=79e04b58 | args 50015340 5001948c 3fffffff f 0
+DT _gleMultiVtxTextureCoordGenNormalST      trial 52 mode 0: stock st=10 r3=00000000 dg=976478ad | rebuilt st=0 r3=50001000 dg=388d9f4f | args 1 50005958 c90ea7f8 fffffff9 6
+DT _gleMultiVtxTextureCoordGenNormalST      trial 53 mode 0: stock st=0 r3=50001000 dg=d1f7bfd8 | rebuilt st=10 r3=00000000 dg=4700c9eb | args 7 50019294 fffffff 2 5001a728
+DT _gleMultiVtxTextureCoordGenNormalST      trial 55 mode 0: stock st=0 r3=50001000 dg=b1e8c75f | rebuilt st=0 r3=50001000 dg=e9083ef3 | args 50009b14 50001aa8 3f 0 56b
+DT _gleMultiVtxTextureCoordGenNormalST      trial 58 mode 0: stock st=0 r3=50001000 dg=8a135f4b | rebuilt st=0 r3=50001000 dg=57143488 | args 5001c7b8 50019fc4 d 0 20
+DT _gleMultiVtxTextureCoordGenNormalST      trial 61 mode 0: stock st=10 r3=00000000 dg=1c73200f | rebuilt st=0 r3=50001000 dg=c33996d6 | args 5000e528 5001aa4c c69a1072 0 0
+DT _gleMultiVtxTextureCoordGenNormalST      trial 65 mode 0: stock st=10 r3=00000000 dg=18bc3764 | rebuilt st=0 r3=50001000 dg=7454ebcf | args 500068dc 5001d61c cb32ce7d 0 4770c8b
+DT _gleMultiVtxTextureCoordGenNormalST      trial 67 mode 0: stock st=0 r3=50001000 dg=f82dc2c0 | rebuilt st=10 r3=00000000 dg=0ab015da | args 4000000 5000f128 fffffff 0 0
+DT _gleMultiVtxTextureCoordGenNormalST      trial 68 mode 0: stock st=11 r3=00000000 dg=d25cc77b | rebuilt st=0 r3=50001000 dg=8ed30216 | args 0 5000b40c 72ae1c54 200000 0
+DT _gleMultiVtxTextureCoordGenNormalST      trial 71 mode 0: stock st=11 r3=00000000 dg=9a77b8bd | rebuilt st=0 r3=50001000 dg=9ca0e465 | args fffffffb 50005b80 40 1b3c3617 10000000
+DT _gleMultiVtxTextureCoordGenNormalST      trial 74 mode 0: stock st=10 r3=00000000 dg=25f86049 | rebuilt st=0 r3=50001000 dg=c95daca2 | args 5000cb80 50005698 cd60a76d 0 fffffff5
+DT _gleMultiVtxTextureCoordGenNormalST      trial 75 mode 0: stock st=0 r3=50001000 dg=c4ce2c04 | rebuilt st=0 r3=50001000 dg=e7fb842b | args a 5001ae60 f 0 0
+DT _gleMultiVtxTextureCoordGenNormalST      trial 76 mode 0: stock st=0 r3=50001000 dg=460b779f | rebuilt st=0 r3=50001000 dg=171d7b81 | args 0 50013bbc 6 2 93952dfa
+DT _gleMultiVtxTextureCoordGenNormalST      trial 77 mode 0: stock st=0 r3=50001000 dg=433466e5 | rebuilt st=0 r3=50001000 dg=aa616383 | args 5001abb0 50004698 d 200 0
+DT _gleMultiVtxTextureCoordGenNormalST      trial 81 mode 0: stock st=11 r3=00000000 dg=0748241e | rebuilt st=0 r3=50001000 dg=b5069d1d | args 870187c3 5001720c f fc5277c2 d
+DT _gleMultiVtxTextureCoordGenNormalST      trial 82 mode 0: stock st=0 r3=50001000 dg=0d994599 | rebuilt st=0 r3=50001000 dg=1c6d088c | args f 5000e0dc a 3 3
+DT _gleMultiVtxTextureCoordGenNormalST      trial 84 mode 0: stock st=0 r3=50001000 dg=91116bbb | rebuilt st=0 r3=50001000 dg=9abca1bc | args 0 50014588 3 0 2
+DT _gleMultiVtxTextureCoordGenNormalST      trial 85 mode 0: stock st=0 r3=50001000 dg=ec2b1a03 | rebuilt st=10 r3=00000000 dg=282aa535 | args 50015b90 50005760 41b82e40 8f29f750 7
+DT _gleMultiVtxTextureCoordGenNormalST      trial 86 mode 0: stock st=0 r3=50001000 dg=63f06764 | rebuilt st=10 r3=00000000 dg=08aa2fc3 | args 0 50018dc4 20000000 0 fffffff5
+DT _gleMultiVtxTextureCoordGenNormalST      trial 87 mode 0: stock st=0 r3=50001000 dg=9d690971 | rebuilt st=0 r3=50001000 dg=797688d8 | args 5001d094 5001cefc 1 0 5001e1f4
+DT _gleMultiVtxTextureCoordGenNormalST      trial 91 mode 0: stock st=10 r3=00000000 dg=f2ccd564 | rebuilt st=0 r3=50001000 dg=ba58ef2e | args 5000d654 50015ce8 400 fffffff8 50009778
+DT _gleMultiVtxTextureCoordGenNormalST      trial 93 mode 0: stock st=0 r3=50001000 dg=5acb2982 | rebuilt st=0 r3=50001000 dg=f385a533 | args 50006a18 5001bcac 3 0 0
+DT _gleMultiVtxTextureCoordGenNormalST      trial 94 mode 0: stock st=10 r3=00000000 dg=11cba574 | rebuilt st=0 r3=50001000 dg=7c61f3f8 | args 200 5001cb40 f023b080 fffffff1 50006058
+DT _gleMultiVtxTextureCoordGenNormalST      trial 95 mode 0: stock st=10 r3=00000000 dg=15636253 | rebuilt st=0 r3=50001000 dg=c4dbe1b6 | args 50001948 5000ac88 6ef 0 50003874
+DIFF _gleMultiVtxTextureCoordGenNormalST      f7370 (ipnn->i, 100 trials: 47 differ, 53 agree) trial 1 mode 0: stock st=11 r3=00000000 f1=0000000000000000 dg=ee699ec7 | rebuilt st=0 r3=50001000 f1=0000000000000000 dg=ee699ec7 | args 0 5000fdf8 901009e9 9635affc fffffffd | dargs 0000000000000000 0000000000000000 40c8c6c924924925 c020000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+fnfuzz: 2 functions, 200 trials (each: stock twice + rebuilt); 2 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL

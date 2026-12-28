@@ -1,0 +1,3 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+1	_glMultiTexCoord3s_Exec	2	2	-	-
+3	_glTexCoord4s_Exec	2	2	-	-

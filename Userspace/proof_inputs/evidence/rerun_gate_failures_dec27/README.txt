@@ -8,3 +8,6 @@ j290 VA: _AVAGetRendererInfo + _AVACreateRendererDVDExt PASS (VA _AVAGetRenderer
 
 == j299 (Dec 28 00:45): rerun of the 34 failing j291 B rows with non-twin rot partners (G table 48f028b2f, map = j299_rotfix.map) ==
 j299_rotfix_eval_dec28.tsv: 25 PASS (22 of them were in COVERED-CONTROLS-PENDING and re-earn strict), 9 fail: blocks (BlendColor 4/24, ClearAccum 4/24, ClearDepth 4/11, ClearIndex 4/5, LineWidth 5/9, MapGrid2d 5/10, PixelZoom 4/11), _glScissor_ListExec stock-normal 16, _gleFloatFilter3 rot DT 6 / both-normal 0. Those stay pending. Real DT 0 and same-copy DT 0 everywhere.
+
+== j301/j302 (Dec 28): TYPED-i reruns of j291/j299 (ledger ret v->i, same groups/partners/SEEDOFF 9000/100 trials) ==
+Typed-i PASS = 39 rows (j301 groups) + 25 rows (j302); these leave the RETURN-UNVERIFIED list (unlist.py: 57 rows removed). Rows with typed-i real DT (r3-only, status/digest equal): _glNormal3i_CompExec (100/100; already RUC), _glTexGeni_Exec (100/100, rebuilt r3 = stock+0x7574; already RUC), _gleSetFunctionIDToList (3/100; state NO-EVIDENCE), _glMapGrid2d_Exec (100/100; pending): sent to G for consumer audit.

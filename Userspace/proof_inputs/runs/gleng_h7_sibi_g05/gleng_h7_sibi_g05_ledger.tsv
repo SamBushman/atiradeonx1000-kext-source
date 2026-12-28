@@ -1,0 +1,5 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+0	_glTexCoord1dv_Exec	9344c	a6110	36	pp	i	-
+1	_glTexCoord4sv_Exec	953b0	a89a0	160	pp	i	-
+2	_gleGetTransposeMatrixd	dcf30	f9d00	132	pp	i	-
+3	_gleLoadMatrixf	4f188	57a40	132	pp	i	-

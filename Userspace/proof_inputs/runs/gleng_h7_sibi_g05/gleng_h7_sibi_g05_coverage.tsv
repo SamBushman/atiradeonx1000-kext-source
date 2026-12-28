@@ -1,0 +1,5 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+0	_glTexCoord1dv_Exec	1	1	-	-
+1	_glTexCoord4sv_Exec	2	2	-	-
+2	_gleGetTransposeMatrixd	1	1	-	-
+3	_gleLoadMatrixf	1	1	-	-

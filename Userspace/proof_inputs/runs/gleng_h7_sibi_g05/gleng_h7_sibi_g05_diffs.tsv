@@ -1,0 +1,4 @@
+ROTDIFF	gleng_h7_sibi_g05	_glTexCoord1dv_Exec
+ROTDIFF	gleng_h7_sibi_g05	_glTexCoord4sv_Exec
+ROTDIFF	gleng_h7_sibi_g05	_gleGetTransposeMatrixd
+ROTDIFF	gleng_h7_sibi_g05	_gleLoadMatrixf
