@@ -1,0 +1,1972 @@
+ROWMARK TParseContext__parseVectorFields
+
+1 31703.835876 p986 START rows d_solver/out/TParseContext__parseVectorFields.real.tsv stock /Library/ATIRadeonX1000-Rebuilt/stock/libGLProgrammability.dylib image /Users/bushmas/rung3/us_f7e3be71/sbs/libGLProgrammability.dylib trials 3
+2 31703.840184 p986 IMAGES stock mh 97b7b000 rebuilt mh 01d1d000
+3 31703.847555 p986 ROW id 94001 TParseContext__parseVectorFields
+4 31703.847603 p986 T id 94001 seed 3398829680 mode 0 img S
+5 31703.852695 p990 C id 94001 img S
+6 31703.950424 p990 W fault 10 pc 97b9a340 ba 0 bt 97b9a32c 17f54 14e10 15e18 16144 1d16c 28ec
+7 31704.029979 p990 W status 10
+5 31704.034697 p986 R got 140 bytes after 183767 us
+6 31704.038409 p986 E child 990 status 10 exit 0 sig 0 result full after 187479 us utime 0.144844 stime 0.024346 maxrss 0 minflt 0 majflt 0
+7 31704.038476 p986 T id 94001 seed 3398829680 mode 0 img S
+8 31704.040978 p1018 C id 94001 img S
+9 31704.134746 p1018 W fault 10 pc 97b8c84c ba 4 bt 97b8c844 0 97b9a880 97b9a568 14e10 15e18 16144
+10 31704.209439 p1018 W status 10
+8 31704.209563 p986 R got 140 bytes after 170184 us
+9 31704.217887 p986 E child 1018 status 10 exit 0 sig 0 result full after 178508 us utime 0.144915 stime 0.022477 maxrss 0 minflt 0 majflt 0
+10 31704.217954 p986 T id 94001 seed 3398829680 mode 0 img S
+11 31704.220004 p1050 C id 94001 img S
+12 31704.315394 p1050 W fault 10 pc 97b8c84c ba 4 bt 97b8c844 0 97b9a880 97b9a568 14e10 15e18 1d188
+13 31704.393141 p1050 W status 10
+11 31704.396206 p986 R got 140 bytes after 177039 us
+12 31704.401066 p986 E child 1050 status 10 exit 0 sig 0 result full after 181899 us utime 0.144816 stime 0.024549 maxrss 0 minflt 0 majflt 0
+13 31704.401143 p986 T id 94001 seed 3398829680 mode 0 img R
+14 31704.403107 p1081 C id 94001 img R
+15 31704.496928 p1081 W fault 10 pc 1d32d24 ba 4 bt 1d32d10 0 1d3c9c4 1d3cfa0 14e10 15e18 1c990
+16 31704.573682 p1081 W status 10
+14 31704.573832 p986 R got 140 bytes after 172035 us
+15 31704.582750 p986 E child 1081 status 10 exit 0 sig 0 result full after 180951 us utime 0.144779 stime 0.023898 maxrss 0 minflt 0 majflt 0
+16 31704.582964 p986 T id 94001 seed 3398829680 mode 0 img R
+17 31704.584461 p1111 C id 94001 img R
+18 31704.675018 p1111 W fault 10 pc 1d32d24 ba 4 bt 1d32d10 0 1d3c9c4 1d3cfa0 14e10 15e18 1c9e4
+19 31704.750210 p1111 W status 10
+17 31704.750396 p986 R got 140 bytes after 166703 us
+18 31704.757629 p986 E child 1111 status 10 exit 0 sig 0 result full after 173935 us utime 0.144732 stime 0.022417 maxrss 0 minflt 0 majflt 0
+19 31704.758052 p986 T id 94001 seed 1758298145 mode 0 img S
+20 31704.759502 p1141 C id 94001 img S
+21 31704.852412 p1141 W fault 11 pc 97b9a340 ba fffffff8 bt 97b9a32c 17f54 14e10 15e18 16144 1d16c 28ec
+22 31704.925441 p1141 W status 11
+20 31704.925587 p986 R got 140 bytes after 166803 us
+21 31704.931917 p986 E child 1141 status 11 exit 0 sig 0 result full after 173132 us utime 0.144827 stime 0.018753 maxrss 0 minflt 0 majflt 0
+22 31704.932130 p986 T id 94001 seed 1758298145 mode 0 img S
+23 31704.935384 p1170 C id 94001 img S
+24 31705.026714 p1170 W fault 11 pc 97b9a550 ba a073ed48 bt 97b9a32c 17f54 14e10 15e18 16144 1d16c 28ec
+25 31705.104261 p1170 W status 11
+23 31705.104395 p986 R got 140 bytes after 170988 us
+24 31705.112578 p986 E child 1170 status 11 exit 0 sig 0 result full after 179171 us utime 0.144919 stime 0.023382 maxrss 0 minflt 0 majflt 0
+25 31705.112644 p986 T id 94001 seed 1758298145 mode 0 img S
+26 31705.114436 p1203 C id 94001 img S
+27 31705.205475 p1203 W fault 11 pc 97b9a550 ba a073ed48 bt 97b9a32c 17f54 14e10 15e18 1d188 28ec 25f0
+28 31705.285524 p1203 W status 11
+26 31705.285842 p986 R got 140 bytes after 172352 us
+27 31705.292877 p986 E child 1203 status 11 exit 0 sig 0 result full after 179386 us utime 0.144844 stime 0.023102 maxrss 0 minflt 0 majflt 0
+28 31705.292959 p986 T id 94001 seed 1758298145 mode 0 img R
+29 31705.294340 p1234 C id 94001 img R
+30 31705.386496 p1234 W fault 11 pc 1d3cf80 ba a073ed48 bt 1d3cd20 0 14e10 15e18 1c990 28ec 25f0
+31 31705.490378 p1234 W status 11
+29 31705.491189 p986 R got 140 bytes after 197587 us
+30 31705.495396 p986 E child 1234 status 11 exit 0 sig 0 result full after 201793 us utime 0.144848 stime 0.033792 maxrss 0 minflt 0 majflt 0
+31 31705.495714 p986 T id 94001 seed 1758298145 mode 0 img R
+32 31705.499223 p1258 C id 94001 img R
+33 31705.595424 p1258 W fault 11 pc 1d3cf80 ba a073ed48 bt 1d3cd20 5a5a5a5a 14e10 15e18 1c9e4 28ec 25f0
+34 31705.675718 p1258 W status 11
+32 31705.676322 p986 R got 140 bytes after 179359 us
+33 31705.683787 p986 E child 1258 status 11 exit 0 sig 0 result full after 186824 us utime 0.144912 stime 0.020798 maxrss 0 minflt 0 majflt 0
+34 31705.684056 p986 T id 94001 seed 117766610 mode 0 img S
+35 31705.685520 p1292 C id 94001 img S
+36 31705.778797 p1292 W fault 11 pc 97b9a340 ba fffffffd bt 97b9a32c 17f54 14e10 15e18 16144 1d16c 28ec
+37 31705.873577 p1292 W status 11
+35 31705.874044 p986 R got 140 bytes after 189284 us
+36 31705.880826 p986 E child 1292 status 11 exit 0 sig 0 result full after 196066 us utime 0.144890 stime 0.018410 maxrss 0 minflt 0 majflt 0
+37 31705.881009 p986 T id 94001 seed 117766610 mode 0 img S
+38 31705.883683 p1324 C id 94001 img S
+39 31705.977096 p1324 W fault 11 pc 97b9a550 ba a051fbd0 bt 97b9a32c 17f54 14e10 15e18 16144 1d16c 28ec
+40 31706.052790 p1324 W status 11
+38 31706.052942 p986 R got 140 bytes after 170689 us
+39 31706.061627 p986 E child 1324 status 11 exit 0 sig 0 result full after 179374 us utime 0.144945 stime 0.023389 maxrss 0 minflt 0 majflt 0
+40 31706.061681 p986 T id 94001 seed 117766610 mode 0 img S
+41 31706.063879 p1353 C id 94001 img S
+42 31706.155842 p1353 W fault 11 pc 97b9a550 ba a051fbd0 bt 97b9a32c 17f54 14e10 15e18 1d188 28ec 25f0
+43 31706.229636 p1353 W status 11
+41 31706.230010 p986 R got 140 bytes after 166903 us
+42 31706.238881 p986 E child 1353 status 11 exit 0 sig 0 result full after 175773 us utime 0.144849 stime 0.021402 maxrss 0 minflt 0 majflt 0
+43 31706.238988 p986 T id 94001 seed 117766610 mode 0 img R
+44 31706.239973 p1383 C id 94001 img R
+45 31706.331321 p1383 W fault 11 pc 1d3cf80 ba a051fbd0 bt 1d3cd20 0 14e10 15e18 1c990 28ec 25f0
+46 31706.405402 p1383 W status 11
+44 31706.406291 p986 R got 140 bytes after 167034 us
+45 31706.412081 p986 E child 1383 status 11 exit 0 sig 0 result full after 172822 us utime 0.144779 stime 0.019272 maxrss 0 minflt 0 majflt 0
+46 31706.412173 p986 T id 94001 seed 117766610 mode 0 img R
+47 31706.413873 p1412 C id 94001 img R
+48 31706.504567 p1412 W fault 11 pc 1d3cf80 ba a051fbd0 bt 1d3cd20 5a5a5a5a 14e10 15e18 1c9e4 28ec 25f0
+49 31706.578988 p1412 W status 11
+47 31706.579915 p986 R got 140 bytes after 167007 us
+48 31706.586371 p986 E child 1412 status 11 exit 0 sig 0 result full after 173463 us utime 0.144795 stime 0.021924 maxrss 0 minflt 0 majflt 0
+ROWMARK TParseContext__parseMatrixFields
+
+1 31707.020159 p1530 START rows d_solver/out/TParseContext__parseMatrixFields.real.tsv stock /Library/ATIRadeonX1000-Rebuilt/stock/libGLProgrammability.dylib image /Users/bushmas/rung3/us_f7e3be71/sbs/libGLProgrammability.dylib trials 3
+2 31707.024256 p1530 IMAGES stock mh 97b7b000 rebuilt mh 01d1d000
+3 31707.030519 p1530 ROW id 94002 TParseContext__parseMatrixFields
+4 31707.030559 p1530 T id 94002 seed 3398837599 mode 0 img S
+5 31707.034698 p1534 C id 94002 img S
+6 31707.131083 p1534 W fault 10 pc 97b8c84c ba 4 bt 97b8c844 0 97b9a880 97b9a7a0 14e10 15e18 16144
+7 31707.220152 p1534 W status 10
+5 31707.220245 p1530 R got 140 bytes after 186597 us
+6 31707.229239 p1530 E child 1534 status 10 exit 0 sig 0 result full after 195590 us utime 0.144985 stime 0.020991 maxrss 0 minflt 0 majflt 0
+7 31707.229305 p1530 T id 94002 seed 3398837599 mode 0 img S
+8 31707.231419 p1565 C id 94002 img S
+9 31707.324613 p1565 W fault 10 pc 97b8c84c ba 4 bt 97b8c844 0 97b9a880 97b9a7a0 14e10 15e18 1d188
+10 31707.399795 p1565 W status 10
+8 31707.407494 p1530 R got 140 bytes after 176830 us
+9 31707.408220 p1530 E child 1565 status 10 exit 0 sig 0 result full after 177556 us utime 0.144908 stime 0.020686 maxrss 0 minflt 0 majflt 0
+10 31707.408291 p1530 T id 94002 seed 3398837599 mode 0 img R
+11 31707.409308 p1595 C id 94002 img R
+12 31707.500720 p1595 W fault 10 pc 1d32d24 ba 4 bt 1d32d10 0 1d3c9c4 1d3ccf0 14e10 15e18 1c990
+13 31707.573064 p1595 W status 10
+11 31707.574180 p1530 R got 140 bytes after 165694 us
+12 31707.581262 p1530 E child 1595 status 10 exit 0 sig 0 result full after 172776 us utime 0.144753 stime 0.024193 maxrss 0 minflt 0 majflt 0
+13 31707.581349 p1530 T id 94002 seed 3398837599 mode 0 img R
+14 31707.583274 p1623 C id 94002 img R
+15 31707.673726 p1623 W fault 10 pc 1d32d24 ba 4 bt 1d32d10 0 1d3c9c4 1d3ccf0 14e10 15e18 1c9e4
+16 31707.751578 p1623 W status 10
+14 31707.759670 p1530 R got 140 bytes after 177672 us
+15 31707.759905 p1530 E child 1623 status 10 exit 0 sig 0 result full after 177907 us utime 0.144915 stime 0.023183 maxrss 0 minflt 0 majflt 0
+16 31707.760175 p1530 T id 94002 seed 1758306064 mode 0 img S
+17 31707.761682 p1652 C id 94002 img S
+18 31707.858171 p1652 W fault 11 pc 97b9a624 ba fffffff4 bt 97b9a600 90002ca8 14e10 15e18 16144 1d16c 28ec
+19 31707.944307 p1652 W status 11
+17 31707.952481 p1530 R got 140 bytes after 191574 us
+18 31707.952731 p1530 E child 1652 status 11 exit 0 sig 0 result full after 191825 us utime 0.144955 stime 0.023068 maxrss 0 minflt 0 majflt 0
+19 31707.952759 p1530 T id 94002 seed 1758306064 mode 0 img S
+20 31707.954675 p1696 C id 94002 img S
+21 31708.050309 p1696 W fault 11 pc 97b9a648 ba a05d274c bt 97b9a600 90002ca8 14e10 15e18 16144 1d16c 28ec
+22 31708.125663 p1696 W status 11
+20 31708.135087 p1530 R got 140 bytes after 181671 us
+21 31708.135324 p1530 E child 1696 status 11 exit 0 sig 0 result full after 181911 us utime 0.144851 stime 0.023859 maxrss 0 minflt 0 majflt 0
+22 31708.135346 p1530 T id 94002 seed 1758306064 mode 0 img S
+23 31708.137292 p1726 C id 94002 img S
+24 31708.227950 p1726 W fault 11 pc 97b9a648 ba a05d274c bt 97b9a600 90002ca8 14e10 15e18 1d188 28ec 25f0
+25 31708.303711 p1726 W status 11
+23 31708.303893 p1530 R got 140 bytes after 167340 us
+24 31708.310916 p1530 E child 1726 status 11 exit 0 sig 0 result full after 174363 us utime 0.144848 stime 0.019230 maxrss 0 minflt 0 majflt 0
+25 31708.310995 p1530 T id 94002 seed 1758306064 mode 0 img R
+26 31708.312490 p1755 C id 94002 img R
+27 31708.402823 p1755 W fault 11 pc 1d3ccc8 ba a05d274c bt 1d3cb20 90002ca8 14e10 15e18 1c990 28ec 25f0
+28 31708.487381 p1755 W status 11
+26 31708.488209 p1530 R got 140 bytes after 176633 us
+27 31708.495514 p1530 E child 1755 status 11 exit 0 sig 0 result full after 183937 us utime 0.144668 stime 0.022953 maxrss 0 minflt 0 majflt 0
+28 31708.495608 p1530 T id 94002 seed 1758306064 mode 0 img R
+29 31708.497105 p1786 C id 94002 img R
+30 31708.590640 p1786 W fault 11 pc 1d3ccc8 ba a05d274c bt 1d3cb20 90002ca8 14e10 15e18 1c9e4 28ec 25f0
+31 31708.666213 p1786 W status 11
+29 31708.666735 p1530 R got 140 bytes after 170404 us
+30 31708.673413 p1530 E child 1786 status 11 exit 0 sig 0 result full after 177081 us utime 0.144827 stime 0.019944 maxrss 0 minflt 0 majflt 0
+31 31708.673715 p1530 T id 94002 seed 117774529 mode 0 img S
+32 31708.675698 p1816 C id 94002 img S
+33 31708.769357 p1816 W fault 11 pc 97b9a648 ba a02ecac0 bt 97b9a600 90002ca8 14e10 15e18 16144 1d16c 28ec
+34 31708.867768 p1816 W status 11
+32 31708.876707 p1530 R got 140 bytes after 201830 us
+33 31708.876945 p1530 E child 1816 status 11 exit 0 sig 0 result full after 202069 us utime 0.145107 stime 0.022989 maxrss 0 minflt 0 majflt 0
+34 31708.876967 p1530 T id 94002 seed 117774529 mode 0 img S
+35 31708.878883 p1860 C id 94002 img S
+36 31708.972005 p1860 W fault 11 pc 97b9a648 ba a02ecac0 bt 97b9a600 90002ca8 14e10 15e18 1d188 28ec 25f0
+37 31709.046151 p1860 W status 11
+35 31709.053762 p1530 R got 140 bytes after 175629 us
+36 31709.055086 p1530 E child 1860 status 11 exit 0 sig 0 result full after 176953 us utime 0.144820 stime 0.020521 maxrss 0 minflt 0 majflt 0
+37 31709.055157 p1530 T id 94002 seed 117774529 mode 0 img R
+38 31709.057173 p1890 C id 94002 img R
+39 31709.149349 p1890 W fault 11 pc 1d3ccc8 ba a02ecac0 bt 1d3cb20 90002ca8 14e10 15e18 1c990 28ec 25f0
+40 31709.226487 p1890 W status 11
+38 31709.234197 p1530 R got 140 bytes after 177776 us
+39 31709.235645 p1530 E child 1890 status 11 exit 0 sig 0 result full after 179223 us utime 0.144806 stime 0.015968 maxrss 0 minflt 0 majflt 0
+40 31709.235723 p1530 T id 94002 seed 117774529 mode 0 img R
+41 31709.237595 p1919 C id 94002 img R
+42 31709.330134 p1919 W fault 11 pc 1d3ccc8 ba a02ecac0 bt 1d3cb20 90002ca8 14e10 15e18 1c9e4 28ec 25f0
+43 31709.403299 p1919 W status 11
+41 31709.404413 p1530 R got 140 bytes after 168008 us
+42 31709.410518 p1530 E child 1919 status 11 exit 0 sig 0 result full after 174112 us utime 0.144720 stime 0.018601 maxrss 0 minflt 0 majflt 0
+ROWMARK TParseContext__unaryOpError
+
+1 31709.836737 p2030 START rows d_solver/out/TParseContext__unaryOpError.real.tsv stock /Library/ATIRadeonX1000-Rebuilt/stock/libGLProgrammability.dylib image /Users/bushmas/rung3/us_f7e3be71/sbs/libGLProgrammability.dylib trials 3
+2 31709.841217 p2030 IMAGES stock mh 97b7b000 rebuilt mh 01d1d000
+3 31709.847593 p2030 ROW id 94004 TParseContext__unaryOpError
+4 31709.847633 p2030 T id 94004 seed 3398853437 mode 0 img S
+5 31709.851677 p2034 C id 94004 img S
+6 31709.946162 p2034 W fault 11 pc 97b9aa34 ba fffffff4 bt 14e10 14910 15e18 16144 1d16c 28ec 25f0
+7 31710.024141 p2034 W status 11
+5 31710.025158 p2030 R got 140 bytes after 174510 us
+6 31710.033163 p2030 E child 2034 status 11 exit 0 sig 0 result full after 182515 us utime 0.144855 stime 0.023743 maxrss 0 minflt 0 majflt 0
+7 31710.033434 p2030 T id 94004 seed 3398853437 mode 0 img S
+8 31710.035374 p2065 C id 94004 img S
+9 31710.130207 p2065 W fault 10 pc 97b8c84c ba 4 bt 97b8c844 0 97b9a880 14e10 15e18 16144 1d16c
+10 31710.202522 p2065 W status 10
+8 31710.211466 p2030 R got 140 bytes after 176880 us
+9 31710.211755 p2030 E child 2065 status 10 exit 0 sig 0 result full after 177170 us utime 0.144758 stime 0.023234 maxrss 0 minflt 0 majflt 0
+10 31710.211786 p2030 T id 94004 seed 3398853437 mode 0 img S
+11 31710.213803 p2093 C id 94004 img S
+12 31710.307149 p2093 W fault 10 pc 97b8c84c ba 4 bt 97b8c844 0 97b9a880 14e10 15e18 16144 1d16c
+13 31710.384091 p2093 W status 10
+11 31710.384209 p2030 R got 140 bytes after 171150 us
+12 31710.392502 p2030 E child 2093 status 10 exit 0 sig 0 result full after 179443 us utime 0.144883 stime 0.023687 maxrss 0 minflt 0 majflt 0
+13 31710.392567 p2030 T id 94004 seed 3398853437 mode 0 img S
+14 31710.394361 p2124 C id 94004 img S
+15 31710.488442 p2124 W fault 10 pc 97b8c84c ba 4 bt 97b8c844 0 97b9a880 14e10 15e18 1d188 28ec
+16 31710.568453 p2124 W status 10
+14 31710.575883 p2030 R got 140 bytes after 182697 us
+15 31710.577578 p2030 E child 2124 status 10 exit 0 sig 0 result full after 184391 us utime 0.144861 stime 0.023841 maxrss 0 minflt 0 majflt 0
+16 31710.577656 p2030 T id 94004 seed 3398853437 mode 0 img R
+17 31710.579942 p2155 C id 94004 img R
+18 31710.705455 p2155 W fault 10 pc 1d32d24 ba 4 bt 1d32d10 0 1d3c9c4 14e10 15e18 1c990 28ec
+19 31710.795080 p2155 W status 10
+17 31710.796136 p2030 R got 140 bytes after 217820 us
+18 31710.803756 p2030 E child 2155 status 10 exit 0 sig 0 result full after 225440 us utime 0.145055 stime 0.025050 maxrss 0 minflt 0 majflt 0
+19 31710.803844 p2030 T id 94004 seed 3398853437 mode 0 img R
+20 31710.810177 p2190 C id 94004 img R
+21 31710.904692 p2190 W fault 10 pc 1d32d24 ba 4 bt 1d32d10 0 1d3c9c4 14e10 15e18 1c9e4 28ec
+22 31711.017158 p2190 W status 10
+20 31711.017960 p2030 R got 140 bytes after 213485 us
+21 31711.025027 p2030 E child 2190 status 10 exit 0 sig 0 result full after 220551 us utime 0.144986 stime 0.019246 maxrss 0 minflt 0 majflt 0
+22 31711.025372 p2030 T id 94004 seed 1758321902 mode 0 img S
+23 31711.027637 p2229 C id 94004 img S
+24 31711.121639 p2229 W fault 11 pc 97b9aa34 ba fffffff4 bt 14e10 14910 15e18 16144 1d16c 28ec 25f0
+25 31711.197083 p2229 W status 11
+23 31711.200372 p2030 R got 140 bytes after 174262 us
+24 31711.205839 p2030 E child 2229 status 11 exit 0 sig 0 result full after 179729 us utime 0.144898 stime 0.024312 maxrss 0 minflt 0 majflt 0
+25 31711.205891 p2030 T id 94004 seed 1758321902 mode 0 img S
+26 31711.207330 p2261 C id 94004 img S
+27 31711.301474 p2261 W fault 10 pc 97b8c84c ba 4 bt 97b8c844 0 97b9a880 14e10 15e18 16144 1d16c
+28 31711.380994 p2261 W status 10
+26 31711.381282 p2030 R got 140 bytes after 174703 us
+27 31711.388307 p2030 E child 2261 status 10 exit 0 sig 0 result full after 181728 us utime 0.144944 stime 0.019963 maxrss 0 minflt 0 majflt 0
+28 31711.388454 p2030 T id 94004 seed 1758321902 mode 0 img S
+29 31711.390558 p2291 C id 94004 img S
+30 31711.481781 p2291 W fault 10 pc 97b8c84c ba 4 bt 97b8c844 0 97b9a880 14e10 15e18 16144 1d16c
+31 31711.565535 p2291 W status 10
+29 31711.565640 p2030 R got 140 bytes after 176162 us
+30 31711.575322 p2030 E child 2291 status 10 exit 0 sig 0 result full after 185844 us utime 0.144930 stime 0.021378 maxrss 0 minflt 0 majflt 0
+31 31711.575385 p2030 T id 94004 seed 1758321902 mode 0 img S
+32 31711.576799 p2324 C id 94004 img S
+33 31711.667729 p2324 W fault 10 pc 97b8c84c ba 4 bt 97b8c844 0 97b9a880 14e10 15e18 1d188 28ec
+34 31711.740977 p2324 W status 10
+32 31711.741141 p2030 R got 140 bytes after 165443 us
+33 31711.749909 p2030 E child 2324 status 10 exit 0 sig 0 result full after 174210 us utime 0.144863 stime 0.016005 maxrss 0 minflt 0 majflt 0
+34 31711.749991 p2030 T id 94004 seed 1758321902 mode 0 img R
+35 31711.752061 p2355 C id 94004 img R
+36 31711.851840 p2355 W fault 10 pc 1d32d24 ba 4 bt 1d32d10 0 1d3c9c4 14e10 15e18 1c990 28ec
+37 31711.928062 p2355 W status 10
+35 31711.928265 p2030 R got 140 bytes after 176987 us
+36 31711.935578 p2030 E child 2355 status 10 exit 0 sig 0 result full after 184300 us utime 0.144822 stime 0.022616 maxrss 0 minflt 0 majflt 0
+37 31711.935733 p2030 T id 94004 seed 1758321902 mode 0 img R
+38 31711.937117 p2386 C id 94004 img R
+39 31712.031635 p2386 W fault 10 pc 1d32d24 ba 4 bt 1d32d10 0 1d3c9c4 14e10 15e18 1c9e4 28ec
+40 31712.106766 p2386 W status 10
+38 31712.108788 p2030 R got 140 bytes after 172358 us
+39 31712.114530 p2030 E child 2386 status 10 exit 0 sig 0 result full after 178099 us utime 0.144912 stime 0.016401 maxrss 0 minflt 0 majflt 0
+40 31712.114725 p2030 T id 94004 seed 117790367 mode 0 img S
+41 31712.116289 p2416 C id 94004 img S
+42 31712.205784 p2416 W fault 10 pc 97b8c84c ba 4 bt 97b8c844 0 97b9a880 14e10 15e18 16144 1d16c
+43 31712.278297 p2416 W status 10
+41 31712.286858 p2030 R got 140 bytes after 171433 us
+42 31712.288004 p2030 E child 2416 status 10 exit 0 sig 0 result full after 172579 us utime 0.144842 stime 0.017733 maxrss 0 minflt 0 majflt 0
+43 31712.288078 p2030 T id 94004 seed 117790367 mode 0 img S
+44 31712.290423 p2446 C id 94004 img S
+45 31712.382847 p2446 W fault 10 pc 97b8c84c ba 4 bt 97b8c844 0 97b9a880 14e10 15e18 16144 1d16c
+46 31712.493707 p2446 W status 10
+44 31712.496176 p2030 R got 140 bytes after 207803 us
+45 31712.507883 p2030 E child 2446 status 10 exit 0 sig 0 result full after 219510 us utime 0.145083 stime 0.018363 maxrss 0 minflt 0 majflt 0
+46 31712.507947 p2030 T id 94004 seed 117790367 mode 0 img S
+47 31712.509313 p2483 C id 94004 img S
+48 31712.600806 p2483 W fault 10 pc 97b8c84c ba 4 bt 97b8c844 0 97b9a880 14e10 15e18 1d188 28ec
+49 31712.676116 p2483 W status 10
+47 31712.676467 p2030 R got 140 bytes after 167806 us
+48 31712.684562 p2030 E child 2483 status 10 exit 0 sig 0 result full after 175901 us utime 0.145005 stime 0.022727 maxrss 0 minflt 0 majflt 0
+49 31712.684653 p2030 T id 94004 seed 117790367 mode 0 img R
+50 31712.686489 p2512 C id 94004 img R
+51 31712.784728 p2512 W fault 10 pc 1d32d24 ba 4 bt 1d32d10 0 1d3c9c4 14e10 15e18 1c990 28ec
+52 31712.862693 p2512 W status 10
+50 31712.862850 p2030 R got 140 bytes after 177383 us
+51 31712.869819 p2030 E child 2512 status 10 exit 0 sig 0 result full after 184351 us utime 0.144875 stime 0.018353 maxrss 0 minflt 0 majflt 0
+52 31712.869990 p2030 T id 94004 seed 117790367 mode 0 img R
+53 31712.871908 p2545 C id 94004 img R
+54 31712.968821 p2545 W fault 10 pc 1d32d24 ba 4 bt 1d32d10 0 1d3c9c4 14e10 15e18 1c9e4 28ec
+55 31713.082229 p2545 W status 10
+53 31713.082597 p2030 R got 140 bytes after 211948 us
+54 31713.094552 p2030 E child 2545 status 10 exit 0 sig 0 result full after 223902 us utime 0.144908 stime 0.021907 maxrss 0 minflt 0 majflt 0
+ROWMARK TParseContext__lValueErrorCheck
+
+1 31713.552904 p2670 START rows d_solver/out/TParseContext__lValueErrorCheck.real.tsv stock /Library/ATIRadeonX1000-Rebuilt/stock/libGLProgrammability.dylib image /Users/bushmas/rung3/us_f7e3be71/sbs/libGLProgrammability.dylib trials 3
+2 31713.557154 p2670 IMAGES stock mh 97b7b000 rebuilt mh 01d1d000
+3 31713.563708 p2670 ROW id 94005 TParseContext__lValueErrorCheck
+4 31713.563753 p2670 T id 94005 seed 3398861356 mode 0 img S
+5 31713.567852 p2674 C id 94005 img S
+6 31713.660161 p2674 W fault 11 pc 97b9ab00 ba 4f001f24 bt 97b9aae8 0 14e10 15e18 16144 1d16c 28ec
+7 31713.741669 p2674 W status 11
+5 31713.741811 p2670 R got 140 bytes after 175028 us
+6 31713.749844 p2670 E child 2674 status 11 exit 0 sig 0 result full after 183061 us utime 0.144864 stime 0.021622 maxrss 0 minflt 0 majflt 0
+7 31713.750021 p2670 T id 94005 seed 3398861356 mode 0 img S
+8 31713.751892 p2704 C id 94005 img S
+9 31713.842508 p2704 W wild branch to 0 at pc 97b9ab10 (cur_img 0)
+10 31713.916925 p2704 W status 31
+8 31713.917064 p2670 R got 140 bytes after 166142 us
+9 31713.924905 p2670 E child 2704 status 31 exit 0 sig 0 result full after 173982 us utime 0.144801 stime 0.020177 maxrss 0 minflt 0 majflt 0
+10 31713.924966 p2670 T id 94005 seed 3398861356 mode 0 img S
+11 31713.926765 p2733 C id 94005 img S
+12 31714.016243 p2733 W wild branch to 0 at pc 97b9ab10 (cur_img 0)
+13 31714.088330 p2733 W status 31
+11 31714.092959 p2670 R got 140 bytes after 167354 us
+12 31714.096240 p2670 E child 2733 status 31 exit 0 sig 0 result full after 170635 us utime 0.144684 stime 0.022277 maxrss 0 minflt 0 majflt 0
+13 31714.096327 p2670 T id 94005 seed 3398861356 mode 0 img R
+14 31714.097912 p2761 C id 94005 img R
+15 31714.191821 p2761 W wild branch to 0 at pc 1d3d304 (cur_img 1)
+16 31714.267853 p2761 W status 31
+14 31714.268894 p2670 R got 140 bytes after 172023 us
+15 31714.275390 p2670 E child 2761 status 31 exit 0 sig 0 result full after 178519 us utime 0.144793 stime 0.023397 maxrss 0 minflt 0 majflt 0
+16 31714.275477 p2670 T id 94005 seed 3398861356 mode 0 img R
+17 31714.277826 p2790 C id 94005 img R
+18 31714.371449 p2790 W wild branch to 0 at pc 1d3d304 (cur_img 1)
+19 31714.446038 p2790 W status 31
+17 31714.446511 p2670 R got 140 bytes after 170404 us
+18 31714.452917 p2670 E child 2790 status 31 exit 0 sig 0 result full after 176809 us utime 0.144715 stime 0.017224 maxrss 0 minflt 0 majflt 0
+19 31714.453371 p2670 T id 94005 seed 1758329821 mode 0 img S
+20 31714.454642 p2819 C id 94005 img S
+21 31714.548312 p2819 W fault 11 pc 97b9ab00 ba 4f0008a4 bt 97b9aae8 0 14e10 15e18 16144 1d16c 28ec
+22 31714.632002 p2819 W status 11
+20 31714.632800 p2670 R got 140 bytes after 178984 us
+21 31714.640085 p2670 E child 2819 status 11 exit 0 sig 0 result full after 186268 us utime 0.145036 stime 0.023393 maxrss 0 minflt 0 majflt 0
+22 31714.640268 p2670 T id 94005 seed 1758329821 mode 0 img S
+23 31714.643470 p2853 C id 94005 img S
+24 31714.749111 p2853 W wild branch to 1e67e1c at pc 97b9ab10 (cur_img 0)
+25 31714.855627 p2853 W status 31
+23 31714.862666 p2670 R got 140 bytes after 220079 us
+24 31714.863474 p2670 E child 2853 status 31 exit 0 sig 0 result full after 220888 us utime 0.144994 stime 0.022884 maxrss 0 minflt 0 majflt 0
+25 31714.863516 p2670 T id 94005 seed 1758329821 mode 0 img S
+26 31714.865064 p2891 C id 94005 img S
+27 31714.960478 p2891 W wild branch to 1e67e1c at pc 97b9ab10 (cur_img 0)
+28 31715.039163 p2891 W status 31
+26 31715.039378 p2670 R got 140 bytes after 175179 us
+27 31715.046751 p2670 E child 2891 status 31 exit 0 sig 0 result full after 182551 us utime 0.144707 stime 0.021569 maxrss 0 minflt 0 majflt 0
+28 31715.046849 p2670 T id 94005 seed 1758329821 mode 0 img R
+29 31715.048609 p2918 C id 94005 img R
+30 31715.141744 p2918 W wild branch to 1e67e1c at pc 1d3d304 (cur_img 1)
+31 31715.224845 p2918 W status 31
+29 31715.231841 p2670 R got 140 bytes after 184278 us
+30 31715.233191 p2670 E child 2918 status 31 exit 0 sig 0 result full after 185628 us utime 0.144887 stime 0.022961 maxrss 0 minflt 0 majflt 0
+31 31715.233233 p2670 T id 94005 seed 1758329821 mode 0 img R
+32 31715.234792 p2949 C id 94005 img R
+33 31715.324733 p2949 W wild branch to 1e67e1c at pc 1d3d304 (cur_img 1)
+34 31715.398026 p2949 W status 31
+32 31715.398196 p2670 R got 140 bytes after 164202 us
+33 31715.405193 p2670 E child 2949 status 31 exit 0 sig 0 result full after 171198 us utime 0.144661 stime 0.020980 maxrss 0 minflt 0 majflt 0
+34 31715.405488 p2670 T id 94005 seed 117798286 mode 0 img S
+35 31715.408657 p2974 C id 94005 img S
+36 31715.503504 p2974 W fault 11 pc 97b9ab00 ba 4f0000b0 bt 97b9aae8 0 14e10 15e18 16144 1d16c 28ec
+37 31715.580589 p2974 W status 11
+35 31715.588738 p2670 R got 140 bytes after 182054 us
+36 31715.589567 p2670 E child 2974 status 11 exit 0 sig 0 result full after 182884 us utime 0.144933 stime 0.019888 maxrss 0 minflt 0 majflt 0
+37 31715.589607 p2670 T id 94005 seed 117798286 mode 0 img S
+38 31715.591694 p3004 C id 94005 img S
+39 31715.681940 p3004 W wild branch to 0 at pc 97b9ab10 (cur_img 0)
+40 31715.754910 p3004 W status 31
+38 31715.796796 p2670 R got 140 bytes after 206994 us
+39 31715.798345 p2670 E child 3004 status 31 exit 0 sig 0 result full after 208544 us utime 0.144684 stime 0.015905 maxrss 0 minflt 0 majflt 0
+40 31715.798367 p2670 T id 94005 seed 117798286 mode 0 img S
+41 31715.799644 p3035 C id 94005 img S
+42 31715.903329 p3035 W wild branch to 0 at pc 97b9ab10 (cur_img 0)
+43 31715.987742 p3035 W status 31
+41 31715.987949 p2670 R got 140 bytes after 189210 us
+42 31715.996505 p2670 E child 3035 status 31 exit 0 sig 0 result full after 197766 us utime 0.144853 stime 0.024429 maxrss 0 minflt 0 majflt 0
+43 31715.996586 p2670 T id 94005 seed 117798286 mode 0 img R
+44 31715.998047 p3069 C id 94005 img R
+45 31716.087119 p3069 W wild branch to 0 at pc 1d3d304 (cur_img 1)
+46 31716.180780 p3069 W status 31
+44 31716.180940 p2670 R got 140 bytes after 183662 us
+45 31716.188263 p2670 E child 3069 status 31 exit 0 sig 0 result full after 190984 us utime 0.144853 stime 0.015592 maxrss 0 minflt 0 majflt 0
+46 31716.188488 p2670 T id 94005 seed 117798286 mode 0 img R
+47 31716.189893 p3100 C id 94005 img R
+48 31716.280644 p3100 W wild branch to 0 at pc 1d3d304 (cur_img 1)
+49 31716.361942 p3100 W status 31
+47 31716.363130 p2670 R got 140 bytes after 174063 us
+48 31716.369717 p2670 E child 3100 status 31 exit 0 sig 0 result full after 180650 us utime 0.144730 stime 0.017618 maxrss 0 minflt 0 majflt 0
+ROWMARK TParseContext__integerErrorCheck
+
+1 31716.803423 p3216 START rows d_solver/out/TParseContext__integerErrorCheck.real.tsv stock /Library/ATIRadeonX1000-Rebuilt/stock/libGLProgrammability.dylib image /Users/bushmas/rung3/us_f7e3be71/sbs/libGLProgrammability.dylib trials 3
+2 31716.807493 p3216 IMAGES stock mh 97b7b000 rebuilt mh 01d1d000
+3 31716.814784 p3216 ROW id 94006 TParseContext__integerErrorCheck
+4 31716.814832 p3216 T id 94006 seed 3398869275 mode 0 img S
+5 31716.819093 p3221 C id 94006 img S
+6 31716.909804 p3221 W fault 11 pc 97b9af7c ba 4f001574 bt 97b9af64 90002ca8 14e10 15e18 16144 1d16c 28ec
+7 31716.988478 p3221 W status 11
+5 31716.996274 p3216 R got 140 bytes after 178280 us
+6 31716.997117 p3216 E child 3221 status 11 exit 0 sig 0 result full after 179122 us utime 0.144879 stime 0.017002 maxrss 0 minflt 0 majflt 0
+7 31716.997187 p3216 T id 94006 seed 3398869275 mode 0 img S
+8 31716.998163 p3255 C id 94006 img S
+9 31717.093163 p3255 W wild branch to 501357d0 at pc 97b9af88 (cur_img 0)
+10 31717.166849 p3255 W status 31
+8 31717.173883 p3216 R got 140 bytes after 176513 us
+9 31717.174162 p3216 E child 3255 status 31 exit 0 sig 0 result full after 176793 us utime 0.144798 stime 0.019648 maxrss 0 minflt 0 majflt 0
+10 31717.174181 p3216 T id 94006 seed 3398869275 mode 0 img S
+11 31717.176084 p3285 C id 94006 img S
+12 31717.266056 p3285 W wild branch to 501357d0 at pc 97b9af88 (cur_img 0)
+13 31717.338221 p3285 W status 31
+11 31717.339660 p3216 R got 140 bytes after 164895 us
+12 31717.346424 p3216 E child 3285 status 31 exit 0 sig 0 result full after 171659 us utime 0.144663 stime 0.022344 maxrss 0 minflt 0 majflt 0
+13 31717.346518 p3216 T id 94006 seed 3398869275 mode 0 img R
+14 31717.348391 p3314 C id 94006 img R
+15 31717.445154 p3314 W wild branch to 501357d0 at pc 1d3d870 (cur_img 1)
+16 31717.522442 p3314 W status 31
+14 31717.529315 p3216 R got 140 bytes after 182208 us
+15 31717.529569 p3216 E child 3314 status 31 exit 0 sig 0 result full after 182463 us utime 0.144783 stime 0.020096 maxrss 0 minflt 0 majflt 0
+16 31717.529639 p3216 T id 94006 seed 3398869275 mode 0 img R
+17 31717.531008 p3343 C id 94006 img R
+18 31717.622886 p3343 W wild branch to 501357d0 at pc 1d3d870 (cur_img 1)
+19 31717.701828 p3343 W status 31
+17 31717.703247 p3216 R got 140 bytes after 172980 us
+18 31717.715117 p3216 E child 3343 status 31 exit 0 sig 0 result full after 184849 us utime 0.144775 stime 0.019675 maxrss 0 minflt 0 majflt 0
+19 31717.715512 p3216 T id 94006 seed 1758337740 mode 0 img S
+20 31717.717042 p3375 C id 94006 img S
+21 31717.811772 p3375 W fault 11 pc 97b9af7c ba 4f00009c bt 97b9af64 90002ca8 14e10 15e18 16144 1d16c 28ec
+22 31717.919000 p3375 W status 11
+20 31717.925250 p3216 R got 140 bytes after 208977 us
+21 31717.925577 p3216 E child 3375 status 11 exit 0 sig 0 result full after 209304 us utime 0.144981 stime 0.017423 maxrss 0 minflt 0 majflt 0
+22 31717.925607 p3216 T id 94006 seed 1758337740 mode 0 img S
+23 31717.927077 p3410 C id 94006 img S
+24 31718.020438 p3410 W wild branch to 8 at pc 97b9af88 (cur_img 0)
+25 31718.112677 p3410 W status 31
+23 31718.120833 p3216 R got 140 bytes after 194567 us
+24 31718.121162 p3216 E child 3410 status 31 exit 0 sig 0 result full after 194897 us utime 0.144826 stime 0.022882 maxrss 0 minflt 0 majflt 0
+25 31718.121185 p3216 T id 94006 seed 1758337740 mode 0 img S
+26 31718.123015 p3444 C id 94006 img S
+27 31718.216906 p3444 W wild branch to 8 at pc 97b9af88 (cur_img 0)
+28 31718.292886 p3444 W status 31
+26 31718.293052 p3216 R got 140 bytes after 171274 us
+27 31718.305547 p3216 E child 3444 status 31 exit 0 sig 0 result full after 183769 us utime 0.144854 stime 0.019059 maxrss 0 minflt 0 majflt 0
+28 31718.305622 p3216 T id 94006 seed 1758337740 mode 0 img R
+29 31718.307162 p3476 C id 94006 img R
+30 31718.403445 p3476 W wild branch to 8 at pc 1d3d870 (cur_img 1)
+31 31718.512488 p3476 W status 31
+29 31718.512651 p3216 R got 140 bytes after 206276 us
+30 31718.528619 p3216 E child 3476 status 31 exit 0 sig 0 result full after 222243 us utime 0.144992 stime 0.021974 maxrss 0 minflt 0 majflt 0
+31 31718.528775 p3216 T id 94006 seed 1758337740 mode 0 img R
+32 31718.530265 p3515 C id 94006 img R
+33 31718.622413 p3515 W wild branch to 8 at pc 1d3d870 (cur_img 1)
+34 31718.702807 p3515 W status 31
+32 31718.703002 p3216 R got 140 bytes after 173509 us
+33 31718.711042 p3216 E child 3515 status 31 exit 0 sig 0 result full after 181549 us utime 0.144802 stime 0.020448 maxrss 0 minflt 0 majflt 0
+34 31718.711319 p3216 T id 94006 seed 117806205 mode 0 img S
+35 31718.713052 p3545 C id 94006 img S
+36 31718.805569 p3545 W fault 11 pc 97b9af7c ba 4f0018d8 bt 97b9af64 90002ca8 14e10 15e18 16144 1d16c 28ec
+37 31718.881293 p3545 W status 11
+35 31718.881612 p3216 R got 140 bytes after 170075 us
+36 31718.888830 p3216 E child 3545 status 11 exit 0 sig 0 result full after 177292 us utime 0.144980 stime 0.020128 maxrss 0 minflt 0 majflt 0
+37 31718.889009 p3216 T id 94006 seed 117806205 mode 0 img S
+38 31718.891053 p3581 C id 94006 img S
+39 31718.998628 p3581 W wild branch to 50390824 at pc 97b9af88 (cur_img 0)
+40 31719.105806 p3581 W status 31
+38 31719.106476 p3216 R got 140 bytes after 216505 us
+39 31719.119614 p3216 E child 3581 status 31 exit 0 sig 0 result full after 229641 us utime 0.145150 stime 0.025032 maxrss 0 minflt 0 majflt 0
+40 31719.119658 p3216 T id 94006 seed 117806205 mode 0 img S
+41 31719.121208 p3625 C id 94006 img S
+42 31719.210632 p3625 W wild branch to 50390824 at pc 97b9af88 (cur_img 0)
+43 31719.327656 p3625 W status 31
+41 31719.328267 p3216 R got 140 bytes after 207870 us
+42 31719.336112 p3216 E child 3625 status 31 exit 0 sig 0 result full after 215714 us utime 0.144912 stime 0.021909 maxrss 0 minflt 0 majflt 0
+43 31719.336193 p3216 T id 94006 seed 117806205 mode 0 img R
+44 31719.337918 p3662 C id 94006 img R
+45 31719.428534 p3662 W wild branch to 50390824 at pc 1d3d870 (cur_img 1)
+46 31719.511730 p3662 W status 31
+44 31719.520271 p3216 R got 140 bytes after 183142 us
+45 31719.521343 p3216 E child 3662 status 31 exit 0 sig 0 result full after 184213 us utime 0.144876 stime 0.020811 maxrss 0 minflt 0 majflt 0
+46 31719.521430 p3216 T id 94006 seed 117806205 mode 0 img R
+47 31719.523004 p3692 C id 94006 img R
+48 31719.616215 p3692 W wild branch to 50390824 at pc 1d3d870 (cur_img 1)
+49 31719.693391 p3692 W status 31
+47 31719.693804 p3216 R got 140 bytes after 171659 us
+48 31719.700514 p3216 E child 3692 status 31 exit 0 sig 0 result full after 178369 us utime 0.144814 stime 0.016941 maxrss 0 minflt 0 majflt 0
+ROWMARK TParseContext__reservedErrorCheck
+
+1 31720.262637 p3829 START rows d_solver/out/TParseContext__reservedErrorCheck.real.tsv stock /Library/ATIRadeonX1000-Rebuilt/stock/libGLProgrammability.dylib image /Users/bushmas/rung3/us_f7e3be71/sbs/libGLProgrammability.dylib trials 3
+2 31720.267389 p3829 IMAGES stock mh 97b7b000 rebuilt mh 01d1d000
+3 31720.274131 p3829 ROW id 94008 TParseContext__reservedErrorCheck
+4 31720.274169 p3829 T id 94008 seed 3398885113 mode 0 img S
+5 31720.278908 p3832 C id 94008 img S
+6 31720.373138 p3832 W fault 10 pc 97b9b07c ba 0 bt 97b9b064 0 14e10 15e18 16144 1d16c 28ec
+7 31720.465972 p3832 W status 10
+5 31720.473118 p3829 R got 140 bytes after 195279 us
+6 31720.474842 p3829 E child 3832 status 10 exit 0 sig 0 result full after 197003 us utime 0.144877 stime 0.021443 maxrss 0 minflt 0 majflt 0
+7 31720.474923 p3829 T id 94008 seed 3398885113 mode 0 img S
+8 31720.477139 p3866 C id 94008 img S
+9 31720.584956 p3866 W fault 10 pc 97c32a8c ba 0 bt 97c32a74 0 97b9b0b0 14e10 15e18 16144 1d16c
+10 31720.676659 p3866 W status 10
+8 31720.676806 p3829 R got 140 bytes after 200563 us
+9 31720.686112 p3829 E child 3866 status 10 exit 0 sig 0 result full after 209869 us utime 0.144989 stime 0.020266 maxrss 0 minflt 0 majflt 0
+10 31720.686293 p3829 T id 94008 seed 3398885113 mode 0 img S
+11 31720.687719 p3907 C id 94008 img S
+12 31720.785344 p3907 W fault 10 pc 97b9ff6c ba 0 bt 97c32ad8 0 97b9b0b0 14e10 15e18 16144 1d16c
+13 31720.860814 p3907 W status 10
+11 31720.862143 p3829 R got 140 bytes after 175178 us
+12 31720.867360 p3829 E child 3907 status 10 exit 0 sig 0 result full after 180394 us utime 0.144968 stime 0.020067 maxrss 0 minflt 0 majflt 0
+13 31720.867517 p3829 T id 94008 seed 3398885113 mode 0 img S
+14 31720.869744 p3934 C id 94008 img S
+15 31720.967925 p3934 W fault 10 pc 97b9ff6c ba 0 bt 97c32ad8 0 97b9b0b0 14e10 15e18 16144 1d16c
+16 31721.056941 p3934 W status 10
+14 31721.064672 p3829 R got 140 bytes after 195802 us
+15 31721.071220 p3829 E child 3934 status 10 exit 0 sig 0 result full after 202350 us utime 0.144920 stime 0.025659 maxrss 0 minflt 0 majflt 0
+16 31721.071281 p3829 T id 94008 seed 3398885113 mode 0 img S
+17 31721.073137 p3971 C id 94008 img S
+18 31721.165370 p3971 W fault 10 pc 97b9ff6c ba 0 bt 97c32ad8 0 97b9b0b0 14e10 15e18 1d188 28ec
+19 31721.248558 p3971 W status 10
+17 31721.248901 p3829 R got 140 bytes after 176732 us
+18 31721.256521 p3829 E child 3971 status 10 exit 0 sig 0 result full after 184352 us utime 0.144904 stime 0.021619 maxrss 0 minflt 0 majflt 0
+19 31721.256581 p3829 T id 94008 seed 3398885113 mode 0 img R
+20 31721.258046 p4001 C id 94008 img R
+21 31721.351254 p4001 W fault 10 pc 1d42f7c ba 0 bt 1de8178 0 1d3d9bc 14e10 15e18 1c990 28ec
+22 31721.425950 p4001 W status 10
+20 31721.429949 p3829 R got 140 bytes after 173121 us
+21 31721.434363 p3829 E child 4001 status 10 exit 0 sig 0 result full after 177535 us utime 0.144836 stime 0.023038 maxrss 0 minflt 0 majflt 0
+22 31721.434450 p3829 T id 94008 seed 3398885113 mode 0 img R
+23 31721.435976 p4030 C id 94008 img R
+24 31721.526913 p4030 W fault 10 pc 1d42f7c ba 0 bt 1de8178 5a5a5a5a 1d3d9bc 14e10 15e18 1c9e4 28ec
+25 31721.601719 p4030 W status 10
+23 31721.602638 p3829 R got 140 bytes after 167487 us
+24 31721.609735 p3829 E child 4030 status 10 exit 0 sig 0 result full after 174583 us utime 0.144737 stime 0.022122 maxrss 0 minflt 0 majflt 0
+25 31721.610095 p3829 T id 94008 seed 1758353578 mode 0 img S
+26 31721.611636 p4059 C id 94008 img S
+27 31721.709767 p4059 W fault 10 pc 97b9b07c ba 0 bt 97b9b064 0 14e10 15e18 16144 1d16c 28ec
+28 31721.784228 p4059 W status 10
+26 31721.791424 p3829 R got 140 bytes after 180540 us
+27 31721.792235 p3829 E child 4059 status 10 exit 0 sig 0 result full after 181352 us utime 0.144885 stime 0.021890 maxrss 0 minflt 0 majflt 0
+28 31721.792271 p3829 T id 94008 seed 1758353578 mode 0 img S
+29 31721.793257 p4090 C id 94008 img S
+30 31721.884913 p4090 W fault 10 pc 97b9ff6c ba 0 bt 97c32ad8 0 97b9b0b0 14e10 15e18 16144 1d16c
+31 31721.959425 p4090 W status 10
+29 31721.959792 p3829 R got 140 bytes after 167330 us
+30 31721.967756 p3829 E child 4090 status 10 exit 0 sig 0 result full after 175294 us utime 0.144883 stime 0.023340 maxrss 0 minflt 0 majflt 0
+31 31721.967897 p3829 T id 94008 seed 1758353578 mode 0 img S
+32 31721.970328 p4119 C id 94008 img S
+33 31722.065498 p4119 W fault 10 pc 97b9ff6c ba 0 bt 97c32ad8 0 97b9b0b0 14e10 15e18 16144 1d16c
+34 31722.144009 p4119 W status 10
+32 31722.145295 p3829 R got 140 bytes after 176752 us
+33 31722.153313 p3829 E child 4119 status 10 exit 0 sig 0 result full after 184769 us utime 0.144967 stime 0.022734 maxrss 0 minflt 0 majflt 0
+34 31722.153370 p3829 T id 94008 seed 1758353578 mode 0 img S
+35 31722.155517 p4150 C id 94008 img S
+36 31722.267717 p4150 W fault 10 pc 97b9ff6c ba 0 bt 97c32ad8 0 97b9b0b0 14e10 15e18 1d188 28ec
+37 31722.355196 p4150 W status 10
+35 31722.363410 p3829 R got 140 bytes after 208670 us
+36 31722.364901 p3829 E child 4150 status 10 exit 0 sig 0 result full after 210160 us utime 0.144950 stime 0.024110 maxrss 0 minflt 0 majflt 0
+37 31722.364970 p3829 T id 94008 seed 1758353578 mode 0 img R
+38 31722.366789 p4186 C id 94008 img R
+39 31722.460233 p4186 W fault 10 pc 1d42f7c ba 0 bt 1de8178 0 1d3d9bc 14e10 15e18 1c990 28ec
+40 31722.536923 p4186 W status 10
+38 31722.537112 p3829 R got 140 bytes after 171490 us
+39 31722.547764 p3829 E child 4186 status 10 exit 0 sig 0 result full after 182141 us utime 0.144786 stime 0.022089 maxrss 0 minflt 0 majflt 0
+40 31722.547936 p3829 T id 94008 seed 1758353578 mode 0 img R
+41 31722.549690 p4216 C id 94008 img R
+42 31722.645374 p4216 W fault 10 pc 1d42f7c ba 0 bt 1de8178 5a5a5a5a 1d3d9bc 14e10 15e18 1c9e4 28ec
+43 31722.720088 p4216 W status 10
+41 31722.720242 p3829 R got 140 bytes after 171394 us
+42 31722.729642 p3829 E child 4216 status 10 exit 0 sig 0 result full after 180794 us utime 0.144913 stime 0.022961 maxrss 0 minflt 0 majflt 0
+43 31722.730013 p3829 T id 94008 seed 117822043 mode 0 img S
+44 31722.731560 p4248 C id 94008 img S
+45 31722.825083 p4248 W fault 10 pc 97b9b07c ba 0 bt 97b9b064 0 14e10 15e18 16144 1d16c 28ec
+46 31722.907280 p4248 W status 10
+44 31722.907670 p3829 R got 140 bytes after 176883 us
+45 31722.914808 p3829 E child 4248 status 10 exit 0 sig 0 result full after 184020 us utime 0.144867 stime 0.021924 maxrss 0 minflt 0 majflt 0
+46 31722.914981 p3829 T id 94008 seed 117822043 mode 0 img S
+47 31722.917037 p4279 C id 94008 img S
+48 31723.011591 p4279 W fault 11 pc 97c32a8c ba fffffffb bt 97c32a74 0 97b9b0b0 14e10 15e18 16144 1d16c
+49 31723.086891 p4279 W status 11
+47 31723.091886 p3829 R got 140 bytes after 175636 us
+48 31723.095647 p3829 E child 4279 status 11 exit 0 sig 0 result full after 179397 us utime 0.144867 stime 0.023851 maxrss 0 minflt 0 majflt 0
+49 31723.095722 p3829 T id 94008 seed 117822043 mode 0 img S
+50 31723.097563 p4312 C id 94008 img S
+51 31723.191616 p4312 W fault 10 pc 97b9ff6c ba 0 bt 97c32ad8 0 97b9b0b0 14e10 15e18 16144 1d16c
+52 31723.271477 p4312 W status 10
+50 31723.279648 p3829 R got 140 bytes after 183278 us
+51 31723.280456 p3829 E child 4312 status 10 exit 0 sig 0 result full after 184086 us utime 0.144941 stime 0.024280 maxrss 0 minflt 0 majflt 0
+52 31723.280489 p3829 T id 94008 seed 117822043 mode 0 img S
+53 31723.281837 p4342 C id 94008 img S
+54 31723.374697 p4342 W fault 10 pc 97b9ff6c ba 0 bt 97c32ad8 0 97b9b0b0 14e10 15e18 16144 1d16c
+55 31723.453380 p4342 W status 10
+53 31723.460337 p3829 R got 140 bytes after 179664 us
+54 31723.461145 p3829 E child 4342 status 10 exit 0 sig 0 result full after 180474 us utime 0.144871 stime 0.017823 maxrss 0 minflt 0 majflt 0
+55 31723.461182 p3829 T id 94008 seed 117822043 mode 0 img S
+56 31723.462678 p4371 C id 94008 img S
+57 31723.555952 p4371 W fault 10 pc 97b9ff6c ba 0 bt 97c32ad8 0 97b9b0b0 14e10 15e18 1d188 28ec
+58 31723.629697 p4371 W status 10
+56 31723.630254 p3829 R got 140 bytes after 168860 us
+57 31723.638482 p3829 E child 4371 status 10 exit 0 sig 0 result full after 177087 us utime 0.144914 stime 0.019142 maxrss 0 minflt 0 majflt 0
+58 31723.638571 p3829 T id 94008 seed 117822043 mode 0 img R
+59 31723.640160 p4398 C id 94008 img R
+60 31723.731812 p4398 W fault 10 pc 1d42f7c ba 0 bt 1de8178 0 1d3d9bc 14e10 15e18 1c990 28ec
+61 31723.814323 p4398 W status 10
+59 31723.822208 p3829 R got 140 bytes after 182942 us
+60 31723.822949 p3829 E child 4398 status 10 exit 0 sig 0 result full after 183682 us utime 0.144736 stime 0.023138 maxrss 0 minflt 0 majflt 0
+61 31723.822990 p3829 T id 94008 seed 117822043 mode 0 img R
+62 31723.825502 p4430 C id 94008 img R
+63 31723.915034 p4430 W fault 10 pc 1d42f7c ba 0 bt 1de8178 5a5a5a5a 1d3d9bc 14e10 15e18 1c9e4 28ec
+64 31723.987776 p4430 W status 10
+62 31723.995215 p3829 R got 140 bytes after 172042 us
+63 31723.995667 p3829 E child 4430 status 10 exit 0 sig 0 result full after 172494 us utime 0.144692 stime 0.021958 maxrss 0 minflt 0 majflt 0
+ROWMARK TParseContext__containsSampler
+
+1 31724.461339 p4552 START rows d_solver/out/TParseContext__containsSampler.real.tsv stock /Library/ATIRadeonX1000-Rebuilt/stock/libGLProgrammability.dylib image /Users/bushmas/rung3/us_f7e3be71/sbs/libGLProgrammability.dylib trials 3
+2 31724.465709 p4552 IMAGES stock mh 97b7b000 rebuilt mh 01d1d000
+3 31724.472077 p4552 ROW id 94012 TParseContext__containsSampler
+4 31724.472121 p4552 T id 94012 seed 3398916789 mode 0 img S
+5 31724.476281 p4557 C id 94012 img S
+6 31724.570887 p4557 W fault 11 pc 97b9be08 ba 4f000dc0 bt 14e10 90002ca8 14e10 15e18 16144 1d16c 28ec
+7 31724.657572 p4557 W status 11
+5 31724.658449 p4552 R got 140 bytes after 183245 us
+6 31724.694456 p4552 E child 4557 status 11 exit 0 sig 0 result full after 219252 us utime 0.144920 stime 0.023647 maxrss 0 minflt 0 majflt 0
+7 31724.694627 p4552 T id 94012 seed 3398916789 mode 0 img S
+8 31724.695810 p4596 C id 94012 img S
+9 31724.789200 p4596 W wild branch to 501af860 at pc 97b9be10 (cur_img 0)
+10 31724.915705 p4596 W status 31
+8 31724.916327 p4552 R got 140 bytes after 221333 us
+9 31724.925038 p4552 E child 4596 status 31 exit 0 sig 0 result full after 230044 us utime 0.144846 stime 0.016514 maxrss 0 minflt 0 majflt 0
+10 31724.925102 p4552 T id 94012 seed 3398916789 mode 0 img S
+11 31724.926503 p4637 C id 94012 img S
+12 31725.021899 p4637 W wild branch to 501af860 at pc 97b9be10 (cur_img 0)
+13 31725.099492 p4637 W status 31
+11 31725.100076 p4552 R got 140 bytes after 174296 us
+12 31725.108351 p4552 E child 4637 status 31 exit 0 sig 0 result full after 182570 us utime 0.144827 stime 0.024206 maxrss 0 minflt 0 majflt 0
+13 31725.108437 p4552 T id 94012 seed 3398916789 mode 0 img R
+14 31725.109750 p4668 C id 94012 img R
+15 31725.203670 p4668 W wild branch to 501af860 at pc 1d42bec (cur_img 1)
+16 31725.281182 p4668 W status 31
+14 31725.281521 p4552 R got 140 bytes after 172453 us
+15 31725.287958 p4552 E child 4668 status 31 exit 0 sig 0 result full after 178890 us utime 0.144741 stime 0.021121 maxrss 0 minflt 0 majflt 0
+16 31725.288123 p4552 T id 94012 seed 3398916789 mode 0 img R
+17 31725.289993 p4696 C id 94012 img R
+18 31725.389706 p4696 W wild branch to 501af860 at pc 1d42bec (cur_img 1)
+19 31725.493388 p4696 W status 31
+17 31725.493904 p4552 R got 140 bytes after 204760 us
+18 31725.505001 p4552 E child 4696 status 31 exit 0 sig 0 result full after 215855 us utime 0.144947 stime 0.022867 maxrss 0 minflt 0 majflt 0
+19 31725.505457 p4552 T id 94012 seed 1758385254 mode 0 img S
+20 31725.506712 p4735 C id 94012 img S
+21 31725.596219 p4735 W fault 11 pc 97b9be08 ba 4f0007ec bt 14e10 90002ca8 14e10 15e18 16144 1d16c 28ec
+22 31725.678787 p4735 W status 11
+20 31725.678994 p4552 R got 140 bytes after 173122 us
+21 31725.686573 p4552 E child 4735 status 11 exit 0 sig 0 result full after 180701 us utime 0.144956 stime 0.020679 maxrss 0 minflt 0 majflt 0
+22 31725.686752 p4552 T id 94012 seed 1758385254 mode 0 img S
+23 31725.688225 p4764 C id 94012 img S
+24 31725.780804 p4764 W wild branch to 0 at pc 97b9be10 (cur_img 0)
+25 31725.854077 p4764 W status 31
+23 31725.854854 p4552 R got 140 bytes after 167418 us
+24 31725.863040 p4552 E child 4764 status 31 exit 0 sig 0 result full after 175603 us utime 0.144728 stime 0.022142 maxrss 0 minflt 0 majflt 0
+25 31725.863128 p4552 T id 94012 seed 1758385254 mode 0 img S
+26 31725.864525 p4793 C id 94012 img S
+27 31725.998070 p4793 W wild branch to 0 at pc 97b9be10 (cur_img 0)
+28 31726.105757 p4793 W status 31
+26 31726.106852 p4552 R got 140 bytes after 243024 us
+27 31726.115942 p4552 E child 4793 status 31 exit 0 sig 0 result full after 252112 us utime 0.144926 stime 0.040671 maxrss 0 minflt 0 majflt 0
+28 31726.116013 p4552 T id 94012 seed 1758385254 mode 0 img R
+29 31726.117742 p4827 C id 94012 img R
+30 31726.233143 p4827 W wild branch to 0 at pc 1d42bec (cur_img 1)
+31 31726.360560 p4827 W status 31
+29 31726.362589 p4552 R got 140 bytes after 245804 us
+30 31726.369915 p4552 E child 4827 status 31 exit 0 sig 0 result full after 253130 us utime 0.144954 stime 0.021249 maxrss 0 minflt 0 majflt 0
+31 31726.370005 p4552 T id 94012 seed 1758385254 mode 0 img R
+32 31726.372508 p4870 C id 94012 img R
+33 31726.463062 p4870 W wild branch to 0 at pc 1d42bec (cur_img 1)
+34 31726.538318 p4870 W status 31
+32 31726.538906 p4552 R got 140 bytes after 167199 us
+33 31726.546472 p4552 E child 4870 status 31 exit 0 sig 0 result full after 174765 us utime 0.144796 stime 0.019410 maxrss 0 minflt 0 majflt 0
+34 31726.546723 p4552 T id 94012 seed 117853719 mode 0 img S
+35 31726.548549 p4897 C id 94012 img S
+36 31726.639287 p4897 W fault 11 pc 97b9be08 ba 4f000964 bt 14e10 90002ca8 14e10 15e18 16144 1d16c 28ec
+37 31726.711704 p4897 W status 11
+35 31726.716243 p4552 R got 140 bytes after 168887 us
+36 31726.719937 p4552 E child 4897 status 11 exit 0 sig 0 result full after 172581 us utime 0.144934 stime 0.021499 maxrss 0 minflt 0 majflt 0
+37 31726.720108 p4552 T id 94012 seed 117853719 mode 0 img S
+38 31726.721524 p4926 C id 94012 img S
+39 31726.821596 p4926 W wild branch to 0 at pc 97b9be10 (cur_img 0)
+40 31726.969944 p4926 W status 31
+38 31726.970071 p4552 R got 140 bytes after 249281 us
+39 31726.978030 p4552 E child 4926 status 31 exit 0 sig 0 result full after 257240 us utime 0.145036 stime 0.024206 maxrss 0 minflt 0 majflt 0
+40 31726.978095 p4552 T id 94012 seed 117853719 mode 0 img S
+41 31726.980174 p4971 C id 94012 img S
+42 31727.075676 p4971 W wild branch to 0 at pc 97b9be10 (cur_img 0)
+43 31727.162942 p4971 W status 31
+41 31727.170024 p4552 R got 140 bytes after 190541 us
+42 31727.171248 p4552 E child 4971 status 31 exit 0 sig 0 result full after 191765 us utime 0.144820 stime 0.022884 maxrss 0 minflt 0 majflt 0
+43 31727.171319 p4552 T id 94012 seed 117853719 mode 0 img R
+44 31727.173418 p5003 C id 94012 img R
+45 31727.265925 p5003 W wild branch to 0 at pc 1d42bec (cur_img 1)
+46 31727.344451 p5003 W status 31
+44 31727.344588 p4552 R got 140 bytes after 171997 us
+45 31727.353784 p4552 E child 5003 status 31 exit 0 sig 0 result full after 181193 us utime 0.144755 stime 0.022091 maxrss 0 minflt 0 majflt 0
+46 31727.353949 p4552 T id 94012 seed 117853719 mode 0 img R
+47 31727.355515 p5034 C id 94012 img R
+48 31727.445793 p5034 W wild branch to 0 at pc 1d42bec (cur_img 1)
+49 31727.524318 p5034 W status 31
+47 31727.524468 p4552 R got 140 bytes after 169696 us
+48 31727.530057 p4552 E child 5034 status 31 exit 0 sig 0 result full after 175285 us utime 0.144740 stime 0.020960 maxrss 0 minflt 0 majflt 0
+ROWMARK TParseContext__insertBuiltInArrayAtGlobalLevel
+
+1 31728.055171 p5163 START rows d_solver/out/TParseContext__insertBuiltInArrayAtGlobalLevel.real.tsv stock /Library/ATIRadeonX1000-Rebuilt/stock/libGLProgrammability.dylib image /Users/bushmas/rung3/us_f7e3be71/sbs/libGLProgrammability.dylib trials 3
+2 31728.060427 p5163 IMAGES stock mh 97b7b000 rebuilt mh 01d1d000
+3 31728.066917 p5163 ROW id 94013 TParseContext__insertBuiltInArrayAtGlobalLevel
+4 31728.066961 p5163 T id 94013 seed 3398924708 mode 0 img S
+5 31728.071697 p5168 C id 94013 img S
+6 31728.166798 p5168 W fault 10 pc 97b9ff6c ba 0 bt 97b9bebc 0 14e10 15e18 16144 1d16c 28ec
+7 31728.246518 p5168 W status 10
+5 31728.250600 p5163 R got 140 bytes after 179959 us
+6 31728.255618 p5163 E child 5168 status 10 exit 0 sig 0 result full after 184977 us utime 0.145014 stime 0.025631 maxrss 0 minflt 0 majflt 0
+7 31728.255650 p5163 T id 94013 seed 3398924708 mode 0 img S
+8 31728.256957 p5198 C id 94013 img S
+9 31728.358934 p5198 W fault 10 pc 97b9ff6c ba 0 bt 97b9bebc 0 14e10 15e18 16144 1d16c 28ec
+10 31728.447077 p5198 W status 10
+8 31728.449837 p5163 R got 140 bytes after 193576 us
+9 31728.490357 p5163 E child 5198 status 10 exit 0 sig 0 result full after 234096 us utime 0.145139 stime 0.021041 maxrss 0 minflt 0 majflt 0
+10 31728.490444 p5163 T id 94013 seed 3398924708 mode 0 img S
+11 31728.491794 p5239 C id 94013 img S
+12 31728.584515 p5239 W fault 10 pc 97b9ff6c ba 0 bt 97b9bebc 0 14e10 15e18 1d188 28ec 25f0
+13 31728.662155 p5239 W status 10
+11 31728.663414 p5163 R got 140 bytes after 172317 us
+12 31728.671877 p5163 E child 5239 status 10 exit 0 sig 0 result full after 180780 us utime 0.144910 stime 0.024330 maxrss 0 minflt 0 majflt 0
+13 31728.671963 p5163 T id 94013 seed 3398924708 mode 0 img R
+14 31728.673968 p5267 C id 94013 img R
+15 31728.774701 p5267 W fault 10 pc 1d42f7c ba 0 bt 1d48910 0 14e10 15e18 1c990 28ec 25f0
+16 31728.862541 p5267 W status 10
+14 31728.862693 p5163 R got 140 bytes after 189476 us
+15 31728.869438 p5163 E child 5267 status 10 exit 0 sig 0 result full after 196220 us utime 0.144980 stime 0.021430 maxrss 0 minflt 0 majflt 0
+16 31728.869607 p5163 T id 94013 seed 3398924708 mode 0 img R
+17 31728.871741 p5301 C id 94013 img R
+18 31728.961401 p5301 W fault 10 pc 1d42f7c ba 0 bt 1d48910 5a5a5a5a 14e10 15e18 1c9e4 28ec 25f0
+19 31729.110831 p5301 W status 10
+17 31729.110984 p5163 R got 140 bytes after 240472 us
+18 31729.123281 p5163 E child 5301 status 10 exit 0 sig 0 result full after 252769 us utime 0.144919 stime 0.018754 maxrss 0 minflt 0 majflt 0
+19 31729.123690 p5163 T id 94013 seed 1758393173 mode 0 img S
+20 31729.125696 p5356 C id 94013 img S
+21 31729.219374 p5356 W fault 10 pc 97b9ff6c ba 0 bt 97b9bebc 0 14e10 15e18 16144 1d16c 28ec
+22 31729.296539 p5356 W status 10
+20 31729.298258 p5163 R got 140 bytes after 173830 us
+21 31729.304680 p5163 E child 5356 status 10 exit 0 sig 0 result full after 180252 us utime 0.144844 stime 0.021591 maxrss 0 minflt 0 majflt 0
+22 31729.304868 p5163 T id 94013 seed 1758393173 mode 0 img S
+23 31729.306432 p5386 C id 94013 img S
+24 31729.398327 p5386 W fault 10 pc 97b9ff6c ba 0 bt 97b9bebc 0 14e10 15e18 16144 1d16c 28ec
+25 31729.477093 p5386 W status 10
+23 31729.477214 p5163 R got 140 bytes after 171552 us
+24 31729.485008 p5163 E child 5386 status 10 exit 0 sig 0 result full after 179346 us utime 0.144932 stime 0.022448 maxrss 0 minflt 0 majflt 0
+25 31729.485088 p5163 T id 94013 seed 1758393173 mode 0 img S
+26 31729.486507 p5415 C id 94013 img S
+27 31729.582975 p5415 W fault 10 pc 97b9ff6c ba 0 bt 97b9bebc 0 14e10 15e18 1d188 28ec 25f0
+28 31729.665901 p5415 W status 10
+26 31729.669772 p5163 R got 140 bytes after 183984 us
+27 31729.675293 p5163 E child 5415 status 10 exit 0 sig 0 result full after 189505 us utime 0.144950 stime 0.022377 maxrss 0 minflt 0 majflt 0
+28 31729.675374 p5163 T id 94013 seed 1758393173 mode 0 img R
+29 31729.677467 p5448 C id 94013 img R
+30 31729.771577 p5448 W fault 10 pc 1d42f7c ba 0 bt 1d48910 0 14e10 15e18 1c990 28ec 25f0
+31 31729.875687 p5448 W status 10
+29 31729.876299 p5163 R got 140 bytes after 199843 us
+30 31729.886044 p5163 E child 5448 status 10 exit 0 sig 0 result full after 209588 us utime 0.144956 stime 0.019311 maxrss 0 minflt 0 majflt 0
+31 31729.886205 p5163 T id 94013 seed 1758393173 mode 0 img R
+32 31729.887320 p5484 C id 94013 img R
+33 31729.979760 p5484 W fault 10 pc 1d42f7c ba 0 bt 1d48910 5a5a5a5a 14e10 15e18 1c9e4 28ec 25f0
+34 31730.062191 p5484 W status 10
+32 31730.062873 p5163 R got 140 bytes after 176328 us
+33 31730.069490 p5163 E child 5484 status 10 exit 0 sig 0 result full after 182945 us utime 0.144797 stime 0.022249 maxrss 0 minflt 0 majflt 0
+34 31730.069774 p5163 T id 94013 seed 117861638 mode 0 img S
+35 31730.071699 p5515 C id 94013 img S
+36 31730.162305 p5515 W fault 10 pc 97b9ff6c ba 0 bt 97b9bebc 0 14e10 15e18 16144 1d16c 28ec
+37 31730.235788 p5515 W status 10
+35 31730.235956 p5163 R got 140 bytes after 165368 us
+36 31730.244269 p5163 E child 5515 status 10 exit 0 sig 0 result full after 173680 us utime 0.144823 stime 0.021666 maxrss 0 minflt 0 majflt 0
+37 31730.244430 p5163 T id 94013 seed 117861638 mode 0 img S
+38 31730.246090 p5543 C id 94013 img S
+39 31730.346985 p5543 W fault 10 pc 97b9ff6c ba 0 bt 97b9bebc 0 14e10 15e18 16144 1d16c 28ec
+40 31730.426702 p5543 W status 10
+38 31730.431519 p5163 R got 140 bytes after 186222 us
+39 31730.435725 p5163 E child 5543 status 10 exit 0 sig 0 result full after 190428 us utime 0.145052 stime 0.022446 maxrss 0 minflt 0 majflt 0
+40 31730.435781 p5163 T id 94013 seed 117861638 mode 0 img S
+41 31730.437425 p5576 C id 94013 img S
+42 31730.532686 p5576 W fault 10 pc 97b9ff6c ba 0 bt 97b9bebc 0 14e10 15e18 1d188 28ec 25f0
+43 31730.640632 p5576 W status 10
+41 31730.640889 p5163 R got 140 bytes after 204347 us
+42 31730.647581 p5163 E child 5576 status 10 exit 0 sig 0 result full after 211038 us utime 0.144886 stime 0.018301 maxrss 0 minflt 0 majflt 0
+43 31730.647665 p5163 T id 94013 seed 117861638 mode 0 img R
+44 31730.649239 p5611 C id 94013 img R
+45 31730.743452 p5611 W fault 10 pc 1d42f7c ba 0 bt 1d48910 0 14e10 15e18 1c990 28ec 25f0
+46 31730.818767 p5611 W status 10
+44 31730.819558 p5163 R got 140 bytes after 171072 us
+45 31730.826091 p5163 E child 5611 status 10 exit 0 sig 0 result full after 177604 us utime 0.144884 stime 0.016919 maxrss 0 minflt 0 majflt 0
+46 31730.826162 p5163 T id 94013 seed 117861638 mode 0 img R
+47 31730.827651 p5644 C id 94013 img R
+48 31730.921000 p5644 W fault 10 pc 1d42f7c ba 0 bt 1d48910 5a5a5a5a 14e10 15e18 1c9e4 28ec 25f0
+49 31730.999298 p5644 W status 10
+47 31730.999436 p5163 R got 140 bytes after 172594 us
+48 31731.003943 p5163 E child 5644 status 10 exit 0 sig 0 result full after 177099 us utime 0.144724 stime 0.017343 maxrss 0 minflt 0 majflt 0
+ROWMARK TParseContext__arrayErrorCheck
+
+1 31731.543153 p5774 START rows d_solver/out/TParseContext__arrayErrorCheck.real.tsv stock /Library/ATIRadeonX1000-Rebuilt/stock/libGLProgrammability.dylib image /Users/bushmas/rung3/us_f7e3be71/sbs/libGLProgrammability.dylib trials 3
+2 31731.547320 p5774 IMAGES stock mh 97b7b000 rebuilt mh 01d1d000
+3 31731.554058 p5774 ROW id 94014 TParseContext__arrayErrorCheck
+4 31731.554137 p5774 T id 94014 seed 3398932627 mode 0 img S
+5 31731.558885 p5779 C id 94014 img S
+6 31731.653828 p5779 W fault 10 pc 97c31c60 ba 582 bt 97b9c2a8 0 97b9c2a8 14e10 15e18 16144 1d16c
+7 31731.738074 p5779 W status 10
+5 31731.738583 p5774 R got 140 bytes after 181146 us
+6 31731.750004 p5774 E child 5779 status 10 exit 0 sig 0 result full after 192567 us utime 0.144967 stime 0.017570 maxrss 0 minflt 0 majflt 0
+7 31731.750168 p5774 T id 94014 seed 3398932627 mode 0 img S
+8 31731.752178 p5809 C id 94014 img S
+9 31731.846528 p5809 W fault 10 pc 97c31c60 ba 582 bt 97b9c2a8 0 97b9c2a8 14e10 15e18 16144 1d16c
+10 31731.929051 p5809 W status 10
+8 31731.929726 p5774 R got 140 bytes after 178314 us
+9 31731.939017 p5774 E child 5809 status 10 exit 0 sig 0 result full after 187604 us utime 0.145021 stime 0.023145 maxrss 0 minflt 0 majflt 0
+10 31731.939073 p5774 T id 94014 seed 3398932627 mode 0 img S
+11 31731.940861 p5842 C id 94014 img S
+12 31732.032346 p5842 W fault 10 pc 97c31c60 ba 582 bt 97b9c2a8 0 97b9c2a8 14e10 15e18 1d188 28ec
+13 31732.172919 p5842 W status 10
+11 31732.173491 p5774 R got 140 bytes after 233785 us
+12 31732.182279 p5774 E child 5842 status 10 exit 0 sig 0 result full after 242573 us utime 0.145021 stime 0.023030 maxrss 0 minflt 0 majflt 0
+13 31732.182365 p5774 T id 94014 seed 3398932627 mode 0 img R
+14 31732.184450 p5881 C id 94014 img R
+15 31732.276271 p5881 W fault 10 pc 1de0afc ba 586 bt 1d4877c 0 1d4877c 14e10 15e18 1c990 28ec
+16 31732.352555 p5881 W status 10
+14 31732.352698 p5774 R got 140 bytes after 169656 us
+15 31732.360502 p5774 E child 5881 status 10 exit 0 sig 0 result full after 177460 us utime 0.144842 stime 0.022229 maxrss 0 minflt 0 majflt 0
+16 31732.360661 p5774 T id 94014 seed 3398932627 mode 0 img R
+17 31732.362144 p5906 C id 94014 img R
+18 31732.458775 p5906 W fault 10 pc 1de0afc ba 586 bt 1d4877c 5a5a5a5a 1d4877c 14e10 15e18 1c9e4 28ec
+19 31732.544725 p5906 W status 10
+17 31732.546122 p5774 R got 140 bytes after 184768 us
+18 31732.553191 p5774 E child 5906 status 10 exit 0 sig 0 result full after 191837 us utime 0.144911 stime 0.017602 maxrss 0 minflt 0 majflt 0
+19 31732.553632 p5774 T id 94014 seed 1758401092 mode 0 img S
+20 31732.556850 p5937 C id 94014 img S
+21 31732.650428 p5937 W fault 10 pc 97c31c68 ba 0 bt 97b9c2a8 0 97b9c2a8 14e10 15e18 16144 1d16c
+22 31732.731132 p5937 W status 10
+20 31732.731265 p5774 R got 140 bytes after 176236 us
+21 31732.739631 p5774 E child 5937 status 10 exit 0 sig 0 result full after 184601 us utime 0.144936 stime 0.023640 maxrss 0 minflt 0 majflt 0
+22 31732.739816 p5774 T id 94014 seed 1758401092 mode 0 img S
+23 31732.742333 p5967 C id 94014 img S
+24 31732.847699 p5967 W fault 10 pc 97c31c6c ba 35 bt 97b9c2a8 0 97b9c2a8 14e10 15e18 16144 1d16c
+25 31732.944669 p5967 W status 10
+23 31732.944800 p5774 R got 140 bytes after 204326 us
+24 31732.953220 p5774 E child 5967 status 10 exit 0 sig 0 result full after 212746 us utime 0.145048 stime 0.028002 maxrss 0 minflt 0 majflt 0
+25 31732.953408 p5774 T id 94014 seed 1758401092 mode 0 img S
+26 31732.954873 p5996 C id 94014 img S
+27 31733.048414 p5996 W fault 10 pc 97c31c70 ba 38 bt 97b9c2a8 0 97b9c2a8 14e10 15e18 16144 1d16c
+28 31733.143645 p5996 W status 10
+26 31733.150885 p5774 R got 140 bytes after 196771 us
+27 31733.151730 p5774 E child 5996 status 10 exit 0 sig 0 result full after 197617 us utime 0.144899 stime 0.023433 maxrss 0 minflt 0 majflt 0
+28 31733.151776 p5774 T id 94014 seed 1758401092 mode 0 img S
+29 31733.152713 p6027 C id 94014 img S
+30 31733.244602 p6027 W fault 10 pc 38 ba 1a2088 bt 97c31c7c 0 97b9c2a8 14e10 15e18 16144 1d16c
+31 31733.324338 p6027 W status 10
+29 31733.331222 p5774 R got 140 bytes after 179245 us
+30 31733.333070 p5774 E child 6027 status 10 exit 0 sig 0 result full after 181093 us utime 0.144920 stime 0.020718 maxrss 0 minflt 0 majflt 0
+31 31733.333134 p5774 T id 94014 seed 1758401092 mode 0 img S
+32 31733.335555 p6058 C id 94014 img S
+33 31733.426340 p6058 W fault 10 pc 38 ba 1a2088 bt 97c31c7c 0 97b9c2a8 14e10 15e18 1d188 28ec
+34 31733.503793 p6058 W status 10
+32 31733.511202 p5774 R got 140 bytes after 177656 us
+33 31733.511977 p5774 E child 6058 status 10 exit 0 sig 0 result full after 178432 us utime 0.144966 stime 0.023437 maxrss 0 minflt 0 majflt 0
+34 31733.512019 p5774 T id 94014 seed 1758401092 mode 0 img R
+35 31733.513513 p6088 C id 94014 img R
+36 31733.603655 p6088 W wild branch to 38 at pc 1de0b24 (cur_img 1)
+37 31733.676188 p6088 W status 31
+35 31733.676916 p5774 R got 140 bytes after 164700 us
+36 31733.683589 p5774 E child 6088 status 31 exit 0 sig 0 result full after 171373 us utime 0.144701 stime 0.018181 maxrss 0 minflt 0 majflt 0
+37 31733.683755 p5774 T id 94014 seed 1758401092 mode 0 img R
+38 31733.686057 p6116 C id 94014 img R
+39 31733.788899 p6116 W wild branch to 38 at pc 1de0b24 (cur_img 1)
+40 31733.872738 p6116 W status 31
+38 31733.876597 p5774 R got 140 bytes after 192174 us
+39 31733.881648 p5774 E child 6116 status 31 exit 0 sig 0 result full after 197225 us utime 0.144866 stime 0.022971 maxrss 0 minflt 0 majflt 0
+40 31733.881804 p5774 T id 94014 seed 117869557 mode 0 img S
+41 31733.882966 p6147 C id 94014 img S
+42 31733.974134 p6147 W fault 10 pc 97c31c60 ba 4 bt 97b9c2a8 0 97b9c2a8 14e10 15e18 16144 1d16c
+43 31734.053067 p6147 W status 10
+41 31734.062080 p5774 R got 140 bytes after 179946 us
+42 31734.063905 p5774 E child 6147 status 10 exit 0 sig 0 result full after 181771 us utime 0.144946 stime 0.022030 maxrss 0 minflt 0 majflt 0
+43 31734.063993 p5774 T id 94014 seed 117869557 mode 0 img S
+44 31734.065582 p6177 C id 94014 img S
+45 31734.168902 p6177 W fault 10 pc 97c31c60 ba 4 bt 97b9c2a8 0 97b9c2a8 14e10 15e18 16144 1d16c
+46 31734.252849 p6177 W status 10
+44 31734.256368 p5774 R got 140 bytes after 191668 us
+45 31734.261479 p5774 E child 6177 status 10 exit 0 sig 0 result full after 196779 us utime 0.144888 stime 0.024059 maxrss 0 minflt 0 majflt 0
+46 31734.261540 p5774 T id 94014 seed 117869557 mode 0 img S
+47 31734.263173 p6210 C id 94014 img S
+48 31734.356706 p6210 W fault 10 pc 97c31c60 ba 4 bt 97b9c2a8 0 97b9c2a8 14e10 15e18 1d188 28ec
+49 31734.437325 p6210 W status 10
+47 31734.445110 p5774 R got 140 bytes after 182854 us
+48 31734.445811 p5774 E child 6210 status 10 exit 0 sig 0 result full after 183556 us utime 0.144992 stime 0.018555 maxrss 0 minflt 0 majflt 0
+49 31734.445868 p5774 T id 94014 seed 117869557 mode 0 img R
+50 31734.447679 p6240 C id 94014 img R
+51 31734.537450 p6240 W fault 10 pc 1de0afc ba 8 bt 1d4877c 0 1d4877c 14e10 15e18 1c990 28ec
+52 31734.610324 p6240 W status 10
+50 31734.610509 p5774 R got 140 bytes after 163785 us
+51 31734.618301 p5774 E child 6240 status 10 exit 0 sig 0 result full after 171577 us utime 0.144788 stime 0.021572 maxrss 0 minflt 0 majflt 0
+52 31734.618485 p5774 T id 94014 seed 117869557 mode 0 img R
+53 31734.620548 p6268 C id 94014 img R
+54 31734.711910 p6268 W fault 10 pc 1de0afc ba 8 bt 1d4877c 5a5a5a5a 1d4877c 14e10 15e18 1c9e4 28ec
+55 31734.786855 p6268 W status 10
+53 31734.787107 p5774 R got 140 bytes after 167299 us
+54 31734.794801 p5774 E child 6268 status 10 exit 0 sig 0 result full after 174992 us utime 0.144868 stime 0.021675 maxrss 0 minflt 0 majflt 0
+ROWMARK TParseContext__nonInitErrorCheck
+
+1 31735.221918 p6383 START rows d_solver/out/TParseContext__nonInitErrorCheck.real.tsv stock /Library/ATIRadeonX1000-Rebuilt/stock/libGLProgrammability.dylib image /Users/bushmas/rung3/us_f7e3be71/sbs/libGLProgrammability.dylib trials 3
+2 31735.226401 p6383 IMAGES stock mh 97b7b000 rebuilt mh 01d1d000
+3 31735.232733 p6383 ROW id 94015 TParseContext__nonInitErrorCheck
+4 31735.232775 p6383 T id 94015 seed 3398940546 mode 0 img S
+5 31735.236777 p6386 C id 94015 img S
+6 31735.328888 p6386 W fault 10 pc 97b9b07c ba 0 bt 97b9b064 0 97b9d014 14e10 15e18 16144 1d16c
+7 31735.426229 p6386 W status 10
+5 31735.426364 p6383 R got 140 bytes after 190566 us
+6 31735.434593 p6383 E child 6386 status 10 exit 0 sig 0 result full after 198795 us utime 0.144992 stime 0.022189 maxrss 0 minflt 0 majflt 0
+7 31735.434763 p6383 T id 94015 seed 3398940546 mode 0 img S
+8 31735.436287 p6419 C id 94015 img S
+9 31735.529487 p6419 W fault 10 pc 97b9ff6c ba 0 bt 97c32ad8 0 97b9b0b0 97b9d014 14e10 15e18 16144
+10 31735.604066 p6419 W status 10
+8 31735.607791 p6383 R got 140 bytes after 172350 us
+9 31735.612887 p6383 E child 6419 status 10 exit 0 sig 0 result full after 177446 us utime 0.144876 stime 0.024885 maxrss 0 minflt 0 majflt 0
+10 31735.612960 p6383 T id 94015 seed 3398940546 mode 0 img S
+11 31735.614270 p6448 C id 94015 img S
+12 31735.705098 p6448 W fault 10 pc 97b9ff6c ba 0 bt 97c32ad8 0 97b9b0b0 97b9d014 14e10 15e18 16144
+13 31735.780143 p6448 W status 10
+11 31735.786669 p6383 R got 140 bytes after 173110 us
+12 31735.787465 p6383 E child 6448 status 10 exit 0 sig 0 result full after 173905 us utime 0.144870 stime 0.018206 maxrss 0 minflt 0 majflt 0
+13 31735.787524 p6383 T id 94015 seed 3398940546 mode 0 img S
+14 31735.788916 p6476 C id 94015 img S
+15 31735.881790 p6476 W fault 10 pc 97b9ff6c ba 0 bt 97c32ad8 0 97b9b0b0 97b9d014 14e10 15e18 1d188
+16 31735.968151 p6476 W status 10
+14 31735.971873 p6383 R got 140 bytes after 184165 us
+15 31735.976716 p6383 E child 6476 status 10 exit 0 sig 0 result full after 189008 us utime 0.144944 stime 0.023269 maxrss 0 minflt 0 majflt 0
+16 31735.976801 p6383 T id 94015 seed 3398940546 mode 0 img R
+17 31735.979641 p6509 C id 94015 img R
+18 31736.071608 p6509 W fault 10 pc 1d42f7c ba 0 bt 1de8178 0 1d3d9bc 1d472c4 14e10 15e18 1c990
+19 31736.146729 p6509 W status 10
+17 31736.153454 p6383 R got 140 bytes after 175987 us
+18 31736.156155 p6383 E child 6509 status 10 exit 0 sig 0 result full after 178691 us utime 0.144828 stime 0.024111 maxrss 0 minflt 0 majflt 0
+19 31736.156248 p6383 T id 94015 seed 3398940546 mode 0 img R
+20 31736.158391 p6534 C id 94015 img R
+21 31736.254308 p6534 W fault 10 pc 1d42f7c ba 0 bt 1de8178 5a5a5a5a 1d3d9bc 1d472c4 14e10 15e18 1c9e4
+22 31736.326418 p6534 W status 10
+20 31736.334193 p6383 R got 140 bytes after 176991 us
+21 31736.335195 p6383 E child 6534 status 10 exit 0 sig 0 result full after 177994 us utime 0.144847 stime 0.019310 maxrss 0 minflt 0 majflt 0
+22 31736.335562 p6383 T id 94015 seed 1758409011 mode 0 img S
+23 31736.337786 p6567 C id 94015 img S
+24 31736.430615 p6567 W fault 10 pc 97b9b07c ba 0 bt 97b9b064 0 97b9d014 14e10 15e18 16144 1d16c
+25 31736.509364 p6567 W status 10
+23 31736.517286 p6383 R got 140 bytes after 180268 us
+24 31736.517529 p6383 E child 6567 status 10 exit 0 sig 0 result full after 180512 us utime 0.144759 stime 0.023375 maxrss 0 minflt 0 majflt 0
+25 31736.517559 p6383 T id 94015 seed 1758409011 mode 0 img S
+26 31736.519008 p6597 C id 94015 img S
+27 31736.612209 p6597 W fault 10 pc 97b9ff6c ba 0 bt 97c32ad8 0 97b9b0b0 97b9d014 14e10 15e18 16144
+28 31736.686492 p6597 W status 10
+26 31736.686629 p6383 R got 140 bytes after 168387 us
+27 31736.696746 p6383 E child 6597 status 10 exit 0 sig 0 result full after 178503 us utime 0.144820 stime 0.023433 maxrss 0 minflt 0 majflt 0
+28 31736.696808 p6383 T id 94015 seed 1758409011 mode 0 img S
+29 31736.698311 p6627 C id 94015 img S
+30 31736.789434 p6627 W fault 10 pc 97b9ff6c ba 0 bt 97c32ad8 0 97b9b0b0 97b9d014 14e10 15e18 1d188
+31 31736.866879 p6627 W status 10
+29 31736.876016 p6383 R got 140 bytes after 178474 us
+30 31736.876593 p6383 E child 6627 status 10 exit 0 sig 0 result full after 179051 us utime 0.144854 stime 0.023611 maxrss 0 minflt 0 majflt 0
+31 31736.876665 p6383 T id 94015 seed 1758409011 mode 0 img R
+32 31736.878910 p6658 C id 94015 img R
+33 31736.971812 p6658 W fault 10 pc 1d42f7c ba 0 bt 1de8178 0 1d3d9bc 1d472c4 14e10 15e18 1c990
+34 31737.045403 p6658 W status 10
+32 31737.045572 p6383 R got 140 bytes after 168016 us
+33 31737.056927 p6383 E child 6658 status 10 exit 0 sig 0 result full after 179371 us utime 0.144820 stime 0.022560 maxrss 0 minflt 0 majflt 0
+34 31737.057111 p6383 T id 94015 seed 1758409011 mode 0 img R
+35 31737.059254 p6688 C id 94015 img R
+36 31737.154452 p6688 W fault 10 pc 1d42f7c ba 0 bt 1de8178 5a5a5a5a 1d3d9bc 1d472c4 14e10 15e18 1c9e4
+37 31737.238645 p6688 W status 10
+35 31737.239183 p6383 R got 140 bytes after 180705 us
+36 31737.246091 p6383 E child 6688 status 10 exit 0 sig 0 result full after 187612 us utime 0.144835 stime 0.021185 maxrss 0 minflt 0 majflt 0
+37 31737.246399 p6383 T id 94015 seed 117877476 mode 0 img S
+38 31737.247841 p6721 C id 94015 img S
+39 31737.347202 p6721 W fault 10 pc 97b9b07c ba 0 bt 97b9b064 0 97b9d014 14e10 15e18 16144 1d16c
+40 31737.424760 p6721 W status 10
+38 31737.431786 p6383 R got 140 bytes after 184699 us
+39 31737.432589 p6383 E child 6721 status 10 exit 0 sig 0 result full after 185503 us utime 0.144845 stime 0.019787 maxrss 0 minflt 0 majflt 0
+40 31737.432623 p6383 T id 94015 seed 117877476 mode 0 img S
+41 31737.433511 p6750 C id 94015 img S
+42 31737.526582 p6750 W fault 11 pc 97c32a8c ba fffffff4 bt 97c32a74 0 97b9b0b0 97b9d014 14e10 15e18 16144
+43 31737.605788 p6750 W status 11
+41 31737.605924 p6383 R got 140 bytes after 173117 us
+42 31737.615491 p6383 E child 6750 status 11 exit 0 sig 0 result full after 182684 us utime 0.144864 stime 0.022966 maxrss 0 minflt 0 majflt 0
+43 31737.615641 p6383 T id 94015 seed 117877476 mode 0 img S
+44 31737.617156 p6781 C id 94015 img S
+45 31737.710232 p6781 W fault 10 pc 97b9ff6c ba 0 bt 97c32ad8 0 97b9b0b0 97b9d014 14e10 15e18 16144
+46 31737.790423 p6781 W status 10
+44 31737.790561 p6383 R got 140 bytes after 174191 us
+45 31737.798764 p6383 E child 6781 status 10 exit 0 sig 0 result full after 182393 us utime 0.144843 stime 0.023593 maxrss 0 minflt 0 majflt 0
+46 31737.798916 p6383 T id 94015 seed 117877476 mode 0 img S
+47 31737.800344 p6812 C id 94015 img S
+48 31737.895164 p6812 W fault 10 pc 97b9ff6c ba 0 bt 97c32ad8 0 97b9b0b0 97b9d014 14e10 15e18 16144
+49 31737.975812 p6812 W status 10
+47 31737.976222 p6383 R got 140 bytes after 176615 us
+48 31737.985808 p6383 E child 6812 status 10 exit 0 sig 0 result full after 186201 us utime 0.144960 stime 0.024595 maxrss 0 minflt 0 majflt 0
+49 31737.985870 p6383 T id 94015 seed 117877476 mode 0 img S
+50 31737.987669 p6852 C id 94015 img S
+51 31738.081943 p6852 W fault 10 pc 97b9ff6c ba 0 bt 97c32ad8 0 97b9b0b0 97b9d014 14e10 15e18 1d188
+52 31738.157089 p6852 W status 10
+50 31738.157501 p6383 R got 140 bytes after 170620 us
+51 31738.164152 p6383 E child 6852 status 10 exit 0 sig 0 result full after 177271 us utime 0.144885 stime 0.023478 maxrss 0 minflt 0 majflt 0
+52 31738.164236 p6383 T id 94015 seed 117877476 mode 0 img R
+53 31738.165970 p6884 C id 94015 img R
+54 31738.257583 p6884 W fault 10 pc 1d42f7c ba 0 bt 1de8178 0 1d3d9bc 1d472c4 14e10 15e18 1c990
+55 31738.331896 p6884 W status 10
+53 31738.332068 p6383 R got 140 bytes after 167078 us
+54 31738.338939 p6383 E child 6884 status 10 exit 0 sig 0 result full after 173949 us utime 0.144743 stime 0.016264 maxrss 0 minflt 0 majflt 0
+55 31738.339048 p6383 T id 94015 seed 117877476 mode 0 img R
+56 31738.340789 p6912 C id 94015 img R
+57 31738.444035 p6912 W fault 10 pc 1d42f7c ba 0 bt 1de8178 5a5a5a5a 1d3d9bc 1d472c4 14e10 15e18 1c9e4
+58 31738.518046 p6912 W status 10
+56 31738.518998 p6383 R got 140 bytes after 179237 us
+57 31738.526575 p6383 E child 6912 status 10 exit 0 sig 0 result full after 186814 us utime 0.144788 stime 0.020665 maxrss 0 minflt 0 majflt 0
+ROWMARK TParseContext__paramErrorCheck
+
+1 31738.983468 p7033 START rows d_solver/out/TParseContext__paramErrorCheck.real.tsv stock /Library/ATIRadeonX1000-Rebuilt/stock/libGLProgrammability.dylib image /Users/bushmas/rung3/us_f7e3be71/sbs/libGLProgrammability.dylib trials 3
+2 31738.987726 p7033 IMAGES stock mh 97b7b000 rebuilt mh 01d1d000
+3 31738.994372 p7033 ROW id 94016 TParseContext__paramErrorCheck
+4 31738.994425 p7033 T id 94016 seed 3398948465 mode 0 img S
+5 31738.999187 p7038 C id 94016 img S
+6 31739.103181 p7038 W fault 10 pc 97b8c84c ba 4 bt 97b8c844 0 97b9a880 97b9d470 14e10 15e18 16144
+7 31739.187163 p7038 W status 10
+5 31739.187282 p7033 R got 140 bytes after 189122 us
+6 31739.196924 p7033 E child 7038 status 10 exit 0 sig 0 result full after 198763 us utime 0.145055 stime 0.024821 maxrss 0 minflt 0 majflt 0
+7 31739.196976 p7033 T id 94016 seed 3398948465 mode 0 img S
+8 31739.199089 p7078 C id 94016 img S
+9 31739.289748 p7078 W fault 10 pc 97b8c84c ba 4 bt 97b8c844 0 97b9a880 97b9d470 14e10 15e18 1d188
+10 31739.363074 p7078 W status 10
+8 31739.371252 p7033 R got 140 bytes after 173601 us
+9 31739.372065 p7033 E child 7078 status 10 exit 0 sig 0 result full after 174414 us utime 0.144713 stime 0.023444 maxrss 0 minflt 0 majflt 0
+10 31739.372202 p7033 T id 94016 seed 3398948465 mode 0 img R
+11 31739.373948 p7107 C id 94016 img R
+12 31739.466656 p7107 W fault 10 pc 1d32d24 ba 4 bt 1d32d10 0 1d3c9c4 1d43078 14e10 15e18 1c990
+13 31739.555118 p7107 W status 10
+11 31739.555654 p7033 R got 140 bytes after 182481 us
+12 31739.565361 p7033 E child 7107 status 10 exit 0 sig 0 result full after 192187 us utime 0.144844 stime 0.021375 maxrss 0 minflt 0 majflt 0
+13 31739.565531 p7033 T id 94016 seed 3398948465 mode 0 img R
+14 31739.567216 p7140 C id 94016 img R
+15 31739.657652 p7140 W fault 10 pc 1d32d24 ba 4 bt 1d32d10 0 1d3c9c4 1d43078 14e10 15e18 1c9e4
+16 31739.735022 p7140 W status 10
+14 31739.735165 p7033 R got 140 bytes after 169008 us
+15 31739.743285 p7033 E child 7140 status 10 exit 0 sig 0 result full after 177128 us utime 0.144771 stime 0.023533 maxrss 0 minflt 0 majflt 0
+16 31739.743659 p7033 T id 94016 seed 1758416930 mode 0 img S
+17 31739.745554 p7168 C id 94016 img S
+18 31739.843988 p7168 W fault 10 pc 97b8c84c ba 4 bt 97b8c844 0 97b9a880 97b9d470 14e10 15e18 16144
+19 31739.917972 p7168 W status 10
+17 31739.918082 p7033 R got 140 bytes after 173721 us
+18 31739.927437 p7033 E child 7168 status 10 exit 0 sig 0 result full after 183074 us utime 0.144942 stime 0.023541 maxrss 0 minflt 0 majflt 0
+19 31739.927597 p7033 T id 94016 seed 1758416930 mode 0 img S
+20 31739.929047 p7199 C id 94016 img S
+21 31740.021122 p7199 W fault 10 pc 97b8c84c ba 4 bt 97b8c844 0 97b9a880 97b9d470 14e10 15e18 16144
+22 31740.096424 p7199 W status 10
+20 31740.096519 p7033 R got 140 bytes after 168260 us
+21 31740.104920 p7033 E child 7199 status 10 exit 0 sig 0 result full after 176660 us utime 0.144852 stime 0.024140 maxrss 0 minflt 0 majflt 0
+22 31740.104986 p7033 T id 94016 seed 1758416930 mode 0 img S
+23 31740.106477 p7229 C id 94016 img S
+24 31740.203139 p7229 W fault 10 pc 97b8c84c ba 4 bt 97b8c844 0 97b9a880 97b9d470 14e10 15e18 1d188
+25 31740.277280 p7229 W status 10
+23 31740.278731 p7033 R got 140 bytes after 173019 us
+24 31740.285539 p7033 E child 7229 status 10 exit 0 sig 0 result full after 179827 us utime 0.144797 stime 0.016831 maxrss 0 minflt 0 majflt 0
+25 31740.285635 p7033 T id 94016 seed 1758416930 mode 0 img R
+26 31740.286791 p7259 C id 94016 img R
+27 31740.376741 p7259 W fault 10 pc 1d32d24 ba 4 bt 1d32d10 0 1d3c9c4 1d43078 14e10 15e18 1c990
+28 31740.449202 p7259 W status 10
+26 31740.456596 p7033 R got 140 bytes after 170674 us
+27 31740.457289 p7033 E child 7259 status 10 exit 0 sig 0 result full after 171367 us utime 0.144804 stime 0.022489 maxrss 0 minflt 0 majflt 0
+28 31740.457372 p7033 T id 94016 seed 1758416930 mode 0 img R
+29 31740.458512 p7288 C id 94016 img R
+30 31740.552818 p7288 W fault 10 pc 1d32d24 ba 4 bt 1d32d10 0 1d3c9c4 1d43078 14e10 15e18 1c9e4
+31 31740.655138 p7288 W status 10
+29 31740.655495 p7033 R got 140 bytes after 197891 us
+30 31740.664270 p7033 E child 7288 status 10 exit 0 sig 0 result full after 206665 us utime 0.144925 stime 0.024061 maxrss 0 minflt 0 majflt 0
+31 31740.664567 p7033 T id 94016 seed 117885395 mode 0 img S
+32 31740.666222 p7322 C id 94016 img S
+33 31740.758410 p7322 W fault 10 pc 97b8c84c ba 4 bt 97b8c844 0 97b9a880 97b9d470 14e10 15e18 16144
+34 31740.845000 p7322 W status 10
+32 31740.845105 p7033 R got 140 bytes after 179808 us
+33 31740.854689 p7033 E child 7322 status 10 exit 0 sig 0 result full after 189392 us utime 0.144933 stime 0.023426 maxrss 0 minflt 0 majflt 0
+34 31740.854893 p7033 T id 94016 seed 117885395 mode 0 img S
+35 31740.856917 p7355 C id 94016 img S
+36 31740.956154 p7355 W fault 10 pc 97b8c84c ba 4 bt 97b8c844 0 97b9a880 97b9d470 14e10 15e18 16144
+37 31741.057351 p7355 W status 10
+35 31741.058148 p7033 R got 140 bytes after 202586 us
+36 31741.069141 p7033 E child 7355 status 10 exit 0 sig 0 result full after 213578 us utime 0.144899 stime 0.022502 maxrss 0 minflt 0 majflt 0
+37 31741.069186 p7033 T id 94016 seed 117885395 mode 0 img S
+38 31741.071156 p7393 C id 94016 img S
+39 31741.162471 p7393 W fault 10 pc 97b8c84c ba 4 bt 97b8c844 0 97b9a880 97b9d470 14e10 15e18 1d188
+40 31741.235073 p7393 W status 10
+38 31741.235436 p7033 R got 140 bytes after 165016 us
+39 31741.242838 p7033 E child 7393 status 10 exit 0 sig 0 result full after 172417 us utime 0.144814 stime 0.022349 maxrss 0 minflt 0 majflt 0
+40 31741.242922 p7033 T id 94016 seed 117885395 mode 0 img R
+41 31741.244990 p7422 C id 94016 img R
+42 31741.406149 p7422 W fault 10 pc 1d32d24 ba 4 bt 1d32d10 0 1d3c9c4 1d43078 14e10 15e18 1c990
+43 31741.572894 p7422 W status 10
+41 31741.579590 p7033 R got 140 bytes after 335360 us
+42 31741.580704 p7033 E child 7422 status 10 exit 0 sig 0 result full after 336474 us utime 0.145143 stime 0.048406 maxrss 0 minflt 0 majflt 0
+43 31741.580786 p7033 T id 94016 seed 117885395 mode 0 img R
+44 31741.582593 p7472 C id 94016 img R
+45 31741.674223 p7472 W fault 10 pc 1d32d24 ba 4 bt 1d32d10 0 1d3c9c4 1d43078 14e10 15e18 1c9e4
+46 31741.760425 p7472 W status 10
+44 31741.760590 p7033 R got 140 bytes after 179159 us
+45 31741.768119 p7033 E child 7472 status 10 exit 0 sig 0 result full after 186687 us utime 0.144721 stime 0.017507 maxrss 0 minflt 0 majflt 0
+ROWMARK TParseContext__extensionErrorCheck
+
+1 31742.269087 p7602 START rows d_solver/out/TParseContext__extensionErrorCheck.real.tsv stock /Library/ATIRadeonX1000-Rebuilt/stock/libGLProgrammability.dylib image /Users/bushmas/rung3/us_f7e3be71/sbs/libGLProgrammability.dylib trials 3
+2 31742.273839 p7602 IMAGES stock mh 97b7b000 rebuilt mh 01d1d000
+3 31742.280225 p7602 ROW id 94017 TParseContext__extensionErrorCheck
+4 31742.280268 p7602 T id 94017 seed 3398956384 mode 0 img S
+5 31742.285854 p7606 C id 94017 img S
+6 31742.379036 p7606 W fault 10 pc 97b9ff6c ba 0 bt 97b9d4d8 0 14e10 15e18 16144 1d16c 28ec
+7 31742.467456 p7606 W status 10
+5 31742.467964 p7602 R got 140 bytes after 183132 us
+6 31742.475245 p7602 E child 7606 status 10 exit 0 sig 0 result full after 190412 us utime 0.144853 stime 0.024191 maxrss 0 minflt 0 majflt 0
+7 31742.475435 p7602 T id 94017 seed 3398956384 mode 0 img S
+8 31742.478658 p7638 C id 94017 img S
+9 31742.571552 p7638 W fault 10 pc 97b9ff6c ba 0 bt 97b9d4d8 0 14e10 15e18 16144 1d16c 28ec
+10 31742.645438 p7638 W status 10
+8 31742.652218 p7602 R got 140 bytes after 174611 us
+9 31742.652545 p7602 E child 7638 status 10 exit 0 sig 0 result full after 174939 us utime 0.144716 stime 0.019211 maxrss 0 minflt 0 majflt 0
+10 31742.652571 p7602 T id 94017 seed 3398956384 mode 0 img S
+11 31742.653936 p7670 C id 94017 img S
+12 31742.746177 p7670 W fault 10 pc 97b9ff6c ba 0 bt 97b9d4d8 0 14e10 15e18 1d188 28ec 25f0
+13 31742.828574 p7670 W status 10
+11 31742.835802 p7602 R got 140 bytes after 182625 us
+12 31742.839062 p7602 E child 7670 status 10 exit 0 sig 0 result full after 185885 us utime 0.144791 stime 0.023229 maxrss 0 minflt 0 majflt 0
+13 31742.839142 p7602 T id 94017 seed 3398956384 mode 0 img R
+14 31742.841109 p7705 C id 94017 img R
+15 31742.933368 p7705 W fault 10 pc 1d42f7c ba 0 bt 1d430c0 0 14e10 15e18 1c990 28ec 25f0
+16 31743.008015 p7705 W status 10
+14 31743.008164 p7602 R got 140 bytes after 168799 us
+15 31743.016742 p7602 E child 7705 status 10 exit 0 sig 0 result full after 177377 us utime 0.144925 stime 0.017809 maxrss 0 minflt 0 majflt 0
+16 31743.016896 p7602 T id 94017 seed 3398956384 mode 0 img R
+17 31743.018369 p7733 C id 94017 img R
+18 31743.108991 p7733 W fault 10 pc 1d42f7c ba 0 bt 1d430c0 5a5a5a5a 14e10 15e18 1c9e4 28ec 25f0
+19 31743.191055 p7733 W status 10
+17 31743.192371 p7602 R got 140 bytes after 174752 us
+18 31743.198667 p7602 E child 7733 status 10 exit 0 sig 0 result full after 181048 us utime 0.144743 stime 0.017322 maxrss 0 minflt 0 majflt 0
+19 31743.199077 p7602 T id 94017 seed 1758424849 mode 0 img S
+20 31743.200987 p7761 C id 94017 img S
+21 31743.291971 p7761 W fault 10 pc 97b9ff6c ba 0 bt 97b9d4d8 0 14e10 15e18 16144 1d16c 28ec
+22 31743.365245 p7761 W status 10
+20 31743.365398 p7602 R got 140 bytes after 165194 us
+21 31743.372790 p7602 E child 7761 status 10 exit 0 sig 0 result full after 172586 us utime 0.144823 stime 0.021404 maxrss 0 minflt 0 majflt 0
+22 31743.372922 p7602 T id 94017 seed 1758424849 mode 0 img S
+23 31743.375454 p7790 C id 94017 img S
+24 31743.470336 p7790 W fault 10 pc 97b9ff6c ba 0 bt 97b9d4d8 0 14e10 15e18 16144 1d16c 28ec
+25 31743.547180 p7790 W status 10
+23 31743.547529 p7602 R got 140 bytes after 172996 us
+24 31743.556688 p7602 E child 7790 status 10 exit 0 sig 0 result full after 182155 us utime 0.144855 stime 0.023458 maxrss 0 minflt 0 majflt 0
+25 31743.556749 p7602 T id 94017 seed 1758424849 mode 0 img S
+26 31743.558222 p7820 C id 94017 img S
+27 31743.649749 p7820 W fault 10 pc 97b9ff6c ba 0 bt 97b9d4d8 0 14e10 15e18 1d188 28ec 25f0
+28 31743.723895 p7820 W status 10
+26 31743.733509 p7602 R got 140 bytes after 176058 us
+27 31743.734211 p7602 E child 7820 status 10 exit 0 sig 0 result full after 176760 us utime 0.144845 stime 0.023533 maxrss 0 minflt 0 majflt 0
+28 31743.734283 p7602 T id 94017 seed 1758424849 mode 0 img R
+29 31743.736317 p7849 C id 94017 img R
+30 31743.826965 p7849 W fault 10 pc 1d42f7c ba 0 bt 1d430c0 0 14e10 15e18 1c990 28ec 25f0
+31 31743.902901 p7849 W status 10
+29 31743.903051 p7602 R got 140 bytes after 167533 us
+30 31743.911059 p7602 E child 7849 status 10 exit 0 sig 0 result full after 175541 us utime 0.144788 stime 0.019816 maxrss 0 minflt 0 majflt 0
+31 31743.911245 p7602 T id 94017 seed 1758424849 mode 0 img R
+32 31743.913335 p7879 C id 94017 img R
+33 31744.003142 p7879 W fault 10 pc 1d42f7c ba 0 bt 1d430c0 5a5a5a5a 14e10 15e18 1c9e4 28ec 25f0
+34 31744.075109 p7879 W status 10
+32 31744.082112 p7602 R got 140 bytes after 169555 us
+33 31744.082788 p7602 E child 7879 status 10 exit 0 sig 0 result full after 170231 us utime 0.144715 stime 0.018410 maxrss 0 minflt 0 majflt 0
+34 31744.082921 p7602 T id 94017 seed 117893314 mode 0 img S
+35 31744.084196 p7907 C id 94017 img S
+36 31744.175832 p7907 W fault 10 pc 97b9ff6c ba 0 bt 97b9d4d8 0 14e10 15e18 16144 1d16c 28ec
+37 31744.250764 p7907 W status 10
+35 31744.257359 p7602 R got 140 bytes after 174228 us
+36 31744.258659 p7602 E child 7907 status 10 exit 0 sig 0 result full after 175529 us utime 0.144755 stime 0.016752 maxrss 0 minflt 0 majflt 0
+37 31744.258723 p7602 T id 94017 seed 117893314 mode 0 img S
+38 31744.260436 p7935 C id 94017 img S
+39 31744.352191 p7935 W fault 10 pc 97b9ff6c ba 0 bt 97b9d4d8 0 14e10 15e18 16144 1d16c 28ec
+40 31744.425717 p7935 W status 10
+38 31744.426228 p7602 R got 140 bytes after 166565 us
+39 31744.435622 p7602 E child 7935 status 10 exit 0 sig 0 result full after 175958 us utime 0.144892 stime 0.021839 maxrss 0 minflt 0 majflt 0
+40 31744.435698 p7602 T id 94017 seed 117893314 mode 0 img S
+41 31744.437714 p7964 C id 94017 img S
+42 31744.531805 p7964 W fault 10 pc 97b9ff6c ba 0 bt 97b9d4d8 0 14e10 15e18 1d188 28ec 25f0
+43 31744.609476 p7964 W status 10
+41 31744.609729 p7602 R got 140 bytes after 172724 us
+42 31744.616959 p7602 E child 7964 status 10 exit 0 sig 0 result full after 179953 us utime 0.145005 stime 0.023506 maxrss 0 minflt 0 majflt 0
+43 31744.617044 p7602 T id 94017 seed 117893314 mode 0 img R
+44 31744.618965 p7995 C id 94017 img R
+45 31744.710069 p7995 W fault 10 pc 1d42f7c ba 0 bt 1d430c0 0 14e10 15e18 1c990 28ec 25f0
+46 31744.784564 p7995 W status 10
+44 31744.792156 p7602 R got 140 bytes after 174436 us
+45 31744.792968 p7602 E child 7995 status 10 exit 0 sig 0 result full after 175249 us utime 0.144817 stime 0.020465 maxrss 0 minflt 0 majflt 0
+46 31744.793012 p7602 T id 94017 seed 117893314 mode 0 img R
+47 31744.793989 p8024 C id 94017 img R
+48 31744.885986 p8024 W fault 10 pc 1d42f7c ba 0 bt 1d430c0 5a5a5a5a 14e10 15e18 1c9e4 28ec 25f0
+49 31744.964283 p8024 W status 10
+47 31744.964704 p7602 R got 140 bytes after 171497 us
+48 31744.972290 p7602 E child 8024 status 10 exit 0 sig 0 result full after 179083 us utime 0.144846 stime 0.020969 maxrss 0 minflt 0 majflt 0
+ROWMARK TParseContext__findFunction
+
+1 31745.391205 p8137 START rows d_solver/out/TParseContext__findFunction.real.tsv stock /Library/ATIRadeonX1000-Rebuilt/stock/libGLProgrammability.dylib image /Users/bushmas/rung3/us_f7e3be71/sbs/libGLProgrammability.dylib trials 3
+2 31745.395409 p8137 IMAGES stock mh 97b7b000 rebuilt mh 01d1d000
+3 31745.401808 p8137 ROW id 94018 TParseContext__findFunction
+4 31745.401846 p8137 T id 94018 seed 3398964303 mode 0 img S
+5 31745.407658 p8141 C id 94018 img S
+6 31745.502137 p8141 W fault 11 pc 97b9da30 ba 4f000d38 bt 97b9da18 0 14e10 15e18 16144 1d16c 28ec
+7 31745.579158 p8141 W status 11
+5 31745.586214 p8137 R got 140 bytes after 179597 us
+6 31745.589024 p8137 E child 8141 status 11 exit 0 sig 0 result full after 182408 us utime 0.144961 stime 0.023889 maxrss 0 minflt 0 majflt 0
+7 31745.589067 p8137 T id 94018 seed 3398964303 mode 0 img S
+8 31745.590433 p8172 C id 94018 img S
+9 31745.681682 p8172 W wild branch to 500b0b8c at pc 97b9da44 (cur_img 0)
+10 31745.757149 p8172 W status 31
+8 31745.764746 p8137 R got 140 bytes after 175051 us
+9 31745.765000 p8137 E child 8172 status 31 exit 0 sig 0 result full after 175305 us utime 0.144767 stime 0.022195 maxrss 0 minflt 0 majflt 0
+10 31745.765023 p8137 T id 94018 seed 3398964303 mode 0 img S
+11 31745.766391 p8200 C id 94018 img S
+12 31745.860760 p8200 W wild branch to 500b0b8c at pc 97b9da44 (cur_img 0)
+13 31745.933878 p8200 W status 31
+11 31745.942392 p8137 R got 140 bytes after 176709 us
+12 31745.942601 p8137 E child 8200 status 31 exit 0 sig 0 result full after 176919 us utime 0.144813 stime 0.018062 maxrss 0 minflt 0 majflt 0
+13 31745.942632 p8137 T id 94018 seed 3398964303 mode 0 img R
+14 31745.944927 p8231 C id 94018 img R
+15 31746.037970 p8231 W wild branch to 500b0b8c at pc 1d470f0 (cur_img 1)
+16 31746.113860 p8231 W status 31
+14 31746.114027 p8137 R got 140 bytes after 170329 us
+15 31746.121541 p8137 E child 8231 status 31 exit 0 sig 0 result full after 177842 us utime 0.144947 stime 0.017188 maxrss 0 minflt 0 majflt 0
+16 31746.121728 p8137 T id 94018 seed 3398964303 mode 0 img R
+17 31746.123188 p8261 C id 94018 img R
+18 31746.219574 p8261 W wild branch to 500b0b8c at pc 1d470f0 (cur_img 1)
+19 31746.299365 p8261 W status 31
+17 31746.299518 p8137 R got 140 bytes after 177109 us
+18 31746.308602 p8137 E child 8261 status 31 exit 0 sig 0 result full after 186193 us utime 0.144786 stime 0.023160 maxrss 0 minflt 0 majflt 0
+19 31746.308992 p8137 T id 94018 seed 1758432768 mode 0 img S
+20 31746.310437 p8292 C id 94018 img S
+21 31746.424252 p8292 W fault 11 pc 97b9da30 ba 4f000cb0 bt 97b9da18 0 14e10 15e18 16144 1d16c 28ec
+22 31746.501992 p8292 W status 11
+20 31746.508803 p8137 R got 140 bytes after 199143 us
+21 31746.510328 p8137 E child 8292 status 11 exit 0 sig 0 result full after 200668 us utime 0.144849 stime 0.018234 maxrss 0 minflt 0 majflt 0
+22 31746.510374 p8137 T id 94018 seed 1758432768 mode 0 img S
+23 31746.512094 p8321 C id 94018 img S
+24 31746.612714 p8321 W wild branch to 50450068 at pc 97b9da44 (cur_img 0)
+25 31746.767176 p8321 W status 31
+23 31746.767304 p8137 R got 140 bytes after 256036 us
+24 31746.774720 p8137 E child 8321 status 31 exit 0 sig 0 result full after 263452 us utime 0.145119 stime 0.023855 maxrss 0 minflt 0 majflt 0
+25 31746.774788 p8137 T id 94018 seed 1758432768 mode 0 img S
+26 31746.776704 p8366 C id 94018 img S
+27 31746.868515 p8366 W wild branch to 50450068 at pc 97b9da44 (cur_img 0)
+28 31746.952957 p8366 W status 31
+26 31746.953543 p8137 R got 140 bytes after 177804 us
+27 31746.962581 p8137 E child 8366 status 31 exit 0 sig 0 result full after 186842 us utime 0.144884 stime 0.022493 maxrss 0 minflt 0 majflt 0
+28 31746.962657 p8137 T id 94018 seed 1758432768 mode 0 img R
+29 31746.964109 p8398 C id 94018 img R
+30 31747.054872 p8398 W wild branch to 50450068 at pc 1d470f0 (cur_img 1)
+31 31747.127420 p8398 W status 31
+29 31747.127595 p8137 R got 140 bytes after 164206 us
+30 31747.135893 p8137 E child 8398 status 31 exit 0 sig 0 result full after 172506 us utime 0.144790 stime 0.021342 maxrss 0 minflt 0 majflt 0
+31 31747.136074 p8137 T id 94018 seed 1758432768 mode 0 img R
+32 31747.138432 p8430 C id 94018 img R
+33 31747.230564 p8430 W wild branch to 50450068 at pc 1d470f0 (cur_img 1)
+34 31747.304795 p8430 W status 31
+32 31747.305323 p8137 R got 140 bytes after 168589 us
+33 31747.313539 p8137 E child 8430 status 31 exit 0 sig 0 result full after 176805 us utime 0.144865 stime 0.019535 maxrss 0 minflt 0 majflt 0
+34 31747.313866 p8137 T id 94018 seed 117901233 mode 0 img S
+35 31747.315369 p8461 C id 94018 img S
+36 31747.426463 p8461 W fault 11 pc 97b9da30 ba 4f0011a8 bt 97b9da18 0 14e10 15e18 16144 1d16c 28ec
+37 31747.507948 p8461 W status 11
+35 31747.509785 p8137 R got 140 bytes after 195241 us
+36 31747.517155 p8137 E child 8461 status 11 exit 0 sig 0 result full after 202610 us utime 0.145134 stime 0.020409 maxrss 0 minflt 0 majflt 0
+37 31747.517345 p8137 T id 94018 seed 117901233 mode 0 img S
+38 31747.519056 p8501 C id 94018 img S
+39 31747.612254 p8501 W wild branch to 504a9750 at pc 97b9da44 (cur_img 0)
+40 31747.687015 p8501 W status 31
+38 31747.687154 p8137 R got 140 bytes after 168998 us
+39 31747.695490 p8137 E child 8501 status 31 exit 0 sig 0 result full after 177334 us utime 0.144884 stime 0.021661 maxrss 0 minflt 0 majflt 0
+40 31747.695550 p8137 T id 94018 seed 117901233 mode 0 img S
+41 31747.696997 p8531 C id 94018 img S
+42 31747.786412 p8531 W wild branch to 504a9750 at pc 97b9da44 (cur_img 0)
+43 31747.859005 p8531 W status 31
+41 31747.859210 p8137 R got 140 bytes after 162988 us
+42 31747.867945 p8137 E child 8531 status 31 exit 0 sig 0 result full after 171723 us utime 0.144667 stime 0.018368 maxrss 0 minflt 0 majflt 0
+43 31747.868021 p8137 T id 94018 seed 117901233 mode 0 img R
+44 31747.870628 p8558 C id 94018 img R
+45 31747.961368 p8558 W wild branch to 504a9750 at pc 1d470f0 (cur_img 1)
+46 31748.038364 p8558 W status 31
+44 31748.038898 p8137 R got 140 bytes after 169001 us
+45 31748.046763 p8137 E child 8558 status 31 exit 0 sig 0 result full after 176866 us utime 0.144772 stime 0.022556 maxrss 0 minflt 0 majflt 0
+46 31748.046921 p8137 T id 94018 seed 117901233 mode 0 img R
+47 31748.048332 p8587 C id 94018 img R
+48 31748.150768 p8587 W wild branch to 504a9750 at pc 1d470f0 (cur_img 1)
+49 31748.226026 p8587 W status 31
+47 31748.226175 p8137 R got 140 bytes after 178550 us
+48 31748.232829 p8137 E child 8587 status 31 exit 0 sig 0 result full after 185203 us utime 0.144794 stime 0.018643 maxrss 0 minflt 0 majflt 0
+ROWMARK TParseContext__executeInitializer
+
+1 31748.663163 p8704 START rows d_solver/out/TParseContext__executeInitializer.real.tsv stock /Library/ATIRadeonX1000-Rebuilt/stock/libGLProgrammability.dylib image /Users/bushmas/rung3/us_f7e3be71/sbs/libGLProgrammability.dylib trials 3
+2 31748.667984 p8704 IMAGES stock mh 97b7b000 rebuilt mh 01d1d000
+3 31748.674279 p8704 ROW id 94019 TParseContext__executeInitializer
+4 31748.674349 p8704 T id 94019 seed 3398972222 mode 0 img S
+5 31748.678643 p8708 C id 94019 img S
+6 31748.773939 p8708 W fault 10 pc 97b9b07c ba 0 bt 97b9b064 0 97b9dba8 14e10 15e18 16144 1d16c
+7 31748.860590 p8708 W status 10
+5 31748.861431 p8704 R got 140 bytes after 184056 us
+6 31748.869290 p8704 E child 8708 status 10 exit 0 sig 0 result full after 191914 us utime 0.144985 stime 0.018908 maxrss 0 minflt 0 majflt 0
+7 31748.869495 p8704 T id 94019 seed 3398972222 mode 0 img S
+8 31748.870916 p8745 C id 94019 img S
+9 31748.961244 p8745 W fault 10 pc 97c32a8c ba b7d bt 97c32a74 0 97b9b0b0 97b9dba8 14e10 15e18 16144
+10 31749.033389 p8745 W status 10
+8 31749.042653 p8704 R got 140 bytes after 172489 us
+9 31749.042930 p8704 E child 8745 status 10 exit 0 sig 0 result full after 172767 us utime 0.144843 stime 0.023324 maxrss 0 minflt 0 majflt 0
+10 31749.042957 p8704 T id 94019 seed 3398972222 mode 0 img S
+11 31749.044797 p8773 C id 94019 img S
+12 31749.136492 p8773 W fault 10 pc 97b9ff6c ba 0 bt 97c32ad8 0 97b9b0b0 97b9dba8 14e10 15e18 16144
+13 31749.294477 p8773 W status 10
+11 31749.294600 p8704 R got 140 bytes after 251041 us
+12 31749.304640 p8704 E child 8773 status 10 exit 0 sig 0 result full after 261081 us utime 0.145186 stime 0.019628 maxrss 0 minflt 0 majflt 0
+13 31749.304706 p8704 T id 94019 seed 3398972222 mode 0 img S
+14 31749.307250 p8827 C id 94019 img S
+15 31749.398553 p8827 W fault 10 pc 97b9ff6c ba 0 bt 97c32ad8 0 97b9b0b0 97b9dba8 14e10 15e18 1d188
+16 31749.470888 p8827 W status 10
+14 31749.471978 p8704 R got 140 bytes after 166252 us
+15 31749.479097 p8704 E child 8827 status 10 exit 0 sig 0 result full after 173370 us utime 0.144815 stime 0.022408 maxrss 0 minflt 0 majflt 0
+16 31749.479180 p8704 T id 94019 seed 3398972222 mode 0 img R
+17 31749.480765 p8855 C id 94019 img R
+18 31749.578444 p8855 W fault 10 pc 1d42f7c ba 0 bt 1de8178 0 1d3d9bc 1d458b4 14e10 15e18 1c990
+19 31749.659034 p8855 W status 10
+17 31749.659189 p8704 R got 140 bytes after 179356 us
+18 31749.665961 p8704 E child 8855 status 10 exit 0 sig 0 result full after 186128 us utime 0.144944 stime 0.021844 maxrss 0 minflt 0 majflt 0
+19 31749.666123 p8704 T id 94019 seed 3398972222 mode 0 img R
+20 31749.667340 p8887 C id 94019 img R
+21 31749.759003 p8887 W fault 10 pc 1d42f7c ba 0 bt 1de8178 5a5a5a5a 1d3d9bc 1d458b4 14e10 15e18 1c9e4
+22 31749.833108 p8887 W status 10
+20 31749.841887 p8704 R got 140 bytes after 175321 us
+21 31749.843008 p8704 E child 8887 status 10 exit 0 sig 0 result full after 176442 us utime 0.144813 stime 0.020903 maxrss 0 minflt 0 majflt 0
+22 31749.843273 p8704 T id 94019 seed 1758440687 mode 0 img S
+23 31749.845425 p8917 C id 94019 img S
+24 31749.941873 p8917 W fault 10 pc 97b9b07c ba 0 bt 97b9b064 0 97b9dba8 14e10 15e18 16144 1d16c
+25 31750.017197 p8917 W status 10
+23 31750.023979 p8704 R got 140 bytes after 179445 us
+24 31750.025375 p8704 E child 8917 status 10 exit 0 sig 0 result full after 180841 us utime 0.144875 stime 0.022330 maxrss 0 minflt 0 majflt 0
+25 31750.025454 p8704 T id 94019 seed 1758440687 mode 0 img S
+26 31750.026944 p8947 C id 94019 img S
+27 31750.127535 p8947 W fault 11 pc 97c32a8c ba fffffffe bt 97c32a74 0 97b9b0b0 97b9dba8 14e10 15e18 16144
+28 31750.205263 p8947 W status 11
+26 31750.213233 p8704 R got 140 bytes after 187102 us
+27 31750.214069 p8704 E child 8947 status 11 exit 0 sig 0 result full after 187939 us utime 0.144903 stime 0.024585 maxrss 0 minflt 0 majflt 0
+28 31750.214106 p8704 T id 94019 seed 1758440687 mode 0 img S
+29 31750.216023 p8978 C id 94019 img S
+30 31750.309906 p8978 W fault 10 pc 97b9ff6c ba 0 bt 97c32ad8 0 97b9b0b0 97b9dba8 14e10 15e18 16144
+31 31750.386572 p8978 W status 10
+29 31750.386716 p8704 R got 140 bytes after 172428 us
+30 31750.395958 p8704 E child 8978 status 10 exit 0 sig 0 result full after 181670 us utime 0.144908 stime 0.023368 maxrss 0 minflt 0 majflt 0
+31 31750.396019 p8704 T id 94019 seed 1758440687 mode 0 img S
+32 31750.397702 p9006 C id 94019 img S
+33 31750.491977 p9006 W fault 10 pc 97b9ff6c ba 0 bt 97c32ad8 0 97b9b0b0 97b9dba8 14e10 15e18 1d188
+34 31750.568077 p9006 W status 10
+32 31750.568270 p8704 R got 140 bytes after 171671 us
+33 31750.576793 p8704 E child 9006 status 10 exit 0 sig 0 result full after 180194 us utime 0.144877 stime 0.016472 maxrss 0 minflt 0 majflt 0
+34 31750.576865 p8704 T id 94019 seed 1758440687 mode 0 img R
+35 31750.578728 p9037 C id 94019 img R
+36 31750.673744 p9037 W fault 10 pc 1d42f7c ba 0 bt 1de8178 0 1d3d9bc 1d458b4 14e10 15e18 1c990
+37 31750.749661 p9037 W status 10
+35 31750.749819 p8704 R got 140 bytes after 171834 us
+36 31750.758846 p8704 E child 9037 status 10 exit 0 sig 0 result full after 180861 us utime 0.144834 stime 0.020451 maxrss 0 minflt 0 majflt 0
+37 31750.759044 p8704 T id 94019 seed 1758440687 mode 0 img R
+38 31750.761150 p9067 C id 94019 img R
+39 31750.852195 p9067 W fault 10 pc 1d42f7c ba 0 bt 1de8178 5a5a5a5a 1d3d9bc 1d458b4 14e10 15e18 1c9e4
+40 31750.928445 p9067 W status 10
+38 31750.928596 p8704 R got 140 bytes after 168207 us
+39 31750.940730 p8704 E child 9067 status 10 exit 0 sig 0 result full after 180340 us utime 0.144688 stime 0.019672 maxrss 0 minflt 0 majflt 0
+40 31750.941081 p8704 T id 94019 seed 117909152 mode 0 img S
+41 31750.943239 p9097 C id 94019 img S
+42 31751.037209 p9097 W fault 10 pc 97b9b07c ba 0 bt 97b9b064 0 97b9dba8 14e10 15e18 16144 1d16c
+43 31751.111754 p9097 W status 10
+41 31751.112223 p8704 R got 140 bytes after 169814 us
+42 31751.121928 p8704 E child 9097 status 10 exit 0 sig 0 result full after 179518 us utime 0.144906 stime 0.023738 maxrss 0 minflt 0 majflt 0
+43 31751.122106 p8704 T id 94019 seed 117909152 mode 0 img S
+44 31751.123185 p9129 C id 94019 img S
+45 31751.218866 p9129 W fault 10 pc 97b9ff6c ba 0 bt 97c32ad8 0 97b9b0b0 97b9dba8 14e10 15e18 16144
+46 31751.297294 p9129 W status 10
+44 31751.297920 p8704 R got 140 bytes after 175552 us
+45 31751.305090 p8704 E child 9129 status 10 exit 0 sig 0 result full after 182723 us utime 0.144875 stime 0.020744 maxrss 0 minflt 0 majflt 0
+46 31751.305259 p8704 T id 94019 seed 117909152 mode 0 img S
+47 31751.307488 p9159 C id 94019 img S
+48 31751.403545 p9159 W fault 10 pc 97b9ff6c ba 0 bt 97c32ad8 0 97b9b0b0 97b9dba8 14e10 15e18 16144
+49 31751.495473 p9159 W status 10
+47 31751.495764 p8704 R got 140 bytes after 189259 us
+48 31751.503332 p8704 E child 9159 status 10 exit 0 sig 0 result full after 196827 us utime 0.144805 stime 0.023559 maxrss 0 minflt 0 majflt 0
+49 31751.503397 p8704 T id 94019 seed 117909152 mode 0 img S
+50 31751.504535 p9182 C id 94019 img S
+51 31751.602182 p9182 W fault 10 pc 97b9ff6c ba 0 bt 97c32ad8 0 97b9b0b0 97b9dba8 14e10 15e18 1d188
+52 31751.685981 p9182 W status 10
+50 31751.691115 p8704 R got 140 bytes after 187360 us
+51 31751.692208 p8704 E child 9182 status 10 exit 0 sig 0 result full after 188453 us utime 0.145116 stime 0.019569 maxrss 0 minflt 0 majflt 0
+52 31751.692279 p8704 T id 94019 seed 117909152 mode 0 img R
+53 31751.694809 p9219 C id 94019 img R
+54 31751.787315 p9219 W fault 10 pc 1d42f7c ba 0 bt 1de8178 0 1d3d9bc 1d458b4 14e10 15e18 1c990
+55 31751.861722 p9219 W status 10
+53 31751.861875 p8704 R got 140 bytes after 168189 us
+54 31751.874429 p8704 E child 9219 status 10 exit 0 sig 0 result full after 180743 us utime 0.144821 stime 0.024368 maxrss 0 minflt 0 majflt 0
+55 31751.874603 p8704 T id 94019 seed 117909152 mode 0 img R
+56 31751.876034 p9254 C id 94019 img R
+57 31751.965248 p9254 W fault 10 pc 1d42f7c ba 0 bt 1de8178 5a5a5a5a 1d3d9bc 1d458b4 14e10 15e18 1c9e4
+58 31752.045435 p9254 W status 10
+56 31752.045585 p8704 R got 140 bytes after 170322 us
+57 31752.053181 p8704 E child 9254 status 10 exit 0 sig 0 result full after 177917 us utime 0.144816 stime 0.021413 maxrss 0 minflt 0 majflt 0
+ROWMARK TParseContext__canNodeBeRemoved
+
+1 31752.531876 p9380 START rows d_solver/out/TParseContext__canNodeBeRemoved.real.tsv stock /Library/ATIRadeonX1000-Rebuilt/stock/libGLProgrammability.dylib image /Users/bushmas/rung3/us_f7e3be71/sbs/libGLProgrammability.dylib trials 3
+2 31752.536760 p9380 IMAGES stock mh 97b7b000 rebuilt mh 01d1d000
+3 31752.543115 p9380 ROW id 94020 TParseContext__canNodeBeRemoved
+4 31752.543157 p9380 T id 94020 seed 3398980141 mode 0 img S
+5 31752.548058 p9385 C id 94020 img S
+6 31752.641475 p9385 W fault 11 pc 97b9e970 ba 4f001d8c bt 14e10 14e10 15e18 16144 1d16c 28ec 25f0
+7 31752.726131 p9385 W status 11
+5 31752.726306 p9380 R got 140 bytes after 179340 us
+6 31752.733307 p9380 E child 9385 status 11 exit 0 sig 0 result full after 186340 us utime 0.144943 stime 0.021100 maxrss 0 minflt 0 majflt 0
+7 31752.733478 p9380 T id 94020 seed 3398980141 mode 0 img S
+8 31752.735681 p9424 C id 94020 img S
+9 31752.826969 p9424 W wild branch to c at pc 97b9e980 (cur_img 0)
+10 31752.920213 p9424 W status 31
+8 31752.924563 p9380 R got 140 bytes after 189803 us
+9 31752.925160 p9380 E child 9424 status 31 exit 0 sig 0 result full after 190400 us utime 0.144853 stime 0.020431 maxrss 0 minflt 0 majflt 0
+10 31752.925215 p9380 T id 94020 seed 3398980141 mode 0 img S
+11 31752.928376 p9458 C id 94020 img S
+12 31753.029815 p9458 W wild branch to c at pc 97b9e980 (cur_img 0)
+13 31753.125646 p9458 W status 31
+11 31753.126382 p9380 R got 140 bytes after 199803 us
+12 31753.130819 p9380 E child 9458 status 31 exit 0 sig 0 result full after 204240 us utime 0.144882 stime 0.018720 maxrss 0 minflt 0 majflt 0
+13 31753.130903 p9380 T id 94020 seed 3398980141 mode 0 img R
+14 31753.132600 p9496 C id 94020 img R
+15 31753.234866 p9496 W wild branch to c at pc 1d43858 (cur_img 1)
+16 31753.334698 p9496 W status 31
+14 31753.335232 p9380 R got 140 bytes after 203678 us
+15 31753.344013 p9380 E child 9496 status 31 exit 0 sig 0 result full after 212458 us utime 0.144814 stime 0.024352 maxrss 0 minflt 0 majflt 0
+16 31753.344217 p9380 T id 94020 seed 3398980141 mode 0 img R
+17 31753.345286 p9539 C id 94020 img R
+18 31753.435984 p9539 W wild branch to c at pc 1d43858 (cur_img 1)
+19 31753.511350 p9539 W status 31
+17 31753.512516 p9380 R got 140 bytes after 168030 us
+18 31753.520484 p9380 E child 9539 status 31 exit 0 sig 0 result full after 175998 us utime 0.144744 stime 0.020824 maxrss 0 minflt 0 majflt 0
+19 31753.520966 p9380 T id 94020 seed 1758448606 mode 0 img S
+20 31753.522772 p9570 C id 94020 img S
+21 31753.614612 p9570 W fault 11 pc 97b9e970 ba 4f0009d8 bt 14e10 14e10 15e18 16144 1d16c 28ec 25f0
+22 31753.691017 p9570 W status 11
+20 31753.697786 p9380 R got 140 bytes after 176058 us
+21 31753.698073 p9380 E child 9570 status 11 exit 0 sig 0 result full after 176346 us utime 0.144757 stime 0.020058 maxrss 0 minflt 0 majflt 0
+22 31753.698102 p9380 T id 94020 seed 1758448606 mode 0 img S
+23 31753.700133 p9600 C id 94020 img S
+24 31753.791556 p9600 W wild branch to 14 at pc 97b9e980 (cur_img 0)
+25 31753.864584 p9600 W status 31
+23 31753.871188 p9380 R got 140 bytes after 172442 us
+24 31753.874463 p9380 E child 9600 status 31 exit 0 sig 0 result full after 175717 us utime 0.144624 stime 0.022806 maxrss 0 minflt 0 majflt 0
+25 31753.874524 p9380 T id 94020 seed 1758448606 mode 0 img S
+26 31753.876192 p9629 C id 94020 img S
+27 31753.972040 p9629 W wild branch to 14 at pc 97b9e980 (cur_img 0)
+28 31754.048262 p9629 W status 31
+26 31754.055172 p9380 R got 140 bytes after 180272 us
+27 31754.055909 p9380 E child 9629 status 31 exit 0 sig 0 result full after 181010 us utime 0.144844 stime 0.021620 maxrss 0 minflt 0 majflt 0
+28 31754.055979 p9380 T id 94020 seed 1758448606 mode 0 img R
+29 31754.057304 p9659 C id 94020 img R
+30 31754.150780 p9659 W wild branch to 14 at pc 1d43858 (cur_img 1)
+31 31754.237297 p9659 W status 31
+29 31754.238509 p9380 R got 140 bytes after 182313 us
+30 31754.247134 p9380 E child 9659 status 31 exit 0 sig 0 result full after 190938 us utime 0.144716 stime 0.019798 maxrss 0 minflt 0 majflt 0
+31 31754.247329 p9380 T id 94020 seed 1758448606 mode 0 img R
+32 31754.249014 p9694 C id 94020 img R
+33 31754.341411 p9694 W wild branch to 14 at pc 1d43858 (cur_img 1)
+34 31754.415094 p9694 W status 31
+32 31754.415332 p9380 R got 140 bytes after 167215 us
+33 31754.424838 p9380 E child 9694 status 31 exit 0 sig 0 result full after 176720 us utime 0.144684 stime 0.020054 maxrss 0 minflt 0 majflt 0
+34 31754.425137 p9380 T id 94020 seed 117917071 mode 0 img S
+35 31754.426256 p9723 C id 94020 img S
+36 31754.519108 p9723 W fault 11 pc 97b9e970 ba 4f0007d4 bt 14e10 14e10 15e18 16144 1d16c 28ec 25f0
+37 31754.592675 p9723 W status 11
+35 31754.600390 p9380 R got 140 bytes after 174968 us
+36 31754.602143 p9380 E child 9723 status 11 exit 0 sig 0 result full after 176721 us utime 0.144874 stime 0.024652 maxrss 0 minflt 0 majflt 0
+37 31754.602223 p9380 T id 94020 seed 117917071 mode 0 img S
+38 31754.604273 p9752 C id 94020 img S
+39 31754.692929 p9752 W wild branch to 0 at pc 97b9e980 (cur_img 0)
+40 31754.768602 p9752 W status 31
+38 31754.768750 p9380 R got 140 bytes after 165768 us
+39 31754.776892 p9380 E child 9752 status 31 exit 0 sig 0 result full after 173909 us utime 0.144781 stime 0.022802 maxrss 0 minflt 0 majflt 0
+40 31754.776957 p9380 T id 94020 seed 117917071 mode 0 img S
+41 31754.780490 p9782 C id 94020 img S
+42 31754.877506 p9782 W wild branch to 0 at pc 97b9e980 (cur_img 0)
+43 31754.953270 p9782 W status 31
+41 31754.953482 p9380 R got 140 bytes after 175875 us
+42 31754.962106 p9380 E child 9782 status 31 exit 0 sig 0 result full after 184499 us utime 0.144827 stime 0.021935 maxrss 0 minflt 0 majflt 0
+43 31754.962191 p9380 T id 94020 seed 117917071 mode 0 img R
+44 31754.964385 p9815 C id 94020 img R
+45 31755.058470 p9815 W wild branch to 0 at pc 1d43858 (cur_img 1)
+46 31755.135539 p9815 W status 31
+44 31755.135686 p9380 R got 140 bytes after 172190 us
+45 31755.143699 p9380 E child 9815 status 31 exit 0 sig 0 result full after 180201 us utime 0.144823 stime 0.023144 maxrss 0 minflt 0 majflt 0
+46 31755.143868 p9380 T id 94020 seed 117917071 mode 0 img R
+47 31755.145837 p9844 C id 94020 img R
+48 31755.239144 p9844 W wild branch to 0 at pc 1d43858 (cur_img 1)
+49 31755.323870 p9844 W status 31
+47 31755.324655 p9380 R got 140 bytes after 179901 us
+48 31755.333191 p9380 E child 9844 status 31 exit 0 sig 0 result full after 188436 us utime 0.144906 stime 0.024183 maxrss 0 minflt 0 majflt 0
+ROWMARK TParseContext__constructBuiltIn
+
+1 31755.775783 p9964 START rows d_solver/out/TParseContext__constructBuiltIn.real.tsv stock /Library/ATIRadeonX1000-Rebuilt/stock/libGLProgrammability.dylib image /Users/bushmas/rung3/us_f7e3be71/sbs/libGLProgrammability.dylib trials 3
+2 31755.781577 p9964 IMAGES stock mh 97b7b000 rebuilt mh 01d1d000
+3 31755.787898 p9964 ROW id 94021 TParseContext__constructBuiltIn
+4 31755.787938 p9964 T id 94021 seed 3398988060 mode 0 img S
+5 31755.792812 p9970 C id 94021 img S
+6 31755.886947 p9970 W fault 10 pc 97b8c84c ba 4 bt 97b8c844 0 97b9a880 97b9eea4 14e10 15e18 16144
+7 31755.970066 p9970 W status 10
+5 31755.980012 p9964 R got 140 bytes after 188284 us
+6 31755.980813 p9964 E child 9970 status 10 exit 0 sig 0 result full after 189086 us utime 0.144917 stime 0.023240 maxrss 0 minflt 0 majflt 0
+7 31755.980848 p9964 T id 94021 seed 3398988060 mode 0 img S
+8 31755.981875 p9998 C id 94021 img S
+9 31756.077685 p9998 W fault 10 pc 97b8c84c ba 4 bt 97b8c844 0 97b9a880 97b9eea4 14e10 15e18 16144
+10 31756.156018 p9998 W status 10
+8 31756.164655 p9964 R got 140 bytes after 183645 us
+9 31756.164910 p9964 E child 9998 status 10 exit 0 sig 0 result full after 183901 us utime 0.144907 stime 0.023770 maxrss 0 minflt 0 majflt 0
+10 31756.164931 p9964 T id 94021 seed 3398988060 mode 0 img S
+11 31756.166422 p10029 C id 94021 img S
+12 31756.256348 p10029 W fault 10 pc 97b8c84c ba 4 bt 97b8c844 0 97b9a880 97b9eea4 14e10 15e18 1d188
+13 31756.328342 p10029 W status 10
+11 31756.328558 p9964 R got 140 bytes after 162889 us
+12 31756.336378 p9964 E child 10029 status 10 exit 0 sig 0 result full after 170709 us utime 0.144776 stime 0.022704 maxrss 0 minflt 0 majflt 0
+13 31756.336459 p9964 T id 94021 seed 3398988060 mode 0 img R
+14 31756.337814 p10059 C id 94021 img R
+15 31756.429582 p10059 W fault 10 pc 1d32d24 ba 4 bt 1d32d10 0 1d3c9c4 1d43cc0 14e10 15e18 1c990
+16 31756.508424 p10059 W status 10
+14 31756.508565 p9964 R got 140 bytes after 171426 us
+15 31756.517342 p9964 E child 10059 status 10 exit 0 sig 0 result full after 180203 us utime 0.144775 stime 0.020154 maxrss 0 minflt 0 majflt 0
+16 31756.517505 p9964 T id 94021 seed 3398988060 mode 0 img R
+17 31756.519028 p10087 C id 94021 img R
+18 31756.609783 p10087 W fault 10 pc 1d32d24 ba 4 bt 1d32d10 0 1d3c9c4 1d43cc0 14e10 15e18 1c9e4
+19 31756.682124 p10087 W status 10
+17 31756.686926 p9964 R got 140 bytes after 168666 us
+18 31756.690189 p9964 E child 10087 status 10 exit 0 sig 0 result full after 171929 us utime 0.144664 stime 0.022391 maxrss 0 minflt 0 majflt 0
+19 31756.690468 p9964 T id 94021 seed 1758456525 mode 0 img S
+20 31756.691507 p10115 C id 94021 img S
+21 31756.786656 p10115 W fault 10 pc 97b8c84c ba 4 bt 97b8c844 0 97b9a880 97b9eea4 14e10 15e18 16144
+22 31756.870966 p10115 W status 10
+20 31756.874049 p9964 R got 140 bytes after 183301 us
+21 31756.879278 p9964 E child 10115 status 10 exit 0 sig 0 result full after 188530 us utime 0.144925 stime 0.023353 maxrss 0 minflt 0 majflt 0
+22 31756.879359 p9964 T id 94021 seed 1758456525 mode 0 img S
+23 31756.881132 p10147 C id 94021 img S
+24 31756.974013 p10147 W fault 10 pc 97b8c84c ba 4 bt 97b8c844 0 97b9a880 97b9eea4 14e10 15e18 16144
+25 31757.049180 p10147 W status 10
+23 31757.049285 p9964 R got 140 bytes after 169136 us
+24 31757.056176 p9964 E child 10147 status 10 exit 0 sig 0 result full after 176027 us utime 0.144811 stime 0.021261 maxrss 0 minflt 0 majflt 0
+25 31757.056242 p9964 T id 94021 seed 1758456525 mode 0 img S
+26 31757.059313 p10176 C id 94021 img S
+27 31757.149300 p10176 W fault 10 pc 97b8c84c ba 4 bt 97b8c844 0 97b9a880 97b9eea4 14e10 15e18 1d188
+28 31757.231844 p10176 W status 10
+26 31757.232016 p9964 R got 140 bytes after 174442 us
+27 31757.240102 p9964 E child 10176 status 10 exit 0 sig 0 result full after 182527 us utime 0.145053 stime 0.023125 maxrss 0 minflt 0 majflt 0
+28 31757.240186 p9964 T id 94021 seed 1758456525 mode 0 img R
+29 31757.242068 p10209 C id 94021 img R
+30 31757.334874 p10209 W fault 10 pc 1d32d24 ba 4 bt 1d32d10 0 1d3c9c4 1d43cc0 14e10 15e18 1c990
+31 31757.410540 p10209 W status 10
+29 31757.410730 p9964 R got 140 bytes after 169817 us
+30 31757.418557 p9964 E child 10209 status 10 exit 0 sig 0 result full after 177643 us utime 0.144849 stime 0.018545 maxrss 0 minflt 0 majflt 0
+31 31757.418712 p9964 T id 94021 seed 1758456525 mode 0 img R
+32 31757.420580 p10239 C id 94021 img R
+33 31757.513038 p10239 W fault 10 pc 1d32d24 ba 4 bt 1d32d10 0 1d3c9c4 1d43cc0 14e10 15e18 1c9e4
+34 31757.585567 p10239 W status 10
+32 31757.592931 p9964 R got 140 bytes after 173568 us
+33 31757.593684 p9964 E child 10239 status 10 exit 0 sig 0 result full after 174321 us utime 0.144733 stime 0.020539 maxrss 0 minflt 0 majflt 0
+34 31757.593814 p9964 T id 94021 seed 117924990 mode 0 img S
+35 31757.595236 p10266 C id 94021 img S
+36 31757.690697 p10266 W fault 10 pc 97b8c84c ba 4 bt 97b8c844 0 97b9a880 97b9eea4 14e10 15e18 16144
+37 31757.765105 p10266 W status 10
+35 31757.765598 p9964 R got 140 bytes after 171589 us
+36 31757.773855 p9964 E child 10266 status 10 exit 0 sig 0 result full after 179846 us utime 0.144974 stime 0.021445 maxrss 0 minflt 0 majflt 0
+37 31757.774114 p9964 T id 94021 seed 117924990 mode 0 img S
+38 31757.775858 p10296 C id 94021 img S
+39 31757.869480 p10296 W fault 10 pc 97b8c84c ba 4 bt 97b8c844 0 97b9a880 97b9eea4 14e10 15e18 16144
+40 31757.944516 p10296 W status 10
+38 31757.944847 p9964 R got 140 bytes after 170166 us
+39 31757.952970 p9964 E child 10296 status 10 exit 0 sig 0 result full after 178289 us utime 0.144882 stime 0.018129 maxrss 0 minflt 0 majflt 0
+40 31757.953018 p9964 T id 94021 seed 117924990 mode 0 img S
+41 31757.954566 p10327 C id 94021 img S
+42 31758.043098 p10327 W fault 10 pc 97b8c84c ba 4 bt 97b8c844 0 97b9a880 97b9eea4 14e10 15e18 1d188
+43 31758.118134 p10327 W status 10
+41 31758.118672 p9964 R got 140 bytes after 164819 us
+42 31758.127394 p9964 E child 10327 status 10 exit 0 sig 0 result full after 173540 us utime 0.144810 stime 0.022723 maxrss 0 minflt 0 majflt 0
+43 31758.127518 p9964 T id 94021 seed 117924990 mode 0 img R
+44 31758.129052 p10356 C id 94021 img R
+45 31758.220868 p10356 W fault 10 pc 1d32d24 ba 4 bt 1d32d10 0 1d3c9c4 1d43cc0 14e10 15e18 1c990
+46 31758.303552 p10356 W status 10
+44 31758.303702 p9964 R got 140 bytes after 175419 us
+45 31758.315194 p9964 E child 10356 status 10 exit 0 sig 0 result full after 186909 us utime 0.144939 stime 0.021379 maxrss 0 minflt 0 majflt 0
+46 31758.315325 p9964 T id 94021 seed 117924990 mode 0 img R
+47 31758.317309 p10389 C id 94021 img R
+48 31758.410558 p10389 W fault 10 pc 1d32d24 ba 4 bt 1d32d10 0 1d3c9c4 1d43cc0 14e10 15e18 1c9e4
+49 31758.482837 p10389 W status 10
+47 31758.482988 p9964 R got 140 bytes after 166391 us
+48 31758.491972 p9964 E child 10389 status 10 exit 0 sig 0 result full after 175373 us utime 0.144752 stime 0.021954 maxrss 0 minflt 0 majflt 0
+ROWMARK TParseContext__constructStruct
+
+1 31758.982196 p10513 START rows d_solver/out/TParseContext__constructStruct.real.tsv stock /Library/ATIRadeonX1000-Rebuilt/stock/libGLProgrammability.dylib image /Users/bushmas/rung3/us_f7e3be71/sbs/libGLProgrammability.dylib trials 3
+2 31758.987323 p10513 IMAGES stock mh 97b7b000 rebuilt mh 01d1d000
+3 31758.994007 p10513 ROW id 94022 TParseContext__constructStruct
+4 31758.994074 p10513 T id 94022 seed 3398995979 mode 0 img S
+5 31758.998695 p10516 C id 94022 img S
+6 31759.092845 p10516 W fault 11 pc 97b9efd8 ba 4f001308 bt 97b9efc0 0 14e10 15e18 16144 1d16c 28ec
+7 31759.167794 p10516 W status 11
+5 31759.167953 p10513 R got 140 bytes after 170271 us
+6 31759.176566 p10513 E child 10516 status 11 exit 0 sig 0 result full after 178884 us utime 0.144933 stime 0.024563 maxrss 0 minflt 0 majflt 0
+7 31759.176729 p10513 T id 94022 seed 3398995979 mode 0 img S
+8 31759.178663 p10549 C id 94022 img S
+9 31759.277788 p10549 W wild branch to 2c at pc 97b9eff0 (cur_img 0)
+10 31759.368335 p10549 W status 31
+8 31759.375578 p10513 R got 140 bytes after 197659 us
+9 31759.376073 p10513 E child 10549 status 31 exit 0 sig 0 result full after 198155 us utime 0.145093 stime 0.023085 maxrss 0 minflt 0 majflt 0
+10 31759.376096 p10513 T id 94022 seed 3398995979 mode 0 img S
+11 31759.377558 p10592 C id 94022 img S
+12 31759.469385 p10592 W wild branch to 2c at pc 97b9eff0 (cur_img 0)
+13 31759.552710 p10592 W status 31
+11 31759.553332 p10513 R got 140 bytes after 176596 us
+12 31759.561147 p10513 E child 10592 status 31 exit 0 sig 0 result full after 184410 us utime 0.144774 stime 0.021341 maxrss 0 minflt 0 majflt 0
+13 31759.561234 p10513 T id 94022 seed 3398995979 mode 0 img R
+14 31759.562601 p10622 C id 94022 img R
+15 31759.655721 p10622 W wild branch to 2c at pc 1d43978 (cur_img 1)
+16 31759.737501 p10622 W status 31
+14 31759.737706 p10513 R got 140 bytes after 175784 us
+15 31759.745137 p10513 E child 10622 status 31 exit 0 sig 0 result full after 183215 us utime 0.144808 stime 0.022669 maxrss 0 minflt 0 majflt 0
+16 31759.745297 p10513 T id 94022 seed 3398995979 mode 0 img R
+17 31759.748158 p10652 C id 94022 img R
+18 31759.839569 p10652 W wild branch to 2c at pc 1d43978 (cur_img 1)
+19 31759.913717 p10652 W status 31
+17 31759.914159 p10513 R got 140 bytes after 167589 us
+18 31759.921267 p10513 E child 10652 status 31 exit 0 sig 0 result full after 174695 us utime 0.144771 stime 0.019480 maxrss 0 minflt 0 majflt 0
+19 31759.921786 p10513 T id 94022 seed 1758464444 mode 0 img S
+20 31759.923741 p10682 C id 94022 img S
+21 31760.015404 p10682 W fault 11 pc 97b9efd8 ba 4f0013b0 bt 97b9efc0 0 14e10 15e18 16144 1d16c 28ec
+22 31760.092387 p10682 W status 11
+20 31760.095930 p10513 R got 140 bytes after 173422 us
+21 31760.101941 p10513 E child 10682 status 11 exit 0 sig 0 result full after 179433 us utime 0.144831 stime 0.023709 maxrss 0 minflt 0 majflt 0
+22 31760.102014 p10513 T id 94022 seed 1758464444 mode 0 img S
+23 31760.104263 p10711 C id 94022 img S
+24 31760.199464 p10711 W wild branch to 0 at pc 97b9eff0 (cur_img 0)
+25 31760.278142 p10711 W status 31
+23 31760.278290 p10513 R got 140 bytes after 175567 us
+24 31760.285827 p10513 E child 10711 status 31 exit 0 sig 0 result full after 183104 us utime 0.144935 stime 0.023984 maxrss 0 minflt 0 majflt 0
+25 31760.285879 p10513 T id 94022 seed 1758464444 mode 0 img S
+26 31760.288039 p10742 C id 94022 img S
+27 31760.381453 p10742 W wild branch to 0 at pc 97b9eff0 (cur_img 0)
+28 31760.458719 p10742 W status 31
+26 31760.458908 p10513 R got 140 bytes after 172335 us
+27 31760.467018 p10513 E child 10742 status 31 exit 0 sig 0 result full after 180445 us utime 0.144824 stime 0.021846 maxrss 0 minflt 0 majflt 0
+28 31760.467074 p10513 T id 94022 seed 1758464444 mode 0 img R
+29 31760.469156 p10771 C id 94022 img R
+30 31760.560257 p10771 W wild branch to 0 at pc 1d43978 (cur_img 1)
+31 31760.634852 p10771 W status 31
+29 31760.635007 p10513 R got 140 bytes after 166579 us
+30 31760.641770 p10513 E child 10771 status 31 exit 0 sig 0 result full after 173342 us utime 0.144781 stime 0.021492 maxrss 0 minflt 0 majflt 0
+31 31760.641912 p10513 T id 94022 seed 1758464444 mode 0 img R
+32 31760.643534 p10801 C id 94022 img R
+33 31760.734004 p10801 W wild branch to 0 at pc 1d43978 (cur_img 1)
+34 31760.810139 p10801 W status 31
+32 31760.810321 p10513 R got 140 bytes after 168099 us
+33 31760.816757 p10513 E child 10801 status 31 exit 0 sig 0 result full after 174533 us utime 0.144847 stime 0.018596 maxrss 0 minflt 0 majflt 0
+34 31760.817057 p10513 T id 94022 seed 117932909 mode 0 img S
+35 31760.818673 p10830 C id 94022 img S
+36 31760.914833 p10830 W fault 11 pc 97b9efd8 ba 4f000dac bt 97b9efc0 0 14e10 15e18 16144 1d16c 28ec
+37 31760.990409 p10830 W status 11
+35 31760.990530 p10513 R got 140 bytes after 172682 us
+36 31760.998637 p10513 E child 10830 status 11 exit 0 sig 0 result full after 180788 us utime 0.144813 stime 0.023635 maxrss 0 minflt 0 majflt 0
+37 31760.998826 p10513 T id 94022 seed 117932909 mode 0 img S
+38 31761.000356 p10863 C id 94022 img S
+39 31761.094533 p10863 W wild branch to 5043cc0c at pc 97b9eff0 (cur_img 0)
+40 31761.169281 p10863 W status 31
+38 31761.170467 p10513 R got 140 bytes after 170920 us
+39 31761.175707 p10513 E child 10863 status 31 exit 0 sig 0 result full after 176159 us utime 0.144819 stime 0.019220 maxrss 0 minflt 0 majflt 0
+40 31761.175769 p10513 T id 94022 seed 117932909 mode 0 img S
+41 31761.176859 p10890 C id 94022 img S
+42 31761.316823 p10890 W wild branch to 5043cc0c at pc 97b9eff0 (cur_img 0)
+43 31761.495638 p10890 W status 31
+41 31761.495804 p10513 R got 140 bytes after 319680 us
+42 31761.504407 p10513 E child 10890 status 31 exit 0 sig 0 result full after 328281 us utime 0.144977 stime 0.024263 maxrss 0 minflt 0 majflt 0
+43 31761.504487 p10513 T id 94022 seed 117932909 mode 0 img R
+44 31761.505765 p10946 C id 94022 img R
+45 31761.596876 p10946 W wild branch to 5043cc0c at pc 1d43978 (cur_img 1)
+46 31761.669292 p10946 W status 31
+44 31761.677009 p10513 R got 140 bytes after 172005 us
+45 31761.677753 p10513 E child 10946 status 31 exit 0 sig 0 result full after 172750 us utime 0.144794 stime 0.021648 maxrss 0 minflt 0 majflt 0
+46 31761.677810 p10513 T id 94022 seed 117932909 mode 0 img R
+47 31761.679488 p10974 C id 94022 img R
+48 31761.788050 p10974 W wild branch to 5043cc0c at pc 1d43978 (cur_img 1)
+49 31761.881127 p10974 W status 31
+47 31761.881302 p10513 R got 140 bytes after 202580 us
+48 31761.888878 p10513 E child 10974 status 31 exit 0 sig 0 result full after 210156 us utime 0.144813 stime 0.016385 maxrss 0 minflt 0 majflt 0
+ROWMARK TParseContext__addConstMatrixNode
+
+1 31762.309964 p11087 START rows d_solver/out/TParseContext__addConstMatrixNode.real.tsv stock /Library/ATIRadeonX1000-Rebuilt/stock/libGLProgrammability.dylib image /Users/bushmas/rung3/us_f7e3be71/sbs/libGLProgrammability.dylib trials 3
+2 31762.314423 p11087 IMAGES stock mh 97b7b000 rebuilt mh 01d1d000
+3 31762.321015 p11087 ROW id 94023 TParseContext__addConstMatrixNode
+4 31762.321149 p11087 T id 94023 seed 3399003898 mode 0 img S
+5 31762.325308 p11090 C id 94023 img S
+6 31762.412674 p11090 W fault 11 pc 97b9f628 ba 4f0007f8 bt 97b9f610 0 14e10 15e18 16144 1d16c 28ec
+7 31762.486293 p11090 W status 11
+5 31762.486472 p11087 R got 140 bytes after 162268 us
+6 31762.494591 p11087 E child 11090 status 11 exit 0 sig 0 result full after 170386 us utime 0.145009 stime 0.016391 maxrss 0 minflt 0 majflt 0
+7 31762.494754 p11087 T id 94023 seed 3399003898 mode 0 img S
+8 31762.496797 p11105 C id 94023 img S
+9 31762.584442 p11105 W wild branch to 503b6978 at pc 97b9f63c (cur_img 0)
+10 31762.658209 p11105 W status 31
+8 31762.658340 p11087 R got 140 bytes after 162358 us
+9 31762.665627 p11087 E child 11105 status 31 exit 0 sig 0 result full after 169644 us utime 0.144847 stime 0.020197 maxrss 0 minflt 0 majflt 0
+10 31762.665682 p11087 T id 94023 seed 3399003898 mode 0 img S
+11 31762.667392 p11123 C id 94023 img S
+12 31762.752513 p11123 W wild branch to 503b6978 at pc 97b9f63c (cur_img 0)
+13 31762.828241 p11123 W status 31
+11 31762.828431 p11087 R got 140 bytes after 162073 us
+12 31762.835296 p11087 E child 11123 status 31 exit 0 sig 0 result full after 168936 us utime 0.144700 stime 0.013001 maxrss 0 minflt 0 majflt 0
+13 31762.835374 p11087 T id 94023 seed 3399003898 mode 0 img R
+14 31762.837463 p11133 C id 94023 img R
+15 31762.925989 p11133 W wild branch to 503b6978 at pc 1d44fcc (cur_img 1)
+16 31762.998479 p11133 W status 31
+14 31762.998643 p11087 R got 140 bytes after 161976 us
+15 31763.006612 p11087 E child 11133 status 31 exit 0 sig 0 result full after 169945 us utime 0.144690 stime 0.020371 maxrss 0 minflt 0 majflt 0
+16 31763.006741 p11087 T id 94023 seed 3399003898 mode 0 img R
+17 31763.010003 p11149 C id 94023 img R
+18 31763.099465 p11149 W wild branch to 503b6978 at pc 1d44fcc (cur_img 1)
+19 31763.172000 p11149 W status 31
+17 31763.172184 p11087 R got 140 bytes after 164046 us
+18 31763.179459 p11087 E child 11149 status 31 exit 0 sig 0 result full after 171321 us utime 0.144792 stime 0.016955 maxrss 0 minflt 0 majflt 0
+19 31763.179840 p11087 T id 94023 seed 1758472363 mode 0 img S
+20 31763.181379 p11165 C id 94023 img S
+21 31763.269809 p11165 W fault 11 pc 97b9f628 ba 4f00007c bt 97b9f610 0 14e10 15e18 16144 1d16c 28ec
+22 31763.342372 p11165 W status 11
+20 31763.345672 p11087 R got 140 bytes after 165036 us
+21 31763.350672 p11087 E child 11165 status 11 exit 0 sig 0 result full after 170036 us utime 0.144678 stime 0.021709 maxrss 0 minflt 0 majflt 0
+22 31763.350716 p11087 T id 94023 seed 1758472363 mode 0 img S
+23 31763.351677 p11184 C id 94023 img S
+24 31763.439352 p11184 W wild branch to 503c0a00 at pc 97b9f63c (cur_img 0)
+25 31763.511472 p11184 W status 31
+23 31763.518859 p11087 R got 140 bytes after 167911 us
+24 31763.519610 p11087 E child 11184 status 31 exit 0 sig 0 result full after 168663 us utime 0.144582 stime 0.020071 maxrss 0 minflt 0 majflt 0
+25 31763.519634 p11087 T id 94023 seed 1758472363 mode 0 img S
+26 31763.520549 p11200 C id 94023 img S
+27 31763.607171 p11200 W wild branch to 503c0a00 at pc 97b9f63c (cur_img 0)
+28 31763.680591 p11200 W status 31
+26 31763.688674 p11087 R got 140 bytes after 168854 us
+27 31763.689405 p11087 E child 11200 status 31 exit 0 sig 0 result full after 169586 us utime 0.144685 stime 0.021227 maxrss 0 minflt 0 majflt 0
+28 31763.689440 p11087 T id 94023 seed 1758472363 mode 0 img R
+29 31763.690474 p11216 C id 94023 img R
+30 31763.778461 p11216 W wild branch to 503c0a00 at pc 1d44fcc (cur_img 1)
+31 31763.850872 p11216 W status 31
+29 31763.858583 p11087 R got 140 bytes after 168955 us
+30 31763.859398 p11087 E child 11216 status 31 exit 0 sig 0 result full after 169770 us utime 0.144604 stime 0.021447 maxrss 0 minflt 0 majflt 0
+31 31763.859454 p11087 T id 94023 seed 1758472363 mode 0 img R
+32 31763.860813 p11232 C id 94023 img R
+33 31763.948122 p11232 W wild branch to 503c0a00 at pc 1d44fcc (cur_img 1)
+34 31764.020079 p11232 W status 31
+32 31764.026870 p11087 R got 140 bytes after 167215 us
+33 31764.027605 p11087 E child 11232 status 31 exit 0 sig 0 result full after 167951 us utime 0.144568 stime 0.013219 maxrss 0 minflt 0 majflt 0
+34 31764.027743 p11087 T id 94023 seed 117940828 mode 0 img S
+35 31764.028957 p11248 C id 94023 img S
+36 31764.116556 p11248 W fault 11 pc 97b9f628 ba 4f0018c0 bt 97b9f610 0 14e10 15e18 16144 1d16c 28ec
+37 31764.189169 p11248 W status 11
+35 31764.189314 p11087 R got 140 bytes after 161361 us
+36 31764.196911 p11087 E child 11248 status 11 exit 0 sig 0 result full after 168958 us utime 0.144686 stime 0.017164 maxrss 0 minflt 0 majflt 0
+37 31764.197080 p11087 T id 94023 seed 117940828 mode 0 img S
+38 31764.198947 p11264 C id 94023 img S
+39 31764.288479 p11264 W wild branch to 0 at pc 97b9f63c (cur_img 0)
+40 31764.360641 p11264 W status 31
+38 31764.367974 p11087 R got 140 bytes after 170250 us
+39 31764.368741 p11087 E child 11264 status 31 exit 0 sig 0 result full after 171018 us utime 0.144570 stime 0.020693 maxrss 0 minflt 0 majflt 0
+40 31764.368765 p11087 T id 94023 seed 117940828 mode 0 img S
+41 31764.369877 p11281 C id 94023 img S
+42 31764.457590 p11281 W wild branch to 0 at pc 97b9f63c (cur_img 0)
+43 31764.529999 p11281 W status 31
+41 31764.536623 p11087 R got 140 bytes after 167661 us
+42 31764.537704 p11087 E child 11281 status 31 exit 0 sig 0 result full after 168742 us utime 0.144625 stime 0.016523 maxrss 0 minflt 0 majflt 0
+43 31764.537783 p11087 T id 94023 seed 117940828 mode 0 img R
+44 31764.540106 p11296 C id 94023 img R
+45 31764.627361 p11296 W wild branch to 0 at pc 1d44fcc (cur_img 1)
+46 31764.699663 p11296 W status 31
+44 31764.707647 p11087 R got 140 bytes after 168380 us
+45 31764.708432 p11087 E child 11296 status 31 exit 0 sig 0 result full after 169165 us utime 0.144626 stime 0.016241 maxrss 0 minflt 0 majflt 0
+46 31764.708516 p11087 T id 94023 seed 117940828 mode 0 img R
+47 31764.710047 p11313 C id 94023 img R
+48 31764.798009 p11313 W wild branch to 0 at pc 1d44fcc (cur_img 1)
+49 31764.871453 p11313 W status 31
+47 31764.872728 p11087 R got 140 bytes after 163507 us
+48 31764.879006 p11087 E child 11313 status 31 exit 0 sig 0 result full after 169785 us utime 0.144612 stime 0.014125 maxrss 0 minflt 0 majflt 0
+ROWMARK TParseContext__addConstStruct
+
+1 31765.257361 p11385 START rows d_solver/out/TParseContext__addConstStruct.real.tsv stock /Library/ATIRadeonX1000-Rebuilt/stock/libGLProgrammability.dylib image /Users/bushmas/rung3/us_f7e3be71/sbs/libGLProgrammability.dylib trials 3
+2 31765.262066 p11385 IMAGES stock mh 97b7b000 rebuilt mh 01d1d000
+3 31765.268305 p11385 ROW id 94024 TParseContext__addConstStruct
+4 31765.268348 p11385 T id 94024 seed 3399011817 mode 0 img S
+5 31765.272457 p11387 C id 94024 img S
+6 31765.362025 p11387 W fault 11 pc 97b9f9b0 ba 4f001dbc bt 97b9f998 0 14e10 15e18 16144 1d16c 28ec
+7 31765.434978 p11387 W status 11
+5 31765.435141 p11385 R got 140 bytes after 163708 us
+6 31765.443412 p11385 E child 11387 status 11 exit 0 sig 0 result full after 171979 us utime 0.144771 stime 0.022485 maxrss 0 minflt 0 majflt 0
+7 31765.443575 p11385 T id 94024 seed 3399011817 mode 0 img S
+8 31765.444949 p11404 C id 94024 img S
+9 31765.532987 p11404 W wild branch to 0 at pc 97b9f9d4 (cur_img 0)
+10 31765.604937 p11404 W status 31
+8 31765.612944 p11385 R got 140 bytes after 168726 us
+9 31765.613184 p11385 E child 11404 status 31 exit 0 sig 0 result full after 168966 us utime 0.144604 stime 0.016622 maxrss 0 minflt 0 majflt 0
+10 31765.613204 p11385 T id 94024 seed 3399011817 mode 0 img S
+11 31765.614853 p11420 C id 94024 img S
+12 31765.702457 p11420 W wild branch to 0 at pc 97b9f9d4 (cur_img 0)
+13 31765.774363 p11420 W status 31
+11 31765.774573 p11385 R got 140 bytes after 161019 us
+12 31765.781653 p11385 E child 11420 status 31 exit 0 sig 0 result full after 168099 us utime 0.144615 stime 0.016969 maxrss 0 minflt 0 majflt 0
+13 31765.781737 p11385 T id 94024 seed 3399011817 mode 0 img R
+14 31765.783060 p11436 C id 94024 img R
+15 31765.871385 p11436 W wild branch to 0 at pc 1d44bc4 (cur_img 1)
+16 31765.944233 p11436 W status 31
+14 31765.944427 p11385 R got 140 bytes after 162048 us
+15 31765.951057 p11385 E child 11436 status 31 exit 0 sig 0 result full after 168678 us utime 0.144741 stime 0.017574 maxrss 0 minflt 0 majflt 0
+16 31765.951221 p11385 T id 94024 seed 3399011817 mode 0 img R
+17 31765.952588 p11452 C id 94024 img R
+18 31766.040721 p11452 W wild branch to 0 at pc 1d44bc4 (cur_img 1)
+19 31766.113060 p11452 W status 31
+17 31766.113836 p11385 R got 140 bytes after 161970 us
+18 31766.119927 p11385 E child 11452 status 31 exit 0 sig 0 result full after 168061 us utime 0.144623 stime 0.018124 maxrss 0 minflt 0 majflt 0
+19 31766.120259 p11385 T id 94024 seed 1758480282 mode 0 img S
+20 31766.121710 p11468 C id 94024 img S
+21 31766.209692 p11468 W fault 11 pc 97b9f9b0 ba 4f001d80 bt 97b9f998 0 14e10 15e18 16144 1d16c 28ec
+22 31766.281787 p11468 W status 11
+20 31766.320969 p11385 R got 140 bytes after 199997 us
+21 31766.321840 p11385 E child 11468 status 11 exit 0 sig 0 result full after 200868 us utime 0.144670 stime 0.013935 maxrss 0 minflt 0 majflt 0
+22 31766.321888 p11385 T id 94024 seed 1758480282 mode 0 img S
+23 31766.325593 p11484 C id 94024 img S
+24 31766.413398 p11484 W wild branch to 50409780 at pc 97b9f9d4 (cur_img 0)
+25 31766.485664 p11484 W status 31
+23 31766.492553 p11385 R got 140 bytes after 169680 us
+24 31766.493359 p11385 E child 11484 status 31 exit 0 sig 0 result full after 170486 us utime 0.144744 stime 0.020423 maxrss 0 minflt 0 majflt 0
+25 31766.493402 p11385 T id 94024 seed 1758480282 mode 0 img S
+26 31766.494864 p11502 C id 94024 img S
+27 31766.582582 p11502 W wild branch to 50409780 at pc 97b9f9d4 (cur_img 0)
+28 31766.654610 p11502 W status 31
+26 31766.661397 p11385 R got 140 bytes after 167317 us
+27 31766.661607 p11385 E child 11502 status 31 exit 0 sig 0 result full after 167527 us utime 0.144595 stime 0.016979 maxrss 0 minflt 0 majflt 0
+28 31766.661639 p11385 T id 94024 seed 1758480282 mode 0 img R
+29 31766.663470 p11517 C id 94024 img R
+30 31766.752752 p11517 W wild branch to 50409780 at pc 1d44bc4 (cur_img 1)
+31 31766.825006 p11517 W status 31
+29 31766.831585 p11385 R got 140 bytes after 169308 us
+30 31766.832815 p11385 E child 11517 status 31 exit 0 sig 0 result full after 170538 us utime 0.144704 stime 0.016026 maxrss 0 minflt 0 majflt 0
+31 31766.832936 p11385 T id 94024 seed 1758480282 mode 0 img R
+32 31766.835027 p11535 C id 94024 img R
+33 31766.921451 p11535 W wild branch to 50409780 at pc 1d44bc4 (cur_img 1)
+34 31766.993964 p11535 W status 31
+32 31766.994280 p11385 R got 140 bytes after 160255 us
+33 31767.000907 p11385 E child 11535 status 31 exit 0 sig 0 result full after 166882 us utime 0.144605 stime 0.018005 maxrss 0 minflt 0 majflt 0
+34 31767.001149 p11385 T id 94024 seed 117948747 mode 0 img S
+35 31767.003767 p11551 C id 94024 img S
+36 31767.093474 p11551 W fault 11 pc 97b9f9b0 ba 4f00070c bt 97b9f998 0 14e10 15e18 16144 1d16c 28ec
+37 31767.165926 p11551 W status 11
+35 31767.166915 p11385 R got 140 bytes after 163959 us
+36 31767.174129 p11385 E child 11551 status 11 exit 0 sig 0 result full after 171174 us utime 0.144668 stime 0.018808 maxrss 0 minflt 0 majflt 0
+37 31767.174290 p11385 T id 94024 seed 117948747 mode 0 img S
+38 31767.176687 p11568 C id 94024 img S
+39 31767.264356 p11568 W wild branch to 0 at pc 97b9f9d4 (cur_img 0)
+40 31767.336307 p11568 W status 31
+38 31767.343519 p11385 R got 140 bytes after 167782 us
+39 31767.344289 p11385 E child 11568 status 31 exit 0 sig 0 result full after 168553 us utime 0.144598 stime 0.016049 maxrss 0 minflt 0 majflt 0
+40 31767.344313 p11385 T id 94024 seed 117948747 mode 0 img S
+41 31767.345190 p11584 C id 94024 img S
+42 31767.433938 p11584 W wild branch to 0 at pc 97b9f9d4 (cur_img 0)
+43 31767.507125 p11584 W status 31
+41 31767.507299 p11385 R got 140 bytes after 162799 us
+42 31767.515569 p11385 E child 11584 status 31 exit 0 sig 0 result full after 171069 us utime 0.144764 stime 0.018254 maxrss 0 minflt 0 majflt 0
+43 31767.515682 p11385 T id 94024 seed 117948747 mode 0 img R
+44 31767.517198 p11600 C id 94024 img R
+45 31767.605818 p11600 W wild branch to 0 at pc 1d44bc4 (cur_img 1)
+46 31767.678807 p11600 W status 31
+44 31767.678966 p11385 R got 140 bytes after 162448 us
+45 31767.685959 p11385 E child 11600 status 31 exit 0 sig 0 result full after 169440 us utime 0.144643 stime 0.014830 maxrss 0 minflt 0 majflt 0
+46 31767.686125 p11385 T id 94024 seed 117948747 mode 0 img R
+47 31767.687831 p11616 C id 94024 img R
+48 31767.775823 p11616 W wild branch to 0 at pc 1d44bc4 (cur_img 1)
+49 31767.848208 p11616 W status 31
+47 31767.854870 p11385 R got 140 bytes after 168064 us
+48 31767.855854 p11385 E child 11616 status 31 exit 0 sig 0 result full after 169049 us utime 0.144650 stime 0.017574 maxrss 0 minflt 0 majflt 0
+ROWMARK TParseContext__initializeExtensionBehavior
+
+1 31768.299230 p11725 START rows d_solver/out/TParseContext__initializeExtensionBehavior.real.tsv stock /Library/ATIRadeonX1000-Rebuilt/stock/libGLProgrammability.dylib image /Users/bushmas/rung3/us_f7e3be71/sbs/libGLProgrammability.dylib trials 3
+2 31768.303335 p11725 IMAGES stock mh 97b7b000 rebuilt mh 01d1d000
+3 31768.310335 p11725 ROW id 94025 TParseContext__initializeExtensionBehavior
+4 31768.310380 p11725 T id 94025 seed 3399019736 mode 0 img S
+5 31768.314368 p11731 C id 94025 img S
+6 31768.405555 p11731 W fault 10 pc 97b9ff6c ba 0 bt 97b9fcf8 0 14e10 15e18 16144 1d16c 28ec
+7 31768.480621 p11731 W status 10
+5 31768.481841 p11725 R got 140 bytes after 168456 us
+6 31768.488558 p11725 E child 11731 status 10 exit 0 sig 0 result full after 175172 us utime 0.144825 stime 0.017624 maxrss 0 minflt 0 majflt 0
+7 31768.488701 p11725 T id 94025 seed 3399019736 mode 0 img S
+8 31768.490644 p11771 C id 94025 img S
+9 31768.580088 p11771 W fault 10 pc 97b9ff6c ba 0 bt 97b9fcf8 0 14e10 15e18 16144 1d16c 28ec
+10 31768.654369 p11771 W status 10
+8 31768.661402 p11725 R got 140 bytes after 171517 us
+9 31768.662251 p11725 E child 11771 status 10 exit 0 sig 0 result full after 172366 us utime 0.144928 stime 0.020537 maxrss 0 minflt 0 majflt 0
+10 31768.662307 p11725 T id 94025 seed 3399019736 mode 0 img S
+11 31768.663705 p11812 C id 94025 img S
+12 31768.755293 p11812 W fault 10 pc 97b9ff6c ba 0 bt 97b9fcf8 0 14e10 15e18 1d188 28ec 25f0
+13 31768.835557 p11812 W status 10
+11 31768.835758 p11725 R got 140 bytes after 173273 us
+12 31768.843156 p11725 E child 11812 status 10 exit 0 sig 0 result full after 180671 us utime 0.144868 stime 0.021250 maxrss 0 minflt 0 majflt 0
+13 31768.843238 p11725 T id 94025 seed 3399019736 mode 0 img R
+14 31768.844924 p11853 C id 94025 img R
+15 31768.935693 p11853 W fault 10 pc 1d42f7c ba 0 bt 1d441e4 0 14e10 15e18 1c990 28ec 25f0
+16 31769.012682 p11853 W status 10
+14 31769.019487 p11725 R got 140 bytes after 175592 us
+15 31769.020233 p11725 E child 11853 status 10 exit 0 sig 0 result full after 176339 us utime 0.144807 stime 0.020167 maxrss 0 minflt 0 majflt 0
+16 31769.020275 p11725 T id 94025 seed 3399019736 mode 0 img R
+17 31769.021639 p11895 C id 94025 img R
+18 31769.112341 p11895 W fault 10 pc 1d42f7c ba 0 bt 1d441e4 5a5a5a5a 14e10 15e18 1c9e4 28ec 25f0
+19 31769.186528 p11895 W status 10
+17 31769.192970 p11725 R got 140 bytes after 172533 us
+18 31769.193704 p11725 E child 11895 status 10 exit 0 sig 0 result full after 173268 us utime 0.144738 stime 0.015352 maxrss 0 minflt 0 majflt 0
+19 31769.193938 p11725 T id 94025 seed 1758488201 mode 0 img S
+20 31769.194967 p11935 C id 94025 img S
+21 31769.283341 p11935 W fault 10 pc 97b9ff6c ba 0 bt 97b9fcf8 0 14e10 15e18 16144 1d16c 28ec
+22 31769.360060 p11935 W status 10
+20 31769.369899 p11725 R got 140 bytes after 175699 us
+21 31769.371156 p11725 E child 11935 status 10 exit 0 sig 0 result full after 176956 us utime 0.144814 stime 0.018343 maxrss 0 minflt 0 majflt 0
+22 31769.371241 p11725 T id 94025 seed 1758488201 mode 0 img S
+23 31769.373063 p11980 C id 94025 img S
+24 31769.485929 p11980 W fault 10 pc 97b9ff6c ba 0 bt 97b9fcf8 0 14e10 15e18 16144 1d16c 28ec
+25 31769.566051 p11980 W status 10
+23 31769.573166 p11725 R got 140 bytes after 201709 us
+24 31769.573936 p11725 E child 11980 status 10 exit 0 sig 0 result full after 202480 us utime 0.145293 stime 0.024006 maxrss 0 minflt 0 majflt 0
+25 31769.573971 p11725 T id 94025 seed 1758488201 mode 0 img S
+26 31769.575323 p12029 C id 94025 img S
+27 31769.665291 p12029 W fault 10 pc 97b9ff6c ba 0 bt 97b9fcf8 0 14e10 15e18 1d188 28ec 25f0
+28 31769.767631 p12029 W status 10
+26 31769.767830 p11725 R got 140 bytes after 193661 us
+27 31769.776267 p11725 E child 12029 status 10 exit 0 sig 0 result full after 202098 us utime 0.144855 stime 0.022489 maxrss 0 minflt 0 majflt 0
+28 31769.776346 p11725 T id 94025 seed 1758488201 mode 0 img R
+29 31769.777976 p12075 C id 94025 img R
+30 31769.867243 p12075 W fault 10 pc 1d42f7c ba 0 bt 1d441e4 0 14e10 15e18 1c990 28ec 25f0
+31 31769.941512 p12075 W status 10
+29 31769.941708 p11725 R got 140 bytes after 164696 us
+30 31769.948779 p11725 E child 12075 status 10 exit 0 sig 0 result full after 171766 us utime 0.144710 stime 0.016207 maxrss 0 minflt 0 majflt 0
+31 31769.948972 p11725 T id 94025 seed 1758488201 mode 0 img R
+32 31769.950579 p12116 C id 94025 img R
+33 31770.039666 p12116 W fault 10 pc 1d42f7c ba 0 bt 1d441e4 5a5a5a5a 14e10 15e18 1c9e4 28ec 25f0
+34 31770.117345 p12116 W status 10
+32 31770.117870 p11725 R got 140 bytes after 168188 us
+33 31770.130291 p11725 E child 12116 status 10 exit 0 sig 0 result full after 180607 us utime 0.144758 stime 0.021497 maxrss 0 minflt 0 majflt 0
+34 31770.130533 p11725 T id 94025 seed 117956666 mode 0 img S
+35 31770.131946 p12158 C id 94025 img S
+36 31770.223048 p12158 W fault 10 pc 97b9ff6c ba 0 bt 97b9fcf8 0 14e10 15e18 16144 1d16c 28ec
+37 31770.300754 p12158 W status 10
+35 31770.307791 p11725 R got 140 bytes after 176559 us
+36 31770.308088 p11725 E child 12158 status 10 exit 0 sig 0 result full after 176857 us utime 0.144868 stime 0.016842 maxrss 0 minflt 0 majflt 0
+37 31770.308121 p11725 T id 94025 seed 117956666 mode 0 img S
+38 31770.310157 p12199 C id 94025 img S
+39 31770.402966 p12199 W fault 10 pc 97b9ff6c ba 0 bt 97b9fcf8 0 14e10 15e18 16144 1d16c 28ec
+40 31770.478413 p12199 W status 10
+38 31770.478939 p11725 R got 140 bytes after 170188 us
+39 31770.487482 p11725 E child 12199 status 10 exit 0 sig 0 result full after 178731 us utime 0.144905 stime 0.015807 maxrss 0 minflt 0 majflt 0
+40 31770.487541 p11725 T id 94025 seed 117956666 mode 0 img S
+41 31770.489405 p12239 C id 94025 img S
+42 31770.577144 p12239 W fault 10 pc 97b9ff6c ba 0 bt 97b9fcf8 0 14e10 15e18 1d188 28ec 25f0
+43 31770.652929 p12239 W status 10
+41 31770.653138 p11725 R got 140 bytes after 164623 us
+42 31770.660956 p11725 E child 12239 status 10 exit 0 sig 0 result full after 172440 us utime 0.144847 stime 0.020970 maxrss 0 minflt 0 majflt 0
+43 31770.661035 p11725 T id 94025 seed 117956666 mode 0 img R
+44 31770.662989 p12279 C id 94025 img R
+45 31770.753278 p12279 W fault 10 pc 1d42f7c ba 0 bt 1d441e4 0 14e10 15e18 1c990 28ec 25f0
+46 31770.828687 p12279 W status 10
+44 31770.828842 p11725 R got 140 bytes after 166581 us
+45 31770.837499 p11725 E child 12279 status 10 exit 0 sig 0 result full after 175237 us utime 0.144654 stime 0.018925 maxrss 0 minflt 0 majflt 0
+46 31770.837670 p11725 T id 94025 seed 117956666 mode 0 img R
+47 31770.839217 p12320 C id 94025 img R
+48 31770.932185 p12320 W fault 10 pc 1d42f7c ba 0 bt 1d441e4 5a5a5a5a 14e10 15e18 1c9e4 28ec 25f0
+49 31771.006361 p12320 W status 10
+47 31771.013825 p11725 R got 140 bytes after 175476 us
+48 31771.014406 p11725 E child 12320 status 10 exit 0 sig 0 result full after 176057 us utime 0.144763 stime 0.016231 maxrss 0 minflt 0 majflt 0

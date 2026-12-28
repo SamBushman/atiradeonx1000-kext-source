@@ -1,0 +1,26 @@
+row	fault_pc	sig	trials	in_function	insn	preceding3
+TParseContext__parseVectorFields	0x97b9a340	11	2	__ZN13TParseContext17parseVectorFieldsERKSbIcSt11char_traitsIcE14pool_allocatorIcEEiR13TVectorFieldsi	lwz r0, -0xc(r2)	lwz r2, 4(r4); mr r8, r7; mr r12, r3
+TParseContext__parseVectorFields	0x97b9a340	10	1	__ZN13TParseContext17parseVectorFieldsERKSbIcSt11char_traitsIcE14pool_allocatorIcEEiR13TVectorFieldsi	lwz r0, -0xc(r2)	lwz r2, 4(r4); mr r8, r7; mr r12, r3
+TParseContext__parseMatrixFields	0x97b8c84c	10	1	__ZN13TInfoSinkBase6appendEPKc	lwz r0, 4(r3)	bdnzl 0x97b8c844; stwu r1, -0x50(r1); mflr r31
+TParseContext__parseMatrixFields	0x97b9a624	11	1	__ZN13TParseContext17parseMatrixFieldsERKSbIcSt11char_traitsIcE14pool_allocatorIcEEiR13TMatrixFieldsi	lwz r9, -0xc(r11)	stw r0, 0(r6); stw r2, 8(r6); lwz r11, 4(r4)
+TParseContext__parseMatrixFields	0x97b9a648	11	1	__ZN13TParseContext17parseMatrixFieldsERKSbIcSt11char_traitsIcE14pool_allocatorIcEEiR13TMatrixFieldsi	stbx r0, r11, r9	addis r7, r31, 9; addi r5, r5, -0x14bc; lbz r0, 0(r2)
+TParseContext__unaryOpError	0x97b9aa34	11	2	__ZN13TParseContext12unaryOpErrorEiPcSbIcSt11char_traitsIcE14pool_allocatorIcEE	lwz r0, -0xc(r11)	lwz r11, 4(r6); lwz r2, 0xffc(r2); mtlr r0
+TParseContext__unaryOpError	0x97b8c84c	10	1	__ZN13TInfoSinkBase6appendEPKc	lwz r0, 4(r3)	bdnzl 0x97b8c844; stwu r1, -0x50(r1); mflr r31
+TParseContext__lValueErrorCheck	0x97b9ab00	11	3	__ZN13TParseContext16lValueErrorCheckEiPcP12TIntermTyped	lwz r12, 0x28(r2)	mr r27, r3; mr r3, r6; mr r28, r6
+TParseContext__integerErrorCheck	0x97b9af7c	11	3	__ZN13TParseContext17integerErrorCheckEP12TIntermTypedPc	lwz r12, 0x40(r2)	mr r30, r4; mr r29, r3; mr r3, r4
+TParseContext__reservedErrorCheck	0x97b9b07c	10	3	__ZN13TParseContext18reservedErrorCheckEiRKSbIcSt11char_traitsIcE14pool_allocatorIcEE	lwz r9, 0(r2)	mflr r31; mr r26, r3; mr r4, r5
+TParseContext__containsSampler	0x97b9be08	11	3	__ZN13TParseContext15containsSamplerER5TType	lwz r12, 0x20(r2)	mr r28, r3; lwz r2, 0(r4); mr r3, r4
+TParseContext__insertBuiltInArrayAtGlobalLevel	0x97b9ff6c	10	3	__Z22GetGlobalPoolAllocatorv	lwz r3, 0(r2)	mtlr r0; addis r2, r10, 0xffe; lwz r2, -0x4540(r2)
+TParseContext__arrayErrorCheck	0x97c31c60	10	2	__ZN5TType13setStructSizeEP7TVectorI9TTypeLineE	lwz r30, 4(r4)	stwu r1, -0x60(r1); mr r28, r3; li r29, 0
+TParseContext__arrayErrorCheck	0x97c31c68	10	1	__ZN5TType13setStructSizeEP7TVectorI9TTypeLineE	lwz r3, 0(r30)	li r29, 0; lwz r30, 4(r4); b 0x97c31d38
+TParseContext__nonInitErrorCheck	0x97b9b07c	10	3	__ZN13TParseContext18reservedErrorCheckEiRKSbIcSt11char_traitsIcE14pool_allocatorIcEE	lwz r9, 0(r2)	mflr r31; mr r26, r3; mr r4, r5
+TParseContext__paramErrorCheck	0x97b8c84c	10	3	__ZN13TInfoSinkBase6appendEPKc	lwz r0, 4(r3)	bdnzl 0x97b8c844; stwu r1, -0x50(r1); mflr r31
+TParseContext__extensionErrorCheck	0x97b9ff6c	10	3	__Z22GetGlobalPoolAllocatorv	lwz r3, 0(r2)	mtlr r0; addis r2, r10, 0xffe; lwz r2, -0x4540(r2)
+TParseContext__findFunction	0x97b9da30	11	3	__ZN13TParseContext12findFunctionEiP9TFunctionPb	lwz r12, 8(r2)	mflr r31; mr r3, r5; lwz r28, 4(r24)
+TParseContext__executeInitializer	0x97b9b07c	10	3	__ZN13TParseContext18reservedErrorCheckEiRKSbIcSt11char_traitsIcE14pool_allocatorIcEE	lwz r9, 0(r2)	mflr r31; mr r26, r3; mr r4, r5
+TParseContext__canNodeBeRemoved	0x97b9e970	11	3	__ZN13TParseContext16canNodeBeRemovedEP11TIntermNode	lwz r12, 0x1c(r2)	mflr r0; stmw r29, -0xc(r1); stw r0, 8(r1)
+TParseContext__constructBuiltIn	0x97b8c84c	10	3	__ZN13TInfoSinkBase6appendEPKc	lwz r0, 4(r3)	bdnzl 0x97b8c844; stwu r1, -0x50(r1); mflr r31
+TParseContext__constructStruct	0x97b9efd8	11	3	__ZN13TParseContext15constructStructEP11TIntermNodeP5TTypeiib	lwz r12, 0x14(r2)	mflr r31; mr r26, r3; mr r3, r4
+TParseContext__addConstMatrixNode	0x97b9f628	11	3	__ZN13TParseContext18addConstMatrixNodeEiP12TIntermTypedi	lwz r12, 0x18(r2)	mr r24, r3; mr r3, r5; mr r29, r5
+TParseContext__addConstStruct	0x97b9f9b0	11	3	__ZN13TParseContext14addConstStructERSbIcSt11char_traitsIcE14pool_allocatorIcEEP12TIntermTypedi	lwz r12, 0x38(r2)	mr r20, r3; mr r22, r4; addi r3, r1, 0x40
+TParseContext__initializeExtensionBehavior	0x97b9ff6c	10	3	__Z22GetGlobalPoolAllocatorv	lwz r3, 0(r2)	mtlr r0; addis r2, r10, 0xffe; lwz r2, -0x4540(r2)
