@@ -507,7 +507,6 @@ GLEngine	_glNormal3dv_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502
 GLEngine	_glNormal3f_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0
 GLEngine	_glNormal3fv_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glNormal3fv_Exec	PROVEN-STATIC	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
-GLEngine	_glNormal3i_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0	0
 GLEngine	_glNormal3iv_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glNormal3s_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glNormal3sv_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
