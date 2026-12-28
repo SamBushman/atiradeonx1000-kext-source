@@ -1,0 +1,82 @@
+state counts previous -> new:
+  PROVEN-STATIC                        510 ->   510  (+0)
+  PROVEN-SEMANTIC                      284 ->   284  (+0)
+  VERIFIED-DIFFERENTIAL               2001 ->  1958  (-43)
+  DOCUMENTED-DEVIATION                   0 ->     0  (+0)
+  INTEGRATION-COVERED                    0 ->     0  (+0)
+  COVERED-CONTROL-TRIAL-EXCLUDED         1 ->     1  (+0)
+  COVERED-CONTROLS-PENDING             104 ->    82  (-22)
+  DEVIATION-TESTED                     174 ->   174  (+0)
+  DEVIATION-PARTIAL                      1 ->     1  (+0)
+  PROVEN-STATIC-UNREFERENCED            10 ->    10  (+0)
+  ISOLATION-TESTED-HOLE                 74 ->    74  (+0)
+  ARGUMENT-DOMAIN-RESTRICTED             1 ->     1  (+0)
+  D38-PENDING                            3 ->     3  (+0)
+  DEREF-HOLD                             0 ->     0  (+0)
+  CARRIED-WITH-OWNER                     2 ->     2  (+0)
+  FAULT-PATH-TESTED                      1 ->     1  (+0)
+  CONSTANT-FOLDED-UNREACHABLE            2 ->     2  (+0)
+  FORCED-ARM-DATA-POKE                   1 ->     1  (+0)
+  RETURN-UNCOMPARED-NO-CONSUMER        385 ->   393  (+8)
+  COVERED-LOW-TRIALS                     2 ->    14  (+12)
+  COVERED-SHORT-EXTENT                   7 ->     7  (+0)
+  TRACE-EQUIVALENT                     935 ->   935  (+0)
+  UNCOVERED                             55 ->    55  (+0)
+  NOT-ESTABLISHED                     3196 ->  3013  (-183)
+  NO-EVIDENCE                         2730 ->  2958  (+228)
+  DEMOTION without state_moves.tsv entry: GLEngine _glepLoadRenderers NOT-ESTABLISHED -> NO-EVIDENCE
+  DEMOTION without state_moves.tsv entry: GLEngine _gleInitGLDState NOT-ESTABLISHED -> NO-EVIDENCE
+  DEMOTION without state_moves.tsv entry: GLEngine _gleInitGLIState NOT-ESTABLISHED -> NO-EVIDENCE
+  DEMOTION without state_moves.tsv entry: GLEngine _gleInitializeGLTexture NOT-ESTABLISHED -> NO-EVIDENCE
+  DEMOTION without state_moves.tsv entry: GLEngine _gleCreateVertexArrayObject NOT-ESTABLISHED -> NO-EVIDENCE
+  DEMOTION without state_moves.tsv entry: GLEngine _gleUpdateState NOT-ESTABLISHED -> NO-EVIDENCE
+  DEMOTION without state_moves.tsv entry: GLEngine _gleUpdateLightExponents NOT-ESTABLISHED -> NO-EVIDENCE
+  DEMOTION without state_moves.tsv entry: GLEngine _gleUpdateTextureTransform NOT-ESTABLISHED -> NO-EVIDENCE
+  DEMOTION without state_moves.tsv entry: GLEngine _gliUpdatePluginConfig NOT-ESTABLISHED -> NO-EVIDENCE
+  DEMOTION without state_moves.tsv entry: GLEngine _glGetIntegerv_Exec NOT-ESTABLISHED -> NO-EVIDENCE
+  DEMOTION without state_moves.tsv entry: GLEngine _glOrtho_Exec NOT-ESTABLISHED -> NO-EVIDENCE
+  DEMOTION without state_moves.tsv entry: GLEngine _glHint_Exec NOT-ESTABLISHED -> NO-EVIDENCE
+  DEMOTION without state_moves.tsv entry: GLEngine _glTexParameteri_Exec NOT-ESTABLISHED -> NO-EVIDENCE
+  DEMOTION without state_moves.tsv entry: GLEngine _glTexParameterf_Exec NOT-ESTABLISHED -> NO-EVIDENCE
+  DEMOTION without state_moves.tsv entry: GLEngine _glTexEnvi_Exec NOT-ESTABLISHED -> NO-EVIDENCE
+  DEMOTION without state_moves.tsv entry: GLEngine _gleSetEnable_TEXTURE_RECTANGLE_EXT COVERED-CONTROLS-PENDING -> NO-EVIDENCE
+  DEMOTION without state_moves.tsv entry: GLEngine _glTestObjectAPPLE_Exec NOT-ESTABLISHED -> NO-EVIDENCE
+  DEMOTION without state_moves.tsv entry: GLEngine _gleFreeTextureObject NOT-ESTABLISHED -> NO-EVIDENCE
+  DEMOTION without state_moves.tsv entry: GLEngine _glFlushRender_Exec VERIFIED-DIFFERENTIAL -> NOT-ESTABLISHED
+  DEMOTION without state_moves.tsv entry: GLEngine _glGetFloatv_Exec NOT-ESTABLISHED -> NO-EVIDENCE
+  DEMOTION without state_moves.tsv entry: GLEngine _glIsEnabled_Exec COVERED-CONTROLS-PENDING -> NO-EVIDENCE
+  DEMOTION without state_moves.tsv entry: GLEngine _gleBindPipelineProgram NOT-ESTABLISHED -> NO-EVIDENCE
+  DEMOTION without state_moves.tsv entry: GLEngine _gleVPEnable NOT-ESTABLISHED -> NO-EVIDENCE
+  DEMOTION without state_moves.tsv entry: GLEngine _glProgramLocalParameter4fvARB_Exec NOT-ESTABLISHED -> NO-EVIDENCE
+  DEMOTION without state_moves.tsv entry: GLEngine _gleVPDisable NOT-ESTABLISHED -> NO-EVIDENCE
+  DEMOTION without state_moves.tsv entry: GLEngine _glTexImage3D_Exec NOT-ESTABLISHED -> NO-EVIDENCE
+  DEMOTION without state_moves.tsv entry: GLEngine _gleUpdateLightRGBASums NOT-ESTABLISHED -> NO-EVIDENCE
+  DEMOTION without state_moves.tsv entry: GLEngine _gleFreeVertexArrayObject NOT-ESTABLISHED -> NO-EVIDENCE
+  DEMOTION without state_moves.tsv entry: GLEngine _gleFreeBufferState NOT-ESTABLISHED -> NO-EVIDENCE
+  DEMOTION without state_moves.tsv entry: GLEngine _gleFreePipelineProgramObject NOT-ESTABLISHED -> NO-EVIDENCE
+  DEMOTION without state_moves.tsv entry: GLEngine _glVertex2i_Exec VERIFIED-DIFFERENTIAL -> NOT-ESTABLISHED
+  DEMOTION without state_moves.tsv entry: GLEngine _glGetBooleanv_Exec NOT-ESTABLISHED -> NO-EVIDENCE
+  DEMOTION without state_moves.tsv entry: GLEngine _gleFreeEnableHashObject COVERED-CONTROLS-PENDING -> NO-EVIDENCE
+  DEMOTION without state_moves.tsv entry: GLEngine _glLightfv_Exec NOT-ESTABLISHED -> NO-EVIDENCE
+  DEMOTION without state_moves.tsv entry: GLEngine _gleSetEnable_LIGHT NOT-ESTABLISHED -> NO-EVIDENCE
+  DEMOTION without state_moves.tsv entry: GLEngine _glTranslate_Exec NOT-ESTABLISHED -> NO-EVIDENCE
+  DEMOTION without state_moves.tsv entry: GLEngine _glRotatef_Exec NOT-ESTABLISHED -> NO-EVIDENCE
+  DEMOTION without state_moves.tsv entry: GLEngine _gleLightMaterialRGBAChange_FB_A NOT-ESTABLISHED -> NO-EVIDENCE
+  DEMOTION without state_moves.tsv entry: GLEngine _gleLightMaterialRGBAChange_FB_D NOT-ESTABLISHED -> NO-EVIDENCE
+  DEMOTION without state_moves.tsv entry: GLEngine _gleLightMaterialRGBAChange_FB_S NOT-ESTABLISHED -> NO-EVIDENCE
+  current head, per-trial block credit verified: 2253 ; current head, raw coverage only (GLEngine g11_* runs): 0
+  closed with evidence on the CURRENT head (GLEngine rows proved only on the old head excluded): 2253 of 2752 closed (499 GLEngine rows pending rerun on 11fe9981)
+  FAULT-PATH-TESTED (same-address fault, inclusive line only, not strict): 1 ; strict + DEVIATION-TESTED + FAULT-PATH-TESTED + CONSTANT-FOLDED-UNREACHABLE + FORCED-ARM-DATA-POKE = 3323
+  RETURN-UNCOMPARED-NO-CONSUMER (stock tail exit, credit typed v/-, no reader of r3 per G audit; inclusive line only, NOT strict, NOT DEVIATION-TESTED): 393
+  CONSTANT-FOLDED-UNREACHABLE (arms non-executable by construction: read-only __text constant; inclusive line only, not strict): 2
+  FORCED-ARM-DATA-POKE (forced-arm closure; poked data, same poke both images, sc control 0; inclusive line only, not strict): 1
+  DEVIATION-PARTIAL (deviation test observes only the rebuilt side; stock-side half pending; own line, NOT in strict, NOT in DEVIATION-TESTED, NOT in the headline): 1
+  PROVEN-STATIC-UNREFERENCED (identical by static compare, unreferenced code; own line, NOT strict, NOT in the headline): 10
+  CARRIED-WITH-OWNER (reachable chunk of an owner row; static support recorded, owner credit is per-trial hits; own line, NOT strict, NOT in the headline): 2
+  DEREF-HOLD (stock dereferences an arg typed non-pointer in the credited run ledger; held outside strict and inclusive pending fact check): 0
+  D38-PENDING (real DT with rebuilt r3 = stock r3 + 0x7574 in some run; held outside strict and inclusive until G eligibility tool): 3
+  of which DEVIATION-TESTED rows classed D42 (stock-origin stack-fill dependence, rebuilt reproduces; inclusive only, never strict): 1
+  ARGUMENT-DOMAIN-RESTRICTED (stock out-of-bounds read outside the domain every direct stock call site uses; own line, NOT strict, NOT in the headline): 1
+  ISOLATION-TESTED-HOLE (unowned text hole executed stock vs head3xx7 in isolation; own line, NOT strict, NOT in the headline): 74
+  of which strict rows RETURN-UNVERIFIED (credited only by v/-/NONE-typed runs, not in the v-exit audit; r3/f1 never compared; coordinator Dec 27 disclosure): 416
+  strict 2752 + DEVIATION-TESTED 174 = 2926
