@@ -1,0 +1,18 @@
+== gavasib_GA
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict
+_ATIRadeonX1000GAFactory	200	0	21	0	39	1	5/11	2364,23b4,23c4,23dc,23e4,23f0	fail
+__SwapSurface	200	0	71	0	50	3	6/6	-	fail
+__UnlockSurface	200	0	124	0	132	10	7/7	-	fail
+__WaitComplete	200	0	17	0	32	1	7/7	-	fail
+== gavasib_VA
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict
+_AVAGetRendererInfo	200	0	200	0	200	200	3/3	-	PASS
+_AVACreateRendererDVDExt	200	0	200	0	200	200	5/5	-	PASS
+== gldw2_A
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict
+R520MachineAssembler__setRsColorFields	300	1	22	1	22	0	1/1	-	fail
+gld_resolveBoundTextures	300	0	0	0	25	0	0/27	a820,a850,a860,a86c,a884,a898	fail
+== gldw2_B
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict
+arbIrPrintCcAndSaturateSuffix	300	0	300	0	300	300	16/16	-	PASS
+arbIrPrintSizeTypeSuffix	300	0	300	0	300	300	39/41	df94,e1b4	fail

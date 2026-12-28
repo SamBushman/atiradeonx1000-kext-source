@@ -1079,6 +1079,7 @@ GLEngine	_gles8s8Filter1	PROVEN-SEMANTIC	tier2-stream-identical	3b8fd502:0,ea5fc
 GLEngine	_gles8s8Filter2	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_gles8s8Filter3	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 VA	_AVACreateRendererDVDExt	VERIFIED-DIFFERENTIAL	tier2-stream-identical	76ef8913:0	0
+VA	_AVAGetRendererInfo	VERIFIED-DIFFERENTIAL	tier2-stream-identical	76ef8913:0	0
 VA	ava_build_stage_program	VERIFIED-DIFFERENTIAL	tier2-stream-identical	76ef8913:0	0
 VA	ava_delete_image	VERIFIED-DIFFERENTIAL	tier2-stream-identical	76ef8913:0	0
 VA	ava_destroy_renderer	VERIFIED-DIFFERENTIAL	tier2-stream-identical	76ef8913:0	0
