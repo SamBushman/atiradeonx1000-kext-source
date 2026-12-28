@@ -1,0 +1,1 @@
+type=libgl/rz trials=60 ledger=/Users/bushmas/rung3/gld6/gvin/gv_libgl_rz_s00.tsv

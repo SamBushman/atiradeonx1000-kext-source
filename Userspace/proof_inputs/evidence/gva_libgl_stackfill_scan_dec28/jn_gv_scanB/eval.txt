@@ -1,0 +1,22 @@
+sga_ctx_00 stock rc ['0', '0', '0', '0', '0'] trial-lines F0 60 F5 60 Ff 60 keymismatch 0
+sga_ctx_00 head rc ['0', '0', '0', '0', '0'] trial-lines F0 60 F5 60 Ff 60 keymismatch 0
+sga_hand_00 stock rc ['0', '0', '0', '0', '0'] trial-lines F0 60 F5 60 Ff 60 keymismatch 0
+sga_hand_00 head rc ['0', '0', '0', '0', '0'] trial-lines F0 60 F5 60 Ff 60 keymismatch 0
+sga_imp_00 stock rc ['0', '0', '0', '0', '0'] trial-lines F0 120 F5 120 Ff 120 keymismatch 0
+sga_imp_00 head rc ['0', '0', '0', '0', '0'] trial-lines F0 120 F5 120 Ff 120 keymismatch 0
+sga_rz_00 stock rc ['0', '0', '0', '0', '0'] trial-lines F0 180 F5 180 Ff 180 keymismatch 0
+sga_rz_00 head rc ['0', '0', '0', '0', '0'] trial-lines F0 180 F5 180 Ff 180 keymismatch 0
+slibgl_ctx_00 stock rc ['0', '0', '0', '0', '0'] trial-lines F0 60 F5 60 Ff 60 keymismatch 0
+slibgl_ctx_00 head rc ['0', '0', '0', '0', '0'] trial-lines F0 60 F5 60 Ff 60 keymismatch 0
+slibgl_rz_00 stock rc ['0', '0', '0', '0', '0'] trial-lines F0 60 F5 60 Ff 60 keymismatch 0
+slibgl_rz_00 head rc ['0', '0', '0', '0', '0'] trial-lines F0 60 F5 60 Ff 60 keymismatch 0
+sva_ctx_00 stock rc ['0', '0', '0', '0', '0'] trial-lines F0 360 F5 360 Ff 360 keymismatch 0
+sva_ctx_00 head rc ['0', '0', '0', '0', '0'] trial-lines F0 360 F5 360 Ff 360 keymismatch 0
+sva_hand_00 stock rc ['0', '0', '0', '0', '0'] trial-lines F0 240 F5 240 Ff 240 keymismatch 0
+sva_hand_00 head rc ['0', '0', '0', '0', '0'] trial-lines F0 240 F5 240 Ff 240 keymismatch 0
+sva_imp_00 stock rc ['0', '0', '0', '0', '0'] trial-lines F0 360 F5 360 Ff 360 keymismatch 0
+sva_imp_00 head rc ['0', '0', '0', '0', '0'] trial-lines F0 360 F5 360 Ff 360 keymismatch 0
+sva_rz_00 stock rc ['0', '0', '0', '0', '0'] trial-lines F0 540 F5 540 Ff 540 keymismatch 0
+sva_rz_00 head rc ['0', '0', '0', '0', '0'] trial-lines F0 540 F5 540 Ff 540 keymismatch 0
+rows scanned (side,row): 54 rows flagged: 0 not run: []
+rows with <20 stock-normal trials (low coverage): 10

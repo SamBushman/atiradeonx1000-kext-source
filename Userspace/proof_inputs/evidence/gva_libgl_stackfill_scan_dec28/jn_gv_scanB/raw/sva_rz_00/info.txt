@@ -1,0 +1,1 @@
+type=va/rz trials=60 ledger=/Users/bushmas/rung3/gld6/gvin/gv_va_rz_s00.tsv

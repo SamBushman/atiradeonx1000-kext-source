@@ -1,0 +1,10 @@
+#anchor	_AVACreateRenderer	2100	2100
+10	ava_queue_display	4a10	4a10	296	pppp	v
+14	ava_build_stage_program	6230	6230	2900	ppnn	i
+24	ava_clear_list_marker	8800	8800	28	p	v
+27	ava_emit_state_preamble	96a0	96a0	96	p	i
+28	ava_emit_shader_stage_setup	9700	9700	528	pn	i
+29	ava_emit_register_data	9930	9930	80	pnpn	v
+31	ava_emit_shader_constants	99b0	99b0	264	pnnnni	i
+32	ava_emit_textured_quad	9ac0	9ac0	424	pppii	i
+33	ava_emit_deint_field_quad	c160	c160	848	pppnn	i

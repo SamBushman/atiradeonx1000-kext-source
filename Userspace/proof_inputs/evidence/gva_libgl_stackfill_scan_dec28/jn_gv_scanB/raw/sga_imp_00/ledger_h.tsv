@@ -1,0 +1,3 @@
+#anchor	_ATIRadeonX1000GAFactory	2a28	2a28
+5	__GetBeamPosition	288c	288c	104	pip	v
+8	__Reset	2c84	2c84	360	p	i

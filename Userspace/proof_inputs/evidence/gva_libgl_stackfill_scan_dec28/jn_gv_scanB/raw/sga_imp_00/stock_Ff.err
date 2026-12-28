@@ -1,0 +1,3 @@
+interposer: argument counts for 14 of 14 imports
+interposer: imports: CFUUIDGetConstantUUIDWithBytes=8 IOServiceOpen=4 IOObjectRelease=1 CFRetain=1 IOConnectMapMemory=6 CFUUIDCreateFromUUIDBytes=5 IOAccelFindAccelerator=3 CFPlugInAddInstanceForFactory=1 IOObjectConformsTo=2 IOObjectGetClass=2 CFPlugInRemoveInstanceForFactory=1 IOServiceClose=1 CFEqual=2 CFRelease=1
+interposer: 14 stock slots, 14 rebuilt slots, 14 distinct imports

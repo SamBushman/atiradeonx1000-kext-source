@@ -4,3 +4,6 @@ Injected controls (controls/<c>/): first two instructions of one row (VA ava_emi
 NOT SCANNED (not_scanned.tsv, 39 rows): 38 VA strict rows and 1 libGL strict row that have no row in the head_small credit ledgers (credited by other evidence).
 Limitation as for glprog: f1 of typed d rows is covered only by the cross-fill ND check; no COVBLOCKS.
 Main scan jn_gv_scanB queued; its results are UNVALIDATED for calling rows clean until reviewed (0 flags = no exposure at these fills/trials).
+
+## Result of jn_gv_scanB (G5 12:48, DONE + md5 stable x2, all rc 0, keymismatch 0 in every shard)
+27 rows scanned (54 row-sides: stock and head), 2040 trial lines per side, 0 flagged, controls flag (see controls/). Low coverage (< 20 stock-normal trials of 60): __dyld_func_lookup (0 normal: every trial ends in a signal, effectively not informative), ava_queue_display 19, ava_build_stage_program 19, ava_clear_list_marker 5, ava_emit_shader_constants 13 (same counts on the head side). "Scanned, controls flag" is the strongest claim: 0 flags mean no exposure at fills 0/5a5a5a5a/ffffffff on these trials, not that the rows are clean. Raw legs in jn_gv_scanB/raw, per-row table coverage.tsv.

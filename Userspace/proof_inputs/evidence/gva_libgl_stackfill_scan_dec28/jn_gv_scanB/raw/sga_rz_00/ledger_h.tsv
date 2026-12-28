@@ -1,0 +1,4 @@
+#anchor	_ATIRadeonX1000GAFactory	2a28	2a28
+1	__Probe	17ac	17ac	16	iiip	v
+3	__AddRef	1b1c	1b1c	20	p	v
+9	_radeon3DCopySetup	3f6c	3f6c	2048	ippnnnnn	i
