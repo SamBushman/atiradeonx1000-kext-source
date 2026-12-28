@@ -45,3 +45,4 @@ gld_h7_f123_b4	j123_gld_rz_bulk.sh runs head (fnfuzz_cov), same-copy and rot (F3
 gld_h7_f123_b5	j123_gld_rz_bulk.sh runs head (fnfuzz_cov), same-copy and rot (F344b) in one script with ONE exported env block (FNFUZZ_LISTDIFFS/COVBLOCKS/COVOUT only differ per leg); no .legs files; inflight "sup started j123_gld_rz_bulk" (chunks 0-5), rc 0 0 0
 gld_h7_f183_retv	j183_gld_retv_i.sh runs head (fnfuzz_cov), same-copy and rot (F344b) with ONE exported env block; no .legs files; inflight "sup started j183_gld_retv_i", rc 0 0 0
 gld_h7_f187_retv	j187_gld_retv_i2.sh runs head (fnfuzz_cov), same-copy and rot (F344b) with ONE exported env block; no .legs files; inflight "sup started j187_gld_retv_i2", rc 0 0 0
+gld_h7_f198_valuekey	j198_valuekey_vt3.sh runs head (fnfuzz_cov), same-copy and rot (F344b); G vt3 graph spec md5 7a76033a00c3; inflight "sup started j198_valuekey_vt3", rc 0 0 1(rot DIFF expected)
