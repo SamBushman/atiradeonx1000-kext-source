@@ -1,0 +1,16 @@
+row	verdict	trials	informative	diffs	same_dt	rot_dt	rot_both_normal	blocks_hit	blocks_total	missing_blocks	first_stock_fault	note
+_gleInterpolClipNO0000	EMU-CREDITABLE	60	60	0	0/60	60	60	34	34	-		
+_gleInterpolClipNO0010	EMU-CREDITABLE	60	60	0	0/60	60	60	34	34	-		
+_gleInterpolClipNO0100	EMU-CREDITABLE	60	60	0	0/60	23	60	38	38	-		
+_gleInterpolClipNO0100w	COVERAGE-GAP	60	60	0	0/60	60	60	33	34	0xbaf38		missing leaders are behind guards on args/fields: see gld_gap_sources.tsv (F gap tool) for the compare source
+_gleInterpolClipNO0110	EMU-CREDITABLE	60	60	0	0/60	29	60	38	38	-		
+_gleInterpolClipNO0110w	EMU-CREDITABLE	60	60	0	0/60	60	60	34	34	-		
+_gleInterpolClipNO0200	COVERAGE-GAP	60	60	0	0/60	15	60	43	44	0xbb91c		missing leaders are behind guards on args/fields: see gld_gap_sources.tsv (F gap tool) for the compare source
+_gleInterpolClipNO0200w	COVERAGE-GAP	60	60	0	0/60	60	60	39	40	0xbbcb8		missing leaders are behind guards on args/fields: see gld_gap_sources.tsv (F gap tool) for the compare source
+_gleInterpolClipNO0210	EMU-CREDITABLE	60	60	0	0/60	20	60	44	44	-		
+_gleInterpolClipNO0210w	EMU-CREDITABLE	60	60	0	0/60	60	60	40	40	-		
+_gleInterpolClipNO1000	EMU-CREDITABLE	60	60	0	0/60	60	60	32	32	-		
+_gleInterpolClipNO1001	EMU-CREDITABLE	60	60	0	0/60	60	60	34	34	-		
+_gleInterpolClipNO1010	EMU-CREDITABLE	60	60	0	0/60	60	60	32	32	-		
+_gleInterpolClipNO1011	EMU-CREDITABLE	60	60	0	0/60	60	60	34	34	-		
+_gleInterpolClipNO1100	EMU-CREDITABLE	60	60	0	0/60	60	60	36	36	-		

@@ -1,0 +1,6 @@
+row	verdict	trials	informative	diffs	same_dt	rot_dt	rot_both_normal	blocks_hit	blocks_total	missing_blocks	first_stock_fault	note
+_gleInterpolClipNO1100w	EMU-CREDITABLE	300	300	0	0/300	300	300	32	32	-		
+_gleInterpolClipNO1101w	EMU-CREDITABLE	300	300	0	0/300	300	300	34	34	-		
+_gleInterpolClipNO1110w	EMU-CREDITABLE	300	300	0	0/300	300	300	32	32	-		
+_gleInterpolClipNO1210w	EMU-CREDITABLE	300	300	0	0/300	300	300	38	38	-		
+_gleInterpolClipAllSmoothw	EMU-CREDITABLE	300	300	0	0/300	300	300	40	40	-		
