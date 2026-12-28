@@ -1,0 +1,13 @@
+s00 ['trials=60'] trials F0 159240 F5 159240 keymismatch 0
+ND lines per row (stock disagreed with itself): {'_gleMap2VertexAttrib1fLoad': 1, '_gleMap2IndexfLoad': 1, '_gleMap2VertexAttrib2fLoad': 1} summary nondeterministic count 0
+rows scanned 2654 rows flagged 10
+FLAG _gleAllocVertexMachine diff-trials 1 st 1 r3 0 dg 0 ['s00']
+FLAG _gleByteFilter2 diff-trials 1 st 0 r3 0 dg 1 ['s00']
+FLAG _gleColorSubTable diff-trials 4 st 4 r3 0 dg 0 ['s00']
+FLAG _gleColorTable diff-trials 2 st 2 r3 0 dg 0 ['s00']
+FLAG _gleFloatFilter2 diff-trials 1 st 0 r3 0 dg 1 ['s00']
+FLAG _gleImagingScaleAndBias diff-trials 1 st 1 r3 1 dg 0 ['s00']
+FLAG _gleMap2IndexfLoad diff-trials 1 st 1 r3 0 dg 0 ['s00']
+FLAG _gleMap2VertexAttrib1fLoad diff-trials 1 st 1 r3 1 dg 0 ['s00']
+FLAG _gleShortFilter2 diff-trials 1 st 0 r3 0 dg 1 ['s00']
+FLAG _gleShortFilter3 diff-trials 1 st 0 r3 0 dg 1 ['s00']
