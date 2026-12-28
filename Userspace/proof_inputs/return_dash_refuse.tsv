@@ -255,3 +255,4 @@ libGLProgrammability	ncpy	REAL-RETURN
 libGLProgrammability	scpy	REAL-RETURN
 libGLProgrammability	yy_try_NUL_trans	REAL-RETURN
 libGLProgrammability	GetResources	REAL-RETURN
+GLDriver	LoopHeader__getKindName	REAL-RETURN

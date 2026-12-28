@@ -1,6 +1,5 @@
 #corpus	function	evidence_file	class (strict row whose credit runs compare no defined register and whose r3/f1 is a leftover/passthrough -> RETURN-UNCOMPARED-NO-CONSUMER, inclusive only; G retclass_dec28, coordinator Dec 28)
 GLDriver	Compiler__setDefaultOptions	Userspace/proof_inputs/evidence/retclass_dec28/class725.tsv	LEFTOVER
-GLDriver	LoopHeader__getKindName	Userspace/proof_inputs/evidence/retclass_dec28/class725.tsv	LEFTOVER
 GLDriver	OpcodeSetup__mode5	Userspace/proof_inputs/evidence/retclass_dec28/class725.tsv	LEFTOVER
 GLDriver	OpcodeSetup__mode8	Userspace/proof_inputs/evidence/retclass_dec28/class725.tsv	LEFTOVER
 GLDriver	TempValue__ctor_124938	Userspace/proof_inputs/evidence/retclass_dec28/class725.tsv	LEFTOVER
