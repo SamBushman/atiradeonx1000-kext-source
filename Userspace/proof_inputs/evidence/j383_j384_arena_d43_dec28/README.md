@@ -1,0 +1,1 @@
+j383 (GenLists/GenVertexArraysEXT) and j384 (the four Gen* rows + control), ARENA_KB 256 and 384, plain vs COVBLOCKS stock legs on the same 100 trial ids: stock status and r3 equal 100/100 everywhere; stock digest equal only 68-91/100. Same D43 signature at every arena size 160-512; fill-invariant. Demotions stand.
