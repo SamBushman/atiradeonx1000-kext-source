@@ -1,0 +1,1 @@
+listings: per-run launch-time listings (typed audit): glprog runs = d_inproc/ip_glprogh4_*H15|H16 real.tsv as built by j346/j350 plus per-row NAME.real.tsv in the run's outs dir; GLEngine = the run's own ledger.tsv
