@@ -1,0 +1,18 @@
+type LXCSDATA 0x200
+  randfill 0 0x200 0x40000000
+func _glColorSubTable_Exec
+  arg 0 ptr EX_CTXAa
+  arg 1 pick 0x80d0 0x80d1 0x80d2 0
+  arg 2 pick 0 1 2
+  arg 3 pick 1 2 4 0
+  arg 4 pick 0x1907 0x1908 0x1903 0x1906
+  arg 5 pick 0x1401 0x1406 0x1403 0x1405
+  arg 6 ptr LXCSDATA
+func _glColorSubTable_Exec
+  arg 0 ptr EX_CTXBa
+  arg 1 pick 0x80d0 0x80d1
+  arg 2 pick 0 1
+  arg 3 pick 1 2
+  arg 4 pick 0x1907 0x1908
+  arg 5 pick 0x1401 0x1406
+  arg 6 ptr LXCSDATA
