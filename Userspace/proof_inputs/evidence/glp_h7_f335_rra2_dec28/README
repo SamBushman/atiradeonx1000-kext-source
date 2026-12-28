@@ -1,0 +1,1 @@
+v1 evaluator treated status 10 (SIGBUS) as normal; withdrawn. v2 = gle_eval.py rules (status 0 normal, DT tag). Used only on j335 so far.

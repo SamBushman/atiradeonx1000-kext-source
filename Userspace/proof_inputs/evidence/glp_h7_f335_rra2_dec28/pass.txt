@@ -1,0 +1,15 @@
+AddressTempAllocator__releaseTemporary rz
+ConstructCompiler imp
+FunctionTable__setEmpty rz
+FunctionTable__setFirstOp rz
+FunctionTable__setReturnVal rz
+FunctionTable__updateForRemovingChunk rz
+GetPreprocessorBuiltinString rz
+InitProcess imp
+ParseFunctionStack__current rz
+ParseFunctionStack__getCurrentNumParams rz
+ParseFunctionStack__getCurrentParamList rz
+ParseFunctionStack__setLastParamOpIndex rz
+ParseOperand__RemoveDirectIndex rz
+ParseSymbolTable__ClearCompilerTempData rz
+ParseWhileLoopStack__breakLabel rz

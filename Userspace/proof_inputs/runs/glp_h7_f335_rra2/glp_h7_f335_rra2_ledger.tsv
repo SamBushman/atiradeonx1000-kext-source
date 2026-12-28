@@ -1,0 +1,15 @@
+0	AddressTempAllocator__releaseTemporary	-	-	-	-	i
+1	ConstructCompiler	-	-	-	-	i
+2	FunctionTable__setEmpty	-	-	-	-	i
+3	FunctionTable__setFirstOp	-	-	-	-	i
+4	FunctionTable__setReturnVal	-	-	-	-	i
+5	FunctionTable__updateForRemovingChunk	-	-	-	-	i
+6	GetPreprocessorBuiltinString	-	-	-	-	i
+7	InitProcess	-	-	-	-	i
+8	ParseFunctionStack__current	-	-	-	-	i
+9	ParseFunctionStack__getCurrentNumParams	-	-	-	-	i
+10	ParseFunctionStack__getCurrentParamList	-	-	-	-	i
+11	ParseFunctionStack__setLastParamOpIndex	-	-	-	-	i
+12	ParseOperand__RemoveDirectIndex	-	-	-	-	i
+13	ParseSymbolTable__ClearCompilerTempData	-	-	-	-	i
+14	ParseWhileLoopStack__breakLabel	-	-	-	-	i
