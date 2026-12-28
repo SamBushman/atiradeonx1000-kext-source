@@ -1,0 +1,21 @@
+#corpus	row	j410_head_DT_of_200	first_DT_stock_r3	first_DT_rebuilt_r3	closure
+GLEngine	_glAlphaFunc_CompExec	200	50001000	50008574	0 in-image consumers of r3 on stock and head (G 1ebe9a3fc closure_{stock,head}_j410rows_r3_tbl.txt); terminals = void GL API entries
+GLEngine	_glFogf_CompExec	97	50001000	50008574	0 in-image consumers of r3 on stock and head (G 1ebe9a3fc closure_{stock,head}_j410rows_r3_tbl.txt); terminals = void GL API entries
+GLEngine	_glLightModelf_CompExec	200	50001000	50008574	0 in-image consumers of r3 on stock and head (G 1ebe9a3fc closure_{stock,head}_j410rows_r3_tbl.txt); terminals = void GL API entries
+GLEngine	_glMap1d_CompExec	200	00ef3000	50008574	0 in-image consumers of r3 on stock and head (G 1ebe9a3fc closure_{stock,head}_j410rows_r3_tbl.txt); terminals = void GL API entries
+GLEngine	_glMap1f_CompExec	200	00ef3000	50008574	0 in-image consumers of r3 on stock and head (G 1ebe9a3fc closure_{stock,head}_j410rows_r3_tbl.txt); terminals = void GL API entries
+GLEngine	_glMapVertexAttrib1dARB_CompExec	135	00ef3000	50008574	0 in-image consumers of r3 on stock and head (G 1ebe9a3fc closure_{stock,head}_j410rows_r3_tbl.txt); terminals = void GL API entries
+GLEngine	_glMaterialf_CompExec	200	50001000	50008574	0 in-image consumers of r3 on stock and head (G 1ebe9a3fc closure_{stock,head}_j410rows_r3_tbl.txt); terminals = void GL API entries
+GLEngine	_glNormal3d_CompExec	200	50001000	50006a20	0 in-image consumers of r3 on stock and head (G 1ebe9a3fc closure_{stock,head}_j410rows_r3_tbl.txt); terminals = void GL API entries
+GLEngine	_glPixelTransferf_CompExec	200	50001000	50008574	0 in-image consumers of r3 on stock and head (G 1ebe9a3fc closure_{stock,head}_j410rows_r3_tbl.txt); terminals = void GL API entries
+GLEngine	_glPointSize_CompExec	148	50001000	50008574	0 in-image consumers of r3 on stock and head (G 1ebe9a3fc closure_{stock,head}_j410rows_r3_tbl.txt); terminals = void GL API entries
+GLEngine	_glRasterPos2f_CompExec	100	50001000	50008574	0 in-image consumers of r3 on stock and head (G 1ebe9a3fc closure_{stock,head}_j410rows_r3_tbl.txt); terminals = void GL API entries
+GLEngine	_glRasterPos3f_CompExec	89	50001000	50008574	0 in-image consumers of r3 on stock and head (G 1ebe9a3fc closure_{stock,head}_j410rows_r3_tbl.txt); terminals = void GL API entries
+GLEngine	_glRotateXYZ_Comp	200	50006a20	411d5304	0 in-image consumers of r3 on stock and head (G 1ebe9a3fc closure_{stock,head}_j410rows_r3_tbl.txt); terminals = void GL API entries
+GLEngine	_glUniform3fARB_CompExec	200	50001000	50008574	0 in-image consumers of r3 on stock and head (G 1ebe9a3fc closure_{stock,head}_j410rows_r3_tbl.txt); terminals = void GL API entries
+GLEngine	_glUniform2fARB_CompExec	200	50001000	50008574	0 in-image consumers of r3 on stock and head (G 1ebe9a3fc closure_{stock,head}_j410rows_r3_tbl.txt); terminals = void GL API entries
+GLEngine	_glUniform1fARB_CompExec	200	50001000	50008574	0 in-image consumers of r3 on stock and head (G 1ebe9a3fc closure_{stock,head}_j410rows_r3_tbl.txt); terminals = void GL API entries
+GLEngine	_glTexGend_Exec	163	50001000	50008574	0 in-image consumers of r3 on stock and head (G 1ebe9a3fc closure_{stock,head}_j410rows_r3_tbl.txt); terminals = void GL API entries
+GLEngine	_glTexGend_CompExec	107	50001000	50008574	0 in-image consumers of r3 on stock and head (G 1ebe9a3fc closure_{stock,head}_j410rows_r3_tbl.txt); terminals = void GL API entries
+GLEngine	_glTexGenf_Exec	162	50001000	50008574	0 in-image consumers of r3 on stock and head (G 1ebe9a3fc closure_{stock,head}_j410rows_r3_tbl.txt); terminals = void GL API entries
+GLEngine	_glTexGenf_CompExec	102	50001000	50008574	0 in-image consumers of r3 on stock and head (G 1ebe9a3fc closure_{stock,head}_j410rows_r3_tbl.txt); terminals = void GL API entries

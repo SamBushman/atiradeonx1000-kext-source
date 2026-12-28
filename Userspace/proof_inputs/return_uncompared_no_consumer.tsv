@@ -27,7 +27,6 @@ GLEngine	_gleSetEnable_TEXTURE_3D	Userspace/proof_inputs/evidence/vexit_full_dec
 GLEngine	_gleFreeFenceObject	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glAccum_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glActiveTexture_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
-GLEngine	_glAlphaFunc_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glVertexArrayParameteriEXT_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glPushAttrib_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glPopAttrib_Comp	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	NO-READ
@@ -113,7 +112,6 @@ GLEngine	_glEvalMesh2_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/
 GLEngine	_glPassThrough_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glFinishFenceAPPLE_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glFinishObjectAPPLE_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
-GLEngine	_glFogf_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glFogfv_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glFogi_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glFogiv_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
@@ -138,19 +136,14 @@ GLEngine	_glLightf_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vex
 GLEngine	_glLightfv_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glLighti_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glLightiv_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
-GLEngine	_glLightModelf_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glLightModelfv_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glLightModeli_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glLightModeliv_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glLogicOp_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
-GLEngine	_glMap1d_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
-GLEngine	_glMap1f_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glMapVertexAttrib1fARB_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
-GLEngine	_glMapVertexAttrib1dARB_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glIndexMask_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glStencilMask_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glStencilMaskSeparate_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
-GLEngine	_glMaterialf_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glMateriali_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glMaterialiv_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glLoadIdentity_Comp	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	NO-READ
@@ -186,7 +179,6 @@ GLEngine	_glProgramStringARB_CompExec	Userspace/proof_inputs/evidence/vexit_full
 GLEngine	_glPixelMapfv_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glPixelMapuiv_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glPixelMapusv_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
-GLEngine	_glPixelTransferf_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glPixelTransferi_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glPixelZoom_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glPNTrianglesiATIX_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
@@ -194,7 +186,6 @@ GLEngine	_glPointParameterf_CompExec	Userspace/proof_inputs/evidence/vexit_full_
 GLEngine	_glPointParameterfv_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glPointParameteriARB_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glPointParameterivARB_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
-GLEngine	_glPointSize_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glPolygonMode_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glPolygonOffset_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glRasterPos2d_Comp	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	NO-READ
@@ -202,7 +193,6 @@ GLEngine	_glRasterPos2d_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec2
 GLEngine	_glRasterPos2dv_Comp	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	NO-READ
 GLEngine	_glRasterPos2dv_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glRasterPos2f_Comp	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	NO-READ
-GLEngine	_glRasterPos2f_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glRasterPos2fv_Comp	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	NO-READ
 GLEngine	_glRasterPos2fv_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glRasterPos2i_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
@@ -214,7 +204,6 @@ GLEngine	_glRasterPos3d_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec2
 GLEngine	_glRasterPos3dv_Comp	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	NO-READ
 GLEngine	_glRasterPos3dv_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glRasterPos3f_Comp	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	NO-READ
-GLEngine	_glRasterPos3f_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glRasterPos3fv_Comp	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	NO-READ
 GLEngine	_glRasterPos3fv_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glRasterPos3i_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
@@ -250,9 +239,6 @@ GLEngine	_glPopName_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/ve
 GLEngine	_glShadeModel_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glUseProgramObjectARB_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glUniform4fARB_Comp	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	NO-READ
-GLEngine	_glUniform3fARB_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
-GLEngine	_glUniform2fARB_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
-GLEngine	_glUniform1fARB_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glUniform4fvARB_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glUniform3fvARB_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glUniform2fvARB_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
@@ -344,10 +330,8 @@ GLEngine	_glTexEnvfv_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/v
 GLEngine	_glTexEnvi_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glTexEnviv_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glTexGend_Comp	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	NO-READ
-GLEngine	_glTexGend_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glTexGendv_Comp	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	NO-READ
 GLEngine	_glTexGenf_Comp	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	NO-READ
-GLEngine	_glTexGenf_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glTexGeni_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glTexGeniv_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
 GLEngine	_glCopyTexImage1D_CompExec	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	SLOT-ONLY
@@ -542,8 +526,6 @@ GLEngine	_gleGetSeparableFilter	Userspace/proof_inputs/evidence/rerun_gate_failu
 GLEngine	_gleInvertMatrices	Userspace/proof_inputs/evidence/rerun_gate_failures_dec27/audit_a32_rerun_demoted_dec27_G.md	SLOT-ONLY
 GLEngine	_glNormal3i_CompExec	Userspace/proof_inputs/evidence/return_unverified_sample_dec27/audit_j291_normal3i_G_dec28.md	SLOT-ONLY
 GLEngine	_gleSetFunctionIDToList	Userspace/proof_inputs/evidence/j310_dec28/README.md	SLOT-ONLY
-GLEngine	_glTexGend_Exec	Userspace/proof_inputs/evidence/j297_dec28/README.md	SLOT-ONLY
-GLEngine	_glTexGenf_Exec	Userspace/proof_inputs/evidence/j297_dec28/README.md	SLOT-ONLY
 GLEngine	_gleSetEnable_SCISSOR_TEST	Userspace/proof_inputs/evidence/j312_scissor_dec28/README.md	SLOT-ONLY
 libGLProgrammability	TParseContext__initializeExtensionBehavior	Userspace/proof_inputs/evidence/j312_scissor_dec28/README.md	NO-READ
 libGLProgrammability	_PopEofSrc	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	NO-READ
@@ -567,3 +549,24 @@ GLDriver	arbEmitRecord3Src_op0c	Userspace/proof_inputs/evidence/arbrec_ruc_dec28
 GLEngine	_gleInterpolEyeNO0200w	Userspace/proof_inputs/evidence/eyeret_closure_dec28/eye_rows.tsv	STATIC-R3-CLOSURE (G b7710dc86 eyeret_audit_dec28: Eye slot 0x49c8 r3 has 0 consumers on stock and head; terminal API entries assumed void, listed in closure_head_49c8_r3.txt); native DT j409 (h7_f409_eye0x) shows r3 differs 100/100 with equal status/digest
 GLEngine	_gleInterpolEyeNO0210w	Userspace/proof_inputs/evidence/eyeret_closure_dec28/eye_rows.tsv	STATIC-R3-CLOSURE (G b7710dc86 eyeret_audit_dec28: Eye slot 0x49c8 r3 has 0 consumers on stock and head; terminal API entries assumed void, listed in closure_head_49c8_r3.txt); native DT j409 (h7_f409_eye0x) shows r3 differs 100/100 with equal status/digest
 GLEngine	_gleInterpolEyeAllFlatw	Userspace/proof_inputs/evidence/eyeret_closure_dec28/eye_rows.tsv	STATIC-R3-CLOSURE (G b7710dc86 eyeret_audit_dec28: Eye slot 0x49c8 r3 has 0 consumers on stock and head; terminal API entries assumed void, listed in closure_head_49c8_r3.txt); native DT j409 (h7_f409_eye0x) shows r3 differs 100/100 with equal status/digest
+
+GLEngine	_glAlphaFunc_CompExec	Userspace/proof_inputs/evidence/j410_r3dt_closure_dec28/rows.tsv	STATIC-R3-CLOSURE-CALLERS-OUT-OF-IMAGE (G 1ebe9a3fc: no consumer of r3 inside GLEngine on stock or head; terminals are void GL API entries glRotated/glRotatef; 17 CompExec rows have no static in-image caller and are reached through the compile dispatch from outside the image, so external/app readers of the dispatch are NOT covered); native DT j410 (evidence/j410_typed_i_diag_dec28) shows r3 leftover differs (D38-class); coordinator ruling Dec 28: RUC, inclusive only, not DEVIATION-TESTED
+GLEngine	_glFogf_CompExec	Userspace/proof_inputs/evidence/j410_r3dt_closure_dec28/rows.tsv	STATIC-R3-CLOSURE-CALLERS-OUT-OF-IMAGE (G 1ebe9a3fc: no consumer of r3 inside GLEngine on stock or head; terminals are void GL API entries glRotated/glRotatef; 17 CompExec rows have no static in-image caller and are reached through the compile dispatch from outside the image, so external/app readers of the dispatch are NOT covered); native DT j410 (evidence/j410_typed_i_diag_dec28) shows r3 leftover differs (D38-class); coordinator ruling Dec 28: RUC, inclusive only, not DEVIATION-TESTED
+GLEngine	_glLightModelf_CompExec	Userspace/proof_inputs/evidence/j410_r3dt_closure_dec28/rows.tsv	STATIC-R3-CLOSURE-CALLERS-OUT-OF-IMAGE (G 1ebe9a3fc: no consumer of r3 inside GLEngine on stock or head; terminals are void GL API entries glRotated/glRotatef; 17 CompExec rows have no static in-image caller and are reached through the compile dispatch from outside the image, so external/app readers of the dispatch are NOT covered); native DT j410 (evidence/j410_typed_i_diag_dec28) shows r3 leftover differs (D38-class); coordinator ruling Dec 28: RUC, inclusive only, not DEVIATION-TESTED
+GLEngine	_glMap1d_CompExec	Userspace/proof_inputs/evidence/j410_r3dt_closure_dec28/rows.tsv	STATIC-R3-CLOSURE-CALLERS-OUT-OF-IMAGE (G 1ebe9a3fc: no consumer of r3 inside GLEngine on stock or head; terminals are void GL API entries glRotated/glRotatef; 17 CompExec rows have no static in-image caller and are reached through the compile dispatch from outside the image, so external/app readers of the dispatch are NOT covered); native DT j410 (evidence/j410_typed_i_diag_dec28) shows r3 leftover differs (D38-class); coordinator ruling Dec 28: RUC, inclusive only, not DEVIATION-TESTED
+GLEngine	_glMap1f_CompExec	Userspace/proof_inputs/evidence/j410_r3dt_closure_dec28/rows.tsv	STATIC-R3-CLOSURE-CALLERS-OUT-OF-IMAGE (G 1ebe9a3fc: no consumer of r3 inside GLEngine on stock or head; terminals are void GL API entries glRotated/glRotatef; 17 CompExec rows have no static in-image caller and are reached through the compile dispatch from outside the image, so external/app readers of the dispatch are NOT covered); native DT j410 (evidence/j410_typed_i_diag_dec28) shows r3 leftover differs (D38-class); coordinator ruling Dec 28: RUC, inclusive only, not DEVIATION-TESTED
+GLEngine	_glMapVertexAttrib1dARB_CompExec	Userspace/proof_inputs/evidence/j410_r3dt_closure_dec28/rows.tsv	STATIC-R3-CLOSURE-CALLERS-OUT-OF-IMAGE (G 1ebe9a3fc: no consumer of r3 inside GLEngine on stock or head; terminals are void GL API entries glRotated/glRotatef; 17 CompExec rows have no static in-image caller and are reached through the compile dispatch from outside the image, so external/app readers of the dispatch are NOT covered); native DT j410 (evidence/j410_typed_i_diag_dec28) shows r3 leftover differs (D38-class); coordinator ruling Dec 28: RUC, inclusive only, not DEVIATION-TESTED
+GLEngine	_glMaterialf_CompExec	Userspace/proof_inputs/evidence/j410_r3dt_closure_dec28/rows.tsv	STATIC-R3-CLOSURE-CALLERS-OUT-OF-IMAGE (G 1ebe9a3fc: no consumer of r3 inside GLEngine on stock or head; terminals are void GL API entries glRotated/glRotatef; 17 CompExec rows have no static in-image caller and are reached through the compile dispatch from outside the image, so external/app readers of the dispatch are NOT covered); native DT j410 (evidence/j410_typed_i_diag_dec28) shows r3 leftover differs (D38-class); coordinator ruling Dec 28: RUC, inclusive only, not DEVIATION-TESTED
+GLEngine	_glNormal3d_CompExec	Userspace/proof_inputs/evidence/j410_r3dt_closure_dec28/rows.tsv	STATIC-R3-CLOSURE-CALLERS-OUT-OF-IMAGE (G 1ebe9a3fc: no consumer of r3 inside GLEngine on stock or head; terminals are void GL API entries glRotated/glRotatef; 17 CompExec rows have no static in-image caller and are reached through the compile dispatch from outside the image, so external/app readers of the dispatch are NOT covered); native DT j410 (evidence/j410_typed_i_diag_dec28) shows r3 leftover differs (D38-class); coordinator ruling Dec 28: RUC, inclusive only, not DEVIATION-TESTED
+GLEngine	_glPixelTransferf_CompExec	Userspace/proof_inputs/evidence/j410_r3dt_closure_dec28/rows.tsv	STATIC-R3-CLOSURE-CALLERS-OUT-OF-IMAGE (G 1ebe9a3fc: no consumer of r3 inside GLEngine on stock or head; terminals are void GL API entries glRotated/glRotatef; 17 CompExec rows have no static in-image caller and are reached through the compile dispatch from outside the image, so external/app readers of the dispatch are NOT covered); native DT j410 (evidence/j410_typed_i_diag_dec28) shows r3 leftover differs (D38-class); coordinator ruling Dec 28: RUC, inclusive only, not DEVIATION-TESTED
+GLEngine	_glPointSize_CompExec	Userspace/proof_inputs/evidence/j410_r3dt_closure_dec28/rows.tsv	STATIC-R3-CLOSURE-CALLERS-OUT-OF-IMAGE (G 1ebe9a3fc: no consumer of r3 inside GLEngine on stock or head; terminals are void GL API entries glRotated/glRotatef; 17 CompExec rows have no static in-image caller and are reached through the compile dispatch from outside the image, so external/app readers of the dispatch are NOT covered); native DT j410 (evidence/j410_typed_i_diag_dec28) shows r3 leftover differs (D38-class); coordinator ruling Dec 28: RUC, inclusive only, not DEVIATION-TESTED
+GLEngine	_glRasterPos2f_CompExec	Userspace/proof_inputs/evidence/j410_r3dt_closure_dec28/rows.tsv	STATIC-R3-CLOSURE-CALLERS-OUT-OF-IMAGE (G 1ebe9a3fc: no consumer of r3 inside GLEngine on stock or head; terminals are void GL API entries glRotated/glRotatef; 17 CompExec rows have no static in-image caller and are reached through the compile dispatch from outside the image, so external/app readers of the dispatch are NOT covered); native DT j410 (evidence/j410_typed_i_diag_dec28) shows r3 leftover differs (D38-class); coordinator ruling Dec 28: RUC, inclusive only, not DEVIATION-TESTED
+GLEngine	_glRasterPos3f_CompExec	Userspace/proof_inputs/evidence/j410_r3dt_closure_dec28/rows.tsv	STATIC-R3-CLOSURE-CALLERS-OUT-OF-IMAGE (G 1ebe9a3fc: no consumer of r3 inside GLEngine on stock or head; terminals are void GL API entries glRotated/glRotatef; 17 CompExec rows have no static in-image caller and are reached through the compile dispatch from outside the image, so external/app readers of the dispatch are NOT covered); native DT j410 (evidence/j410_typed_i_diag_dec28) shows r3 leftover differs (D38-class); coordinator ruling Dec 28: RUC, inclusive only, not DEVIATION-TESTED
+GLEngine	_glRotateXYZ_Comp	Userspace/proof_inputs/evidence/j410_r3dt_closure_dec28/rows.tsv	STATIC-R3-CLOSURE-CALLERS-OUT-OF-IMAGE (G 1ebe9a3fc: no consumer of r3 inside GLEngine on stock or head; terminals are void GL API entries glRotated/glRotatef; 17 CompExec rows have no static in-image caller and are reached through the compile dispatch from outside the image, so external/app readers of the dispatch are NOT covered); native DT j410 (evidence/j410_typed_i_diag_dec28) shows r3 leftover differs (D38-class); coordinator ruling Dec 28: RUC, inclusive only, not DEVIATION-TESTED
+GLEngine	_glUniform3fARB_CompExec	Userspace/proof_inputs/evidence/j410_r3dt_closure_dec28/rows.tsv	STATIC-R3-CLOSURE-CALLERS-OUT-OF-IMAGE (G 1ebe9a3fc: no consumer of r3 inside GLEngine on stock or head; terminals are void GL API entries glRotated/glRotatef; 17 CompExec rows have no static in-image caller and are reached through the compile dispatch from outside the image, so external/app readers of the dispatch are NOT covered); native DT j410 (evidence/j410_typed_i_diag_dec28) shows r3 leftover differs (D38-class); coordinator ruling Dec 28: RUC, inclusive only, not DEVIATION-TESTED
+GLEngine	_glUniform2fARB_CompExec	Userspace/proof_inputs/evidence/j410_r3dt_closure_dec28/rows.tsv	STATIC-R3-CLOSURE-CALLERS-OUT-OF-IMAGE (G 1ebe9a3fc: no consumer of r3 inside GLEngine on stock or head; terminals are void GL API entries glRotated/glRotatef; 17 CompExec rows have no static in-image caller and are reached through the compile dispatch from outside the image, so external/app readers of the dispatch are NOT covered); native DT j410 (evidence/j410_typed_i_diag_dec28) shows r3 leftover differs (D38-class); coordinator ruling Dec 28: RUC, inclusive only, not DEVIATION-TESTED
+GLEngine	_glUniform1fARB_CompExec	Userspace/proof_inputs/evidence/j410_r3dt_closure_dec28/rows.tsv	STATIC-R3-CLOSURE-CALLERS-OUT-OF-IMAGE (G 1ebe9a3fc: no consumer of r3 inside GLEngine on stock or head; terminals are void GL API entries glRotated/glRotatef; 17 CompExec rows have no static in-image caller and are reached through the compile dispatch from outside the image, so external/app readers of the dispatch are NOT covered); native DT j410 (evidence/j410_typed_i_diag_dec28) shows r3 leftover differs (D38-class); coordinator ruling Dec 28: RUC, inclusive only, not DEVIATION-TESTED
+GLEngine	_glTexGend_Exec	Userspace/proof_inputs/evidence/j410_r3dt_closure_dec28/rows.tsv	STATIC-R3-CLOSURE-CALLERS-OUT-OF-IMAGE (G 1ebe9a3fc: no consumer of r3 inside GLEngine on stock or head; terminals are void GL API entries glRotated/glRotatef; 17 CompExec rows have no static in-image caller and are reached through the compile dispatch from outside the image, so external/app readers of the dispatch are NOT covered); native DT j410 (evidence/j410_typed_i_diag_dec28) shows r3 leftover differs (D38-class); coordinator ruling Dec 28: RUC, inclusive only, not DEVIATION-TESTED
+GLEngine	_glTexGend_CompExec	Userspace/proof_inputs/evidence/j410_r3dt_closure_dec28/rows.tsv	STATIC-R3-CLOSURE-CALLERS-OUT-OF-IMAGE (G 1ebe9a3fc: no consumer of r3 inside GLEngine on stock or head; terminals are void GL API entries glRotated/glRotatef; 17 CompExec rows have no static in-image caller and are reached through the compile dispatch from outside the image, so external/app readers of the dispatch are NOT covered); native DT j410 (evidence/j410_typed_i_diag_dec28) shows r3 leftover differs (D38-class); coordinator ruling Dec 28: RUC, inclusive only, not DEVIATION-TESTED
+GLEngine	_glTexGenf_Exec	Userspace/proof_inputs/evidence/j410_r3dt_closure_dec28/rows.tsv	STATIC-R3-CLOSURE-CALLERS-OUT-OF-IMAGE (G 1ebe9a3fc: no consumer of r3 inside GLEngine on stock or head; terminals are void GL API entries glRotated/glRotatef; 17 CompExec rows have no static in-image caller and are reached through the compile dispatch from outside the image, so external/app readers of the dispatch are NOT covered); native DT j410 (evidence/j410_typed_i_diag_dec28) shows r3 leftover differs (D38-class); coordinator ruling Dec 28: RUC, inclusive only, not DEVIATION-TESTED
+GLEngine	_glTexGenf_CompExec	Userspace/proof_inputs/evidence/j410_r3dt_closure_dec28/rows.tsv	STATIC-R3-CLOSURE-CALLERS-OUT-OF-IMAGE (G 1ebe9a3fc: no consumer of r3 inside GLEngine on stock or head; terminals are void GL API entries glRotated/glRotatef; 17 CompExec rows have no static in-image caller and are reached through the compile dispatch from outside the image, so external/app readers of the dispatch are NOT covered); native DT j410 (evidence/j410_typed_i_diag_dec28) shows r3 leftover differs (D38-class); coordinator ruling Dec 28: RUC, inclusive only, not DEVIATION-TESTED

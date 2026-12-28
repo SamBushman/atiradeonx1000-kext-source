@@ -1,0 +1,132 @@
+decoded 305278 words, 1375 undecodable (data/padding)
+ROOT fn _glAlphaFunc_CompExec@61c50: 2 result items
+ROOT fn _glAlphaFunc_CompExec@61c50: 2 result items
+ROOT fn _glAlphaFunc_Exec@19070: 2 result items
+ROOT fn _glAlphaFunc_Exec@19070: 2 result items
+ROOT fn _glAlphaFunc_Comp@61be0: 1 result items
+ROOT fn _glAlphaFunc_Comp@61be0: 1 result items
+ROOT fn _glFogf_CompExec@73620: 1 result items
+ROOT fn _glFogf_CompExec@73620: 1 result items
+ROOT fn _glFogf_Exec@5b7e0: 1 result items
+ROOT fn _glFogf_Exec@5b7e0: 1 result items
+ROOT fn _glFogf_Comp@735b0: 0 result items
+ROOT fn _glFogf_Comp@735b0: 0 result items
+ROOT fn _glLightModelf_CompExec@77ed0: 1 result items
+ROOT fn _glLightModelf_CompExec@77ed0: 1 result items
+ROOT fn _glLightModelf_Exec@77c80: 1 result items
+ROOT fn _glLightModelf_Exec@77c80: 1 result items
+ROOT fn _glLightModelf_Comp@77c10: 0 result items
+ROOT fn _glLightModelf_Comp@77c10: 0 result items
+ROOT fn _glMap1d_CompExec@7b690: 1 result items
+ROOT fn _glMap1d_CompExec@7b690: 1 result items
+ROOT fn _glMap1d_Exec@7b260: 1 result items
+ROOT fn _glMap1d_Exec@7b260: 1 result items
+ROOT fn _glMap1d_Comp@7ad20: 0 result items
+ROOT fn _glMap1d_Comp@7ad20: 0 result items
+ROOT fn _glMap1f_CompExec@7bfc0: 1 result items
+ROOT fn _glMap1f_CompExec@7bfc0: 1 result items
+ROOT fn _glMap1f_Exec@7bc00: 1 result items
+ROOT fn _glMap1f_Exec@7bc00: 1 result items
+ROOT fn _glMap1f_Comp@7b730: 0 result items
+ROOT fn _glMap1f_Comp@7b730: 0 result items
+ROOT fn _glMapVertexAttrib1dARB_CompExec@7c930: 1 result items
+ROOT fn _glMapVertexAttrib1dARB_CompExec@7c930: 1 result items
+ROOT fn _glMapVertexAttrib1dARB_Exec@7c700: 1 result items
+ROOT fn _glMapVertexAttrib1dARB_Exec@7c700: 1 result items
+ROOT fn _glMapVertexAttrib1dARB_Comp@7c4c0: 0 result items
+ROOT fn _glMapVertexAttrib1dARB_Comp@7c4c0: 0 result items
+ROOT fn _glMaterialf_CompExec@80320: 1 result items
+ROOT fn _glMaterialf_CompExec@80320: 1 result items
+ROOT fn _glMaterialf_Exec@57760: 1 result items
+ROOT fn _glMaterialf_Exec@57760: 1 result items
+ROOT fn _glMaterialf_Comp@802a0: 0 result items
+ROOT fn _glMaterialf_Comp@802a0: 0 result items
+ROOT fn _glNormal3d_CompExec@86560: 1 result items
+ROOT fn _glNormal3d_CompExec@86560: 1 result items
+ROOT fn _glNormal3d_Exec@1790: 1 result items
+ROOT fn _glNormal3d_Comp@864f0: 1 result items
+ROOT fn _glNormal3d_Comp@864f0: 1 result items
+ROOT fn _glPixelTransferf_CompExec@8b930: 1 result items
+ROOT fn _glPixelTransferf_CompExec@8b930: 1 result items
+ROOT fn _glPixelTransferf_Exec@8b0c0: 1 result items
+ROOT fn _glPixelTransferf_Exec@8b0c0: 1 result items
+ROOT fn _glPixelTransferf_Comp@8b8c0: 0 result items
+ROOT fn _glPixelTransferf_Comp@8b8c0: 0 result items
+ROOT fn _glPointSize_CompExec@8e250: 1 result items
+ROOT fn _glPointSize_CompExec@8e250: 1 result items
+ROOT fn _glPointSize_Exec@58ab0: 1 result items
+ROOT fn _glPointSize_Exec@58ab0: 1 result items
+ROOT fn _glPointSize_Comp@8e200: 0 result items
+ROOT fn _glPointSize_Comp@8e200: 0 result items
+ROOT fn _glRasterPos2f_CompExec@8f0d0: 1 result items
+ROOT fn _glRasterPos2f_CompExec@8f0d0: 1 result items
+ROOT fn _glRasterPos2f_Exec@8ed60: 1 result items
+ROOT fn _glRasterPos2f_Exec@8ed60: 1 result items
+ROOT fn _glRasterPos2f_Comp@8ed40: 0 result items
+ROOT fn _glRasterPos2f_Comp@8ed40: 0 result items
+ROOT fn _glRasterPos3f_CompExec@911e0: 1 result items
+ROOT fn _glRasterPos3f_CompExec@911e0: 1 result items
+ROOT fn _glRasterPos3f_Exec@90e70: 1 result items
+ROOT fn _glRasterPos3f_Exec@90e70: 1 result items
+ROOT fn _glRasterPos3f_Comp@90e60: 0 result items
+ROOT fn _glRasterPos3f_Comp@90e60: 0 result items
+ROOT fn _glUniform3fARB_CompExec@9e4f0: 1 result items
+ROOT fn _glUniform3fARB_CompExec@9e4f0: 1 result items
+ROOT fn _glUniform3fARB_Exec@9a830: 1 result items
+ROOT fn _glUniform3fARB_Exec@9a830: 1 result items
+ROOT fn _glUniform3fARB_Comp@9e440: 0 result items
+ROOT fn _glUniform3fARB_Comp@9e440: 0 result items
+ROOT fn _glUniform2fARB_CompExec@9e5f0: 1 result items
+ROOT fn _glUniform2fARB_CompExec@9e5f0: 1 result items
+ROOT fn _glUniform2fARB_Exec@9ab00: 1 result items
+ROOT fn _glUniform2fARB_Exec@9ab00: 1 result items
+ROOT fn _glUniform2fARB_Comp@9e560: 0 result items
+ROOT fn _glUniform2fARB_Comp@9e560: 0 result items
+ROOT fn _glUniform1fARB_CompExec@9df10: 1 result items
+ROOT fn _glUniform1fARB_CompExec@9df10: 1 result items
+ROOT fn _glUniform1fARB_Exec@9adb0: 1 result items
+ROOT fn _glUniform1fARB_Exec@9adb0: 1 result items
+ROOT fn _glUniform1fARB_Comp@9d770: 0 result items
+ROOT fn _glUniform1fARB_Comp@9d770: 0 result items
+ROOT fn _glTexGend_CompExec@b2150: 1 result items
+ROOT fn _glTexGend_CompExec@b2150: 1 result items
+ROOT fn _glTexGend_Exec@aee50: 1 result items
+ROOT fn _glTexGend_Exec@aee50: 1 result items
+ROOT fn _glTexGend_Comp@b2130: 0 result items
+ROOT fn _glTexGend_Comp@b2130: 0 result items
+ROOT fn _glTexGenf_CompExec@b2040: 1 result items
+ROOT fn _glTexGenf_CompExec@b2040: 1 result items
+ROOT fn _glTexGenf_Exec@aee70: 1 result items
+ROOT fn _glTexGenf_Exec@aee70: 1 result items
+ROOT fn _glTexGenf_Comp@b2020: 0 result items
+ROOT fn _glTexGenf_Comp@b2020: 0 result items
+ROOT fn _glRotateXYZ_Comp@964e0: 2 result items
+ROOT fn _glRotateXYZ_Comp@964e0: 2 result items
+ROOT fn _glRotateXYZ_Exec@96650: 4 result items
+ROOT fn _glRotateXYZ_Exec@96650: 4 result items
+SUMMARY head r3 slots=fn:_glAlphaFunc_CompExec,_glAlphaFunc_Exec,_glAlphaFunc_Comp,_glFogf_CompExec,_glFogf_Exec,_glFogf_Comp,_glLightModelf_CompExec,_glLightModelf_Exec,_glLightModelf_Comp,_glMap1d_CompExec,_glMap1d_Exec,_glMap1d_Comp,_glMap1f_CompExec,_glMap1f_Exec,_glMap1f_Comp,_glMapVertexAttrib1dARB_CompExec,_glMapVertexAttrib1dARB_Exec,_glMapVertexAttrib1dARB_Comp,_glMaterialf_CompExec,_glMaterialf_Exec,_glMaterialf_Comp,_glNormal3d_CompExec,_glNormal3d_Exec,_glNormal3d_Comp,_glPixelTransferf_CompExec,_glPixelTransferf_Exec,_glPixelTransferf_Comp,_glPointSize_CompExec,_glPointSize_Exec,_glPointSize_Comp,_glRasterPos2f_CompExec,_glRasterPos2f_Exec,_glRasterPos2f_Comp,_glRasterPos3f_CompExec,_glRasterPos3f_Exec,_glRasterPos3f_Comp,_glUniform3fARB_CompExec,_glUniform3fARB_Exec,_glUniform3fARB_Comp,_glUniform2fARB_CompExec,_glUniform2fARB_Exec,_glUniform2fARB_Comp,_glUniform1fARB_CompExec,_glUniform1fARB_Exec,_glUniform1fARB_Comp,_glTexGend_CompExec,_glTexGend_Exec,_glTexGend_Comp,_glTexGenf_CompExec,_glTexGenf_Exec,_glTexGenf_Comp,_glRotateXYZ_Comp,_glRotateXYZ_Exec: CONSUMERS 0, UNPROVEN/ENTRY 19, void-API terminals 6
+   ENTRY-NO-STATIC-CALLER:_glAlphaFunc_CompExec (path )
+   ENTRY-NO-STATIC-CALLER:_glFogf_CompExec (path )
+   ENTRY-NO-STATIC-CALLER:_glLightModelf_CompExec (path )
+   ENTRY-NO-STATIC-CALLER:_glMap1d_CompExec (path )
+   ENTRY-NO-STATIC-CALLER:_glMap1f_CompExec (path )
+   ENTRY-NO-STATIC-CALLER:_glMapVertexAttrib1dARB_CompExec (path )
+   ENTRY-NO-STATIC-CALLER:_glMaterialf_CompExec (path )
+   ENTRY-NO-STATIC-CALLER:_glNormal3d_CompExec (path )
+   ENTRY-NO-STATIC-CALLER:_glNormal3d_Exec (path )
+   ENTRY-NO-STATIC-CALLER:_glPixelTransferf_CompExec (path )
+   ENTRY-NO-STATIC-CALLER:_glPointSize_CompExec (path )
+   ENTRY-NO-STATIC-CALLER:_glRasterPos2f_CompExec (path )
+   ENTRY-NO-STATIC-CALLER:_glRasterPos3f_CompExec (path )
+   ENTRY-NO-STATIC-CALLER:_glTexGend_CompExec (path )
+   ENTRY-NO-STATIC-CALLER:_glTexGenf_CompExec (path )
+   ENTRY-NO-STATIC-CALLER:_glUniform1fARB_CompExec (path )
+   ENTRY-NO-STATIC-CALLER:_glUniform2fARB_CompExec (path )
+   ENTRY-NO-STATIC-CALLER:_glUniform3fARB_CompExec (path )
+   UNRESOLVED-LOAD@22764(slot 4)
+   TERMINAL-API-VOID:_glRotated_Comp
+   TERMINAL-API-VOID:_glRotated_CompExec
+   TERMINAL-API-VOID:_glRotated_Exec
+   TERMINAL-API-VOID:_glRotatef_Comp
+   TERMINAL-API-VOID:_glRotatef_CompExec
+   TERMINAL-API-VOID:_glRotatef_Exec
