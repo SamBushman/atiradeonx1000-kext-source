@@ -1,8 +1,11 @@
-# fork G, Dec 28: GetGlobalPoolAllocator() returns *_gPollAllocThreadData (data symbol, D in stock 0xa7b7ba1c / head 0xeb840). Stock-normal 0 because the global is NULL in the harness. gptr points it at a valid 8-byte cell. NOT natively run.
-type POOLX 0x40
-  randfill 0 0x40 0x40000000
-type CELL 0x8
-  ptr 0x0 POOLX
-  set 0x4 0
+# fork G, Dec 28 (rev 2): GetGlobalPoolAllocator() returns *_gPollAllocThreadData. Stock-normal 0 in old runs because the global is NULL. Same mechanism as F's normal-completion specs (nc_pastr.spec): gset SRD_a7b7ba1c &NCTD. NOT natively run.
+type NCPAGE 0x800
+type NCPOOL 0x40 share
+  set 0x4 0x800
+  set 0xc 0x7
+  set 0x14 0x10
+  ptr 0x1c NCPAGE
+type NCTD 0x10
+  ptr 0x0 NCPOOL
 func GetGlobalPoolAllocator
-  gptr _gPollAllocThreadData CELL
+gset SRD_a7b7ba1c &NCTD
