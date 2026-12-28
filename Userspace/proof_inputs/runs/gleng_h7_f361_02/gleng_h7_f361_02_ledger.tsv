@@ -1,0 +1,4 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+30039	_glMaterialfv_ListExec	43f4c	47fa0	52	ipdddddddd	i
+30041	_glPNTrianglesiATIX_ListExec	7e164	8d790	44	ipdddddddd	i
+30042	_glPixelTransferf_ListExec	7d78c	8b890	44	ipdddddddd	i
