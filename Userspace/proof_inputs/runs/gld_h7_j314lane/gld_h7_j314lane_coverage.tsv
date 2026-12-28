@@ -1,0 +1,8 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+2000	LaneStack__topFitsLaneCount	12	12	-	-
+2001	Lane__isValid	1	1	-	-
+2002	Lane__remapValue	10	10	-	-
+2003	LoopFooter__getKindName	2	2	-	-
+2004	laneBytes__mapTwoThreeToOne	5	5	-	-
+2005	laneMask__fromSelectBytes	12	12	-	-
+2006	laneMask__fromUsedLanes	8	8	-	-

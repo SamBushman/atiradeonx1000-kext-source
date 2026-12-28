@@ -129,3 +129,4 @@ gleng_h7_sibi_g29	gleng_pt_real_legs.sh head/same/rot legs (head.legs same.legs 
 gleng_h7_rr3_gle00	gleng_pt_real_legs.sh head/same/rot legs (head.legs same.legs rot.legs copied), one script, identical env; inflight "sup started"
 gld_h7_j296rs	j288/j290 job script runs head (fnfuzz_cov), same-copy and rot in one script with one env block (LISTDIFFS/COVBLOCKS/COVOUT differ per leg); no .legs files; inflight "sup started", rc 0 0 0
 gleng_h7_f310	gleng_pt_spec_nolc_legs.sh head/same/rot legs (head.legs same.legs rot.legs copied), one script, identical env; inflight "sup started"
+gld_h7_j314lane	j314 job script (gld6/jobs/j314_gld_lane_v2.sh) runs head (fnfuzz_cov), same-copy and rot in one script with one env block (LISTDIFFS/COVBLOCKS/COVOUT differ per leg); no .legs files; inflight "sup started", rc 0 0 0

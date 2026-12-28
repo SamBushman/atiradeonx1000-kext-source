@@ -1,0 +1,7 @@
+ROTDIFF	gld_h7_j314lane	LaneStack__topFitsLaneCount
+ROTDIFF	gld_h7_j314lane	Lane__isValid
+ROTDIFF	gld_h7_j314lane	Lane__remapValue
+ROTDIFF	gld_h7_j314lane	LoopFooter__getKindName
+ROTDIFF	gld_h7_j314lane	laneBytes__mapTwoThreeToOne
+ROTDIFF	gld_h7_j314lane	laneMask__fromSelectBytes
+ROTDIFF	gld_h7_j314lane	laneMask__fromUsedLanes

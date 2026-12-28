@@ -78,10 +78,6 @@ GLDriver	KhanPs__vslot90_isProgramKind1	PROVEN-STATIC	tier2-stream-identical	bb5
 GLDriver	KhanVs__vslot100_appendIdentityRegisterBinding	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	KhanVs__vslot21_appendRegisterBinding	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	KhanVs__vslot99_matchesRegisterMapEntry	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
-GLDriver	LaneStack__topFitsLaneCount	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
-GLDriver	Lane__isValid	VERIFIED-DIFFERENTIAL	tier2-stream-identical	2f9b2c2f:0	0
-GLDriver	Lane__remapValue	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
-GLDriver	LoopFooter__getKindName	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	LoopHeader__getKindName	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	LoopIndexedConstSet__dtor	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	LoopIndexedInputSet__dtor	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
@@ -222,9 +218,6 @@ GLDriver	ildisDisassembleBody	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb574
 GLDriver	ildisSetIndent	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	ildisSkipToken	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	keyEqualsThreeWords	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
-GLDriver	laneBytes__mapTwoThreeToOne	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
-GLDriver	laneMask__fromSelectBytes	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
-GLDriver	laneMask__fromUsedLanes	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	lanesToRgbMask	VERIFIED-DIFFERENTIAL	tier2-stream-identical	2f9b2c2f:0	0
 GLDriver	opcodeInfoIsVsFlagBit2	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	operandsHaveSameConstant	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0

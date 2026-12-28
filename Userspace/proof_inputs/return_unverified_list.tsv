@@ -18,10 +18,6 @@ GLDriver	KhanPs__vslot21_appendRegisterBinding
 GLDriver	KhanPs__vslot96_installHardwareTables
 GLDriver	KhanVs__vslot21_appendRegisterBinding
 GLDriver	KhanVs__vslot22_appendRegisterBindingWithLaneArrays
-GLDriver	LaneStack__topFitsLaneCount
-GLDriver	Lane__isValid
-GLDriver	Lane__remapValue
-GLDriver	LoopFooter__getKindName
 GLDriver	LoopHeader__getKindName
 GLDriver	LoopIndexedConstSet__dtor
 GLDriver	LoopIndexedInputSet__dtor
@@ -85,9 +81,6 @@ GLDriver	gld_transformClipPlanes
 GLDriver	ilRecordDefinedConstantPrimary
 GLDriver	ilRecordDefinedConstantSecondary
 GLDriver	ilStoreFloat4Constant
-GLDriver	laneBytes__mapTwoThreeToOne
-GLDriver	laneMask__fromSelectBytes
-GLDriver	laneMask__fromUsedLanes
 GLDriver	lanesToRgbMask
 GLDriver	recordMarkPairEmitted
 GLDriver	regBindingClear
