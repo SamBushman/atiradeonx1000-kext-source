@@ -1,0 +1,99 @@
+row	state_now	run	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	gates_failed	bctrl_caveat
+_glAccum_Exec	NOT-ESTABLISHED	j277_00	100	92	95	0	95	0	15/52	rot-both-normal<20,blocks 15/52	
+_glAttachObjectARB_Exec	NOT-ESTABLISHED	j277_00	100	100	100	0	100	28	14/31	blocks 14/31	
+_glBegin_Exec	NOT-ESTABLISHED	j277_00	100	67	80	0	80	0	38/49	rot-both-normal<20,blocks 38/49	
+_glBindAttribLocationARB_Exec	NO-EVIDENCE	j277_00	100	100	100	0	100	26	14/25	blocks 14/25	
+_glBindBuffer_Exec	DEVIATION-TESTED	j277_00	100	67	90	0	100	63	15/15	none	
+_glBindFramebufferEXT_Exec	NOT-ESTABLISHED	j277_00	100	69	69	0	100	24	12/13	blocks 12/13	
+_glBindProgramARB_Exec	NOT-ESTABLISHED	j277_00	100	82	82	0	100	50	18/20	blocks 18/20	
+_glBindTexture_Exec	DEVIATION-TESTED	j277_00	100	56	63	0	89	32	31/31	none	
+_glClear_Exec	NOT-ESTABLISHED	j277_00	100	94	100	0	100	25	9/50	blocks 9/50	
+_glCompileShaderARB_Exec	NOT-ESTABLISHED	j277_00	100	25	100	0	100	26	14/18	blocks 14/18	
+_glConvolutionFilter1D_Exec	NO-EVIDENCE	j277_00	100	94	94	0	100	40	19/26	blocks 19/26	
+_glConvolutionFilter2D_Exec	NO-EVIDENCE	j277_00	100	94	95	0	100	42	22/29	blocks 22/29	
+_glCopyColorTable_Exec	NOT-ESTABLISHED	j277_00	100	48	89	0	100	50	33/80	blocks 33/80	
+_glCopyPixels_Exec	NOT-ESTABLISHED	j277_00	100	88	100	0	100	36	14/66	blocks 14/66	
+_glDeleteBuffers_Exec	NOT-ESTABLISHED	j277_00	100	61	61	0	61	0	12/45	rot-both-normal<20,blocks 12/45	
+_glDeleteFencesAPPLE_Exec	NO-EVIDENCE	j277_00	100	59	100	0	100	0	12/12	rot-both-normal<20	
+_glDeleteFramebuffersEXT_Exec	NOT-ESTABLISHED	j277_00	100	63	100	0	100	0	20/21	rot-both-normal<20,blocks 20/21	
+_glDeleteObjectARB_Exec	NOT-ESTABLISHED	j277_00	100	81	100	0	100	18	15/24	rot-both-normal<20,blocks 15/24	
+_glDeleteProgramsARB_Exec	NOT-ESTABLISHED	j277_00	100	67	81	0	81	0	20/21	rot-both-normal<20,blocks 20/21	
+_glDeleteQueries_Exec	NO-EVIDENCE	j277_00	100	69	100	0	100	0	13/13	rot-both-normal<20	
+_glDeleteVertexArraysEXT_Exec	NOT-ESTABLISHED	j277_00	100	67	99	0	99	0	19/19	rot-both-normal<20	
+_glDetachObjectARB_Exec	NOT-ESTABLISHED	j277_00	100	100	100	0	100	25	14/43	blocks 14/43	
+_glDisableVertexAttribArrayARB_Exec	NO-EVIDENCE	j277_00	100	72	100	0	100	0	11/13	rot-both-normal<20,blocks 11/13	
+_glDisable_Exec	NO-EVIDENCE	j277_00	100	54	54	0	66	16	6/9	rot-both-normal<20,blocks 6/9	
+_glDrawPixels_Exec	NOT-ESTABLISHED	j277_00	100	89	100	0	100	30	43/114	blocks 43/114	
+_glEdgeFlagPointer_Exec	NO-EVIDENCE	j277_00	100	50	50	0	50	0	14/31	rot-both-normal<20,blocks 14/31	
+_glElementPointerAPPLE_Exec	NO-EVIDENCE	j277_00	100	41	41	0	90	35	12/31	blocks 12/31	
+_glEnableVertexAttribARB_Exec	NO-EVIDENCE	j277_00	100	78	100	0	100	0	17/17	rot-both-normal<20	
+_glEnableVertexAttribArrayARB_Exec	NO-EVIDENCE	j277_00	100	66	100	0	100	0	12/13	rot-both-normal<20,blocks 12/13	
+_glEnable_Exec	NO-EVIDENCE	j277_00	100	55	55	0	73	16	6/9	rot-both-normal<20,blocks 6/9	
+_glEvalMesh1_Exec	DEVIATION-TESTED	j278_01	100	0	96	0	74	35	23/23	none	
+_glEvalMesh2_Exec	NOT-ESTABLISHED	j278_01	100	0	99	0	55	31	89/102	blocks 89/102	
+_glFeedbackBuffer_Exec	NOT-ESTABLISHED	j278_01	100	0	100	0	100	0	12/12	rot-both-normal<20	
+_glFinalCombinerInputNV_Exec	NOT-ESTABLISHED	j278_01	100	0	100	0	51	4	24/31	rot-both-normal<20,blocks 24/31	
+_glFinishObjectAPPLE_Exec	NOT-ESTABLISHED	j278_01	100	0	100	0	66	43	28/32	blocks 28/32	
+_glFogCoordPointer_Exec	NOT-ESTABLISHED	j278_01	100	0	52	0	48	0	13/38	rot-both-normal<20,blocks 13/38	
+_glFogf_Exec	NOT-ESTABLISHED	j278_01	100	0	86	0	81	27	43/52	blocks 43/52	
+_glFogi_Exec	NOT-ESTABLISHED	j278_01	100	0	87	0	84	20	36/43	blocks 36/43	
+_glFrustum_Exec	DEVIATION-TESTED	j278_01	100	0	89	0	50	39	25/25	none	yes
+_glGenFramebuffersEXT_Exec	NOT-ESTABLISHED	j278_01	100	0	100	0	100	0	18/18	rot-both-normal<20	
+_glGenProgramsARB_Exec	NOT-ESTABLISHED	j278_01	100	0	100	0	100	0	18/18	rot-both-normal<20	
+_glGenRenderbuffersEXT_Exec	NOT-ESTABLISHED	j278_01	100	0	100	0	100	0	18/18	rot-both-normal<20	
+_glGenTextures_Exec	NOT-ESTABLISHED	j278_01	100	0	100	0	100	0	18/18	rot-both-normal<20	
+_glGenVertexArraysEXT_Exec	NOT-ESTABLISHED	j278_01	100	0	100	0	100	0	18/18	rot-both-normal<20	
+_glGetBooleanv_Exec	NOT-ESTABLISHED	j278_01	100	0	100	0	78	10	15/19	rot-both-normal<20,blocks 15/19	
+_glGetBufferParameteriv_Exec	NOT-ESTABLISHED	j278_01	100	0	93	0	47	17	29/30	rot-both-normal<20,blocks 29/30	
+_glGetBufferPointerv_Exec	NOT-ESTABLISHED	j278_01	100	0	88	0	36	14	20/22	rot-both-normal<20,blocks 20/22	
+_glGetColorTableParameterfv_Exec	NOT-ESTABLISHED	j278_01	100	0	100	0	76	0	10/24	rot-both-normal<20,blocks 10/24	
+_glGetColorTableParameteriv_Exec	NOT-ESTABLISHED	j278_01	100	0	100	0	72	0	10/24	rot-both-normal<20,blocks 10/24	
+_glGetConvolutionParameterfv_Exec	NOT-ESTABLISHED	j278_01	100	15	100	0	63	33	27/28	blocks 27/28,realDT>0	
+_glGetConvolutionParameteriv_Exec	NOT-ESTABLISHED	j278_01	100	0	100	0	60	17	32/38	rot-both-normal<20,blocks 32/38	
+_glGetDoublev_Exec	NOT-ESTABLISHED	j278_01	100	0	100	0	82	6	15/19	rot-both-normal<20,blocks 15/19	
+_glGetFloatv_Exec	NOT-ESTABLISHED	j278_01	100	0	100	0	87	6	15/19	rot-both-normal<20,blocks 15/19	
+_glGetFramebufferAttachmentParameterivEXT_Exec	NOT-ESTABLISHED	j278_01	100	0	89	0	53	0	21/38	rot-both-normal<20,blocks 21/38	
+_glGetHistogram_Exec	NOT-ESTABLISHED	j278_01	100	0	100	0	76	31	13/22	blocks 13/22	
+_glGetIntegerv_Exec	NOT-ESTABLISHED	j278_01	100	0	100	0	74	6	16/24	rot-both-normal<20,blocks 16/24	
+_glGetLightiv_Exec	NOT-ESTABLISHED	j278_01	100	0	100	0	52	0	9/27	rot-both-normal<20,blocks 9/27	
+_glGetMapdv_Exec	NOT-ESTABLISHED	j278_01	100	0	100	0	100	10	116/269	rot-both-normal<20,blocks 116/269	
+_glGetMapfv_Exec	NOT-ESTABLISHED	j278_01	100	0	100	0	100	26	10/269	blocks 10/269	
+_glGetMapiv_Exec	NO-EVIDENCE	j278_01	100	0	100	0	100	5	103/267	rot-both-normal<20,blocks 103/267	
+_glGetMinmaxParameteriv_Exec	DEVIATION-TESTED	j278_01	100	0	100	0	62	21	13/13	none	
+_glGetMinmax_Exec	NOT-ESTABLISHED	j278_01	100	0	77	0	73	0	10/19	rot-both-normal<20,blocks 10/19	
+_glGetPointerv_Exec	NOT-ESTABLISHED	j278_01	100	0	98	0	60	37	39/41	blocks 39/41	
+_glGetProgramiv_Exec	NOT-ESTABLISHED	j278_01	100	0	100	0	53	53	14/24	blocks 14/24	
+_glGetShaderiv_Exec	NOT-ESTABLISHED	j278_01	100	0	100	0	84	14	14/26	rot-both-normal<20,blocks 14/26	
+_glGetUniformfvARB_Exec	NOT-ESTABLISHED	j278_01	100	0	100	0	90	13	15/63	rot-both-normal<20,blocks 15/63	
+_glGetUniformivARB_Exec	NOT-ESTABLISHED	j278_01	100	0	100	0	87	13	14/100	rot-both-normal<20,blocks 14/100	
+_glGetVertexAttribPointervARB_Exec	NOT-ESTABLISHED	j278_01	100	0	100	0	100	0	8/8	rot-both-normal<20	
+_glHint_Exec	NOT-ESTABLISHED	j278_01	100	0	100	0	62	5	27/40	rot-both-normal<20,blocks 27/40	
+_glHistogram_Exec	NOT-ESTABLISHED	j278_01	100	0	100	0	66	3	14/23	rot-both-normal<20,blocks 14/23	
+_glIndexPointer_Exec	NOT-ESTABLISHED	j279_02	100	0	100	0	74	0	10/27	rot-both-normal<20,blocks 10/27	
+_glLighti_Exec	NOT-ESTABLISHED	j279_02	100	0	100	0	23	0	10/41	rot-both-normal<20,blocks 10/41	
+_glLinkProgramARB_Exec	NOT-ESTABLISHED	j279_02	100	0	100	0	89	15	15/193	rot-both-normal<20,blocks 15/193	
+_glLogicOp_Exec	RETURN-UNCOMPARED-NO-CONSUMER	j279_02	100	0	100	0	52	28	8/8	none	
+_glMapGrid1d_Exec	NOT-ESTABLISHED	j279_02	100	0	100	0	81	13	9/9	rot-both-normal<20	
+_glMapGrid1f_Exec	NOT-ESTABLISHED	j279_02	100	0	100	0	81	16	9/9	rot-both-normal<20	
+_glMapGrid2d_Exec	RETURN-UNCOMPARED-NO-CONSUMER	j279_02	100	0	100	0	79	20	10/10	none	yes
+_glMapGrid2f_Exec	NOT-ESTABLISHED	j279_02	100	0	100	0	82	18	10/10	rot-both-normal<20	
+_glMapVertexAttrib1dARB_Exec	NO-EVIDENCE	j279_02	200	4	200	0	200	0	27/31	rot-both-normal<20,blocks 27/31,realDT>0	yes
+_glMapVertexAttrib1fARB_Exec	NOT-ESTABLISHED	j279_02	100	0	100	0	100	0	27/31	rot-both-normal<20,blocks 27/31	
+_glMapVertexAttrib2fARB_Exec	NOT-ESTABLISHED	j279_02	100	0	100	0	100	0	24/39	rot-both-normal<20,blocks 24/39	yes
+_glMaterialf_Exec	NOT-ESTABLISHED	j279_02	100	0	80	0	80	0	20/26	rot-both-normal<20,blocks 20/26	
+_glMateriali_Exec	NOT-ESTABLISHED	j279_02	100	0	100	0	100	0	11/26	rot-both-normal<20,blocks 11/26	
+_glMatrixMode_Exec	NOT-ESTABLISHED	j279_02	100	0	100	0	32	23	25/27	blocks 25/27	
+_glNormalPointer_Exec	NOT-ESTABLISHED	j279_02	100	0	57	0	43	0	13/40	rot-both-normal<20,blocks 13/40	
+_glOrtho_Exec	NOT-ESTABLISHED	j279_02	100	0	61	0	49	10	23/23	rot-both-normal<20	yes
+_glPNTrianglesiATIX_Exec	NOT-ESTABLISHED	j279_02	100	0	100	0	36	18	17/22	rot-both-normal<20,blocks 17/22	
+_glPixelMapfv_Exec	NOT-ESTABLISHED	j279_02	100	0	100	0	90	25	14/148	blocks 14/148	
+_glPixelMapuiv_Exec	NOT-ESTABLISHED	j279_02	100	0	100	0	82	11	14/108	rot-both-normal<20,blocks 14/108	
+_glPixelMapusv_Exec	NOT-ESTABLISHED	j279_02	100	0	100	0	87	16	14/108	rot-both-normal<20,blocks 14/108	
+_glPixelTransferf_Exec	NOT-ESTABLISHED	j279_02	100	0	100	0	87	39	68/125	blocks 68/125	
+_glPixelTransferi_Exec	NOT-ESTABLISHED	j279_02	100	0	100	0	88	43	69/126	blocks 69/126	
+_glPointSize_Exec	NOT-ESTABLISHED	j279_02	100	0	79	0	50	29	11/12	blocks 11/12	
+_glPopName_Exec	NOT-ESTABLISHED	j279_02	100	0	100	0	92	5	5/9	rot-both-normal<20,blocks 5/9	
+_glProgramEnvParameter4dvARB_Exec	NOT-ESTABLISHED	j279_02	100	0	79	0	81	22	16/19	blocks 16/19	
+_glProgramEnvParameter4fARB_Exec	NOT-ESTABLISHED	j279_02	100	0	74	0	82	24	16/19	blocks 16/19	
+_glProgramEnvParameter4fvARB_Exec	NOT-ESTABLISHED	j279_02	100	0	74	0	86	22	16/19	blocks 16/19	
+_glProgramStringARB_Exec	NOT-ESTABLISHED	j279_02	100	0	89	0	33	0	29/52	rot-both-normal<20,blocks 29/52	
