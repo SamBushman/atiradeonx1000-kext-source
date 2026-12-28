@@ -910,7 +910,10 @@ def main():
         changed = False
         for k, (cond, wit, bat) in comp.items():
             f = fn.get(k)
-            if f is None or (f['state'] in CLOSED and not (f['state'] == 'VERIFIED-DIFFERENTIAL' and k in SMTKEEP)) or f['state'] == 'DEVIATION-TESTED': continue   # coordinator Dec 18: a row proved by SMT keeps PROVEN-SEMANTIC; a differential close is recorded as supplementary evidence
+            if f is None or (f['state'] in CLOSED and not (f['state'] == 'VERIFIED-DIFFERENTIAL' and k in SMTKEEP)) or f['state'] == 'DEVIATION-TESTED': continue
+            if k in CTLPEND:
+                if f['state'] not in CLOSED + ('DEVIATION-TESTED', 'COVERED-CONTROLS-PENDING'): f['notes'].append(CTLPEND[k]); f['state'] = 'COVERED-CONTROLS-PENDING'
+                continue   # coordinator Dec 28: a row listed in controls_pending.tsv is held out of the SMT compositional tier too (its static proof cites an earlier head; carry rule)   # coordinator Dec 18: a row proved by SMT keeps PROVEN-SEMANTIC; a differential close is recorded as supplementary evidence
             _was_vd = f['state'] == 'VERIFIED-DIFFERENTIAL'
             _rn = ' '.join(f['notes'])
             _m = re.search(r'runs: (\S+)', _rn)
