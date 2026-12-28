@@ -1,0 +1,406 @@
+# AUTO spec (fork G, Dec 28 gen_auto.py): types derived from a linear dataflow scan of the stock disassembly of call-free GLEngine internal functions. RUN WITH FNFUZZ_FLOATARGS=1. Floats via randfill (<2.0), int/byte/half fields loaded by the function get small flag-like values, pointer fields point to child types.
+type A0_0 0x40
+  randfill 0 0x40 0x40000000
+type A0_1 0x40
+  randfill 0 0x40 0x40000000
+func _gleVectorNormalizeNO
+  arg 0 pick 0 1 2 3 4 8 0x1700 0x1701
+  arg 1 ptr A0_0
+  arg 2 ptr A0_1
+type A1_0 0x40
+  randfill 0 0x40 0x40000000
+func _gleCreateSurfaceLevel
+  arg 0 pick 0 1 2 3 4 8 0x1700 0x1701
+  arg 1 ptr A1_0
+  arg 2 pick 0 1 2 3 4 8 0x1700 0x1701
+  arg 3 pick 0 1 2 3 4 8 0x1700 0x1701
+  arg 4 pick 0 1 2 3 4 8 0x1700 0x1701
+  arg 5 pick 0 1 2 3 4 8 0x1700 0x1701
+type A2_3 0x400
+  randfill 0 0x400 0x40000000
+type A2_0 0x5160
+  randfill 0 0x5160 0x40000000
+  pick 0x5148 0 1 2 3 4 8 0x10 0x1701
+type A2_1 0x4d0
+  randfill 0 0x4d0 0x40000000
+  u16 0x4ba 0 3
+type A2_2 0x400
+  randfill 0 0x400 0x40000000
+  pick 0x4 0 1 2 3 4 8 0x10 0x1701
+func _glePPUnlogParameters
+  arg 0 ptr A2_0
+  arg 1 ptr A2_1
+  arg 2 pick 0 1 2 3 4 8 0x1700 0x1701
+  arg 3 ptr A2_2
+type A3_5 0x400
+  randfill 0 0x400 0x40000000
+  u8 0x14 0 3
+  u8 0x1c 0 3
+type A3_0 0x40
+  randfill 0 0x40 0x40000000
+  u8 0xc 0 3
+  u8 0xd 0 3
+  u8 0xe 0 3
+  u8 0x14 0 3
+  u8 0x1c 0 3
+type A3_1 0x400
+  randfill 0 0x400 0x40000000
+  pick 0x0 0 1 2 3 4 8 0x10 0x1701
+  ptr 0x4 A3_5
+type A3_2 0x400
+  randfill 0 0x400 0x40000000
+type A3_3 0x40
+  randfill 0 0x40 0x40000000
+type A3_4 0x40
+  randfill 0 0x40 0x40000000
+func _EstablishVertexFormat
+  arg 0 ptr A3_0
+  arg 1 ptr A3_1
+  arg 2 pick 0 1 2 3 4 8 0x1700 0x1701
+  arg 3 pick 0 1 2 3 4 8 0x1700 0x1701
+  arg 4 ptr A3_2
+  arg 5 ptr A3_3
+  arg 6 ptr A3_4
+type A4_0 0x3170
+  randfill 0 0x3170 0x40000000
+func _gleFogExp
+  arg 0 ptr A4_0
+type A5_2 0x50
+  randfill 0 0x50 0x40000000
+  pick 0x10 0 1 2 3 4 8 0x10 0x1701
+  u8 0x14 0 3
+  pick 0x20 0 1 2 3 4 8 0x10 0x1701
+  u8 0x25 0 3
+  u8 0x3c 0 3
+  u8 0x3d 0 3
+type A5_0 0x40
+  randfill 0 0x40 0x40000000
+  ptr 0x10 A5_2
+type A5_1 0x40
+  randfill 0 0x40 0x40000000
+func _gleGetObjectParameter
+  arg 0 pick 0 1 2 3 4 8 0x1700 0x1701
+  arg 1 ptr A5_0
+  arg 2 pick 0 1 2 3 4 8 0x1700 0x1701
+  arg 3 ptr A5_1
+type A6_3 0x510
+  randfill 0 0x510 0x40000000
+type A6_0 0x4690
+  randfill 0 0x4690 0x40000000
+  ptr 0x4674 A6_3
+type A6_1 0x400
+  randfill 0 0x400 0x40000000
+  pick 0x8 0 1 2 3 4 8 0x10 0x1701
+  u8 0xc 0 3
+  u8 0xd 0 3
+  u8 0x1c 0 3
+  u8 0x2b 0 3
+type A6_2 0x400
+  randfill 0 0x400 0x40000000
+  pick 0x0 0 1 2 3 4 8 0x10 0x1701
+  u16 0x4 0 3
+func _gleSetFunctionIDFromList
+  arg 0 ptr A6_0
+  arg 1 ptr A6_1
+  arg 2 ptr A6_2
+type A7_0 0x1ba0
+  randfill 0 0x1ba0 0x40000000
+type A7_1 0x90
+  randfill 0 0x90 0x40000000
+  pick 0x74 0 1 2 3 4 8 0x10 0x1701
+  pick 0x78 0 1 2 3 4 8 0x10 0x1701
+  u8 0x7c 0 3
+  u8 0x7e 0 3
+type A7_2 0x40
+  randfill 0 0x40 0x40000000
+type A7_3 0x90
+  randfill 0 0x90 0x40000000
+func _gleInterpolEyeNO0000
+  arg 0 ptr A7_0
+  arg 1 ptr A7_1
+  arg 2 ptr A7_2
+  arg 3 ptr A7_3
+type A8_0 0x1ba0
+  randfill 0 0x1ba0 0x40000000
+type A8_1 0x90
+  randfill 0 0x90 0x40000000
+  pick 0x74 0 1 2 3 4 8 0x10 0x1701
+  pick 0x78 0 1 2 3 4 8 0x10 0x1701
+  u8 0x7c 0 3
+  u8 0x7e 0 3
+type A8_2 0x60
+  randfill 0 0x60 0x40000000
+type A8_3 0x90
+  randfill 0 0x90 0x40000000
+func _gleInterpolEyeNO0010
+  arg 0 ptr A8_0
+  arg 1 ptr A8_1
+  arg 2 ptr A8_2
+  arg 3 ptr A8_3
+type A9_0 0x1ba0
+  randfill 0 0x1ba0 0x40000000
+type A9_1 0xa0
+  randfill 0 0xa0 0x40000000
+  pick 0x74 0 1 2 3 4 8 0x10 0x1701
+  pick 0x78 0 1 2 3 4 8 0x10 0x1701
+  u8 0x7c 0 3
+  u8 0x7e 0 3
+  u8 0x7f 0 3
+type A9_2 0xa0
+  randfill 0 0xa0 0x40000000
+  u8 0x7f 0 3
+type A9_3 0xa0
+  randfill 0 0xa0 0x40000000
+func _gleInterpolEyeNO0100
+  arg 0 ptr A9_0
+  arg 1 ptr A9_1
+  arg 2 ptr A9_2
+  arg 3 ptr A9_3
+type A10_0 0x1ba0
+  randfill 0 0x1ba0 0x40000000
+type A10_1 0xa0
+  randfill 0 0xa0 0x40000000
+  pick 0x74 0 1 2 3 4 8 0x10 0x1701
+  pick 0x78 0 1 2 3 4 8 0x10 0x1701
+  u8 0x7c 0 3
+  u8 0x7e 0 3
+type A10_2 0xa0
+  randfill 0 0xa0 0x40000000
+type A10_3 0xa0
+  randfill 0 0xa0 0x40000000
+func _gleInterpolEyeNO0100w
+  arg 0 ptr A10_0
+  arg 1 ptr A10_1
+  arg 2 ptr A10_2
+  arg 3 ptr A10_3
+type A11_0 0x1ba0
+  randfill 0 0x1ba0 0x40000000
+type A11_1 0xa0
+  randfill 0 0xa0 0x40000000
+  pick 0x74 0 1 2 3 4 8 0x10 0x1701
+  pick 0x78 0 1 2 3 4 8 0x10 0x1701
+  u8 0x7c 0 3
+  u8 0x7e 0 3
+  u8 0x7f 0 3
+type A11_2 0xa0
+  randfill 0 0xa0 0x40000000
+  u8 0x7f 0 3
+type A11_3 0xa0
+  randfill 0 0xa0 0x40000000
+func _gleInterpolEyeNO0110
+  arg 0 ptr A11_0
+  arg 1 ptr A11_1
+  arg 2 ptr A11_2
+  arg 3 ptr A11_3
+type A12_0 0x1ba0
+  randfill 0 0x1ba0 0x40000000
+type A12_1 0xa0
+  randfill 0 0xa0 0x40000000
+  pick 0x74 0 1 2 3 4 8 0x10 0x1701
+  pick 0x78 0 1 2 3 4 8 0x10 0x1701
+  u8 0x7c 0 3
+  u8 0x7e 0 3
+type A12_2 0xa0
+  randfill 0 0xa0 0x40000000
+type A12_3 0xa0
+  randfill 0 0xa0 0x40000000
+func _gleInterpolEyeNO0110w
+  arg 0 ptr A12_0
+  arg 1 ptr A12_1
+  arg 2 ptr A12_2
+  arg 3 ptr A12_3
+type A13_0 0x5170
+  randfill 0 0x5170 0x40000000
+  pick 0x5150 0 1 2 3 4 8 0x10 0x1701
+type A13_1 0x400
+  randfill 0 0x400 0x40000000
+  pick 0x74 0 1 2 3 4 8 0x10 0x1701
+  pick 0x78 0 1 2 3 4 8 0x10 0x1701
+  u8 0x7c 0 3
+  u8 0x7e 0 3
+  u8 0x7f 0 3
+type A13_2 0x400
+  randfill 0 0x400 0x40000000
+  u8 0x7f 0 3
+type A13_3 0x400
+  randfill 0 0x400 0x40000000
+func _gleInterpolEyeNO0200
+  arg 0 ptr A13_0
+  arg 1 ptr A13_1
+  arg 2 ptr A13_2
+  arg 3 ptr A13_3
+type A14_0 0x5170
+  randfill 0 0x5170 0x40000000
+  pick 0x5150 0 1 2 3 4 8 0x10 0x1701
+type A14_1 0x400
+  randfill 0 0x400 0x40000000
+  pick 0x74 0 1 2 3 4 8 0x10 0x1701
+  pick 0x78 0 1 2 3 4 8 0x10 0x1701
+  u8 0x7c 0 3
+  u8 0x7e 0 3
+type A14_2 0x400
+  randfill 0 0x400 0x40000000
+type A14_3 0x400
+  randfill 0 0x400 0x40000000
+func _gleInterpolEyeNO0200w
+  arg 0 ptr A14_0
+  arg 1 ptr A14_1
+  arg 2 ptr A14_2
+  arg 3 ptr A14_3
+type A15_0 0x5170
+  randfill 0 0x5170 0x40000000
+  pick 0x5150 0 1 2 3 4 8 0x10 0x1701
+type A15_1 0x400
+  randfill 0 0x400 0x40000000
+  pick 0x74 0 1 2 3 4 8 0x10 0x1701
+  pick 0x78 0 1 2 3 4 8 0x10 0x1701
+  u8 0x7c 0 3
+  u8 0x7e 0 3
+  u8 0x7f 0 3
+type A15_2 0x400
+  randfill 0 0x400 0x40000000
+  u8 0x7f 0 3
+type A15_3 0x400
+  randfill 0 0x400 0x40000000
+func _gleInterpolEyeNO0210
+  arg 0 ptr A15_0
+  arg 1 ptr A15_1
+  arg 2 ptr A15_2
+  arg 3 ptr A15_3
+type A16_0 0x5170
+  randfill 0 0x5170 0x40000000
+  pick 0x5150 0 1 2 3 4 8 0x10 0x1701
+type A16_1 0x400
+  randfill 0 0x400 0x40000000
+  pick 0x74 0 1 2 3 4 8 0x10 0x1701
+  pick 0x78 0 1 2 3 4 8 0x10 0x1701
+  u8 0x7c 0 3
+  u8 0x7e 0 3
+type A16_2 0x400
+  randfill 0 0x400 0x40000000
+type A16_3 0x400
+  randfill 0 0x400 0x40000000
+func _gleInterpolEyeNO0210w
+  arg 0 ptr A16_0
+  arg 1 ptr A16_1
+  arg 2 ptr A16_2
+  arg 3 ptr A16_3
+type A17_0 0x1ba0
+  randfill 0 0x1ba0 0x40000000
+type A17_1 0x90
+  randfill 0 0x90 0x40000000
+  u8 0x7c 0 3
+  u8 0x7e 0 3
+type A17_2 0x50
+  randfill 0 0x50 0x40000000
+type A17_3 0x90
+  randfill 0 0x90 0x40000000
+func _gleInterpolEyeNO1000
+  arg 0 ptr A17_0
+  arg 1 ptr A17_1
+  arg 2 ptr A17_2
+  arg 3 ptr A17_3
+type A18_0 0x1ba0
+  randfill 0 0x1ba0 0x40000000
+type A18_1 0x90
+  randfill 0 0x90 0x40000000
+  pick 0x74 0 1 2 3 4 8 0x10 0x1701
+  pick 0x78 0 1 2 3 4 8 0x10 0x1701
+  u8 0x7c 0 3
+  u8 0x7e 0 3
+type A18_2 0x60
+  randfill 0 0x60 0x40000000
+type A18_3 0x90
+  randfill 0 0x90 0x40000000
+func _gleInterpolEyeNO1001
+  arg 0 ptr A18_0
+  arg 1 ptr A18_1
+  arg 2 ptr A18_2
+  arg 3 ptr A18_3
+type A19_0 0x1ba0
+  randfill 0 0x1ba0 0x40000000
+type A19_1 0x90
+  randfill 0 0x90 0x40000000
+  u8 0x7c 0 3
+  u8 0x7e 0 3
+type A19_2 0x60
+  randfill 0 0x60 0x40000000
+type A19_3 0x90
+  randfill 0 0x90 0x40000000
+func _gleInterpolEyeNO1010
+  arg 0 ptr A19_0
+  arg 1 ptr A19_1
+  arg 2 ptr A19_2
+  arg 3 ptr A19_3
+type A20_0 0x1ba0
+  randfill 0 0x1ba0 0x40000000
+type A20_1 0x90
+  randfill 0 0x90 0x40000000
+  pick 0x74 0 1 2 3 4 8 0x10 0x1701
+  pick 0x78 0 1 2 3 4 8 0x10 0x1701
+  u8 0x7c 0 3
+  u8 0x7e 0 3
+type A20_2 0x60
+  randfill 0 0x60 0x40000000
+type A20_3 0x90
+  randfill 0 0x90 0x40000000
+func _gleInterpolEyeNO1011
+  arg 0 ptr A20_0
+  arg 1 ptr A20_1
+  arg 2 ptr A20_2
+  arg 3 ptr A20_3
+type A21_0 0x1ba0
+  randfill 0 0x1ba0 0x40000000
+type A21_1 0xa0
+  randfill 0 0xa0 0x40000000
+  pick 0x74 0 1 2 3 4 8 0x10 0x1701
+  pick 0x78 0 1 2 3 4 8 0x10 0x1701
+  u8 0x7c 0 3
+  u8 0x7e 0 3
+  u8 0x7f 0 3
+type A21_2 0xa0
+  randfill 0 0xa0 0x40000000
+  u8 0x7f 0 3
+type A21_3 0xa0
+  randfill 0 0xa0 0x40000000
+func _gleInterpolEyeNO1101
+  arg 0 ptr A21_0
+  arg 1 ptr A21_1
+  arg 2 ptr A21_2
+  arg 3 ptr A21_3
+type A22_0 0x1ba0
+  randfill 0 0x1ba0 0x40000000
+type A22_1 0xa0
+  randfill 0 0xa0 0x40000000
+  pick 0x74 0 1 2 3 4 8 0x10 0x1701
+  pick 0x78 0 1 2 3 4 8 0x10 0x1701
+  u8 0x7c 0 3
+  u8 0x7e 0 3
+type A22_2 0xa0
+  randfill 0 0xa0 0x40000000
+type A22_3 0xa0
+  randfill 0 0xa0 0x40000000
+func _gleInterpolEyeNO1101w
+  arg 0 ptr A22_0
+  arg 1 ptr A22_1
+  arg 2 ptr A22_2
+  arg 3 ptr A22_3
+type A23_0 0x1ba0
+  randfill 0 0x1ba0 0x40000000
+type A23_1 0xa0
+  randfill 0 0xa0 0x40000000
+  pick 0x74 0 1 2 3 4 8 0x10 0x1701
+  pick 0x78 0 1 2 3 4 8 0x10 0x1701
+  u8 0x7c 0 3
+  u8 0x7e 0 3
+  u8 0x7f 0 3
+type A23_2 0xa0
+  randfill 0 0xa0 0x40000000
+  u8 0x7f 0 3
+type A23_3 0xa0
+  randfill 0 0xa0 0x40000000
+func _gleInterpolEyeNO1111
+  arg 0 ptr A23_0
+  arg 1 ptr A23_1
+  arg 2 ptr A23_2
+  arg 3 ptr A23_3
