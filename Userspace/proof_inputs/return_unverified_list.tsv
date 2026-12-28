@@ -21,8 +21,6 @@ GLDriver	LoopIndexedOutputSet__dtor
 GLDriver	LoopIndexedSet__dtor
 GLDriver	LoopInfo__init
 GLDriver	LoopRegister__dtor
-GLDriver	OpcodeSetup__mode5
-GLDriver	OpcodeSetup__mode8
 GLDriver	Program__assignVectorSlot
 GLDriver	Program__markHwRegUsed
 GLDriver	R300MachineAssembler__setAluSourceAddresses
@@ -35,8 +33,6 @@ GLDriver	R520MachineAssembler__vslot79_setTexCompareFlags
 GLDriver	R520MachineAssembler__writeHeaderRecord
 GLDriver	RegAlloc__clearBit430
 GLDriver	SelectWord__compose
-GLDriver	TempValue__ctor_124938
-GLDriver	TempValue__ctor_124e04
 GLDriver	WriteMask__fromSelectWord
 GLDriver	WriteMask__fromUsedLanes
 GLDriver	arbEmitRecord1Src_op02

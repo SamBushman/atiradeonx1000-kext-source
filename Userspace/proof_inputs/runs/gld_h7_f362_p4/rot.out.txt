@@ -1,0 +1,32 @@
+DT R300VMachineAssembler__vslot44_endLoopBody trial 6 mode 0: stock st=0 r3=50001000 dg=56b39173 | rebuilt st=0 r3=50001000 dg=4766c5ad | args 50001000 0 500171c8 8b9 6
+DT R300VMachineAssembler__vslot44_endLoopBody trial 7 mode 0: stock st=0 r3=50001000 dg=cf89f35c | rebuilt st=0 r3=50001000 dg=303d0ecd | args 50001000 80000000 fffffff3 1832aad9 50021614
+DT R300VMachineAssembler__vslot44_endLoopBody trial 12 mode 0: stock st=0 r3=50001000 dg=947dc6d6 | rebuilt st=0 r3=50001000 dg=fb304a3f | args 50001000 5001efe4 0 5dbf23b7 4
+DT R300VMachineAssembler__vslot44_endLoopBody trial 16 mode 0: stock st=0 r3=50001000 dg=fc61feae | rebuilt st=0 r3=50001000 dg=4c9e0bab | args 50001000 c 0 8ca15312 0
+DT R300VMachineAssembler__vslot44_endLoopBody trial 27 mode 0: stock st=0 r3=50001000 dg=4a396ef1 | rebuilt st=0 r3=50001000 dg=87f0652a | args 50001000 0 721130a8 d1cbe0ed 0
+DT R300VMachineAssembler__vslot44_endLoopBody trial 32 mode 0: stock st=0 r3=50001000 dg=8656359b | rebuilt st=0 r3=50001000 dg=5ef87beb | args 50001000 0 5 0 fffffff2
+DT R300VMachineAssembler__vslot44_endLoopBody trial 34 mode 0: stock st=0 r3=50001000 dg=cbb884c9 | rebuilt st=0 r3=50001000 dg=670210ac | args 50001000 a d5d 0 fffffff7
+DT R300VMachineAssembler__vslot44_endLoopBody trial 36 mode 0: stock st=0 r3=50001000 dg=bf4424e4 | rebuilt st=0 r3=50001000 dg=4b2a0a5e | args 50001000 500152e4 500245d4 1acff8f4 8
+DT R300VMachineAssembler__vslot44_endLoopBody trial 43 mode 0: stock st=0 r3=50001000 dg=b26f1995 | rebuilt st=0 r3=50001000 dg=237ca9d7 | args 50001000 1000 84ed64cd 0 0
+DT R300VMachineAssembler__vslot44_endLoopBody trial 51 mode 0: stock st=0 r3=50001000 dg=f46c2813 | rebuilt st=0 r3=50001000 dg=fb08e237 | args 50001000 0 0 0 0
+DT R300VMachineAssembler__vslot44_endLoopBody trial 52 mode 0: stock st=0 r3=50001000 dg=18365e45 | rebuilt st=0 r3=50001000 dg=7d526e3a | args 50001000 fffffffd a 7fffffff 4076179b
+DT R300VMachineAssembler__vslot44_endLoopBody trial 53 mode 0: stock st=0 r3=50001000 dg=9b379926 | rebuilt st=0 r3=50001000 dg=e17c3af9 | args 50001000 50024354 ef1 fffffff4 2
+DT R300VMachineAssembler__vslot44_endLoopBody trial 54 mode 0: stock st=0 r3=50001000 dg=a062cad3 | rebuilt st=0 r3=50001000 dg=6b164838 | args 50001000 fffffff2 0 fd6695e 7ffff
+DT R300VMachineAssembler__vslot44_endLoopBody trial 55 mode 0: stock st=0 r3=50001000 dg=864bd607 | rebuilt st=0 r3=50001000 dg=a016d89d | args 50001000 1ffff 4 2 fffffff8
+DT R300VMachineAssembler__vslot44_endLoopBody trial 58 mode 0: stock st=0 r3=50001000 dg=bda40409 | rebuilt st=0 r3=50001000 dg=e404cbfd | args 50001000 50008e48 0 0 0
+DT R300VMachineAssembler__vslot44_endLoopBody trial 59 mode 0: stock st=0 r3=50001000 dg=a73a4414 | rebuilt st=0 r3=50001000 dg=026ce4d2 | args 50001000 3 8 fffffff6 0
+DT R300VMachineAssembler__vslot44_endLoopBody trial 64 mode 0: stock st=0 r3=50001000 dg=df68f176 | rebuilt st=0 r3=50001000 dg=27180884 | args 50001000 5000acc4 0 fffffff0 0
+DT R300VMachineAssembler__vslot44_endLoopBody trial 65 mode 0: stock st=0 r3=50001000 dg=4a2fef5d | rebuilt st=0 r3=50001000 dg=8cc7650a | args 50001000 fffffff3 80000000 0 d51ae6a6
+DT R300VMachineAssembler__vslot44_endLoopBody trial 67 mode 0: stock st=0 r3=50001000 dg=325dcada | rebuilt st=0 r3=50001000 dg=a15cce79 | args 50001000 394 ffffffff 0 e
+DT R300VMachineAssembler__vslot44_endLoopBody trial 68 mode 0: stock st=0 r3=50001000 dg=b4b2ea6a | rebuilt st=0 r3=50001000 dg=143cd11e | args 50001000 fffffff0 50015108 9 d
+DT R300VMachineAssembler__vslot44_endLoopBody trial 72 mode 0: stock st=0 r3=50001000 dg=fc5e9912 | rebuilt st=0 r3=50001000 dg=06df8dac | args 50001000 7 9f4 d 9ec5789c
+DT R300VMachineAssembler__vslot44_endLoopBody trial 78 mode 0: stock st=0 r3=50001000 dg=c0e7a9ec | rebuilt st=0 r3=50001000 dg=1e54c3be | args 50001000 0 100 fffffff1 f
+DT R300VMachineAssembler__vslot44_endLoopBody trial 81 mode 0: stock st=0 r3=50001000 dg=84614e2a | rebuilt st=0 r3=50001000 dg=561effe6 | args 50001000 fffffff5 c1a88846 5001d28c ffffffff
+DT R300VMachineAssembler__vslot44_endLoopBody trial 86 mode 0: stock st=0 r3=50001000 dg=1edec665 | rebuilt st=0 r3=50001000 dg=4a8f195c | args 50001000 44e 9 100000 accebe
+DT R300VMachineAssembler__vslot44_endLoopBody trial 88 mode 0: stock st=0 r3=50001000 dg=2250c009 | rebuilt st=0 r3=50001000 dg=d5aa5f71 | args 50001000 50003a90 7ffffff d1693f74 a43
+DT R300VMachineAssembler__vslot44_endLoopBody trial 89 mode 0: stock st=0 r3=50001000 dg=871cd721 | rebuilt st=0 r3=50001000 dg=0bb57184 | args 50001000 0 8000000 40000000 fffffffc
+DT R300VMachineAssembler__vslot44_endLoopBody trial 91 mode 0: stock st=0 r3=50001000 dg=836f3078 | rebuilt st=0 r3=50001000 dg=9f6c17f5 | args 50001000 50010c6c 0 8 4fa418cb
+DIFF R300VMachineAssembler__vslot44_endLoopBody 19a954 (0->i, 100 trials: 27 differ, 73 agree) trial 6 mode 0: stock st=0 r3=50001000 f1=0000000000000000 dg=56b39173 | rebuilt st=0 r3=50001000 f1=0000000000000000 dg=4766c5ad | args 50001000 0 500171c8 8b9 6 | dargs 3fe0000000000000 3f340dd3fe1975f3 4092af6db6db6db7 3fe8000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DIFF R300VMachineAssembler__vslot46_leaveLoop 19aa7c (0->i, 100 trials: 19 differ, 81 agree) trial 1 mode 0: stock st=0 r3=50001000 f1=0000000000000000 dg=d7307848 | rebuilt st=0 r3=50001000 f1=0000000000000000 dg=6b9229a4 | args 50001000 0 7 0 500053d4 | dargs 3ff0000000000000 3f3461b6d43d0396 0000000000000000 0000000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+lazystock2: 154 second stock runs skipped (trials where stock and rebuilt agreed)
+fnfuzz: 2 functions, 200 trials (each: stock twice + rebuilt); 2 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL

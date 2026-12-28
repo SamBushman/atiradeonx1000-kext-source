@@ -545,3 +545,7 @@ libGLProgrammability	TPPStreamCompiler__newTemporary
 libGLProgrammability	TPPStreamCompiler__getPosition
 GLDriver	Vector__elementRefGrow
 GLDriver	Vector__insertAt
+GLDriver	OpcodeSetup__mode5
+GLDriver	OpcodeSetup__mode8
+GLDriver	TempValue__ctor_124938
+GLDriver	TempValue__ctor_124e04
