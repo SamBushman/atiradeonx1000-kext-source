@@ -900,7 +900,7 @@ libGLProgrammability	TPPStreamCompiler__getTableString	VERIFIED-DIFFERENTIAL	tie
 libGLProgrammability	TPPStreamCompiler__newTemporary	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
 libGLProgrammability	TPPStreamCompiler__reset	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
 libGLProgrammability	TParseContext__recover	VERIFIED-DIFFERENTIAL	tier2-stream-identical	e548fc14:0	0
-libGLProgrammability	TParseContext__unaryOpError	NOT-ESTABLISHED	INSUFFICIENT	5062a153:1,fbb8ab13:1	1
+libGLProgrammability	TParseContext__unaryOpError	VERIFIED-DIFFERENTIAL	tier2-stream-identical	17b6fbb0:0,5062a153:1,fbb8ab13:1	0,1
 libGLProgrammability	TParseContext__voidErrorCheck	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,cc02624b:0,fbb8ab13:0	0
 libGLProgrammability	TPoolAllocator__popAll	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
 libGLProgrammability	TPoolAllocator__push	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0

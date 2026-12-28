@@ -17,3 +17,7 @@ GLDriver addr 3935, class 4 (3 DIFF-LEN->DIFF, 1 DIFF->DIFF-LEN; VD 3, NE 1); VA
 libGL addr 3, class 4: dyld_stub_binding_helper, _restf26, _savef26, _savef28 IDENT->DIFF/DIFF-LEN: all four are PROVEN-STATIC rows; with the 6b3df3d6 image the compiler-helper bodies differ (head _restf26 16B vs stock 36B), so the generator would DEMOTE 4 PROVEN-STATIC -> UNCOVERED (needs state_moves).
 The committed libGL static tier appears computed against local image d387cb69 (data/head/libGL.dylib), which is not the head of record 6b3df3d6.
 Trial generator runs (each corpus alone, then reverted): GLEngine, GLDriver, VA, GA: no demotion/rejection, headline unchanged (strict 2653 + DT 159 = 2812); libGL: 4 demotions without state_moves entries (above).
+
+## unaryOpError credited (Dec 28)
+Run glp_h7_f312_tpc (j312, v6 spec cdde7545, 100 trials, image sbs 17b6fbb0583d1ae108e00a0e9f4421c4): TParseContext::unaryOpError typed i; real DT 0, same-copy 0, rot both-normal 100, own blocks 2/2 (cov_hits); raw outs in runs/glp_h7_f312_tpc/outs.
+head_stream_diff.tsv row libGLProgrammability 17b6fbb0 -> 076704cf '*' 0: G byte comparison (sbs 17b6fbb0 vs glprog 076704cf: same build, __DATA identical, __TEXT differs only in Mach-O header/install name, all function and data addresses equal; coordinator ruling Dec 28). Head address now 0x201d0 (nm of 076704cf). The wildcard changes no other row (headline moved only +1 strict).
