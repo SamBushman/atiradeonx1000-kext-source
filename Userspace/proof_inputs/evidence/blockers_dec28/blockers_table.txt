@@ -1,0 +1,14 @@
+2073 no ledger row / no run {'GLEngine/NO': 149, 'GLDriver/NO': 1867, 'libGLProgrammability/NO': 57}
+1982 coverage short (blocks uncovered) {'GLEngine/NO': 540, 'GLDriver/NO': 1092, 'libGLProgrammability/NO': 344, 'GA/NO': 2, 'VA/NO': 4}
+414 agreement only / uninformative (needs spec + controls) {'GLEngine/NO': 205, 'GLDriver/NO': 194, 'libGLProgrammability/NO': 5, 'GA/NO': 2, 'VA/NO': 8}
+403 retype needed (typed v but r3/f1 defined) {'GLEngine/NO': 343, 'GLDriver/NO': 47, 'GA/NO': 4, 'VA/NO': 7, 'libGL/NO': 2}
+233 never entered by any test (unreached) {'libGLProgrammability/NO': 233}
+227 controls/ret audit pending {'GLEngine/NO': 17, 'GLDriver/NO': 17, 'libGLProgrammability/NO': 193}
+139 run on old head (rerun on current head) {'GLEngine/NO': 139}
+106 DIFF in head run, unclassified (G) {'GLEngine/NO': 5, 'GLDriver/NO': 71, 'libGLProgrammability/NO': 30}
+106 other {'GLDriver/NO': 6, 'libGLProgrammability/NO': 94, 'GA/NO': 4, 'VA/NO': 2}
+90 float/double param not typed (sigdecl gate) {'GLEngine/NO': 86, 'GLDriver/NO': 1, 'libGLProgrammability/NO': 3}
+80 unowned-text hole (no function owner) {'GLEngine/NO': 80}
+51 return-not-compared pending (RUC candidate/typed) {'GLEngine/NO': 3, 'GLDriver/NO': 9, 'libGLProgrammability/NO': 37, 'GA/NO': 1, 'VA/NO': 1}
+23 entry-level only (no per-function test) {'GLEngine/NO': 1, 'GLDriver/NO': 5, 'libGLProgrammability/NO': 17}
+total 5927
