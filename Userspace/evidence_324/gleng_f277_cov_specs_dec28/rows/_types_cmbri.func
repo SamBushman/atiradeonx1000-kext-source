@@ -1,0 +1,2 @@
+type CMBRI 0x120
+  set 0x98 8
