@@ -126,7 +126,6 @@ GLDriver	R300VMachineAssembler__vslot49_advanceInstruction	PROVEN-STATIC	tier2-s
 GLDriver	R300VSchedModel__vslot2_reset	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	R520MachineAssembler__clearCurrentRecord	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	R520MachineAssembler__initNopAluRecord	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
-GLDriver	R520MachineAssembler__setRsTexCoordFields	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	R520MachineAssembler__vslot59_selectForSrcpSwizzle	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	R520MachineAssembler__vslot60_selectForSrcpComponent	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	R520MachineAssembler__vslot61_selectForAlphaSource	PROVEN-SEMANTIC	INSUFFICIENT	bb5744bd:0	0

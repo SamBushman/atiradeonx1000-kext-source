@@ -177,3 +177,5 @@ GLEngine	_gleOptimizeDisplayListCreateHashTable
 GLEngine	_gleSelectVertexAddMaterialFunc
 GLEngine	_gleShareEnableHashTable
 GLEngine	_gleUpdateEvalData
+GLDriver	R520MachineAssembler__setRsColorFields
+GLDriver	R520MachineAssembler__setRsTexCoordFields

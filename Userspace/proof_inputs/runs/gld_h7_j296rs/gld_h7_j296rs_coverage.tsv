@@ -1,0 +1,3 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+0	R520MachineAssembler__setRsColorFields	1	1	-	-
+1	R520MachineAssembler__setRsTexCoordFields	1	1	-	-
