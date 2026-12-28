@@ -1,9 +1,9 @@
-@clone EX_CTXAa DRE_CTXA__glDrawRangeElements_Exec
+@clone EX_CTXAa DRE_CTXA_EX
 @sub ptr 0x4a60=>ptr 0x4a60 DREOBJ
-@clone EX_CTXBa DRE_CTXB__glDrawRangeElements_Exec
+@clone EX_CTXBa DRE_CTXB_EX
 @sub ptr 0x4a60=>ptr 0x4a60 DREOBJ
 func _glDrawRangeElements_Exec
-  arg 0 ptr DRE_CTXA__glDrawRangeElements_Exec
+  arg 0 ptr DRE_CTXA_EX
   arg 1 pick 0 1 4 7
   arg 2 pick 0 1 2
   arg 3 pick 0 1 2 3
@@ -11,7 +11,7 @@ func _glDrawRangeElements_Exec
   arg 5 pick 0x1403 0x1401 0x1405 0x1404 0x1406
   arg 6 ptr CX_DATA
 func _glDrawRangeElements_Exec
-  arg 0 ptr DRE_CTXB__glDrawRangeElements_Exec
+  arg 0 ptr DRE_CTXB_EX
   arg 1 pick 0 1 4 7
   arg 2 pick 0 1 2
   arg 3 pick 0 1 2 3

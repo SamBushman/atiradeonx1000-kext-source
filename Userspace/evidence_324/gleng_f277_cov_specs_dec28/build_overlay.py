@@ -47,3 +47,6 @@ for b in blocks:
 o+=funcs
 open(out,'w').write('\n'.join(o)+'\n')
 print(len(mine),'rows replaced')
+import subprocess,sys as _s,os as _o
+_r=subprocess.run([_s.executable,_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),'..','spec_lint_dec28','spec_lint.py'),out])
+if _r.returncode: print('spec_lint FAILED: spec NOT to be handed to H'); _s.exit(1)

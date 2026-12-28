@@ -1,0 +1,163 @@
+ok   ./Userspace/evidence_324/final_stage/gld59/specs/gld_block_v1.spec
+ok   ./Userspace/evidence_324/final_stage/gld59/specs/gld_ctor_v2.spec
+ok   ./Userspace/evidence_324/final_stage/gld59/specs/gld_dlist_a2.spec
+ok   ./Userspace/evidence_324/final_stage/gld59/specs/gld_dlist_a.spec
+ok   ./Userspace/evidence_324/final_stage/gld59/specs/gld_dlist_b.spec
+ok   ./Userspace/evidence_324/final_stage/gld59/specs/gld_dtor_v1.spec
+ok   ./Userspace/evidence_324/final_stage/gld59/specs/gld_ffvp_v1.spec
+ok   ./Userspace/evidence_324/final_stage/gld59/specs/gld_init_v1.spec
+ok   ./Userspace/evidence_324/final_stage/gld59/specs/gld_init_v2.spec
+ok   ./Userspace/evidence_324/final_stage/gld59/specs/gld_loop_v1.spec
+ok   ./Userspace/evidence_324/final_stage/gld59/specs/gld_nullthis_v1.spec
+ok   ./Userspace/evidence_324/final_stage/gld59/specs/gld_nullthis_v2.spec
+ok   ./Userspace/evidence_324/final_stage/gld59/specs/gld_operand_v1.spec
+ok   ./Userspace/evidence_324/final_stage/gld59/specs/gld_operand_v2.spec
+ok   ./Userspace/evidence_324/final_stage/gld59/specs/gld_operand_v3.spec
+ok   ./Userspace/evidence_324/final_stage/gld59/specs/gld_unhit_v1.spec
+ok   ./Userspace/evidence_324/final_stage/gld59/specs/gld_vreg_v1.spec
+ok   ./Userspace/evidence_324/gld_program_g4p_dec28/gen4_Program.spec
+ok   ./Userspace/evidence_324/gleng_4rows_specs_dec28/glAreTexturesResident_Exec_g4.spec
+ok   ./Userspace/evidence_324/gleng_4rows_specs_dec28/glBindVertexArrayEXT_Exec_g4.spec
+ok   ./Userspace/evidence_324/gleng_4rows_specs_dec28/glDeleteLists_Exec_g4.spec
+ok   ./Userspace/evidence_324/gleng_4rows_specs_dec28/gleVtxLightFastRGBABackPtr_g4.spec
+ok   ./Userspace/evidence_324/gleng_f277_cov_specs_dec28/baseline_famF27.spec
+FAIL ./Userspace/evidence_324/gleng_f277_cov_specs_dec28/ov10.spec
+    line 4309: type name of 38 chars > 31: DRE_CTXA__glDrawRangeElements_CVA_Exec
+    line 4371: type name of 38 chars > 31: DRE_CTXB__glDrawRangeElements_CVA_Exec
+    line 4433: type name of 34 chars > 31: DRE_CTXA__glDrawRangeElements_Exec
+    line 4495: type name of 34 chars > 31: DRE_CTXB__glDrawRangeElements_Exec
+    line 6321: arg tname of 38 chars > 31: DRE_CTXA__glDrawRangeElements_CVA_Exec
+    line 6329: arg tname of 38 chars > 31: DRE_CTXB__glDrawRangeElements_CVA_Exec
+    line 6338: arg tname of 34 chars > 31: DRE_CTXA__glDrawRangeElements_Exec
+    line 6346: arg tname of 34 chars > 31: DRE_CTXB__glDrawRangeElements_Exec
+FAIL ./Userspace/evidence_324/gleng_f277_cov_specs_dec28/ov11.spec
+    line 4309: type name of 38 chars > 31: DRE_CTXA__glDrawRangeElements_CVA_Exec
+    line 4371: type name of 38 chars > 31: DRE_CTXB__glDrawRangeElements_CVA_Exec
+    line 4433: type name of 34 chars > 31: DRE_CTXA__glDrawRangeElements_Exec
+    line 4495: type name of 34 chars > 31: DRE_CTXB__glDrawRangeElements_Exec
+    line 6576: arg tname of 38 chars > 31: DRE_CTXA__glDrawRangeElements_CVA_Exec
+    line 6584: arg tname of 38 chars > 31: DRE_CTXB__glDrawRangeElements_CVA_Exec
+    line 6593: arg tname of 34 chars > 31: DRE_CTXA__glDrawRangeElements_Exec
+    line 6601: arg tname of 34 chars > 31: DRE_CTXB__glDrawRangeElements_Exec
+ok   ./Userspace/evidence_324/gleng_f277_cov_specs_dec28/ov12r.spec
+FAIL ./Userspace/evidence_324/gleng_f277_cov_specs_dec28/ov12.spec
+    line 4309: type name of 38 chars > 31: DRE_CTXA__glDrawRangeElements_CVA_Exec
+    line 4371: type name of 38 chars > 31: DRE_CTXB__glDrawRangeElements_CVA_Exec
+    line 4433: type name of 34 chars > 31: DRE_CTXA__glDrawRangeElements_Exec
+    line 4495: type name of 34 chars > 31: DRE_CTXB__glDrawRangeElements_Exec
+    line 6321: arg tname of 38 chars > 31: DRE_CTXA__glDrawRangeElements_CVA_Exec
+    line 6329: arg tname of 38 chars > 31: DRE_CTXB__glDrawRangeElements_CVA_Exec
+    line 6338: arg tname of 34 chars > 31: DRE_CTXA__glDrawRangeElements_Exec
+    line 6346: arg tname of 34 chars > 31: DRE_CTXB__glDrawRangeElements_Exec
+FAIL ./Userspace/evidence_324/gleng_f277_cov_specs_dec28/ov13.spec
+    line 4309: type name of 38 chars > 31: DRE_CTXA__glDrawRangeElements_CVA_Exec
+    line 4371: type name of 38 chars > 31: DRE_CTXB__glDrawRangeElements_CVA_Exec
+    line 4433: type name of 34 chars > 31: DRE_CTXA__glDrawRangeElements_Exec
+    line 4495: type name of 34 chars > 31: DRE_CTXB__glDrawRangeElements_Exec
+    line 6307: arg tname of 38 chars > 31: DRE_CTXA__glDrawRangeElements_CVA_Exec
+    line 6315: arg tname of 38 chars > 31: DRE_CTXB__glDrawRangeElements_CVA_Exec
+    line 6324: arg tname of 34 chars > 31: DRE_CTXA__glDrawRangeElements_Exec
+    line 6332: arg tname of 34 chars > 31: DRE_CTXB__glDrawRangeElements_Exec
+ok   ./Userspace/evidence_324/gleng_f277_cov_specs_dec28/ov1.spec
+ok   ./Userspace/evidence_324/gleng_f277_cov_specs_dec28/ov2.spec
+ok   ./Userspace/evidence_324/gleng_f277_cov_specs_dec28/ov3.spec
+FAIL ./Userspace/evidence_324/gleng_f277_cov_specs_dec28/ov4.spec
+    line 4309: type name of 38 chars > 31: DRE_CTXA__glDrawRangeElements_CVA_Exec
+    line 4371: type name of 38 chars > 31: DRE_CTXB__glDrawRangeElements_CVA_Exec
+    line 4433: type name of 34 chars > 31: DRE_CTXA__glDrawRangeElements_Exec
+    line 4495: type name of 34 chars > 31: DRE_CTXB__glDrawRangeElements_Exec
+    line 6010: arg tname of 38 chars > 31: DRE_CTXA__glDrawRangeElements_CVA_Exec
+    line 6018: arg tname of 38 chars > 31: DRE_CTXB__glDrawRangeElements_CVA_Exec
+    line 6027: arg tname of 34 chars > 31: DRE_CTXA__glDrawRangeElements_Exec
+    line 6035: arg tname of 34 chars > 31: DRE_CTXB__glDrawRangeElements_Exec
+FAIL ./Userspace/evidence_324/gleng_f277_cov_specs_dec28/ov5.spec
+    line 4309: type name of 38 chars > 31: DRE_CTXA__glDrawRangeElements_CVA_Exec
+    line 4371: type name of 38 chars > 31: DRE_CTXB__glDrawRangeElements_CVA_Exec
+    line 4433: type name of 34 chars > 31: DRE_CTXA__glDrawRangeElements_Exec
+    line 4495: type name of 34 chars > 31: DRE_CTXB__glDrawRangeElements_Exec
+    line 6010: arg tname of 38 chars > 31: DRE_CTXA__glDrawRangeElements_CVA_Exec
+    line 6018: arg tname of 38 chars > 31: DRE_CTXB__glDrawRangeElements_CVA_Exec
+    line 6027: arg tname of 34 chars > 31: DRE_CTXA__glDrawRangeElements_Exec
+    line 6035: arg tname of 34 chars > 31: DRE_CTXB__glDrawRangeElements_Exec
+FAIL ./Userspace/evidence_324/gleng_f277_cov_specs_dec28/ov6.spec
+    line 4309: type name of 38 chars > 31: DRE_CTXA__glDrawRangeElements_CVA_Exec
+    line 4371: type name of 38 chars > 31: DRE_CTXB__glDrawRangeElements_CVA_Exec
+    line 4433: type name of 34 chars > 31: DRE_CTXA__glDrawRangeElements_Exec
+    line 4495: type name of 34 chars > 31: DRE_CTXB__glDrawRangeElements_Exec
+    line 6136: arg tname of 38 chars > 31: DRE_CTXA__glDrawRangeElements_CVA_Exec
+    line 6144: arg tname of 38 chars > 31: DRE_CTXB__glDrawRangeElements_CVA_Exec
+    line 6153: arg tname of 34 chars > 31: DRE_CTXA__glDrawRangeElements_Exec
+    line 6161: arg tname of 34 chars > 31: DRE_CTXB__glDrawRangeElements_Exec
+ok   ./Userspace/evidence_324/gleng_f277_cov_specs_dec28/ov7r.spec
+FAIL ./Userspace/evidence_324/gleng_f277_cov_specs_dec28/ov7.spec
+    line 4309: type name of 38 chars > 31: DRE_CTXA__glDrawRangeElements_CVA_Exec
+    line 4371: type name of 38 chars > 31: DRE_CTXB__glDrawRangeElements_CVA_Exec
+    line 4433: type name of 34 chars > 31: DRE_CTXA__glDrawRangeElements_Exec
+    line 4495: type name of 34 chars > 31: DRE_CTXB__glDrawRangeElements_Exec
+    line 6263: arg tname of 38 chars > 31: DRE_CTXA__glDrawRangeElements_CVA_Exec
+    line 6271: arg tname of 38 chars > 31: DRE_CTXB__glDrawRangeElements_CVA_Exec
+    line 6280: arg tname of 34 chars > 31: DRE_CTXA__glDrawRangeElements_Exec
+    line 6288: arg tname of 34 chars > 31: DRE_CTXB__glDrawRangeElements_Exec
+FAIL ./Userspace/evidence_324/gleng_f277_cov_specs_dec28/ov8.spec
+    line 4309: type name of 38 chars > 31: DRE_CTXA__glDrawRangeElements_CVA_Exec
+    line 4371: type name of 38 chars > 31: DRE_CTXB__glDrawRangeElements_CVA_Exec
+    line 4433: type name of 34 chars > 31: DRE_CTXA__glDrawRangeElements_Exec
+    line 4495: type name of 34 chars > 31: DRE_CTXB__glDrawRangeElements_Exec
+    line 6374: arg tname of 38 chars > 31: DRE_CTXA__glDrawRangeElements_CVA_Exec
+    line 6382: arg tname of 38 chars > 31: DRE_CTXB__glDrawRangeElements_CVA_Exec
+    line 6391: arg tname of 34 chars > 31: DRE_CTXA__glDrawRangeElements_Exec
+    line 6399: arg tname of 34 chars > 31: DRE_CTXB__glDrawRangeElements_Exec
+FAIL ./Userspace/evidence_324/gleng_f277_cov_specs_dec28/ov9.spec
+    line 4309: type name of 38 chars > 31: DRE_CTXA__glDrawRangeElements_CVA_Exec
+    line 4371: type name of 38 chars > 31: DRE_CTXB__glDrawRangeElements_CVA_Exec
+    line 4433: type name of 34 chars > 31: DRE_CTXA__glDrawRangeElements_Exec
+    line 4495: type name of 34 chars > 31: DRE_CTXB__glDrawRangeElements_Exec
+    line 6320: arg tname of 38 chars > 31: DRE_CTXA__glDrawRangeElements_CVA_Exec
+    line 6328: arg tname of 38 chars > 31: DRE_CTXB__glDrawRangeElements_CVA_Exec
+    line 6337: arg tname of 34 chars > 31: DRE_CTXA__glDrawRangeElements_Exec
+    line 6345: arg tname of 34 chars > 31: DRE_CTXB__glDrawRangeElements_Exec
+ok   ./Userspace/evidence_324/gleng_um23_specs_dec28/glUniformMatrix2fvARB_CompExec_um2.spec
+ok   ./Userspace/evidence_324/gleng_um23_specs_dec28/glUniformMatrix3fvARB_CompExec_count0.spec
+ok   ./Userspace/evidence_324/gleng_um23_specs_dec28/glUniformMatrix3fvARB_CompExec_um3.spec
+ok   ./Userspace/evidence_324/gleng_um4_spec_dec28/glUniformMatrix4fvARB_CompExec_um4.spec
+ok   ./Userspace/evidence_324/glp_status0_audit_dec28/specs/AliveSymbol.spec
+ok   ./Userspace/evidence_324/glp_status0_audit_dec28/specs/GetGlobalPoolAllocator.spec
+ok   ./Userspace/evidence_324/glp_status0_audit_dec28/specs/RemoveAllTreeNodes.spec
+ok   ./Userspace/evidence_324/glp_status0_audit_dec28/specs/SetGlobalPoolAllocatorPtr.spec
+ok   ./Userspace/evidence_324/glp_status0_audit_dec28/specs/TIntermediate__addConstantUnion.spec
+ok   ./Userspace/evidence_324/glp_status0_audit_dec28/specs/TPPStreamCompiler__getPosition.spec
+ok   ./Userspace/evidence_324/glp_status0_audit_dec28/specs/TPPStreamCompiler__newTemporary.spec
+ok   ./Userspace/evidence_324/head3xx7/extvs_prephw/fr_extvsprephw_d4id.spec
+ok   ./Userspace/evidence_324/head3xx7/extvs_prephw/fr_extvsprephw_d4.spec
+ok   ./Userspace/evidence_324/head3xx7/extvs_prephw/fr_extvsprephw_d8.spec
+ok   ./Userspace/evidence_324/head3xx7/extvs_prephw/fr_extvsprephw_early.spec
+ok   ./Userspace/evidence_324/head3xx7/fudo_flatten/fr_fudo_flatten_n0.spec
+ok   ./Userspace/evidence_324/head3xx7/fudo_flatten/fr_fudo_flatten_n1.spec
+ok   ./Userspace/evidence_324/head3xx7/fudo_flatten/fr_fudo_flatten_n2.spec
+ok   ./Userspace/evidence_324/head3xx7/fudo_flatten/fr_fudo_flatten_n5.spec
+ok   ./Userspace/evidence_324/head3xx7/libgl_toolchain/libgl_dyld_slot.spec
+ok   ./Userspace/evidence_324/head3xx7/libgl_toolchain/libgl_dyld_slot_v2.spec
+ok   ./Userspace/evidence_324/j276_arbrec_dec28/arbEmitRecord_family_g5.spec
+ok   ./Userspace/evidence_324/spec_dec27/comp_v1.spec
+ok   ./Userspace/evidence_324/spec_dec27/fam_glp_TParseContext_v2.spec
+ok   ./Userspace/evidence_324/spec_dec27/fam_glp_TParseContext_v3.spec
+ok   ./Userspace/evidence_324/spec_dec27/fam_glp_TParseContext_v4.spec
+ok   ./Userspace/evidence_324/spec_dec27/fam_glp_TParseContext_v5.spec
+ok   ./Userspace/evidence_324/spec_dec27/fam_glp_TParseContext_v6.spec
+ok   ./Userspace/evidence_324/spec_dec27/gen2_Compiler.spec
+ok   ./Userspace/evidence_324/spec_dec27/gen2_Scheduler.spec
+ok   ./Userspace/evidence_324/spec_dec27/gen3_Compiler.spec
+ok   ./Userspace/evidence_324/spec_dec27/gen3_Program.spec
+ok   ./Userspace/evidence_324/spec_dec27/gen4_Compiler.spec
+ok   ./Userspace/evidence_324/spec_dec27/gen6_Compiler.spec
+ok   ./Userspace/evidence_324/spec_dec27/gen/fam_gld_Compiler.spec
+ok   ./Userspace/evidence_324/spec_dec27/gen/fam_gld_Scheduler.spec
+ok   ./Userspace/evidence_324/spec_dec27/loop_gld_v1.spec
+ok   ./Userspace/evidence_324/spec_dec27/rs_gld_v1.spec
+ok   ./Userspace/evidence_324/spec_dec27/sample_gld_v1.spec
+ok   ./Userspace/evidence_324/spec_dec27/sched_v1.spec
+ok   ./Userspace/evidence_324/spec_dec27/tpc/fam_glp_TParseContext_v2.spec
+ok   ./Userspace/evidence_324/spec_dec27/tpc/fam_glp_TParseContext_v3.spec
+ok   ./Userspace/evidence_324/spec_dec27/tpc/fam_glp_TParseContext_v4.spec
+ok   ./Userspace/evidence_324/spec_dec27/tpc/fam_glp_TParseContext_v5.spec
+ok   ./Userspace/evidence_324/spec_dec27/tpc/fam_glp_TParseContext_v6.spec
