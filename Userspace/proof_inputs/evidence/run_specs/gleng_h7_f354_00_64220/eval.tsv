@@ -1,0 +1,15 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict
+_glActiveStencilFace_Exec	100	0	100	0	16	16	8/8	-	fail
+_glAlphaFunc_Exec	200	0	200	0	44	44	11/11	-	PASS
+_glBlendEquationSeparateEXT_Exec	100	0	100	0	13	13	17/17	-	fail
+_glBlendFunc_Exec	100	0	100	0	11	11	17/17	-	fail
+_glClipPlane_Exec	100	0	76	0	0	0	14/14	-	fail
+_glConvolutionParameterf_Exec	100	0	100	0	0	0	2/2	-	fail
+_glCullFace_Exec	100	0	98	0	100	98	11/11	-	PASS
+_glDepthRange_Exec	100	0	45	0	55	0	17/17	-	fail
+_glDisableVertexAttribARB_Exec	100	0	100	0	40	40	14/14	-	PASS
+_glDrawElements_Exec	100	0	44	0	77	21	12/12	-	PASS
+_glDrawElements_IMM_Exec	100	0	32	0	79	11	12/12	-	fail
+_glDrawElements_STD_Exec	100	0	51	0	84	35	12/12	-	PASS
+_glDrawRangeElements_VBO_Exec	100	0	70	0	88	58	16/16	-	PASS
+_glEndList_Exec	100	0	100	0	47	47	4/4	-	PASS

@@ -1,0 +1,8 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict
+_glLineStipple_Exec	100	0	100	0	47	47	8/8	-	PASS
+_glLoadIdentity_ListExec	100	0	46	0	100	46	2/2	-	PASS
+_glMapGrid1d_Exec	100	0	100	0	43	43	9/9	-	PASS
+_glMapGrid1f_Exec	100	0	100	0	53	53	9/9	-	PASS
+_glMapGrid2f_Exec	100	0	100	0	50	50	10/10	-	PASS
+_glOrtho_Exec	100	0	61	0	49	10	23/23	-	fail
+_glPopMatrix_ListExec	100	0	100	0	100	100	2/2	-	PASS

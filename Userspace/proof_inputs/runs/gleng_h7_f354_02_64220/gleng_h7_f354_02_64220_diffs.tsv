@@ -1,0 +1,6 @@
+ROTDIFF	gleng_h7_f354_02_64220	_glLineStipple_Exec
+ROTDIFF	gleng_h7_f354_02_64220	_glLoadIdentity_ListExec
+ROTDIFF	gleng_h7_f354_02_64220	_glMapGrid1d_Exec
+ROTDIFF	gleng_h7_f354_02_64220	_glMapGrid1f_Exec
+ROTDIFF	gleng_h7_f354_02_64220	_glMapGrid2f_Exec
+ROTDIFF	gleng_h7_f354_02_64220	_glPopMatrix_ListExec

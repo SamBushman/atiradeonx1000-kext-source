@@ -1,0 +1,7 @@
+ROTDIFF	gleng_h7_f354_00_64220	_glAlphaFunc_Exec
+ROTDIFF	gleng_h7_f354_00_64220	_glCullFace_Exec
+ROTDIFF	gleng_h7_f354_00_64220	_glDisableVertexAttribARB_Exec
+ROTDIFF	gleng_h7_f354_00_64220	_glDrawElements_Exec
+ROTDIFF	gleng_h7_f354_00_64220	_glDrawElements_STD_Exec
+ROTDIFF	gleng_h7_f354_00_64220	_glDrawRangeElements_VBO_Exec
+ROTDIFF	gleng_h7_f354_00_64220	_glEndList_Exec

@@ -1,0 +1,1 @@
+j353 (Dec 28): NONE-partner glprog rows, up to 10 candidate partners probed (partners.log, 100 trials each, probe leg). No candidate reaches rot both-normal >=20 with stock-normal >=20 (best: TIntermTyped__getType stock-normal 14, TPPStreamCompiler__reset stock-normal 9). All 10 rows stay NONE; no ledger change.

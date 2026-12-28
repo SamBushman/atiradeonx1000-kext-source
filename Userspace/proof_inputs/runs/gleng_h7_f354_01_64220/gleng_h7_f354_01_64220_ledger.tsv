@@ -1,0 +1,11 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+21001	_glEndNoMat_Exec	1ed10	22780	64	n	v
+21104	_glEvalMesh1_ListExec	64da0	729f0	52	iidddddddd	i
+21015	_glFinishFenceAPPLE_Exec	659ec	706f0	48	ni	v
+21004	_glFlushRender_Exec	20fc0	24370	52	n	v
+21035	_glGenFramebuffersEXT_Exec	666d4	71540	232	nnp	v
+21036	_glGenProgramsARB_Exec	22620	258b0	236	nnp	v
+21038	_glGenRenderbuffersEXT_Exec	65e94	70c00	236	nnp	v
+21039	_glGenTextures_Exec	17540	1a200	236	nnp	v
+21040	_glGenVertexArraysEXT_Exec	abf40	c2a80	236	nnp	v
+22085	_glGetVertexAttribPointervARB_Exec	b175c	c7f00	92	nnnp	v

@@ -1,0 +1,8 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+20046	_glAlphaFunc_Exec	11	11	-	-
+20040	_glCullFace_Exec	11	11	-	-
+20069	_glDisableVertexAttribARB_Exec	14	14	-	-
+21109	_glDrawElements_Exec	12	12	-	-
+21111	_glDrawElements_STD_Exec	12	12	-	-
+21123	_glDrawRangeElements_VBO_Exec	16	16	-	-
+21000	_glEndList_Exec	4	4	-	-

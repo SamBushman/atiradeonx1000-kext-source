@@ -1,0 +1,13 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict
+_glEndNoMat_Exec	100	0	100	0	100	100	4/4	-	PASS
+_glEvalMesh1_ListExec	100	0	100	0	100	100	2/2	-	PASS
+_glFeedbackBuffer_Exec	100	0	100	0	14	14	12/12	-	fail
+_glFinishFenceAPPLE_Exec	100	0	100	0	55	55	4/4	-	PASS
+_glFlushRender_Exec	100	0	100	0	48	48	4/4	-	PASS
+_glGenFramebuffersEXT_Exec	100	0	100	0	48	48	18/18	-	PASS
+_glGenProgramsARB_Exec	100	0	100	0	46	46	18/18	-	PASS
+_glGenRenderbuffersEXT_Exec	100	0	100	0	52	52	18/18	-	PASS
+_glGenTextures_Exec	100	0	100	0	57	57	18/18	-	PASS
+_glGenVertexArraysEXT_Exec	100	0	100	0	45	45	18/18	-	PASS
+_glGetClipPlane_Exec	100	0	100	0	19	0	8/8	-	fail
+_glGetVertexAttribPointervARB_Exec	100	0	100	0	83	83	8/8	-	PASS
