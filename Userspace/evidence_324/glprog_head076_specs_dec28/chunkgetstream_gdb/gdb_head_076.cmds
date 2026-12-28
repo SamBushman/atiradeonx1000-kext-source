@@ -1,0 +1,5 @@
+run
+info registers pc r0 r2 r3 r4 r9 r11 r12 lr
+x/i $pc
+x/6i $pc-12
+quit
