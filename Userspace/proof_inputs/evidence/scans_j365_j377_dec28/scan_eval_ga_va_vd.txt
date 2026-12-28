@@ -1,0 +1,32 @@
+## scan368/ga
+s00 ['trials=100'] trials F0 1050 F5 1050 keymismatch 0
+ND lines per row (stock disagreed with itself): {} summary nondeterministic count 0
+rows scanned 7 rows flagged 0
+## scan368/va
+s00 ['trials=100'] trials F0 1500 F5 1500 keymismatch 0
+ND lines per row (stock disagreed with itself): {} summary nondeterministic count 0
+rows scanned 10 rows flagged 0
+## scan375/ga
+s00 ['trials=100'] trials F0 1050 F5 1050 keymismatch 0
+ND lines per row (stock disagreed with itself): {} summary nondeterministic count 0
+rows scanned 7 rows flagged 0
+## scan375/va
+s00 ['trials=100'] trials F0 1500 F5 1500 keymismatch 0
+ND lines per row (stock disagreed with itself): {} summary nondeterministic count 0
+rows scanned 10 rows flagged 0
+## scan377/ga
+s00 ['trials=100'] trials F0 1050 F5 1050 keymismatch 0
+ND lines per row (stock disagreed with itself): {} summary nondeterministic count 0
+rows scanned 7 rows flagged 0
+## scan377/va
+s00 ['trials=100'] trials F0 1500 F5 1500 keymismatch 0
+ND lines per row (stock disagreed with itself): {} summary nondeterministic count 0
+rows scanned 10 rows flagged 0
+## scan365/rz
+s00 ['trials=100'] trials F0 0 F5 0 keymismatch 0
+ND lines per row (stock disagreed with itself): {} summary nondeterministic count 0
+rows scanned 0 rows flagged 0
+## scan365/ctx
+s00 ['trials=100'] trials F0 0 F5 0 keymismatch 0
+ND lines per row (stock disagreed with itself): {} summary nondeterministic count 0
+rows scanned 0 rows flagged 0

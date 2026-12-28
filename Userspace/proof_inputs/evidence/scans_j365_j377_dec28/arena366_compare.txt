@@ -1,0 +1,6 @@
+160 _glGenLists_Exec trials 100 stock st eq 100 r3 eq 100 dg eq 88 stock-normal plain 22
+160 _glGenVertexArraysEXT_Exec trials 100 stock st eq 100 r3 eq 100 dg eq 91 stock-normal plain 20
+224 _glGenLists_Exec trials 100 stock st eq 100 r3 eq 100 dg eq 92 stock-normal plain 14
+224 _glGenVertexArraysEXT_Exec trials 100 stock st eq 100 r3 eq 100 dg eq 90 stock-normal plain 23
+288 _glGenLists_Exec trials 100 stock st eq 100 r3 eq 100 dg eq 91 stock-normal plain 15
+288 _glGenVertexArraysEXT_Exec trials 100 stock st eq 100 r3 eq 100 dg eq 92 stock-normal plain 20
