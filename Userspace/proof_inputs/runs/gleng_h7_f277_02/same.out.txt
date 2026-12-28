@@ -1,0 +1,18 @@
+UNINF _glMap1Color_ListExec                    6dadc (ip->i) every one of 100 trials ended in a signal in both images
+UNINF _glMap1Index_ListExec                    6db78 (ip->i) every one of 100 trials ended in a signal in both images
+UNINF _glMap1Normal_ListExec                   6dbf8 (ip->i) every one of 100 trials ended in a signal in both images
+UNINF _glMap1Texture1_ListExec                 6dc84 (ip->i) every one of 100 trials ended in a signal in both images
+UNINF _glMap1Texture2_ListExec                 6dd04 (ip->i) every one of 100 trials ended in a signal in both images
+UNINF _glMap1Texture3_ListExec                 6dd90 (ip->i) every one of 100 trials ended in a signal in both images
+UNINF _glMap1Vertex3_ListExec                  6d9b4 (ip->i) every one of 100 trials ended in a signal in both images
+UNINF _glMap1Vertex4_ListExec                  6da40 (ip->i) every one of 100 trials ended in a signal in both images
+UNINF _glMap2Index_ListExec                    6fbd0 (ip->i) every one of 100 trials ended in a signal in both images
+UNINF _glMap2Normal_ListExec                   6fc78 (ip->i) every one of 100 trials ended in a signal in both images
+UNINF _glMap2Texture1_ListExec                 6fd2c (ip->i) every one of 100 trials ended in a signal in both images
+UNINF _glMap2Texture3_ListExec                 6fe8c (ip->i) every one of 100 trials ended in a signal in both images
+UNINF _glMap2VertexAttrib1ARB_ListExec         70008 (ip->i) every one of 100 trials ended in a signal in both images
+UNINF _glMap2VertexAttrib2ARB_ListExec         700d0 (ip->i) every one of 100 trials ended in a signal in both images
+UNINF _glMap2VertexAttrib3ARB_ListExec         701a0 (ip->i) every one of 100 trials ended in a signal in both images
+UNINF _glMultiDrawElementArrayAPPLE_Exec       aa1c8 (iiiiidddddddd->v) every one of 100 trials ended in a signal in both images
+fnfuzz: 117 functions, 11900 trials (each: stock twice + rebuilt); 0 differ, 16 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS

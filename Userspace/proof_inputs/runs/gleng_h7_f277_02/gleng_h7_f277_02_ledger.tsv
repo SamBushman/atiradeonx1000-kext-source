@@ -1,0 +1,23 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+22004	_glIsBuffer_Exec	58970	628d0	168	ni	i
+22005	_glIsFenceAPPLE_Exec	65a1c	70730	76	ni	i
+22006	_glIsFramebufferEXT_Exec	670f0	72000	164	ni	i
+22007	_glIsList_Exec	62e98	6dd60	80	ni	i
+22008	_glIsProgramARB_Exec	797fc	884f0	168	ni	i
+22010	_glIsQuery_Exec	79008	87050	76	ni	i
+22011	_glIsRenderbufferEXT_Exec	663d8	711d0	168	ni	i
+22013	_glIsTexture_Exec	9111c	a3a80	168	ni	i
+22014	_glIsVertexArrayEXT_Exec	ac02c	c2b80	168	ni	i
+22016	_glLineWidth_ListExec	4535c	49640	40	ip	i
+22022	_glLoadTransposeMatrixf_ListExec	77720	85f60	36	ii	i
+22104	_glMaterialf_ListExec	761f8	80260	52	iidddddddd	i
+22105	_glMaterialfv_ListExec	43f4c	47fa0	52	iidddddddd	i
+22040	_glMatrixMode_ListExec	4c6b0	52b90	40	ip	i
+22092	_glMinmax_Exec	6ae24	76df0	120	nnin	i
+22045	_glPNTrianglesiATIX_ListExec	7e164	8d790	44	ip	i
+22047	_glPixelTransferf_ListExec	7d78c	8b890	44	ip	i
+22048	_glPointParameterf_ListExec	7e6b4	8dc90	44	ip	i
+22049	_glPointParameterfv_ListExec	7ea1c	8e080	88	ip	i
+22050	_glPointParameteriARB_ListExec	7ece8	8f780	44	ip	i
+23008	_glPolygonStipple_ListExec	90ad0	a3330	40	nn	i
+23009	_glProgramEnvParameter4fvARB_ListExec	79fc8	88ad0	52	ip	i
