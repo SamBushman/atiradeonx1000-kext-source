@@ -1,0 +1,56 @@
+INFO 318 s00 rows=_gleImagingPackData trials=100 src=/Users/bushmas/rung3/gleng_pt/h7_rr2_gle04 blocks=       1
+318 s00 Hc1 1 functions, 100 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 17 ndtrials discarded (stock disagreed with itself) rc=0
+318 s00 Hc2 1 functions, 100 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 17 ndtrials discarded (stock disagreed with itself) rc=0
+318 s00 Hp1 1 functions, 100 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 17 ndtrials discarded (stock disagreed with itself) rc=0
+318 s00 Hp2 1 functions, 100 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 17 ndtrials discarded (stock disagreed with itself) rc=0
+318 s00 Sc1 1 functions, 100 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 17 ndtrials discarded (stock disagreed with itself) rc=0
+318 s00 Sc2 1 functions, 100 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 17 ndtrials discarded (stock disagreed with itself) rc=0
+318 s00 Sp1 1 functions, 100 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 17 ndtrials discarded (stock disagreed with itself) rc=0
+318 s00 Sp2 1 functions, 100 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 17 ndtrials discarded (stock disagreed with itself) rc=0
+INFO 318 s01 rows=_gleImagingUnpackData trials=100 src=/Users/bushmas/rung3/gleng_pt/h7_rr3_gle00 blocks=       1
+318 s01 Hc1  rc=
+INFO 319 s00 rows=_glAreTexturesResident_Exec,_glBindAttribLocationARB_Exec,_glBindRenderbufferEXT_Exec,_glBindVertexArrayEXT_Exec,_glCompileShaderARB_Exec,_glDeleteLists_Exec,_glDeleteObjectARB_Exec,_glDetachObje
+319 s00 Hc1 8 functions, 800 trials (each: stock twice + rebuilt); 5 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself) rc=0
+319 s00 Hc2 8 functions, 800 trials (each: stock twice + rebuilt); 5 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself) rc=0
+319 s00 Hp1 8 functions, 800 trials (each: stock twice + rebuilt); 5 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself) rc=0
+319 s00 Hp2 8 functions, 800 trials (each: stock twice + rebuilt); 5 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself) rc=0
+319 s00 Sc1 8 functions, 800 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself) rc=0
+319 s00 Sc2 8 functions, 800 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself) rc=0
+319 s00 Sp1 8 functions, 800 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself) rc=0
+319 s00 Sp2 8 functions, 800 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself) rc=0
+INFO 319 s01 rows=_glAttachObjectARB_Exec,_glCreateProgramObjectARB_Exec trials=100 src=/Users/bushmas/rung3/gleng_pt/h7_f137_00 blocks=       2
+319 s01 Hc1 2 functions, 200 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself) rc=0
+319 s01 Hc2 2 functions, 200 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself) rc=0
+319 s01 Hp1 2 functions, 200 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself) rc=0
+319 s01 Hp2 2 functions, 200 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself) rc=0
+319 s01 Sc1 2 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself) rc=0
+319 s01 Sc2 2 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself) rc=0
+319 s01 Sp1 2 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself) rc=0
+319 s01 Sp2 2 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself) rc=0
+INFO 319 s03 rows=_glGenBuffers_Exec,_glGenFramebuffersEXT_Exec,_glGenLists_Exec,_glGenProgramsARB_Exec,_glGenTextures_Exec,_glGenVertexArraysEXT_Exec,_glGetActiveUniformARB_Exec,_glGetAttribLocationARB_Exec,_glGe
+319 s03 Hc1 12 functions, 1200 trials (each: stock twice + rebuilt); 3 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself) rc=0
+319 s03 Hc2 12 functions, 1200 trials (each: stock twice + rebuilt); 3 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself) rc=0
+319 s03 Hp1 12 functions, 1200 trials (each: stock twice + rebuilt); 3 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself) rc=0
+319 s03 Hp2 12 functions, 1200 trials (each: stock twice + rebuilt); 3 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself) rc=0
+319 s03 Sc1 12 functions, 1200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself) rc=0
+319 s03 Sc2 12 functions, 1200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself) rc=0
+319 s03 Sp1 12 functions, 1200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself) rc=0
+319 s03 Sp2 12 functions, 1200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself) rc=0
+INFO 319 s04 rows=_glMap2VertexAttrib1ARB_ListExec,_glMap2VertexAttrib2ARB_ListExec trials=100 src=/Users/bushmas/rung3/gleng_pt/h7_f172_02 blocks=       2
+319 s04 Hc1 2 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 2 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself) rc=0
+319 s04 Hc2 2 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 2 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself) rc=0
+319 s04 Hp1 2 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 2 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself) rc=0
+319 s04 Hp2 2 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 2 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself) rc=0
+319 s04 Sc1 2 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 2 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself) rc=0
+319 s04 Sc2 2 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 2 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself) rc=0
+319 s04 Sp1 2 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 2 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself) rc=0
+319 s04 Sp2 2 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 2 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself) rc=0
+INFO 319 s06 rows=_gleAddVertexMaterial2Sided,_gleBindVertexArray,_gleGenerateEmptyMipmaps,_gleVtxLightFastRGBABackPtr trials=100 src=/Users/bushmas/rung3/gleng_pt/h7_bulk2b blocks=       4
+319 s06 Hc1 4 functions, 400 trials (each: stock twice + rebuilt); 0 differ, 2 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself) rc=0
+319 s06 Hc2 4 functions, 400 trials (each: stock twice + rebuilt); 0 differ, 2 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself) rc=0
+319 s06 Hp1 4 functions, 400 trials (each: stock twice + rebuilt); 0 differ, 2 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself) rc=0
+319 s06 Hp2 4 functions, 400 trials (each: stock twice + rebuilt); 0 differ, 2 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself) rc=0
+319 s06 Sc1 4 functions, 400 trials (each: stock twice + rebuilt); 0 differ, 2 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself) rc=0
+319 s06 Sc2 4 functions, 400 trials (each: stock twice + rebuilt); 0 differ, 2 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself) rc=0
+319 s06 Sp1 4 functions, 400 trials (each: stock twice + rebuilt); 0 differ, 2 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself) rc=0
+319 s06 Sp2 4 functions, 400 trials (each: stock twice + rebuilt); 0 differ, 2 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself) rc=0
