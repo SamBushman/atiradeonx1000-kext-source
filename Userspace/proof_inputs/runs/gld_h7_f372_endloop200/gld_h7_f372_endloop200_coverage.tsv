@@ -1,0 +1,3 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+40	R300VMachineAssembler__vslot44_endLoopBody	4	4	-	-
+41	R300VMachineAssembler__vslot46_leaveLoop	4	4	-	-
