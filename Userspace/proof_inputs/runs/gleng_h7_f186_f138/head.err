@@ -1,0 +1,520 @@
+SPEC _glColor4f_CompExec: graph spec APPLIED
+SPEC _glBitmap_CompExec: graph spec APPLIED
+fnfuzz_cov(13598) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(13598) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(13603) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(13603) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(13608) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(13608) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(13657) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(13657) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(13663) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(13663) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(13668) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(13668) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(13674) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(13674) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(13677) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(13677) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(13683) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(13683) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(13688) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(13688) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(13694) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(13694) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(13698) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(13698) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(13840) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(13840) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(13847) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(13847) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(13851) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(13851) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(13946) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(13946) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(13950) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(13950) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(13955) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(13955) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(13990) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(13990) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(13995) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(13995) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14002) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14002) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14026) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14026) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14031) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14031) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14037) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14037) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14057) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14057) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14062) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14062) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14067) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14067) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14103) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14103) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14108) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14108) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14113) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14113) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14133) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14133) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14138) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14138) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14144) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14144) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14212) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14212) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14216) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14216) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14222) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14222) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14240) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14240) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14246) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14246) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14250) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14250) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14256) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14256) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14261) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14261) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14265) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14265) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14271) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14271) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14284) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14284) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14293) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14293) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14332) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14332) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14337) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14337) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14343) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14343) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14362) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14362) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14367) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14367) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14372) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14372) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14421) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14421) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14427) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14427) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14432) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14432) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14482) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14482) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14487) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14487) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14492) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14492) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14498) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14498) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14504) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14504) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14511) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14511) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14545) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14545) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14552) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14552) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14557) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14557) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14563) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14563) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14567) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14567) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14573) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14573) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14578) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14578) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14582) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14582) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14587) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14587) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14638) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14638) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14643) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14643) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14649) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14649) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14658) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14658) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14663) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14663) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14669) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14669) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14675) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14675) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14679) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14679) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14683) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14683) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14692) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14692) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14696) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14696) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14701) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14701) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14705) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14705) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14710) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14710) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14713) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14713) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14757) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14757) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14762) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14762) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14765) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14765) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14785) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14785) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14788) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14788) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14793) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14793) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14825) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14825) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14833) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14833) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14842) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14842) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14848) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14848) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14852) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14852) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14856) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14856) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14884) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14884) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14888) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14888) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14892) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14892) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14928) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14928) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14932) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14932) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14936) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14936) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14940) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14940) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14944) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14944) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14949) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14949) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14953) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14953) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14957) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14957) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14960) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14960) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14978) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14978) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14982) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14982) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14986) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14986) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14990) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14990) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14993) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14993) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14999) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(14999) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(15003) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(15003) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(15006) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(15006) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(15011) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(15011) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(15014) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(15014) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(15018) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(15018) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(15022) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(15022) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(15036) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(15036) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(15039) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(15039) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(15043) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(15043) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(15047) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(15047) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(15050) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(15050) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(15054) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(15054) malloc: *** set a breakpoint in szone_error to debug
+SPEC _glBlendColor_CompExec: graph spec APPLIED
+SPEC _glClearAccum_CompExec: graph spec APPLIED
+SPEC _glClearColor_CompExec: graph spec APPLIED
+SPEC _glColor4d_CompExec: graph spec APPLIED
+SPEC _glMap2f_CompExec: graph spec APPLIED
+SPEC _glMapVertexAttrib2dARB_CompExec: graph spec APPLIED
+fnfuzz_cov(20804) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(20804) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(20806) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(20806) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(20827) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(20827) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(20830) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(20830) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(20834) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(20834) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(20836) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(20836) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(20903) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(20903) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(20907) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(20907) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(20911) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(20911) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(20935) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(20935) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(20938) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(20938) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(20944) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(20944) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(20983) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(20983) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(20987) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(20987) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(20990) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(20990) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(21006) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(21006) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(21009) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(21009) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(21013) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(21013) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(21354) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(21354) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(21358) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(21358) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(21363) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(21363) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(21412) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(21412) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(21417) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(21417) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(21421) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(21421) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(21472) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(21472) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(21476) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(21476) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(21479) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(21479) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(21630) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(21630) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(21634) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(21634) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(21638) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(21638) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(21666) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(21666) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(21668) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(21668) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(21672) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(21672) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(21733) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(21733) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(21737) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(21737) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(21741) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(21741) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(21790) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(21790) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(21794) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(21794) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(21797) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(21797) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(21895) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(21895) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(21899) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(21899) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(21903) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(21903) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(21919) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(21919) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(21923) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(21923) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(21926) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(21926) malloc: *** set a breakpoint in szone_error to debug
+SPEC _glProgramLocalParameter4fARB_CompExec: graph spec APPLIED
+SPEC _glRasterPos4f_CompExec: graph spec APPLIED
+SPEC _glRectf_CompExec: graph spec APPLIED
+SPEC _glUniform4fARB_CompExec: graph spec APPLIED
+SPEC _glTexCoord4f_CompExec: graph spec APPLIED
+SPEC _glVertexAttrib4fARB_CompExec: graph spec APPLIED
+SPEC _glColor3f_CompExec: graph spec APPLIED
+SPEC _glEvalCoord1f_CompExec: graph spec APPLIED
+SPEC _glEvalCoord2f_CompExec: graph spec APPLIED
+SPEC _glEvalPoint2_CompExec: graph spec APPLIED
+SPEC _glConvolutionParameterfv_CompExec: graph spec APPLIED
+SPEC _glProgramLocalParameter4dvARB_CompExec: graph spec APPLIED
+SPEC _glRectdv_CompExec: graph spec APPLIED
+SPEC _glRectfv_CompExec: graph spec APPLIED
+SPEC _glRectsv_CompExec: graph spec APPLIED
+SPEC _glUniformMatrix3fvARB_CompExec: graph spec APPLIED
+fnfuzz_cov(11214) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11214) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11218) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11218) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11223) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11223) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11227) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11227) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11231) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11231) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11235) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11235) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11239) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11239) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11244) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11244) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11247) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11247) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11263) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11263) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11267) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11267) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11274) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11274) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11278) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11278) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11282) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11282) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11286) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11286) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11330) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11330) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11336) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11336) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11341) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11341) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11371) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11371) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11375) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11375) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11380) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11380) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11413) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11413) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11417) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11417) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11421) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11421) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11423) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11423) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11429) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11429) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11433) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11433) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11514) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11514) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11518) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11518) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11521) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11521) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11530) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11530) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11534) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11534) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11540) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11540) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11624) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11624) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11629) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11629) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11632) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11632) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11669) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11669) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11674) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11674) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11678) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11678) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11764) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11764) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11771) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11771) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11777) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11777) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11857) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11857) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11862) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11862) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11866) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11866) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11952) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11952) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11955) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11955) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11959) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11959) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11964) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11964) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11968) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11968) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11972) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(11972) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(12064) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(12064) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(12069) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(12069) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(12072) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(12072) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(12118) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(12118) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(12122) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(12122) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(12126) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(12126) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(12180) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(12180) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(12184) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(12184) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(12188) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(12188) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(12214) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(12214) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(12219) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(12219) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(12223) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(12223) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(12262) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(12262) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(12266) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(12266) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(12268) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(12268) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(12271) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(12271) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(12275) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(12275) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(12280) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(12280) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(12295) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(12295) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(12298) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(12298) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(12300) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(12300) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(12303) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(12303) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(12306) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(12306) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(12309) malloc: *** error for object 0x50006a00: pointer being reallocated was not allocated
+fnfuzz_cov(12309) malloc: *** set a breakpoint in szone_error to debug
+SPEC _glCompressedTexImage1D_CompExec: graph spec APPLIED
+SPEC _glVertexAttrib1fvARB_CompExec: graph spec APPLIED
+SPEC _glVertexAttrib2svARB_CompExec: graph spec APPLIED
+SPEC _glVertexAttrib4uivARB_CompExec: graph spec APPLIED
