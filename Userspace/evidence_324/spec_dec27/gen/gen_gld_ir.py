@@ -220,6 +220,7 @@ type FM_BLOCK 0x400 share
   ptr 0x0 FM_VT
 type FM_IRI 0x600
   ptr 0x0 FM_VT
+  pick 0x158 0 0 1
   pick 0x14 0 2 0x200
   pick 0x84 0
   ptr 0x88 FM_OPINFO
@@ -246,10 +247,10 @@ SM_TYPES='''type SM_MODEL 0x40
 type SM_EDGE 0x40
   ptr 0x0 SM_NODE
   ptr 0x4 SM_NODE
-  pick 0x8 0 0 1
+  pick 0x8 0 0 0 1
   pick 0x10 0 1 2
   pick 0x14 0 1 2
-  pick 0x1c 0 1
+  pick 0x1c 1 1 0
 type SM_EDATA 0x40
   ptr 0x0 SM_EDGE
   ptr 0x4 SM_EDGE
@@ -284,7 +285,7 @@ type SM_SCH 0x400
   ptr 0x4 FM_PROG
   ptr 0x8 SM_MODEL
   ptr 0xc SM_MODEL
-  pick 0x10 0 1 2
+  pick 0x10 0 0 1
   pick 0x20 0 1
   pick 0x24 0 1
   pick 0x2c 0 1 2 3
