@@ -1,0 +1,577 @@
+GLEngine	_gleUpdateLightModel	0x7d50	CHAINED-UNRESOLVED(rerun i)	{'overwritten': 1, 'returned': 4}	0	7d94 b 7824
+GLEngine	_gleApplyViewScissorTransform	0x8674	NO-READ(inclusive candidate)	{'overwritten': 1}	0	8798 b 8b68
+GLEngine	_gleSetEnable_CULL_FACE	0x165e8	SLOT-ONLY(inclusive candidate)	{}	1	16624 b 66d8
+GLEngine	_gleFreeFunctions	0x2ffc8	NO-READ(inclusive candidate)	{'overwritten': 1}	0	30038 b 2ff84
+GLEngine	_glCullFace_CompExec	0x39268	SLOT-ONLY(inclusive candidate)	{}	1	3929c b 39410
+GLEngine	_glEnable_CompExec	0x394ac	SLOT-ONLY(inclusive candidate)	{}	1	394e0 b 163f8
+GLEngine	_glLoadName_CompExec	0x39530	SLOT-ONLY(inclusive candidate)	{}	1	39564 b 395b4
+GLEngine	_glDisable_CompExec	0x39768	SLOT-ONLY(inclusive candidate)	{}	1	3979c b 164fc
+GLEngine	_glColor4f_Comp	0x39890	NO-READ(inclusive candidate)	{'overwritten': 1}	1	398e8 b 8b68
+GLEngine	_glEnd_Comp	0x3a0e0	CHAINED-UNRESOLVED(rerun i)	{'overwritten': 1, 'tail-in(caller returns it)': 8}	1	3a0fc b 392ec
+GLEngine	_glLineWidth_CompExec	0x3a248	SLOT-ONLY(inclusive candidate)	{}	1	3a284 b 3a2dc
+GLEngine	_glClear_CompExec	0x3a34c	SLOT-ONLY(inclusive candidate)	{}	1	3a380 b 31dcc
+GLEngine	_glStencilFunc_CompExec	0x3a408	SLOT-ONLY(inclusive candidate)	{}	1	3a44c b 3a4ac
+GLEngine	_glStencilOp_CompExec	0x3a550	SLOT-ONLY(inclusive candidate)	{}	1	3a594 b 3a5f4
+GLEngine	_glColorMask_CompExec	0x3a700	SLOT-ONLY(inclusive candidate)	{}	1	3a74c b 1b6a4
+GLEngine	_glDepthMask_CompExec	0x3a7b4	SLOT-ONLY(inclusive candidate)	{}	1	3a7e8 b 165a8
+GLEngine	_glNormal3f_CompExec	0x3a86c	SLOT-ONLY(inclusive candidate)	{}	1	3a8c8 b 3a940
+GLEngine	_glPushMatrix_CompExec	0x3aa74	SLOT-ONLY(inclusive candidate)	{}	1	3aaa0 b 3337c
+GLEngine	_glPushMatrix_Comp	0x3aaa4	NO-READ(inclusive candidate)	{'overwritten': 1}	1	3aac0 b 392ec
+GLEngine	_glScalef_CompExec	0x3aac4	SLOT-ONLY(inclusive candidate)	{}	1	3ab20 b 327b0
+GLEngine	_glPopMatrix_CompExec	0x3ab98	SLOT-ONLY(inclusive candidate)	{}	1	3abc4 b 33830
+GLEngine	_glPopMatrix_Comp	0x3abc8	NO-READ(inclusive candidate)	{'overwritten': 1}	1	3abe4 b 392ec
+GLEngine	_glTranslatef_CompExec	0x3abe8	SLOT-ONLY(inclusive candidate)	{}	1	3ac44 b 32098
+GLEngine	_glTranslated_CompExec	0x43770	SLOT-ONLY(inclusive candidate)	{}	1	437cc b 32098
+GLEngine	_gleOptimizedListFreeFunc	0x459cc	SLOT-ONLY(inclusive candidate)	{}	1	45a34 b 108358
+GLEngine	_gleSetEnable_TEXTURE_2D	0x48818	SLOT-ONLY(inclusive candidate)	{}	1	48864 b 9190
+GLEngine	_gleRemoveAttribElem	0x4ad00	CHAINED-UNRESOLVED(rerun i)	{'returned': 1}	0	4ad34 b 107e58
+GLEngine	_gleSetEnable_TEXTURE_3D	0x4f25c	SLOT-ONLY(inclusive candidate)	{}	1	4f2a8 b 9190
+GLEngine	_gleFreeFenceObject	0x50530	SLOT-ONLY(inclusive candidate)	{}	1	50560 b 107e58
+GLEngine	_glAccum_CompExec	0x56c44	SLOT-ONLY(inclusive candidate)	{}	1	56c88 b 56958
+GLEngine	_glActiveTexture_CompExec	0x56d00	SLOT-ONLY(inclusive candidate)	{}	1	56d34 b 1663c
+GLEngine	_glAlphaFunc_CompExec	0x56dc0	SLOT-ONLY(inclusive candidate)	{}	1	56e04 b 16484
+GLEngine	_glVertexArrayParameteriEXT_CompExec	0x56fe0	SLOT-ONLY(inclusive candidate)	{}	1	5701c b 56e88
+GLEngine	_glPushAttrib_CompExec	0x57094	SLOT-ONLY(inclusive candidate)	{}	1	570c8 b 48f14
+GLEngine	_glPopAttrib_Comp	0x570f0	NO-READ(inclusive candidate)	{'overwritten': 1}	1	5710c b 392ec
+GLEngine	_glPopAttrib_CompExec	0x57110	SLOT-ONLY(inclusive candidate)	{}	1	5713c b 4ac44
+GLEngine	_glBlendFunc_CompExec	0x57e8c	SLOT-ONLY(inclusive candidate)	{}	1	57ec8 b 1b5fc
+GLEngine	_glBlendColor_Comp	0x57f00	NO-READ(inclusive candidate)	{'overwritten': 1}	1	57f58 b 8b68
+GLEngine	_glBlendEquation_CompExec	0x58194	SLOT-ONLY(inclusive candidate)	{}	1	581c8 b 58114
+GLEngine	_glBlendFuncSeparate_CompExec	0x58360	SLOT-ONLY(inclusive candidate)	{}	1	583ac b 58268
+GLEngine	_glBlendEquationSeparateEXT_CompExec	0x584e0	SLOT-ONLY(inclusive candidate)	{}	1	5851c b 58430
+GLEngine	_glClearAccum_Comp	0x59a98	NO-READ(inclusive candidate)	{'overwritten': 1}	1	59af0 b 8b68
+GLEngine	_glClearColor_Comp	0x59ca0	CHAINED-UNRESOLVED(rerun i)	{'tail-in(caller returns it)': 1}	1	59cf8 b 8b68
+GLEngine	_glClearDepth_CompExec	0x59dd8	SLOT-ONLY(inclusive candidate)	{}	1	59e14 b 31554
+GLEngine	_glClearIndex_CompExec	0x59ee8	SLOT-ONLY(inclusive candidate)	{}	1	59f24 b 59e94
+GLEngine	_glClearStencil_CompExec	0x59fd8	SLOT-ONLY(inclusive candidate)	{}	1	5a00c b 59f9c
+GLEngine	_glClipPlane_CompExec	0x5a28c	SLOT-ONLY(inclusive candidate)	{}	1	5a2c8 b 5a0ac
+GLEngine	_glColor3b_CompExec	0x5a52c	SLOT-ONLY(inclusive candidate)	{}	1	5a570 b 5a468
+GLEngine	_glColor3bv_CompExec	0x5a72c	SLOT-ONLY(inclusive candidate)	{}	1	5a760 b 5a650
+GLEngine	_glColor3d_CompExec	0x5a820	SLOT-ONLY(inclusive candidate)	{}	1	5a87c b 5a7e4;5a8b0 beq 5a8d8
+GLEngine	_glColor3dv_CompExec	0x5a934	SLOT-ONLY(inclusive candidate)	{}	1	5a968 b 5a8ec
+GLEngine	_glColor3i_CompExec	0x5ad5c	SLOT-ONLY(inclusive candidate)	{}	1	5ada0 b 5ac98
+GLEngine	_glColor3iv_CompExec	0x5af44	SLOT-ONLY(inclusive candidate)	{}	1	5af78 b 5ae74
+GLEngine	_glColor3s_CompExec	0x5b10c	SLOT-ONLY(inclusive candidate)	{}	1	5b150 b 5b048
+GLEngine	_glColor3sv_CompExec	0x5b2f4	SLOT-ONLY(inclusive candidate)	{}	1	5b328 b 5b224
+GLEngine	_glColor3ui_CompExec	0x5b6ac	SLOT-ONLY(inclusive candidate)	{}	1	5b6f0 b 5b5fc
+GLEngine	_glColor3uiv_CompExec	0x5b86c	SLOT-ONLY(inclusive candidate)	{}	1	5b8a0 b 5b7b0
+GLEngine	_glColor3us_CompExec	0x5ba1c	SLOT-ONLY(inclusive candidate)	{}	1	5ba60 b 5b964
+GLEngine	_glColor3usv_CompExec	0x5bbec	SLOT-ONLY(inclusive candidate)	{}	1	5bc20 b 5bb28
+GLEngine	_glColor4b_CompExec	0x5bdec	SLOT-ONLY(inclusive candidate)	{}	1	5be38 b 5bd14
+GLEngine	_glColor4bv_CompExec	0x5c038	SLOT-ONLY(inclusive candidate)	{}	1	5c06c b 5bf40
+GLEngine	_glColor4d_Comp	0x5c070	NO-READ(inclusive candidate)	{'overwritten': 1}	1	5c0d8 b 8b68
+GLEngine	_glColor4dv_CompExec	0x5c200	SLOT-ONLY(inclusive candidate)	{}	1	5c234 b 5c1b4
+GLEngine	_glColor4i_CompExec	0x5c518	SLOT-ONLY(inclusive candidate)	{}	1	5c564 b 5c440
+GLEngine	_glColor4iv_CompExec	0x5c744	SLOT-ONLY(inclusive candidate)	{}	1	5c778 b 5c65c
+GLEngine	_glColor4s_CompExec	0x5c944	SLOT-ONLY(inclusive candidate)	{}	1	5c990 b 5c86c
+GLEngine	_glColor4sv_CompExec	0x5cb70	SLOT-ONLY(inclusive candidate)	{}	1	5cba4 b 5ca88
+GLEngine	_glColor4ui_CompExec	0x5cf3c	SLOT-ONLY(inclusive candidate)	{}	1	5cf88 b 5ce7c
+GLEngine	_glColor4uiv_CompExec	0x5d138	SLOT-ONLY(inclusive candidate)	{}	1	5d16c b 5d068
+GLEngine	_glColor4us_CompExec	0x5d320	SLOT-ONLY(inclusive candidate)	{}	1	5d36c b 5d254
+GLEngine	_glColor4usv_CompExec	0x5d534	SLOT-ONLY(inclusive candidate)	{}	1	5d568 b 5d458
+GLEngine	_glIndexd_CompExec	0x5d60c	SLOT-ONLY(inclusive candidate)	{}	1	5d648 b 5d5e4
+GLEngine	_glIndexdv_CompExec	0x5d6d8	SLOT-ONLY(inclusive candidate)	{}	1	5d70c b 5d6ac
+GLEngine	_glIndexf_CompExec	0x5d794	SLOT-ONLY(inclusive candidate)	{}	1	5d7d0 b 5d770
+GLEngine	_glIndexi_CompExec	0x5d94c	SLOT-ONLY(inclusive candidate)	{}	1	5d980 b 5d908
+GLEngine	_glIndexs_CompExec	0x5db3c	SLOT-ONLY(inclusive candidate)	{}	1	5db70 b 5daf8
+GLEngine	_glIndexub_CompExec	0x5dd2c	SLOT-ONLY(inclusive candidate)	{}	1	5dd60 b 5dce8
+GLEngine	_glIndexubv_CompExec	0x5de28	SLOT-ONLY(inclusive candidate)	{}	1	5de5c b 5dde0
+GLEngine	_glColorMaterial_CompExec	0x5df9c	SLOT-ONLY(inclusive candidate)	{}	1	5dfd8 b 5dee0
+GLEngine	_glSecondaryColor3b_CompExec	0x5e150	SLOT-ONLY(inclusive candidate)	{}	1	5e194 b 5dffc
+GLEngine	_glSecondaryColor3bv_CompExec	0x5e314	SLOT-ONLY(inclusive candidate)	{}	1	5e348 b 5e198
+GLEngine	_glSecondaryColor3s_CompExec	0x5e4a0	SLOT-ONLY(inclusive candidate)	{}	1	5e4e4 b 5e34c
+GLEngine	_glSecondaryColor3sv_CompExec	0x5e64c	SLOT-ONLY(inclusive candidate)	{}	1	5e680 b 5e4e8
+GLEngine	_glSecondaryColor3i_CompExec	0x5e7d8	SLOT-ONLY(inclusive candidate)	{}	1	5e81c b 5e684
+GLEngine	_glSecondaryColor3iv_CompExec	0x5e984	SLOT-ONLY(inclusive candidate)	{}	1	5e9b8 b 5e820
+GLEngine	_glSecondaryColor3f_CompExec	0x5ea40	SLOT-ONLY(inclusive candidate)	{}	1	5ea9c b 5e9bc
+GLEngine	_glSecondaryColor3fv_CompExec	0x5eb1c	SLOT-ONLY(inclusive candidate)	{}	1	5eb50 b 5eaa0
+GLEngine	_glSecondaryColor3d_CompExec	0x5ebf0	SLOT-ONLY(inclusive candidate)	{}	1	5ec4c b 5eb54
+GLEngine	_glSecondaryColor3dv_CompExec	0x5ece4	SLOT-ONLY(inclusive candidate)	{}	1	5ed18 b 5ec50
+GLEngine	_glSecondaryColor3ub_CompExec	0x5ee54	SLOT-ONLY(inclusive candidate)	{}	1	5ee98 b 5ed1c
+GLEngine	_glSecondaryColor3ubv_CompExec	0x5efe4	SLOT-ONLY(inclusive candidate)	{}	1	5f018 b 5ee9c
+GLEngine	_glSecondaryColor3us_CompExec	0x5f154	SLOT-ONLY(inclusive candidate)	{}	1	5f198 b 5f01c
+GLEngine	_glSecondaryColor3usv_CompExec	0x5f2e4	SLOT-ONLY(inclusive candidate)	{}	1	5f318 b 5f19c
+GLEngine	_glSecondaryColor3ui_CompExec	0x5f448	SLOT-ONLY(inclusive candidate)	{}	1	5f48c b 5f31c
+GLEngine	_glSecondaryColor3uiv_CompExec	0x5f5cc	SLOT-ONLY(inclusive candidate)	{}	1	5f600 b 5f490
+GLEngine	_glColorTable_CompExec	0x5ff2c	SLOT-ONLY(inclusive candidate)	{}	1	5ff88 b 5fbd0
+GLEngine	_glColorSubTable_CompExec	0x606a0	SLOT-ONLY(inclusive candidate)	{}	1	606fc b 60414
+GLEngine	_glCopyColorTable_CompExec	0x60c78	SLOT-ONLY(inclusive candidate)	{}	1	60ccc b 607a8
+GLEngine	_glCopyColorSubTable_CompExec	0x6118c	SLOT-ONLY(inclusive candidate)	{}	1	611e0 b 60d78
+GLEngine	_glColorTableParameterfv_CompExec	0x61710	SLOT-ONLY(inclusive candidate)	{}	1	61754 b 615f4
+GLEngine	_glColorTableParameteriv_CompExec	0x61a08	SLOT-ONLY(inclusive candidate)	{}	1	61a4c b 61814
+GLEngine	_glCopyPixels_CompExec	0x62224	SLOT-ONLY(inclusive candidate)	{}	1	62278 b 55204
+GLEngine	_glDepthFunc_CompExec	0x62590	SLOT-ONLY(inclusive candidate)	{}	1	625c4 b 315e0
+GLEngine	_glDepthRange_CompExec	0x62798	SLOT-ONLY(inclusive candidate)	{}	1	627e4 b 62658
+GLEngine	_glDepthBoundsEXT_CompExec	0x6294c	SLOT-ONLY(inclusive candidate)	{}	1	62998 b 62878
+GLEngine	_glCallLists_Comp	0x62a88	NO-READ(inclusive candidate)	{'overwritten': 1}	1	62b14 b 483a4
+GLEngine	_glCallLists_CompExec	0x62e50	SLOT-ONLY(inclusive candidate)	{}	1	62e94 b 62b2c
+GLEngine	_glListBase_CompExec	0x62f88	SLOT-ONLY(inclusive candidate)	{}	1	62fbc b 62f5c
+GLEngine	_glDrawBuffer_CompExec	0x6320c	SLOT-ONLY(inclusive candidate)	{}	1	63240 b 63034
+GLEngine	_glDrawBuffersARB_CompExec	0x635cc	SLOT-ONLY(inclusive candidate)	{}	1	63608 b 6330c
+GLEngine	_glDrawPixels_CompExec	0x6437c	SLOT-ONLY(inclusive candidate)	{}	1	643d0 b 63d8c
+GLEngine	_glEdgeFlag_CompExec	0x646f8	SLOT-ONLY(inclusive candidate)	{}	1	6472c b 646e8
+GLEngine	_glEdgeFlagv_CompExec	0x64794	SLOT-ONLY(inclusive candidate)	{}	1	647c8 b 64780
+GLEngine	_glEvalMesh1_CompExec	0x64f58	SLOT-ONLY(inclusive candidate)	{}	1	64f9c b 64e30
+GLEngine	_glEvalMesh2_CompExec	0x65528	SLOT-ONLY(inclusive candidate)	{}	1	6557c b 65048
+GLEngine	_glPassThrough_CompExec	0x658c4	SLOT-ONLY(inclusive candidate)	{}	1	65900 b 502c0
+GLEngine	_glFinishFenceAPPLE_CompExec	0x65b8c	SLOT-ONLY(inclusive candidate)	{}	1	65bc0 b 659ec
+GLEngine	_glFinishObjectAPPLE_CompExec	0x65bc4	SLOT-ONLY(inclusive candidate)	{}	1	65c00 b 52afc
+GLEngine	_glFogf_CompExec	0x675f4	SLOT-ONLY(inclusive candidate)	{}	1	67638 b 53634
+GLEngine	_glFogfv_CompExec	0x676dc	SLOT-ONLY(inclusive candidate)	{}	1	67718 b 531ec
+GLEngine	_glFogi_CompExec	0x6779c	SLOT-ONLY(inclusive candidate)	{}	1	677d8 b 67748
+GLEngine	_glFogiv_CompExec	0x67cc4	SLOT-ONLY(inclusive candidate)	{}	1	67d00 b 6787c
+GLEngine	_glFogCoordf_CompExec	0x67e94	SLOT-ONLY(inclusive candidate)	{}	1	67ed0 b 67e64
+GLEngine	_glFogCoordfv_CompExec	0x67ed4	SLOT-ONLY(inclusive candidate)	{}	1	67f08 b 67e6c
+GLEngine	_glFogCoordd_CompExec	0x67f0c	SLOT-ONLY(inclusive candidate)	{}	1	67f48 b 67e78
+GLEngine	_glFogCoorddv_CompExec	0x67f4c	SLOT-ONLY(inclusive candidate)	{}	1	67f80 b 67e84
+GLEngine	_glFrontFace_CompExec	0x67ff8	SLOT-ONLY(inclusive candidate)	{}	1	6802c b 558a8
+GLEngine	_glFrustum_Comp	0x68198	NO-READ(inclusive candidate)	{'overwritten': 1}	1	6832c b 8b54
+GLEngine	_glHint_CompExec	0x68428	SLOT-ONLY(inclusive candidate)	{}	1	68464 b 17384
+GLEngine	_glConvolutionFilter1D_CompExec	0x6aff4	SLOT-ONLY(inclusive candidate)	{}	1	6b050 b 69188
+GLEngine	_glConvolutionFilter2D_CompExec	0x6b054	SLOT-ONLY(inclusive candidate)	{}	1	6b0b8 b 69300
+GLEngine	_glConvolutionParameteriv_CompExec	0x6b19c	SLOT-ONLY(inclusive candidate)	{}	1	6b1e0 b 69548
+GLEngine	_glCopyConvolutionFilter1D_CompExec	0x6b1e4	SLOT-ONLY(inclusive candidate)	{}	1	6b238 b 6996c
+GLEngine	_glCopyConvolutionFilter2D_CompExec	0x6b23c	SLOT-ONLY(inclusive candidate)	{}	1	6b298 b 69ca4
+GLEngine	_glSeparableFilter2D_CompExec	0x6b29c	SLOT-ONLY(inclusive candidate)	{}	1	6b30c b 6a6ac
+GLEngine	_glHistogram_CompExec	0x6b310	SLOT-ONLY(inclusive candidate)	{}	1	6b35c b 6ad0c
+GLEngine	_glMinmax_CompExec	0x6b360	SLOT-ONLY(inclusive candidate)	{}	1	6b3a4 b 6ae24
+GLEngine	_glResetHistogram_CompExec	0x6b3a8	SLOT-ONLY(inclusive candidate)	{}	1	6b3dc b 6ae9c
+GLEngine	_glResetMinmax_CompExec	0x6b3e0	SLOT-ONLY(inclusive candidate)	{}	1	6b414 b 6af48
+GLEngine	_glLightf_CompExec	0x6b798	SLOT-ONLY(inclusive candidate)	{}	1	6b7e4 b 6b4b0
+GLEngine	_glLightfv_CompExec	0x6b90c	SLOT-ONLY(inclusive candidate)	{}	1	6b950 b 31658
+GLEngine	_glLighti_CompExec	0x6bcec	SLOT-ONLY(inclusive candidate)	{}	1	6bd30 b 6b9e4
+GLEngine	_glLightiv_CompExec	0x6c75c	SLOT-ONLY(inclusive candidate)	{}	1	6c7a0 b 6be58
+GLEngine	_glLightModelf_CompExec	0x6ce68	SLOT-ONLY(inclusive candidate)	{}	1	6ceac b 6cc74
+GLEngine	_glLightModelfv_CompExec	0x6d254	SLOT-ONLY(inclusive candidate)	{}	1	6d290 b 6cf9c
+GLEngine	_glLightModeli_CompExec	0x6d314	SLOT-ONLY(inclusive candidate)	{}	1	6d350 b 48868
+GLEngine	_glLightModeliv_CompExec	0x6d6d0	SLOT-ONLY(inclusive candidate)	{}	1	6d70c b 6d440
+GLEngine	_glLogicOp_CompExec	0x6d97c	SLOT-ONLY(inclusive candidate)	{}	1	6d9b0 b 6d924
+GLEngine	_glMap1d_CompExec	0x6e938	SLOT-ONLY(inclusive candidate)	{}	1	6e9a8 b 6e5d0
+GLEngine	_glMap1f_CompExec	0x6f12c	SLOT-ONLY(inclusive candidate)	{}	1	6f198 b 6ede4
+GLEngine	_glMapVertexAttrib1fARB_CompExec	0x6f508	SLOT-ONLY(inclusive candidate)	{}	1	6f57c b 6f34c
+GLEngine	_glMapVertexAttrib1dARB_CompExec	0x6f90c	SLOT-ONLY(inclusive candidate)	{}	1	6f988 b 6f740
+GLEngine	_glIndexMask_CompExec	0x75f98	SLOT-ONLY(inclusive candidate)	{}	1	75fcc b 75f60
+GLEngine	_glStencilMask_CompExec	0x7607c	SLOT-ONLY(inclusive candidate)	{}	1	760b0 b 2244c
+GLEngine	_glStencilMaskSeparate_CompExec	0x761b8	SLOT-ONLY(inclusive candidate)	{}	1	761f4 b 76134
+GLEngine	_glMaterialf_CompExec	0x76290	SLOT-ONLY(inclusive candidate)	{}	1	762dc b 4aa58
+GLEngine	_glMateriali_CompExec	0x764d4	SLOT-ONLY(inclusive candidate)	{}	1	76518 b 76370
+GLEngine	_glMaterialiv_CompExec	0x76e1c	SLOT-ONLY(inclusive candidate)	{}	1	76e60 b 7666c
+GLEngine	_glLoadIdentity_Comp	0x77410	NO-READ(inclusive candidate)	{'overwritten': 1}	1	7742c b 392ec
+GLEngine	_glLoadIdentity_CompExec	0x77430	SLOT-ONLY(inclusive candidate)	{}	1	7745c b 160e0
+GLEngine	_glLoadMatrixd_CompExec	0x774e8	SLOT-ONLY(inclusive candidate)	{}	1	7751c b 52224
+GLEngine	_glLoadMatrixf_CompExec	0x775a8	SLOT-ONLY(inclusive candidate)	{}	1	775dc b 4f108
+GLEngine	_glLoadTransposeMatrixd_CompExec	0x776e8	SLOT-ONLY(inclusive candidate)	{}	1	7771c b 77668
+GLEngine	_glLoadTransposeMatrixf_CompExec	0x77828	SLOT-ONLY(inclusive candidate)	{}	1	7785c b 777a8
+GLEngine	_glMatrixMode_CompExec	0x77860	SLOT-ONLY(inclusive candidate)	{}	1	77894 b 15ff4
+GLEngine	_glMultMatrixd_CompExec	0x77920	SLOT-ONLY(inclusive candidate)	{}	1	77954 b 48a58
+GLEngine	_glMultMatrixf_CompExec	0x779e0	SLOT-ONLY(inclusive candidate)	{}	1	77a14 b 564e0
+GLEngine	_glMultTransposeMatrixd_CompExec	0x77b2c	SLOT-ONLY(inclusive candidate)	{}	1	77b60 b 77aa0
+GLEngine	_glMultTransposeMatrixf_CompExec	0x77c78	SLOT-ONLY(inclusive candidate)	{}	1	77cac b 77bec
+GLEngine	_glNormal3b_CompExec	0x77df4	SLOT-ONLY(inclusive candidate)	{}	1	77e38 b 77d74
+GLEngine	_glNormal3bv_CompExec	0x77fa8	SLOT-ONLY(inclusive candidate)	{}	1	77fdc b 77f10
+GLEngine	_glNormal3dv_CompExec	0x78170	SLOT-ONLY(inclusive candidate)	{}	1	781a4 b 78148
+GLEngine	_glNormal3fv_CompExec	0x78224	SLOT-ONLY(inclusive candidate)	{}	1	78258 b 78208
+GLEngine	_glNormal3i_CompExec	0x783bc	SLOT-ONLY(inclusive candidate)	{}	1	78400 b 7825c
+GLEngine	_glNormal3iv_CompExec	0x78574	SLOT-ONLY(inclusive candidate)	{}	1	785a8 b 784d8
+GLEngine	_glNormal3s_CompExec	0x786f0	SLOT-ONLY(inclusive candidate)	{}	1	78734 b 78670
+GLEngine	_glNormal3sv_CompExec	0x7888c	SLOT-ONLY(inclusive candidate)	{}	1	788c0 b 78800
+GLEngine	_glBeginQuery_CompExec	0x790f4	SLOT-ONLY(inclusive candidate)	{}	1	79130 b 78a18
+GLEngine	_glEndQuery_CompExec	0x79134	SLOT-ONLY(inclusive candidate)	{}	1	79168 b 78d30
+GLEngine	_glOrtho_Comp	0x79558	NO-READ(inclusive candidate)	{'overwritten': 1}	1	796c0 b 8b54
+GLEngine	_glBindProgramARB_CompExec	0x79790	SLOT-ONLY(inclusive candidate)	{}	1	797cc b 2270c
+GLEngine	_glProgramEnvParameter4dARB_Comp	0x79c70	NO-READ(inclusive candidate)	{'overwritten': 1}	1	79ce8 b 8b68
+GLEngine	_glProgramEnvParameter4fARB_Comp	0x79d74	NO-READ(inclusive candidate)	{'overwritten': 1}	1	79ddc b 8b68
+GLEngine	_glProgramEnvParameter4fvARB_CompExec	0x79f80	SLOT-ONLY(inclusive candidate)	{}	1	79fc4 b 4f2ac
+GLEngine	_glProgramLocalParameter4dARB_Comp	0x7a2bc	NO-READ(inclusive candidate)	{'overwritten': 1}	1	7a334 b 8b68
+GLEngine	_glProgramLocalParameter4fARB_Comp	0x7a3c0	NO-READ(inclusive candidate)	{'overwritten': 1}	1	7a428 b 8b68
+GLEngine	_glProgramLocalParameter4fvARB_CompExec	0x7a5cc	SLOT-ONLY(inclusive candidate)	{}	1	7a610 b 260fc
+GLEngine	_glProgramStringARB_CompExec	0x7a730	SLOT-ONLY(inclusive candidate)	{}	1	7a77c b 22aa4
+GLEngine	_glPixelMapfv_CompExec	0x7b3d4	SLOT-ONLY(inclusive candidate)	{}	1	7b418 b 7accc
+GLEngine	_glPixelMapuiv_CompExec	0x7bbdc	SLOT-ONLY(inclusive candidate)	{}	1	7bc20 b 7b54c
+GLEngine	_glPixelMapusv_CompExec	0x7c420	SLOT-ONLY(inclusive candidate)	{}	1	7c464 b 7bd60
+GLEngine	_glPixelTransferf_CompExec	0x7dee0	SLOT-ONLY(inclusive candidate)	{}	1	7df24 b 7d814
+GLEngine	_glPixelTransferi_CompExec	0x7dfa8	SLOT-ONLY(inclusive candidate)	{}	1	7dfe4 b 26358
+GLEngine	_glPixelZoom_CompExec	0x7e114	SLOT-ONLY(inclusive candidate)	{}	1	7e160 b 7e078
+GLEngine	_glPNTrianglesiATIX_CompExec	0x7e2ac	SLOT-ONLY(inclusive candidate)	{}	1	7e2e8 b 7e1e4
+GLEngine	_glPointParameterf_CompExec	0x7e66c	SLOT-ONLY(inclusive candidate)	{}	1	7e6b0 b 7e42c
+GLEngine	_glPointParameterfv_CompExec	0x7e9dc	SLOT-ONLY(inclusive candidate)	{}	1	7ea18 b 7e6e0
+GLEngine	_glPointParameteriARB_CompExec	0x7eca8	SLOT-ONLY(inclusive candidate)	{}	1	7ece4 b 7ea74
+GLEngine	_glPointParameterivARB_CompExec	0x7f058	SLOT-ONLY(inclusive candidate)	{}	1	7f094 b 7ed14
+GLEngine	_glPointSize_CompExec	0x7f16c	SLOT-ONLY(inclusive candidate)	{}	1	7f1a8 b 4ff44
+GLEngine	_glPolygonMode_CompExec	0x7f22c	SLOT-ONLY(inclusive candidate)	{}	1	7f268 b 32258
+GLEngine	_glPolygonOffset_CompExec	0x7f338	SLOT-ONLY(inclusive candidate)	{}	1	7f384 b 7f2fc
+GLEngine	_glSetRasterPos_Comp	0x7f3e0	CHAINED-UNRESOLVED(rerun i)	{'tail-in(caller returns it)': 12, 'returned': 12}	0	7f438 b 8b68
+GLEngine	_glRasterPos2d_Comp	0x7f43c	NO-READ(inclusive candidate)	{'falls-off': 1}	1	7f464 b 7f3e0
+GLEngine	_glRasterPos2d_CompExec	0x7f744	SLOT-ONLY(inclusive candidate)	{}	1	7f790 b 7f468
+GLEngine	_glRasterPos2dv_Comp	0x7f794	NO-READ(inclusive candidate)	{'falls-off': 1}	1	7f7c4 b 7f3e0
+GLEngine	_glRasterPos2dv_CompExec	0x7fa90	SLOT-ONLY(inclusive candidate)	{}	1	7fac4 b 7f7c8
+GLEngine	_glRasterPos2f_Comp	0x7fac8	NO-READ(inclusive candidate)	{'falls-off': 1}	1	7fae8 b 7f3e0
+GLEngine	_glRasterPos2f_CompExec	0x7fdc8	SLOT-ONLY(inclusive candidate)	{}	1	7fe14 b 7faec
+GLEngine	_glRasterPos2fv_Comp	0x7fe18	NO-READ(inclusive candidate)	{'overwritten': 1}	1	7fe40 b 7f3e0
+GLEngine	_glRasterPos2fv_CompExec	0x80104	SLOT-ONLY(inclusive candidate)	{}	1	80138 b 7fe44
+GLEngine	_glRasterPos2i_CompExec	0x801b4	SLOT-ONLY(inclusive candidate)	{}	1	801f0 b 54550
+GLEngine	_glRasterPos2iv_CompExec	0x8055c	SLOT-ONLY(inclusive candidate)	{}	1	80590 b 80274
+GLEngine	_glRasterPos2s_CompExec	0x808f0	SLOT-ONLY(inclusive candidate)	{}	1	8092c b 8060c
+GLEngine	_glRasterPos2sv_CompExec	0x80c98	SLOT-ONLY(inclusive candidate)	{}	1	80ccc b 809b0
+GLEngine	_glRasterPos3d_Comp	0x80cd0	NO-READ(inclusive candidate)	{'falls-off': 1}	1	80cf4 b 7f3e0
+GLEngine	_glRasterPos3d_CompExec	0x80fe0	SLOT-ONLY(inclusive candidate)	{}	1	8103c b 80cf8
+GLEngine	_glRasterPos3dv_Comp	0x81040	NO-READ(inclusive candidate)	{'falls-off': 1}	1	81070 b 7f3e0
+GLEngine	_glRasterPos3dv_CompExec	0x8133c	SLOT-ONLY(inclusive candidate)	{}	1	81370 b 81074
+GLEngine	_glRasterPos3f_Comp	0x81374	NO-READ(inclusive candidate)	{'falls-off': 1}	1	8138c b 7f3e0
+GLEngine	_glRasterPos3f_CompExec	0x81678	SLOT-ONLY(inclusive candidate)	{}	1	816d4 b 81390
+GLEngine	_glRasterPos3fv_Comp	0x816d8	NO-READ(inclusive candidate)	{'overwritten': 1}	1	816fc b 7f3e0
+GLEngine	_glRasterPos3fv_CompExec	0x819bc	SLOT-ONLY(inclusive candidate)	{}	1	819f0 b 81700
+GLEngine	_glRasterPos3i_CompExec	0x81d6c	SLOT-ONLY(inclusive candidate)	{}	1	81db0 b 81a78
+GLEngine	_glRasterPos3iv_CompExec	0x8213c	SLOT-ONLY(inclusive candidate)	{}	1	82170 b 81e44
+GLEngine	_glRasterPos3s_CompExec	0x824ec	SLOT-ONLY(inclusive candidate)	{}	1	82530 b 821f8
+GLEngine	_glRasterPos3sv_CompExec	0x828bc	SLOT-ONLY(inclusive candidate)	{}	1	828f0 b 825c4
+GLEngine	_glRasterPos4dv_Comp	0x82c2c	NO-READ(inclusive candidate)	{'overwritten': 1}	1	82c4c b 7f3e0
+GLEngine	_glRasterPos4dv_CompExec	0x82f10	SLOT-ONLY(inclusive candidate)	{}	1	82f44 b 82c50
+GLEngine	_glRasterPos4fv_CompExec	0x83534	SLOT-ONLY(inclusive candidate)	{}	1	83568 b 83284
+GLEngine	_glRasterPos4i_CompExec	0x83900	SLOT-ONLY(inclusive candidate)	{}	1	8394c b 835fc
+GLEngine	_glRasterPos4iv_CompExec	0x83cf8	SLOT-ONLY(inclusive candidate)	{}	1	83d2c b 839f0
+GLEngine	_glRasterPos4s_CompExec	0x840c4	SLOT-ONLY(inclusive candidate)	{}	1	84110 b 83dc0
+GLEngine	_glRasterPos4sv_CompExec	0x844bc	SLOT-ONLY(inclusive candidate)	{}	1	844f0 b 841b4
+GLEngine	_glReadBuffer_CompExec	0x84568	SLOT-ONLY(inclusive candidate)	{}	1	8459c b 45a38
+GLEngine	_glRecti_Comp	0x8484c	NO-READ(inclusive candidate)	{'overwritten': 1}	1	848cc b 3a0e0
+GLEngine	_glRecti_CompExec	0x8498c	SLOT-ONLY(inclusive candidate)	{}	1	849d8 b 848d0
+GLEngine	_glRects_Comp	0x849dc	NO-READ(inclusive candidate)	{'overwritten': 1}	1	84a5c b 3a0e0
+GLEngine	_glRects_CompExec	0x84b1c	SLOT-ONLY(inclusive candidate)	{}	1	84b68 b 84a60
+GLEngine	_glRectdv_Comp	0x84b6c	NO-READ(inclusive candidate)	{'overwritten': 1}	1	84be4 b 3a0e0
+GLEngine	_glRectfv_Comp	0x84cdc	NO-READ(inclusive candidate)	{'overwritten': 1}	1	84d54 b 3a0e0
+GLEngine	_glRectiv_Comp	0x84e4c	NO-READ(inclusive candidate)	{'overwritten': 1}	1	84ec4 b 3a0e0
+GLEngine	_glRectiv_CompExec	0x84f7c	SLOT-ONLY(inclusive candidate)	{}	1	84fb8 b 84ec8
+GLEngine	_glRectsv_Comp	0x84fbc	NO-READ(inclusive candidate)	{'overwritten': 1}	1	85034 b 3a0e0
+GLEngine	_glRotateXYZ_Comp	0x85440	CHAINED-UNRESOLVED(rerun i)	{'overwritten': 2, 'tail-in(caller returns it)': 2}	0	85560 b 8b60
+GLEngine	_glSampleCoverage_CompExec	0x85f14	SLOT-ONLY(inclusive candidate)	{}	1	85f58 b 85ef0
+GLEngine	_glSamplePass_CompExec	0x85f5c	SLOT-ONLY(inclusive candidate)	{}	1	85f90 b 85f10
+GLEngine	_glScaled_CompExec	0x86014	SLOT-ONLY(inclusive candidate)	{}	1	86070 b 327b0
+GLEngine	_glScissor_CompExec	0x86110	SLOT-ONLY(inclusive candidate)	{}	1	8615c b 20560
+GLEngine	_glInitNames_Comp	0x861e8	NO-READ(inclusive candidate)	{'overwritten': 1}	1	86204 b 392ec
+GLEngine	_glInitNames_CompExec	0x8624c	SLOT-ONLY(inclusive candidate)	{}	1	86278 b 86208
+GLEngine	_glPushName_CompExec	0x8635c	SLOT-ONLY(inclusive candidate)	{}	1	86390 b 862f0
+GLEngine	_glPopName_Comp	0x863b8	NO-READ(inclusive candidate)	{'overwritten': 1}	1	863d4 b 392ec
+GLEngine	_glPopName_CompExec	0x86440	SLOT-ONLY(inclusive candidate)	{}	1	8646c b 863d8
+GLEngine	_glShadeModel_CompExec	0x864e4	SLOT-ONLY(inclusive candidate)	{}	1	86518 b 314b4
+GLEngine	_glUseProgramObjectARB_CompExec	0x86db4	SLOT-ONLY(inclusive candidate)	{}	1	86de8 b 8683c
+GLEngine	_glUniform4fARB_Comp	0x8be44	NO-READ(inclusive candidate)	{'overwritten': 1}	1	8bea4 b 8b68
+GLEngine	_glUniform3fARB_CompExec	0x8c674	SLOT-ONLY(inclusive candidate)	{}	1	8c6d8 b 89098
+GLEngine	_glUniform2fARB_CompExec	0x8c6dc	SLOT-ONLY(inclusive candidate)	{}	1	8c730 b 89360
+GLEngine	_glUniform1fARB_CompExec	0x8c734	SLOT-ONLY(inclusive candidate)	{}	1	8c778 b 895fc
+GLEngine	_glUniform4fvARB_CompExec	0x8c77c	SLOT-ONLY(inclusive candidate)	{}	1	8c7c0 b 89854
+GLEngine	_glUniform3fvARB_CompExec	0x8c7c4	SLOT-ONLY(inclusive candidate)	{}	1	8c808 b 89bf0
+GLEngine	_glUniform2fvARB_CompExec	0x8c80c	SLOT-ONLY(inclusive candidate)	{}	1	8c850 b 89f6c
+GLEngine	_glUniform1fvARB_CompExec	0x8c854	SLOT-ONLY(inclusive candidate)	{}	1	8c898 b 8a2c8
+GLEngine	_glUniform4iARB_CompExec	0x8c89c	SLOT-ONLY(inclusive candidate)	{}	1	8c8f0 b 8a5f4
+GLEngine	_glUniform3iARB_CompExec	0x8c8f4	SLOT-ONLY(inclusive candidate)	{}	1	8c940 b 8a8a0
+GLEngine	_glUniform2iARB_CompExec	0x8c944	SLOT-ONLY(inclusive candidate)	{}	1	8c988 b 8ab2c
+GLEngine	_glUniform1iARB_CompExec	0x8c98c	SLOT-ONLY(inclusive candidate)	{}	1	8c9c8 b 8ad94
+GLEngine	_glUniform3ivARB_CompExec	0x8ca14	SLOT-ONLY(inclusive candidate)	{}	1	8ca58 b 8b404
+GLEngine	_glUniform2ivARB_CompExec	0x8ca5c	SLOT-ONLY(inclusive candidate)	{}	1	8caa0 b 8b760
+GLEngine	_glUniform1ivARB_CompExec	0x8caa4	SLOT-ONLY(inclusive candidate)	{}	1	8cae8 b 8ba9c
+GLEngine	_glUniformMatrix2fvARB_CompExec	0x8dd10	SLOT-ONLY(inclusive candidate)	{}	1	8dd5c b 8ceb4
+GLEngine	_glActiveStencilFace_CompExec	0x903e8	SLOT-ONLY(inclusive candidate)	{}	1	9041c b 9039c
+GLEngine	_glStencilFuncSeparateATI_CompExec	0x9056c	SLOT-ONLY(inclusive candidate)	{}	1	905b8 b 904bc
+GLEngine	_glStencilOpSeparateATI_CompExec	0x907a8	SLOT-ONLY(inclusive candidate)	{}	1	907f4 b 90658
+GLEngine	_glStencilFuncSeparate_CompExec	0x90968	SLOT-ONLY(inclusive candidate)	{}	1	909b4 b 90894
+GLEngine	_glLineStipple_CompExec	0x90a90	SLOT-ONLY(inclusive candidate)	{}	1	90acc b 90a38
+GLEngine	_glPolygonStipple_CompExec	0x90d48	SLOT-ONLY(inclusive candidate)	{}	1	90d7c b 90c28
+GLEngine	_glBindTexture_CompExec	0x91244	SLOT-ONLY(inclusive candidate)	{}	1	91280 b 178b4
+GLEngine	_glPrioritizeTextures_CompExec	0x9135c	SLOT-ONLY(inclusive candidate)	{}	1	913a0 b 50164
+GLEngine	_glCompressedTexSubImage1D_CompExec	0x932a0	SLOT-ONLY(inclusive candidate)	{}	1	93304 b 92d4c
+GLEngine	_glTexCoord1d_CompExec	0x9340c	SLOT-ONLY(inclusive candidate)	{}	1	93448 b 93394
+GLEngine	_glTexCoord1dv_CompExec	0x934c4	SLOT-ONLY(inclusive candidate)	{}	1	934f8 b 9344c
+GLEngine	_glTexCoord2d_CompExec	0x9358c	SLOT-ONLY(inclusive candidate)	{}	1	935d8 b 934fc
+GLEngine	_glTexCoord2dv_CompExec	0x93668	SLOT-ONLY(inclusive candidate)	{}	1	9369c b 935dc
+GLEngine	_glTexCoord3d_CompExec	0x93750	SLOT-ONLY(inclusive candidate)	{}	1	937ac b 936a0
+GLEngine	_glTexCoord3dv_CompExec	0x93858	SLOT-ONLY(inclusive candidate)	{}	1	9388c b 937b0
+GLEngine	_glTexCoord4d_Comp	0x938c0	CHAINED-UNRESOLVED(rerun i)	{'returned': 1}	1	93928 b 8b68
+GLEngine	_glTexCoord4dv_CompExec	0x93a44	SLOT-ONLY(inclusive candidate)	{}	1	93a78 b 9398c
+GLEngine	_glTexCoord1f_CompExec	0x93aec	SLOT-ONLY(inclusive candidate)	{}	1	93b28 b 93a7c
+GLEngine	_glTexCoord2f_CompExec	0x93bd4	SLOT-ONLY(inclusive candidate)	{}	1	93c20 b 1d1c8
+GLEngine	_glTexCoord2fv_CompExec	0x93c7c	SLOT-ONLY(inclusive candidate)	{}	1	93cb0 b 30c08
+GLEngine	_glTexCoord3f_CompExec	0x93d28	SLOT-ONLY(inclusive candidate)	{}	1	93d84 b 55adc
+GLEngine	_glTexCoord3fv_CompExec	0x93e18	SLOT-ONLY(inclusive candidate)	{}	1	93e4c b 93d88
+GLEngine	_glTexCoord4f_Comp	0x93e70	CHAINED-UNRESOLVED(rerun i)	{'returned': 1}	1	93ec8 b 8b68
+GLEngine	_glTexCoord4fv_CompExec	0x93fc4	SLOT-ONLY(inclusive candidate)	{}	1	93ff8 b 93f2c
+GLEngine	_glTexCoord1i_CompExec	0x940bc	SLOT-ONLY(inclusive candidate)	{}	1	940f0 b 93ffc
+GLEngine	_glTexCoord1iv_CompExec	0x941bc	SLOT-ONLY(inclusive candidate)	{}	1	941f0 b 940f4
+GLEngine	_glTexCoord2i_CompExec	0x942e8	SLOT-ONLY(inclusive candidate)	{}	1	94324 b 941f4
+GLEngine	_glTexCoord2iv_CompExec	0x94428	SLOT-ONLY(inclusive candidate)	{}	1	9445c b 94328
+GLEngine	_glTexCoord3i_CompExec	0x94590	SLOT-ONLY(inclusive candidate)	{}	1	945d4 b 94460
+GLEngine	_glTexCoord3iv_CompExec	0x94718	SLOT-ONLY(inclusive candidate)	{}	1	9474c b 945d8
+GLEngine	_glTexCoord4i_CompExec	0x948b0	SLOT-ONLY(inclusive candidate)	{}	1	948fc b 94750
+GLEngine	_glTexCoord1s_CompExec	0x94b6c	SLOT-ONLY(inclusive candidate)	{}	1	94ba0 b 94aac
+GLEngine	_glTexCoord1sv_CompExec	0x94c6c	SLOT-ONLY(inclusive candidate)	{}	1	94ca0 b 94ba4
+GLEngine	_glTexCoord2s_CompExec	0x94d98	SLOT-ONLY(inclusive candidate)	{}	1	94dd4 b 94ca4
+GLEngine	_glTexCoord2sv_CompExec	0x94ed8	SLOT-ONLY(inclusive candidate)	{}	1	94f0c b 94dd8
+GLEngine	_glTexCoord3s_CompExec	0x95040	SLOT-ONLY(inclusive candidate)	{}	1	95084 b 94f10
+GLEngine	_glTexCoord3sv_CompExec	0x951c8	SLOT-ONLY(inclusive candidate)	{}	1	951fc b 95088
+GLEngine	_glTexCoord4s_CompExec	0x95360	SLOT-ONLY(inclusive candidate)	{}	1	953ac b 95200
+GLEngine	_glTexCoord4sv_CompExec	0x95524	SLOT-ONLY(inclusive candidate)	{}	1	95558 b 953b0
+GLEngine	_glMultiTexCoord1d_CompExec	0x956e8	SLOT-ONLY(inclusive candidate)	{}	1	9572c b 95658
+GLEngine	_glMultiTexCoord1dv_CompExec	0x957c0	SLOT-ONLY(inclusive candidate)	{}	1	957fc b 95730
+GLEngine	_glMultiTexCoord2d_CompExec	0x958a8	SLOT-ONLY(inclusive candidate)	{}	1	958fc b 95800
+GLEngine	_glMultiTexCoord2dv_CompExec	0x959a4	SLOT-ONLY(inclusive candidate)	{}	1	959e0 b 95900
+GLEngine	_glMultiTexCoord3d_CompExec	0x95aac	SLOT-ONLY(inclusive candidate)	{}	1	95b10 b 959e4
+GLEngine	_glMultiTexCoord3dv_CompExec	0x95bd4	SLOT-ONLY(inclusive candidate)	{}	1	95c10 b 95b14
+GLEngine	_glMultiTexCoord4d_Comp	0x95c50	CHAINED-UNRESOLVED(rerun i)	{'returned': 1}	1	95cc4 b 8b68
+GLEngine	_glMultiTexCoord4dv_CompExec	0x95e00	SLOT-ONLY(inclusive candidate)	{}	1	95e3c b 95d30
+GLEngine	_glMultiTexCoord1f_CompExec	0x95ec8	SLOT-ONLY(inclusive candidate)	{}	1	95f0c b 95e40
+GLEngine	_glMultiTexCoord1fv_CompExec	0x95f98	SLOT-ONLY(inclusive candidate)	{}	1	95fd4 b 95f10
+GLEngine	_glMultiTexCoord2f_CompExec	0x96048	SLOT-ONLY(inclusive candidate)	{}	1	9609c b 1d1e4
+GLEngine	_glMultiTexCoord2fv_CompExec	0x96134	SLOT-ONLY(inclusive candidate)	{}	1	96170 b 960a0
+GLEngine	_glMultiTexCoord3f_CompExec	0x96224	SLOT-ONLY(inclusive candidate)	{}	1	96288 b 96174
+GLEngine	_glMultiTexCoord3fv_CompExec	0x96334	SLOT-ONLY(inclusive candidate)	{}	1	96370 b 9628c
+GLEngine	_glMultiTexCoord4f_Comp	0x963a0	NO-READ(inclusive candidate)	{'overwritten': 1}	1	96404 b 8b68
+GLEngine	_glMultiTexCoord4fv_CompExec	0x964e4	SLOT-ONLY(inclusive candidate)	{}	1	96520 b 225b4
+GLEngine	_glMultiTexCoord1i_CompExec	0x965fc	SLOT-ONLY(inclusive candidate)	{}	1	96638 b 96524
+GLEngine	_glMultiTexCoord1iv_CompExec	0x9671c	SLOT-ONLY(inclusive candidate)	{}	1	96758 b 9663c
+GLEngine	_glMultiTexCoord2i_CompExec	0x96868	SLOT-ONLY(inclusive candidate)	{}	1	968ac b 9675c
+GLEngine	_glMultiTexCoord2iv_CompExec	0x969c8	SLOT-ONLY(inclusive candidate)	{}	1	96a04 b 968b0
+GLEngine	_glMultiTexCoord3i_CompExec	0x96b50	SLOT-ONLY(inclusive candidate)	{}	1	96b9c b 96a08
+GLEngine	_glMultiTexCoord3iv_CompExec	0x96cf8	SLOT-ONLY(inclusive candidate)	{}	1	96d34 b 96ba0
+GLEngine	_glMultiTexCoord4i_CompExec	0x96eb0	SLOT-ONLY(inclusive candidate)	{}	1	96f04 b 96d38
+GLEngine	_glMultiTexCoord4iv_CompExec	0x97094	SLOT-ONLY(inclusive candidate)	{}	1	970d0 b 96f08
+GLEngine	_glMultiTexCoord1s_CompExec	0x971ac	SLOT-ONLY(inclusive candidate)	{}	1	971e8 b 970d4
+GLEngine	_glMultiTexCoord1sv_CompExec	0x972cc	SLOT-ONLY(inclusive candidate)	{}	1	97308 b 971ec
+GLEngine	_glMultiTexCoord2s_CompExec	0x97418	SLOT-ONLY(inclusive candidate)	{}	1	9745c b 9730c
+GLEngine	_glMultiTexCoord2sv_CompExec	0x97578	SLOT-ONLY(inclusive candidate)	{}	1	975b4 b 97460
+GLEngine	_glMultiTexCoord3s_CompExec	0x97700	SLOT-ONLY(inclusive candidate)	{}	1	9774c b 975b8
+GLEngine	_glMultiTexCoord3sv_CompExec	0x978a8	SLOT-ONLY(inclusive candidate)	{}	1	978e4 b 97750
+GLEngine	_glMultiTexCoord4s_CompExec	0x97a60	SLOT-ONLY(inclusive candidate)	{}	1	97ab4 b 978e8
+GLEngine	_glMultiTexCoord4sv_CompExec	0x97c44	SLOT-ONLY(inclusive candidate)	{}	1	97c80 b 97ab8
+GLEngine	_glCopyTexSubImage1D_CompExec	0x982cc	SLOT-ONLY(inclusive candidate)	{}	1	98328 b 97d38
+GLEngine	_glCopyTexSubImage2D_CompExec	0x98c88	SLOT-ONLY(inclusive candidate)	{}	1	98cf8 b 986a4
+GLEngine	_glCopyTexSubImage3D_CompExec	0x99644	SLOT-ONLY(inclusive candidate)	{}	1	996c0 b 9908c
+GLEngine	_glTexEnvf_CompExec	0x99ba0	SLOT-ONLY(inclusive candidate)	{}	1	99bec b 1b758
+GLEngine	_glTexEnvfv_CompExec	0x99d48	SLOT-ONLY(inclusive candidate)	{}	1	99d8c b 166c0
+GLEngine	_glTexEnvi_CompExec	0x99e20	SLOT-ONLY(inclusive candidate)	{}	1	99e64 b 1c164
+GLEngine	_glTexEnviv_CompExec	0x9acd4	SLOT-ONLY(inclusive candidate)	{}	1	9ad18 b 99fc0
+GLEngine	_glTexGend_Comp	0x9c150	NO-READ(inclusive candidate)	{'overwritten': 1}	1	9c174 b 9b774
+GLEngine	_glTexGend_Exec	0x9c178	CHAINED-UNRESOLVED(rerun i)	{'tail-in(caller returns it)': 1}	1	9c19c b 9b804
+GLEngine	_glTexGend_CompExec	0x9c1a0	SLOT-ONLY(inclusive candidate)	{}	1	9c1ec b 9c178
+GLEngine	_glTexGendv_Comp	0x9c1f0	NO-READ(inclusive candidate)	{'overwritten': 1}	1	9c210 b 9b774
+GLEngine	_glTexGenf_Comp	0x9c280	NO-READ(inclusive candidate)	{'overwritten': 1}	1	9c2a0 b 9b774
+GLEngine	_glTexGenf_Exec	0x9c2a4	CHAINED-UNRESOLVED(rerun i)	{'tail-in(caller returns it)': 1}	1	9c2c4 b 9b804
+GLEngine	_glTexGenf_CompExec	0x9c2c8	SLOT-ONLY(inclusive candidate)	{}	1	9c314 b 9c2a4
+GLEngine	_glTexGeni_CompExec	0x9c450	SLOT-ONLY(inclusive candidate)	{}	1	9c494 b 9c3ec
+GLEngine	_glTexGeniv_CompExec	0x9c5d8	SLOT-ONLY(inclusive candidate)	{}	1	9c61c b 9c538
+GLEngine	_glCopyTexImage1D_CompExec	0x9d4e4	SLOT-ONLY(inclusive candidate)	{}	1	9d548 b 9ceac
+GLEngine	_glCopyTexImage2D_CompExec	0x9d8cc	SLOT-ONLY(inclusive candidate)	{}	1	9d93c b 53a48
+GLEngine	_glTexImage1D_CompExec	0x9edc8	SLOT-ONLY(inclusive candidate)	{}	1	9ee38 b 9ea9c
+GLEngine	_glTexImage2D_FlushExec	0x9f3e4	SLOT-ONLY(inclusive candidate)	{}	1	9f420 b 1ee38
+GLEngine	_glTexImage2D_CompExec	0x9f424	SLOT-ONLY(inclusive candidate)	{}	1	9f4a0 b 18928
+GLEngine	_glTexImage3D_CompExec	0x9f99c	SLOT-ONLY(inclusive candidate)	{}	1	9fa24 b 26f94
+GLEngine	_glTexSubImage1D_CompExec	0xa067c	SLOT-ONLY(inclusive candidate)	{}	1	a06e0 b a003c
+GLEngine	_glTexSubImage2D_FlushExec	0xa0d84	SLOT-ONLY(inclusive candidate)	{}	1	a0dc0 b 1ee38
+GLEngine	_glTexSubImage2D_CompExec	0xa0dc4	SLOT-ONLY(inclusive candidate)	{}	1	a0e40 b 1f0c4
+GLEngine	_glTexSubImage3D_CompExec	0xa1b34	SLOT-ONLY(inclusive candidate)	{}	1	a1bc8 b a14c8
+GLEngine	_glVertex4d_Comp	0xa1f14	NO-READ(inclusive candidate)	{'falls-off': 1}	1	a1f7c b 8b68
+GLEngine	_glVertex4f_Comp	0xa2314	NO-READ(inclusive candidate)	{'overwritten': 1}	1	a236c b 8b68
+GLEngine	_glDrawArrays_STD_Exec	0xa85ec	CHAINED-UNRESOLVED(rerun i)	{'returned': 1}	0	a8620 b a6f48
+GLEngine	_glDrawElements_CompExec	0xa8ccc	SLOT-ONLY(inclusive candidate)	{}	1	a8d18 b a8c44
+GLEngine	_glDrawRangeElements_CompExec	0xa9348	SLOT-ONLY(inclusive candidate)	{}	1	a93a4 b a92a0
+GLEngine	_glMultiDrawRangeElementArrayAPPLE_CompExec	0xa9a38	SLOT-ONLY(inclusive candidate)	{}	1	a9a94 b a9a08
+GLEngine	_glMultiDrawArrays_CompExec	0xaa6f0	SLOT-ONLY(inclusive candidate)	{}	1	aa73c b aa66c
+GLEngine	_glMultiDrawElements_CompExec	0xaab08	SLOT-ONLY(inclusive candidate)	{}	1	aab5c b aaa80
+GLEngine	_glWeightbvARB_CompExec	0xab014	SLOT-ONLY(inclusive candidate)	{}	1	ab050 b aae80
+GLEngine	_glWeightsvARB_CompExec	0xab1ec	SLOT-ONLY(inclusive candidate)	{}	1	ab228 b ab054
+GLEngine	_glWeightivARB_CompExec	0xab3bc	SLOT-ONLY(inclusive candidate)	{}	1	ab3f8 b ab22c
+GLEngine	_glWeightfvARB_CompExec	0xab50c	SLOT-ONLY(inclusive candidate)	{}	1	ab548 b ab3fc
+GLEngine	_glWeightdvARB_CompExec	0xab664	SLOT-ONLY(inclusive candidate)	{}	1	ab6a0 b ab54c
+GLEngine	_glWeightubvARB_CompExec	0xab818	SLOT-ONLY(inclusive candidate)	{}	1	ab854 b ab6a4
+GLEngine	_glWeightusvARB_CompExec	0xab9d0	SLOT-ONLY(inclusive candidate)	{}	1	aba0c b ab858
+GLEngine	_glWeightuivARB_CompExec	0xabb88	SLOT-ONLY(inclusive candidate)	{}	1	abbc4 b aba10
+GLEngine	_glVertexBlendARB_CompExec	0xabc7c	SLOT-ONLY(inclusive candidate)	{}	1	abcb0 b abbc8
+GLEngine	_glBindVertexArrayEXT_CompExec	0xabdd0	SLOT-ONLY(inclusive candidate)	{}	1	abe04 b abcdc
+GLEngine	_glVertexAttrib1sARB_CompExec	0xac214	SLOT-ONLY(inclusive candidate)	{}	1	ac250 b ac0d4
+GLEngine	_glVertexAttrib1fARB_CompExec	0xac338	SLOT-ONLY(inclusive candidate)	{}	1	ac37c b ac254
+GLEngine	_glVertexAttrib1dARB_CompExec	0xac46c	SLOT-ONLY(inclusive candidate)	{}	1	ac4b0 b ac380
+GLEngine	_glVertexAttrib2sARB_CompExec	0xac624	SLOT-ONLY(inclusive candidate)	{}	1	ac668 b ac4b4
+GLEngine	_glVertexAttrib2fARB_Exec	0xac66c	CHAINED-UNRESOLVED(rerun i)	{'tail-in(caller returns it)': 1}	1	ac6ec bctr
+GLEngine	_glVertexAttrib2fARB_CompExec	0xac75c	SLOT-ONLY(inclusive candidate)	{}	1	ac7b0 b ac66c
+GLEngine	_glVertexAttrib2dARB_CompExec	0xac8b4	SLOT-ONLY(inclusive candidate)	{}	1	ac908 b ac7b4
+GLEngine	_glVertexAttrib3sARB_CompExec	0xacab0	SLOT-ONLY(inclusive candidate)	{}	1	acafc b ac90c
+GLEngine	_glVertexAttrib3fARB_Exec	0xacb00	CHAINED-UNRESOLVED(rerun i)	{'tail-in(caller returns it)': 1}	1	acb7c bctr
+GLEngine	_glVertexAttrib3fARB_CompExec	0xacc00	SLOT-ONLY(inclusive candidate)	{}	1	acc64 b acb00
+GLEngine	_glVertexAttrib3dARB_CompExec	0xacd80	SLOT-ONLY(inclusive candidate)	{}	1	acde4 b acc68
+GLEngine	_glVertexAttrib4sARB_CompExec	0xacfc0	SLOT-ONLY(inclusive candidate)	{}	1	ad014 b acde8
+GLEngine	_glVertexAttrib4fARB_Exec	0xad018	CHAINED-UNRESOLVED(rerun i)	{'tail-in(caller returns it)': 1}	1	ad090 bctr
+GLEngine	_glVertexAttrib4fARB_Comp	0xad094	CHAINED-UNRESOLVED(rerun i)	{'returned': 1}	1	ad0f8 b 8b68
+GLEngine	_glVertexAttrib4dARB_Comp	0xad200	NO-READ(inclusive candidate)	{'falls-off': 1}	1	ad264 b 8b68
+GLEngine	_glVertexAttrib4NubARB_CompExec	0xad4d0	SLOT-ONLY(inclusive candidate)	{}	1	ad524 b ad2d0
+GLEngine	_glVertexAttrib1svARB_CompExec	0xad674	SLOT-ONLY(inclusive candidate)	{}	1	ad6b0 b ad528
+GLEngine	_glVertexAttrib1dvARB_CompExec	0xad92c	SLOT-ONLY(inclusive candidate)	{}	1	ad968 b ad83c
+GLEngine	_glVertexAttrib2fvARB_CompExec	0xadc84	SLOT-ONLY(inclusive candidate)	{}	1	adcc0 b adb90
+GLEngine	_glVertexAttrib2dvARB_CompExec	0xaddf8	SLOT-ONLY(inclusive candidate)	{}	1	ade34 b adcf4
+GLEngine	_glVertexAttrib3svARB_CompExec	0xae028	SLOT-ONLY(inclusive candidate)	{}	1	ae064 b ade68
+GLEngine	_glVertexAttrib3fvARB_CompExec	0xae19c	SLOT-ONLY(inclusive candidate)	{}	1	ae1d8 b ae098
+GLEngine	_glVertexAttrib3dvARB_CompExec	0xae328	SLOT-ONLY(inclusive candidate)	{}	1	ae364 b ae20c
+GLEngine	_glVertexAttrib4bvARB_CompExec	0xae5b0	SLOT-ONLY(inclusive candidate)	{}	1	ae5ec b ae398
+GLEngine	_glVertexAttrib4svARB_CompExec	0xae818	SLOT-ONLY(inclusive candidate)	{}	1	ae854 b ae620
+GLEngine	_glVertexAttrib4ivARB_CompExec	0xaea80	SLOT-ONLY(inclusive candidate)	{}	1	aeabc b ae888
+GLEngine	_glVertexAttrib4ubvARB_CompExec	0xaece4	SLOT-ONLY(inclusive candidate)	{}	1	aed20 b aeaf0
+GLEngine	_glVertexAttrib4usvARB_CompExec	0xaef48	SLOT-ONLY(inclusive candidate)	{}	1	aef84 b aed54
+GLEngine	_glVertexAttrib4fvARB_CompExec	0xaf310	SLOT-ONLY(inclusive candidate)	{}	1	af34c b af200
+GLEngine	_glVertexAttrib4dvARB_CompExec	0xaf4b0	SLOT-ONLY(inclusive candidate)	{}	1	af4ec b af380
+GLEngine	_glVertexAttrib4NsvARB_CompExec	0xafa20	SLOT-ONLY(inclusive candidate)	{}	1	afa5c b af7e8
+GLEngine	_glVertexAttrib4NivARB_CompExec	0xafcc8	SLOT-ONLY(inclusive candidate)	{}	1	afd04 b afa90
+GLEngine	_glVertexAttrib4NubvARB_CompExec	0xaff5c	SLOT-ONLY(inclusive candidate)	{}	1	aff98 b afd38
+GLEngine	_glVertexAttrib4NusvARB_CompExec	0xb01f0	SLOT-ONLY(inclusive candidate)	{}	1	b022c b affcc
+GLEngine	_glVertexAttrib4NuivARB_CompExec	0xb0468	SLOT-ONLY(inclusive candidate)	{}	1	b04a4 b b0260
+GLEngine	_glEnableVertexAttribARB_CompExec	0xb0814	SLOT-ONLY(inclusive candidate)	{}	1	b0850 b b06b8
+GLEngine	_glDisableVertexAttribARB_CompExec	0xb0994	SLOT-ONLY(inclusive candidate)	{}	1	b09d0 b b0880
+GLEngine	_glWindowPos2d_CompExec	0xb19cc	SLOT-ONLY(inclusive candidate)	{}	1	b1a18 b b1918
+GLEngine	_glWindowPos3d_CompExec	0xb1bb8	SLOT-ONLY(inclusive candidate)	{}	1	b1c14 b b1b04
+GLEngine	_glWindowPos3dv_CompExec	0xb1cc4	SLOT-ONLY(inclusive candidate)	{}	1	b1cf8 b b1c18
+GLEngine	_glWindowPos2f_CompExec	0xb1da0	SLOT-ONLY(inclusive candidate)	{}	1	b1dec b b1cfc
+GLEngine	_glWindowPos2fv_CompExec	0xb1e90	SLOT-ONLY(inclusive candidate)	{}	1	b1ec4 b b1df0
+GLEngine	_glWindowPos3f_CompExec	0xb1f64	SLOT-ONLY(inclusive candidate)	{}	1	b1fc0 b b1ec8
+GLEngine	_glWindowPos3fv_CompExec	0xb2058	SLOT-ONLY(inclusive candidate)	{}	1	b208c b b1fc4
+GLEngine	_glWindowPos2i_CompExec	0xb21b4	SLOT-ONLY(inclusive candidate)	{}	1	b21f0 b b2090
+GLEngine	_glWindowPos3i_CompExec	0xb24ac	SLOT-ONLY(inclusive candidate)	{}	1	b24f0 b b235c
+GLEngine	_glWindowPos3iv_CompExec	0xb2654	SLOT-ONLY(inclusive candidate)	{}	1	b2688 b b24f4
+GLEngine	_glWindowPos2s_CompExec	0xb27b0	SLOT-ONLY(inclusive candidate)	{}	1	b27ec b b268c
+GLEngine	_glWindowPos3s_CompExec	0xb2aa8	SLOT-ONLY(inclusive candidate)	{}	1	b2aec b b2958
+GLEngine	_glWindowPos3sv_CompExec	0xb2c50	SLOT-ONLY(inclusive candidate)	{}	1	b2c84 b b2af0
+GLEngine	_glCombinerParameterfvNV_CompExec	0xb42a0	SLOT-ONLY(inclusive candidate)	{}	1	b42dc b b2c88
+GLEngine	_glCombinerStageParameterfvNV_CompExec	0xb42e0	SLOT-ONLY(inclusive candidate)	{}	1	b4324 b b2ec0
+GLEngine	_glCombinerParameterfNV_CompExec	0xb4328	SLOT-ONLY(inclusive candidate)	{}	1	b436c b b3054
+GLEngine	_glCombinerParameterivNV_CompExec	0xb4370	SLOT-ONLY(inclusive candidate)	{}	1	b43ac b b30a4
+GLEngine	_glCombinerParameteriNV_CompExec	0xb43b0	SLOT-ONLY(inclusive candidate)	{}	1	b43ec b b32f4
+GLEngine	_glCombinerInputNV_CompExec	0xb43f0	SLOT-ONLY(inclusive candidate)	{}	1	b444c b b3344
+GLEngine	_glCombinerOutputNV_CompExec	0xb4450	SLOT-ONLY(inclusive candidate)	{}	1	b44d8 b b3494
+GLEngine	_glFinalCombinerInputNV_CompExec	0xb44dc	SLOT-ONLY(inclusive candidate)	{}	1	b4528 b b368c
+GLEngine	_gleSetEnable_TEXTURE_1D	0xcb104	SLOT-ONLY(inclusive candidate)	{}	1	cb150 b 9190
+GLEngine	_gleSetEnable_TEXTURE_CUBE_MAP	0xcb154	SLOT-ONLY(inclusive candidate)	{}	1	cb19c b 9190
+GLEngine	_gleFeedbackBitmap	0xcc0d0	CHAINED-UNRESOLVED(rerun i)	{'falls-off': 1, 'returned': 1}	0	cc114 b 51f9c
+GLEngine	_LFSParserFree	0xcf0a0	CHAINED-UNRESOLVED(rerun i)	{'returned': 1}	0	cf0cc b 107e58
+GLEngine	_gleConvolutionFilter1D	0xd3be8	CHAINED-UNRESOLVED(rerun i)	{'returned': 1}	0	d3cc4 b d2998
+GLEngine	_gleConvolutionFilter2D	0xd3cc8	CHAINED-UNRESOLVED(rerun i)	{'returned': 1}	0	d3db4 b d2998
+GLEngine	_gleSeparableFilter2D	0xd3e1c	CHAINED-UNRESOLVED(rerun i)	{'returned': 1}	0	d3f6c b d2998
+GLDriver	arbExpectToken	0x89160	CHAINED-UNRESOLVED(rerun i)	{'overwritten': 63, 'returned': 2, 'falls-off': 2, 'tail-in(caller returns it)': 1}	0	8917c b 88920;89188 b 88e70
+GLDriver	ildisPrintProgram	0xe0694	CHAINED-UNRESOLVED(rerun i)	{'returned': 1}	0	e06d4 b e0640
+GLDriver	MachineCodeWriter__accumulateStats	0xe2780	NO-READ(inclusive candidate)	{'overwritten': 1}	0	e2808 bctr
+GLDriver	MachineCodeWriter__encodeBlockViaSink	0xe280c	NO-READ(inclusive candidate)	{'overwritten': 1}	0	e2834 bctr
+GLDriver	Block__accept	0xe2860	CHAINED-UNRESOLVED(rerun i)	{'tail-in(caller returns it)': 1}	7	e2880 bctr;e28a4 bctr;e28c8 bctr
+GLDriver	Block__detach	0xe7658	CHAINED-UNRESOLVED(rerun i)	{'returned': 3, 'overwritten': 19}	0	e7684 b 193f20
+GLDriver	callTargetSlot25	0xec1ec	CHAINED-UNRESOLVED(rerun i)	{'returned': 1}	0	ec204 bctr
+GLDriver	IRInst__replaceExtraData	0x1044e0	NO-REFS-UNKNOWN(rerun i)	{}	0	104538 bctr
+GLDriver	IRInst__setHardwareRegisterAndAdd	0x10469c	NO-READ(inclusive candidate)	{'overwritten': 18}	0	1046c4 b ee9ac
+GLDriver	IRInst__getDefiningField128	0x105c5c	CHAINED-UNRESOLVED(rerun i)	{'tail-in(caller returns it)': 1, 'overwritten': 24, 'returned': 2}	0	105cec bctr
+GLDriver	ValueKey__swapSources12	0x172a90	CHAINED-UNRESOLVED(rerun i)	{'returned': 1}	0	172aac b 10ac38
+GLDriver	ValueKey__callTargetHook12c	0x17629c	CHAINED-UNRESOLVED(rerun i)	{'returned': 3}	0	1762b8 bctr
+GLDriver	DListNode__clear	0x193fb4	NO-READ(inclusive candidate)	{'overwritten': 5}	0	194018 b 193fa4
+GLDriver	R300MachineAssembler__assembleAsOpcodeInfo31	0x1962f0	SLOT-ONLY(inclusive candidate)	{}	2	196358 bctr
+GLDriver	R300VMachineAssembler__vslot46_leaveLoop	0x19aa7c	SLOT-ONLY(inclusive candidate)	{}	2	19aaf0 bctr
+GLDriver	LoopHeader__dtor	0x1cdfb4	SLOT-ONLY(inclusive candidate)	{}	1	1cdfd4 b ea270
+GLDriver	LoopHeader__deleting_dtor	0x1cdfd8	SLOT-ONLY(inclusive candidate)	{}	1	1ce028 b 193cc0
+GLDriver	LoopFooter__dtor	0x1ce040	SLOT-ONLY(inclusive candidate)	{}	1	1ce060 b ea270
+GLDriver	LoopFooter__deleting_dtor	0x1ce064	SLOT-ONLY(inclusive candidate)	{}	1	1ce0b4 b 193cc0
+GLDriver	LoopRegister__deleting_dtor	0x1d7c18	SLOT-ONLY(inclusive candidate)	{}	1	1d7c5c b 193cc0
+GLDriver	LoopIndexedSet__deleting_dtor	0x1d7c94	SLOT-ONLY(inclusive candidate)	{}	1	1d7cd8 b 193cc0
+GLDriver	LoopIndexedConstSet__deleting_dtor	0x1d8134	SLOT-ONLY(inclusive candidate)	{}	1	1d8188 b 193cc0
+GLDriver	LoopIndexedInputSet__deleting_dtor	0x1d81d0	SLOT-ONLY(inclusive candidate)	{}	1	1d8224 b 193cc0
+GLDriver	LoopIndexedOutputSet__deleting_dtor	0x1d826c	SLOT-ONLY(inclusive candidate)	{}	1	1d82c0 b 193cc0
+GA	__SetDestination	0x1750	NO-READ(inclusive candidate)	{'overwritten': 3}	1	1754 b 1690
+GA	__WaitSurface	0x2270	SLOT-ONLY(inclusive candidate)	{}	1	22b4 b cdc0
+VA	ava_emit_us_vector_data	0x9980	CHAINED-UNRESOLVED(rerun i)	{'returned': 2, 'overwritten': 1, 'falls-off': 1}	0	99ac b 9930
+libGLProgrammability	_PPEmulatorInit	0x97b7bcc4	CHAINED-UNRESOLVED(rerun i)	{'returned': 1}	1	97b7bd20 b 97c22c00
+libGLProgrammability	_PPStreamAddOption	0x97b7d8d4	SLOT-ONLY(inclusive candidate)	{}	1	97b7d920 b 97b7d924
+libGLProgrammability	_PPStreamAddAttribBinding	0x97b7d96c	SLOT-ONLY(inclusive candidate)	{}	1	97b7d9c4 b 97b7d924
+libGLProgrammability	_PPStreamAddParamBinding	0x97b8043c	SLOT-ONLY(inclusive candidate)	{}	1	97b804a4 b 97b7d924
+libGLProgrammability	_PPStreamAddOutputBinding	0x97b8136c	SLOT-ONLY(inclusive candidate)	{}	1	97b813c4 b 97b7d924
+libGLProgrammability	_PPStreamAddOperation_97b82078	0x97b82078	NO-REFS-UNKNOWN(rerun i)	{}	0	97b8214c b 97b7d924
+libGLProgrammability	_GetChunkAllocationSize	0x97b825bc	NO-READ(inclusive candidate)	{'overwritten': 2}	0	97b825f4 bctr
+libGLProgrammability	_PPStreamChunkListFree	0x97b8273c	CHAINED-UNRESOLVED(rerun i)	{'returned': 3, 'overwritten': 12}	0	97b8278c b 97c1e0a0
+libGLProgrammability	_PPStreamChunkListGetMaxIndex	0x97b82c3c	NO-READ(inclusive candidate)	{'overwritten': 6}	1	97b82c84 bctr
+libGLProgrammability	_PPStreamAddTempUsage	0x97b82d10	SLOT-ONLY(inclusive candidate)	{}	1	97b82d78 b 97b7d924
+libGLProgrammability	_PPParserFree	0x97b83ea4	NO-READ(inclusive candidate)	{'overwritten': 2}	1	97b83ed0 b 97c1e0a0
+libGLProgrammability	_PPParserShutdown	0x97b83ed4	NO-READ(inclusive candidate)	{'overwritten': 1}	0	97b83f28 b 97b7ce84
+libGLProgrammability	_PPParserScopeFree	0x97b83f70	CHAINED-UNRESOLVED(rerun i)	{'tail-in(caller returns it)': 1}	0	97b83fe0 b 97c1e0a0
+libGLProgrammability	_PPParserIdentifierFree	0x97b84028	CHAINED-UNRESOLVED(rerun i)	{'overwritten': 5, 'tail-in(caller returns it)': 1}	0	97b84058 b 97c1e0a0
+libGLProgrammability	_PPParserMacroFree	0x97b840a0	CHAINED-UNRESOLVED(rerun i)	{'tail-in(caller returns it)': 1}	0	97b8412c b 97c1e0a0
+libGLProgrammability	_PPStreamAddConstant	0x97b841f8	SLOT-ONLY(inclusive candidate)	{}	1	97b84260 b 97b7d924
+libGLProgrammability	_PPEmulatorFree	0x97b84bec	NO-REFS-UNKNOWN(rerun i)	{}	0	97b84c24 b 97c1e0a0
+libGLProgrammability	_PPStreamFree	0x97b84c28	SLOT-ONLY(inclusive candidate)	{}	1	97b84cb0 b 97c1e0a0
+libGLProgrammability	_PPEmulatorProgramFree	0x97b84cb4	NO-REFS-UNKNOWN(rerun i)	{}	0	97b84d64 b 97c1e0a0
+libGLProgrammability	_PopEofSrc	0x97b87d58	NO-READ(inclusive candidate)	{'overwritten': 1}	0	97b87d94 b 97c1e0a0
+libGLProgrammability	TIntermSymbol__traverse	0x97b97d40	SLOT-ONLY(inclusive candidate)	{}	1	97b97d50 bctr
+libGLProgrammability	TIntermConstantUnion__traverse	0x97b97d54	SLOT-ONLY(inclusive candidate)	{}	1	97b97d64 bctr
+libGLProgrammability	TIntermBinary__traverse	0x97b97d68	SLOT-ONLY(inclusive candidate)	{}	1	97b97e8c bctr
+libGLProgrammability	TIntermUnary__traverse	0x97b97eac	SLOT-ONLY(inclusive candidate)	{}	1	97b97f7c bctr
+libGLProgrammability	TIntermSelection__traverse	0x97b980c0	SLOT-ONLY(inclusive candidate)	{}	1	97b98224 bctr
+libGLProgrammability	TIntermLoop__traverse	0x97b98244	SLOT-ONLY(inclusive candidate)	{}	1	97b983a8 bctr
+libGLProgrammability	TIntermBranch__traverse	0x97b983c8	SLOT-ONLY(inclusive candidate)	{}	1	97b98488 bctr
+libGLProgrammability	TParseContext__assignError	0x97b9a9b4	NO-READ(inclusive candidate)	{'overwritten': 1}	1	97b9aa10 b 97b9a7c4
+libGLProgrammability	TParseContext__binaryOpError	0x97b9aa68	SLOT-ONLY(inclusive candidate)	{}	1	97b9aacc b 97b9a7c4
+libGLProgrammability	RemoveSymbol	0x97ba0570	SLOT-ONLY(inclusive candidate)	{}	1	97ba0584 bctr
+libGLProgrammability	RemoveConstantUnion	0x97ba0668	SLOT-ONLY(inclusive candidate)	{}	1	97ba067c bctr
+libGLProgrammability	_ShConstructCompiler	0x97ba0980	NO-REFS-UNKNOWN(rerun i)	{}	0	97ba09a0 b 97c1fa60
+libGLProgrammability	yyrestart	0x97bad900	CHAINED-UNRESOLVED(rerun i)	{'returned': 2, 'overwritten': 1}	1	97bad964 b 97bad9fc
+libGLProgrammability	yy_scan_string	0x97badcb8	NO-REFS-UNKNOWN(rerun i)	{}	0	97badce0 b 97badce4
+libGLProgrammability	_CPPDebugLogMsg	0x97bae28c	SLOT-ONLY(inclusive candidate)	{}	1	97bae2e4 b 97c1ec40
+libGLProgrammability	_CPPShInfoLogMsg	0x97bae468	CHAINED-UNRESOLVED(rerun i)	{'tail-in(caller returns it)': 1, 'overwritten': 3}	1	97bae4c8 b 97c201a0
+libGLProgrammability	_CPPErrorToInfoLog	0x97bae4cc	SLOT-ONLY(inclusive candidate)	{}	1	97bae530 b 97c201a0
+libGLProgrammability	PrintAttribute	0x97baf480	SLOT-ONLY(inclusive candidate)	{}	1	97baf4e0 bctr
+libGLProgrammability	PrintOutput	0x97bafbf4	SLOT-ONLY(inclusive candidate)	{}	1	97bafc54 bctr
+libGLProgrammability	__ZN12BindingTableD4Ev	0x97bb0718	CHAINED-UNRESOLVED(rerun i)	{'tail-in(caller returns it)': 2}	0	97bb07a8 b 97c1ed80
+libGLProgrammability	DeleteLinker	0x97bb1eb8	SLOT-ONLY(inclusive candidate)	{}	1	97bb1ecc bctr
+libGLProgrammability	ParseSymbol__ResolveOpenGLType	0x97bba5a8	CHAINED-UNRESOLVED(rerun i)	{'overwritten': 5, 'tail-in(caller returns it)': 1}	1	97bba640 bctr
+libGLProgrammability	__ZN16ParseSymbolTableD4Ev	0x97bbc328	CHAINED-UNRESOLVED(rerun i)	{'tail-in(caller returns it)': 2}	0	97bbc380 b 97c1ed80
+libGLProgrammability	DeleteCompiler	0x97bca2b0	SLOT-ONLY(inclusive candidate)	{}	1	97bca2c4 bctr
+libGLProgrammability	_InterpreterFree	0x97bccde8	SLOT-ONLY(inclusive candidate)	{}	1	97bcce14 b 97c1e0a0
+libGLProgrammability	_InterpreterInit	0x97bcce18	CHAINED-UNRESOLVED(rerun i)	{'returned': 1}	1	97bcce5c b 97c22260
+libGLProgrammability	_InterpreterTextureSamplerCalculateLambda3D	0x97bd40a8	NO-READ(inclusive candidate)	{'falls-off': 1}	1	97bd420c b 97c1a2ac
+libGLProgrammability	_InterpreterNoiseGeneratorInitialise	0x97bd57a0	CHAINED-UNRESOLVED(rerun i)	{'returned': 1}	1	97bd58b8 b 97c1e0a0
+libGLProgrammability	_InterpreterRasterOpMachineCalculateBlendingFactors	0x97bd78f4	NO-READ(inclusive candidate)	{'overwritten': 3, 'falls-off': 1}	1	97bd7924 bctr
+libGLProgrammability	_InterpreterRasterOpMachineUpdateStencilBuffer	0x97bd7bc8	CHAINED-UNRESOLVED(rerun i)	{'falls-off': 1, 'overwritten': 2, 'returned': 1}	1	97bd7bf8 bctr
+libGLProgrammability	_PPCRuntimeCompilerInitialise	0x97bd7d44	NO-READ(inclusive candidate)	{'overwritten': 3}	0	97bd7d8c b 97bd7e2c
+libGLProgrammability	_PPCRuntimeCompilerFree	0x97bd7f0c	SLOT-ONLY(inclusive candidate)	{}	1	97bd7f58 b 97c1e0a0
+libGLProgrammability	_PPCRuntimeCompilerLoadSourceAV	0x97bdac7c	NO-READ(inclusive candidate)	{'overwritten': 66, 'falls-off': 1}	0	97bdad70 b 97bd9964
+libGLProgrammability	_PPCNoiseGeneratorInitialise	0x97be3f6c	CHAINED-UNRESOLVED(rerun i)	{'returned': 1}	1	97be4084 b 97c1e0a0
+libGLProgrammability	_PPCRasterOpMachineCalculateBlendingFactorsRTCAV	0x97be5304	NO-READ(inclusive candidate)	{'overwritten': 3, 'falls-off': 1}	1	97be5334 bctr
+libGLProgrammability	_PPCRasterOpMachineUpdateStencilBufferRTCAV	0x97be54d0	CHAINED-UNRESOLVED(rerun i)	{'falls-off': 2, 'overwritten': 2, 'returned': 1}	1	97be5508 bctr
+libGLProgrammability	_glpWriteSizeTypePrecision	0x97be5fe8	NO-READ(inclusive candidate)	{'overwritten': 1, 'falls-off': 5}	0	97be60c8 bctr
+libGLProgrammability	_glpWriteSizeType	0x97be646c	NO-READ(inclusive candidate)	{'falls-off': 1, 'overwritten': 8}	0	97be6548 bctr
+libGLProgrammability	_glpWriteTextureOperand_97be8478	0x97be8478	NO-READ(inclusive candidate)	{'overwritten': 2}	0	97be857c bctr
+libGLProgrammability	_PPStreamAddTempUsageArray	0x97bf1334	SLOT-ONLY(inclusive candidate)	{}	1	97bf138c b 97b7d924
+libGLProgrammability	_PPStreamAddAddressUsage	0x97bf1390	SLOT-ONLY(inclusive candidate)	{}	1	97bf13e0 b 97b7d924
+libGLProgrammability	_PPStreamAddParamBindingArray	0x97bf13e4	SLOT-ONLY(inclusive candidate)	{}	1	97bf143c b 97b7d924
+libGLProgrammability	_PPStreamAddLabel	0x97bf164c	SLOT-ONLY(inclusive candidate)	{}	1	97bf16c8 b 97b7d924
+libGLProgrammability	_PPStreamAddRasterOp	0x97bf172c	NO-REFS-UNKNOWN(rerun i)	{}	0	97bf1784 b 97b7d924
+libGLProgrammability	_PPStreamChangeBranchTargets	0x97bf20a8	SLOT-ONLY(inclusive candidate)	{}	1	97bf20f8 b 97bf1f90
+libGLProgrammability	_glpWriteSourceOperand_97bf30b8	0x97bf30b8	NO-READ(inclusive candidate)	{'falls-off': 87, 'overwritten': 114}	0	97bf3134 b 97bf2dcc
+libGLProgrammability	_BitSetFree	0x97c07d80	SLOT-ONLY(inclusive candidate)	{}	1	97c07db0 b 97c1e0a0
+libGLProgrammability	_BitSetSetSizeEquals	0x97c07fb8	CHAINED-UNRESOLVED(rerun i)	{'returned': 1}	1	97c0802c b 97c08030
+libGLProgrammability	_HashSetFree	0x97c086ac	SLOT-ONLY(inclusive candidate)	{}	1	97c0872c b 97c1e0a0
+libGLProgrammability	_HashTableFree	0x97c08ab4	SLOT-ONLY(inclusive candidate)	{}	1	97c08b50 b 97c1e0a0
+libGLProgrammability	_GetRegister	0x97c08f8c	CHAINED-UNRESOLVED(rerun i)	{'overwritten': 6, 'falls-off': 1, 'returned': 1}	0	97c08fc8 bctr
+libGLProgrammability	_ProgramFree	0x97c0b208	SLOT-ONLY(inclusive candidate)	{}	1	97c0b250 b 97c1e0a0
+libGLProgrammability	_UpdateScope	0x97c0efd8	NO-READ(inclusive candidate)	{'overwritten': 1}	0	97c0f014 bctr
+libGLProgrammability	_GetOpRegs	0x97c0f094	NO-READ(inclusive candidate)	{'overwritten': 3}	0	97c0f164 b 97c0b704
+libGLProgrammability	_PPParserDeclareNVAddressRegisters	0x97c10c44	NO-READ(inclusive candidate)	{'overwritten': 1}	0	97c10c9c b 97b7eacc
+libGLProgrammability	_glp_dtostr	0x97c12838	SLOT-ONLY(inclusive candidate)	{}	1	97c12c7c b 97c1a2a8
+libGLProgrammability	__ZNSs7_M_leakEv	0x97c132b0	CHAINED-UNRESOLVED(rerun i)	{'returned': 4}	0	97c132c0 b 97c135e8
+libGLProgrammability	__ZNSs5clearEv	0x97c146cc	NO-REFS-UNKNOWN(rerun i)	{}	0	97c146dc b 97c13484
+libGLProgrammability	__ZNSs6appendEPKc	0x97c147f4	NO-REFS-UNKNOWN(rerun i)	{}	0	97c14830 b 97c149fc
+libGLProgrammability	__ZNSspLEPKc	0x97c14834	NO-REFS-UNKNOWN(rerun i)	{}	0	97c14870 b 97c149fc
+libGLProgrammability	__ZNSs7replaceEmmPKc	0x97c1538c	NO-REFS-UNKNOWN(rerun i)	{}	0	97c153d8 b 97c14014
+libGLProgrammability	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKc	0x97c15514	NO-REFS-UNKNOWN(rerun i)	{}	0	97c15560 b 97c15454
+libGLProgrammability	__ZNKSs4findEPKcm	0x97c15998	NO-REFS-UNKNOWN(rerun i)	{}	0	97c159dc b 97c1590c
+libGLProgrammability	__ZNKSs5rfindEPKcm	0x97c15ae0	NO-REFS-UNKNOWN(rerun i)	{}	0	97c15b24 b 97c15a4c
+libGLProgrammability	__ZNKSs13find_first_ofEPKcm	0x97c15c28	NO-REFS-UNKNOWN(rerun i)	{}	0	97c15c6c b 97c15b90
+libGLProgrammability	__ZNKSs12find_last_ofEPKcm	0x97c15d10	NO-REFS-UNKNOWN(rerun i)	{}	0	97c15d54 b 97c15c80
+libGLProgrammability	__ZNKSs17find_first_not_ofEPKcm	0x97c15de4	NO-REFS-UNKNOWN(rerun i)	{}	0	97c15e28 b 97c15d68
+libGLProgrammability	__ZNKSs16find_last_not_ofEPKcm	0x97c15f04	NO-REFS-UNKNOWN(rerun i)	{}	0	97c15f48 b 97c15e7c
+libGLProgrammability	__ZNSsC1IPKcEET_S2_RKSaIcE	0x97c16930	NO-READ(inclusive candidate)	{'overwritten': 1}	1	97c16930 b 97c16934
+libGLProgrammability	__ZNSt24__default_alloc_templateILb1ELi0EE5_LockC4Ev	0x97c173d0	CHAINED-UNRESOLVED(rerun i)	{'tail-in(caller returns it)': 2, 'overwritten': 4}	0	97c173e8 b 97c1f260
+libGLProgrammability	__ZNSt24__default_alloc_templateILb1ELi0EE5_LockD4Ev	0x97c173fc	CHAINED-UNRESOLVED(rerun i)	{'tail-in(caller returns it)': 2, 'overwritten': 2, 'returned': 4}	0	97c17414 b 97c1f200
+libGLProgrammability	__ZNSt9type_infoD4Ev	0x97c18000	CHAINED-UNRESOLVED(rerun i)	{'tail-in(caller returns it)': 3}	0	97c18028 b 97c1ed80
+libGLProgrammability	__ZN10__cxxabiv117__class_type_infoD4Ev	0x97c1818c	CHAINED-UNRESOLVED(rerun i)	{'tail-in(caller returns it)': 3}	0	97c181dc b 97c1ed80
+libGLProgrammability	__ZN10__cxxabiv120__si_class_type_infoD4Ev	0x97c1820c	CHAINED-UNRESOLVED(rerun i)	{'tail-in(caller returns it)': 3}	0	97c1825c b 97c1ed80
+libGLProgrammability	__ZN10__cxxabiv121__vmi_class_type_infoD4Ev	0x97c1828c	CHAINED-UNRESOLVED(rerun i)	{'tail-in(caller returns it)': 3}	0	97c182dc b 97c1ed80
+libGLProgrammability	__gxx_exception_cleanup	0x97c192b0	SLOT-ONLY(inclusive candidate)	{}	1	97c19304 b 97c23aa0
+libGLProgrammability	__ZN13TShHandleBaseD0Ev	0x97c34afc	SLOT-ONLY(inclusive candidate)	{}	2	97c34b1c b 97c1ed80
+libGLProgrammability	__ZN9TCompilerD0Ev	0x97c34b8c	SLOT-ONLY(inclusive candidate)	{}	1	97c34be4 b 97c1ed80
