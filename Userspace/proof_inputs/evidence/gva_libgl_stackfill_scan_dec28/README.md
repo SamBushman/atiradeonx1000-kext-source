@@ -7,3 +7,5 @@ Main scan jn_gv_scanB queued; its results are UNVALIDATED for calling rows clean
 
 ## Result of jn_gv_scanB (G5 12:48, DONE + md5 stable x2, all rc 0, keymismatch 0 in every shard)
 27 rows scanned (54 row-sides: stock and head), 2040 trial lines per side, 0 flagged, controls flag (see controls/). Low coverage (< 20 stock-normal trials of 60): __dyld_func_lookup (0 normal: every trial ends in a signal, effectively not informative), ava_queue_display 19, ava_build_stage_program 19, ava_clear_list_marker 5, ava_emit_shader_constants 13 (same counts on the head side). "Scanned, controls flag" is the strongest claim: 0 flags mean no exposure at fills 0/5a5a5a5a/ffffffff on these trials, not that the rows are clean. Raw legs in jn_gv_scanB/raw, per-row table coverage.tsv.
+
+Wording (coordinator Dec 28): the gvB result is "no exposure at these fills / 60 trials", NOT "clean".
