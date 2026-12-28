@@ -1,0 +1,65 @@
+Mon Dec 28 05:57:56 PST 2026 start md5 e949dab5c217af3837f768e73218e076
+probe pid 8184
+pid 8184
+driver image /System/Library/Extensions/ATIRadeonX1000GLDriver.bundle/Contents/MacOS/ATIRadeonX1000GLDriver slide 0x1008000 header 0x1008000
+sleeping 60 s: attach gdb now (gdb -p 8184)
+slide 1008000
+break *0x1092020
+commands
+silent
+printf "HIT arbEmitRecord1Src_op02 lr=%x r3=%x r4=%x\n", $lr, $r3, $r4
+x/14i $lr-8
+continue
+end
+break *0x1091b80
+commands
+silent
+printf "HIT arbEmitRecord2Src_op01 lr=%x r3=%x r4=%x\n", $lr, $r3, $r4
+x/14i $lr-8
+continue
+end
+break *0x1092c90
+commands
+silent
+printf "HIT arbEmitRecord3Src_op04 lr=%x r3=%x r4=%x\n", $lr, $r3, $r4
+x/14i $lr-8
+continue
+end
+break *0x1095df0
+commands
+silent
+printf "HIT arbEmitRecord1Src_op43 lr=%x r3=%x r4=%x\n", $lr, $r3, $r4
+x/14i $lr-8
+continue
+end
+break *0x10965b0
+commands
+silent
+printf "HIT arbEmitRecord2Src_op4f lr=%x r3=%x r4=%x\n", $lr, $r3, $r4
+x/14i $lr-8
+continue
+end
+break *0x106edf0
+commands
+silent
+printf "HIT arbEmitIlMov lr=%x r3=%x r4=%x\n", $lr, $r3, $r4
+x/14i $lr-8
+continue
+end
+break *0x106e33c
+commands
+silent
+printf "HIT arbEmitIlHeader lr=%x r3=%x r4=%x\n", $lr, $r3, $r4
+x/14i $lr-8
+continue
+end
+break *0x109f610
+commands
+silent
+printf "HIT gldValidateState lr=%x r3=%x r4=%x\n", $lr, $r3, $r4
+x/14i $lr-8
+continue
+end
+continue
+gdb pid 8490
+Mon Dec 28 05:58:05 PST 2026 gdb rc=0

@@ -1,0 +1,8 @@
+pid 8184
+driver image /System/Library/Extensions/ATIRadeonX1000GLDriver.bundle/Contents/MacOS/ATIRadeonX1000GLDriver slide 0x1008000 header 0x1008000
+sleeping 60 s: attach gdb now (gdb -p 8184)
+program target 0x8620: error position -1, glError 0x0
+program target 0x8804: error position -1, glError 0x0
+glsl link ok=1
+draw glError 0x0
+done

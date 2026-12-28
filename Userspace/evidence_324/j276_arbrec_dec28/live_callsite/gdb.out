@@ -1,0 +1,2027 @@
+
+warning: --arch option not supported in this gdb.
+/Volumes/Test HD/rung3/g181_g1/callsite/8184: No such file or directory.
+Attaching to process 8184.
+Reading symbols for shared libraries . done
+Reading symbols for shared libraries ................................................................ done
+0x90040df8 in mach_wait_until ()
+Breakpoint 1 at 0x1092020
+Breakpoint 2 at 0x1091b80
+Breakpoint 3 at 0x1092c90
+Breakpoint 4 at 0x1095df0
+Breakpoint 5 at 0x10965b0
+Breakpoint 6 at 0x106edf0
+Breakpoint 7 at 0x106e33c
+Breakpoint 8 at 0x109f610
+HIT gldValidateState lr=1090f94 r3=180f440 r4=34b57c
+0x1090f8c <ffvpValidateProgram+60>:	lbz     r29,41(r3)
+0x1090f90 <ffvpValidateProgram+64>:	bl      0x109f610 <gldValidateState>
+0x1090f94 <ffvpValidateProgram+68>:	extsb   r29,r29
+0x1090f98 <ffvpValidateProgram+72>:	cmpwi   cr7,r29,0
+0x1090f9c <ffvpValidateProgram+76>:	bne-    cr7,0x1090fe0 <ffvpValidateProgram+144>
+0x1090fa0 <ffvpValidateProgram+80>:	lwz     r30,316(r31)
+0x1090fa4 <ffvpValidateProgram+84>:	lwz     r0,320(r31)
+0x1090fa8 <ffvpValidateProgram+88>:	addi    r11,r31,320
+0x1090fac <ffvpValidateProgram+92>:	cmpw    cr7,r30,r0
+0x1090fb0 <ffvpValidateProgram+96>:	bne-    cr7,0x1090fd0 <ffvpValidateProgram+128>
+0x1090fb4 <ffvpValidateProgram+100>:	lwz     r9,328(r31)
+0x1090fb8 <ffvpValidateProgram+104>:	lwz     r0,324(r31)
+0x1090fbc <ffvpValidateProgram+108>:	addi    r2,r31,324
+0x1090fc0 <ffvpValidateProgram+112>:	cmpw    cr7,r9,r0
+HIT gldValidateState lr=1090f94 r3=180f440 r4=34c128
+0x1090f8c <ffvpValidateProgram+60>:	lbz     r29,41(r3)
+0x1090f90 <ffvpValidateProgram+64>:	bl      0x109f610 <gldValidateState>
+0x1090f94 <ffvpValidateProgram+68>:	extsb   r29,r29
+0x1090f98 <ffvpValidateProgram+72>:	cmpwi   cr7,r29,0
+0x1090f9c <ffvpValidateProgram+76>:	bne-    cr7,0x1090fe0 <ffvpValidateProgram+144>
+0x1090fa0 <ffvpValidateProgram+80>:	lwz     r30,316(r31)
+0x1090fa4 <ffvpValidateProgram+84>:	lwz     r0,320(r31)
+0x1090fa8 <ffvpValidateProgram+88>:	addi    r11,r31,320
+0x1090fac <ffvpValidateProgram+92>:	cmpw    cr7,r30,r0
+0x1090fb0 <ffvpValidateProgram+96>:	bne-    cr7,0x1090fd0 <ffvpValidateProgram+128>
+0x1090fb4 <ffvpValidateProgram+100>:	lwz     r9,328(r31)
+0x1090fb8 <ffvpValidateProgram+104>:	lwz     r0,324(r31)
+0x1090fbc <ffvpValidateProgram+108>:	addi    r2,r31,324
+0x1090fc0 <ffvpValidateProgram+112>:	cmpw    cr7,r9,r0
+HIT gldValidateState lr=1090f94 r3=180f440 r4=12a3140
+0x1090f8c <ffvpValidateProgram+60>:	lbz     r29,41(r3)
+0x1090f90 <ffvpValidateProgram+64>:	bl      0x109f610 <gldValidateState>
+0x1090f94 <ffvpValidateProgram+68>:	extsb   r29,r29
+0x1090f98 <ffvpValidateProgram+72>:	cmpwi   cr7,r29,0
+0x1090f9c <ffvpValidateProgram+76>:	bne-    cr7,0x1090fe0 <ffvpValidateProgram+144>
+0x1090fa0 <ffvpValidateProgram+80>:	lwz     r30,316(r31)
+0x1090fa4 <ffvpValidateProgram+84>:	lwz     r0,320(r31)
+0x1090fa8 <ffvpValidateProgram+88>:	addi    r11,r31,320
+0x1090fac <ffvpValidateProgram+92>:	cmpw    cr7,r30,r0
+0x1090fb0 <ffvpValidateProgram+96>:	bne-    cr7,0x1090fd0 <ffvpValidateProgram+128>
+0x1090fb4 <ffvpValidateProgram+100>:	lwz     r9,328(r31)
+0x1090fb8 <ffvpValidateProgram+104>:	lwz     r0,324(r31)
+0x1090fbc <ffvpValidateProgram+108>:	addi    r2,r31,324
+0x1090fc0 <ffvpValidateProgram+112>:	cmpw    cr7,r9,r0
+HIT arbEmitRecord2Src_op01 lr=10a7270 r3=18daa00 r4=2
+0x10a7268 <ffvpEmitClipPosition+312>:	mr      r12,r0
+0x10a726c <ffvpEmitClipPosition+316>:	bctrl
+0x10a7270 <ffvpEmitClipPosition+320>:	stw     r29,56(r1)
+0x10a7274 <ffvpEmitClipPosition+324>:	stw     r28,60(r1)
+0x10a7278 <ffvpEmitClipPosition+328>:	lis     r6,287
+0x10a727c <ffvpEmitClipPosition+332>:	mr      r4,r21
+0x10a7280 <ffvpEmitClipPosition+336>:	stw     r25,64(r1)
+0x10a7284 <ffvpEmitClipPosition+340>:	stw     r23,68(r1)
+0x10a7288 <ffvpEmitClipPosition+344>:	addi    r6,r6,10324
+0x10a728c <ffvpEmitClipPosition+348>:	mr      r5,r30
+0x10a7290 <ffvpEmitClipPosition+352>:	mr      r7,r22
+0x10a7294 <ffvpEmitClipPosition+356>:	addi    r8,r26,1
+0x10a7298 <ffvpEmitClipPosition+360>:	mr      r9,r25
+0x10a729c <ffvpEmitClipPosition+364>:	mr      r10,r23
+HIT arbEmitRecord2Src_op01 lr=10a72b4 r3=18daa00 r4=2
+0x10a72ac <ffvpEmitClipPosition+380>:	mr      r12,r0
+0x10a72b0 <ffvpEmitClipPosition+384>:	bctrl
+0x10a72b4 <ffvpEmitClipPosition+388>:	stw     r29,56(r1)
+0x10a72b8 <ffvpEmitClipPosition+392>:	stw     r28,60(r1)
+0x10a72bc <ffvpEmitClipPosition+396>:	lis     r6,287
+0x10a72c0 <ffvpEmitClipPosition+400>:	mr      r3,r31
+0x10a72c4 <ffvpEmitClipPosition+404>:	stw     r25,64(r1)
+0x10a72c8 <ffvpEmitClipPosition+408>:	stw     r23,68(r1)
+0x10a72cc <ffvpEmitClipPosition+412>:	addi    r6,r6,10308
+0x10a72d0 <ffvpEmitClipPosition+416>:	mr      r4,r21
+0x10a72d4 <ffvpEmitClipPosition+420>:	mr      r5,r30
+0x10a72d8 <ffvpEmitClipPosition+424>:	mr      r7,r22
+0x10a72dc <ffvpEmitClipPosition+428>:	addi    r8,r26,2
+0x10a72e0 <ffvpEmitClipPosition+432>:	mr      r9,r25
+HIT arbEmitRecord2Src_op01 lr=10a72f8 r3=18daa00 r4=2
+0x10a72f0 <ffvpEmitClipPosition+448>:	mr      r12,r2
+0x10a72f4 <ffvpEmitClipPosition+452>:	bctrl
+0x10a72f8 <ffvpEmitClipPosition+456>:	lbz     r0,1860(r31)
+0x10a72fc <ffvpEmitClipPosition+460>:	cmpwi   cr7,r0,0
+0x10a7300 <ffvpEmitClipPosition+464>:	beq-    cr7,0x10a7310 <ffvpEmitClipPosition+480>
+0x10a7304 <ffvpEmitClipPosition+468>:	lwz     r0,1696(r31)
+0x10a7308 <ffvpEmitClipPosition+472>:	cmpwi   cr7,r0,-1
+0x10a730c <ffvpEmitClipPosition+476>:	beq-    cr7,0x10a7364 <ffvpEmitClipPosition+564>
+0x10a7310 <ffvpEmitClipPosition+480>:	lwz     r2,1004(r31)
+0x10a7314 <ffvpEmitClipPosition+484>:	lis     r6,287
+0x10a7318 <ffvpEmitClipPosition+488>:	mr      r4,r21
+0x10a731c <ffvpEmitClipPosition+492>:	mr      r5,r30
+0x10a7320 <ffvpEmitClipPosition+496>:	mr      r7,r22
+0x10a7324 <ffvpEmitClipPosition+500>:	addi    r6,r6,10292
+HIT arbEmitRecord2Src_op01 lr=10a7360 r3=18daa00 r4=2
+0x10a7358 <ffvpEmitClipPosition+552>:	mr      r12,r0
+0x10a735c <ffvpEmitClipPosition+556>:	bctrl
+0x10a7360 <ffvpEmitClipPosition+560>:	b       0x10a7440 <ffvpEmitClipPosition+784>
+0x10a7364 <ffvpEmitClipPosition+564>:	lwz     r2,1008(r31)
+0x10a7368 <ffvpEmitClipPosition+568>:	lwz     r9,1004(r31)
+0x10a736c <ffvpEmitClipPosition+572>:	addi    r27,r1,128
+0x10a7370 <ffvpEmitClipPosition+576>:	mr      r3,r31
+0x10a7374 <ffvpEmitClipPosition+580>:	li      r4,0
+0x10a7378 <ffvpEmitClipPosition+584>:	mr      r5,r27
+0x10a737c <ffvpEmitClipPosition+588>:	lwz     r29,0(r2)
+0x10a7380 <ffvpEmitClipPosition+592>:	lwz     r28,0(r9)
+0x10a7384 <ffvpEmitClipPosition+596>:	bl      0x109fe90 <ffvpAllocTempRegister>
+0x10a7388 <ffvpEmitClipPosition+600>:	cmpwi   cr7,r3,0
+0x10a738c <ffvpEmitClipPosition+604>:	bne-    cr7,0x10a78a0 <ffvpEmitClipPosition+1904>
+HIT arbEmitRecord2Src_op01 lr=10a0d68 r3=18daa00 r4=0
+0x10a0d60 <ffvpEmitEyeNormal+176>:	mr      r12,r0
+0x10a0d64 <ffvpEmitEyeNormal+180>:	bctrl
+0x10a0d68 <ffvpEmitEyeNormal+184>:	stw     r26,56(r1)
+0x10a0d6c <ffvpEmitEyeNormal+188>:	stw     r23,60(r1)
+0x10a0d70 <ffvpEmitEyeNormal+192>:	lis     r6,287
+0x10a0d74 <ffvpEmitEyeNormal+196>:	mr      r4,r25
+0x10a0d78 <ffvpEmitEyeNormal+200>:	stw     r28,64(r1)
+0x10a0d7c <ffvpEmitEyeNormal+204>:	stw     r29,68(r1)
+0x10a0d80 <ffvpEmitEyeNormal+208>:	addi    r6,r6,10324
+0x10a0d84 <ffvpEmitEyeNormal+212>:	mr      r5,r27
+0x10a0d88 <ffvpEmitEyeNormal+216>:	mr      r7,r22
+0x10a0d8c <ffvpEmitEyeNormal+220>:	addi    r8,r24,1
+0x10a0d90 <ffvpEmitEyeNormal+224>:	mr      r9,r28
+0x10a0d94 <ffvpEmitEyeNormal+228>:	mr      r10,r29
+HIT arbEmitRecord2Src_op01 lr=10a0dac r3=18daa00 r4=0
+0x10a0da4 <ffvpEmitEyeNormal+244>:	mr      r12,r0
+0x10a0da8 <ffvpEmitEyeNormal+248>:	bctrl
+0x10a0dac <ffvpEmitEyeNormal+252>:	stw     r26,56(r1)
+0x10a0db0 <ffvpEmitEyeNormal+256>:	stw     r23,60(r1)
+0x10a0db4 <ffvpEmitEyeNormal+260>:	lis     r6,287
+0x10a0db8 <ffvpEmitEyeNormal+264>:	mr      r3,r31
+0x10a0dbc <ffvpEmitEyeNormal+268>:	stw     r28,64(r1)
+0x10a0dc0 <ffvpEmitEyeNormal+272>:	stw     r29,68(r1)
+0x10a0dc4 <ffvpEmitEyeNormal+276>:	mr      r4,r25
+0x10a0dc8 <ffvpEmitEyeNormal+280>:	mr      r5,r27
+0x10a0dcc <ffvpEmitEyeNormal+284>:	addi    r6,r6,10308
+0x10a0dd0 <ffvpEmitEyeNormal+288>:	mr      r7,r22
+0x10a0dd4 <ffvpEmitEyeNormal+292>:	addi    r8,r24,2
+0x10a0dd8 <ffvpEmitEyeNormal+296>:	mr      r9,r28
+HIT arbEmitRecord2Src_op01 lr=10a0df0 r3=18daa00 r4=0
+0x10a0de8 <ffvpEmitEyeNormal+312>:	mr      r12,r0
+0x10a0dec <ffvpEmitEyeNormal+316>:	bctrl
+0x10a0df0 <ffvpEmitEyeNormal+320>:	li      r2,0
+0x10a0df4 <ffvpEmitEyeNormal+324>:	nop
+0x10a0df8 <ffvpEmitEyeNormal+328>:	nop
+0x10a0dfc <ffvpEmitEyeNormal+332>:	nop
+0x10a0e00 <ffvpEmitEyeNormal+336>:	addi    r1,r1,128
+0x10a0e04 <ffvpEmitEyeNormal+340>:	mr      r3,r2
+0x10a0e08 <ffvpEmitEyeNormal+344>:	lwz     r0,8(r1)
+0x10a0e0c <ffvpEmitEyeNormal+348>:	lmw     r22,-40(r1)
+0x10a0e10 <ffvpEmitEyeNormal+352>:	mtlr    r0
+0x10a0e14 <ffvpEmitEyeNormal+356>:	blr
+0x10a0e18 <ffvpEmitEyeNormal+360>:	nop
+0x10a0e1c <ffvpEmitEyeNormal+364>:	nop
+HIT arbEmitRecord2Src_op01 lr=10a0f48 r3=18daa00 r4=0
+0x10a0f40 <ffvpEmitNormalizedNormal+288>:	mr      r12,r0
+0x10a0f44 <ffvpEmitNormalizedNormal+292>:	bctrl
+0x10a0f48 <ffvpEmitNormalizedNormal+296>:	lwz     r2,4888(r22)
+0x10a0f4c <ffvpEmitNormalizedNormal+300>:	lwz     r5,76(r1)
+0x10a0f50 <ffvpEmitNormalizedNormal+304>:	mr      r6,r27
+0x10a0f54 <ffvpEmitNormalizedNormal+308>:	mr      r4,r26
+0x10a0f58 <ffvpEmitNormalizedNormal+312>:	mr      r7,r24
+0x10a0f5c <ffvpEmitNormalizedNormal+316>:	mr      r9,r25
+0x10a0f60 <ffvpEmitNormalizedNormal+320>:	mr      r10,r29
+0x10a0f64 <ffvpEmitNormalizedNormal+324>:	mr      r3,r31
+0x10a0f68 <ffvpEmitNormalizedNormal+328>:	mtctr   r2
+0x10a0f6c <ffvpEmitNormalizedNormal+332>:	mr      r12,r2
+0x10a0f70 <ffvpEmitNormalizedNormal+336>:	mr      r8,r5
+0x10a0f74 <ffvpEmitNormalizedNormal+340>:	bctrl
+HIT arbEmitRecord2Src_op01 lr=10a0a08 r3=18daa00 r4=0
+0x10a0a00 <ffvpEmitEyePositionDp4+176>:	mr      r12,r0
+0x10a0a04 <ffvpEmitEyePositionDp4+180>:	bctrl
+0x10a0a08 <ffvpEmitEyePositionDp4+184>:	stw     r26,56(r1)
+0x10a0a0c <ffvpEmitEyePositionDp4+188>:	stw     r24,60(r1)
+0x10a0a10 <ffvpEmitEyePositionDp4+192>:	lis     r6,287
+0x10a0a14 <ffvpEmitEyePositionDp4+196>:	mr      r4,r25
+0x10a0a18 <ffvpEmitEyePositionDp4+200>:	stw     r28,64(r1)
+0x10a0a1c <ffvpEmitEyePositionDp4+204>:	stw     r29,68(r1)
+0x10a0a20 <ffvpEmitEyePositionDp4+208>:	addi    r6,r6,10324
+0x10a0a24 <ffvpEmitEyePositionDp4+212>:	mr      r5,r27
+0x10a0a28 <ffvpEmitEyePositionDp4+216>:	mr      r7,r22
+0x10a0a2c <ffvpEmitEyePositionDp4+220>:	addi    r8,r23,1
+0x10a0a30 <ffvpEmitEyePositionDp4+224>:	mr      r9,r28
+0x10a0a34 <ffvpEmitEyePositionDp4+228>:	mr      r10,r29
+HIT arbEmitRecord2Src_op01 lr=10a0a4c r3=18daa00 r4=0
+0x10a0a44 <ffvpEmitEyePositionDp4+244>:	mr      r12,r0
+0x10a0a48 <ffvpEmitEyePositionDp4+248>:	bctrl
+0x10a0a4c <ffvpEmitEyePositionDp4+252>:	stw     r26,56(r1)
+0x10a0a50 <ffvpEmitEyePositionDp4+256>:	stw     r24,60(r1)
+0x10a0a54 <ffvpEmitEyePositionDp4+260>:	lis     r6,287
+0x10a0a58 <ffvpEmitEyePositionDp4+264>:	mr      r4,r25
+0x10a0a5c <ffvpEmitEyePositionDp4+268>:	stw     r28,64(r1)
+0x10a0a60 <ffvpEmitEyePositionDp4+272>:	stw     r29,68(r1)
+0x10a0a64 <ffvpEmitEyePositionDp4+276>:	addi    r6,r6,10308
+0x10a0a68 <ffvpEmitEyePositionDp4+280>:	mr      r5,r27
+0x10a0a6c <ffvpEmitEyePositionDp4+284>:	mr      r7,r22
+0x10a0a70 <ffvpEmitEyePositionDp4+288>:	addi    r8,r23,2
+0x10a0a74 <ffvpEmitEyePositionDp4+292>:	mr      r9,r28
+0x10a0a78 <ffvpEmitEyePositionDp4+296>:	mr      r10,r29
+HIT arbEmitRecord2Src_op01 lr=10a0a90 r3=18daa00 r4=0
+0x10a0a88 <ffvpEmitEyePositionDp4+312>:	mr      r12,r0
+0x10a0a8c <ffvpEmitEyePositionDp4+316>:	bctrl
+0x10a0a90 <ffvpEmitEyePositionDp4+320>:	stw     r26,56(r1)
+0x10a0a94 <ffvpEmitEyePositionDp4+324>:	stw     r24,60(r1)
+0x10a0a98 <ffvpEmitEyePositionDp4+328>:	lis     r6,287
+0x10a0a9c <ffvpEmitEyePositionDp4+332>:	mr      r3,r31
+0x10a0aa0 <ffvpEmitEyePositionDp4+336>:	stw     r28,64(r1)
+0x10a0aa4 <ffvpEmitEyePositionDp4+340>:	stw     r29,68(r1)
+0x10a0aa8 <ffvpEmitEyePositionDp4+344>:	mr      r4,r25
+0x10a0aac <ffvpEmitEyePositionDp4+348>:	mr      r5,r27
+0x10a0ab0 <ffvpEmitEyePositionDp4+352>:	addi    r6,r6,10292
+0x10a0ab4 <ffvpEmitEyePositionDp4+356>:	mr      r7,r22
+0x10a0ab8 <ffvpEmitEyePositionDp4+360>:	addi    r8,r23,3
+0x10a0abc <ffvpEmitEyePositionDp4+364>:	mr      r9,r28
+HIT arbEmitRecord2Src_op01 lr=10a0ad4 r3=18daa00 r4=0
+0x10a0acc <ffvpEmitEyePositionDp4+380>:	mr      r12,r0
+0x10a0ad0 <ffvpEmitEyePositionDp4+384>:	bctrl
+0x10a0ad4 <ffvpEmitEyePositionDp4+388>:	li      r2,0
+0x10a0ad8 <ffvpEmitEyePositionDp4+392>:	nop
+0x10a0adc <ffvpEmitEyePositionDp4+396>:	nop
+0x10a0ae0 <ffvpEmitEyePositionDp4+400>:	addi    r1,r1,128
+0x10a0ae4 <ffvpEmitEyePositionDp4+404>:	mr      r3,r2
+0x10a0ae8 <ffvpEmitEyePositionDp4+408>:	lwz     r0,8(r1)
+0x10a0aec <ffvpEmitEyePositionDp4+412>:	lmw     r22,-40(r1)
+0x10a0af0 <ffvpEmitEyePositionDp4+416>:	mtlr    r0
+0x10a0af4 <ffvpEmitEyePositionDp4+420>:	blr
+0x10a0af8 <ffvpEmitEyePositionDp4+424>:	nop
+0x10a0afc <ffvpEmitEyePositionDp4+428>:	nop
+0x10a0b00 <ffvpEmitEyeDistanceSquared>:	mflr    r0
+HIT arbEmitRecord3Src_op04 lr=10aa1a8 r3=18daa00 r4=0
+0x10aa1a0 <ffvpEmitLight+1344>:	mr      r12,r0
+0x10aa1a4 <ffvpEmitLight+1348>:	bctrl
+0x10aa1a8 <ffvpEmitLight+1352>:	lis     r2,287
+0x10aa1ac <ffvpEmitLight+1356>:	addi    r0,r25,288
+0x10aa1b0 <ffvpEmitLight+1360>:	lwz     r5,148(r25)
+0x10aa1b4 <ffvpEmitLight+1364>:	lis     r9,287
+0x10aa1b8 <ffvpEmitLight+1368>:	addi    r11,r25,436
+0x10aa1bc <ffvpEmitLight+1372>:	addi    r2,r2,10340
+0x10aa1c0 <ffvpEmitLight+1376>:	stw     r0,444(r25)
+0x10aa1c4 <ffvpEmitLight+1380>:	lis     r6,287
+0x10aa1c8 <ffvpEmitLight+1384>:	addi    r26,r9,10340
+0x10aa1cc <ffvpEmitLight+1388>:	addi    r2,r2,-14432
+0x10aa1d0 <ffvpEmitLight+1392>:	mr      r4,r19
+0x10aa1d4 <ffvpEmitLight+1396>:	addi    r6,r6,10228
+HIT arbEmitRecord2Src_op01 lr=10aa240 r3=18daa00 r4=0
+0x10aa238 <ffvpEmitLight+1496>:	mr      r12,r0
+0x10aa23c <ffvpEmitLight+1500>:	bctrl
+0x10aa240 <ffvpEmitLight+1504>:	lwz     r11,4888(r24)
+0x10aa244 <ffvpEmitLight+1508>:	lis     r2,288
+0x10aa248 <ffvpEmitLight+1512>:	mr      r4,r19
+0x10aa24c <ffvpEmitLight+1516>:	lwz     r5,268(r25)
+0x10aa250 <ffvpEmitLight+1520>:	mr      r6,r27
+0x10aa254 <ffvpEmitLight+1524>:	mr      r7,r23
+0x10aa258 <ffvpEmitLight+1528>:	addi    r29,r2,15096
+0x10aa25c <ffvpEmitLight+1532>:	lwz     r8,148(r25)
+0x10aa260 <ffvpEmitLight+1536>:	mr      r10,r28
+0x10aa264 <ffvpEmitLight+1540>:	mr      r3,r30
+0x10aa268 <ffvpEmitLight+1544>:	mtctr   r11
+0x10aa26c <ffvpEmitLight+1548>:	mr      r12,r11
+HIT arbEmitRecord2Src_op01 lr=10aa80c r3=18daa00 r4=0
+0x10aa804 <ffvpEmitLight+2980>:	stw     r2,64(r1)
+0x10aa808 <ffvpEmitLight+2984>:	bctrl
+0x10aa80c <ffvpEmitLight+2988>:	lwz     r4,548(r1)
+0x10aa810 <ffvpEmitLight+2992>:	mr      r3,r30
+0x10aa814 <ffvpEmitLight+2996>:	bl      0x10a0470 <ffvpFreeTempRegister>
+0x10aa818 <ffvpEmitLight+3000>:	lwz     r0,884(r1)
+0x10aa81c <ffvpEmitLight+3004>:	cmpwi   cr7,r0,0
+0x10aa820 <ffvpEmitLight+3008>:	beq-    cr7,0x10aaa3c <ffvpEmitLight+3548>
+0x10aa824 <ffvpEmitLight+3012>:	cmpwi   cr7,r0,3
+0x10aa828 <ffvpEmitLight+3016>:	beq-    cr7,0x10aaa3c <ffvpEmitLight+3548>
+0x10aa82c <ffvpEmitLight+3020>:	lwz     r0,388(r25)
+0x10aa830 <ffvpEmitLight+3024>:	lwz     r2,884(r1)
+0x10aa834 <ffvpEmitLight+3028>:	mr      r29,r30
+0x10aa838 <ffvpEmitLight+3032>:	li      r22,0
+HIT arbEmitRecord2Src_op01 lr=10aad0c r3=18daa00 r4=0
+0x10aad04 <ffvpEmitLight+4260>:	mr      r12,r0
+0x10aad08 <ffvpEmitLight+4264>:	bctrl
+0x10aad0c <ffvpEmitLight+4268>:	lwz     r9,748(r1)
+0x10aad10 <ffvpEmitLight+4272>:	lwz     r10,732(r1)
+0x10aad14 <ffvpEmitLight+4276>:	addi    r6,r25,192
+0x10aad18 <ffvpEmitLight+4280>:	lwz     r5,188(r25)
+0x10aad1c <ffvpEmitLight+4284>:	lbz     r2,0(r9)
+0x10aad20 <ffvpEmitLight+4288>:	lwz     r9,0(r10)
+0x10aad24 <ffvpEmitLight+4292>:	lwz     r10,728(r1)
+0x10aad28 <ffvpEmitLight+4296>:	cmpwi   cr7,r2,0
+0x10aad2c <ffvpEmitLight+4300>:	addi    r2,r9,14432
+0x10aad30 <ffvpEmitLight+4304>:	lwz     r9,656(r1)
+0x10aad34 <ffvpEmitLight+4308>:	lwz     r11,0(r10)
+0x10aad38 <ffvpEmitLight+4312>:	lwz     r8,0(r9)
+HIT arbEmitRecord2Src_op01 lr=10aadac r3=18daa00 r4=0
+0x10aada4 <ffvpEmitLight+4420>:	addi    r20,r24,4908
+0x10aada8 <ffvpEmitLight+4424>:	bctrl
+0x10aadac <ffvpEmitLight+4428>:	lwz     r2,724(r1)
+0x10aadb0 <ffvpEmitLight+4432>:	lwz     r5,0(r15)
+0x10aadb4 <ffvpEmitLight+4436>:	mr      r4,r19
+0x10aadb8 <ffvpEmitLight+4440>:	mr      r6,r28
+0x10aadbc <ffvpEmitLight+4444>:	mr      r7,r23
+0x10aadc0 <ffvpEmitLight+4448>:	mr      r9,r22
+0x10aadc4 <ffvpEmitLight+4452>:	mr      r10,r31
+0x10aadc8 <ffvpEmitLight+4456>:	mr      r3,r30
+0x10aadcc <ffvpEmitLight+4460>:	lwz     r0,0(r2)
+0x10aadd0 <ffvpEmitLight+4464>:	mr      r8,r5
+0x10aadd4 <ffvpEmitLight+4468>:	mtctr   r0
+0x10aadd8 <ffvpEmitLight+4472>:	mr      r12,r0
+HIT arbEmitRecord3Src_op04 lr=10ab1b8 r3=18daa00 r4=0
+0x10ab1b0 <ffvpEmitLight+5456>:	mr      r12,r0
+0x10ab1b4 <ffvpEmitLight+5460>:	bctrl
+0x10ab1b8 <ffvpEmitLight+5464>:	b       0x10ab480 <ffvpEmitLight+6176>
+0x10ab1bc <ffvpEmitLight+5468>:	lwz     r8,24(r18)
+0x10ab1c0 <ffvpEmitLight+5472>:	cmpwi   cr7,r8,-1
+0x10ab1c4 <ffvpEmitLight+5476>:	bne-    cr7,0x10ab408 <ffvpEmitLight+6056>
+0x10ab1c8 <ffvpEmitLight+5480>:	lwz     r5,548(r1)
+0x10ab1cc <ffvpEmitLight+5484>:	mr      r3,r30
+0x10ab1d0 <ffvpEmitLight+5488>:	li      r4,1
+0x10ab1d4 <ffvpEmitLight+5492>:	bl      0x109fe90 <ffvpAllocTempRegister>
+0x10ab1d8 <ffvpEmitLight+5496>:	cmpwi   cr7,r3,0
+0x10ab1dc <ffvpEmitLight+5500>:	bne-    cr7,0x10ab8a0 <ffvpEmitLight+7232>
+0x10ab1e0 <ffvpEmitLight+5504>:	lwz     r2,120(r1)
+0x10ab1e4 <ffvpEmitLight+5508>:	lwz     r0,676(r1)
+HIT arbEmitRecord3Src_op04 lr=10ab64c r3=18daa00 r4=2
+0x10ab644 <ffvpEmitLight+6628>:	mr      r12,r0
+0x10ab648 <ffvpEmitLight+6632>:	bctrl
+0x10ab64c <ffvpEmitLight+6636>:	b       0x10ab7d4 <ffvpEmitLight+7028>
+0x10ab650 <ffvpEmitLight+6640>:	lwz     r5,548(r1)
+0x10ab654 <ffvpEmitLight+6644>:	mr      r3,r30
+0x10ab658 <ffvpEmitLight+6648>:	li      r4,0
+0x10ab65c <ffvpEmitLight+6652>:	bl      0x109fe90 <ffvpAllocTempRegister>
+0x10ab660 <ffvpEmitLight+6656>:	cmpwi   cr7,r3,0
+0x10ab664 <ffvpEmitLight+6660>:	bne-    cr7,0x10ab8a0 <ffvpEmitLight+7232>
+0x10ab668 <ffvpEmitLight+6664>:	lwz     r0,0(r25)
+0x10ab66c <ffvpEmitLight+6668>:	lwz     r2,676(r1)
+0x10ab670 <ffvpEmitLight+6672>:	cmpw    cr7,r2,r0
+0x10ab674 <ffvpEmitLight+6676>:	bne-    cr7,0x10ab6f0 <ffvpEmitLight+6800>
+0x10ab678 <ffvpEmitLight+6680>:	lwz     r9,744(r1)
+HIT gldValidateState lr=1090f94 r3=180f440 r4=1323044
+0x1090f8c <ffvpValidateProgram+60>:	lbz     r29,41(r3)
+0x1090f90 <ffvpValidateProgram+64>:	bl      0x109f610 <gldValidateState>
+0x1090f94 <ffvpValidateProgram+68>:	extsb   r29,r29
+0x1090f98 <ffvpValidateProgram+72>:	cmpwi   cr7,r29,0
+0x1090f9c <ffvpValidateProgram+76>:	bne-    cr7,0x1090fe0 <ffvpValidateProgram+144>
+0x1090fa0 <ffvpValidateProgram+80>:	lwz     r30,316(r31)
+0x1090fa4 <ffvpValidateProgram+84>:	lwz     r0,320(r31)
+0x1090fa8 <ffvpValidateProgram+88>:	addi    r11,r31,320
+0x1090fac <ffvpValidateProgram+92>:	cmpw    cr7,r30,r0
+0x1090fb0 <ffvpValidateProgram+96>:	bne-    cr7,0x1090fd0 <ffvpValidateProgram+128>
+0x1090fb4 <ffvpValidateProgram+100>:	lwz     r9,328(r31)
+0x1090fb8 <ffvpValidateProgram+104>:	lwz     r0,324(r31)
+0x1090fbc <ffvpValidateProgram+108>:	addi    r2,r31,324
+0x1090fc0 <ffvpValidateProgram+112>:	cmpw    cr7,r9,r0
+HIT arbEmitRecord2Src_op01 lr=10a7270 r3=18e0e00 r4=2
+0x10a7268 <ffvpEmitClipPosition+312>:	mr      r12,r0
+0x10a726c <ffvpEmitClipPosition+316>:	bctrl
+0x10a7270 <ffvpEmitClipPosition+320>:	stw     r29,56(r1)
+0x10a7274 <ffvpEmitClipPosition+324>:	stw     r28,60(r1)
+0x10a7278 <ffvpEmitClipPosition+328>:	lis     r6,287
+0x10a727c <ffvpEmitClipPosition+332>:	mr      r4,r21
+0x10a7280 <ffvpEmitClipPosition+336>:	stw     r25,64(r1)
+0x10a7284 <ffvpEmitClipPosition+340>:	stw     r23,68(r1)
+0x10a7288 <ffvpEmitClipPosition+344>:	addi    r6,r6,10324
+0x10a728c <ffvpEmitClipPosition+348>:	mr      r5,r30
+0x10a7290 <ffvpEmitClipPosition+352>:	mr      r7,r22
+0x10a7294 <ffvpEmitClipPosition+356>:	addi    r8,r26,1
+0x10a7298 <ffvpEmitClipPosition+360>:	mr      r9,r25
+0x10a729c <ffvpEmitClipPosition+364>:	mr      r10,r23
+HIT arbEmitRecord2Src_op01 lr=10a72b4 r3=18e0e00 r4=2
+0x10a72ac <ffvpEmitClipPosition+380>:	mr      r12,r0
+0x10a72b0 <ffvpEmitClipPosition+384>:	bctrl
+0x10a72b4 <ffvpEmitClipPosition+388>:	stw     r29,56(r1)
+0x10a72b8 <ffvpEmitClipPosition+392>:	stw     r28,60(r1)
+0x10a72bc <ffvpEmitClipPosition+396>:	lis     r6,287
+0x10a72c0 <ffvpEmitClipPosition+400>:	mr      r3,r31
+0x10a72c4 <ffvpEmitClipPosition+404>:	stw     r25,64(r1)
+0x10a72c8 <ffvpEmitClipPosition+408>:	stw     r23,68(r1)
+0x10a72cc <ffvpEmitClipPosition+412>:	addi    r6,r6,10308
+0x10a72d0 <ffvpEmitClipPosition+416>:	mr      r4,r21
+0x10a72d4 <ffvpEmitClipPosition+420>:	mr      r5,r30
+0x10a72d8 <ffvpEmitClipPosition+424>:	mr      r7,r22
+0x10a72dc <ffvpEmitClipPosition+428>:	addi    r8,r26,2
+0x10a72e0 <ffvpEmitClipPosition+432>:	mr      r9,r25
+HIT arbEmitRecord2Src_op01 lr=10a72f8 r3=18e0e00 r4=2
+0x10a72f0 <ffvpEmitClipPosition+448>:	mr      r12,r2
+0x10a72f4 <ffvpEmitClipPosition+452>:	bctrl
+0x10a72f8 <ffvpEmitClipPosition+456>:	lbz     r0,1860(r31)
+0x10a72fc <ffvpEmitClipPosition+460>:	cmpwi   cr7,r0,0
+0x10a7300 <ffvpEmitClipPosition+464>:	beq-    cr7,0x10a7310 <ffvpEmitClipPosition+480>
+0x10a7304 <ffvpEmitClipPosition+468>:	lwz     r0,1696(r31)
+0x10a7308 <ffvpEmitClipPosition+472>:	cmpwi   cr7,r0,-1
+0x10a730c <ffvpEmitClipPosition+476>:	beq-    cr7,0x10a7364 <ffvpEmitClipPosition+564>
+0x10a7310 <ffvpEmitClipPosition+480>:	lwz     r2,1004(r31)
+0x10a7314 <ffvpEmitClipPosition+484>:	lis     r6,287
+0x10a7318 <ffvpEmitClipPosition+488>:	mr      r4,r21
+0x10a731c <ffvpEmitClipPosition+492>:	mr      r5,r30
+0x10a7320 <ffvpEmitClipPosition+496>:	mr      r7,r22
+0x10a7324 <ffvpEmitClipPosition+500>:	addi    r6,r6,10292
+HIT arbEmitRecord2Src_op01 lr=10a7360 r3=18e0e00 r4=2
+0x10a7358 <ffvpEmitClipPosition+552>:	mr      r12,r0
+0x10a735c <ffvpEmitClipPosition+556>:	bctrl
+0x10a7360 <ffvpEmitClipPosition+560>:	b       0x10a7440 <ffvpEmitClipPosition+784>
+0x10a7364 <ffvpEmitClipPosition+564>:	lwz     r2,1008(r31)
+0x10a7368 <ffvpEmitClipPosition+568>:	lwz     r9,1004(r31)
+0x10a736c <ffvpEmitClipPosition+572>:	addi    r27,r1,128
+0x10a7370 <ffvpEmitClipPosition+576>:	mr      r3,r31
+0x10a7374 <ffvpEmitClipPosition+580>:	li      r4,0
+0x10a7378 <ffvpEmitClipPosition+584>:	mr      r5,r27
+0x10a737c <ffvpEmitClipPosition+588>:	lwz     r29,0(r2)
+0x10a7380 <ffvpEmitClipPosition+592>:	lwz     r28,0(r9)
+0x10a7384 <ffvpEmitClipPosition+596>:	bl      0x109fe90 <ffvpAllocTempRegister>
+0x10a7388 <ffvpEmitClipPosition+600>:	cmpwi   cr7,r3,0
+0x10a738c <ffvpEmitClipPosition+604>:	bne-    cr7,0x10a78a0 <ffvpEmitClipPosition+1904>
+HIT arbEmitRecord2Src_op01 lr=10a0d68 r3=18e0e00 r4=0
+0x10a0d60 <ffvpEmitEyeNormal+176>:	mr      r12,r0
+0x10a0d64 <ffvpEmitEyeNormal+180>:	bctrl
+0x10a0d68 <ffvpEmitEyeNormal+184>:	stw     r26,56(r1)
+0x10a0d6c <ffvpEmitEyeNormal+188>:	stw     r23,60(r1)
+0x10a0d70 <ffvpEmitEyeNormal+192>:	lis     r6,287
+0x10a0d74 <ffvpEmitEyeNormal+196>:	mr      r4,r25
+0x10a0d78 <ffvpEmitEyeNormal+200>:	stw     r28,64(r1)
+0x10a0d7c <ffvpEmitEyeNormal+204>:	stw     r29,68(r1)
+0x10a0d80 <ffvpEmitEyeNormal+208>:	addi    r6,r6,10324
+0x10a0d84 <ffvpEmitEyeNormal+212>:	mr      r5,r27
+0x10a0d88 <ffvpEmitEyeNormal+216>:	mr      r7,r22
+0x10a0d8c <ffvpEmitEyeNormal+220>:	addi    r8,r24,1
+0x10a0d90 <ffvpEmitEyeNormal+224>:	mr      r9,r28
+0x10a0d94 <ffvpEmitEyeNormal+228>:	mr      r10,r29
+HIT arbEmitRecord2Src_op01 lr=10a0dac r3=18e0e00 r4=0
+0x10a0da4 <ffvpEmitEyeNormal+244>:	mr      r12,r0
+0x10a0da8 <ffvpEmitEyeNormal+248>:	bctrl
+0x10a0dac <ffvpEmitEyeNormal+252>:	stw     r26,56(r1)
+0x10a0db0 <ffvpEmitEyeNormal+256>:	stw     r23,60(r1)
+0x10a0db4 <ffvpEmitEyeNormal+260>:	lis     r6,287
+0x10a0db8 <ffvpEmitEyeNormal+264>:	mr      r3,r31
+0x10a0dbc <ffvpEmitEyeNormal+268>:	stw     r28,64(r1)
+0x10a0dc0 <ffvpEmitEyeNormal+272>:	stw     r29,68(r1)
+0x10a0dc4 <ffvpEmitEyeNormal+276>:	mr      r4,r25
+0x10a0dc8 <ffvpEmitEyeNormal+280>:	mr      r5,r27
+0x10a0dcc <ffvpEmitEyeNormal+284>:	addi    r6,r6,10308
+0x10a0dd0 <ffvpEmitEyeNormal+288>:	mr      r7,r22
+0x10a0dd4 <ffvpEmitEyeNormal+292>:	addi    r8,r24,2
+0x10a0dd8 <ffvpEmitEyeNormal+296>:	mr      r9,r28
+HIT arbEmitRecord2Src_op01 lr=10a0df0 r3=18e0e00 r4=0
+0x10a0de8 <ffvpEmitEyeNormal+312>:	mr      r12,r0
+0x10a0dec <ffvpEmitEyeNormal+316>:	bctrl
+0x10a0df0 <ffvpEmitEyeNormal+320>:	li      r2,0
+0x10a0df4 <ffvpEmitEyeNormal+324>:	nop
+0x10a0df8 <ffvpEmitEyeNormal+328>:	nop
+0x10a0dfc <ffvpEmitEyeNormal+332>:	nop
+0x10a0e00 <ffvpEmitEyeNormal+336>:	addi    r1,r1,128
+0x10a0e04 <ffvpEmitEyeNormal+340>:	mr      r3,r2
+0x10a0e08 <ffvpEmitEyeNormal+344>:	lwz     r0,8(r1)
+0x10a0e0c <ffvpEmitEyeNormal+348>:	lmw     r22,-40(r1)
+0x10a0e10 <ffvpEmitEyeNormal+352>:	mtlr    r0
+0x10a0e14 <ffvpEmitEyeNormal+356>:	blr
+0x10a0e18 <ffvpEmitEyeNormal+360>:	nop
+0x10a0e1c <ffvpEmitEyeNormal+364>:	nop
+HIT arbEmitRecord2Src_op01 lr=10a0f48 r3=18e0e00 r4=0
+0x10a0f40 <ffvpEmitNormalizedNormal+288>:	mr      r12,r0
+0x10a0f44 <ffvpEmitNormalizedNormal+292>:	bctrl
+0x10a0f48 <ffvpEmitNormalizedNormal+296>:	lwz     r2,4888(r22)
+0x10a0f4c <ffvpEmitNormalizedNormal+300>:	lwz     r5,76(r1)
+0x10a0f50 <ffvpEmitNormalizedNormal+304>:	mr      r6,r27
+0x10a0f54 <ffvpEmitNormalizedNormal+308>:	mr      r4,r26
+0x10a0f58 <ffvpEmitNormalizedNormal+312>:	mr      r7,r24
+0x10a0f5c <ffvpEmitNormalizedNormal+316>:	mr      r9,r25
+0x10a0f60 <ffvpEmitNormalizedNormal+320>:	mr      r10,r29
+0x10a0f64 <ffvpEmitNormalizedNormal+324>:	mr      r3,r31
+0x10a0f68 <ffvpEmitNormalizedNormal+328>:	mtctr   r2
+0x10a0f6c <ffvpEmitNormalizedNormal+332>:	mr      r12,r2
+0x10a0f70 <ffvpEmitNormalizedNormal+336>:	mr      r8,r5
+0x10a0f74 <ffvpEmitNormalizedNormal+340>:	bctrl
+HIT arbEmitRecord2Src_op01 lr=10a0a08 r3=18e0e00 r4=0
+0x10a0a00 <ffvpEmitEyePositionDp4+176>:	mr      r12,r0
+0x10a0a04 <ffvpEmitEyePositionDp4+180>:	bctrl
+0x10a0a08 <ffvpEmitEyePositionDp4+184>:	stw     r26,56(r1)
+0x10a0a0c <ffvpEmitEyePositionDp4+188>:	stw     r24,60(r1)
+0x10a0a10 <ffvpEmitEyePositionDp4+192>:	lis     r6,287
+0x10a0a14 <ffvpEmitEyePositionDp4+196>:	mr      r4,r25
+0x10a0a18 <ffvpEmitEyePositionDp4+200>:	stw     r28,64(r1)
+0x10a0a1c <ffvpEmitEyePositionDp4+204>:	stw     r29,68(r1)
+0x10a0a20 <ffvpEmitEyePositionDp4+208>:	addi    r6,r6,10324
+0x10a0a24 <ffvpEmitEyePositionDp4+212>:	mr      r5,r27
+0x10a0a28 <ffvpEmitEyePositionDp4+216>:	mr      r7,r22
+0x10a0a2c <ffvpEmitEyePositionDp4+220>:	addi    r8,r23,1
+0x10a0a30 <ffvpEmitEyePositionDp4+224>:	mr      r9,r28
+0x10a0a34 <ffvpEmitEyePositionDp4+228>:	mr      r10,r29
+HIT arbEmitRecord2Src_op01 lr=10a0a4c r3=18e0e00 r4=0
+0x10a0a44 <ffvpEmitEyePositionDp4+244>:	mr      r12,r0
+0x10a0a48 <ffvpEmitEyePositionDp4+248>:	bctrl
+0x10a0a4c <ffvpEmitEyePositionDp4+252>:	stw     r26,56(r1)
+0x10a0a50 <ffvpEmitEyePositionDp4+256>:	stw     r24,60(r1)
+0x10a0a54 <ffvpEmitEyePositionDp4+260>:	lis     r6,287
+0x10a0a58 <ffvpEmitEyePositionDp4+264>:	mr      r4,r25
+0x10a0a5c <ffvpEmitEyePositionDp4+268>:	stw     r28,64(r1)
+0x10a0a60 <ffvpEmitEyePositionDp4+272>:	stw     r29,68(r1)
+0x10a0a64 <ffvpEmitEyePositionDp4+276>:	addi    r6,r6,10308
+0x10a0a68 <ffvpEmitEyePositionDp4+280>:	mr      r5,r27
+0x10a0a6c <ffvpEmitEyePositionDp4+284>:	mr      r7,r22
+0x10a0a70 <ffvpEmitEyePositionDp4+288>:	addi    r8,r23,2
+0x10a0a74 <ffvpEmitEyePositionDp4+292>:	mr      r9,r28
+0x10a0a78 <ffvpEmitEyePositionDp4+296>:	mr      r10,r29
+HIT arbEmitRecord2Src_op01 lr=10a0a90 r3=18e0e00 r4=0
+0x10a0a88 <ffvpEmitEyePositionDp4+312>:	mr      r12,r0
+0x10a0a8c <ffvpEmitEyePositionDp4+316>:	bctrl
+0x10a0a90 <ffvpEmitEyePositionDp4+320>:	stw     r26,56(r1)
+0x10a0a94 <ffvpEmitEyePositionDp4+324>:	stw     r24,60(r1)
+0x10a0a98 <ffvpEmitEyePositionDp4+328>:	lis     r6,287
+0x10a0a9c <ffvpEmitEyePositionDp4+332>:	mr      r3,r31
+0x10a0aa0 <ffvpEmitEyePositionDp4+336>:	stw     r28,64(r1)
+0x10a0aa4 <ffvpEmitEyePositionDp4+340>:	stw     r29,68(r1)
+0x10a0aa8 <ffvpEmitEyePositionDp4+344>:	mr      r4,r25
+0x10a0aac <ffvpEmitEyePositionDp4+348>:	mr      r5,r27
+0x10a0ab0 <ffvpEmitEyePositionDp4+352>:	addi    r6,r6,10292
+0x10a0ab4 <ffvpEmitEyePositionDp4+356>:	mr      r7,r22
+0x10a0ab8 <ffvpEmitEyePositionDp4+360>:	addi    r8,r23,3
+0x10a0abc <ffvpEmitEyePositionDp4+364>:	mr      r9,r28
+HIT arbEmitRecord2Src_op01 lr=10a0ad4 r3=18e0e00 r4=0
+0x10a0acc <ffvpEmitEyePositionDp4+380>:	mr      r12,r0
+0x10a0ad0 <ffvpEmitEyePositionDp4+384>:	bctrl
+0x10a0ad4 <ffvpEmitEyePositionDp4+388>:	li      r2,0
+0x10a0ad8 <ffvpEmitEyePositionDp4+392>:	nop
+0x10a0adc <ffvpEmitEyePositionDp4+396>:	nop
+0x10a0ae0 <ffvpEmitEyePositionDp4+400>:	addi    r1,r1,128
+0x10a0ae4 <ffvpEmitEyePositionDp4+404>:	mr      r3,r2
+0x10a0ae8 <ffvpEmitEyePositionDp4+408>:	lwz     r0,8(r1)
+0x10a0aec <ffvpEmitEyePositionDp4+412>:	lmw     r22,-40(r1)
+0x10a0af0 <ffvpEmitEyePositionDp4+416>:	mtlr    r0
+0x10a0af4 <ffvpEmitEyePositionDp4+420>:	blr
+0x10a0af8 <ffvpEmitEyePositionDp4+424>:	nop
+0x10a0afc <ffvpEmitEyePositionDp4+428>:	nop
+0x10a0b00 <ffvpEmitEyeDistanceSquared>:	mflr    r0
+HIT arbEmitRecord2Src_op01 lr=10ac928 r3=18e0e00 r4=0
+0x10ac920 <ffvpEmitFogLinear+1152>:	mr      r12,r0
+0x10ac924 <ffvpEmitFogLinear+1156>:	bctrl
+0x10ac928 <ffvpEmitFogLinear+1160>:	mr      r3,r31
+0x10ac92c <ffvpEmitFogLinear+1164>:	mr      r4,r24
+0x10ac930 <ffvpEmitFogLinear+1168>:	bl      0x10a0470 <ffvpFreeTempRegister>
+0x10ac934 <ffvpEmitFogLinear+1172>:	lwz     r0,68(r26)
+0x10ac938 <ffvpEmitFogLinear+1176>:	mr      r5,r22
+0x10ac93c <ffvpEmitFogLinear+1180>:	cmpwi   cr7,r0,-1
+0x10ac940 <ffvpEmitFogLinear+1184>:	ble-    cr7,0x10ac958 <ffvpEmitFogLinear+1208>
+0x10ac944 <ffvpEmitFogLinear+1188>:	lwz     r9,0(r20)
+0x10ac948 <ffvpEmitFogLinear+1192>:	lis     r2,287
+0x10ac94c <ffvpEmitFogLinear+1196>:	lwz     r5,112(r31)
+0x10ac950 <ffvpEmitFogLinear+1200>:	addi    r30,r2,10292
+0x10ac954 <ffvpEmitFogLinear+1204>:	lwz     r21,24(r9)
+HIT arbEmitRecord2Src_op4f lr=10ac99c r3=18e0e00 r4=0
+0x10ac994 <ffvpEmitFogLinear+1268>:	mr      r12,r0
+0x10ac998 <ffvpEmitFogLinear+1272>:	bctrl
+0x10ac99c <ffvpEmitFogLinear+1276>:	li      r9,0
+0x10ac9a0 <ffvpEmitFogLinear+1280>:	b       0x10ac9c0 <ffvpEmitFogLinear+1312>
+0x10ac9a4 <ffvpEmitFogLinear+1284>:	nop
+0x10ac9a8 <ffvpEmitFogLinear+1288>:	nop
+0x10ac9ac <ffvpEmitFogLinear+1292>:	nop
+0x10ac9b0 <ffvpEmitFogLinear+1296>:	li      r9,7
+0x10ac9b4 <ffvpEmitFogLinear+1300>:	nop
+0x10ac9b8 <ffvpEmitFogLinear+1304>:	nop
+0x10ac9bc <ffvpEmitFogLinear+1308>:	nop
+0x10ac9c0 <ffvpEmitFogLinear+1312>:	addi    r1,r1,336
+0x10ac9c4 <ffvpEmitFogLinear+1316>:	mr      r3,r9
+0x10ac9c8 <ffvpEmitFogLinear+1320>:	lwz     r0,8(r1)
+HIT arbEmitRecord2Src_op01 lr=10a8c54 r3=18e0e00 r4=0
+0x10a8c4c <ffvpEmitDirectionalLight+796>:	mr      r12,r2
+0x10a8c50 <ffvpEmitDirectionalLight+800>:	bctrl
+0x10a8c54 <ffvpEmitDirectionalLight+804>:	cmpwi   cr7,r20,0
+0x10a8c58 <ffvpEmitDirectionalLight+808>:	beq-    cr7,0x10a8d6c <ffvpEmitDirectionalLight+1084>
+0x10a8c5c <ffvpEmitDirectionalLight+812>:	cmpwi   cr7,r20,3
+0x10a8c60 <ffvpEmitDirectionalLight+816>:	beq-    cr7,0x10a8d6c <ffvpEmitDirectionalLight+1084>
+0x10a8c64 <ffvpEmitDirectionalLight+820>:	lwz     r2,532(r1)
+0x10a8c68 <ffvpEmitDirectionalLight+824>:	lis     r11,287
+0x10a8c6c <ffvpEmitDirectionalLight+828>:	cmpwi   cr4,r20,1
+0x10a8c70 <ffvpEmitDirectionalLight+832>:	mr      r27,r31
+0x10a8c74 <ffvpEmitDirectionalLight+836>:	mr      r29,r26
+0x10a8c78 <ffvpEmitDirectionalLight+840>:	addi    r25,r11,10244
+0x10a8c7c <ffvpEmitDirectionalLight+844>:	li      r31,0
+0x10a8c80 <ffvpEmitDirectionalLight+848>:	lis     r14,287
+HIT arbEmitRecord2Src_op01 lr=10a8fd8 r3=18e0e00 r4=0
+0x10a8fd0 <ffvpEmitDirectionalLight+1696>:	stw     r10,68(r1)
+0x10a8fd4 <ffvpEmitDirectionalLight+1700>:	bctrl
+0x10a8fd8 <ffvpEmitDirectionalLight+1704>:	addi    r0,r22,656
+0x10a8fdc <ffvpEmitDirectionalLight+1708>:	lis     r2,288
+0x10a8fe0 <ffvpEmitDirectionalLight+1712>:	addi    r17,r1,88
+0x10a8fe4 <ffvpEmitDirectionalLight+1716>:	addi    r23,r22,4908
+0x10a8fe8 <ffvpEmitDirectionalLight+1720>:	stw     r0,520(r1)
+0x10a8fec <ffvpEmitDirectionalLight+1724>:	addi    r18,r2,15080
+0x10a8ff0 <ffvpEmitDirectionalLight+1728>:	lwz     r9,524(r1)
+0x10a8ff4 <ffvpEmitDirectionalLight+1732>:	lis     r11,288
+0x10a8ff8 <ffvpEmitDirectionalLight+1736>:	lwz     r29,520(r1)
+0x10a8ffc <ffvpEmitDirectionalLight+1740>:	li      r31,0
+0x10a9000 <ffvpEmitDirectionalLight+1744>:	li      r30,0
+0x10a9004 <ffvpEmitDirectionalLight+1748>:	addi    r27,r11,15080
+HIT arbEmitRecord3Src_op04 lr=10a92a0 r3=18e0e00 r4=0
+0x10a9298 <ffvpEmitDirectionalLight+2408>:	mr      r12,r0
+0x10a929c <ffvpEmitDirectionalLight+2412>:	bctrl
+0x10a92a0 <ffvpEmitDirectionalLight+2416>:	b       0x10a9610 <ffvpEmitDirectionalLight+3296>
+0x10a92a4 <ffvpEmitDirectionalLight+2420>:	nop
+0x10a92a8 <ffvpEmitDirectionalLight+2424>:	nop
+0x10a92ac <ffvpEmitDirectionalLight+2428>:	nop
+0x10a92b0 <ffvpEmitDirectionalLight+2432>:	lwz     r8,24(r18)
+0x10a92b4 <ffvpEmitDirectionalLight+2436>:	cmpwi   cr7,r8,-1
+0x10a92b8 <ffvpEmitDirectionalLight+2440>:	beq-    cr7,0x10a9340 <ffvpEmitDirectionalLight+2576>
+0x10a92bc <ffvpEmitDirectionalLight+2444>:	bne+    cr4,0x10a9234 <ffvpEmitDirectionalLight+2308>
+0x10a92c0 <ffvpEmitDirectionalLight+2448>:	lwz     r2,532(r1)
+0x10a92c4 <ffvpEmitDirectionalLight+2452>:	lwz     r9,556(r1)
+0x10a92c8 <ffvpEmitDirectionalLight+2456>:	lhz     r0,11592(r2)
+0x10a92cc <ffvpEmitDirectionalLight+2460>:	lwz     r2,0(r9)
+HIT arbEmitRecord3Src_op04 lr=10a97e4 r3=18e0e00 r4=2
+0x10a97dc <ffvpEmitDirectionalLight+3756>:	mr      r12,r0
+0x10a97e0 <ffvpEmitDirectionalLight+3760>:	bctrl
+0x10a97e4 <ffvpEmitDirectionalLight+3764>:	b       0x10a9974 <ffvpEmitDirectionalLight+4164>
+0x10a97e8 <ffvpEmitDirectionalLight+3768>:	nop
+0x10a97ec <ffvpEmitDirectionalLight+3772>:	nop
+0x10a97f0 <ffvpEmitDirectionalLight+3776>:	lwz     r5,540(r1)
+0x10a97f4 <ffvpEmitDirectionalLight+3780>:	mr      r3,r26
+0x10a97f8 <ffvpEmitDirectionalLight+3784>:	li      r4,0
+0x10a97fc <ffvpEmitDirectionalLight+3788>:	stw     r5,348(r24)
+0x10a9800 <ffvpEmitDirectionalLight+3792>:	bl      0x109fe90 <ffvpAllocTempRegister>
+0x10a9804 <ffvpEmitDirectionalLight+3796>:	cmpwi   cr7,r3,0
+0x10a9808 <ffvpEmitDirectionalLight+3800>:	bne-    cr7,0x10a9c28 <ffvpEmitDirectionalLight+4856>
+0x10a980c <ffvpEmitDirectionalLight+3804>:	lwz     r0,0(r24)
+0x10a9810 <ffvpEmitDirectionalLight+3808>:	lwz     r2,536(r1)
+HIT gldValidateState lr=1090f94 r3=180f440 r4=13a3044
+0x1090f8c <ffvpValidateProgram+60>:	lbz     r29,41(r3)
+0x1090f90 <ffvpValidateProgram+64>:	bl      0x109f610 <gldValidateState>
+0x1090f94 <ffvpValidateProgram+68>:	extsb   r29,r29
+0x1090f98 <ffvpValidateProgram+72>:	cmpwi   cr7,r29,0
+0x1090f9c <ffvpValidateProgram+76>:	bne-    cr7,0x1090fe0 <ffvpValidateProgram+144>
+0x1090fa0 <ffvpValidateProgram+80>:	lwz     r30,316(r31)
+0x1090fa4 <ffvpValidateProgram+84>:	lwz     r0,320(r31)
+0x1090fa8 <ffvpValidateProgram+88>:	addi    r11,r31,320
+0x1090fac <ffvpValidateProgram+92>:	cmpw    cr7,r30,r0
+0x1090fb0 <ffvpValidateProgram+96>:	bne-    cr7,0x1090fd0 <ffvpValidateProgram+128>
+0x1090fb4 <ffvpValidateProgram+100>:	lwz     r9,328(r31)
+0x1090fb8 <ffvpValidateProgram+104>:	lwz     r0,324(r31)
+0x1090fbc <ffvpValidateProgram+108>:	addi    r2,r31,324
+0x1090fc0 <ffvpValidateProgram+112>:	cmpw    cr7,r9,r0
+HIT arbEmitRecord2Src_op01 lr=10a7270 r3=18e4200 r4=2
+0x10a7268 <ffvpEmitClipPosition+312>:	mr      r12,r0
+0x10a726c <ffvpEmitClipPosition+316>:	bctrl
+0x10a7270 <ffvpEmitClipPosition+320>:	stw     r29,56(r1)
+0x10a7274 <ffvpEmitClipPosition+324>:	stw     r28,60(r1)
+0x10a7278 <ffvpEmitClipPosition+328>:	lis     r6,287
+0x10a727c <ffvpEmitClipPosition+332>:	mr      r4,r21
+0x10a7280 <ffvpEmitClipPosition+336>:	stw     r25,64(r1)
+0x10a7284 <ffvpEmitClipPosition+340>:	stw     r23,68(r1)
+0x10a7288 <ffvpEmitClipPosition+344>:	addi    r6,r6,10324
+0x10a728c <ffvpEmitClipPosition+348>:	mr      r5,r30
+0x10a7290 <ffvpEmitClipPosition+352>:	mr      r7,r22
+0x10a7294 <ffvpEmitClipPosition+356>:	addi    r8,r26,1
+0x10a7298 <ffvpEmitClipPosition+360>:	mr      r9,r25
+0x10a729c <ffvpEmitClipPosition+364>:	mr      r10,r23
+HIT arbEmitRecord2Src_op01 lr=10a72b4 r3=18e4200 r4=2
+0x10a72ac <ffvpEmitClipPosition+380>:	mr      r12,r0
+0x10a72b0 <ffvpEmitClipPosition+384>:	bctrl
+0x10a72b4 <ffvpEmitClipPosition+388>:	stw     r29,56(r1)
+0x10a72b8 <ffvpEmitClipPosition+392>:	stw     r28,60(r1)
+0x10a72bc <ffvpEmitClipPosition+396>:	lis     r6,287
+0x10a72c0 <ffvpEmitClipPosition+400>:	mr      r3,r31
+0x10a72c4 <ffvpEmitClipPosition+404>:	stw     r25,64(r1)
+0x10a72c8 <ffvpEmitClipPosition+408>:	stw     r23,68(r1)
+0x10a72cc <ffvpEmitClipPosition+412>:	addi    r6,r6,10308
+0x10a72d0 <ffvpEmitClipPosition+416>:	mr      r4,r21
+0x10a72d4 <ffvpEmitClipPosition+420>:	mr      r5,r30
+0x10a72d8 <ffvpEmitClipPosition+424>:	mr      r7,r22
+0x10a72dc <ffvpEmitClipPosition+428>:	addi    r8,r26,2
+0x10a72e0 <ffvpEmitClipPosition+432>:	mr      r9,r25
+HIT arbEmitRecord2Src_op01 lr=10a72f8 r3=18e4200 r4=2
+0x10a72f0 <ffvpEmitClipPosition+448>:	mr      r12,r2
+0x10a72f4 <ffvpEmitClipPosition+452>:	bctrl
+0x10a72f8 <ffvpEmitClipPosition+456>:	lbz     r0,1860(r31)
+0x10a72fc <ffvpEmitClipPosition+460>:	cmpwi   cr7,r0,0
+0x10a7300 <ffvpEmitClipPosition+464>:	beq-    cr7,0x10a7310 <ffvpEmitClipPosition+480>
+0x10a7304 <ffvpEmitClipPosition+468>:	lwz     r0,1696(r31)
+0x10a7308 <ffvpEmitClipPosition+472>:	cmpwi   cr7,r0,-1
+0x10a730c <ffvpEmitClipPosition+476>:	beq-    cr7,0x10a7364 <ffvpEmitClipPosition+564>
+0x10a7310 <ffvpEmitClipPosition+480>:	lwz     r2,1004(r31)
+0x10a7314 <ffvpEmitClipPosition+484>:	lis     r6,287
+0x10a7318 <ffvpEmitClipPosition+488>:	mr      r4,r21
+0x10a731c <ffvpEmitClipPosition+492>:	mr      r5,r30
+0x10a7320 <ffvpEmitClipPosition+496>:	mr      r7,r22
+0x10a7324 <ffvpEmitClipPosition+500>:	addi    r6,r6,10292
+HIT arbEmitRecord2Src_op01 lr=10a7360 r3=18e4200 r4=2
+0x10a7358 <ffvpEmitClipPosition+552>:	mr      r12,r0
+0x10a735c <ffvpEmitClipPosition+556>:	bctrl
+0x10a7360 <ffvpEmitClipPosition+560>:	b       0x10a7440 <ffvpEmitClipPosition+784>
+0x10a7364 <ffvpEmitClipPosition+564>:	lwz     r2,1008(r31)
+0x10a7368 <ffvpEmitClipPosition+568>:	lwz     r9,1004(r31)
+0x10a736c <ffvpEmitClipPosition+572>:	addi    r27,r1,128
+0x10a7370 <ffvpEmitClipPosition+576>:	mr      r3,r31
+0x10a7374 <ffvpEmitClipPosition+580>:	li      r4,0
+0x10a7378 <ffvpEmitClipPosition+584>:	mr      r5,r27
+0x10a737c <ffvpEmitClipPosition+588>:	lwz     r29,0(r2)
+0x10a7380 <ffvpEmitClipPosition+592>:	lwz     r28,0(r9)
+0x10a7384 <ffvpEmitClipPosition+596>:	bl      0x109fe90 <ffvpAllocTempRegister>
+0x10a7388 <ffvpEmitClipPosition+600>:	cmpwi   cr7,r3,0
+0x10a738c <ffvpEmitClipPosition+604>:	bne-    cr7,0x10a78a0 <ffvpEmitClipPosition+1904>
+HIT arbEmitRecord2Src_op01 lr=10a0d68 r3=18e4200 r4=0
+0x10a0d60 <ffvpEmitEyeNormal+176>:	mr      r12,r0
+0x10a0d64 <ffvpEmitEyeNormal+180>:	bctrl
+0x10a0d68 <ffvpEmitEyeNormal+184>:	stw     r26,56(r1)
+0x10a0d6c <ffvpEmitEyeNormal+188>:	stw     r23,60(r1)
+0x10a0d70 <ffvpEmitEyeNormal+192>:	lis     r6,287
+0x10a0d74 <ffvpEmitEyeNormal+196>:	mr      r4,r25
+0x10a0d78 <ffvpEmitEyeNormal+200>:	stw     r28,64(r1)
+0x10a0d7c <ffvpEmitEyeNormal+204>:	stw     r29,68(r1)
+0x10a0d80 <ffvpEmitEyeNormal+208>:	addi    r6,r6,10324
+0x10a0d84 <ffvpEmitEyeNormal+212>:	mr      r5,r27
+0x10a0d88 <ffvpEmitEyeNormal+216>:	mr      r7,r22
+0x10a0d8c <ffvpEmitEyeNormal+220>:	addi    r8,r24,1
+0x10a0d90 <ffvpEmitEyeNormal+224>:	mr      r9,r28
+0x10a0d94 <ffvpEmitEyeNormal+228>:	mr      r10,r29
+HIT arbEmitRecord2Src_op01 lr=10a0dac r3=18e4200 r4=0
+0x10a0da4 <ffvpEmitEyeNormal+244>:	mr      r12,r0
+0x10a0da8 <ffvpEmitEyeNormal+248>:	bctrl
+0x10a0dac <ffvpEmitEyeNormal+252>:	stw     r26,56(r1)
+0x10a0db0 <ffvpEmitEyeNormal+256>:	stw     r23,60(r1)
+0x10a0db4 <ffvpEmitEyeNormal+260>:	lis     r6,287
+0x10a0db8 <ffvpEmitEyeNormal+264>:	mr      r3,r31
+0x10a0dbc <ffvpEmitEyeNormal+268>:	stw     r28,64(r1)
+0x10a0dc0 <ffvpEmitEyeNormal+272>:	stw     r29,68(r1)
+0x10a0dc4 <ffvpEmitEyeNormal+276>:	mr      r4,r25
+0x10a0dc8 <ffvpEmitEyeNormal+280>:	mr      r5,r27
+0x10a0dcc <ffvpEmitEyeNormal+284>:	addi    r6,r6,10308
+0x10a0dd0 <ffvpEmitEyeNormal+288>:	mr      r7,r22
+0x10a0dd4 <ffvpEmitEyeNormal+292>:	addi    r8,r24,2
+0x10a0dd8 <ffvpEmitEyeNormal+296>:	mr      r9,r28
+HIT arbEmitRecord2Src_op01 lr=10a0df0 r3=18e4200 r4=0
+0x10a0de8 <ffvpEmitEyeNormal+312>:	mr      r12,r0
+0x10a0dec <ffvpEmitEyeNormal+316>:	bctrl
+0x10a0df0 <ffvpEmitEyeNormal+320>:	li      r2,0
+0x10a0df4 <ffvpEmitEyeNormal+324>:	nop
+0x10a0df8 <ffvpEmitEyeNormal+328>:	nop
+0x10a0dfc <ffvpEmitEyeNormal+332>:	nop
+0x10a0e00 <ffvpEmitEyeNormal+336>:	addi    r1,r1,128
+0x10a0e04 <ffvpEmitEyeNormal+340>:	mr      r3,r2
+0x10a0e08 <ffvpEmitEyeNormal+344>:	lwz     r0,8(r1)
+0x10a0e0c <ffvpEmitEyeNormal+348>:	lmw     r22,-40(r1)
+0x10a0e10 <ffvpEmitEyeNormal+352>:	mtlr    r0
+0x10a0e14 <ffvpEmitEyeNormal+356>:	blr
+0x10a0e18 <ffvpEmitEyeNormal+360>:	nop
+0x10a0e1c <ffvpEmitEyeNormal+364>:	nop
+HIT arbEmitRecord2Src_op01 lr=10a0f48 r3=18e4200 r4=0
+0x10a0f40 <ffvpEmitNormalizedNormal+288>:	mr      r12,r0
+0x10a0f44 <ffvpEmitNormalizedNormal+292>:	bctrl
+0x10a0f48 <ffvpEmitNormalizedNormal+296>:	lwz     r2,4888(r22)
+0x10a0f4c <ffvpEmitNormalizedNormal+300>:	lwz     r5,76(r1)
+0x10a0f50 <ffvpEmitNormalizedNormal+304>:	mr      r6,r27
+0x10a0f54 <ffvpEmitNormalizedNormal+308>:	mr      r4,r26
+0x10a0f58 <ffvpEmitNormalizedNormal+312>:	mr      r7,r24
+0x10a0f5c <ffvpEmitNormalizedNormal+316>:	mr      r9,r25
+0x10a0f60 <ffvpEmitNormalizedNormal+320>:	mr      r10,r29
+0x10a0f64 <ffvpEmitNormalizedNormal+324>:	mr      r3,r31
+0x10a0f68 <ffvpEmitNormalizedNormal+328>:	mtctr   r2
+0x10a0f6c <ffvpEmitNormalizedNormal+332>:	mr      r12,r2
+0x10a0f70 <ffvpEmitNormalizedNormal+336>:	mr      r8,r5
+0x10a0f74 <ffvpEmitNormalizedNormal+340>:	bctrl
+HIT arbEmitRecord2Src_op01 lr=10a0a08 r3=18e4200 r4=0
+0x10a0a00 <ffvpEmitEyePositionDp4+176>:	mr      r12,r0
+0x10a0a04 <ffvpEmitEyePositionDp4+180>:	bctrl
+0x10a0a08 <ffvpEmitEyePositionDp4+184>:	stw     r26,56(r1)
+0x10a0a0c <ffvpEmitEyePositionDp4+188>:	stw     r24,60(r1)
+0x10a0a10 <ffvpEmitEyePositionDp4+192>:	lis     r6,287
+0x10a0a14 <ffvpEmitEyePositionDp4+196>:	mr      r4,r25
+0x10a0a18 <ffvpEmitEyePositionDp4+200>:	stw     r28,64(r1)
+0x10a0a1c <ffvpEmitEyePositionDp4+204>:	stw     r29,68(r1)
+0x10a0a20 <ffvpEmitEyePositionDp4+208>:	addi    r6,r6,10324
+0x10a0a24 <ffvpEmitEyePositionDp4+212>:	mr      r5,r27
+0x10a0a28 <ffvpEmitEyePositionDp4+216>:	mr      r7,r22
+0x10a0a2c <ffvpEmitEyePositionDp4+220>:	addi    r8,r23,1
+0x10a0a30 <ffvpEmitEyePositionDp4+224>:	mr      r9,r28
+0x10a0a34 <ffvpEmitEyePositionDp4+228>:	mr      r10,r29
+HIT arbEmitRecord2Src_op01 lr=10a0a4c r3=18e4200 r4=0
+0x10a0a44 <ffvpEmitEyePositionDp4+244>:	mr      r12,r0
+0x10a0a48 <ffvpEmitEyePositionDp4+248>:	bctrl
+0x10a0a4c <ffvpEmitEyePositionDp4+252>:	stw     r26,56(r1)
+0x10a0a50 <ffvpEmitEyePositionDp4+256>:	stw     r24,60(r1)
+0x10a0a54 <ffvpEmitEyePositionDp4+260>:	lis     r6,287
+0x10a0a58 <ffvpEmitEyePositionDp4+264>:	mr      r4,r25
+0x10a0a5c <ffvpEmitEyePositionDp4+268>:	stw     r28,64(r1)
+0x10a0a60 <ffvpEmitEyePositionDp4+272>:	stw     r29,68(r1)
+0x10a0a64 <ffvpEmitEyePositionDp4+276>:	addi    r6,r6,10308
+0x10a0a68 <ffvpEmitEyePositionDp4+280>:	mr      r5,r27
+0x10a0a6c <ffvpEmitEyePositionDp4+284>:	mr      r7,r22
+0x10a0a70 <ffvpEmitEyePositionDp4+288>:	addi    r8,r23,2
+0x10a0a74 <ffvpEmitEyePositionDp4+292>:	mr      r9,r28
+0x10a0a78 <ffvpEmitEyePositionDp4+296>:	mr      r10,r29
+HIT arbEmitRecord2Src_op01 lr=10a0a90 r3=18e4200 r4=0
+0x10a0a88 <ffvpEmitEyePositionDp4+312>:	mr      r12,r0
+0x10a0a8c <ffvpEmitEyePositionDp4+316>:	bctrl
+0x10a0a90 <ffvpEmitEyePositionDp4+320>:	stw     r26,56(r1)
+0x10a0a94 <ffvpEmitEyePositionDp4+324>:	stw     r24,60(r1)
+0x10a0a98 <ffvpEmitEyePositionDp4+328>:	lis     r6,287
+0x10a0a9c <ffvpEmitEyePositionDp4+332>:	mr      r3,r31
+0x10a0aa0 <ffvpEmitEyePositionDp4+336>:	stw     r28,64(r1)
+0x10a0aa4 <ffvpEmitEyePositionDp4+340>:	stw     r29,68(r1)
+0x10a0aa8 <ffvpEmitEyePositionDp4+344>:	mr      r4,r25
+0x10a0aac <ffvpEmitEyePositionDp4+348>:	mr      r5,r27
+0x10a0ab0 <ffvpEmitEyePositionDp4+352>:	addi    r6,r6,10292
+0x10a0ab4 <ffvpEmitEyePositionDp4+356>:	mr      r7,r22
+0x10a0ab8 <ffvpEmitEyePositionDp4+360>:	addi    r8,r23,3
+0x10a0abc <ffvpEmitEyePositionDp4+364>:	mr      r9,r28
+HIT arbEmitRecord2Src_op01 lr=10a0ad4 r3=18e4200 r4=0
+0x10a0acc <ffvpEmitEyePositionDp4+380>:	mr      r12,r0
+0x10a0ad0 <ffvpEmitEyePositionDp4+384>:	bctrl
+0x10a0ad4 <ffvpEmitEyePositionDp4+388>:	li      r2,0
+0x10a0ad8 <ffvpEmitEyePositionDp4+392>:	nop
+0x10a0adc <ffvpEmitEyePositionDp4+396>:	nop
+0x10a0ae0 <ffvpEmitEyePositionDp4+400>:	addi    r1,r1,128
+0x10a0ae4 <ffvpEmitEyePositionDp4+404>:	mr      r3,r2
+0x10a0ae8 <ffvpEmitEyePositionDp4+408>:	lwz     r0,8(r1)
+0x10a0aec <ffvpEmitEyePositionDp4+412>:	lmw     r22,-40(r1)
+0x10a0af0 <ffvpEmitEyePositionDp4+416>:	mtlr    r0
+0x10a0af4 <ffvpEmitEyePositionDp4+420>:	blr
+0x10a0af8 <ffvpEmitEyePositionDp4+424>:	nop
+0x10a0afc <ffvpEmitEyePositionDp4+428>:	nop
+0x10a0b00 <ffvpEmitEyeDistanceSquared>:	mflr    r0
+HIT arbEmitRecord1Src_op43 lr=10acee0 r3=18e4200 r4=0
+0x10aced8 <ffvpEmitFogExp+1080>:	mr      r12,r0
+0x10acedc <ffvpEmitFogExp+1084>:	bctrl
+0x10acee0 <ffvpEmitFogExp+1088>:	mr      r3,r31
+0x10acee4 <ffvpEmitFogExp+1092>:	mr      r4,r20
+0x10acee8 <ffvpEmitFogExp+1096>:	bl      0x10a0470 <ffvpFreeTempRegister>
+0x10aceec <ffvpEmitFogExp+1100>:	li      r9,0
+0x10acef0 <ffvpEmitFogExp+1104>:	b       0x10acf10 <ffvpEmitFogExp+1136>
+0x10acef4 <ffvpEmitFogExp+1108>:	nop
+0x10acef8 <ffvpEmitFogExp+1112>:	nop
+0x10acefc <ffvpEmitFogExp+1116>:	nop
+0x10acf00 <ffvpEmitFogExp+1120>:	li      r9,7
+0x10acf04 <ffvpEmitFogExp+1124>:	nop
+0x10acf08 <ffvpEmitFogExp+1128>:	nop
+0x10acf0c <ffvpEmitFogExp+1132>:	nop
+HIT arbEmitRecord3Src_op04 lr=10aa1a8 r3=18e4200 r4=0
+0x10aa1a0 <ffvpEmitLight+1344>:	mr      r12,r0
+0x10aa1a4 <ffvpEmitLight+1348>:	bctrl
+0x10aa1a8 <ffvpEmitLight+1352>:	lis     r2,287
+0x10aa1ac <ffvpEmitLight+1356>:	addi    r0,r25,288
+0x10aa1b0 <ffvpEmitLight+1360>:	lwz     r5,148(r25)
+0x10aa1b4 <ffvpEmitLight+1364>:	lis     r9,287
+0x10aa1b8 <ffvpEmitLight+1368>:	addi    r11,r25,436
+0x10aa1bc <ffvpEmitLight+1372>:	addi    r2,r2,10340
+0x10aa1c0 <ffvpEmitLight+1376>:	stw     r0,444(r25)
+0x10aa1c4 <ffvpEmitLight+1380>:	lis     r6,287
+0x10aa1c8 <ffvpEmitLight+1384>:	addi    r26,r9,10340
+0x10aa1cc <ffvpEmitLight+1388>:	addi    r2,r2,-14432
+0x10aa1d0 <ffvpEmitLight+1392>:	mr      r4,r19
+0x10aa1d4 <ffvpEmitLight+1396>:	addi    r6,r6,10228
+HIT arbEmitRecord2Src_op01 lr=10aa240 r3=18e4200 r4=0
+0x10aa238 <ffvpEmitLight+1496>:	mr      r12,r0
+0x10aa23c <ffvpEmitLight+1500>:	bctrl
+0x10aa240 <ffvpEmitLight+1504>:	lwz     r11,4888(r24)
+0x10aa244 <ffvpEmitLight+1508>:	lis     r2,288
+0x10aa248 <ffvpEmitLight+1512>:	mr      r4,r19
+0x10aa24c <ffvpEmitLight+1516>:	lwz     r5,268(r25)
+0x10aa250 <ffvpEmitLight+1520>:	mr      r6,r27
+0x10aa254 <ffvpEmitLight+1524>:	mr      r7,r23
+0x10aa258 <ffvpEmitLight+1528>:	addi    r29,r2,15096
+0x10aa25c <ffvpEmitLight+1532>:	lwz     r8,148(r25)
+0x10aa260 <ffvpEmitLight+1536>:	mr      r10,r28
+0x10aa264 <ffvpEmitLight+1540>:	mr      r3,r30
+0x10aa268 <ffvpEmitLight+1544>:	mtctr   r11
+0x10aa26c <ffvpEmitLight+1548>:	mr      r12,r11
+HIT arbEmitRecord2Src_op01 lr=10aa80c r3=18e4200 r4=0
+0x10aa804 <ffvpEmitLight+2980>:	stw     r2,64(r1)
+0x10aa808 <ffvpEmitLight+2984>:	bctrl
+0x10aa80c <ffvpEmitLight+2988>:	lwz     r4,548(r1)
+0x10aa810 <ffvpEmitLight+2992>:	mr      r3,r30
+0x10aa814 <ffvpEmitLight+2996>:	bl      0x10a0470 <ffvpFreeTempRegister>
+0x10aa818 <ffvpEmitLight+3000>:	lwz     r0,884(r1)
+0x10aa81c <ffvpEmitLight+3004>:	cmpwi   cr7,r0,0
+0x10aa820 <ffvpEmitLight+3008>:	beq-    cr7,0x10aaa3c <ffvpEmitLight+3548>
+0x10aa824 <ffvpEmitLight+3012>:	cmpwi   cr7,r0,3
+0x10aa828 <ffvpEmitLight+3016>:	beq-    cr7,0x10aaa3c <ffvpEmitLight+3548>
+0x10aa82c <ffvpEmitLight+3020>:	lwz     r0,388(r25)
+0x10aa830 <ffvpEmitLight+3024>:	lwz     r2,884(r1)
+0x10aa834 <ffvpEmitLight+3028>:	mr      r29,r30
+0x10aa838 <ffvpEmitLight+3032>:	li      r22,0
+HIT arbEmitRecord2Src_op01 lr=10aad0c r3=18e4200 r4=0
+0x10aad04 <ffvpEmitLight+4260>:	mr      r12,r0
+0x10aad08 <ffvpEmitLight+4264>:	bctrl
+0x10aad0c <ffvpEmitLight+4268>:	lwz     r9,748(r1)
+0x10aad10 <ffvpEmitLight+4272>:	lwz     r10,732(r1)
+0x10aad14 <ffvpEmitLight+4276>:	addi    r6,r25,192
+0x10aad18 <ffvpEmitLight+4280>:	lwz     r5,188(r25)
+0x10aad1c <ffvpEmitLight+4284>:	lbz     r2,0(r9)
+0x10aad20 <ffvpEmitLight+4288>:	lwz     r9,0(r10)
+0x10aad24 <ffvpEmitLight+4292>:	lwz     r10,728(r1)
+0x10aad28 <ffvpEmitLight+4296>:	cmpwi   cr7,r2,0
+0x10aad2c <ffvpEmitLight+4300>:	addi    r2,r9,14432
+0x10aad30 <ffvpEmitLight+4304>:	lwz     r9,656(r1)
+0x10aad34 <ffvpEmitLight+4308>:	lwz     r11,0(r10)
+0x10aad38 <ffvpEmitLight+4312>:	lwz     r8,0(r9)
+HIT arbEmitRecord2Src_op01 lr=10aadac r3=18e4200 r4=0
+0x10aada4 <ffvpEmitLight+4420>:	addi    r20,r24,4908
+0x10aada8 <ffvpEmitLight+4424>:	bctrl
+0x10aadac <ffvpEmitLight+4428>:	lwz     r2,724(r1)
+0x10aadb0 <ffvpEmitLight+4432>:	lwz     r5,0(r15)
+0x10aadb4 <ffvpEmitLight+4436>:	mr      r4,r19
+0x10aadb8 <ffvpEmitLight+4440>:	mr      r6,r28
+0x10aadbc <ffvpEmitLight+4444>:	mr      r7,r23
+0x10aadc0 <ffvpEmitLight+4448>:	mr      r9,r22
+0x10aadc4 <ffvpEmitLight+4452>:	mr      r10,r31
+0x10aadc8 <ffvpEmitLight+4456>:	mr      r3,r30
+0x10aadcc <ffvpEmitLight+4460>:	lwz     r0,0(r2)
+0x10aadd0 <ffvpEmitLight+4464>:	mr      r8,r5
+0x10aadd4 <ffvpEmitLight+4468>:	mtctr   r0
+0x10aadd8 <ffvpEmitLight+4472>:	mr      r12,r0
+HIT arbEmitRecord3Src_op04 lr=10ab1b8 r3=18e4200 r4=0
+0x10ab1b0 <ffvpEmitLight+5456>:	mr      r12,r0
+0x10ab1b4 <ffvpEmitLight+5460>:	bctrl
+0x10ab1b8 <ffvpEmitLight+5464>:	b       0x10ab480 <ffvpEmitLight+6176>
+0x10ab1bc <ffvpEmitLight+5468>:	lwz     r8,24(r18)
+0x10ab1c0 <ffvpEmitLight+5472>:	cmpwi   cr7,r8,-1
+0x10ab1c4 <ffvpEmitLight+5476>:	bne-    cr7,0x10ab408 <ffvpEmitLight+6056>
+0x10ab1c8 <ffvpEmitLight+5480>:	lwz     r5,548(r1)
+0x10ab1cc <ffvpEmitLight+5484>:	mr      r3,r30
+0x10ab1d0 <ffvpEmitLight+5488>:	li      r4,1
+0x10ab1d4 <ffvpEmitLight+5492>:	bl      0x109fe90 <ffvpAllocTempRegister>
+0x10ab1d8 <ffvpEmitLight+5496>:	cmpwi   cr7,r3,0
+0x10ab1dc <ffvpEmitLight+5500>:	bne-    cr7,0x10ab8a0 <ffvpEmitLight+7232>
+0x10ab1e0 <ffvpEmitLight+5504>:	lwz     r2,120(r1)
+0x10ab1e4 <ffvpEmitLight+5508>:	lwz     r0,676(r1)
+HIT arbEmitRecord3Src_op04 lr=10ab64c r3=18e4200 r4=2
+0x10ab644 <ffvpEmitLight+6628>:	mr      r12,r0
+0x10ab648 <ffvpEmitLight+6632>:	bctrl
+0x10ab64c <ffvpEmitLight+6636>:	b       0x10ab7d4 <ffvpEmitLight+7028>
+0x10ab650 <ffvpEmitLight+6640>:	lwz     r5,548(r1)
+0x10ab654 <ffvpEmitLight+6644>:	mr      r3,r30
+0x10ab658 <ffvpEmitLight+6648>:	li      r4,0
+0x10ab65c <ffvpEmitLight+6652>:	bl      0x109fe90 <ffvpAllocTempRegister>
+0x10ab660 <ffvpEmitLight+6656>:	cmpwi   cr7,r3,0
+0x10ab664 <ffvpEmitLight+6660>:	bne-    cr7,0x10ab8a0 <ffvpEmitLight+7232>
+0x10ab668 <ffvpEmitLight+6664>:	lwz     r0,0(r25)
+0x10ab66c <ffvpEmitLight+6668>:	lwz     r2,676(r1)
+0x10ab670 <ffvpEmitLight+6672>:	cmpw    cr7,r2,r0
+0x10ab674 <ffvpEmitLight+6676>:	bne-    cr7,0x10ab6f0 <ffvpEmitLight+6800>
+0x10ab678 <ffvpEmitLight+6680>:	lwz     r9,744(r1)
+HIT gldValidateState lr=1090f94 r3=180f440 r4=1423044
+0x1090f8c <ffvpValidateProgram+60>:	lbz     r29,41(r3)
+0x1090f90 <ffvpValidateProgram+64>:	bl      0x109f610 <gldValidateState>
+0x1090f94 <ffvpValidateProgram+68>:	extsb   r29,r29
+0x1090f98 <ffvpValidateProgram+72>:	cmpwi   cr7,r29,0
+0x1090f9c <ffvpValidateProgram+76>:	bne-    cr7,0x1090fe0 <ffvpValidateProgram+144>
+0x1090fa0 <ffvpValidateProgram+80>:	lwz     r30,316(r31)
+0x1090fa4 <ffvpValidateProgram+84>:	lwz     r0,320(r31)
+0x1090fa8 <ffvpValidateProgram+88>:	addi    r11,r31,320
+0x1090fac <ffvpValidateProgram+92>:	cmpw    cr7,r30,r0
+0x1090fb0 <ffvpValidateProgram+96>:	bne-    cr7,0x1090fd0 <ffvpValidateProgram+128>
+0x1090fb4 <ffvpValidateProgram+100>:	lwz     r9,328(r31)
+0x1090fb8 <ffvpValidateProgram+104>:	lwz     r0,324(r31)
+0x1090fbc <ffvpValidateProgram+108>:	addi    r2,r31,324
+0x1090fc0 <ffvpValidateProgram+112>:	cmpw    cr7,r9,r0
+HIT arbEmitRecord2Src_op01 lr=10a7270 r3=18e9600 r4=2
+0x10a7268 <ffvpEmitClipPosition+312>:	mr      r12,r0
+0x10a726c <ffvpEmitClipPosition+316>:	bctrl
+0x10a7270 <ffvpEmitClipPosition+320>:	stw     r29,56(r1)
+0x10a7274 <ffvpEmitClipPosition+324>:	stw     r28,60(r1)
+0x10a7278 <ffvpEmitClipPosition+328>:	lis     r6,287
+0x10a727c <ffvpEmitClipPosition+332>:	mr      r4,r21
+0x10a7280 <ffvpEmitClipPosition+336>:	stw     r25,64(r1)
+0x10a7284 <ffvpEmitClipPosition+340>:	stw     r23,68(r1)
+0x10a7288 <ffvpEmitClipPosition+344>:	addi    r6,r6,10324
+0x10a728c <ffvpEmitClipPosition+348>:	mr      r5,r30
+0x10a7290 <ffvpEmitClipPosition+352>:	mr      r7,r22
+0x10a7294 <ffvpEmitClipPosition+356>:	addi    r8,r26,1
+0x10a7298 <ffvpEmitClipPosition+360>:	mr      r9,r25
+0x10a729c <ffvpEmitClipPosition+364>:	mr      r10,r23
+HIT arbEmitRecord2Src_op01 lr=10a72b4 r3=18e9600 r4=2
+0x10a72ac <ffvpEmitClipPosition+380>:	mr      r12,r0
+0x10a72b0 <ffvpEmitClipPosition+384>:	bctrl
+0x10a72b4 <ffvpEmitClipPosition+388>:	stw     r29,56(r1)
+0x10a72b8 <ffvpEmitClipPosition+392>:	stw     r28,60(r1)
+0x10a72bc <ffvpEmitClipPosition+396>:	lis     r6,287
+0x10a72c0 <ffvpEmitClipPosition+400>:	mr      r3,r31
+0x10a72c4 <ffvpEmitClipPosition+404>:	stw     r25,64(r1)
+0x10a72c8 <ffvpEmitClipPosition+408>:	stw     r23,68(r1)
+0x10a72cc <ffvpEmitClipPosition+412>:	addi    r6,r6,10308
+0x10a72d0 <ffvpEmitClipPosition+416>:	mr      r4,r21
+0x10a72d4 <ffvpEmitClipPosition+420>:	mr      r5,r30
+0x10a72d8 <ffvpEmitClipPosition+424>:	mr      r7,r22
+0x10a72dc <ffvpEmitClipPosition+428>:	addi    r8,r26,2
+0x10a72e0 <ffvpEmitClipPosition+432>:	mr      r9,r25
+HIT arbEmitRecord2Src_op01 lr=10a72f8 r3=18e9600 r4=2
+0x10a72f0 <ffvpEmitClipPosition+448>:	mr      r12,r2
+0x10a72f4 <ffvpEmitClipPosition+452>:	bctrl
+0x10a72f8 <ffvpEmitClipPosition+456>:	lbz     r0,1860(r31)
+0x10a72fc <ffvpEmitClipPosition+460>:	cmpwi   cr7,r0,0
+0x10a7300 <ffvpEmitClipPosition+464>:	beq-    cr7,0x10a7310 <ffvpEmitClipPosition+480>
+0x10a7304 <ffvpEmitClipPosition+468>:	lwz     r0,1696(r31)
+0x10a7308 <ffvpEmitClipPosition+472>:	cmpwi   cr7,r0,-1
+0x10a730c <ffvpEmitClipPosition+476>:	beq-    cr7,0x10a7364 <ffvpEmitClipPosition+564>
+0x10a7310 <ffvpEmitClipPosition+480>:	lwz     r2,1004(r31)
+0x10a7314 <ffvpEmitClipPosition+484>:	lis     r6,287
+0x10a7318 <ffvpEmitClipPosition+488>:	mr      r4,r21
+0x10a731c <ffvpEmitClipPosition+492>:	mr      r5,r30
+0x10a7320 <ffvpEmitClipPosition+496>:	mr      r7,r22
+0x10a7324 <ffvpEmitClipPosition+500>:	addi    r6,r6,10292
+HIT arbEmitRecord2Src_op01 lr=10a7360 r3=18e9600 r4=2
+0x10a7358 <ffvpEmitClipPosition+552>:	mr      r12,r0
+0x10a735c <ffvpEmitClipPosition+556>:	bctrl
+0x10a7360 <ffvpEmitClipPosition+560>:	b       0x10a7440 <ffvpEmitClipPosition+784>
+0x10a7364 <ffvpEmitClipPosition+564>:	lwz     r2,1008(r31)
+0x10a7368 <ffvpEmitClipPosition+568>:	lwz     r9,1004(r31)
+0x10a736c <ffvpEmitClipPosition+572>:	addi    r27,r1,128
+0x10a7370 <ffvpEmitClipPosition+576>:	mr      r3,r31
+0x10a7374 <ffvpEmitClipPosition+580>:	li      r4,0
+0x10a7378 <ffvpEmitClipPosition+584>:	mr      r5,r27
+0x10a737c <ffvpEmitClipPosition+588>:	lwz     r29,0(r2)
+0x10a7380 <ffvpEmitClipPosition+592>:	lwz     r28,0(r9)
+0x10a7384 <ffvpEmitClipPosition+596>:	bl      0x109fe90 <ffvpAllocTempRegister>
+0x10a7388 <ffvpEmitClipPosition+600>:	cmpwi   cr7,r3,0
+0x10a738c <ffvpEmitClipPosition+604>:	bne-    cr7,0x10a78a0 <ffvpEmitClipPosition+1904>
+HIT arbEmitRecord2Src_op01 lr=10a0d68 r3=18e9600 r4=0
+0x10a0d60 <ffvpEmitEyeNormal+176>:	mr      r12,r0
+0x10a0d64 <ffvpEmitEyeNormal+180>:	bctrl
+0x10a0d68 <ffvpEmitEyeNormal+184>:	stw     r26,56(r1)
+0x10a0d6c <ffvpEmitEyeNormal+188>:	stw     r23,60(r1)
+0x10a0d70 <ffvpEmitEyeNormal+192>:	lis     r6,287
+0x10a0d74 <ffvpEmitEyeNormal+196>:	mr      r4,r25
+0x10a0d78 <ffvpEmitEyeNormal+200>:	stw     r28,64(r1)
+0x10a0d7c <ffvpEmitEyeNormal+204>:	stw     r29,68(r1)
+0x10a0d80 <ffvpEmitEyeNormal+208>:	addi    r6,r6,10324
+0x10a0d84 <ffvpEmitEyeNormal+212>:	mr      r5,r27
+0x10a0d88 <ffvpEmitEyeNormal+216>:	mr      r7,r22
+0x10a0d8c <ffvpEmitEyeNormal+220>:	addi    r8,r24,1
+0x10a0d90 <ffvpEmitEyeNormal+224>:	mr      r9,r28
+0x10a0d94 <ffvpEmitEyeNormal+228>:	mr      r10,r29
+HIT arbEmitRecord2Src_op01 lr=10a0dac r3=18e9600 r4=0
+0x10a0da4 <ffvpEmitEyeNormal+244>:	mr      r12,r0
+0x10a0da8 <ffvpEmitEyeNormal+248>:	bctrl
+0x10a0dac <ffvpEmitEyeNormal+252>:	stw     r26,56(r1)
+0x10a0db0 <ffvpEmitEyeNormal+256>:	stw     r23,60(r1)
+0x10a0db4 <ffvpEmitEyeNormal+260>:	lis     r6,287
+0x10a0db8 <ffvpEmitEyeNormal+264>:	mr      r3,r31
+0x10a0dbc <ffvpEmitEyeNormal+268>:	stw     r28,64(r1)
+0x10a0dc0 <ffvpEmitEyeNormal+272>:	stw     r29,68(r1)
+0x10a0dc4 <ffvpEmitEyeNormal+276>:	mr      r4,r25
+0x10a0dc8 <ffvpEmitEyeNormal+280>:	mr      r5,r27
+0x10a0dcc <ffvpEmitEyeNormal+284>:	addi    r6,r6,10308
+0x10a0dd0 <ffvpEmitEyeNormal+288>:	mr      r7,r22
+0x10a0dd4 <ffvpEmitEyeNormal+292>:	addi    r8,r24,2
+0x10a0dd8 <ffvpEmitEyeNormal+296>:	mr      r9,r28
+HIT arbEmitRecord2Src_op01 lr=10a0df0 r3=18e9600 r4=0
+0x10a0de8 <ffvpEmitEyeNormal+312>:	mr      r12,r0
+0x10a0dec <ffvpEmitEyeNormal+316>:	bctrl
+0x10a0df0 <ffvpEmitEyeNormal+320>:	li      r2,0
+0x10a0df4 <ffvpEmitEyeNormal+324>:	nop
+0x10a0df8 <ffvpEmitEyeNormal+328>:	nop
+0x10a0dfc <ffvpEmitEyeNormal+332>:	nop
+0x10a0e00 <ffvpEmitEyeNormal+336>:	addi    r1,r1,128
+0x10a0e04 <ffvpEmitEyeNormal+340>:	mr      r3,r2
+0x10a0e08 <ffvpEmitEyeNormal+344>:	lwz     r0,8(r1)
+0x10a0e0c <ffvpEmitEyeNormal+348>:	lmw     r22,-40(r1)
+0x10a0e10 <ffvpEmitEyeNormal+352>:	mtlr    r0
+0x10a0e14 <ffvpEmitEyeNormal+356>:	blr
+0x10a0e18 <ffvpEmitEyeNormal+360>:	nop
+0x10a0e1c <ffvpEmitEyeNormal+364>:	nop
+HIT arbEmitRecord2Src_op01 lr=10a0f48 r3=18e9600 r4=0
+0x10a0f40 <ffvpEmitNormalizedNormal+288>:	mr      r12,r0
+0x10a0f44 <ffvpEmitNormalizedNormal+292>:	bctrl
+0x10a0f48 <ffvpEmitNormalizedNormal+296>:	lwz     r2,4888(r22)
+0x10a0f4c <ffvpEmitNormalizedNormal+300>:	lwz     r5,76(r1)
+0x10a0f50 <ffvpEmitNormalizedNormal+304>:	mr      r6,r27
+0x10a0f54 <ffvpEmitNormalizedNormal+308>:	mr      r4,r26
+0x10a0f58 <ffvpEmitNormalizedNormal+312>:	mr      r7,r24
+0x10a0f5c <ffvpEmitNormalizedNormal+316>:	mr      r9,r25
+0x10a0f60 <ffvpEmitNormalizedNormal+320>:	mr      r10,r29
+0x10a0f64 <ffvpEmitNormalizedNormal+324>:	mr      r3,r31
+0x10a0f68 <ffvpEmitNormalizedNormal+328>:	mtctr   r2
+0x10a0f6c <ffvpEmitNormalizedNormal+332>:	mr      r12,r2
+0x10a0f70 <ffvpEmitNormalizedNormal+336>:	mr      r8,r5
+0x10a0f74 <ffvpEmitNormalizedNormal+340>:	bctrl
+HIT arbEmitRecord2Src_op01 lr=10a0a08 r3=18e9600 r4=0
+0x10a0a00 <ffvpEmitEyePositionDp4+176>:	mr      r12,r0
+0x10a0a04 <ffvpEmitEyePositionDp4+180>:	bctrl
+0x10a0a08 <ffvpEmitEyePositionDp4+184>:	stw     r26,56(r1)
+0x10a0a0c <ffvpEmitEyePositionDp4+188>:	stw     r24,60(r1)
+0x10a0a10 <ffvpEmitEyePositionDp4+192>:	lis     r6,287
+0x10a0a14 <ffvpEmitEyePositionDp4+196>:	mr      r4,r25
+0x10a0a18 <ffvpEmitEyePositionDp4+200>:	stw     r28,64(r1)
+0x10a0a1c <ffvpEmitEyePositionDp4+204>:	stw     r29,68(r1)
+0x10a0a20 <ffvpEmitEyePositionDp4+208>:	addi    r6,r6,10324
+0x10a0a24 <ffvpEmitEyePositionDp4+212>:	mr      r5,r27
+0x10a0a28 <ffvpEmitEyePositionDp4+216>:	mr      r7,r22
+0x10a0a2c <ffvpEmitEyePositionDp4+220>:	addi    r8,r23,1
+0x10a0a30 <ffvpEmitEyePositionDp4+224>:	mr      r9,r28
+0x10a0a34 <ffvpEmitEyePositionDp4+228>:	mr      r10,r29
+HIT arbEmitRecord2Src_op01 lr=10a0a4c r3=18e9600 r4=0
+0x10a0a44 <ffvpEmitEyePositionDp4+244>:	mr      r12,r0
+0x10a0a48 <ffvpEmitEyePositionDp4+248>:	bctrl
+0x10a0a4c <ffvpEmitEyePositionDp4+252>:	stw     r26,56(r1)
+0x10a0a50 <ffvpEmitEyePositionDp4+256>:	stw     r24,60(r1)
+0x10a0a54 <ffvpEmitEyePositionDp4+260>:	lis     r6,287
+0x10a0a58 <ffvpEmitEyePositionDp4+264>:	mr      r4,r25
+0x10a0a5c <ffvpEmitEyePositionDp4+268>:	stw     r28,64(r1)
+0x10a0a60 <ffvpEmitEyePositionDp4+272>:	stw     r29,68(r1)
+0x10a0a64 <ffvpEmitEyePositionDp4+276>:	addi    r6,r6,10308
+0x10a0a68 <ffvpEmitEyePositionDp4+280>:	mr      r5,r27
+0x10a0a6c <ffvpEmitEyePositionDp4+284>:	mr      r7,r22
+0x10a0a70 <ffvpEmitEyePositionDp4+288>:	addi    r8,r23,2
+0x10a0a74 <ffvpEmitEyePositionDp4+292>:	mr      r9,r28
+0x10a0a78 <ffvpEmitEyePositionDp4+296>:	mr      r10,r29
+HIT arbEmitRecord2Src_op01 lr=10a0a90 r3=18e9600 r4=0
+0x10a0a88 <ffvpEmitEyePositionDp4+312>:	mr      r12,r0
+0x10a0a8c <ffvpEmitEyePositionDp4+316>:	bctrl
+0x10a0a90 <ffvpEmitEyePositionDp4+320>:	stw     r26,56(r1)
+0x10a0a94 <ffvpEmitEyePositionDp4+324>:	stw     r24,60(r1)
+0x10a0a98 <ffvpEmitEyePositionDp4+328>:	lis     r6,287
+0x10a0a9c <ffvpEmitEyePositionDp4+332>:	mr      r3,r31
+0x10a0aa0 <ffvpEmitEyePositionDp4+336>:	stw     r28,64(r1)
+0x10a0aa4 <ffvpEmitEyePositionDp4+340>:	stw     r29,68(r1)
+0x10a0aa8 <ffvpEmitEyePositionDp4+344>:	mr      r4,r25
+0x10a0aac <ffvpEmitEyePositionDp4+348>:	mr      r5,r27
+0x10a0ab0 <ffvpEmitEyePositionDp4+352>:	addi    r6,r6,10292
+0x10a0ab4 <ffvpEmitEyePositionDp4+356>:	mr      r7,r22
+0x10a0ab8 <ffvpEmitEyePositionDp4+360>:	addi    r8,r23,3
+0x10a0abc <ffvpEmitEyePositionDp4+364>:	mr      r9,r28
+HIT arbEmitRecord2Src_op01 lr=10a0ad4 r3=18e9600 r4=0
+0x10a0acc <ffvpEmitEyePositionDp4+380>:	mr      r12,r0
+0x10a0ad0 <ffvpEmitEyePositionDp4+384>:	bctrl
+0x10a0ad4 <ffvpEmitEyePositionDp4+388>:	li      r2,0
+0x10a0ad8 <ffvpEmitEyePositionDp4+392>:	nop
+0x10a0adc <ffvpEmitEyePositionDp4+396>:	nop
+0x10a0ae0 <ffvpEmitEyePositionDp4+400>:	addi    r1,r1,128
+0x10a0ae4 <ffvpEmitEyePositionDp4+404>:	mr      r3,r2
+0x10a0ae8 <ffvpEmitEyePositionDp4+408>:	lwz     r0,8(r1)
+0x10a0aec <ffvpEmitEyePositionDp4+412>:	lmw     r22,-40(r1)
+0x10a0af0 <ffvpEmitEyePositionDp4+416>:	mtlr    r0
+0x10a0af4 <ffvpEmitEyePositionDp4+420>:	blr
+0x10a0af8 <ffvpEmitEyePositionDp4+424>:	nop
+0x10a0afc <ffvpEmitEyePositionDp4+428>:	nop
+0x10a0b00 <ffvpEmitEyeDistanceSquared>:	mflr    r0
+HIT arbEmitRecord1Src_op43 lr=10a1e80 r3=18e9600 r4=0
+0x10a1e78 <ffvpEmitFogExp2+760>:	mr      r12,r0
+0x10a1e7c <ffvpEmitFogExp2+764>:	bctrl
+0x10a1e80 <ffvpEmitFogExp2+768>:	mr      r3,r31
+0x10a1e84 <ffvpEmitFogExp2+772>:	mr      r4,r20
+0x10a1e88 <ffvpEmitFogExp2+776>:	bl      0x10a0470 <ffvpFreeTempRegister>
+0x10a1e8c <ffvpEmitFogExp2+780>:	li      r9,0
+0x10a1e90 <ffvpEmitFogExp2+784>:	b       0x10a1eb0 <ffvpEmitFogExp2+816>
+0x10a1e94 <ffvpEmitFogExp2+788>:	nop
+0x10a1e98 <ffvpEmitFogExp2+792>:	nop
+0x10a1e9c <ffvpEmitFogExp2+796>:	nop
+0x10a1ea0 <ffvpEmitFogExp2+800>:	li      r9,7
+0x10a1ea4 <ffvpEmitFogExp2+804>:	nop
+0x10a1ea8 <ffvpEmitFogExp2+808>:	nop
+0x10a1eac <ffvpEmitFogExp2+812>:	nop
+HIT arbEmitRecord2Src_op01 lr=10a8c54 r3=18e9600 r4=0
+0x10a8c4c <ffvpEmitDirectionalLight+796>:	mr      r12,r2
+0x10a8c50 <ffvpEmitDirectionalLight+800>:	bctrl
+0x10a8c54 <ffvpEmitDirectionalLight+804>:	cmpwi   cr7,r20,0
+0x10a8c58 <ffvpEmitDirectionalLight+808>:	beq-    cr7,0x10a8d6c <ffvpEmitDirectionalLight+1084>
+0x10a8c5c <ffvpEmitDirectionalLight+812>:	cmpwi   cr7,r20,3
+0x10a8c60 <ffvpEmitDirectionalLight+816>:	beq-    cr7,0x10a8d6c <ffvpEmitDirectionalLight+1084>
+0x10a8c64 <ffvpEmitDirectionalLight+820>:	lwz     r2,532(r1)
+0x10a8c68 <ffvpEmitDirectionalLight+824>:	lis     r11,287
+0x10a8c6c <ffvpEmitDirectionalLight+828>:	cmpwi   cr4,r20,1
+0x10a8c70 <ffvpEmitDirectionalLight+832>:	mr      r27,r31
+0x10a8c74 <ffvpEmitDirectionalLight+836>:	mr      r29,r26
+0x10a8c78 <ffvpEmitDirectionalLight+840>:	addi    r25,r11,10244
+0x10a8c7c <ffvpEmitDirectionalLight+844>:	li      r31,0
+0x10a8c80 <ffvpEmitDirectionalLight+848>:	lis     r14,287
+HIT arbEmitRecord2Src_op01 lr=10a8fd8 r3=18e9600 r4=0
+0x10a8fd0 <ffvpEmitDirectionalLight+1696>:	stw     r10,68(r1)
+0x10a8fd4 <ffvpEmitDirectionalLight+1700>:	bctrl
+0x10a8fd8 <ffvpEmitDirectionalLight+1704>:	addi    r0,r22,656
+0x10a8fdc <ffvpEmitDirectionalLight+1708>:	lis     r2,288
+0x10a8fe0 <ffvpEmitDirectionalLight+1712>:	addi    r17,r1,88
+0x10a8fe4 <ffvpEmitDirectionalLight+1716>:	addi    r23,r22,4908
+0x10a8fe8 <ffvpEmitDirectionalLight+1720>:	stw     r0,520(r1)
+0x10a8fec <ffvpEmitDirectionalLight+1724>:	addi    r18,r2,15080
+0x10a8ff0 <ffvpEmitDirectionalLight+1728>:	lwz     r9,524(r1)
+0x10a8ff4 <ffvpEmitDirectionalLight+1732>:	lis     r11,288
+0x10a8ff8 <ffvpEmitDirectionalLight+1736>:	lwz     r29,520(r1)
+0x10a8ffc <ffvpEmitDirectionalLight+1740>:	li      r31,0
+0x10a9000 <ffvpEmitDirectionalLight+1744>:	li      r30,0
+0x10a9004 <ffvpEmitDirectionalLight+1748>:	addi    r27,r11,15080
+HIT arbEmitRecord3Src_op04 lr=10a92a0 r3=18e9600 r4=0
+0x10a9298 <ffvpEmitDirectionalLight+2408>:	mr      r12,r0
+0x10a929c <ffvpEmitDirectionalLight+2412>:	bctrl
+0x10a92a0 <ffvpEmitDirectionalLight+2416>:	b       0x10a9610 <ffvpEmitDirectionalLight+3296>
+0x10a92a4 <ffvpEmitDirectionalLight+2420>:	nop
+0x10a92a8 <ffvpEmitDirectionalLight+2424>:	nop
+0x10a92ac <ffvpEmitDirectionalLight+2428>:	nop
+0x10a92b0 <ffvpEmitDirectionalLight+2432>:	lwz     r8,24(r18)
+0x10a92b4 <ffvpEmitDirectionalLight+2436>:	cmpwi   cr7,r8,-1
+0x10a92b8 <ffvpEmitDirectionalLight+2440>:	beq-    cr7,0x10a9340 <ffvpEmitDirectionalLight+2576>
+0x10a92bc <ffvpEmitDirectionalLight+2444>:	bne+    cr4,0x10a9234 <ffvpEmitDirectionalLight+2308>
+0x10a92c0 <ffvpEmitDirectionalLight+2448>:	lwz     r2,532(r1)
+0x10a92c4 <ffvpEmitDirectionalLight+2452>:	lwz     r9,556(r1)
+0x10a92c8 <ffvpEmitDirectionalLight+2456>:	lhz     r0,11592(r2)
+0x10a92cc <ffvpEmitDirectionalLight+2460>:	lwz     r2,0(r9)
+HIT arbEmitRecord3Src_op04 lr=10a97e4 r3=18e9600 r4=2
+0x10a97dc <ffvpEmitDirectionalLight+3756>:	mr      r12,r0
+0x10a97e0 <ffvpEmitDirectionalLight+3760>:	bctrl
+0x10a97e4 <ffvpEmitDirectionalLight+3764>:	b       0x10a9974 <ffvpEmitDirectionalLight+4164>
+0x10a97e8 <ffvpEmitDirectionalLight+3768>:	nop
+0x10a97ec <ffvpEmitDirectionalLight+3772>:	nop
+0x10a97f0 <ffvpEmitDirectionalLight+3776>:	lwz     r5,540(r1)
+0x10a97f4 <ffvpEmitDirectionalLight+3780>:	mr      r3,r26
+0x10a97f8 <ffvpEmitDirectionalLight+3784>:	li      r4,0
+0x10a97fc <ffvpEmitDirectionalLight+3788>:	stw     r5,348(r24)
+0x10a9800 <ffvpEmitDirectionalLight+3792>:	bl      0x109fe90 <ffvpAllocTempRegister>
+0x10a9804 <ffvpEmitDirectionalLight+3796>:	cmpwi   cr7,r3,0
+0x10a9808 <ffvpEmitDirectionalLight+3800>:	bne-    cr7,0x10a9c28 <ffvpEmitDirectionalLight+4856>
+0x10a980c <ffvpEmitDirectionalLight+3804>:	lwz     r0,0(r24)
+0x10a9810 <ffvpEmitDirectionalLight+3808>:	lwz     r2,536(r1)
+HIT arbEmitRecord3Src_op04 lr=10a92a0 r3=18e9600 r4=0
+0x10a9298 <ffvpEmitDirectionalLight+2408>:	mr      r12,r0
+0x10a929c <ffvpEmitDirectionalLight+2412>:	bctrl
+0x10a92a0 <ffvpEmitDirectionalLight+2416>:	b       0x10a9610 <ffvpEmitDirectionalLight+3296>
+0x10a92a4 <ffvpEmitDirectionalLight+2420>:	nop
+0x10a92a8 <ffvpEmitDirectionalLight+2424>:	nop
+0x10a92ac <ffvpEmitDirectionalLight+2428>:	nop
+0x10a92b0 <ffvpEmitDirectionalLight+2432>:	lwz     r8,24(r18)
+0x10a92b4 <ffvpEmitDirectionalLight+2436>:	cmpwi   cr7,r8,-1
+0x10a92b8 <ffvpEmitDirectionalLight+2440>:	beq-    cr7,0x10a9340 <ffvpEmitDirectionalLight+2576>
+0x10a92bc <ffvpEmitDirectionalLight+2444>:	bne+    cr4,0x10a9234 <ffvpEmitDirectionalLight+2308>
+0x10a92c0 <ffvpEmitDirectionalLight+2448>:	lwz     r2,532(r1)
+0x10a92c4 <ffvpEmitDirectionalLight+2452>:	lwz     r9,556(r1)
+0x10a92c8 <ffvpEmitDirectionalLight+2456>:	lhz     r0,11592(r2)
+0x10a92cc <ffvpEmitDirectionalLight+2460>:	lwz     r2,0(r9)
+HIT arbEmitRecord3Src_op04 lr=10a97e4 r3=18e9600 r4=2
+0x10a97dc <ffvpEmitDirectionalLight+3756>:	mr      r12,r0
+0x10a97e0 <ffvpEmitDirectionalLight+3760>:	bctrl
+0x10a97e4 <ffvpEmitDirectionalLight+3764>:	b       0x10a9974 <ffvpEmitDirectionalLight+4164>
+0x10a97e8 <ffvpEmitDirectionalLight+3768>:	nop
+0x10a97ec <ffvpEmitDirectionalLight+3772>:	nop
+0x10a97f0 <ffvpEmitDirectionalLight+3776>:	lwz     r5,540(r1)
+0x10a97f4 <ffvpEmitDirectionalLight+3780>:	mr      r3,r26
+0x10a97f8 <ffvpEmitDirectionalLight+3784>:	li      r4,0
+0x10a97fc <ffvpEmitDirectionalLight+3788>:	stw     r5,348(r24)
+0x10a9800 <ffvpEmitDirectionalLight+3792>:	bl      0x109fe90 <ffvpAllocTempRegister>
+0x10a9804 <ffvpEmitDirectionalLight+3796>:	cmpwi   cr7,r3,0
+0x10a9808 <ffvpEmitDirectionalLight+3800>:	bne-    cr7,0x10a9c28 <ffvpEmitDirectionalLight+4856>
+0x10a980c <ffvpEmitDirectionalLight+3804>:	lwz     r0,0(r24)
+0x10a9810 <ffvpEmitDirectionalLight+3808>:	lwz     r2,536(r1)
+HIT gldValidateState lr=1090f94 r3=180f440 r4=14a3044
+0x1090f8c <ffvpValidateProgram+60>:	lbz     r29,41(r3)
+0x1090f90 <ffvpValidateProgram+64>:	bl      0x109f610 <gldValidateState>
+0x1090f94 <ffvpValidateProgram+68>:	extsb   r29,r29
+0x1090f98 <ffvpValidateProgram+72>:	cmpwi   cr7,r29,0
+0x1090f9c <ffvpValidateProgram+76>:	bne-    cr7,0x1090fe0 <ffvpValidateProgram+144>
+0x1090fa0 <ffvpValidateProgram+80>:	lwz     r30,316(r31)
+0x1090fa4 <ffvpValidateProgram+84>:	lwz     r0,320(r31)
+0x1090fa8 <ffvpValidateProgram+88>:	addi    r11,r31,320
+0x1090fac <ffvpValidateProgram+92>:	cmpw    cr7,r30,r0
+0x1090fb0 <ffvpValidateProgram+96>:	bne-    cr7,0x1090fd0 <ffvpValidateProgram+128>
+0x1090fb4 <ffvpValidateProgram+100>:	lwz     r9,328(r31)
+0x1090fb8 <ffvpValidateProgram+104>:	lwz     r0,324(r31)
+0x1090fbc <ffvpValidateProgram+108>:	addi    r2,r31,324
+0x1090fc0 <ffvpValidateProgram+112>:	cmpw    cr7,r9,r0
+HIT arbEmitRecord2Src_op01 lr=10a7270 r3=18eca00 r4=2
+0x10a7268 <ffvpEmitClipPosition+312>:	mr      r12,r0
+0x10a726c <ffvpEmitClipPosition+316>:	bctrl
+0x10a7270 <ffvpEmitClipPosition+320>:	stw     r29,56(r1)
+0x10a7274 <ffvpEmitClipPosition+324>:	stw     r28,60(r1)
+0x10a7278 <ffvpEmitClipPosition+328>:	lis     r6,287
+0x10a727c <ffvpEmitClipPosition+332>:	mr      r4,r21
+0x10a7280 <ffvpEmitClipPosition+336>:	stw     r25,64(r1)
+0x10a7284 <ffvpEmitClipPosition+340>:	stw     r23,68(r1)
+0x10a7288 <ffvpEmitClipPosition+344>:	addi    r6,r6,10324
+0x10a728c <ffvpEmitClipPosition+348>:	mr      r5,r30
+0x10a7290 <ffvpEmitClipPosition+352>:	mr      r7,r22
+0x10a7294 <ffvpEmitClipPosition+356>:	addi    r8,r26,1
+0x10a7298 <ffvpEmitClipPosition+360>:	mr      r9,r25
+0x10a729c <ffvpEmitClipPosition+364>:	mr      r10,r23
+HIT arbEmitRecord2Src_op01 lr=10a72b4 r3=18eca00 r4=2
+0x10a72ac <ffvpEmitClipPosition+380>:	mr      r12,r0
+0x10a72b0 <ffvpEmitClipPosition+384>:	bctrl
+0x10a72b4 <ffvpEmitClipPosition+388>:	stw     r29,56(r1)
+0x10a72b8 <ffvpEmitClipPosition+392>:	stw     r28,60(r1)
+0x10a72bc <ffvpEmitClipPosition+396>:	lis     r6,287
+0x10a72c0 <ffvpEmitClipPosition+400>:	mr      r3,r31
+0x10a72c4 <ffvpEmitClipPosition+404>:	stw     r25,64(r1)
+0x10a72c8 <ffvpEmitClipPosition+408>:	stw     r23,68(r1)
+0x10a72cc <ffvpEmitClipPosition+412>:	addi    r6,r6,10308
+0x10a72d0 <ffvpEmitClipPosition+416>:	mr      r4,r21
+0x10a72d4 <ffvpEmitClipPosition+420>:	mr      r5,r30
+0x10a72d8 <ffvpEmitClipPosition+424>:	mr      r7,r22
+0x10a72dc <ffvpEmitClipPosition+428>:	addi    r8,r26,2
+0x10a72e0 <ffvpEmitClipPosition+432>:	mr      r9,r25
+HIT arbEmitRecord2Src_op01 lr=10a72f8 r3=18eca00 r4=2
+0x10a72f0 <ffvpEmitClipPosition+448>:	mr      r12,r2
+0x10a72f4 <ffvpEmitClipPosition+452>:	bctrl
+0x10a72f8 <ffvpEmitClipPosition+456>:	lbz     r0,1860(r31)
+0x10a72fc <ffvpEmitClipPosition+460>:	cmpwi   cr7,r0,0
+0x10a7300 <ffvpEmitClipPosition+464>:	beq-    cr7,0x10a7310 <ffvpEmitClipPosition+480>
+0x10a7304 <ffvpEmitClipPosition+468>:	lwz     r0,1696(r31)
+0x10a7308 <ffvpEmitClipPosition+472>:	cmpwi   cr7,r0,-1
+0x10a730c <ffvpEmitClipPosition+476>:	beq-    cr7,0x10a7364 <ffvpEmitClipPosition+564>
+0x10a7310 <ffvpEmitClipPosition+480>:	lwz     r2,1004(r31)
+0x10a7314 <ffvpEmitClipPosition+484>:	lis     r6,287
+0x10a7318 <ffvpEmitClipPosition+488>:	mr      r4,r21
+0x10a731c <ffvpEmitClipPosition+492>:	mr      r5,r30
+0x10a7320 <ffvpEmitClipPosition+496>:	mr      r7,r22
+0x10a7324 <ffvpEmitClipPosition+500>:	addi    r6,r6,10292
+HIT arbEmitRecord2Src_op01 lr=10a7360 r3=18eca00 r4=2
+0x10a7358 <ffvpEmitClipPosition+552>:	mr      r12,r0
+0x10a735c <ffvpEmitClipPosition+556>:	bctrl
+0x10a7360 <ffvpEmitClipPosition+560>:	b       0x10a7440 <ffvpEmitClipPosition+784>
+0x10a7364 <ffvpEmitClipPosition+564>:	lwz     r2,1008(r31)
+0x10a7368 <ffvpEmitClipPosition+568>:	lwz     r9,1004(r31)
+0x10a736c <ffvpEmitClipPosition+572>:	addi    r27,r1,128
+0x10a7370 <ffvpEmitClipPosition+576>:	mr      r3,r31
+0x10a7374 <ffvpEmitClipPosition+580>:	li      r4,0
+0x10a7378 <ffvpEmitClipPosition+584>:	mr      r5,r27
+0x10a737c <ffvpEmitClipPosition+588>:	lwz     r29,0(r2)
+0x10a7380 <ffvpEmitClipPosition+592>:	lwz     r28,0(r9)
+0x10a7384 <ffvpEmitClipPosition+596>:	bl      0x109fe90 <ffvpAllocTempRegister>
+0x10a7388 <ffvpEmitClipPosition+600>:	cmpwi   cr7,r3,0
+0x10a738c <ffvpEmitClipPosition+604>:	bne-    cr7,0x10a78a0 <ffvpEmitClipPosition+1904>
+HIT arbEmitRecord2Src_op01 lr=10a0d68 r3=18eca00 r4=0
+0x10a0d60 <ffvpEmitEyeNormal+176>:	mr      r12,r0
+0x10a0d64 <ffvpEmitEyeNormal+180>:	bctrl
+0x10a0d68 <ffvpEmitEyeNormal+184>:	stw     r26,56(r1)
+0x10a0d6c <ffvpEmitEyeNormal+188>:	stw     r23,60(r1)
+0x10a0d70 <ffvpEmitEyeNormal+192>:	lis     r6,287
+0x10a0d74 <ffvpEmitEyeNormal+196>:	mr      r4,r25
+0x10a0d78 <ffvpEmitEyeNormal+200>:	stw     r28,64(r1)
+0x10a0d7c <ffvpEmitEyeNormal+204>:	stw     r29,68(r1)
+0x10a0d80 <ffvpEmitEyeNormal+208>:	addi    r6,r6,10324
+0x10a0d84 <ffvpEmitEyeNormal+212>:	mr      r5,r27
+0x10a0d88 <ffvpEmitEyeNormal+216>:	mr      r7,r22
+0x10a0d8c <ffvpEmitEyeNormal+220>:	addi    r8,r24,1
+0x10a0d90 <ffvpEmitEyeNormal+224>:	mr      r9,r28
+0x10a0d94 <ffvpEmitEyeNormal+228>:	mr      r10,r29
+HIT arbEmitRecord2Src_op01 lr=10a0dac r3=18eca00 r4=0
+0x10a0da4 <ffvpEmitEyeNormal+244>:	mr      r12,r0
+0x10a0da8 <ffvpEmitEyeNormal+248>:	bctrl
+0x10a0dac <ffvpEmitEyeNormal+252>:	stw     r26,56(r1)
+0x10a0db0 <ffvpEmitEyeNormal+256>:	stw     r23,60(r1)
+0x10a0db4 <ffvpEmitEyeNormal+260>:	lis     r6,287
+0x10a0db8 <ffvpEmitEyeNormal+264>:	mr      r3,r31
+0x10a0dbc <ffvpEmitEyeNormal+268>:	stw     r28,64(r1)
+0x10a0dc0 <ffvpEmitEyeNormal+272>:	stw     r29,68(r1)
+0x10a0dc4 <ffvpEmitEyeNormal+276>:	mr      r4,r25
+0x10a0dc8 <ffvpEmitEyeNormal+280>:	mr      r5,r27
+0x10a0dcc <ffvpEmitEyeNormal+284>:	addi    r6,r6,10308
+0x10a0dd0 <ffvpEmitEyeNormal+288>:	mr      r7,r22
+0x10a0dd4 <ffvpEmitEyeNormal+292>:	addi    r8,r24,2
+0x10a0dd8 <ffvpEmitEyeNormal+296>:	mr      r9,r28
+HIT arbEmitRecord2Src_op01 lr=10a0df0 r3=18eca00 r4=0
+0x10a0de8 <ffvpEmitEyeNormal+312>:	mr      r12,r0
+0x10a0dec <ffvpEmitEyeNormal+316>:	bctrl
+0x10a0df0 <ffvpEmitEyeNormal+320>:	li      r2,0
+0x10a0df4 <ffvpEmitEyeNormal+324>:	nop
+0x10a0df8 <ffvpEmitEyeNormal+328>:	nop
+0x10a0dfc <ffvpEmitEyeNormal+332>:	nop
+0x10a0e00 <ffvpEmitEyeNormal+336>:	addi    r1,r1,128
+0x10a0e04 <ffvpEmitEyeNormal+340>:	mr      r3,r2
+0x10a0e08 <ffvpEmitEyeNormal+344>:	lwz     r0,8(r1)
+0x10a0e0c <ffvpEmitEyeNormal+348>:	lmw     r22,-40(r1)
+0x10a0e10 <ffvpEmitEyeNormal+352>:	mtlr    r0
+0x10a0e14 <ffvpEmitEyeNormal+356>:	blr
+0x10a0e18 <ffvpEmitEyeNormal+360>:	nop
+0x10a0e1c <ffvpEmitEyeNormal+364>:	nop
+HIT arbEmitRecord2Src_op01 lr=10a0f48 r3=18eca00 r4=0
+0x10a0f40 <ffvpEmitNormalizedNormal+288>:	mr      r12,r0
+0x10a0f44 <ffvpEmitNormalizedNormal+292>:	bctrl
+0x10a0f48 <ffvpEmitNormalizedNormal+296>:	lwz     r2,4888(r22)
+0x10a0f4c <ffvpEmitNormalizedNormal+300>:	lwz     r5,76(r1)
+0x10a0f50 <ffvpEmitNormalizedNormal+304>:	mr      r6,r27
+0x10a0f54 <ffvpEmitNormalizedNormal+308>:	mr      r4,r26
+0x10a0f58 <ffvpEmitNormalizedNormal+312>:	mr      r7,r24
+0x10a0f5c <ffvpEmitNormalizedNormal+316>:	mr      r9,r25
+0x10a0f60 <ffvpEmitNormalizedNormal+320>:	mr      r10,r29
+0x10a0f64 <ffvpEmitNormalizedNormal+324>:	mr      r3,r31
+0x10a0f68 <ffvpEmitNormalizedNormal+328>:	mtctr   r2
+0x10a0f6c <ffvpEmitNormalizedNormal+332>:	mr      r12,r2
+0x10a0f70 <ffvpEmitNormalizedNormal+336>:	mr      r8,r5
+0x10a0f74 <ffvpEmitNormalizedNormal+340>:	bctrl
+HIT arbEmitRecord2Src_op01 lr=10a0a08 r3=18eca00 r4=0
+0x10a0a00 <ffvpEmitEyePositionDp4+176>:	mr      r12,r0
+0x10a0a04 <ffvpEmitEyePositionDp4+180>:	bctrl
+0x10a0a08 <ffvpEmitEyePositionDp4+184>:	stw     r26,56(r1)
+0x10a0a0c <ffvpEmitEyePositionDp4+188>:	stw     r24,60(r1)
+0x10a0a10 <ffvpEmitEyePositionDp4+192>:	lis     r6,287
+0x10a0a14 <ffvpEmitEyePositionDp4+196>:	mr      r4,r25
+0x10a0a18 <ffvpEmitEyePositionDp4+200>:	stw     r28,64(r1)
+0x10a0a1c <ffvpEmitEyePositionDp4+204>:	stw     r29,68(r1)
+0x10a0a20 <ffvpEmitEyePositionDp4+208>:	addi    r6,r6,10324
+0x10a0a24 <ffvpEmitEyePositionDp4+212>:	mr      r5,r27
+0x10a0a28 <ffvpEmitEyePositionDp4+216>:	mr      r7,r22
+0x10a0a2c <ffvpEmitEyePositionDp4+220>:	addi    r8,r23,1
+0x10a0a30 <ffvpEmitEyePositionDp4+224>:	mr      r9,r28
+0x10a0a34 <ffvpEmitEyePositionDp4+228>:	mr      r10,r29
+HIT arbEmitRecord2Src_op01 lr=10a0a4c r3=18eca00 r4=0
+0x10a0a44 <ffvpEmitEyePositionDp4+244>:	mr      r12,r0
+0x10a0a48 <ffvpEmitEyePositionDp4+248>:	bctrl
+0x10a0a4c <ffvpEmitEyePositionDp4+252>:	stw     r26,56(r1)
+0x10a0a50 <ffvpEmitEyePositionDp4+256>:	stw     r24,60(r1)
+0x10a0a54 <ffvpEmitEyePositionDp4+260>:	lis     r6,287
+0x10a0a58 <ffvpEmitEyePositionDp4+264>:	mr      r4,r25
+0x10a0a5c <ffvpEmitEyePositionDp4+268>:	stw     r28,64(r1)
+0x10a0a60 <ffvpEmitEyePositionDp4+272>:	stw     r29,68(r1)
+0x10a0a64 <ffvpEmitEyePositionDp4+276>:	addi    r6,r6,10308
+0x10a0a68 <ffvpEmitEyePositionDp4+280>:	mr      r5,r27
+0x10a0a6c <ffvpEmitEyePositionDp4+284>:	mr      r7,r22
+0x10a0a70 <ffvpEmitEyePositionDp4+288>:	addi    r8,r23,2
+0x10a0a74 <ffvpEmitEyePositionDp4+292>:	mr      r9,r28
+0x10a0a78 <ffvpEmitEyePositionDp4+296>:	mr      r10,r29
+HIT arbEmitRecord2Src_op01 lr=10a0a90 r3=18eca00 r4=0
+0x10a0a88 <ffvpEmitEyePositionDp4+312>:	mr      r12,r0
+0x10a0a8c <ffvpEmitEyePositionDp4+316>:	bctrl
+0x10a0a90 <ffvpEmitEyePositionDp4+320>:	stw     r26,56(r1)
+0x10a0a94 <ffvpEmitEyePositionDp4+324>:	stw     r24,60(r1)
+0x10a0a98 <ffvpEmitEyePositionDp4+328>:	lis     r6,287
+0x10a0a9c <ffvpEmitEyePositionDp4+332>:	mr      r3,r31
+0x10a0aa0 <ffvpEmitEyePositionDp4+336>:	stw     r28,64(r1)
+0x10a0aa4 <ffvpEmitEyePositionDp4+340>:	stw     r29,68(r1)
+0x10a0aa8 <ffvpEmitEyePositionDp4+344>:	mr      r4,r25
+0x10a0aac <ffvpEmitEyePositionDp4+348>:	mr      r5,r27
+0x10a0ab0 <ffvpEmitEyePositionDp4+352>:	addi    r6,r6,10292
+0x10a0ab4 <ffvpEmitEyePositionDp4+356>:	mr      r7,r22
+0x10a0ab8 <ffvpEmitEyePositionDp4+360>:	addi    r8,r23,3
+0x10a0abc <ffvpEmitEyePositionDp4+364>:	mr      r9,r28
+HIT arbEmitRecord2Src_op01 lr=10a0ad4 r3=18eca00 r4=0
+0x10a0acc <ffvpEmitEyePositionDp4+380>:	mr      r12,r0
+0x10a0ad0 <ffvpEmitEyePositionDp4+384>:	bctrl
+0x10a0ad4 <ffvpEmitEyePositionDp4+388>:	li      r2,0
+0x10a0ad8 <ffvpEmitEyePositionDp4+392>:	nop
+0x10a0adc <ffvpEmitEyePositionDp4+396>:	nop
+0x10a0ae0 <ffvpEmitEyePositionDp4+400>:	addi    r1,r1,128
+0x10a0ae4 <ffvpEmitEyePositionDp4+404>:	mr      r3,r2
+0x10a0ae8 <ffvpEmitEyePositionDp4+408>:	lwz     r0,8(r1)
+0x10a0aec <ffvpEmitEyePositionDp4+412>:	lmw     r22,-40(r1)
+0x10a0af0 <ffvpEmitEyePositionDp4+416>:	mtlr    r0
+0x10a0af4 <ffvpEmitEyePositionDp4+420>:	blr
+0x10a0af8 <ffvpEmitEyePositionDp4+424>:	nop
+0x10a0afc <ffvpEmitEyePositionDp4+428>:	nop
+0x10a0b00 <ffvpEmitEyeDistanceSquared>:	mflr    r0
+HIT arbEmitRecord1Src_op43 lr=10a1e80 r3=18eca00 r4=0
+0x10a1e78 <ffvpEmitFogExp2+760>:	mr      r12,r0
+0x10a1e7c <ffvpEmitFogExp2+764>:	bctrl
+0x10a1e80 <ffvpEmitFogExp2+768>:	mr      r3,r31
+0x10a1e84 <ffvpEmitFogExp2+772>:	mr      r4,r20
+0x10a1e88 <ffvpEmitFogExp2+776>:	bl      0x10a0470 <ffvpFreeTempRegister>
+0x10a1e8c <ffvpEmitFogExp2+780>:	li      r9,0
+0x10a1e90 <ffvpEmitFogExp2+784>:	b       0x10a1eb0 <ffvpEmitFogExp2+816>
+0x10a1e94 <ffvpEmitFogExp2+788>:	nop
+0x10a1e98 <ffvpEmitFogExp2+792>:	nop
+0x10a1e9c <ffvpEmitFogExp2+796>:	nop
+0x10a1ea0 <ffvpEmitFogExp2+800>:	li      r9,7
+0x10a1ea4 <ffvpEmitFogExp2+804>:	nop
+0x10a1ea8 <ffvpEmitFogExp2+808>:	nop
+0x10a1eac <ffvpEmitFogExp2+812>:	nop
+HIT arbEmitRecord3Src_op04 lr=10aa1a8 r3=18eca00 r4=0
+0x10aa1a0 <ffvpEmitLight+1344>:	mr      r12,r0
+0x10aa1a4 <ffvpEmitLight+1348>:	bctrl
+0x10aa1a8 <ffvpEmitLight+1352>:	lis     r2,287
+0x10aa1ac <ffvpEmitLight+1356>:	addi    r0,r25,288
+0x10aa1b0 <ffvpEmitLight+1360>:	lwz     r5,148(r25)
+0x10aa1b4 <ffvpEmitLight+1364>:	lis     r9,287
+0x10aa1b8 <ffvpEmitLight+1368>:	addi    r11,r25,436
+0x10aa1bc <ffvpEmitLight+1372>:	addi    r2,r2,10340
+0x10aa1c0 <ffvpEmitLight+1376>:	stw     r0,444(r25)
+0x10aa1c4 <ffvpEmitLight+1380>:	lis     r6,287
+0x10aa1c8 <ffvpEmitLight+1384>:	addi    r26,r9,10340
+0x10aa1cc <ffvpEmitLight+1388>:	addi    r2,r2,-14432
+0x10aa1d0 <ffvpEmitLight+1392>:	mr      r4,r19
+0x10aa1d4 <ffvpEmitLight+1396>:	addi    r6,r6,10228
+HIT arbEmitRecord2Src_op01 lr=10aa240 r3=18eca00 r4=0
+0x10aa238 <ffvpEmitLight+1496>:	mr      r12,r0
+0x10aa23c <ffvpEmitLight+1500>:	bctrl
+0x10aa240 <ffvpEmitLight+1504>:	lwz     r11,4888(r24)
+0x10aa244 <ffvpEmitLight+1508>:	lis     r2,288
+0x10aa248 <ffvpEmitLight+1512>:	mr      r4,r19
+0x10aa24c <ffvpEmitLight+1516>:	lwz     r5,268(r25)
+0x10aa250 <ffvpEmitLight+1520>:	mr      r6,r27
+0x10aa254 <ffvpEmitLight+1524>:	mr      r7,r23
+0x10aa258 <ffvpEmitLight+1528>:	addi    r29,r2,15096
+0x10aa25c <ffvpEmitLight+1532>:	lwz     r8,148(r25)
+0x10aa260 <ffvpEmitLight+1536>:	mr      r10,r28
+0x10aa264 <ffvpEmitLight+1540>:	mr      r3,r30
+0x10aa268 <ffvpEmitLight+1544>:	mtctr   r11
+0x10aa26c <ffvpEmitLight+1548>:	mr      r12,r11
+HIT arbEmitRecord2Src_op01 lr=10aa80c r3=18eca00 r4=0
+0x10aa804 <ffvpEmitLight+2980>:	stw     r2,64(r1)
+0x10aa808 <ffvpEmitLight+2984>:	bctrl
+0x10aa80c <ffvpEmitLight+2988>:	lwz     r4,548(r1)
+0x10aa810 <ffvpEmitLight+2992>:	mr      r3,r30
+0x10aa814 <ffvpEmitLight+2996>:	bl      0x10a0470 <ffvpFreeTempRegister>
+0x10aa818 <ffvpEmitLight+3000>:	lwz     r0,884(r1)
+0x10aa81c <ffvpEmitLight+3004>:	cmpwi   cr7,r0,0
+0x10aa820 <ffvpEmitLight+3008>:	beq-    cr7,0x10aaa3c <ffvpEmitLight+3548>
+0x10aa824 <ffvpEmitLight+3012>:	cmpwi   cr7,r0,3
+0x10aa828 <ffvpEmitLight+3016>:	beq-    cr7,0x10aaa3c <ffvpEmitLight+3548>
+0x10aa82c <ffvpEmitLight+3020>:	lwz     r0,388(r25)
+0x10aa830 <ffvpEmitLight+3024>:	lwz     r2,884(r1)
+0x10aa834 <ffvpEmitLight+3028>:	mr      r29,r30
+0x10aa838 <ffvpEmitLight+3032>:	li      r22,0
+HIT arbEmitRecord2Src_op01 lr=10a0bd0 r3=18eca00 r4=0
+0x10a0bc8 <ffvpEmitEyeDistanceSquared+200>:	mr      r12,r0
+0x10a0bcc <ffvpEmitEyeDistanceSquared+204>:	bctrl
+0x10a0bd0 <ffvpEmitEyeDistanceSquared+208>:	li      r2,0
+0x10a0bd4 <ffvpEmitEyeDistanceSquared+212>:	nop
+0x10a0bd8 <ffvpEmitEyeDistanceSquared+216>:	nop
+0x10a0bdc <ffvpEmitEyeDistanceSquared+220>:	nop
+0x10a0be0 <ffvpEmitEyeDistanceSquared+224>:	addi    r1,r1,112
+0x10a0be4 <ffvpEmitEyeDistanceSquared+228>:	mr      r3,r2
+0x10a0be8 <ffvpEmitEyeDistanceSquared+232>:	lwz     r0,8(r1)
+0x10a0bec <ffvpEmitEyeDistanceSquared+236>:	lmw     r27,-20(r1)
+0x10a0bf0 <ffvpEmitEyeDistanceSquared+240>:	mtlr    r0
+0x10a0bf4 <ffvpEmitEyeDistanceSquared+244>:	blr
+0x10a0bf8 <ffvpEmitEyeDistanceSquared+248>:	nop
+0x10a0bfc <ffvpEmitEyeDistanceSquared+252>:	nop
+HIT arbEmitRecord2Src_op01 lr=10aad0c r3=18eca00 r4=0
+0x10aad04 <ffvpEmitLight+4260>:	mr      r12,r0
+0x10aad08 <ffvpEmitLight+4264>:	bctrl
+0x10aad0c <ffvpEmitLight+4268>:	lwz     r9,748(r1)
+0x10aad10 <ffvpEmitLight+4272>:	lwz     r10,732(r1)
+0x10aad14 <ffvpEmitLight+4276>:	addi    r6,r25,192
+0x10aad18 <ffvpEmitLight+4280>:	lwz     r5,188(r25)
+0x10aad1c <ffvpEmitLight+4284>:	lbz     r2,0(r9)
+0x10aad20 <ffvpEmitLight+4288>:	lwz     r9,0(r10)
+0x10aad24 <ffvpEmitLight+4292>:	lwz     r10,728(r1)
+0x10aad28 <ffvpEmitLight+4296>:	cmpwi   cr7,r2,0
+0x10aad2c <ffvpEmitLight+4300>:	addi    r2,r9,14432
+0x10aad30 <ffvpEmitLight+4304>:	lwz     r9,656(r1)
+0x10aad34 <ffvpEmitLight+4308>:	lwz     r11,0(r10)
+0x10aad38 <ffvpEmitLight+4312>:	lwz     r8,0(r9)
+HIT arbEmitRecord2Src_op01 lr=10aadac r3=18eca00 r4=0
+0x10aada4 <ffvpEmitLight+4420>:	addi    r20,r24,4908
+0x10aada8 <ffvpEmitLight+4424>:	bctrl
+0x10aadac <ffvpEmitLight+4428>:	lwz     r2,724(r1)
+0x10aadb0 <ffvpEmitLight+4432>:	lwz     r5,0(r15)
+0x10aadb4 <ffvpEmitLight+4436>:	mr      r4,r19
+0x10aadb8 <ffvpEmitLight+4440>:	mr      r6,r28
+0x10aadbc <ffvpEmitLight+4444>:	mr      r7,r23
+0x10aadc0 <ffvpEmitLight+4448>:	mr      r9,r22
+0x10aadc4 <ffvpEmitLight+4452>:	mr      r10,r31
+0x10aadc8 <ffvpEmitLight+4456>:	mr      r3,r30
+0x10aadcc <ffvpEmitLight+4460>:	lwz     r0,0(r2)
+0x10aadd0 <ffvpEmitLight+4464>:	mr      r8,r5
+0x10aadd4 <ffvpEmitLight+4468>:	mtctr   r0
+0x10aadd8 <ffvpEmitLight+4472>:	mr      r12,r0
+HIT arbEmitRecord3Src_op04 lr=10ab1b8 r3=18eca00 r4=0
+0x10ab1b0 <ffvpEmitLight+5456>:	mr      r12,r0
+0x10ab1b4 <ffvpEmitLight+5460>:	bctrl
+0x10ab1b8 <ffvpEmitLight+5464>:	b       0x10ab480 <ffvpEmitLight+6176>
+0x10ab1bc <ffvpEmitLight+5468>:	lwz     r8,24(r18)
+0x10ab1c0 <ffvpEmitLight+5472>:	cmpwi   cr7,r8,-1
+0x10ab1c4 <ffvpEmitLight+5476>:	bne-    cr7,0x10ab408 <ffvpEmitLight+6056>
+0x10ab1c8 <ffvpEmitLight+5480>:	lwz     r5,548(r1)
+0x10ab1cc <ffvpEmitLight+5484>:	mr      r3,r30
+0x10ab1d0 <ffvpEmitLight+5488>:	li      r4,1
+0x10ab1d4 <ffvpEmitLight+5492>:	bl      0x109fe90 <ffvpAllocTempRegister>
+0x10ab1d8 <ffvpEmitLight+5496>:	cmpwi   cr7,r3,0
+0x10ab1dc <ffvpEmitLight+5500>:	bne-    cr7,0x10ab8a0 <ffvpEmitLight+7232>
+0x10ab1e0 <ffvpEmitLight+5504>:	lwz     r2,120(r1)
+0x10ab1e4 <ffvpEmitLight+5508>:	lwz     r0,676(r1)
+HIT arbEmitRecord3Src_op04 lr=10ab64c r3=18eca00 r4=2
+0x10ab644 <ffvpEmitLight+6628>:	mr      r12,r0
+0x10ab648 <ffvpEmitLight+6632>:	bctrl
+0x10ab64c <ffvpEmitLight+6636>:	b       0x10ab7d4 <ffvpEmitLight+7028>
+0x10ab650 <ffvpEmitLight+6640>:	lwz     r5,548(r1)
+0x10ab654 <ffvpEmitLight+6644>:	mr      r3,r30
+0x10ab658 <ffvpEmitLight+6648>:	li      r4,0
+0x10ab65c <ffvpEmitLight+6652>:	bl      0x109fe90 <ffvpAllocTempRegister>
+0x10ab660 <ffvpEmitLight+6656>:	cmpwi   cr7,r3,0
+0x10ab664 <ffvpEmitLight+6660>:	bne-    cr7,0x10ab8a0 <ffvpEmitLight+7232>
+0x10ab668 <ffvpEmitLight+6664>:	lwz     r0,0(r25)
+0x10ab66c <ffvpEmitLight+6668>:	lwz     r2,676(r1)
+0x10ab670 <ffvpEmitLight+6672>:	cmpw    cr7,r2,r0
+0x10ab674 <ffvpEmitLight+6676>:	bne-    cr7,0x10ab6f0 <ffvpEmitLight+6800>
+0x10ab678 <ffvpEmitLight+6680>:	lwz     r9,744(r1)
+HIT arbEmitRecord3Src_op04 lr=10ab1b8 r3=18eca00 r4=0
+0x10ab1b0 <ffvpEmitLight+5456>:	mr      r12,r0
+0x10ab1b4 <ffvpEmitLight+5460>:	bctrl
+0x10ab1b8 <ffvpEmitLight+5464>:	b       0x10ab480 <ffvpEmitLight+6176>
+0x10ab1bc <ffvpEmitLight+5468>:	lwz     r8,24(r18)
+0x10ab1c0 <ffvpEmitLight+5472>:	cmpwi   cr7,r8,-1
+0x10ab1c4 <ffvpEmitLight+5476>:	bne-    cr7,0x10ab408 <ffvpEmitLight+6056>
+0x10ab1c8 <ffvpEmitLight+5480>:	lwz     r5,548(r1)
+0x10ab1cc <ffvpEmitLight+5484>:	mr      r3,r30
+0x10ab1d0 <ffvpEmitLight+5488>:	li      r4,1
+0x10ab1d4 <ffvpEmitLight+5492>:	bl      0x109fe90 <ffvpAllocTempRegister>
+0x10ab1d8 <ffvpEmitLight+5496>:	cmpwi   cr7,r3,0
+0x10ab1dc <ffvpEmitLight+5500>:	bne-    cr7,0x10ab8a0 <ffvpEmitLight+7232>
+0x10ab1e0 <ffvpEmitLight+5504>:	lwz     r2,120(r1)
+0x10ab1e4 <ffvpEmitLight+5508>:	lwz     r0,676(r1)
+HIT arbEmitRecord3Src_op04 lr=10ab64c r3=18eca00 r4=2
+0x10ab644 <ffvpEmitLight+6628>:	mr      r12,r0
+0x10ab648 <ffvpEmitLight+6632>:	bctrl
+0x10ab64c <ffvpEmitLight+6636>:	b       0x10ab7d4 <ffvpEmitLight+7028>
+0x10ab650 <ffvpEmitLight+6640>:	lwz     r5,548(r1)
+0x10ab654 <ffvpEmitLight+6644>:	mr      r3,r30
+0x10ab658 <ffvpEmitLight+6648>:	li      r4,0
+0x10ab65c <ffvpEmitLight+6652>:	bl      0x109fe90 <ffvpAllocTempRegister>
+0x10ab660 <ffvpEmitLight+6656>:	cmpwi   cr7,r3,0
+0x10ab664 <ffvpEmitLight+6660>:	bne-    cr7,0x10ab8a0 <ffvpEmitLight+7232>
+0x10ab668 <ffvpEmitLight+6664>:	lwz     r0,0(r25)
+0x10ab66c <ffvpEmitLight+6668>:	lwz     r2,676(r1)
+0x10ab670 <ffvpEmitLight+6672>:	cmpw    cr7,r2,r0
+0x10ab674 <ffvpEmitLight+6676>:	bne-    cr7,0x10ab6f0 <ffvpEmitLight+6800>
+0x10ab678 <ffvpEmitLight+6680>:	lwz     r9,744(r1)
+HIT gldValidateState lr=1090f94 r3=180f440 r4=1523044
+0x1090f8c <ffvpValidateProgram+60>:	lbz     r29,41(r3)
+0x1090f90 <ffvpValidateProgram+64>:	bl      0x109f610 <gldValidateState>
+0x1090f94 <ffvpValidateProgram+68>:	extsb   r29,r29
+0x1090f98 <ffvpValidateProgram+72>:	cmpwi   cr7,r29,0
+0x1090f9c <ffvpValidateProgram+76>:	bne-    cr7,0x1090fe0 <ffvpValidateProgram+144>
+0x1090fa0 <ffvpValidateProgram+80>:	lwz     r30,316(r31)
+0x1090fa4 <ffvpValidateProgram+84>:	lwz     r0,320(r31)
+0x1090fa8 <ffvpValidateProgram+88>:	addi    r11,r31,320
+0x1090fac <ffvpValidateProgram+92>:	cmpw    cr7,r30,r0
+0x1090fb0 <ffvpValidateProgram+96>:	bne-    cr7,0x1090fd0 <ffvpValidateProgram+128>
+0x1090fb4 <ffvpValidateProgram+100>:	lwz     r9,328(r31)
+0x1090fb8 <ffvpValidateProgram+104>:	lwz     r0,324(r31)
+0x1090fbc <ffvpValidateProgram+108>:	addi    r2,r31,324
+0x1090fc0 <ffvpValidateProgram+112>:	cmpw    cr7,r9,r0
+HIT arbEmitRecord2Src_op01 lr=10a7270 r3=18eee00 r4=2
+0x10a7268 <ffvpEmitClipPosition+312>:	mr      r12,r0
+0x10a726c <ffvpEmitClipPosition+316>:	bctrl
+0x10a7270 <ffvpEmitClipPosition+320>:	stw     r29,56(r1)
+0x10a7274 <ffvpEmitClipPosition+324>:	stw     r28,60(r1)
+0x10a7278 <ffvpEmitClipPosition+328>:	lis     r6,287
+0x10a727c <ffvpEmitClipPosition+332>:	mr      r4,r21
+0x10a7280 <ffvpEmitClipPosition+336>:	stw     r25,64(r1)
+0x10a7284 <ffvpEmitClipPosition+340>:	stw     r23,68(r1)
+0x10a7288 <ffvpEmitClipPosition+344>:	addi    r6,r6,10324
+0x10a728c <ffvpEmitClipPosition+348>:	mr      r5,r30
+0x10a7290 <ffvpEmitClipPosition+352>:	mr      r7,r22
+0x10a7294 <ffvpEmitClipPosition+356>:	addi    r8,r26,1
+0x10a7298 <ffvpEmitClipPosition+360>:	mr      r9,r25
+0x10a729c <ffvpEmitClipPosition+364>:	mr      r10,r23
+HIT arbEmitRecord2Src_op01 lr=10a72b4 r3=18eee00 r4=2
+0x10a72ac <ffvpEmitClipPosition+380>:	mr      r12,r0
+0x10a72b0 <ffvpEmitClipPosition+384>:	bctrl
+0x10a72b4 <ffvpEmitClipPosition+388>:	stw     r29,56(r1)
+0x10a72b8 <ffvpEmitClipPosition+392>:	stw     r28,60(r1)
+0x10a72bc <ffvpEmitClipPosition+396>:	lis     r6,287
+0x10a72c0 <ffvpEmitClipPosition+400>:	mr      r3,r31
+0x10a72c4 <ffvpEmitClipPosition+404>:	stw     r25,64(r1)
+0x10a72c8 <ffvpEmitClipPosition+408>:	stw     r23,68(r1)
+0x10a72cc <ffvpEmitClipPosition+412>:	addi    r6,r6,10308
+0x10a72d0 <ffvpEmitClipPosition+416>:	mr      r4,r21
+0x10a72d4 <ffvpEmitClipPosition+420>:	mr      r5,r30
+0x10a72d8 <ffvpEmitClipPosition+424>:	mr      r7,r22
+0x10a72dc <ffvpEmitClipPosition+428>:	addi    r8,r26,2
+0x10a72e0 <ffvpEmitClipPosition+432>:	mr      r9,r25
+HIT arbEmitRecord2Src_op01 lr=10a72f8 r3=18eee00 r4=2
+0x10a72f0 <ffvpEmitClipPosition+448>:	mr      r12,r2
+0x10a72f4 <ffvpEmitClipPosition+452>:	bctrl
+0x10a72f8 <ffvpEmitClipPosition+456>:	lbz     r0,1860(r31)
+0x10a72fc <ffvpEmitClipPosition+460>:	cmpwi   cr7,r0,0
+0x10a7300 <ffvpEmitClipPosition+464>:	beq-    cr7,0x10a7310 <ffvpEmitClipPosition+480>
+0x10a7304 <ffvpEmitClipPosition+468>:	lwz     r0,1696(r31)
+0x10a7308 <ffvpEmitClipPosition+472>:	cmpwi   cr7,r0,-1
+0x10a730c <ffvpEmitClipPosition+476>:	beq-    cr7,0x10a7364 <ffvpEmitClipPosition+564>
+0x10a7310 <ffvpEmitClipPosition+480>:	lwz     r2,1004(r31)
+0x10a7314 <ffvpEmitClipPosition+484>:	lis     r6,287
+0x10a7318 <ffvpEmitClipPosition+488>:	mr      r4,r21
+0x10a731c <ffvpEmitClipPosition+492>:	mr      r5,r30
+0x10a7320 <ffvpEmitClipPosition+496>:	mr      r7,r22
+0x10a7324 <ffvpEmitClipPosition+500>:	addi    r6,r6,10292
+HIT arbEmitRecord2Src_op01 lr=10a7360 r3=18eee00 r4=2
+0x10a7358 <ffvpEmitClipPosition+552>:	mr      r12,r0
+0x10a735c <ffvpEmitClipPosition+556>:	bctrl
+0x10a7360 <ffvpEmitClipPosition+560>:	b       0x10a7440 <ffvpEmitClipPosition+784>
+0x10a7364 <ffvpEmitClipPosition+564>:	lwz     r2,1008(r31)
+0x10a7368 <ffvpEmitClipPosition+568>:	lwz     r9,1004(r31)
+0x10a736c <ffvpEmitClipPosition+572>:	addi    r27,r1,128
+0x10a7370 <ffvpEmitClipPosition+576>:	mr      r3,r31
+0x10a7374 <ffvpEmitClipPosition+580>:	li      r4,0
+0x10a7378 <ffvpEmitClipPosition+584>:	mr      r5,r27
+0x10a737c <ffvpEmitClipPosition+588>:	lwz     r29,0(r2)
+0x10a7380 <ffvpEmitClipPosition+592>:	lwz     r28,0(r9)
+0x10a7384 <ffvpEmitClipPosition+596>:	bl      0x109fe90 <ffvpAllocTempRegister>
+0x10a7388 <ffvpEmitClipPosition+600>:	cmpwi   cr7,r3,0
+0x10a738c <ffvpEmitClipPosition+604>:	bne-    cr7,0x10a78a0 <ffvpEmitClipPosition+1904>
+HIT arbEmitRecord2Src_op01 lr=10a0d68 r3=18eee00 r4=0
+0x10a0d60 <ffvpEmitEyeNormal+176>:	mr      r12,r0
+0x10a0d64 <ffvpEmitEyeNormal+180>:	bctrl
+0x10a0d68 <ffvpEmitEyeNormal+184>:	stw     r26,56(r1)
+0x10a0d6c <ffvpEmitEyeNormal+188>:	stw     r23,60(r1)
+0x10a0d70 <ffvpEmitEyeNormal+192>:	lis     r6,287
+0x10a0d74 <ffvpEmitEyeNormal+196>:	mr      r4,r25
+0x10a0d78 <ffvpEmitEyeNormal+200>:	stw     r28,64(r1)
+0x10a0d7c <ffvpEmitEyeNormal+204>:	stw     r29,68(r1)
+0x10a0d80 <ffvpEmitEyeNormal+208>:	addi    r6,r6,10324
+0x10a0d84 <ffvpEmitEyeNormal+212>:	mr      r5,r27
+0x10a0d88 <ffvpEmitEyeNormal+216>:	mr      r7,r22
+0x10a0d8c <ffvpEmitEyeNormal+220>:	addi    r8,r24,1
+0x10a0d90 <ffvpEmitEyeNormal+224>:	mr      r9,r28
+0x10a0d94 <ffvpEmitEyeNormal+228>:	mr      r10,r29
+HIT arbEmitRecord2Src_op01 lr=10a0dac r3=18eee00 r4=0
+0x10a0da4 <ffvpEmitEyeNormal+244>:	mr      r12,r0
+0x10a0da8 <ffvpEmitEyeNormal+248>:	bctrl
+0x10a0dac <ffvpEmitEyeNormal+252>:	stw     r26,56(r1)
+0x10a0db0 <ffvpEmitEyeNormal+256>:	stw     r23,60(r1)
+0x10a0db4 <ffvpEmitEyeNormal+260>:	lis     r6,287
+0x10a0db8 <ffvpEmitEyeNormal+264>:	mr      r3,r31
+0x10a0dbc <ffvpEmitEyeNormal+268>:	stw     r28,64(r1)
+0x10a0dc0 <ffvpEmitEyeNormal+272>:	stw     r29,68(r1)
+0x10a0dc4 <ffvpEmitEyeNormal+276>:	mr      r4,r25
+0x10a0dc8 <ffvpEmitEyeNormal+280>:	mr      r5,r27
+0x10a0dcc <ffvpEmitEyeNormal+284>:	addi    r6,r6,10308
+0x10a0dd0 <ffvpEmitEyeNormal+288>:	mr      r7,r22
+0x10a0dd4 <ffvpEmitEyeNormal+292>:	addi    r8,r24,2
+0x10a0dd8 <ffvpEmitEyeNormal+296>:	mr      r9,r28
+HIT arbEmitRecord2Src_op01 lr=10a0df0 r3=18eee00 r4=0
+0x10a0de8 <ffvpEmitEyeNormal+312>:	mr      r12,r0
+0x10a0dec <ffvpEmitEyeNormal+316>:	bctrl
+0x10a0df0 <ffvpEmitEyeNormal+320>:	li      r2,0
+0x10a0df4 <ffvpEmitEyeNormal+324>:	nop
+0x10a0df8 <ffvpEmitEyeNormal+328>:	nop
+0x10a0dfc <ffvpEmitEyeNormal+332>:	nop
+0x10a0e00 <ffvpEmitEyeNormal+336>:	addi    r1,r1,128
+0x10a0e04 <ffvpEmitEyeNormal+340>:	mr      r3,r2
+0x10a0e08 <ffvpEmitEyeNormal+344>:	lwz     r0,8(r1)
+0x10a0e0c <ffvpEmitEyeNormal+348>:	lmw     r22,-40(r1)
+0x10a0e10 <ffvpEmitEyeNormal+352>:	mtlr    r0
+0x10a0e14 <ffvpEmitEyeNormal+356>:	blr
+0x10a0e18 <ffvpEmitEyeNormal+360>:	nop
+0x10a0e1c <ffvpEmitEyeNormal+364>:	nop
+HIT arbEmitRecord2Src_op01 lr=10a0f48 r3=18eee00 r4=0
+0x10a0f40 <ffvpEmitNormalizedNormal+288>:	mr      r12,r0
+0x10a0f44 <ffvpEmitNormalizedNormal+292>:	bctrl
+0x10a0f48 <ffvpEmitNormalizedNormal+296>:	lwz     r2,4888(r22)
+0x10a0f4c <ffvpEmitNormalizedNormal+300>:	lwz     r5,76(r1)
+0x10a0f50 <ffvpEmitNormalizedNormal+304>:	mr      r6,r27
+0x10a0f54 <ffvpEmitNormalizedNormal+308>:	mr      r4,r26
+0x10a0f58 <ffvpEmitNormalizedNormal+312>:	mr      r7,r24
+0x10a0f5c <ffvpEmitNormalizedNormal+316>:	mr      r9,r25
+0x10a0f60 <ffvpEmitNormalizedNormal+320>:	mr      r10,r29
+0x10a0f64 <ffvpEmitNormalizedNormal+324>:	mr      r3,r31
+0x10a0f68 <ffvpEmitNormalizedNormal+328>:	mtctr   r2
+0x10a0f6c <ffvpEmitNormalizedNormal+332>:	mr      r12,r2
+0x10a0f70 <ffvpEmitNormalizedNormal+336>:	mr      r8,r5
+0x10a0f74 <ffvpEmitNormalizedNormal+340>:	bctrl
+HIT arbEmitRecord2Src_op01 lr=10a0a08 r3=18eee00 r4=0
+0x10a0a00 <ffvpEmitEyePositionDp4+176>:	mr      r12,r0
+0x10a0a04 <ffvpEmitEyePositionDp4+180>:	bctrl
+0x10a0a08 <ffvpEmitEyePositionDp4+184>:	stw     r26,56(r1)
+0x10a0a0c <ffvpEmitEyePositionDp4+188>:	stw     r24,60(r1)
+0x10a0a10 <ffvpEmitEyePositionDp4+192>:	lis     r6,287
+0x10a0a14 <ffvpEmitEyePositionDp4+196>:	mr      r4,r25
+0x10a0a18 <ffvpEmitEyePositionDp4+200>:	stw     r28,64(r1)
+0x10a0a1c <ffvpEmitEyePositionDp4+204>:	stw     r29,68(r1)
+0x10a0a20 <ffvpEmitEyePositionDp4+208>:	addi    r6,r6,10324
+0x10a0a24 <ffvpEmitEyePositionDp4+212>:	mr      r5,r27
+0x10a0a28 <ffvpEmitEyePositionDp4+216>:	mr      r7,r22
+0x10a0a2c <ffvpEmitEyePositionDp4+220>:	addi    r8,r23,1
+0x10a0a30 <ffvpEmitEyePositionDp4+224>:	mr      r9,r28
+0x10a0a34 <ffvpEmitEyePositionDp4+228>:	mr      r10,r29
+HIT arbEmitRecord2Src_op01 lr=10a0a4c r3=18eee00 r4=0
+0x10a0a44 <ffvpEmitEyePositionDp4+244>:	mr      r12,r0
+0x10a0a48 <ffvpEmitEyePositionDp4+248>:	bctrl
+0x10a0a4c <ffvpEmitEyePositionDp4+252>:	stw     r26,56(r1)
+0x10a0a50 <ffvpEmitEyePositionDp4+256>:	stw     r24,60(r1)
+0x10a0a54 <ffvpEmitEyePositionDp4+260>:	lis     r6,287
+0x10a0a58 <ffvpEmitEyePositionDp4+264>:	mr      r4,r25
+0x10a0a5c <ffvpEmitEyePositionDp4+268>:	stw     r28,64(r1)
+0x10a0a60 <ffvpEmitEyePositionDp4+272>:	stw     r29,68(r1)
+0x10a0a64 <ffvpEmitEyePositionDp4+276>:	addi    r6,r6,10308
+0x10a0a68 <ffvpEmitEyePositionDp4+280>:	mr      r5,r27
+0x10a0a6c <ffvpEmitEyePositionDp4+284>:	mr      r7,r22
+0x10a0a70 <ffvpEmitEyePositionDp4+288>:	addi    r8,r23,2
+0x10a0a74 <ffvpEmitEyePositionDp4+292>:	mr      r9,r28
+0x10a0a78 <ffvpEmitEyePositionDp4+296>:	mr      r10,r29
+HIT arbEmitRecord2Src_op01 lr=10a0a90 r3=18eee00 r4=0
+0x10a0a88 <ffvpEmitEyePositionDp4+312>:	mr      r12,r0
+0x10a0a8c <ffvpEmitEyePositionDp4+316>:	bctrl
+0x10a0a90 <ffvpEmitEyePositionDp4+320>:	stw     r26,56(r1)
+0x10a0a94 <ffvpEmitEyePositionDp4+324>:	stw     r24,60(r1)
+0x10a0a98 <ffvpEmitEyePositionDp4+328>:	lis     r6,287
+0x10a0a9c <ffvpEmitEyePositionDp4+332>:	mr      r3,r31
+0x10a0aa0 <ffvpEmitEyePositionDp4+336>:	stw     r28,64(r1)
+0x10a0aa4 <ffvpEmitEyePositionDp4+340>:	stw     r29,68(r1)
+0x10a0aa8 <ffvpEmitEyePositionDp4+344>:	mr      r4,r25
+0x10a0aac <ffvpEmitEyePositionDp4+348>:	mr      r5,r27
+0x10a0ab0 <ffvpEmitEyePositionDp4+352>:	addi    r6,r6,10292
+0x10a0ab4 <ffvpEmitEyePositionDp4+356>:	mr      r7,r22
+0x10a0ab8 <ffvpEmitEyePositionDp4+360>:	addi    r8,r23,3
+0x10a0abc <ffvpEmitEyePositionDp4+364>:	mr      r9,r28
+HIT arbEmitRecord2Src_op01 lr=10a0ad4 r3=18eee00 r4=0
+0x10a0acc <ffvpEmitEyePositionDp4+380>:	mr      r12,r0
+0x10a0ad0 <ffvpEmitEyePositionDp4+384>:	bctrl
+0x10a0ad4 <ffvpEmitEyePositionDp4+388>:	li      r2,0
+0x10a0ad8 <ffvpEmitEyePositionDp4+392>:	nop
+0x10a0adc <ffvpEmitEyePositionDp4+396>:	nop
+0x10a0ae0 <ffvpEmitEyePositionDp4+400>:	addi    r1,r1,128
+0x10a0ae4 <ffvpEmitEyePositionDp4+404>:	mr      r3,r2
+0x10a0ae8 <ffvpEmitEyePositionDp4+408>:	lwz     r0,8(r1)
+0x10a0aec <ffvpEmitEyePositionDp4+412>:	lmw     r22,-40(r1)
+0x10a0af0 <ffvpEmitEyePositionDp4+416>:	mtlr    r0
+0x10a0af4 <ffvpEmitEyePositionDp4+420>:	blr
+0x10a0af8 <ffvpEmitEyePositionDp4+424>:	nop
+0x10a0afc <ffvpEmitEyePositionDp4+428>:	nop
+0x10a0b00 <ffvpEmitEyeDistanceSquared>:	mflr    r0
+HIT arbEmitRecord1Src_op43 lr=10a1e80 r3=18eee00 r4=0
+0x10a1e78 <ffvpEmitFogExp2+760>:	mr      r12,r0
+0x10a1e7c <ffvpEmitFogExp2+764>:	bctrl
+0x10a1e80 <ffvpEmitFogExp2+768>:	mr      r3,r31
+0x10a1e84 <ffvpEmitFogExp2+772>:	mr      r4,r20
+0x10a1e88 <ffvpEmitFogExp2+776>:	bl      0x10a0470 <ffvpFreeTempRegister>
+0x10a1e8c <ffvpEmitFogExp2+780>:	li      r9,0
+0x10a1e90 <ffvpEmitFogExp2+784>:	b       0x10a1eb0 <ffvpEmitFogExp2+816>
+0x10a1e94 <ffvpEmitFogExp2+788>:	nop
+0x10a1e98 <ffvpEmitFogExp2+792>:	nop
+0x10a1e9c <ffvpEmitFogExp2+796>:	nop
+0x10a1ea0 <ffvpEmitFogExp2+800>:	li      r9,7
+0x10a1ea4 <ffvpEmitFogExp2+804>:	nop
+0x10a1ea8 <ffvpEmitFogExp2+808>:	nop
+0x10a1eac <ffvpEmitFogExp2+812>:	nop
+HIT arbEmitRecord2Src_op01 lr=10a8c54 r3=18eee00 r4=0
+0x10a8c4c <ffvpEmitDirectionalLight+796>:	mr      r12,r2
+0x10a8c50 <ffvpEmitDirectionalLight+800>:	bctrl
+0x10a8c54 <ffvpEmitDirectionalLight+804>:	cmpwi   cr7,r20,0
+0x10a8c58 <ffvpEmitDirectionalLight+808>:	beq-    cr7,0x10a8d6c <ffvpEmitDirectionalLight+1084>
+0x10a8c5c <ffvpEmitDirectionalLight+812>:	cmpwi   cr7,r20,3
+0x10a8c60 <ffvpEmitDirectionalLight+816>:	beq-    cr7,0x10a8d6c <ffvpEmitDirectionalLight+1084>
+0x10a8c64 <ffvpEmitDirectionalLight+820>:	lwz     r2,532(r1)
+0x10a8c68 <ffvpEmitDirectionalLight+824>:	lis     r11,287
+0x10a8c6c <ffvpEmitDirectionalLight+828>:	cmpwi   cr4,r20,1
+0x10a8c70 <ffvpEmitDirectionalLight+832>:	mr      r27,r31
+0x10a8c74 <ffvpEmitDirectionalLight+836>:	mr      r29,r26
+0x10a8c78 <ffvpEmitDirectionalLight+840>:	addi    r25,r11,10244
+0x10a8c7c <ffvpEmitDirectionalLight+844>:	li      r31,0
+0x10a8c80 <ffvpEmitDirectionalLight+848>:	lis     r14,287
+HIT arbEmitRecord2Src_op01 lr=10a0bd0 r3=18eee00 r4=0
+0x10a0bc8 <ffvpEmitEyeDistanceSquared+200>:	mr      r12,r0
+0x10a0bcc <ffvpEmitEyeDistanceSquared+204>:	bctrl
+0x10a0bd0 <ffvpEmitEyeDistanceSquared+208>:	li      r2,0
+0x10a0bd4 <ffvpEmitEyeDistanceSquared+212>:	nop
+0x10a0bd8 <ffvpEmitEyeDistanceSquared+216>:	nop
+0x10a0bdc <ffvpEmitEyeDistanceSquared+220>:	nop
+0x10a0be0 <ffvpEmitEyeDistanceSquared+224>:	addi    r1,r1,112
+0x10a0be4 <ffvpEmitEyeDistanceSquared+228>:	mr      r3,r2
+0x10a0be8 <ffvpEmitEyeDistanceSquared+232>:	lwz     r0,8(r1)
+0x10a0bec <ffvpEmitEyeDistanceSquared+236>:	lmw     r27,-20(r1)
+0x10a0bf0 <ffvpEmitEyeDistanceSquared+240>:	mtlr    r0
+0x10a0bf4 <ffvpEmitEyeDistanceSquared+244>:	blr
+0x10a0bf8 <ffvpEmitEyeDistanceSquared+248>:	nop
+0x10a0bfc <ffvpEmitEyeDistanceSquared+252>:	nop
+HIT arbEmitRecord2Src_op01 lr=10a9af4 r3=18eee00 r4=0
+0x10a9aec <ffvpEmitDirectionalLight+4540>:	mr      r12,r0
+0x10a9af0 <ffvpEmitDirectionalLight+4544>:	bctrl
+0x10a9af4 <ffvpEmitDirectionalLight+4548>:	lbz     r2,0(r18)
+0x10a9af8 <ffvpEmitDirectionalLight+4552>:	lis     r11,287
+0x10a9afc <ffvpEmitDirectionalLight+4556>:	lwz     r5,52(r24)
+0x10a9b00 <ffvpEmitDirectionalLight+4560>:	addi    r6,r24,56
+0x10a9b04 <ffvpEmitDirectionalLight+4564>:	lwz     r8,212(r24)
+0x10a9b08 <ffvpEmitDirectionalLight+4568>:	addi    r9,r11,10340
+0x10a9b0c <ffvpEmitDirectionalLight+4572>:	lwz     r11,0(r30)
+0x10a9b10 <ffvpEmitDirectionalLight+4576>:	cmpwi   cr7,r2,0
+0x10a9b14 <ffvpEmitDirectionalLight+4580>:	bne-    cr7,0x10a9b48 <ffvpEmitDirectionalLight+4632>
+0x10a9b18 <ffvpEmitDirectionalLight+4584>:	lbz     r0,300(r22)
+0x10a9b1c <ffvpEmitDirectionalLight+4588>:	cmpwi   cr7,r0,0
+0x10a9b20 <ffvpEmitDirectionalLight+4592>:	bne-    cr7,0x10a9b40 <ffvpEmitDirectionalLight+4624>
+HIT arbEmitRecord2Src_op01 lr=10a9b88 r3=18eee00 r4=0
+0x10a9b80 <ffvpEmitDirectionalLight+4688>:	addi    r25,r24,192
+0x10a9b84 <ffvpEmitDirectionalLight+4692>:	bctrl
+0x10a9b88 <ffvpEmitDirectionalLight+4696>:	lwz     r0,4888(r22)
+0x10a9b8c <ffvpEmitDirectionalLight+4700>:	lwz     r5,0(r20)
+0x10a9b90 <ffvpEmitDirectionalLight+4704>:	mr      r4,r19
+0x10a9b94 <ffvpEmitDirectionalLight+4708>:	mr      r6,r27
+0x10a9b98 <ffvpEmitDirectionalLight+4712>:	mr      r7,r21
+0x10a9b9c <ffvpEmitDirectionalLight+4716>:	mr      r9,r25
+0x10a9ba0 <ffvpEmitDirectionalLight+4720>:	mr      r10,r29
+0x10a9ba4 <ffvpEmitDirectionalLight+4724>:	mr      r3,r26
+0x10a9ba8 <ffvpEmitDirectionalLight+4728>:	mtctr   r0
+0x10a9bac <ffvpEmitDirectionalLight+4732>:	mr      r8,r5
+0x10a9bb0 <ffvpEmitDirectionalLight+4736>:	mr      r12,r0
+0x10a9bb4 <ffvpEmitDirectionalLight+4740>:	bctrl
+HIT arbEmitRecord3Src_op04 lr=10a92a0 r3=18eee00 r4=0
+0x10a9298 <ffvpEmitDirectionalLight+2408>:	mr      r12,r0
+0x10a929c <ffvpEmitDirectionalLight+2412>:	bctrl
+0x10a92a0 <ffvpEmitDirectionalLight+2416>:	b       0x10a9610 <ffvpEmitDirectionalLight+3296>
+0x10a92a4 <ffvpEmitDirectionalLight+2420>:	nop
+0x10a92a8 <ffvpEmitDirectionalLight+2424>:	nop
+0x10a92ac <ffvpEmitDirectionalLight+2428>:	nop
+0x10a92b0 <ffvpEmitDirectionalLight+2432>:	lwz     r8,24(r18)
+0x10a92b4 <ffvpEmitDirectionalLight+2436>:	cmpwi   cr7,r8,-1
+0x10a92b8 <ffvpEmitDirectionalLight+2440>:	beq-    cr7,0x10a9340 <ffvpEmitDirectionalLight+2576>
+0x10a92bc <ffvpEmitDirectionalLight+2444>:	bne+    cr4,0x10a9234 <ffvpEmitDirectionalLight+2308>
+0x10a92c0 <ffvpEmitDirectionalLight+2448>:	lwz     r2,532(r1)
+0x10a92c4 <ffvpEmitDirectionalLight+2452>:	lwz     r9,556(r1)
+0x10a92c8 <ffvpEmitDirectionalLight+2456>:	lhz     r0,11592(r2)
+0x10a92cc <ffvpEmitDirectionalLight+2460>:	lwz     r2,0(r9)
+HIT arbEmitRecord3Src_op04 lr=10a97e4 r3=18eee00 r4=2
+0x10a97dc <ffvpEmitDirectionalLight+3756>:	mr      r12,r0
+0x10a97e0 <ffvpEmitDirectionalLight+3760>:	bctrl
+0x10a97e4 <ffvpEmitDirectionalLight+3764>:	b       0x10a9974 <ffvpEmitDirectionalLight+4164>
+0x10a97e8 <ffvpEmitDirectionalLight+3768>:	nop
+0x10a97ec <ffvpEmitDirectionalLight+3772>:	nop
+0x10a97f0 <ffvpEmitDirectionalLight+3776>:	lwz     r5,540(r1)
+0x10a97f4 <ffvpEmitDirectionalLight+3780>:	mr      r3,r26
+0x10a97f8 <ffvpEmitDirectionalLight+3784>:	li      r4,0
+0x10a97fc <ffvpEmitDirectionalLight+3788>:	stw     r5,348(r24)
+0x10a9800 <ffvpEmitDirectionalLight+3792>:	bl      0x109fe90 <ffvpAllocTempRegister>
+0x10a9804 <ffvpEmitDirectionalLight+3796>:	cmpwi   cr7,r3,0
+0x10a9808 <ffvpEmitDirectionalLight+3800>:	bne-    cr7,0x10a9c28 <ffvpEmitDirectionalLight+4856>
+0x10a980c <ffvpEmitDirectionalLight+3804>:	lwz     r0,0(r24)
+0x10a9810 <ffvpEmitDirectionalLight+3808>:	lwz     r2,536(r1)
+HIT arbEmitRecord3Src_op04 lr=10a92a0 r3=18eee00 r4=0
+0x10a9298 <ffvpEmitDirectionalLight+2408>:	mr      r12,r0
+0x10a929c <ffvpEmitDirectionalLight+2412>:	bctrl
+0x10a92a0 <ffvpEmitDirectionalLight+2416>:	b       0x10a9610 <ffvpEmitDirectionalLight+3296>
+0x10a92a4 <ffvpEmitDirectionalLight+2420>:	nop
+0x10a92a8 <ffvpEmitDirectionalLight+2424>:	nop
+0x10a92ac <ffvpEmitDirectionalLight+2428>:	nop
+0x10a92b0 <ffvpEmitDirectionalLight+2432>:	lwz     r8,24(r18)
+0x10a92b4 <ffvpEmitDirectionalLight+2436>:	cmpwi   cr7,r8,-1
+0x10a92b8 <ffvpEmitDirectionalLight+2440>:	beq-    cr7,0x10a9340 <ffvpEmitDirectionalLight+2576>
+0x10a92bc <ffvpEmitDirectionalLight+2444>:	bne+    cr4,0x10a9234 <ffvpEmitDirectionalLight+2308>
+0x10a92c0 <ffvpEmitDirectionalLight+2448>:	lwz     r2,532(r1)
+0x10a92c4 <ffvpEmitDirectionalLight+2452>:	lwz     r9,556(r1)
+0x10a92c8 <ffvpEmitDirectionalLight+2456>:	lhz     r0,11592(r2)
+0x10a92cc <ffvpEmitDirectionalLight+2460>:	lwz     r2,0(r9)
+HIT arbEmitRecord3Src_op04 lr=10a97e4 r3=18eee00 r4=2
+0x10a97dc <ffvpEmitDirectionalLight+3756>:	mr      r12,r0
+0x10a97e0 <ffvpEmitDirectionalLight+3760>:	bctrl
+0x10a97e4 <ffvpEmitDirectionalLight+3764>:	b       0x10a9974 <ffvpEmitDirectionalLight+4164>
+0x10a97e8 <ffvpEmitDirectionalLight+3768>:	nop
+0x10a97ec <ffvpEmitDirectionalLight+3772>:	nop
+0x10a97f0 <ffvpEmitDirectionalLight+3776>:	lwz     r5,540(r1)
+0x10a97f4 <ffvpEmitDirectionalLight+3780>:	mr      r3,r26
+0x10a97f8 <ffvpEmitDirectionalLight+3784>:	li      r4,0
+0x10a97fc <ffvpEmitDirectionalLight+3788>:	stw     r5,348(r24)
+0x10a9800 <ffvpEmitDirectionalLight+3792>:	bl      0x109fe90 <ffvpAllocTempRegister>
+0x10a9804 <ffvpEmitDirectionalLight+3796>:	cmpwi   cr7,r3,0
+0x10a9808 <ffvpEmitDirectionalLight+3800>:	bne-    cr7,0x10a9c28 <ffvpEmitDirectionalLight+4856>
+0x10a980c <ffvpEmitDirectionalLight+3804>:	lwz     r0,0(r24)
+0x10a9810 <ffvpEmitDirectionalLight+3808>:	lwz     r2,536(r1)
+HIT gldValidateState lr=1090f94 r3=180f440 r4=15a3044
+0x1090f8c <ffvpValidateProgram+60>:	lbz     r29,41(r3)
+0x1090f90 <ffvpValidateProgram+64>:	bl      0x109f610 <gldValidateState>
+0x1090f94 <ffvpValidateProgram+68>:	extsb   r29,r29
+0x1090f98 <ffvpValidateProgram+72>:	cmpwi   cr7,r29,0
+0x1090f9c <ffvpValidateProgram+76>:	bne-    cr7,0x1090fe0 <ffvpValidateProgram+144>
+0x1090fa0 <ffvpValidateProgram+80>:	lwz     r30,316(r31)
+0x1090fa4 <ffvpValidateProgram+84>:	lwz     r0,320(r31)
+0x1090fa8 <ffvpValidateProgram+88>:	addi    r11,r31,320
+0x1090fac <ffvpValidateProgram+92>:	cmpw    cr7,r30,r0
+0x1090fb0 <ffvpValidateProgram+96>:	bne-    cr7,0x1090fd0 <ffvpValidateProgram+128>
+0x1090fb4 <ffvpValidateProgram+100>:	lwz     r9,328(r31)
+0x1090fb8 <ffvpValidateProgram+104>:	lwz     r0,324(r31)
+0x1090fbc <ffvpValidateProgram+108>:	addi    r2,r31,324
+0x1090fc0 <ffvpValidateProgram+112>:	cmpw    cr7,r9,r0
+HIT arbEmitRecord2Src_op01 lr=10a7270 r3=18f4200 r4=2
+0x10a7268 <ffvpEmitClipPosition+312>:	mr      r12,r0
+0x10a726c <ffvpEmitClipPosition+316>:	bctrl
+0x10a7270 <ffvpEmitClipPosition+320>:	stw     r29,56(r1)
+0x10a7274 <ffvpEmitClipPosition+324>:	stw     r28,60(r1)
+0x10a7278 <ffvpEmitClipPosition+328>:	lis     r6,287
+0x10a727c <ffvpEmitClipPosition+332>:	mr      r4,r21
+0x10a7280 <ffvpEmitClipPosition+336>:	stw     r25,64(r1)
+0x10a7284 <ffvpEmitClipPosition+340>:	stw     r23,68(r1)
+0x10a7288 <ffvpEmitClipPosition+344>:	addi    r6,r6,10324
+0x10a728c <ffvpEmitClipPosition+348>:	mr      r5,r30
+0x10a7290 <ffvpEmitClipPosition+352>:	mr      r7,r22
+0x10a7294 <ffvpEmitClipPosition+356>:	addi    r8,r26,1
+0x10a7298 <ffvpEmitClipPosition+360>:	mr      r9,r25
+0x10a729c <ffvpEmitClipPosition+364>:	mr      r10,r23
+HIT arbEmitRecord2Src_op01 lr=10a72b4 r3=18f4200 r4=2
+0x10a72ac <ffvpEmitClipPosition+380>:	mr      r12,r0
+0x10a72b0 <ffvpEmitClipPosition+384>:	bctrl
+0x10a72b4 <ffvpEmitClipPosition+388>:	stw     r29,56(r1)
+0x10a72b8 <ffvpEmitClipPosition+392>:	stw     r28,60(r1)
+0x10a72bc <ffvpEmitClipPosition+396>:	lis     r6,287
+0x10a72c0 <ffvpEmitClipPosition+400>:	mr      r3,r31
+0x10a72c4 <ffvpEmitClipPosition+404>:	stw     r25,64(r1)
+0x10a72c8 <ffvpEmitClipPosition+408>:	stw     r23,68(r1)
+0x10a72cc <ffvpEmitClipPosition+412>:	addi    r6,r6,10308
+0x10a72d0 <ffvpEmitClipPosition+416>:	mr      r4,r21
+0x10a72d4 <ffvpEmitClipPosition+420>:	mr      r5,r30
+0x10a72d8 <ffvpEmitClipPosition+424>:	mr      r7,r22
+0x10a72dc <ffvpEmitClipPosition+428>:	addi    r8,r26,2
+0x10a72e0 <ffvpEmitClipPosition+432>:	mr      r9,r25
+HIT arbEmitRecord2Src_op01 lr=10a72f8 r3=18f4200 r4=2
+0x10a72f0 <ffvpEmitClipPosition+448>:	mr      r12,r2
+0x10a72f4 <ffvpEmitClipPosition+452>:	bctrl
+0x10a72f8 <ffvpEmitClipPosition+456>:	lbz     r0,1860(r31)
+0x10a72fc <ffvpEmitClipPosition+460>:	cmpwi   cr7,r0,0
+0x10a7300 <ffvpEmitClipPosition+464>:	beq-    cr7,0x10a7310 <ffvpEmitClipPosition+480>
+0x10a7304 <ffvpEmitClipPosition+468>:	lwz     r0,1696(r31)
+0x10a7308 <ffvpEmitClipPosition+472>:	cmpwi   cr7,r0,-1
+0x10a730c <ffvpEmitClipPosition+476>:	beq-    cr7,0x10a7364 <ffvpEmitClipPosition+564>
+0x10a7310 <ffvpEmitClipPosition+480>:	lwz     r2,1004(r31)
+0x10a7314 <ffvpEmitClipPosition+484>:	lis     r6,287
+0x10a7318 <ffvpEmitClipPosition+488>:	mr      r4,r21
+0x10a731c <ffvpEmitClipPosition+492>:	mr      r5,r30
+0x10a7320 <ffvpEmitClipPosition+496>:	mr      r7,r22
+0x10a7324 <ffvpEmitClipPosition+500>:	addi    r6,r6,10292
+HIT arbEmitRecord2Src_op01 lr=10a7360 r3=18f4200 r4=2
+0x10a7358 <ffvpEmitClipPosition+552>:	mr      r12,r0
+0x10a735c <ffvpEmitClipPosition+556>:	bctrl
+0x10a7360 <ffvpEmitClipPosition+560>:	b       0x10a7440 <ffvpEmitClipPosition+784>
+0x10a7364 <ffvpEmitClipPosition+564>:	lwz     r2,1008(r31)
+0x10a7368 <ffvpEmitClipPosition+568>:	lwz     r9,1004(r31)
+0x10a736c <ffvpEmitClipPosition+572>:	addi    r27,r1,128
+0x10a7370 <ffvpEmitClipPosition+576>:	mr      r3,r31
+0x10a7374 <ffvpEmitClipPosition+580>:	li      r4,0
+0x10a7378 <ffvpEmitClipPosition+584>:	mr      r5,r27
+0x10a737c <ffvpEmitClipPosition+588>:	lwz     r29,0(r2)
+0x10a7380 <ffvpEmitClipPosition+592>:	lwz     r28,0(r9)
+0x10a7384 <ffvpEmitClipPosition+596>:	bl      0x109fe90 <ffvpAllocTempRegister>
+0x10a7388 <ffvpEmitClipPosition+600>:	cmpwi   cr7,r3,0
+0x10a738c <ffvpEmitClipPosition+604>:	bne-    cr7,0x10a78a0 <ffvpEmitClipPosition+1904>
+HIT arbEmitRecord1Src_op02 lr=10a2274 r3=18f4200 r4=2
+0x10a226c <ffvpEmitColorPassThrough+252>:	mr      r12,r0
+0x10a2270 <ffvpEmitColorPassThrough+256>:	bctrl
+0x10a2274 <ffvpEmitColorPassThrough+260>:	li      r3,0
+0x10a2278 <ffvpEmitColorPassThrough+264>:	b       0x10a22a0 <ffvpEmitColorPassThrough+304>
+0x10a227c <ffvpEmitColorPassThrough+268>:	li      r3,3
+0x10a2280 <ffvpEmitColorPassThrough+272>:	b       0x10a22a0 <ffvpEmitColorPassThrough+304>
+0x10a2284 <ffvpEmitColorPassThrough+276>:	nop
+0x10a2288 <ffvpEmitColorPassThrough+280>:	nop
+0x10a228c <ffvpEmitColorPassThrough+284>:	nop
+0x10a2290 <ffvpEmitColorPassThrough+288>:	li      r3,2
+0x10a2294 <ffvpEmitColorPassThrough+292>:	nop
+0x10a2298 <ffvpEmitColorPassThrough+296>:	nop
+0x10a229c <ffvpEmitColorPassThrough+300>:	nop
+0x10a22a0 <ffvpEmitColorPassThrough+304>:	addi    r1,r1,64
+
+Program exited normally.
