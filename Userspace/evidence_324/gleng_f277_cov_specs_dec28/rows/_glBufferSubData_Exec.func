@@ -1,0 +1,33 @@
+type BSMEM 0x200
+type BSBUF 0x100
+  set 0x44 0
+  pick 0x34 0 16 64
+  ptr 0x30 BSMEM 85
+type BSOBJ 0x360
+  randfill 0 0x360 0x40
+  ptr 0x358 BSBUF 80
+  ptr 0x35c BSBUF 80
+@clone EX_CTXAa BS_CTXA
+@sub type BS_CTXA=>type BS_CTXA 0x8700
+@sub ptr 0x4a60=>ptr 0x4a60 BSOBJ
+@add ptr 0x4a68 BSBUF 80
+@add ptr 0x4a6c BSBUF 80
+@add u8 0x85a8 0 1
+@clone EX_CTXBa BS_CTXB
+@sub type BS_CTXB=>type BS_CTXB 0x8700
+@sub ptr 0x4a60=>ptr 0x4a60 BSOBJ
+@add ptr 0x4a68 BSBUF 80
+@add ptr 0x4a6c BSBUF 80
+@add u8 0x85a8 0 1
+func _glBufferSubData_Exec
+  arg 0 ptr BS_CTXA
+  arg 1 pick 0x8892 0x8893 0x88eb 0x88ec 0x8891 2
+  arg 2 pick 0 1 4 16
+  arg 3 pick 0 1 4 8 16
+  arg 4 ptr BSMEM
+func _glBufferSubData_Exec
+  arg 0 ptr BS_CTXB
+  arg 1 pick 0x8892 0x8893
+  arg 2 pick 0 4
+  arg 3 pick 0 4
+  arg 4 ptr BSMEM

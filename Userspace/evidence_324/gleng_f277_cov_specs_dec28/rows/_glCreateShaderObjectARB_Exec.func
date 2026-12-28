@@ -1,0 +1,6 @@
+func _glCreateShaderObjectARB_Exec
+  arg 0 ptr EX_CTXAa
+  arg 1 pick 0x8b30 0x8b31 0x8b32 0
+func _glCreateShaderObjectARB_Exec
+  arg 0 ptr EX_CTXBa
+  arg 1 pick 0x8b30 0x8b31 0

@@ -1,0 +1,28 @@
+type BQOBJ 0x100
+  pick 0xec 0 1
+@clone EX_CTXAa BQ_CTXA
+@add u8 0x4691 1 1
+@add u8 0x4664 0 1
+@add pick 0x31c 0 1 0x10000 0x80
+@add pick 0x324 0 0 0 1
+@add pick 0x328 0 0 1
+@add u8 0x2e54 0 1
+@add u8 0x3094 0 1
+@sub ptr 0x744c=>ptr 0x744c BQOBJ 70
+@clone EX_CTXBa BQ_CTXB
+@add u8 0x4691 1 1
+@add u8 0x4664 0 1
+@add pick 0x31c 0 1 0x10000 0x80
+@add pick 0x324 0 0 0 1
+@add pick 0x328 0 0 1
+@add u8 0x2e54 0 1
+@add u8 0x3094 0 1
+@sub ptr 0x744c=>ptr 0x744c BQOBJ 70
+func _glBeginQuery_Exec
+  arg 0 ptr BQ_CTXA
+  arg 1 pick 0x8914 0x8914 0x8914 0
+  arg 2 pick 0 1 2 3 7
+func _glBeginQuery_Exec
+  arg 0 ptr BQ_CTXB
+  arg 1 pick 0x8914 0
+  arg 2 pick 0 1 2

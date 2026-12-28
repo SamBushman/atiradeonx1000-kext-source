@@ -18,17 +18,20 @@ def clone(src,new,subs):
         if on: t.append(l)
     # repeated field lines: later subs replace matching lines
     out=[]
+    adds=[b for a,b in subs if a=='+']; subs=[x for x in subs if x[0]!='+']
     for l in t:
         for a,b in subs:
             if l.strip().startswith(a): l=b if b else None; break
         if l is not None: out.append(l)
-    return out
+    return out+adds
 types=[]; funcs=[]
 for n,t in mine.items():
     tl=[];fl=[]
     for l in t.split('\n'):
         if l.startswith('@clone '):
             tok=l.split(); pend=(tok[1],tok[2],[]); tl.append(pend); continue
+        if l.startswith('@add '):
+            pend[2].append(('+', '  '+l[5:].strip())); continue
         if l.startswith('@sub '):
             a_,b_=l[5:].split('=>',1); pend[2].append((a_.strip(), None if b_.strip()=='-' else '  '+b_.strip())); continue
         (fl if (fl or l.startswith('func ')) else tl).append(l)
