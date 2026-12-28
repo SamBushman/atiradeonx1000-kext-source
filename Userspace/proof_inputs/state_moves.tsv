@@ -2431,3 +2431,9 @@ GLEngine	_glVertexAttrib4NubARB_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H
 GLEngine	_glWeightdvARB_Exec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	H Dec 27 typed-i rerun shows r3-only DT; G audit: no reader of r3; inclusive-only RETURN-UNCOMPARED-NO-CONSUMER
 libGLProgrammability	__ZN16TIntermAggregateD1Ev	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	H Dec 27 typed-i rerun shows r3-only DT; G audit: no reader of r3; inclusive-only RETURN-UNCOMPARED-NO-CONSUMER
 GLDriver	extvsBuildProgramSymbolEntries	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	H Dec 27 typed-i rerun shows r3-only DT; G audit: no reader of r3; inclusive-only RETURN-UNCOMPARED-NO-CONSUMER
+GLDriver	R520MachineAssembler__setRsColorFields	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H Dec 27 j216 rerun fails same-copy (DT 1) and rot both-normal (0/600); coordinator ruling Dec 27 23:30
+GLDriver	arbIrPrintCcAndSaturateSuffix	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H Dec 27 j216 rerun rot both-normal 6/600 (<20); coordinator ruling Dec 27 23:30
+VA	ava_get_driver_name	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H Dec 27 xsmp_va rerun fails gate (rot-both-normal-10/150); coordinator ruling Dec 27 23:30
+VA	ava_get_image_descs	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H Dec 27 xsmp_va rerun fails gate (blocks-3/4-and-rot-both-normal-1/150); coordinator ruling Dec 27 23:30
+VA	ava_push_reservation_word	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H Dec 27 xsmp_va rerun fails gate (blocks-9/11-and-rot-both-normal-0/150); coordinator ruling Dec 27 23:30
+GLEngine	_gleEvalDomain1Coord	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H Dec 27 xrr2g04 rerun fails gate (stock-normal-28/100-and-rot-both-normal-0/100); coordinator ruling Dec 27 23:30

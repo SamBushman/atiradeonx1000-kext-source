@@ -140,7 +140,6 @@ GLDriver	R300VSchedModel__vslot2_reset	PROVEN-SEMANTIC	tier2-stream-identical	bb
 GLDriver	R520MachineAssembler__clearCurrentRecord	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	R520MachineAssembler__initNopAluRecord	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	R520MachineAssembler__setAluSourceAddresses	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
-GLDriver	R520MachineAssembler__setRsColorFields	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	R520MachineAssembler__setRsTexCoordFields	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	R520MachineAssembler__vslot59_selectForSrcpSwizzle	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	R520MachineAssembler__vslot60_selectForSrcpComponent	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
@@ -205,7 +204,6 @@ GLDriver	arbEmitRecord2Src_op4f	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5
 GLDriver	arbEmitRecord3Src_op04	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	arbEmitRecord3Src_op0b	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	arbEmitRecord3Src_op0c	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
-GLDriver	arbIrPrintCcAndSaturateSuffix	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	arbIrPrintPrecisionSuffix	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	arbProgramFindIndex	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	arbfpGrowInstanceTable	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
@@ -910,7 +908,6 @@ GLEngine	_gleCheckTexSubImageRange	VERIFIED-DIFFERENTIAL	tier2-stream-identical	
 GLEngine	_gleComputeFirstPartial	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_gleCullPolygonStack	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0	0
 GLEngine	_gleDeleteFuncCacheElem	PROVEN-STATIC	tier2-stream-identical	ea5fcb98:0	0
-GLEngine	_gleEvalDomain1Coord	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0	0
 GLEngine	_gleExtractPixel_ABGR_EXT_Byte	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_gleExtractPixel_ABGR_EXT_Float	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_gleExtractPixel_ABGR_EXT_Int	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
@@ -1208,13 +1205,10 @@ VA	ava_emit_register_data	VERIFIED-DIFFERENTIAL	tier2-stream-identical	76ef8913:
 VA	ava_emit_shader_constants	VERIFIED-DIFFERENTIAL	tier2-stream-identical	76ef8913:0	0
 VA	ava_emit_shader_stage_setup	VERIFIED-DIFFERENTIAL	tier2-stream-identical	76ef8913:0	0
 VA	ava_emit_state_preamble	VERIFIED-DIFFERENTIAL	tier2-stream-identical	76ef8913:0	0
-VA	ava_get_driver_name	VERIFIED-DIFFERENTIAL	tier2-stream-identical	76ef8913:0	0
-VA	ava_get_image_descs	VERIFIED-DIFFERENTIAL	tier2-stream-identical	76ef8913:0	0
 VA	ava_noop_49f0	VERIFIED-DIFFERENTIAL	tier2-stream-identical	76ef8913:0	0
 VA	ava_noop_4a00	VERIFIED-DIFFERENTIAL	tier2-stream-identical	76ef8913:0	0
 VA	ava_noop_5d60	VERIFIED-DIFFERENTIAL	tier2-stream-identical	76ef8913:0	0
 VA	ava_noop_9690	VERIFIED-DIFFERENTIAL	tier2-stream-identical	76ef8913:0	0
-VA	ava_push_reservation_word	VERIFIED-DIFFERENTIAL	tier2-stream-identical	76ef8913:0	0
 VA	ava_queue_display	VERIFIED-DIFFERENTIAL	tier2-stream-identical	76ef8913:0	0
 VA	ava_set_macrovision	VERIFIED-DIFFERENTIAL	tier2-stream-identical	76ef8913:0	0
 VA	ava_wait_for_stamps	VERIFIED-DIFFERENTIAL	tier2-stream-identical	76ef8913:0	0
