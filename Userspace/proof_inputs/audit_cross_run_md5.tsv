@@ -55,7 +55,6 @@ GLDriver	ExprRecordTable__hashByValueNumber	VERIFIED-DIFFERENTIAL	tier2-stream-i
 GLDriver	FudoChip__vslot2	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	FudoPs__vslot96_installHardwareTables	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	HwLimits__installDefaults	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
-GLDriver	HwLimits__vslot24_resetBindingTables	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	ILReader__atFirstInst	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	ILReader__topScopeOpcode	PROVEN-SEMANTIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	IRInst__applyAbsModifier	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
