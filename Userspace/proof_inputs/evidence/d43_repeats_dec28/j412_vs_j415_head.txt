@@ -16,15 +16,4 @@ _glTexCoord1d_Exec                 common 400  stock st diff   0 r3 diff   0 dg 
 _glTexGend_CompExec                common 200  stock st diff   0 r3 diff   0 dg diff   1 args diff   0
 _glUniform3fARB_CompExec           common 200  stock st diff   0 r3 diff   0 dg diff   1 args diff   0
 _glVertex4d_Comp                   common 200  stock st diff   0 r3 diff   6 dg diff   2 args diff   0
-# Local4d differing trials (trial,mode: j412 stock st r3 dg | j415 stock st r3 dg)
-(17, 0) ('0', '01b01074', '0f0de101') ('0', '01b01084', '0f0de101')
-(18, 0) ('0', '01b01074', 'd93715e4') ('0', '01b01084', 'd93715e4')
-(28, 0) ('0', '01b01074', '53fafb20') ('0', '01b01084', '53fafb20')
-(63, 0) ('11', '00000000', '51d42fc1') ('11', '00000000', '9abdf75b')
-(87, 0) ('11', '00000000', '2dcbd0e5') ('11', '00000000', '40a7bab7')
-(103, 0) ('11', '00000000', '78ae9412') ('11', '00000000', '7ad9c7a9')
-(113, 0) ('11', '00000000', 'a8fbf954') ('11', '00000000', 'ea431e9e')
-(123, 0) ('11', '00000000', '30572462') ('11', '00000000', 'b84569d7')
-(132, 0) ('0', '01b01074', '623cd9ed') ('0', '01b01084', '623cd9ed')
-(137, 0) ('0', '01b01074', '24e25704') ('0', '01b01084', '49b28c58')
-(142, 0) ('0', '01b01074', '16075413') ('0', '01b01084', '16075413')
+# Local4d: see local4d_j412_vs_j415_trials.tsv (exact table, 11 differing of 200 common)

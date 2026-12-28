@@ -3,3 +3,11 @@ Same spec 32f163c8, ledger b32a0227, image 6a22a35c, FLOATARGS=1, ARENA 256, 100
 Per (row, trial id, mode) comparison of stock st / r3 / digest / args between h7_f413_cf00 and h7_f416_cf00rep head legs (cf00_vs_j416_head.txt): 0 differences on all 24 rows, every common trial. Rot leg (cf00_vs_j416_rot.txt): stock st/r3/dg 0 differences; args differ on 94 FogExp rot trials only (rot offsets, not the stock call), stock results identical.
 Repeat gates: VectorNormalizeNO PASS (stock-normal 200, rot both-normal 200, blocks 5/5), FogExp PASS (200, 94, 4/4), real DT 0, same DT 0.
 Result: no D43 stock difference for _gleVectorNormalizeNO and _gleFogExp; their credit stands. (The 8 Eye rows are RUC; the identical stock results are noted only.)
+
+## _glProgramLocalParameter4dARB_Comp, j412 vs j415 (same spec ea8c5ad4, ledger rows, image 6a22a35c, ARENA 256; CORRECTED Dec 28)
+Earlier text said "6 of 200 differ" with a mixed list: WRONG. The cmp tool's "r3 diff 6" and "dg diff 6" counts overlap (trial 137 is in both). Exact table in local4d_j412_vs_j415_trials.tsv: 200 common (trial,mode) lines, stock STATUS identical on all 200, 11 lines differ in stock r3 and/or digest:
+- digest-only (5): trials 63, 87, 103, 113, 123 (mode 0), stock st 11 (SIGSEGV) both runs.
+- r3-differs only (5): trials 17, 18, 28, 132, 142 (stock r3 01b01074 vs 01b01084, digest equal).
+- r3 and digest (1): trial 137.
+So stock r3 differs on 6 and stock digest on 6 (union 11). This is the D43 stock-side instability: Local4d is NOT-ESTABLISHED (stock side not reproducible same spec). j415 typed-i itself shows r3 DT 0 (rebuilt==stock within each run).
+Ledger state: the row had been RUC; RUC requires a passed numeric credit plus a known r3 DT, which Local4d lacks (r3 DT 0), so it is moved RETURN-UNCOMPARED-NO-CONSUMER -> NOT-ESTABLISHED (state_moves.tsv). Same-spec evidence for _glIndexd_Exec in the same runs: 0 stock differences on all 400 lines.
