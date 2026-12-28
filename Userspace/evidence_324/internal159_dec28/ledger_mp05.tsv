@@ -1,0 +1,5 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+40174	_gleModifyPixelDepth	e650c	105570	84	pp	v
+40182	_gleModifyPixelHILO	e6ddc	1056d0	132	ppdddddddddd	v
+40183	_gleModifyPixelDSDTMagVib	e6e60	105770	252	ppddddd	v
+40194	_gleCullQuad	ebd58	10c450	160	ppppppddddddddddd	i

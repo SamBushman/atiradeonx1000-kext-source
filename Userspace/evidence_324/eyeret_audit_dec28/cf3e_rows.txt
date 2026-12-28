@@ -1,0 +1,4 @@
+_gleMap1Texture1fLoad
+_gleMap1Texture2fLoad
+_gleMap1VertexAttrib1fLoad
+_gleMap1VertexAttrib2fLoad
