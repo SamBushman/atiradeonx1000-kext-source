@@ -1,0 +1,14 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+40013	_glRotateX_Comp	5	5	-	-
+40027	_glColor3usv_Exec	4	4	-	-
+40028	_glColor4usv_Exec	4	4	-	-
+40030	_glIndexf_Exec	2	2	-	-
+40056	_glRotateZ_Comp	5	5	-	-
+40062	_glTexCoord1d_Exec	1	1	-	-
+40063	_glTexCoord2d_Exec	1	1	-	-
+40064	_glTexCoord3d_Exec	1	1	-	-
+40065	_glTexCoord4d_Exec	1	1	-	-
+40066	_glMultiTexCoord1d_Exec	1	1	-	-
+40067	_glMultiTexCoord2d_Exec	1	1	-	-
+40068	_glMultiTexCoord3d_Exec	1	1	-	-
+40069	_glMultiTexCoord4d_Exec	1	1	-	-

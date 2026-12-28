@@ -1,0 +1,13 @@
+ROTDIFF	h7_f408_s46	_glColor3usv_Exec
+ROTDIFF	h7_f408_s46	_glColor4usv_Exec
+ROTDIFF	h7_f408_s46	_glIndexf_Exec
+ROTDIFF	h7_f408_s46	_glMultiTexCoord1d_Exec
+ROTDIFF	h7_f408_s46	_glMultiTexCoord2d_Exec
+ROTDIFF	h7_f408_s46	_glMultiTexCoord3d_Exec
+ROTDIFF	h7_f408_s46	_glMultiTexCoord4d_Exec
+ROTDIFF	h7_f408_s46	_glRotateX_Comp
+ROTDIFF	h7_f408_s46	_glRotateZ_Comp
+ROTDIFF	h7_f408_s46	_glTexCoord1d_Exec
+ROTDIFF	h7_f408_s46	_glTexCoord2d_Exec
+ROTDIFF	h7_f408_s46	_glTexCoord3d_Exec
+ROTDIFF	h7_f408_s46	_glTexCoord4d_Exec
