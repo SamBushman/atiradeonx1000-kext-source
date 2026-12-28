@@ -1,0 +1,13 @@
+_glAccum_CompExec {'r3only': 100}
+_glActiveTexture_CompExec {'r3only': 100}
+_glAlphaFunc_CompExec {'r3only': 100}
+_glBlendEquationSeparateEXT_CompExec {'r3only': 100}
+_glBlendEquation_CompExec {'r3only': 100}
+_glBlendFuncSeparate_CompExec {'r3only': 100}
+_glBlendFunc_CompExec {'r3only': 100}
+_glClear_CompExec {'r3only': 100}
+_glDisable_CompExec {'r3only': 100}
+_glEnable_CompExec {'r3only': 100}
+_glPopAttrib_CompExec {'r3only': 100}
+_glPushAttrib_CompExec {'r3only': 100}
+_glVertexArrayParameteriEXT_CompExec {'r3only': 100}

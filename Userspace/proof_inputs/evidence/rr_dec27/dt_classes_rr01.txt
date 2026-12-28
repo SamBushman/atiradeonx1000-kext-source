@@ -1,0 +1,3 @@
+_glClipPlane_CompExec {'r3only': 19}
+_glColor3d_CompExec {'r3only': 100}
+_glColorMaterial_CompExec {'r3only': 100}

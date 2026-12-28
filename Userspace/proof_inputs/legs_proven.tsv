@@ -47,3 +47,6 @@ gld_h7_f183_retv	j183_gld_retv_i.sh runs head (fnfuzz_cov), same-copy and rot (F
 gld_h7_f187_retv	j187_gld_retv_i2.sh runs head (fnfuzz_cov), same-copy and rot (F344b) with ONE exported env block; no .legs files; inflight "sup started j187_gld_retv_i2", rc 0 0 0
 gld_h7_f198_valuekey	j198_valuekey_vt3.sh runs head (fnfuzz_cov), same-copy and rot (F344b); G vt3 graph spec md5 7a76033a00c3; inflight "sup started j198_valuekey_vt3", rc 0 0 1(rot DIFF expected)
 gld_h7_f196_centroid	j196_gld_centroid_rot.sh runs head (fnfuzz_cov), same-copy and rot (F344b) in one script with ONE exported env block (FNFUZZ_LISTDIFFS/COVBLOCKS/COVOUT only differ per leg); no .legs files; inflight "sup started j196_gld_centroid_rot", rc 0 0 0
+gleng_h7_rr10	gleng_pt_real_legs.sh head/same/rot legs (head.legs same.legs rot.legs copied), one script, identical env; inflight "sup started"
+gleng_h7_rr00	gleng_pt_real_legs.sh head/same/rot legs (head.legs same.legs rot.legs copied), one script, identical env; inflight "sup started"
+gleng_h7_rr01	gleng_pt_real_legs.sh head/same/rot legs (head.legs same.legs rot.legs copied), one script, identical env; inflight "sup started"

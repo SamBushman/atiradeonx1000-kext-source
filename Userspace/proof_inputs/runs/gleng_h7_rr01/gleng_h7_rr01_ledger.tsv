@@ -1,0 +1,17 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+5	_glColor3i_CompExec	5ad5c	65040	72	iiii	i	-
+8	_glColor3sv_CompExec	5b2f4	65df0	56	ii	i	-
+14	_glColor4bv_CompExec	5c038	666b0	56	ii	i	-
+15	_glColor4d_Comp	5c070	654e0	108	idddd	i	-
+22	_glColor4uiv_CompExec	5d138	67820	56	ii	i	-
+23	_glColor4us_CompExec	5d320	690a0	80	iiiii	i	-
+25	_glIndexd_CompExec	5d60c	67900	64	id	i	-
+27	_glIndexf_CompExec	5d794	67a70	64	id	i	-
+34	_glSecondaryColor3bv_CompExec	5e314	68740	56	ii	i	-
+37	_glSecondaryColor3i_CompExec	5e7d8	68d00	72	iiii	i	-
+38	_glSecondaryColor3iv_CompExec	5e984	68ef0	56	ii	i	-
+39	_glSecondaryColor3f_CompExec	5ea40	69370	96	iddd	i	-
+41	_glSecondaryColor3d_CompExec	5ebf0	69520	96	iddd	i	-
+42	_glSecondaryColor3dv_CompExec	5ece4	69620	56	ii	i	-
+43	_glSecondaryColor3ub_CompExec	5ee54	6c750	72	iiii	i	-
+45	_glSecondaryColor3us_CompExec	5f154	6ca50	72	iiii	i	-

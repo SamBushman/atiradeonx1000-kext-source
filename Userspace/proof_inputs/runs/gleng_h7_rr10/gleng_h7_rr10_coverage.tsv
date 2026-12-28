@@ -1,0 +1,11 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+0	_gleUpdateLightModel	4	4	-	-
+2	_gleRemoveAttribElem	2	2	-	-
+4	_glSetRasterPos_Comp	6	6	-	-
+7	_glTexCoord4f_Comp	6	6	-	-
+8	_glMultiTexCoord4d_Comp	6	6	-	-
+11	_glDrawArrays_STD_Exec	3	3	-	-
+14	_glVertexAttrib4fARB_Exec	9	9	-	-
+15	_glVertexAttrib4fARB_Comp	6	6	-	-
+16	_gleFeedbackBitmap	3	3	-	-
+17	_LFSParserFree	2	2	-	-

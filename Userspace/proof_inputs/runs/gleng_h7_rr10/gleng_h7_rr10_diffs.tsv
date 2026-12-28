@@ -1,0 +1,16 @@
+DIFF	gleng_h7_rr10	_glRotateXYZ_Comp
+DIFF	gleng_h7_rr10	_glTexGend_Exec
+DIFF	gleng_h7_rr10	_glTexGenf_Exec
+DIFF	gleng_h7_rr10	_gleConvolutionFilter1D
+DIFF	gleng_h7_rr10	_gleConvolutionFilter2D
+DIFF	gleng_h7_rr10	_gleSeparableFilter2D
+ROTDIFF	gleng_h7_rr10	_LFSParserFree
+ROTDIFF	gleng_h7_rr10	_glDrawArrays_STD_Exec
+ROTDIFF	gleng_h7_rr10	_glMultiTexCoord4d_Comp
+ROTDIFF	gleng_h7_rr10	_glSetRasterPos_Comp
+ROTDIFF	gleng_h7_rr10	_glTexCoord4f_Comp
+ROTDIFF	gleng_h7_rr10	_glVertexAttrib4fARB_Comp
+ROTDIFF	gleng_h7_rr10	_glVertexAttrib4fARB_Exec
+ROTDIFF	gleng_h7_rr10	_gleFeedbackBitmap
+ROTDIFF	gleng_h7_rr10	_gleRemoveAttribElem
+ROTDIFF	gleng_h7_rr10	_gleUpdateLightModel

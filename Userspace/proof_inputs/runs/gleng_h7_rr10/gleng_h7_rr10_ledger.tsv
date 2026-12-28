@@ -1,0 +1,11 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+0	_gleUpdateLightModel	7d50	a660	72	i	i	-
+2	_gleRemoveAttribElem	4ad00	52a70	56	ip	i	-
+4	_glSetRasterPos_Comp	7f3e0	8e4f0	92	idddd	i	-
+7	_glTexCoord4f_Comp	93e70	a6b70	92	idddd	i	-
+8	_glMultiTexCoord4d_Comp	95c50	a9140	120	iidddd	i	-
+11	_glDrawArrays_STD_Exec	a85ec	bb890	56	iiiidddddddd	i	-
+14	_glVertexAttrib4fARB_Exec	ad018	c3390	124	iidddd	i	-
+15	_glVertexAttrib4fARB_Comp	ad094	c4ad0	104	iidddd	i	-
+16	_gleFeedbackBitmap	cc0d0	e68b0	72	ii	i	-
+17	_LFSParserFree	cf0a0	e9560	48	i	i	-

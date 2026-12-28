@@ -1,0 +1,6 @@
+_glRotateXYZ_Comp {'r3only': 100}
+_glTexGend_Exec {'r3only': 100}
+_glTexGenf_Exec {'r3only': 100}
+_gleConvolutionFilter1D {'r3only': 40, 'status': 23}
+_gleConvolutionFilter2D {'status': 19, 'r3only': 16}
+_gleSeparableFilter2D {'status': 12, 'r3only': 39}

@@ -1,0 +1,27 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+0	_gleUpdateLightModel	7d50	a660	72	i	i	-
+1	_gleApplyViewScissorTransform	8674	af80	296	n	i	-
+2	_gleSetEnable_CULL_FACE	165e8	19220	84	nin	i	-
+3	_gleFreeFunctions	2ffc8	35e90	116	n	i	-
+4	_glCullFace_CompExec	39268	3f9b0	56	ii	i	-
+6	_glLoadName_CompExec	39530	3fb30	56	ii	i	-
+8	_glColor4f_Comp	39890	3fdc0	92	idddd	i	-
+9	_glEnd_Comp	3a0e0	406f0	32	i	i	-
+10	_glLineWidth_CompExec	3a248	40950	64	id	i	-
+13	_glStencilOp_CompExec	3a550	40d80	72	iiii	i	-
+14	_glColorMask_CompExec	3a700	40e30	80	iiiii	i	-
+15	_glDepthMask_CompExec	3a7b4	40ed0	56	ii	i	-
+16	_glNormal3f_CompExec	3a86c	40f40	96	iddd	i	-
+17	_glPushMatrix_CompExec	3aa74	411c0	48	i	i	-
+18	_glPushMatrix_Comp	3aaa4	411b0	32	i	i	-
+19	_glScalef_CompExec	3aac4	41260	96	iddd	i	-
+20	_glPopMatrix_CompExec	3ab98	412d0	48	i	i	-
+21	_glPopMatrix_Comp	3abc8	412c0	32	i	i	-
+26	_gleRemoveAttribElem	4ad00	52a70	56	ip	i	-
+28	_gleFreeFenceObject	50530	59270	52	in	i	-
+34	_glPopAttrib_Comp	570f0	60900	32	i	i	-
+37	_glBlendColor_Comp	57f00	61430	92	idddd	i	-
+42	_glClearColor_Comp	59ca0	63df0	92	idddd	i	-
+43	_glClearDepth_CompExec	59dd8	63f30	64	id	i	-
+44	_glClearIndex_CompExec	59ee8	64040	64	id	i	-
+45	_glClearStencil_CompExec	59fd8	64150	56	ii	i	-

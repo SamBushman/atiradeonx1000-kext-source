@@ -1,0 +1,17 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+5	_glColor3i_CompExec	2	2	-	-
+8	_glColor3sv_CompExec	2	2	-	-
+14	_glColor4bv_CompExec	2	2	-	-
+15	_glColor4d_Comp	6	6	-	-
+22	_glColor4uiv_CompExec	2	2	-	-
+23	_glColor4us_CompExec	2	2	-	-
+25	_glIndexd_CompExec	2	2	-	-
+27	_glIndexf_CompExec	2	2	-	-
+34	_glSecondaryColor3bv_CompExec	2	2	-	-
+37	_glSecondaryColor3i_CompExec	2	2	-	-
+38	_glSecondaryColor3iv_CompExec	2	2	-	-
+39	_glSecondaryColor3f_CompExec	2	2	-	-
+41	_glSecondaryColor3d_CompExec	2	2	-	-
+42	_glSecondaryColor3dv_CompExec	2	2	-	-
+43	_glSecondaryColor3ub_CompExec	2	2	-	-
+45	_glSecondaryColor3us_CompExec	2	2	-	-
