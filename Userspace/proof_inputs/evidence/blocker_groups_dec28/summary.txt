@@ -1,0 +1,31 @@
+GA 18
+       7  typed-v / return typing
+       6  no run yet / needs spec or ledger row
+       3  rot partner / controls
+       2  coverage short (spec/arg domain)
+GLDriver 3373
+    2136  no run yet / needs spec or ledger row
+    1103  coverage short (spec/arg domain)
+      90  typed-v / return typing
+      43  rot partner / controls
+       1  ledger pc retype (sigdecl/deref gate)
+GLEngine 1996
+     764  coverage short (spec/arg domain)
+     586  typed-v / return typing
+     269  no run yet / needs spec or ledger row
+     216  ledger pc retype (sigdecl/deref gate)
+     153  needs rerun on current head
+       5  D43-class (stock differs across legs)
+       3  rot partner / controls
+VA 25
+      11  typed-v / return typing
+       9  no run yet / needs spec or ledger row
+       5  coverage short (spec/arg domain)
+libGL 2
+       2  typed-v / return typing
+libGLProgrammability 1092
+     498  coverage short (spec/arg domain)
+     471  no run yet / needs spec or ledger row
+      95  typed-v / return typing
+      25  rot partner / controls
+       3  ledger pc retype (sigdecl/deref gate)

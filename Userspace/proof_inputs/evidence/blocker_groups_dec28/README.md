@@ -1,0 +1,1 @@
+Heuristic grouping of every NE/NO-EVIDENCE/CCP/RUC row by blocker, from the ledger notes column (pattern match, not hand-audited); counts in summary.txt, per-row in blockers.tsv. RUC rows are counted here as open because they are not strict.

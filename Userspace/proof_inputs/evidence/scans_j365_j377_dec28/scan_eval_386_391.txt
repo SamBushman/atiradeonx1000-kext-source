@@ -1,0 +1,23 @@
+## j391
+s00 ['trials=100'] trials F0 600 F5 600 keymismatch 0
+s01 ['trials=100'] trials F0 4300 F5 4300 keymismatch 0
+s02 ['trials=100'] trials F0 400 F5 400 keymismatch 0
+s03 ['trials=100'] trials F0 700 F5 700 keymismatch 0
+s04 ['trials=100'] trials F0 800 F5 800 keymismatch 0
+s05 ['trials=100'] trials F0 900 F5 900 keymismatch 0
+ND lines per row (stock disagreed with itself): {} summary nondeterministic count 0
+rows scanned 77 rows flagged 0
+## j386 rz
+s00 ['trials=100'] trials F0 11798 F5 11800 keymismatch 2
+ND lines per row (stock disagreed with itself): {'gld_drawPixelsAtRasterPos': 2} summary nondeterministic count 0
+rows scanned 118 rows flagged 4
+FLAG KhanPs__vslot35_publishLimitsAndBindingTables diff-trials 2 st 0 r3 0 dg 2 ['s00']
+FLAG gld_drawPixelsAtRasterPos diff-trials 1 st 1 r3 0 dg 0 ['s00']
+FLAG ildisPrintProgram diff-trials 5 st 0 r3 0 dg 5 ['s00']
+FLAG vsDisassemble diff-trials 1 st 1 r3 0 dg 1 ['s00']
+## j386 ctx
+s00 ['trials=100'] trials F0 3600 F5 3600 keymismatch 0
+ND lines per row (stock disagreed with itself): {} summary nondeterministic count 0
+rows scanned 36 rows flagged 2
+FLAG arbEmitRecord1Src_op4b diff-trials 1 st 1 r3 0 dg 0 ['s00']
+FLAG arbEmitRecord2Src_op07 diff-trials 1 st 1 r3 0 dg 0 ['s00']
