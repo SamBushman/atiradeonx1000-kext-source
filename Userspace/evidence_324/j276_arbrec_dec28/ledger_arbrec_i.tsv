@@ -1,0 +1,20 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b090
+91000	arbEmitRecord3Src_op44	83e10	88d50	692	iiipiippiippiipp	i
+91001	arbEmitRecord2Src_op01	840d0	89370	548	iiipiippiipp	i
+91002	arbEmitRecord1Src_op02	84300	89810	472	iiipiipp	i
+91003	arbEmitRecord2Src_op02	844e0	89b40	548	iiipiippiipp	i
+91004	arbEmitRecord2Src_op03	84710	89fe0	548	iiipiippiipp	i
+91005	arbEmitRecord3Src_op04	84940	8a480	692	iiipiippiippiipp	i
+91006	arbEmitRecord3Src_op0b	84c00	8aaa0	692	iiipiippiippiipp	i
+91007	arbEmitRecord3Src_op0c	84ec0	8b0c0	692	iiipiippiippiipp	i
+91008	arbEmitRecord2Src_op08	85180	8b6e0	548	iiipiippiipp	i
+91009	arbEmitRecord2Src_op07	853b0	8bb80	548	iiipiippiipp	i
+91010	arbEmitRecord2Src_op0a	855e0	8c020	548	iiipiippiipp	i
+91011	arbEmitRecord2Src_op09	85810	8c4c0	548	iiipiippiipp	i
+91012	arbEmitRecord1Src_op0e	85a40	8c960	424	iiipiipp	i
+91013	arbEmitRecord1Src_op47	85bf0	8cc80	424	iiipiipp	i
+91014	arbEmitRecord1Src_op49	85da0	8cfa0	424	iiipiipp	i
+91015	arbEmitRecord1Src_op4b	85f50	8d2c0	424	iiipiipp	i
+91016	arbEmitRecord1Src_op43	86100	8d5e0	424	iiipiipp	i
+91017	arbEmitRecord2Src_op45	862b0	8d900	548	iiipiippiipp	i
+91018	arbEmitRecord2Src_op4f	864e0	8dda0	548	iiipiippiipp	i
