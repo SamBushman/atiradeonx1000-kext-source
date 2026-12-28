@@ -38,21 +38,21 @@ slot	offset	call_addr	caller	caller_addr	verdict	path_outcomes	examples
 1Src_op02	0x1528	0x9b2b8	ffvpEmitFogExp	0x9afc0	COVERED	DEF=1	DEF:0x9b334 mr r3, r30
 1Src_op02	0x1528	0x9baa0	ffvpEmitFogTexCoord	0x9b850	COVERED	DEF=1	DEF:0x9bbd4 mr r3, r0
 1Src_op02	0x1528	0x9bb90	ffvpEmitFogTexCoord	0x9b850	COVERED	DEF=1	DEF:0x9bbd4 mr r3, r0
-1Src_op0e	0x1550	0x4ba64	gldGrowProgramHashTable	0x4b980	NOCALL	calls=0 cmp=0 ESC@4ba7c rotlwi r10, r10, 9;ESC@4ba94 xor r0, r0, r10	slot load: value never called
-1Src_op0e	0x1550	0x4bb1c	gldGrowProgramHashTable	0x4b980	NOCALL	calls=0 cmp=0 ESC@4bb30 rotlwi r10, r10, 9;ESC@4bb44 xor r0, r0, r10;ARG@4bbd0	slot load: value never called
-1Src_op0e	0x1550	0x4be68	gldLookupProgramVariant	0x4bbf0	NOCALL	calls=0 cmp=0 ESC@4be74 xor r2, r2, r11;ESC@4be7c or. r9, r2, r0	slot load: value never called
+1Src_op0e	0x1550	0x4ba64	gldGrowProgramHashTable	0x4b980	NOCALL	calls=0 cmp=0 ESC@4ba7c rotlwi r10, r10, 9 ORIGIN=addi@4ba44 base=r3	slot load: value never called
+1Src_op0e	0x1550	0x4bb1c	gldGrowProgramHashTable	0x4b980	NOCALL	calls=0 cmp=0 ESC@4bb30 rotlwi r10, r10, 9 ORIGIN=addi@4ba44 base=r3	slot load: value never called
+1Src_op0e	0x1550	0x4be68	gldLookupProgramVariant	0x4bbf0	NOCALL	calls=0 cmp=0 ESC@4be74 xor r2, r2, r11 ORIGIN=addi@4be28 base=r5	slot load: value never called
 1Src_op0e	0x1550	0x934c4	ffvpEmitVectorLength	0x93390	COVERED	DEF=1	DEF:0x934c8 mr r3, r30
-1Src_op43	0x1560	0x4baa4	gldGrowProgramHashTable	0x4b980	NOCALL	calls=0 cmp=0 ESC@4babc rotlwi r11, r11, 0x15;ESC@4bac4 xor r0, r0, r11	slot load: value never called
+1Src_op43	0x1560	0x4baa4	gldGrowProgramHashTable	0x4b980	NOCALL	calls=0 cmp=0 ESC@4babc rotlwi r11, r11, 0x15 ORIGIN=addi@4ba44 base=r3	slot load: value never called
 1Src_op43	0x1560	0x92b9c	ffvpEmitFogExp2	0x928a0	COVERED	DEF=1	DEF:0x92ba0 mr r3, r30
 1Src_op43	0x1560	0x9b3dc	ffvpEmitFogExp	0x9afc0	COVERED	DEF=1	DEF:0x9b3e0 mr r3, r30
-1Src_op47	0x1554	0x4ba68	gldGrowProgramHashTable	0x4b980	NOCALL	calls=0 cmp=0 ESC@4ba88 rotlwi r11, r11, 0xc;ESC@4baa0 xor r0, r0, r11	slot load: value never called
-1Src_op47	0x1554	0x4bb20	gldGrowProgramHashTable	0x4b980	NOCALL	calls=0 cmp=0 ESC@4bb38 rotlwi r9, r9, 0xc;ESC@4bb48 xor r7, r0, r9	slot load: value never called
-1Src_op47	0x1554	0x4be70	gldLookupProgramVariant	0x4bbf0	NOCALL	calls=0 cmp=1 ESC@4be78 xor r0, r0, r9;ESC@4be7c or. r9, r2, r0;ESC@4befc andi. r0, r19, 0xff;ESC@4bf14 clrlwi r0, r23, 0x10	slot load: value never called
+1Src_op47	0x1554	0x4ba68	gldGrowProgramHashTable	0x4b980	NOCALL	calls=0 cmp=0 ESC@4ba88 rotlwi r11, r11, 0xc ORIGIN=addi@4ba44 base=r3	slot load: value never called
+1Src_op47	0x1554	0x4bb20	gldGrowProgramHashTable	0x4b980	NOCALL	calls=0 cmp=0 ESC@4bb38 rotlwi r9, r9, 0xc ORIGIN=addi@4ba44 base=r3	slot load: value never called
+1Src_op47	0x1554	0x4be70	gldLookupProgramVariant	0x4bbf0	NOCALL	calls=0 cmp=0 ESC@4be78 xor r0, r0, r9 ORIGIN=addi@4be28 base=r5	slot load: value never called
 1Src_op47	0x1554	0x91a10	ffvpEmitInverseW	0x91980	COVERED	DEF=1	DEF:0x91a1c mr r3, r2
 1Src_op47	0x1554	0x98b3c	ffvpEmitLight	0x98500	COVERED	DEF=3	DEF:0x98b54 mr r3, r24
-1Src_op49	0x1558	0x4b100	gldUploadProgramState	0x4ac90	NOCALL	calls=0 cmp=0 ESC@4b108 rlwimi r0, r9, 5, 0x18, 0x1a;ESC@4b10c stw r0, 0x1f30(r25)	slot load: value never called
-1Src_op49	0x1558	0x4ba84	gldGrowProgramHashTable	0x4b980	NOCALL	calls=0 cmp=0 ESC@4ba98 rotlwi r2, r2, 0xf;ESC@4baac xor r0, r0, r2	slot load: value never called
-1Src_op49	0x1558	0x4bea8	gldLookupProgramVariant	0x4bbf0	NOCALL	calls=0 cmp=1 ESC@4bebc xor r0, r0, r10;ESC@4bec0 or. r9, r0, r2;ESC@4befc andi. r0, r19, 0xff;ESC@4bf14 clrlwi r0, r23, 0x10	slot load: value never called
+1Src_op49	0x1558	0x4b100	gldUploadProgramState	0x4ac90	NOCALL	calls=0 cmp=0 ESC@4b108 rlwimi r0, r9, 5, 0x18, 0x1a ORIGIN=addi@4afa0 base=r26	slot load: value never called
+1Src_op49	0x1558	0x4ba84	gldGrowProgramHashTable	0x4b980	NOCALL	calls=0 cmp=0 ESC@4ba98 rotlwi r2, r2, 0xf ORIGIN=addi@4ba44 base=r3	slot load: value never called
+1Src_op49	0x1558	0x4bea8	gldLookupProgramVariant	0x4bbf0	NOCALL	calls=0 cmp=0 ESC@4bebc xor r0, r0, r10 ORIGIN=addi@4be28 base=r5	slot load: value never called
 1Src_op49	0x1558	0x91ce0	ffvpEmitNormalizedNormal	0x91b90	COVERED	DEF=1	DEF:0x91d14 mr r3, r30
 1Src_op49	0x1558	0x921f4	ffvpEmitInverseEyeDistance	0x92150	COVERED	DEF=1	DEF:0x92204 mr r3, r2
 1Src_op49	0x1558	0x92764	ffvpEmitSphereMapCoord	0x92570	COVERED	DEF=1	DEF:0x92778 mr r3, r30
@@ -64,9 +64,9 @@ slot	offset	call_addr	caller	caller_addr	verdict	path_outcomes	examples
 1Src_op49	0x1558	0x9ac60	ffvpEmitFogLinear	0x9aa00	COVERED	DEF=1	DEF:0x9ac78 mr r3, r30
 1Src_op49	0x1558	0x9b220	ffvpEmitFogExp	0x9afc0	COVERED	DEF=1	DEF:0x9b238 mr r3, r30
 1Src_op49	0x1558	0x9ba04	ffvpEmitFogTexCoord	0x9b850	COVERED	DEF=1	DEF:0x9ba44 mr r3, r30
-1Src_op49	0x1558	0xb48dc	gld_compileILProgram	0xb4400	NOCALL	PTR-STORED@b48dc stw r2, 4(r28)	slot load: value called on some paths and escapes on others
-1Src_op4b	0x155c	0x4ba90	gldGrowProgramHashTable	0x4b980	NOCALL	calls=0 cmp=0 ESC@4baa8 rotlwi r9, r9, 0x12;ESC@4bab8 xor r0, r0, r9	slot load: value never called
-1Src_op4b	0x155c	0x4bea0	gldLookupProgramVariant	0x4bbf0	NOCALL	calls=0 cmp=0 ESC@4beb8 xor r2, r2, r8;ARG@4bf2c;ARG@4bf44;ARG@4bf74	slot load: value never called
+1Src_op49	0x1558	0xb48dc	gld_compileILProgram	0xb4400	NOCALL	PTR-STORED@b48dc stw r2, 4(r28) ORIGIN=addi@b48d8 base=r2	slot load: value called on some paths and escapes on others
+1Src_op4b	0x155c	0x4ba90	gldGrowProgramHashTable	0x4b980	NOCALL	calls=0 cmp=0 ESC@4baa8 rotlwi r9, r9, 0x12 ORIGIN=addi@4ba44 base=r3	slot load: value never called
+1Src_op4b	0x155c	0x4bea0	gldLookupProgramVariant	0x4bbf0	NOCALL	calls=0 cmp=0 ESC@4beb8 xor r2, r2, r8;ARG@4bf2c;ARG@4bf44;ARG@4bf74 ORIGIN=addi@4be28 base=r5	slot load: value never called
 1Src_op4b	0x155c	0x92798	ffvpEmitSphereMapCoord	0x92570	COVERED	DEF=1	DEF:0x927c8 mr r3, r30
 2Src_op01	0x1524	0x91788	ffvpEmitEyePositionDp4	0x916d0	COVERED	DEF=1	DEF:0x91798 mr r3, r30
 2Src_op01	0x1524	0x917cc	ffvpEmitEyePositionDp4	0x916d0	COVERED	DEF=1	DEF:0x917dc mr r3, r30
@@ -146,7 +146,8 @@ slot	offset	call_addr	caller	caller_addr	verdict	path_outcomes	examples
 2Src_op01	0x1524	0x9b26c	ffvpEmitFogExp	0x9afc0	COVERED	DEF=1	DEF:0x9b270 mr r3, r30
 2Src_op01	0x1524	0x9b9cc	ffvpEmitFogTexCoord	0x9b850	COVERED	DEF=1	DEF:0x9b9e4 mr r3, r30
 2Src_op01	0x1524	0x9ba54	ffvpEmitFogTexCoord	0x9b850	COVERED	DEF=1	DEF:0x9ba58 mr r3, r30
-2Src_op02	0x152c	0x7f0dc	evsFoldConstantMoves	0x7dde0	NOCALL	PTR-BCTR-UNRESOLVED@7f0dc	slot load: value called on some paths and escapes on others
+2Src_op02	0x152c	0x7f0d0	evsFoldConstantMoves	0x7dde0	NOCALL	INDEXED-LOAD-FROM-TABLE-PTR@7f0d0 calls=0 ESC@7f0d4 add r0, r0, r2 ORIGIN=addi@7f0cc base=r2	slot load: value called on some paths and escapes on others
+2Src_op02	0x152c	0x7f0dc	evsFoldConstantMoves	0x7dde0	NOCALL	PTR-BCTR-UNRESOLVED@7f0dc ORIGIN=addi@7f0cc base=r2	slot load: value called on some paths and escapes on others
 2Src_op02	0x152c	0x915a4	ffvpEmitEyePositionMad	0x914e0	COVERED	DEF=1	DEF:0x915cc mr r3, r30
 2Src_op02	0x152c	0x91d24	ffvpEmitNormalizedNormal	0x91b90	COVERED	DEF=1	DEF:0x91d28 mr r3, r30
 2Src_op02	0x152c	0x91e48	ffvpEmitRescaledNormal	0x91d70	COVERED	DEF=1	DEF:0x91e94 mr r3, r2
@@ -203,38 +204,39 @@ slot	offset	call_addr	caller	caller_addr	verdict	path_outcomes	examples
 2Src_op03	0x1530	0x98f88	ffvpEmitLight	0x98500	COVERED	DEF=5	DEF:0x990d0 mr r3, r24
 2Src_op03	0x1530	0x991b4	ffvpEmitLight	0x98500	COVERED	DEF=1	DEF:0x99240 mr r3, r24
 2Src_op03	0x1530	0x99228	ffvpEmitLight	0x98500	COVERED	DEF=1	DEF:0x99240 mr r3, r24
-2Src_op07	0x1544	0x4abb0	gldInitProgramCacheEntry	0x4ab60	NOCALL	calls=0 cmp=0 ESC@4abb4 rlwimi r0, r11, 6, 0xa, 0x19;ESC@4abb8 stw r0, 0x1544(r9)	slot load: value never called
-2Src_op07	0x1544	0x4ba54	gldGrowProgramHashTable	0x4b980	NOCALL	calls=0 cmp=0 ESC@4ba70 xor r0, r7, r0;ESC@4ba80 xor r0, r0, r2;ESC@4ba8c xor r0, r0, r9;ESC@4ba94 xor r0, r0, r10	slot load: value never called
-2Src_op07	0x1544	0x4bb10	gldGrowProgramHashTable	0x4b980	NOCALL	calls=0 cmp=0 ESC@4bb24 xor r0, r7, r0;ESC@4bb34 xor r0, r0, r2;ESC@4bb40 xor r0, r0, r11;ESC@4bb44 xor r0, r0, r10	slot load: value never called
-2Src_op07	0x1544	0x4bb60	gldGrowProgramHashTable	0x4b980	NOCALL	calls=0 cmp=0 ESC@4bb6c rotlw r0, r0, r2;ESC@4bb74 xor r7, r7, r0;ESC@4bb7c divwu r0, r7, r30;ESC@4bb88 mullw r0, r0, r30	slot load: value never called
-2Src_op07	0x1544	0x4bbd0	gldGrowProgramHashTable	0x4b980	NOCALL	PTR-ARG@4bbd0	slot load: value called on some paths and escapes on others
-2Src_op07	0x1544	0x4bbd0	gldGrowProgramHashTable	0x4b980	NOCALL	PTR-ARG@4bbd0	slot load: value called on some paths and escapes on others
-2Src_op07	0x1544	0x4be2c	gldLookupProgramVariant	0x4bbf0	NOCALL	calls=0 cmp=1 ESC@4be3c xor r0, r27, r0;ESC@4be48 or r0, r0, r2;ESC@4be4c or. r2, r0, r9;ESC@4befc andi. r0, r19, 0xff	slot load: value never called
-2Src_op07	0x1544	0x4bf2c	gldLookupProgramVariant	0x4bbf0	NOCALL	PTR-ARG@4bf2c	slot load: value called on some paths and escapes on others
-2Src_op07	0x1544	0x4bf44	gldLookupProgramVariant	0x4bbf0	NOCALL	PTR-ARG@4bf44	slot load: value called on some paths and escapes on others
-2Src_op07	0x1544	0x4bf74	gldLookupProgramVariant	0x4bbf0	NOCALL	PTR-ARG@4bf74	slot load: value called on some paths and escapes on others
-2Src_op07	0x1544	0x4c040	gldLookupProgramVariant	0x4bbf0	NOCALL	PTR-ARG@4c040	slot load: value called on some paths and escapes on others
-2Src_op07	0x1544	0x4c0d0	gldLookupProgramVariant	0x4bbf0	NOCALL	PTR-ARG@4c0d0	slot load: value called on some paths and escapes on others
+2Src_op07	0x1544	0x4abb0	gldInitProgramCacheEntry	0x4ab60	NOCALL	calls=0 cmp=0 ESC@4abb4 rlwimi r0, r11, 6, 0xa, 0x19	slot load: value never called
+2Src_op07	0x1544	0x4ba54	gldGrowProgramHashTable	0x4b980	NOCALL	calls=0 cmp=0 ESC@4ba70 xor r0, r7, r0 ORIGIN=addi@4ba44 base=r3	slot load: value never called
+2Src_op07	0x1544	0x4bb10	gldGrowProgramHashTable	0x4b980	NOCALL	calls=0 cmp=0 ESC@4bb24 xor r0, r7, r0 ORIGIN=addi@4ba44 base=r3	slot load: value never called
+2Src_op07	0x1544	0x4bb60	gldGrowProgramHashTable	0x4b980	NOCALL	calls=0 cmp=0 ESC@4bb6c rotlw r0, r0, r2 ORIGIN=addi@4ba44 base=r3	slot load: value never called
+2Src_op07	0x1544	0x4bbd0	gldGrowProgramHashTable	0x4b980	NOCALL	PTR-ARG@4bbd0 ORIGIN=addi@4ba44 base=r3	slot load: value called on some paths and escapes on others
+2Src_op07	0x1544	0x4bbd0	gldGrowProgramHashTable	0x4b980	NOCALL	PTR-ARG@4bbd0 ORIGIN=addi@4ba44 base=r3	slot load: value called on some paths and escapes on others
+2Src_op07	0x1544	0x4be2c	gldLookupProgramVariant	0x4bbf0	NOCALL	calls=0 cmp=0 ESC@4be3c xor r0, r27, r0	slot load: value never called
+2Src_op07	0x1544	0x4bf2c	gldLookupProgramVariant	0x4bbf0	NOCALL	PTR-ARG@4bf2c ORIGIN=addi@4be28 base=r5	slot load: value called on some paths and escapes on others
+2Src_op07	0x1544	0x4bf44	gldLookupProgramVariant	0x4bbf0	NOCALL	PTR-ARG@4bf44 ORIGIN=addi@4be28 base=r5	slot load: value called on some paths and escapes on others
+2Src_op07	0x1544	0x4bf74	gldLookupProgramVariant	0x4bbf0	NOCALL	PTR-ARG@4bf74 ORIGIN=addi@4be28 base=r5	slot load: value called on some paths and escapes on others
+2Src_op07	0x1544	0x4c040	gldLookupProgramVariant	0x4bbf0	NOCALL	PTR-ARG@4c040 ORIGIN=addi@4be28 base=r5	slot load: value called on some paths and escapes on others
+2Src_op07	0x1544	0x4c0d0	gldLookupProgramVariant	0x4bbf0	NOCALL	PTR-ARG@4c0d0 ORIGIN=addi@4c0cc base=r3	slot load: value called on some paths and escapes on others
 2Src_op07	0x1544	0x4d298	gldValidateAlphaBlendEarlyZ	0x4d100	NOCALL	calls=0 cmp=0 ESC@4d29c andi. r9, r2, 0x10;ESC@4d464 rlwinm r2, r10, 0x17, 0x1f, 0x1f	slot load: value never called
 2Src_op07	0x1544	0x4d2bc	gldValidateAlphaBlendEarlyZ	0x4d100	NOCALL	calls=0 cmp=0 ESC@4d2c0 andi. r0, r2, 0x10;ESC@4d464 rlwinm r2, r10, 0x17, 0x1f, 0x1f	slot load: value never called
-2Src_op07	0x1544	0x7f334	evsFoldConstantMoves	0x7dde0	NOCALL	PTR-BCTR-UNRESOLVED@7f334	slot load: value called on some paths and escapes on others
+2Src_op07	0x1544	0x7f328	evsFoldConstantMoves	0x7dde0	NOCALL	INDEXED-LOAD-FROM-TABLE-PTR@7f328 calls=0 ESC@7f32c add r0, r0, r2 ORIGIN=addi@7f324 base=r2	slot load: value called on some paths and escapes on others
+2Src_op07	0x1544	0x7f334	evsFoldConstantMoves	0x7dde0	NOCALL	PTR-BCTR-UNRESOLVED@7f334 ORIGIN=addi@7f324 base=r2	slot load: value called on some paths and escapes on others
 2Src_op07	0x1544	0x9a810	ffvpEmitFogDistance	0x9a590	COVERED	DEF=1	DEF:0x9a8f4 mr r3, r2
 2Src_op07	0x1544	0x9ad48	ffvpEmitFogLinear	0x9aa00	COVERED	DEF=2	DEF:0x9adc8 mr r3, r30
 2Src_op07	0x1544	0x9b30c	ffvpEmitFogExp	0x9afc0	COVERED	DEF=1	DEF:0x9b334 mr r3, r30
 2Src_op07	0x1544	0x9bafc	ffvpEmitFogTexCoord	0x9b850	COVERED	DEF=1	DEF:0x9bbd4 mr r3, r0
-2Src_op08	0x1540	0x23cf4	gld_emitPrimitiveVertices	0x23a24	NOCALL	PTR-ARG@23cf4	slot load: value called on some paths and escapes on others
-2Src_op08	0x1540	0x24034	gld_emitPrimitiveVertices	0x23a24	NOCALL	PTR-ARG@24034	slot load: value called on some paths and escapes on others
-2Src_op09	0x154c	0x4ba60	gldGrowProgramHashTable	0x4b980	NOCALL	calls=0 cmp=0 ESC@4ba78 rotlwi r9, r9, 6;ESC@4ba8c xor r0, r0, r9	slot load: value never called
-2Src_op09	0x154c	0x4bb18	gldGrowProgramHashTable	0x4b980	NOCALL	calls=0 cmp=0 ESC@4bb2c rotlwi r11, r11, 6;ESC@4bb40 xor r0, r0, r11	slot load: value never called
-2Src_op09	0x154c	0x4be38	gldLookupProgramVariant	0x4bbf0	NOCALL	calls=0 cmp=0 ESC@4be44 xor r9, r28, r9;ESC@4be4c or. r2, r0, r9;ARG@4bf2c;ARG@4bf44	slot load: value never called
+2Src_op08	0x1540	0x23cf4	gld_emitPrimitiveVertices	0x23a24	NOCALL	PTR-ARG@23cf4 ORIGIN=addi@23ce8 base=r29	slot load: value called on some paths and escapes on others
+2Src_op08	0x1540	0x24034	gld_emitPrimitiveVertices	0x23a24	NOCALL	PTR-ARG@24034 ORIGIN=addi@24028 base=r29	slot load: value called on some paths and escapes on others
+2Src_op09	0x154c	0x4ba60	gldGrowProgramHashTable	0x4b980	NOCALL	calls=0 cmp=0 ESC@4ba78 rotlwi r9, r9, 6 ORIGIN=addi@4ba44 base=r3	slot load: value never called
+2Src_op09	0x154c	0x4bb18	gldGrowProgramHashTable	0x4b980	NOCALL	calls=0 cmp=0 ESC@4bb2c rotlwi r11, r11, 6 ORIGIN=addi@4ba44 base=r3	slot load: value never called
+2Src_op09	0x154c	0x4be38	gldLookupProgramVariant	0x4bbf0	NOCALL	calls=0 cmp=0 ESC@4be44 xor r9, r28, r9 ORIGIN=addi@4be28 base=r5	slot load: value never called
 2Src_op09	0x154c	0x98c44	ffvpEmitLight	0x98500	COVERED	DEF=1	DEF:0x98c54 mr r3, r24
 2Src_op09	0x154c	0x98d30	ffvpEmitLight	0x98500	COVERED	DEF=3	DEF:0x98d4c mr r3, r24
-2Src_op0a	0x1548	0x4ba58	gldGrowProgramHashTable	0x4b980	NOCALL	calls=0 cmp=0 ESC@4ba74 rotlwi r2, r2, 3;ESC@4ba80 xor r0, r0, r2	slot load: value never called
-2Src_op0a	0x1548	0x4bb14	gldGrowProgramHashTable	0x4b980	NOCALL	calls=0 cmp=0 ESC@4bb28 rotlwi r2, r2, 3;ESC@4bb34 xor r0, r0, r2	slot load: value never called
-2Src_op0a	0x1548	0x4be34	gldLookupProgramVariant	0x4bbf0	NOCALL	calls=0 cmp=0 ESC@4be40 xor r2, r26, r2;ESC@4be48 or r0, r0, r2;ESC@4be4c or. r2, r0, r9	slot load: value never called
-2Src_op45	0x1564	0x4ba9c	gldGrowProgramHashTable	0x4b980	NOCALL	calls=0 cmp=0 ESC@4bab0 rotlwi r10, r10, 0x18;ESC@4bacc xor r0, r0, r10;ARG@4bbd0	slot load: value never called
+2Src_op0a	0x1548	0x4ba58	gldGrowProgramHashTable	0x4b980	NOCALL	calls=0 cmp=0 ESC@4ba74 rotlwi r2, r2, 3 ORIGIN=addi@4ba44 base=r3	slot load: value never called
+2Src_op0a	0x1548	0x4bb14	gldGrowProgramHashTable	0x4b980	NOCALL	calls=0 cmp=0 ESC@4bb28 rotlwi r2, r2, 3 ORIGIN=addi@4ba44 base=r3	slot load: value never called
+2Src_op0a	0x1548	0x4be34	gldLookupProgramVariant	0x4bbf0	NOCALL	calls=0 cmp=0 ESC@4be40 xor r2, r26, r2 ORIGIN=addi@4be28 base=r5	slot load: value never called
+2Src_op45	0x1564	0x4ba9c	gldGrowProgramHashTable	0x4b980	NOCALL	calls=0 cmp=0 ESC@4bab0 rotlwi r10, r10, 0x18 ORIGIN=addi@4ba44 base=r3	slot load: value never called
 2Src_op45	0x1564	0x98cd0	ffvpEmitLight	0x98500	COVERED	DEF=1	DEF:0x98cd4 mr r3, r24
-2Src_op4f	0x1568	0x4bac0	gldGrowProgramHashTable	0x4b980	NOCALL	calls=0 cmp=0 ESC@4bad0 rotlwi r9, r9, 0x1b;ESC@4bad4 xor r0, r0, r9	slot load: value never called
+2Src_op4f	0x1568	0x4bac0	gldGrowProgramHashTable	0x4b980	NOCALL	calls=0 cmp=0 ESC@4bad0 rotlwi r9, r9, 0x1b ORIGIN=addi@4ba44 base=r3	slot load: value never called
 2Src_op4f	0x1568	0x9ae50	ffvpEmitFogLinear	0x9aa00	COVERED	DEF=1	DEF:0x9aee4 mr r3, r9
 3Src_op04	0x1534	0x915fc	ffvpEmitEyePositionMad	0x914e0	COVERED	DEF=1	DEF:0x91624 mr r3, r30
 3Src_op04	0x1534	0x91654	ffvpEmitEyePositionMad	0x914e0	COVERED	DEF=1	DEF:0x9167c mr r3, r30
@@ -279,20 +281,24 @@ slot	offset	call_addr	caller	caller_addr	verdict	path_outcomes	examples
 3Src_op04	0x1534	0x99b14	ffvpEmitLight	0x98500	COVERED	DEF=14	DEF:0x99d88 mr r3, r24
 3Src_op04	0x1534	0x99c9c	ffvpEmitLight	0x98500	COVERED	DEF=1	DEF:0x99ca4 mr r3, r24
 3Src_op0b	0x1538	0x9250c	ffvpEmitReflectionVector	0x92350	COVERED	DEF=1	DEF:0x92510 mr r3, r30
-3Src_op0b	0x1538	0xada28	gld_emitFormatConvertTokens	0xac720	NOCALL	PTR-BCTR-UNRESOLVED@ada28	slot load: value called on some paths and escapes on others
-3Src_op0b	0x1538	0xbb458	extvsOptimizeProgram	0xb9f10	NOCALL	PTR-BCTR-UNRESOLVED@bb458	slot load: value called on some paths and escapes on others
+3Src_op0b	0x1538	0xada1c	gld_emitFormatConvertTokens	0xac720	NOCALL	INDEXED-LOAD-FROM-TABLE-PTR@ada1c calls=0 ESC@ada20 add r0, r0, r2 ORIGIN=addi@ada18 base=r2	slot load: value called on some paths and escapes on others
+3Src_op0b	0x1538	0xada28	gld_emitFormatConvertTokens	0xac720	NOCALL	PTR-BCTR-UNRESOLVED@ada28 ORIGIN=addi@ada18 base=r2	slot load: value called on some paths and escapes on others
+3Src_op0b	0x1538	0xbb44c	extvsOptimizeProgram	0xb9f10	NOCALL	INDEXED-LOAD-FROM-TABLE-PTR@bb44c calls=0 ESC@bb450 add r0, r0, r2 ORIGIN=addi@bb448 base=r2	slot load: value called on some paths and escapes on others
+3Src_op0b	0x1538	0xbb458	extvsOptimizeProgram	0xb9f10	NOCALL	PTR-BCTR-UNRESOLVED@bb458 ORIGIN=addi@bb448 base=r2	slot load: value called on some paths and escapes on others
 3Src_op0c	0x153c	0x9a4b8	ffvpEmitPointSizeAttenuation	0x99e50	COVERED	DEF=1	DEF:0x9a4bc mr r3, r30
 3Src_op0c	0x153c	0x9a530	ffvpEmitPointSizeAttenuation	0x99e50	COVERED	DEF=1	DEF:0x9a534 mr r3, r30
-3Src_op44	0x156c	0x4bab4	gldGrowProgramHashTable	0x4b980	NOCALL	calls=0 cmp=0 ESC@4bac8 rotlwi r2, r2, 0x1e;ESC@4bad8 xor r7, r0, r2	slot load: value never called
+3Src_op44	0x156c	0x4bab4	gldGrowProgramHashTable	0x4b980	NOCALL	calls=0 cmp=0 ESC@4bac8 rotlwi r2, r2, 0x1e ORIGIN=addi@4ba44 base=r3	slot load: value never called
 3Src_op44	0x156c	0x97af0	ffvpEmitDirectionalLight	0x97440	COVERED	DEF=2	DEF:0x97b04 mr r3, r24
 3Src_op44	0x156c	0x97bc4	ffvpEmitDirectionalLight	0x97440	COVERED	DEF=14	DEF:0x97c58 mr r3, r24
 3Src_op44	0x156c	0x99404	ffvpEmitLight	0x98500	COVERED	DEF=2	DEF:0x99418 mr r3, r24
 3Src_op44	0x156c	0x994cc	ffvpEmitLight	0x98500	COVERED	DEF=15	DEF:0x9955c mr r3, r24
-ptr@1500	0x1500	0x23d1c	gld_emitPrimitiveVertices	0x23a24	NOCALL	PTR-ARG@23d1c	slot load: value called on some paths and escapes on others
-ptr@1500	0x1500	0x24054	gld_emitPrimitiveVertices	0x23a24	NOCALL	PTR-ARG@24054	slot load: value called on some paths and escapes on others
-ptr@1500	0x1500	0x54e0c	extvsAppendSymbol	0x54dd0	NOCALL	PTR-ARG@54e0c	slot load: value called on some paths and escapes on others
-ptr@1500	0x1500	0x55670	extvsCreateSymbol	0x55610	NOCALL	PTR-ARG@55670	slot load: value called on some paths and escapes on others
-ptr@1520	0x1520	0xbb200	extvsOptimizeProgram	0xb9f10	NOCALL	PTR-BCTR-UNRESOLVED@bb200	slot load: value called on some paths and escapes on others
-ptr@1570	0x1570	0x4bbd0	gldGrowProgramHashTable	0x4b980	NOCALL	PTR-ARG@4bbd0	slot load: value called on some paths and escapes on others
-ptr@1570	0x1570	0x4bbd0	gldGrowProgramHashTable	0x4b980	NOCALL	PTR-ARG@4bbd0	slot load: value called on some paths and escapes on others
-ptr@157c	0x157c	0xbb25c	extvsOptimizeProgram	0xb9f10	NOCALL	PTR-BCTR-UNRESOLVED@bb25c	slot load: value called on some paths and escapes on others
+ptr@1500	0x1500	0x23d1c	gld_emitPrimitiveVertices	0x23a24	NOCALL	PTR-ARG@23d1c ORIGIN=addi@23d10 base=r29	slot load: value called on some paths and escapes on others
+ptr@1500	0x1500	0x24054	gld_emitPrimitiveVertices	0x23a24	NOCALL	PTR-ARG@24054 ORIGIN=addi@24048 base=r29	slot load: value called on some paths and escapes on others
+ptr@1500	0x1500	0x54e0c	extvsAppendSymbol	0x54dd0	NOCALL	PTR-ARG@54e0c ORIGIN=addi@54e04 base=r3	slot load: value called on some paths and escapes on others
+ptr@1500	0x1500	0x55670	extvsCreateSymbol	0x55610	NOCALL	PTR-ARG@55670 ORIGIN=addi@55668 base=r3	slot load: value called on some paths and escapes on others
+ptr@1520	0x1520	0xbb1f4	extvsOptimizeProgram	0xb9f10	NOCALL	INDEXED-LOAD-FROM-TABLE-PTR@bb1f4 calls=0 ESC@bb1f8 add r0, r0, r2 ORIGIN=addi@bb1f0 base=r2	slot load: value called on some paths and escapes on others
+ptr@1520	0x1520	0xbb200	extvsOptimizeProgram	0xb9f10	NOCALL	PTR-BCTR-UNRESOLVED@bb200 ORIGIN=addi@bb1f0 base=r2	slot load: value called on some paths and escapes on others
+ptr@1570	0x1570	0x4bbd0	gldGrowProgramHashTable	0x4b980	NOCALL	PTR-ARG@4bbd0 ORIGIN=addi@4ba40 base=r3	slot load: value called on some paths and escapes on others
+ptr@1570	0x1570	0x4bbd0	gldGrowProgramHashTable	0x4b980	NOCALL	PTR-ARG@4bbd0 ORIGIN=addi@4ba40 base=r3	slot load: value called on some paths and escapes on others
+ptr@157c	0x157c	0xbb250	extvsOptimizeProgram	0xb9f10	NOCALL	INDEXED-LOAD-FROM-TABLE-PTR@bb250 calls=0 ESC@bb254 add r0, r0, r2 ORIGIN=addi@bb24c base=r2	slot load: value called on some paths and escapes on others
+ptr@157c	0x157c	0xbb25c	extvsOptimizeProgram	0xb9f10	NOCALL	PTR-BCTR-UNRESOLVED@bb25c ORIGIN=addi@bb24c base=r2	slot load: value called on some paths and escapes on others

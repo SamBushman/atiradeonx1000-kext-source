@@ -170,6 +170,14 @@ for a in ADDRS:
 sites = {}   # (slot, bctrl_addr) -> load addr
 nocall = []  # (slot, load addr, fn, why)
 VOL = set(range(3, 13)) | {0}
+NODEF = ('st', 'cmp', 'b', 'mt', 'tw', 'dcb', 'icbi', 'sync', 'isync', 'eieio', 'cr', 'mcrf', 'sc', 'nop', 'fcmp', 'lfs', 'lfd', 'stf')
+def gdef(j):
+    """destination GPR of an instruction (first operand), or None"""
+    m = j.mnemonic.rstrip('+-.')
+    if m.startswith(NODEF) and m not in ('mtctr',) : return None
+    if m in ('lmw',): return None
+    mo = re.match(r'(r\d+)\b', j.op_str)
+    return mo.group(1) if mo else None
 SPILL = re.compile(r'(r\d+), (-?0x[0-9a-f]+|-?\d+)\(r1\)$')
 def spill(j, S):
     """stack spill/reload of tracked values. returns (S, handled)"""
@@ -210,6 +218,7 @@ def track(a, RR):
             if j is None: break
             m = j.mnemonic.rstrip('+-'); o = j.op_str; rs = ['r%d' % x for x in regs(j)]
             used = [x for x in rs if x in S]
+            S0 = S
             S, hd = spill(j, S)
             if hd: used = []
             if m == 'mtctr' and o in S:
@@ -230,6 +239,8 @@ def track(a, RR):
                 if dest in S and (m in ('lwz','lbz','lhz','lwzx','li','lis','addi','add','rlwinm','slwi','srwi') ): S = S - {dest}
             elif rs and rs[0] in S and m in ('lwz','lbz','lhz','lwzx','li','lis','addi','add','rlwinm','slwi','srwi','lwzu') and not m.startswith('st'):
                 S = S - {rs[0]}
+            dd = gdef(j)
+            if dd and dd in S and not (m == 'mr' and o.split(', ')[1] in S0): S = S - {dd}
             if m in ('bl', 'bla', 'bctrl', 'blrl'):
                 if any(x in S for x in ('r3','r4','r5','r6','r7','r8','r9','r10')): esc.append('ARG@%x' % p)
                 S = frozenset(x for x in S if x[0] != 'r' or int(x[1:]) not in VOL)
@@ -262,9 +273,9 @@ for a in ADDRS:
     if not mo or mo.group(2) == 'r0' or mo.group(2) == 'r1': continue
     d = int(mo.group(3), 0)
     for base in (0, 0x240):
-        if 0x1500 <= d + base <= 0x1580 and (base == 0x240 or d >= 0x1500) and not base_is_data(a, mo.group(2)): ptrs.append((a, mo.group(1), d + base))
+        if 0x1500 <= d + base <= 0x1580 and (base == 0x240 or d >= 0x1500) and not base_is_data(a, mo.group(2)): ptrs.append((a, mo.group(1), d + base, mo.group(2)))
 ptr_extra = []
-for a, RP, off in ptrs:
+for a, RP, off, PB in ptrs:
     seen = set(); stack = [(a + 4, frozenset([RP]))]; n = 0; used = 0
     while stack:
         p, S = stack.pop()
@@ -273,25 +284,35 @@ for a, RP, off in ptrs:
             if j is None: break
             m = j.mnemonic.rstrip('+-'); o = j.op_str
             mo = LD.match(o) if m == 'lwz' else None
+            if m == 'lwzx':
+                xo = o.split(', ')
+                if len(xo) == 3 and (xo[1] in S or xo[2] in S):
+                    calls, esc, cmpo = track(p, xo[0])
+                    ptr_extra.append((off, p, fname(p)[0], 'INDEXED-LOAD-FROM-TABLE-PTR@%x calls=%d' % (p, len(calls)) + (' ' + ';'.join(esc[:3]) if esc else '') + ' ORIGIN=addi@%x base=%s' % (a, PB)))
+                    for q in calls: sites.setdefault((off, q), p)
             if mo and mo.group(3) in S:
                 k = int(mo.group(2), 0)
                 if off + k in SLOT:
                     calls, esc, cmpo = track(p, mo.group(1)); used += 1
                     for q in calls: sites.setdefault((off + k, q), p)
-                    if not calls or esc: ptr_extra.append((off + k, p, fname(p)[0], ('calls=%d cmp=%d ' % (len(calls), cmpo)) + ';'.join(esc[:4])))
+                    if not calls or esc: ptr_extra.append((off + k, p, fname(p)[0], ('calls=%d cmp=%d ' % (len(calls), cmpo)) + ';'.join(esc[:4]) + ' ORIGIN=addi@%x base=%s' % (a, PB)))
             rs = ['r%d' % x for x in regs(j)]
+            S0 = S
             S, hd = spill(j, S)
+            dd = gdef(j)
+            if dd and dd in S and not hd: S = S - {dd}
+            if m == 'mr' and o.split(', ')[1] in S0: S = S | {o.split(', ')[0]}
             if hd: pass
             elif m == 'mr' and o.split(', ')[1] in S: S = S | {o.split(', ')[0]}
             elif rs and rs[0] in S and m in ('lwz', 'li', 'lis', 'addi', 'lwzx', 'mr', 'add') and not (mo and mo.group(3) in S and False): S = S - {rs[0]}
-            if not hd and m.startswith('st') and rs and rs[0] in S: ptr_extra.append((off, p, fname(p)[0], 'PTR-STORED@%x %s %s' % (p, m, o)))
+            if not hd and m.startswith('st') and rs and rs[0] in S: ptr_extra.append((off, p, fname(p)[0], 'PTR-STORED@%x %s %s ORIGIN=addi@%x base=%s' % (p, m, o, a, PB)))
             if m in ('bl', 'bla', 'bctrl', 'blrl'):
-                if any(x in S for x in ('r3', 'r4', 'r5', 'r6', 'r7', 'r8', 'r9', 'r10')): ptr_extra.append((off, p, fname(p)[0], 'PTR-ARG@%x' % p))
+                if any(x in S for x in ('r3', 'r4', 'r5', 'r6', 'r7', 'r8', 'r9', 'r10')): ptr_extra.append((off, p, fname(p)[0], 'PTR-ARG@%x ORIGIN=addi@%x base=%s' % (p, a, PB)))
                 S = frozenset(x for x in S if x[0] != 'r' or int(x[1:]) not in VOL)
             if m == 'blr': break
             if m == 'bctr':
                 ts = bctr_targets(j)
-                if ts is None: ptr_extra.append((off, p, fname(p)[0], 'PTR-BCTR-UNRESOLVED@%x' % p)); break
+                if ts is None: ptr_extra.append((off, p, fname(p)[0], 'PTR-BCTR-UNRESOLVED@%x ORIGIN=addi@%x base=%s' % (p, a, PB))); break
                 for t in ts: stack.append((t, S))
                 break
             ss, term = succ(j)
