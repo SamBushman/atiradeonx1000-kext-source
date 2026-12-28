@@ -1,0 +1,3 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+20126	_glCopyTexSubImage2D_Exec	986a4	ac240	1508	iiiiiiiiidddddddd	v
+20056	_glClipPlane_Exec	5a0ac	64220	480	nnp	v
