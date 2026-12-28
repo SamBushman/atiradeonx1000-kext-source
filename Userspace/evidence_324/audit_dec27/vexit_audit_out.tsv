@@ -1,0 +1,152 @@
+#corpus	name	stock_addr	exit_kind	ledger_ret_types_in_cited_runs	exits
+GLEngine	_glColor4ub_Exec	0x1b708	TAIL/BCTR	v	1b754 bctr
+GLEngine	_glTexCoord2f_Exec	0x1d1c8	blr-only	v	
+GLEngine	_glClearColor_Exec	0x22490	blr-only	v	
+GLEngine	_glShadeModel_Exec	0x314b4	blr-only	v	
+GLEngine	_glClearDepth_Exec	0x31554	blr-only	v	
+GLEngine	_glMaterialfv_CompExec	0x39604	TAIL/BCTR	v	39648 b 32a5c
+GLEngine	_glColor4f_CompExec	0x397ec	TAIL/BCTR	v	39854 b 5c238;3988c b 398ec
+GLEngine	_glEnd_CompExec	0x3a0b0	TAIL/BCTR	v	3a0dc b 3a100
+GLEngine	_glLineWidth_Exec	0x3a2dc	blr-only	v	
+GLEngine	_glClientActiveTexture_Exec	0x4f0b0	blr-only	v	
+GLEngine	_glBitmap_CompExec	0x57adc	TAIL/BCTR	v	57b50 b 54e2c
+GLEngine	_glBlendColor_Exec	0x57f5c	blr-only	v	
+GLEngine	_glBlendColor_CompExec	0x58040	TAIL/BCTR	v	5809c b 57f5c
+GLEngine	_glBlendEquation_Exec	0x58114	blr-only	v	
+GLEngine	_glBlendFuncSeparate_Exec	0x58268	blr-only	v	
+GLEngine	_glClearAccum_Exec	0x59af4	blr-only	v	
+GLEngine	_glClearAccum_CompExec	0x59c0c	TAIL/BCTR	v	59c68 b 59af4
+GLEngine	_glClearColor_CompExec	0x59cfc	TAIL/BCTR	v	59d58 b 59ca0
+GLEngine	_glColor3dv_Exec	0x5a8ec	TAIL/BCTR	v	5a930 bctr
+GLEngine	_glColor3f_CompExec	0x5aa1c	TAIL/BCTR	-,v	5aa84 b 5a9f8;5aab4 b 5a9e0
+GLEngine	_glColor3fv_CompExec	0x5ab6c	TAIL/BCTR	v	5abac b 5ab3c;5abc8 b 5ab18
+GLEngine	_glColor3ub_CompExec	0x5b3f0	TAIL/BCTR	-,v	5b434 b 5b3a4
+GLEngine	_glColor3ubv_Exec	0x5b4b4	TAIL/BCTR	v	5b508 bctr
+GLEngine	_glColor3ubv_CompExec	0x5b50c	TAIL/BCTR	v	5b540 b 5b4b4
+GLEngine	_glColor4d_CompExec	0x5c0dc	TAIL/BCTR	v	5c138 b 52ac0
+GLEngine	_glColor4dv_Exec	0x5c1b4	TAIL/BCTR	v	5c1fc bctr
+GLEngine	_glColor4ub_CompExec	0x5cc30	TAIL/BCTR	v	5cc7c b 1b708
+GLEngine	_glColor4ubv_Exec	0x5cd0c	TAIL/BCTR	v	5cd68 bctr
+GLEngine	_glColor4ubv_CompExec	0x5cd6c	TAIL/BCTR	v	5cda0 b 5cd0c
+GLEngine	_glIndexfv_CompExec	0x5d858	TAIL/BCTR	v	5d88c b 5d830
+GLEngine	_glIndexiv_CompExec	0x5da48	TAIL/BCTR	-,v	5da7c b 5da00
+GLEngine	_glIndexsv_CompExec	0x5dc38	TAIL/BCTR	-,v	5dc6c b 5dbf0
+GLEngine	_glDepthBoundsEXT_Exec	0x62878	blr-only	v	
+GLEngine	_glEvalCoord1d_CompExec	0x64854	TAIL/BCTR	-,v	64890 b 6484c
+GLEngine	_glEvalCoord1dv_CompExec	0x648f0	TAIL/BCTR	v	64924 b 648e4
+GLEngine	_glEvalCoord1f_CompExec	0x649a8	TAIL/BCTR	-,v	649e4 b 649a4
+GLEngine	_glEvalCoord1fv_CompExec	0x64a40	TAIL/BCTR	v	64a74 b 64a38
+GLEngine	_glEvalCoord2d_CompExec	0x64b1c	TAIL/BCTR	-,v	64b68 b 64b10
+GLEngine	_glEvalCoord2dv_CompExec	0x64be0	TAIL/BCTR	v	64c14 b 64bcc
+GLEngine	_glEvalCoord2f_CompExec	0x64cb4	TAIL/BCTR	-,v	64d00 b 64cb0
+GLEngine	_glEvalCoord2fv_CompExec	0x64d68	TAIL/BCTR	v	64d9c b 64d5c
+GLEngine	_glEvalPoint2_CompExec	0x65808	TAIL/BCTR	v	65844 b 65730
+GLEngine	_glSetFenceAPPLE_CompExec	0x65b54	TAIL/BCTR	v	65b88 b 4fb9c
+GLEngine	_glGetMinmaxParameteriv_Exec	0x6ac28	blr-only	v	
+GLEngine	_glConvolutionParameterfv_CompExec	0x6b10c	TAIL/BCTR	v	6b150 b 69828
+GLEngine	_glConvolutionParameteri_CompExec	0x6b154	TAIL/BCTR	v	6b198 b 69498
+GLEngine	_glLogicOp_Exec	0x6d924	blr-only	v	
+GLEngine	_glMap2f_CompExec	0x71890	TAIL/BCTR	v	71928 b 713f8
+GLEngine	_glMapVertexAttrib2dARB_CompExec	0x72258	TAIL/BCTR	v	722fc b 7201c
+GLEngine	_glMapGrid1f_CompExec	0x757e0	TAIL/BCTR	v	75834 b 75750
+GLEngine	_glMapGrid2d_Exec	0x75da8	blr-only	v	
+GLEngine	_glNormal3d_CompExec	0x7807c	TAIL/BCTR	-,v	780d8 b 78060
+GLEngine	_glNormal3iv_Exec	0x784d8	blr-only	-,v	
+GLEngine	_glProgramLocalParameter4dvARB_CompExec	0x7a514	TAIL/BCTR	v	7a558 b 7a154
+GLEngine	_glProgramLocalParameter4fARB_CompExec	0x7a55c	TAIL/BCTR	v	7a5c8 b 5001c
+GLEngine	_glPixelZoom_Exec	0x7e078	blr-only	v	
+GLEngine	_glRasterPos4f_CompExec	0x83210	TAIL/BCTR	v	8326c b 82f4c
+GLEngine	_glRectf_CompExec	0x847ec	TAIL/BCTR	v	84848 b 84728
+GLEngine	_glRectdv_CompExec	0x84c9c	TAIL/BCTR	v	84cd8 b 84be8
+GLEngine	_glRectfv_CompExec	0x84e0c	TAIL/BCTR	v	84e48 b 84d58
+GLEngine	_glRectsv_CompExec	0x850ec	TAIL/BCTR	v	85128 b 85038
+GLEngine	_glUniform4fARB_CompExec	0x8c60c	TAIL/BCTR	v	8c670 b 88dcc
+GLEngine	_glUniformMatrix3fvARB_CompExec	0x8dd60	TAIL/BCTR	v	8ddac b 8d1e4
+GLEngine	_glCompressedTexImage1D_Exec	0x92138	blr-only	v	
+GLEngine	_glCompressedTexSubImage1D_Exec	0x92d4c	blr-only	v	
+GLEngine	_glCompressedTexImage1D_CompExec	0x93120	TAIL/BCTR	v	93184 b 92138
+GLEngine	_glTexCoord1fv_CompExec	0x93b9c	TAIL/BCTR	v	93bd0 b 93b2c
+GLEngine	_glTexCoord4f_CompExec	0x93ecc	TAIL/BCTR	v	93f28 b 93e50
+GLEngine	_glDrawRangeElements_IMM_Exec	0xa9000	TAIL/BCTR	v	a90a4 b 4d89c
+GLEngine	_glDrawRangeElementArrayAPPLE_CompExec	0xa96c4	TAIL/BCTR	v	a9718 b a9698
+GLEngine	_glVertexAttrib1fARB_Exec	0xac254	TAIL/BCTR	v	ac2d8 bctr
+GLEngine	_glVertexAttrib4fARB_CompExec	0xad0fc	TAIL/BCTR	v	ad160 b ad018
+GLEngine	_glVertexAttrib1fvARB_Exec	0xad6e4	TAIL/BCTR	v	ad770 bctr
+GLEngine	_glVertexAttrib1fvARB_CompExec	0xad7cc	TAIL/BCTR	v	ad808 b ad6e4
+GLEngine	_glVertexAttrib1dvARB_Exec	0xad83c	TAIL/BCTR	v	ad8d0 bctr
+GLEngine	_glVertexAttrib2svARB_CompExec	0xadb20	TAIL/BCTR	v	adb5c b ad99c
+GLEngine	_glVertexAttrib2fvARB_Exec	0xadb90	TAIL/BCTR	v	adc20 bctr
+GLEngine	_glVertexAttrib2dvARB_Exec	0xadcf4	TAIL/BCTR	v	add94 bctr
+GLEngine	_glVertexAttrib3fvARB_Exec	0xae098	TAIL/BCTR	v	ae12c bctr
+GLEngine	_glVertexAttrib3dvARB_Exec	0xae20c	TAIL/BCTR	v	ae2b8 bctr
+GLEngine	_glVertexAttrib4uivARB_CompExec	0xaf190	TAIL/BCTR	v	af1cc b aefb8
+GLEngine	_glVertexAttrib4fvARB_Exec	0xaf200	TAIL/BCTR	v	af298 bctr
+GLEngine	_glVertexAttrib4dvARB_Exec	0xaf380	TAIL/BCTR	v	af438 bctr
+GLEngine	_glWindowPos2dv_CompExec	0xb1acc	TAIL/BCTR	v	b1b00 b b1a1c
+GLEngine	_glWindowPos2iv_CompExec	0xb2324	TAIL/BCTR	v	b2358 b b21f4
+GLEngine	_glWindowPos2sv_CompExec	0xb2920	TAIL/BCTR	v	b2954 b b27f0
+GLEngine	_glCombinerParameterfNV_Exec	0xb3054	blr-only	v	
+GLEngine	_gleSetFunctionIDToList	0xb4eac	blr-only	-,v	
+GLEngine	_gleTransformModelviewBlend	0xc4614	blr-only	-,v	
+GLEngine	_glePreEvaluateWithDeriv	0xdda70	blr-only	-,v	
+GLEngine	_gleMap1Vertex3fLoad	0xdeb80	blr-only	-,v	
+GLEngine	_gleVtxTextureCoordGenNormalST	0xf6728	blr-only	-,v	
+GLEngine	_gleVtxTextureCoordGenNormalSTR	0xf6764	blr-only	-,v	
+GLEngine	_gleMultiVtxTextureCoordGenNormalST	0xf7370	blr-only	-,v	
+GLEngine	_gleMultiVtxTextureCoordGenNormalSTR	0xf73b4	blr-only	-,v	
+GLEngine	_gleFloatFilter3	0xf7e70	blr-only	-,v	
+GLDriver	gld_setFragmentShaderConstants	0x3e420	blr-only	-,v	
+GLDriver	gldResetProgramEntryDefaults	0x4aa90	blr-only	-,v	
+GLDriver	gldCopyProgramStreamState	0x4c100	blr-only	-,v	
+GLDriver	freeAndNullField	0x4cde0	blr-only	-,v	
+GLDriver	ffvpInitBuilderOutputSlots	0x65610	blr-only	-,v	
+GLDriver	arbEmitRecord2Src_op01	0x840d0	blr-only	-,v	
+GLDriver	arbEmitRecord1Src_op02	0x84300	blr-only	-,v	
+GLDriver	arbEmitRecord2Src_op03	0x84710	blr-only	-,v	
+GLDriver	arbEmitRecord2Src_op08	0x85180	blr-only	-,v	
+GLDriver	arbEmitRecord2Src_op07	0x853b0	blr-only	-,v	
+GLDriver	arbEmitRecord2Src_op09	0x85810	blr-only	-,v	
+GLDriver	arbEmitRecord1Src_op0e	0x85a40	blr-only	-,v	
+GLDriver	arbEmitRecord1Src_op47	0x85bf0	blr-only	-,v	
+GLDriver	arbEmitRecord1Src_op49	0x85da0	blr-only	-,v	
+GLDriver	arbEmitRecord1Src_op4b	0x85f50	blr-only	-,v	
+GLDriver	arbEmitRecord1Src_op43	0x86100	blr-only	-,v	
+GLDriver	arbEmitRecord2Src_op45	0x862b0	blr-only	-,v	
+GLDriver	arbEmitRecord2Src_op4f	0x864e0	blr-only	-,v	
+GLDriver	arbfpInitResourceLimits	0x87960	blr-only	-,i,v	
+GLDriver	vec4StoreAtIndex	0x9bbf0	blr-only	-,v	
+GLDriver	ffvpInitContextState	0x9bd60	blr-only	-,v	
+GLDriver	gld_transformClipPlanes	0xa8a00	blr-only	-,v	
+GLDriver	ilRecordDefinedConstantPrimary	0xc7290	blr-only	-,v	
+GLDriver	ilRecordDefinedConstantSecondary	0xc72f0	blr-only	-,v	
+GLDriver	ilStoreFloat4Constant	0xc8e30	blr-only	v	
+GLDriver	ildisPrintCentroidFlag	0xdca3c	TAIL/BCTR	v	dca5c b da904
+GLDriver	Compiler__clearOptionBit	0xe07b8	blr-only	-,v	
+GLDriver	Compiler__setDefaultOptions	0xe0850	blr-only	-,v	
+GLDriver	noop_e0ea0	0xe0ea0	blr-only	v	
+GLDriver	Compiler__resetPerStageState	0xe13b4	blr-only	-,v	
+GLDriver	SelectWord__compose	0xf2bdc	blr-only	v	
+GLDriver	SelectWord__clearReadComponents	0xf3258	blr-only	v	
+GLDriver	SelectWord__clearReferencedLanes	0xf32cc	blr-only	v	
+GLDriver	WriteMask__fromUsedComponents	0xf366c	blr-only	v	
+GLDriver	WriteMask__fromUsedLanes	0xf36b8	blr-only	v	
+GLDriver	WriteMask__fromSelectWord	0xf3908	blr-only	v	
+GLDriver	setSelectedConstantWord	0x103e84	blr-only	-,v	
+GLDriver	IRVertexFetch__initSemantics	0x104330	blr-only	-,v	
+GLDriver	IRInst__resetFields	0x104bf8	blr-only	-,v	
+GLDriver	IRInst__clampOutputValue	0x10b118	blr-only	-,v	
+GLDriver	IRInst__applyNegateModifier	0x10b284	blr-only	-,v	
+GLDriver	IRInst__applyAbsModifier	0x10b2dc	blr-only	-,v	
+GLDriver	HwLimits__vslot24_resetBindingTables	0x10da84	TAIL/BCTR	-,v	10dad4 b 1a3760
+GLDriver	HwLimits__dtor_10db58	0x10db58	blr-only	v	
+GLDriver	BitSet__clearBit	0x10dbfc	blr-only	-,v	
+GLDriver	KhanVs__vslot22_appendRegisterBindingWithLaneArrays	0x1296cc	blr-only	-,v	
+GLDriver	KhanVs__vslot21_appendRegisterBinding	0x129748	blr-only	-,v	
+GLDriver	KhanPs__vslot96_installHardwareTables	0x12aa58	blr-only	-,v	
+GLDriver	ValueKey__initCopy	0x1739c0	TAIL/BCTR	v	173a44 b 17386c
+GLDriver	ValueKey__rebuild	0x1745ac	TAIL/BCTR	-,v	1745ec b 173f1c
+GLDriver	DListNode__init	0x1940a8	blr-only	v	
+GLDriver	R300VMachineAssembler__copyControlFlowToOutput	0x19a484	blr-only	-,v	
+GLDriver	FudoPs__vslot96_installHardwareTables	0x19ef2c	blr-only	-,v	
+GLDriver	R520MachineAssembler__setRsColorFields	0x19f094	blr-only	-,v	
+GLDriver	R520MachineAssembler__vslot79_setTexCompareFlags	0x19fdf0	blr-only	-,v	
