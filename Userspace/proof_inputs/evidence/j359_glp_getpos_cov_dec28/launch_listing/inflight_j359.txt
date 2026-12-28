@@ -1,0 +1,3 @@
+Dec 28 08:56:04 pid=24087 sup started j359_glp_getpos_cov (live before=4) (fork H)
+Dec 28 08:56:04 pid=24087 j359 glprog COVBLOCKS legs (head real leg, 100 trials, true-extent blocks) for TPPStreamCompiler__getPosition (G rev-3 spec b54fe9db + pool data 6ca1271b, 11 blocks), image sbs 17b6fbb0, typed i listing H19 (fork H)
+Dec 28 08:56:16 j359 done

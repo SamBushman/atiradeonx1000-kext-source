@@ -1,0 +1,2 @@
+j359 (Dec 28): COVBLOCKS head real leg for TPPStreamCompiler__getPosition under the credited G rev-3 spec b54fe9db (+ pool data 6ca1271b), image sbs 17b6fbb0, typed i listing (ctxH19), 100 trials, fnfuzz_stubfn_cov17.
+True-extent blocks: 11 (blk_TPPStreamCompiler__getPosition.tsv). Result: 11/11 blocks every trial in 100/100 trials (covout), stock st=0 and rebuilt st=0 in 100/100, real DT 0. Numeric legs (stock-normal 100, rot DT 100, rot both-normal 100, same-copy 0) are j350 on the same spec/image.
