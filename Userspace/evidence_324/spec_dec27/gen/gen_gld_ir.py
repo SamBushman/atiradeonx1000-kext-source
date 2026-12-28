@@ -50,6 +50,12 @@ type FM_COMP 0x800 share
   ptr 0x398 CM2_SEL
   ptr 0x3e0 CM_HT
   ptr 0x3e8 CM_HT
+  ptr 0x3e4 CM_HT
+  ptr 0x3ec CM_HT
+  ptr 0x3d8 CM_VEC
+  ptr 0x3dc CM_VEC
+  ptr 0x408 CM_VEC
+  ptr 0x40c CM_VEC
   ptr 0x3f0 CM_KEYBUF
   ptr 0x3f4 CM_KEYBUF
 type CM2_BLK 0x100 share
@@ -300,6 +306,10 @@ type CM_BDATA 0x40
 type CM_BUCKET 0x40
   set 0x0 4
   pick 0x4 0 1 1 2 0
+  ptr 0x8 CM_BDATA
+type CM_VEC 0x40 share
+  set 0x0 4
+  pick 0x4 0 1 2
   ptr 0x8 CM_BDATA
 type CM_BARR 0x40
   ptr 0x0 CM_BUCKET
