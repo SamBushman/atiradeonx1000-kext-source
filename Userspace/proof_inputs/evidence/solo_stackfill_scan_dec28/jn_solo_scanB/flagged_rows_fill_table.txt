@@ -1,0 +1,17 @@
+# per row, per side (scan image side), per fill: stock-normal = trials with stock st=0; DT-lines = lines printed DT (stock != rebuilt); eq = stock==rebuilt on st/r3/dg
+gld_drawPixelsAtRasterPos head F0 lines 100 stock-normal 63 DT-lines 0 eq 100
+gld_drawPixelsAtRasterPos head F5 lines 100 stock-normal 66 DT-lines 0 eq 100
+gld_drawPixelsAtRasterPos head Ff lines 100 stock-normal 66 DT-lines 0 eq 100
+gld_drawPixelsAtRasterPos stock F0 lines 100 stock-normal 63 DT-lines 0 eq 100
+gld_drawPixelsAtRasterPos stock F5 lines 100 stock-normal 66 DT-lines 0 eq 100
+gld_drawPixelsAtRasterPos stock Ff lines 100 stock-normal 66 DT-lines 0 eq 100
+gld_drawPixelsAtRasterPos F0 vs F5 common 100 stock st diff 8 r3 diff 3 dg diff 0
+gld_drawPixelsAtRasterPos F0 vs Ff common 100 stock st diff 8 r3 diff 3 dg diff 0
+vsDisassemble head F0 lines 100 stock-normal 10 DT-lines 0 eq 100
+vsDisassemble head F5 lines 100 stock-normal 10 DT-lines 0 eq 100
+vsDisassemble head Ff lines 100 stock-normal 10 DT-lines 0 eq 100
+vsDisassemble stock F0 lines 100 stock-normal 10 DT-lines 0 eq 100
+vsDisassemble stock F5 lines 100 stock-normal 10 DT-lines 0 eq 100
+vsDisassemble stock Ff lines 100 stock-normal 10 DT-lines 0 eq 100
+vsDisassemble F0 vs F5 common 100 stock st diff 0 r3 diff 0 dg diff 1
+vsDisassemble F0 vs Ff common 100 stock st diff 0 r3 diff 0 dg diff 1
