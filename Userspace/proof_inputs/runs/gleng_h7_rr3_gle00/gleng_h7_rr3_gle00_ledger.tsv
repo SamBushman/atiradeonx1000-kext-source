@@ -1,0 +1,27 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+0	_LFSParserRewind	cf5ec	e9720	92	in	i	-
+2	_glNormal3i_Exec	7832c	879b0	144	iiiiddddddddddd	i	-
+4	_glRasterPos2iv_Comp	801f4	8fcc0	128	ip	i	-
+6	_glRasterPos2sv_Comp	80930	905e0	128	ip	i	-
+8	_glRasterPos3iv_Comp	81db4	93550	144	ip	i	-
+10	_glRasterPos3sv_Comp	82534	93f00	144	ip	i	-
+12	_glRasterPos4iv_Comp	83950	948d0	160	ip	i	-
+15	_gleComputeFirstPartial	df4bc	fc030	108	ippp	i	-
+16	_gleFreePixelMap	2fcc4	35c80	268	p	i	-
+20	_gleMultMatrixf	5656c	5fda0	836	ppp	i	-
+21	_gleNullMemoryPointers	3e94	58d0	416	p	i	-
+22	_gleOptimizeDisplayListCreateHashTable	2140	3f10	248	-	i	-
+23	_gleSelectVertexAddMaterialFunc	9da8	a280	32	p	i	-
+24	_gleShareEnableHashTable	4154	5bc0	32	p	i	-
+25	_gleUpdateEvalData	959c	14900	168	p	i	-
+26	_glActiveTexture_ListExec	56c8c	60520	40	ip	i	-
+29	_glBindTexture_ListExec	911c4	a3b40	44	ip	i	-
+30	_glBindVertexArrayEXT_ListExec	abe08	c2920	40	ip	i	-
+31	_glBlendColor_ListExec	57ecc	613f0	52	ip	i	-
+32	_glBlendEquationSeparateEXT_ListExec	583b0	619c0	44	ip	i	-
+33	_glBlendEquation_ListExec	580a0	615a0	40	ip	i	-
+34	_glBlendFuncSeparate_ListExec	581cc	617d0	56	ip	i	-
+35	_glBlendFunc_ListExec	57e0c	61210	44	ip	i	-
+36	_glCallLists_ListExec	62a48	6dcc0	64	ip	i	-
+38	_glClearColor_ListExec	59c6c	63db0	52	ip	i	-
+39	_glClearDepth_ListExec	59d5c	63eb0	40	ip	i	-
