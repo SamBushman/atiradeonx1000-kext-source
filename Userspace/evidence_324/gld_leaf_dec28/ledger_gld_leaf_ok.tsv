@@ -1,0 +1,18 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b090
+42001	gldDepthBitsToFormatMask	7ec0	6c90	256	i	i
+42002	gldColorBitsToFormatMask	7fc0	6da0	112	i	i
+42006	gld_decodeProgramOperandOffset_frag_0000979c	979c	8a20	16	iip	v
+42007	gld_decodeProgramOperandOffset_frag_000097ac	97ac	8a30	16	iip	v
+42008	gld_decodeProgramOperandOffset_frag_000097bc	97bc	8a40	16	iip	v
+42009	gld_decodeProgramOperandOffset_frag_000097cc	97cc	8a50	16	iip	v
+42010	gld_decodeProgramOperandOffset_frag_000097dc	97dc	8a60	16	iip	v
+42011	gld_decodeProgramOperandOffset_frag_000097ec	97ec	8a70	16	iip	v
+42012	gld_decodeProgramOperandOffset_frag_000097fc	97fc	8a80	16	iip	v
+42015	gld_decodeProgramOperandOffset_frag_000098c8	98c8	8b40	16	iip	v
+42016	gldFormatAlphaBits	a120	9140	92	i	i
+42034	recordSetWriteMask	798f0	7dfa0	28	pi	v
+42036	recordSetSourceSelect	79a90	7e150	100	pii	v
+42048	gld_convertDestOperand	ab940	b3550	96	iiippi	v
+42060	Compare__descendingByField140	10e8c4	1224b0	32	pp	i
+42062	ExprRecordTable__hashByExpr	172af4	18b690	56	p	i
+42064	KhanPs__vslot66_callHelper189788	1897f0	1aa0f8	8	ip	i
