@@ -1,0 +1,9 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+30044	_glResetMinmax_ListExec	2	2	-	-
+30046	_glRotateX_ListExec	2	2	-	-
+30047	_glRotateY_ListExec	2	2	-	-
+30048	_glRotateZ_ListExec	2	2	-	-
+30049	_glScale_ListExec	2	2	-	-
+30051	_glStencilFunc_ListExec	2	2	-	-
+30052	_glStencilOp_ListExec	2	2	-	-
+30059	_glTranslate_ListExec	2	2	-	-

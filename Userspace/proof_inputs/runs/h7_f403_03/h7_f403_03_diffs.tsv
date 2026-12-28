@@ -1,0 +1,8 @@
+ROTDIFF	h7_f403_03	_glResetMinmax_ListExec
+ROTDIFF	h7_f403_03	_glRotateX_ListExec
+ROTDIFF	h7_f403_03	_glRotateY_ListExec
+ROTDIFF	h7_f403_03	_glRotateZ_ListExec
+ROTDIFF	h7_f403_03	_glScale_ListExec
+ROTDIFF	h7_f403_03	_glStencilFunc_ListExec
+ROTDIFF	h7_f403_03	_glStencilOp_ListExec
+ROTDIFF	h7_f403_03	_glTranslate_ListExec
