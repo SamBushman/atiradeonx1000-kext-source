@@ -12,7 +12,6 @@ GLDriver	IRInst__applyAbsModifier
 GLDriver	IRInst__getOperandRecord
 GLDriver	IRInst__getOperandSource
 GLDriver	IRInst__resetFields
-GLDriver	KhanPs__vslot21_appendRegisterBinding
 GLDriver	KhanPs__vslot96_installHardwareTables
 GLDriver	KhanVs__vslot22_appendRegisterBindingWithLaneArrays
 GLDriver	LoopHeader__getKindName
@@ -61,7 +60,6 @@ GLDriver	arbEmitRecord3Src_op04
 GLDriver	arbEmitRecord3Src_op0b
 GLDriver	arbEmitRecord3Src_op0c
 GLDriver	disjointSetFindRoot
-GLDriver	ffvpInitContextState
 GLDriver	ffvpSetOutputRoute
 GLDriver	fpilTranslateSourceWithSwizzle
 GLDriver	freeAndNullField
@@ -69,7 +67,6 @@ GLDriver	glGenFragmentShadersATI_impl
 GLDriver	gldResetProgramEntryDefaults
 GLDriver	gld_drawPixelsAtRasterPos
 GLDriver	gld_selectProgramCallback
-GLDriver	gld_setFragmentShaderConstants
 GLDriver	gld_transformClipPlanes
 GLDriver	ilRecordDefinedConstantPrimary
 GLDriver	ilRecordDefinedConstantSecondary

@@ -466,3 +466,6 @@ GLDriver	WriteMask__fromUsedComponents
 GLDriver	ffvpInitBuilderOutputSlots
 GLDriver	gldCopyProgramStreamState
 GLDriver	setSelectedConstantWord
+GLDriver	KhanPs__vslot21_appendRegisterBinding
+GLDriver	ffvpInitContextState
+GLDriver	gld_setFragmentShaderConstants
