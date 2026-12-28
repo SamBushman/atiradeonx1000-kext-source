@@ -29,3 +29,6 @@ CORRECTION (G audit): in the cf4d rot leg (cf4d_j419_vs_j423_rot.txt) args diffe
 
 ## j424 (h7_f424_abgr + h7_f424_abgrrep, ledger_abgr 99e36a49, spec 3f2f2082; G5 14:15; DONE, rc 0/0/0, md5 stable x2, local==G5)
 ABGR_EXT_Int and ByteFilter2: stock st/r3/digest/args identical on all 200 trials between run and same-spec repeat (head leg); ByteFilter2 also identical vs j419 cf4d. See abgr_j424_vs_rep_{head,rot}.txt (rot-leg arg3 stack-address differences, as above, are not data).
+
+## j428 (h7_f428_mp08 / mp07 and same-spec repeats h7_f428_mp08rep / mp07rep; G5 14:38; all DONE, rc 0/0/0, md5 stable x2, local==G5)
+Head leg stock st/r3/digest/args, run vs repeat: 0 differences on all rows of both ledgers (200 trials). Rot leg: st/r3/digest identical; args differ on 200 trials for the rot-leg rows whose partner arg carries a stack address (as in cf4d). Credits and non-credits: see the two j428 push messages.

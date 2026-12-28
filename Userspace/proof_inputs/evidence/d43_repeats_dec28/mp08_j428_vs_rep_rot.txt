@@ -1,0 +1,3 @@
+_gleCullQuad                       common 200  stock st diff   0 r3 diff   0 dg diff   0 args diff   0
+_gleModifyPixelDSDTMagVib          common 200  stock st diff   0 r3 diff   0 dg diff   0 args diff 200
+_gleModifyPixelHILO                common 200  stock st diff   0 r3 diff   0 dg diff   0 args diff 200
