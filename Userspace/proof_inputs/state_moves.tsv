@@ -2437,3 +2437,35 @@ VA	ava_get_driver_name	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H Dec 27 x
 VA	ava_get_image_descs	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H Dec 27 xsmp_va rerun fails gate (blocks-3/4-and-rot-both-normal-1/150); coordinator ruling Dec 27 23:30
 VA	ava_push_reservation_word	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H Dec 27 xsmp_va rerun fails gate (blocks-9/11-and-rot-both-normal-0/150); coordinator ruling Dec 27 23:30
 GLEngine	_gleEvalDomain1Coord	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H Dec 27 xrr2g04 rerun fails gate (stock-normal-28/100-and-rot-both-normal-0/100); coordinator ruling Dec 27 23:30
+GLEngine	_glBlendEquation_Exec	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	H Dec 27 xrr2g01 rerun real DT 100/100; coordinator ruling Dec 27 23:45; to G for consumer audit
+GLEngine	_glBlendFuncSeparate_Exec	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	H Dec 27 xrr2g01 rerun real DT 100/100; coordinator ruling Dec 27 23:45; to G for consumer audit
+GLEngine	_glCompressedTexImage1D_Exec	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	H Dec 27 xrr2g02 rerun real DT 100/100; coordinator ruling Dec 27 23:45; to G for consumer audit
+GLEngine	_glCompressedTexSubImage1D_Exec	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	H Dec 27 xrr2g02 rerun real DT 100/100; coordinator ruling Dec 27 23:45; to G for consumer audit
+GLEngine	_glLogicOp_Exec	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	H Dec 27 xrr2g02 rerun real DT 100/100; coordinator ruling Dec 27 23:45; to G for consumer audit
+GLEngine	_glMapGrid2d_Exec	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	H Dec 27 xrr2g02 rerun real DT 100/100; coordinator ruling Dec 27 23:45; to G for consumer audit
+GLEngine	_glShadeModel_Exec	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	H Dec 27 xrr2g01 rerun real DT 100/100; coordinator ruling Dec 27 23:45; to G for consumer audit
+GLEngine	_glTexGeni_Exec	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	H Dec 27 xrr2g03 rerun real DT 100/100; coordinator ruling Dec 27 23:45; to G for consumer audit
+GLEngine	_glTexGeniv_Exec	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	H Dec 27 xrr2g03 rerun real DT 100/100; coordinator ruling Dec 27 23:45; to G for consumer audit
+GLEngine	_glVertexAttrib1sARB_Exec	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	H Dec 27 xrr2g03 rerun real DT 22/100; coordinator ruling Dec 27 23:45; to G for consumer audit
+GLEngine	_glVertexAttrib1svARB_Exec	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	H Dec 27 xrr2g04 rerun real DT 24/100; coordinator ruling Dec 27 23:45; to G for consumer audit
+GLEngine	_glVertexAttrib2sARB_Exec	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	H Dec 27 xrr2g03 rerun real DT 19/100; coordinator ruling Dec 27 23:45; to G for consumer audit
+GLEngine	_glVertexAttrib2svARB_Exec	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	H Dec 27 xrr2g04 rerun real DT 34/100; coordinator ruling Dec 27 23:45; to G for consumer audit
+GLEngine	_glVertexAttrib3sARB_Exec	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	H Dec 27 xrr2g04 rerun real DT 14/100; coordinator ruling Dec 27 23:45; to G for consumer audit
+GLEngine	_glVertexAttrib3svARB_Exec	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	H Dec 27 xrr2g04 rerun real DT 18/100; coordinator ruling Dec 27 23:45; to G for consumer audit
+GLEngine	_glVertexAttrib4NbvARB_Exec	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	H Dec 27 xrr2g04 rerun real DT 23/100; coordinator ruling Dec 27 23:45; to G for consumer audit
+GLEngine	_glVertexAttrib4NivARB_Exec	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	H Dec 27 xrr2g04 rerun real DT 27/100; coordinator ruling Dec 27 23:45; to G for consumer audit
+GLEngine	_glVertexAttrib4NsvARB_Exec	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	H Dec 27 xrr2g04 rerun real DT 16/100; coordinator ruling Dec 27 23:45; to G for consumer audit
+GLEngine	_glVertexAttrib4NuivARB_Exec	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	H Dec 27 xrr2g04 rerun real DT 23/100; coordinator ruling Dec 27 23:45; to G for consumer audit
+GLEngine	_glVertexAttrib4bvARB_Exec	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	H Dec 27 xrr2g04 rerun real DT 25/100; coordinator ruling Dec 27 23:45; to G for consumer audit
+GLEngine	_glVertexAttrib4ivARB_Exec	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	H Dec 27 xrr2g04 rerun real DT 22/100; coordinator ruling Dec 27 23:45; to G for consumer audit
+GLEngine	_glVertexAttrib4sARB_Exec	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	H Dec 27 xrr2g04 rerun real DT 27/100; coordinator ruling Dec 27 23:45; to G for consumer audit
+GLEngine	_glVertexAttrib4svARB_Exec	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	H Dec 27 xrr2g04 rerun real DT 21/100; coordinator ruling Dec 27 23:45; to G for consumer audit
+GLEngine	_glVertexAttrib4uivARB_Exec	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	H Dec 27 xrr2g04 rerun real DT 17/100; coordinator ruling Dec 27 23:45; to G for consumer audit
+GLEngine	_glWeightfvARB_Exec	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	H Dec 27 xrr2g03 rerun real DT 49/100; coordinator ruling Dec 27 23:45; to G for consumer audit
+GLEngine	_glWeightsvARB_Exec	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	H Dec 27 xrr2g03 rerun real DT 55/100; coordinator ruling Dec 27 23:45; to G for consumer audit
+GLEngine	_glWeightubvARB_Exec	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	H Dec 27 xrr2g03 rerun real DT 48/100; coordinator ruling Dec 27 23:45; to G for consumer audit
+GLEngine	_glWeightuivARB_Exec	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	H Dec 27 xrr2g03 rerun real DT 56/100; coordinator ruling Dec 27 23:45; to G for consumer audit
+GLEngine	_glWeightusvARB_Exec	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	H Dec 27 xrr2g03 rerun real DT 56/100; coordinator ruling Dec 27 23:45; to G for consumer audit
+GLEngine	_gleGetSeparableFilter	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	H Dec 27 xrr2g04 rerun real DT 99/100; coordinator ruling Dec 27 23:45; to G for consumer audit
+GLEngine	_gleImagingPackData	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	H Dec 27 xrr2g04 rerun real DT 100/100; coordinator ruling Dec 27 23:45; to G for consumer audit
+GLEngine	_gleInvertMatrices	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	H Dec 27 xrr2g01 rerun real DT 64/100; coordinator ruling Dec 27 23:45; to G for consumer audit
