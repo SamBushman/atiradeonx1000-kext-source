@@ -1,0 +1,4 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict
+_glAreTexturesResident_Exec	100	0	69	0	100	69	23/35	90fc8,90fd4,90ff0,90ffc,91074,91094	fail
+_glBindVertexArrayEXT_Exec	100	0	48	0	52	0	8/9	abd58	fail
+_glDeleteLists_Exec	100	0	64	0	100	64	12/14	4362c,43638	fail

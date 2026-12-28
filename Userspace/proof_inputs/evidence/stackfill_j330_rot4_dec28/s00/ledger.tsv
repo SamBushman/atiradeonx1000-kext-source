@@ -1,0 +1,4 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+20070	_glAreTexturesResident_Exec	90f7c	a3890	416	nnpn	i
+20006	_glBindVertexArrayEXT_Exec	abcdc	c27d0	168	ni	i
+20063	_glDeleteLists_Exec	435e8	476b0	228	nin	i
