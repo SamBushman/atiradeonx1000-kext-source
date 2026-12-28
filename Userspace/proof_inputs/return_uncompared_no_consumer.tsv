@@ -547,3 +547,10 @@ GLEngine	_glTexGenf_Exec	Userspace/proof_inputs/evidence/j297_dec28/README.md	SL
 GLEngine	_gleSetEnable_SCISSOR_TEST	Userspace/proof_inputs/evidence/j312_scissor_dec28/README.md	SLOT-ONLY
 libGLProgrammability	TParseContext__initializeExtensionBehavior	Userspace/proof_inputs/evidence/j312_scissor_dec28/README.md	NO-READ
 libGLProgrammability	_PopEofSrc	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	NO-READ
+GLDriver	arbEmitRecord1Src_op43	Userspace/proof_inputs/evidence/arbrec_ruc_dec28/static_sites/per_slot_table.tsv	STATIC-CALLSITES-COMPLETE (G per_slot_table 57d62117a)
+GLDriver	arbEmitRecord1Src_op47	Userspace/proof_inputs/evidence/arbrec_ruc_dec28/static_sites/per_slot_table.tsv	STATIC-CALLSITES-COMPLETE (G per_slot_table 57d62117a)
+GLDriver	arbEmitRecord2Src_op01	Userspace/proof_inputs/evidence/arbrec_ruc_dec28/static_sites/per_slot_table.tsv	STATIC-CALLSITES-COMPLETE (G per_slot_table 57d62117a)
+GLDriver	arbEmitRecord2Src_op03	Userspace/proof_inputs/evidence/arbrec_ruc_dec28/static_sites/per_slot_table.tsv	STATIC-CALLSITES-COMPLETE (G per_slot_table 57d62117a)
+GLDriver	arbEmitRecord2Src_op4f	Userspace/proof_inputs/evidence/arbrec_ruc_dec28/static_sites/per_slot_table.tsv	STATIC-CALLSITES-COMPLETE (G per_slot_table 57d62117a)
+GLDriver	arbEmitRecord3Src_op04	Userspace/proof_inputs/evidence/arbrec_ruc_dec28/static_sites/per_slot_table.tsv	STATIC-CALLSITES-COMPLETE (G per_slot_table 57d62117a)
+GLDriver	arbEmitRecord3Src_op44	Userspace/proof_inputs/evidence/arbrec_ruc_dec28/static_sites/per_slot_table.tsv	STATIC-CALLSITES-COMPLETE (G per_slot_table 57d62117a)

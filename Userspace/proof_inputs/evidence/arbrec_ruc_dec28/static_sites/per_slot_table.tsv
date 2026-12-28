@@ -1,0 +1,20 @@
+slot	call_sites_stock	call_sites_head	uncovered_stock	uncovered_head	noncall_data_loads_stock/head	escape_rows_stock/head	live_observed	verdict
+1Src_op02	39	37	0	0	0/0	0/2	yes	CALL-SITES-ALL-COVERED; residual escape rows in Compiler__initStaticLocals (unproven non-ctx struct) -> NOT-ESTABLISHED unless coordinator accepts residual
+1Src_op0e	1	1	0	0	2/2	1/3	no	CALL-SITES-ALL-COVERED; residual escape rows in Compiler__initStaticLocals,gldGrowProgramHashTable (unproven non-ctx struct) -> NOT-ESTABLISHED unless coordinator accepts residual
+1Src_op43	2	2	0	0	1/1	0/0	yes	COMPLETE (every call site covered; residual loads are data-only: compare/hash/bit ops)
+1Src_op47	2	2	0	0	3/5	0/0	no	COMPLETE (every call site covered; residual loads are data-only: compare/hash/bit ops)
+1Src_op49	11	12	0	0	3/2	1/1	no	CALL-SITES-ALL-COVERED; residual escape rows in gld_compileILProgram (unproven non-ctx struct) -> NOT-ESTABLISHED unless coordinator accepts residual
+1Src_op4b	1	1	0	0	1/1	1/0	no	CALL-SITES-ALL-COVERED; residual escape rows in gldLookupProgramVariant (unproven non-ctx struct) -> NOT-ESTABLISHED unless coordinator accepts residual
+2Src_op01	78	82	0	0	0/0	0/0	yes	COMPLETE (every call site covered; residual loads are data-only: compare/hash/bit ops)
+2Src_op02	48	50	0	0	0/0	1/0	no	CALL-SITES-ALL-COVERED; residual escape rows in evsFoldConstantMoves (unproven non-ctx struct) -> NOT-ESTABLISHED unless coordinator accepts residual
+2Src_op03	8	8	0	0	0/0	0/0	no	COMPLETE (every call site covered; residual loads are data-only: compare/hash/bit ops)
+2Src_op07	4	4	0	0	7/7	8/8	no	CALL-SITES-ALL-COVERED; residual escape rows in evsFoldConstantMoves,gldGrowProgramHashTable,gldLookupProgramVariant (unproven non-ctx struct) -> NOT-ESTABLISHED unless coordinator accepts residual
+2Src_op08	0	0	0	0	0/0	2/2	no	NO-CALL-SITE-FOUND (NOT-ESTABLISHED; callers unknown)
+2Src_op09	2	2	0	0	2/3	1/0	no	CALL-SITES-ALL-COVERED; residual escape rows in gldLookupProgramVariant (unproven non-ctx struct) -> NOT-ESTABLISHED unless coordinator accepts residual
+2Src_op0a	0	0	0	0	3/3	0/0	no	NO-CALL-SITE-FOUND (NOT-ESTABLISHED; callers unknown)
+2Src_op45	1	1	0	0	0/0	1/3	no	CALL-SITES-ALL-COVERED; residual escape rows in Compiler__initStaticLocals,gldGrowProgramHashTable (unproven non-ctx struct) -> NOT-ESTABLISHED unless coordinator accepts residual
+2Src_op4f	1	1	0	0	1/1	0/0	yes	COMPLETE (every call site covered; residual loads are data-only: compare/hash/bit ops)
+3Src_op04	42	44	0	0	0/0	0/0	yes	COMPLETE (every call site covered; residual loads are data-only: compare/hash/bit ops)
+3Src_op0b	1	1	0	0	0/0	2/0	no	CALL-SITES-ALL-COVERED; residual escape rows in extvsOptimizeProgram,gld_emitFormatConvertTokens (unproven non-ctx struct) -> NOT-ESTABLISHED unless coordinator accepts residual
+3Src_op0c	2	2	0	0	0/0	0/2	no	CALL-SITES-ALL-COVERED; residual escape rows in Compiler__initStaticLocals (unproven non-ctx struct) -> NOT-ESTABLISHED unless coordinator accepts residual
+3Src_op44	4	4	0	0	1/1	0/0	no	COMPLETE (every call site covered; residual loads are data-only: compare/hash/bit ops)

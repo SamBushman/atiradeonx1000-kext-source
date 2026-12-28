@@ -161,16 +161,13 @@ GLDriver	_gldModifyTexture	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	_gldSetMemoryPluginData	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	arbEmitRecord1Src_op02	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	arbEmitRecord1Src_op0e	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
-GLDriver	arbEmitRecord1Src_op47	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	arbEmitRecord1Src_op4b	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
-GLDriver	arbEmitRecord2Src_op01	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	arbEmitRecord2Src_op02	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	arbEmitRecord2Src_op07	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	arbEmitRecord2Src_op08	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	arbEmitRecord2Src_op09	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	arbEmitRecord2Src_op0a	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	arbEmitRecord2Src_op45	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
-GLDriver	arbEmitRecord3Src_op04	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	arbEmitRecord3Src_op0b	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	arbIrPrintPrecisionSuffix	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	arbProgramFindIndex	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
