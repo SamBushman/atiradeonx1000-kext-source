@@ -1,0 +1,5 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b1e0
+1148	isOutputScaleValue	10aafc	10aafc	68	d	i
+1149	outputScaleExponent	10ab40	10ab40	76	d	i
+1168	HwLimits__dtor_10db58	10db58	10db58	128	p	v
+1183	RegKind__laneSourceCount	10e368	10e368	76	n	i

@@ -1,0 +1,9 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b1e0
+2052	IRPseudo__getKindName	1cd7bc	1cd7bc	28	-	i
+2065	IRInst__dtor_1cdba4	1cdba4	1cdba4	84	p	i
+2123	IRLoopStart__getKindName	1cec50	1cec50	28	-	i
+2203	HwLimits__deleting_dtor	1cffc8	1cffc8	36	p	i
+2204	HwLimits__vslot7_initInterpolatorTypeDescriptor	1d0000	1d0000	32	p	i
+2205	HwLimits__vslot40_initTypeDescriptorB	1d0070	1d0070	32	p	i
+2206	HwLimits__vslot70_initExportValueTypeDescriptor	1d014c	1d014c	32	p	i
+2208	HwChip__deleting_dtor	1d01d4	1d01d4	36	p	i

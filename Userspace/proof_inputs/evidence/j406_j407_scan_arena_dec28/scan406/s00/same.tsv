@@ -1,0 +1,7 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b1e0
+48	textPrintSignedDecimal	cdf0	cdf0	156	pn	i
+65	gld_drawPixelsDispatch	199a0	199a0	68	iiiiiiiin	i
+118	gldTrimVertexCountToPrimitive	2bea0	2bea0	116	inn	i
+149	gldRendererFamilyString	391d0	391d0	28	-	i
+342	gldLodBiasToFixed	86930	86930	204	idd	i
+475	gld_storeConstantVec4	b4f50	b4f50	180	iiiiiiidddd	i

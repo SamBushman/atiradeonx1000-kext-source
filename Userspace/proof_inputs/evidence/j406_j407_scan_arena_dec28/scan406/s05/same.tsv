@@ -1,0 +1,10 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b1e0
+2744	IrRet__deleting_dtor	1d7874	1d7874	52	p	i
+2776	KhanPs__dtor	1d83b4	1d83b4	52	p	i
+2780	KhanVs__dtor_1d8548	1d8548	1d8548	52	p	i
+2787	ThreadModel__deleting_dtor	1d87a8	1d87a8	56	p	i
+2789	ResourceModel__dtor	1d8874	1d8874	36	p	i
+2790	R300SchedModel__dtor	1d8944	1d8944	72	p	i
+2792	R300VSchedModel__deleting_dtor	1d8a5c	1d8a5c	72	p	i
+2796	FudoPs__dtor	1d8bc0	1d8bc0	68	p	i
+2798	R520SchedModel__dtor	1d8c70	1d8c70	68	p	i
