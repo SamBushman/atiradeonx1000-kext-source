@@ -78,6 +78,13 @@ def _load_ctlpend(R):
         for l in open(p):
             q = l.rstrip('\n').split('\t')
             if len(q) >= 3 and not l.startswith('#'): CTLPEND[(q[0], q[1])] = q[2]
+RELABEL = {}   # state_relabel.tsv: corpus function PROVEN-STATIC->PROVEN-SEMANTIC evidence note (lateral, within strict)
+def _load_relabel(R):
+    p = os.path.join(R, 'Userspace', 'proof_inputs', 'state_relabel.tsv')
+    if os.path.exists(p):
+        for l in open(p):
+            q = l.rstrip('\n').split('\t')
+            if len(q) >= 4 and not l.startswith('#'): RELABEL[(q[0], q[1])] = (q[2], q[3])
 def _load_excl(R):
     p = os.path.join(R, 'Userspace', 'proof_inputs', 'excl_rows.tsv')
     if os.path.exists(p):
@@ -188,7 +195,7 @@ def main():
     _load_excl(R); _load_ctlpend(R)
     _load_noctl(R)
     _load_notes(R); _load_unreached(R)
-    _load_explained(R); _load_two(R, 'simulated_tier.tsv', SIMTIER); _load_two(R, 'control_trial_excluded.tsv', EXCT); _load_two(R, 'spec_closures.tsv', SPECCL); _load_dir(R); _load_two(R, 'image_stale.tsv', STALE); _load_two(R, 'run_mode_unverified.tsv', RMU); _load_two(R, 'image_d230.tsv', IMG2)
+    _load_explained(R); _load_two(R, 'simulated_tier.tsv', SIMTIER); _load_two(R, 'control_trial_excluded.tsv', EXCT); _load_two(R, 'spec_closures.tsv', SPECCL); _load_dir(R); _load_two(R, 'image_stale.tsv', STALE); _load_relabel(R); _load_two(R, 'run_mode_unverified.tsv', RMU); _load_two(R, 'image_d230.tsv', IMG2)
     _cp = os.path.join(R, 'Userspace', 'proof_inputs', 'gleng_changed_11fe9981.txt')
     if os.path.exists(_cp): CHG.update(x.strip() for x in open(_cp) if x.strip())
     _cp2 = os.path.join(R, 'Userspace', 'proof_inputs', 'gleng_changed_3b8fd502_to_3e00644a.txt')
@@ -810,6 +817,7 @@ def main():
             f['notes'] = [n for n in f['notes'] if not n.startswith('DIFF in a head')] + [q[3]]; f['evid'].extend(q[4].split(';')); st = q[2]
         if st in CLOSED and (f['corpus'], f['name']) in CTLPEND:
             f['notes'].append(CTLPEND[(f['corpus'], f['name'])]); st = 'COVERED-CONTROLS-PENDING'
+        if st == 'PROVEN-STATIC' and (f['corpus'], f['name']) in RELABEL: f['notes'].append(RELABEL[(f['corpus'], f['name'])][1]); f['evid'].append(RELABEL[(f['corpus'], f['name'])][0]); st = 'PROVEN-SEMANTIC'
         _un = _unreached_note((f['corpus'], f['name']))
         if _un and st not in CLOSED: f['notes'].append(_un)      # a closed row was proved/run over the whole function: the old unreached claim is superseded
         f['state'] = st

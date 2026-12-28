@@ -1,0 +1,2 @@
+#corpus	function	evidence	note
+libGL	dyld_stub_binding_helper	Userspace/proof_inputs/evidence/libgl_toolchain/README.md;Userspace/proof_inputs/evidence/libgl_toolchain/decode_out.txt	PROVEN-SEMANTIC by PIC-role decode (G c2a5317ed): 12-word PIC sequence of identical shape; the 4 differing words are PIC displacements that resolve to the same two slots by role (__dyld+0 holding 0x8fe01000, __data+0); stock __data word 0x92f27000 is prebinding-filled, 0 in head 6b3df3d6 (code-identical to d387cb69); not static IDENT
