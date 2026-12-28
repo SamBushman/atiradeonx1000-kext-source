@@ -1,0 +1,1 @@
+type=solo trials=100 ledger=/Users/bushmas/rung3/gld6/solin/so_rz_s00.tsv

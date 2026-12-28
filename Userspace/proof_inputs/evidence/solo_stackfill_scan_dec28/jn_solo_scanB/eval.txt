@@ -1,0 +1,12 @@
+sctx_s00 stock rc ['0', '0', '0'] trial-lines F0 1100 F5 1100 Ff 1100 keymismatch 0
+sctx_s00 head rc ['0', '0', '0'] trial-lines F0 1100 F5 1100 Ff 1100 keymismatch 0
+srz_s00 stock rc ['0', '0', '0'] trial-lines F0 5000 F5 5000 Ff 5000 keymismatch 0
+srz_s00 head rc ['0', '0', '0'] trial-lines F0 5000 F5 5000 Ff 5000 keymismatch 0
+srz_s01 stock rc ['0', '0', '0'] trial-lines F0 4900 F5 4900 Ff 4900 keymismatch 0
+srz_s01 head rc ['0', '0', '0'] trial-lines F0 4900 F5 4900 Ff 4900 keymismatch 0
+rows scanned (side,row): 216 rows flagged: 4 not run: []
+rows with <20 stock-normal trials (low coverage): 90
+FLAG head gld_drawPixelsAtRasterPos legs ['F5', 'Ff'] example (18, 0)
+FLAG head vsDisassemble legs ['F5', 'Ff'] example (92, 0)
+FLAG stock gld_drawPixelsAtRasterPos legs ['F5', 'Ff'] example (18, 0)
+FLAG stock vsDisassemble legs ['F5', 'Ff'] example (92, 0)
