@@ -1,0 +1,4 @@
+_glProgramEnvParameter4dARB_Comp _glUniform3fARB_CompExec verdict NO-LEADERS rot_dt 60 rot_both 60 informative 60
+_glProgramEnvParameter4dARB_Comp _glVertex4d_Comp verdict NO-LEADERS rot_dt 60 rot_both 60 informative 60
+_glProgramEnvParameter4dARB_Comp _glMaterialf_CompExec verdict NO-LEADERS rot_dt 60 rot_both 60 informative 60
+_glProgramEnvParameter4dARB_Comp _glTexGend_CompExec verdict NO-LEADERS rot_dt 60 rot_both 60 informative 60

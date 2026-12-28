@@ -1,0 +1,4 @@
+_glIndexd_Exec _glFogf_CompExec verdict NO-LEADERS rot_dt 0 rot_both 120 informative 120
+_glIndexd_Exec _glPointSize_CompExec verdict NO-LEADERS rot_dt 0 rot_both 120 informative 120
+_glIndexd_Exec _glLightModelf_CompExec verdict NO-LEADERS rot_dt 0 rot_both 120 informative 120
+_glIndexd_Exec _glPixelTransferf_CompExec verdict NO-LEADERS rot_dt 0 rot_both 120 informative 120

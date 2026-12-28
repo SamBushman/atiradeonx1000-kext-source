@@ -1,0 +1,4 @@
+_glIndexd_Exec _glTexCoord1d_Exec verdict NO-LEADERS rot_dt 0 rot_both 120 informative 120
+_glIndexd_Exec _glTexCoord2d_Exec verdict NO-LEADERS rot_dt 0 rot_both 120 informative 120
+_glIndexd_Exec _glMultiTexCoord1d_Exec verdict NO-LEADERS rot_dt 0 rot_both 120 informative 120
+_glIndexd_Exec _glPointSize_CompExec verdict NO-LEADERS rot_dt 0 rot_both 120 informative 120

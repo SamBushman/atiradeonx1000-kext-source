@@ -9,7 +9,8 @@ import sys,re,collections
 sys.path.insert(0,'/home/sam/g5logs/g181/emu')
 import emurun as e
 from capstone import *
-img,side,slots_s,REG=sys.argv[1:5]; slots=[int(x,16) for x in slots_s.split(',')]
+img,side,slots_s,REG=sys.argv[1:5]; FNROOTS=slots_s[3:].split(',') if slots_s.startswith('fn:') else []
+slots=[] if FNROOTS else [int(x,16) for x in slots_s.split(',')]
 I=e.Img(img,0); md=Cs(CS_ARCH_PPC,CS_MODE_32|CS_MODE_BIG_ENDIAN)
 import threading; sys.setrecursionlimit(200000); threading.stack_size(512*1024*1024)
 _sec={x[0]:x for x in I.sects}
@@ -141,6 +142,23 @@ for p,(i,rd,wr,k) in DEC.items():
     if i.mnemonic=='lwz':
         mm=re.match(r'^(r\d+), (-?0x[0-9a-f]+|-?\d+)\((r\d+)\)$',i.op_str)
         if mm: slotloads[imm(mm.group(2))].append((p,mm.group(1)))
+import os
+EXCL=collections.Counter()
+def base_of(p):
+    mm=re.match(r'^(r\d+), (-?0x[0-9a-f]+|-?\d+)\((r\d+)\)$',DEC[p][0].op_str); return mm.group(3) if mm else None
+def from_table(p):
+    if not os.environ.get('TBLFILTER'): return True
+    b=base_of(p); q=p-4
+    for _ in range(40):
+        if q not in DEC: return False
+        i=DEC[q][0]
+        mm=re.match(r'^(r\d+), (-?0x[0-9a-f]+|-?\d+)\((r\d+)\)$',i.op_str) if i.mnemonic=='lwz' else None
+        if mm and mm.group(1)==b:
+            return imm(mm.group(2)) in (0x4680,0x4684,0x4688,0x468c)
+        if i.mnemonic in('or','andc','and','mr') and i.op_str.split(',')[0].strip()==b: return True
+        if i.mnemonic in('blr',): return False
+        q-=4
+    return False
 def ctr_slot(p):
     q=p-4; rx=None
     for _ in range(16):
@@ -222,7 +240,7 @@ def closure(fn,reg,path,out):
     memo[key]='PENDING'
     nm=ENTRY.get(fn) or SYM.get(fn) or (encl(fn) or (0,0,'?'))[2]
     res=set()
-    if API.match(nm) and not NONVOID.match(nm): res.add('TERMINAL-API-VOID:%s'%nm); memo[key]=res; return res
+    if API.match(nm) and not NONVOID.match(nm) and path: res.add('TERMINAL-API-VOID:%s'%nm); memo[key]=res; return res
     nsrc=0
     srcs=[fn]+([fn-4] if (side=='stock' and (fn-4) in ENTRY and ENTRY.get(fn,'').endswith('_body')) else [])
     for fx in srcs:
@@ -237,6 +255,7 @@ def closure(fn,reg,path,out):
             if gf is not None and gf!=fn: res|=closure(gf,reg,path+[nm],out)
         for off,site in installs.get(fx,[]):
             for p,rx in slotloads.get(off,[]):
+                if not from_table(p): EXCL[off]+=1; continue
                 cs=callsite_of_load(p,rx)
                 if cs is None: res.add('UNRESOLVED-LOAD@%x(slot %x)'%(p,off)); continue
                 nsrc+=1
@@ -247,7 +266,7 @@ def closure(fn,reg,path,out):
 def handle(ev,reg,path,out,where):
     res=set()
     for x in ev:
-        if x.startswith('READ'): res.add('CONSUMER %s via %s'%(x,where))
+        if x.startswith('READ'): res.add('CONSUMER %s via %s [path %s]'%(x,where,'<-'.join(path[-8:])))
         elif x.startswith('WRITE'): pass
         elif x.startswith('RETEV') or x.startswith('TAILI'):
             gf=int(x.split('#')[1].split(':')[0],16)
@@ -262,8 +281,14 @@ def handle(ev,reg,path,out,where):
 def main():
     # roots
     total=set()
+    for nmr in FNROOTS:
+        fa=[a for a,n in SYM.items() if n==nmr]+[a for a,n in ENTRY.items() if n==nmr]
+        if not fa: total.add('UNKNOWN-FN@'+nmr); continue
+        for a in fa:
+            r=closure(a,REG,[],None); print('ROOT fn %s@%x: %d result items'%(nmr,a,len(r))); total|=r
     for off in slots:
         for p,rx in slotloads.get(off,[]):
+            if not from_table(p): continue
             cs=callsite_of_load(p,rx)
             if cs is None: total.add('UNRESOLVED-LOAD@%x'%p); continue
             if DEC[cs][0].mnemonic=='bctr':
