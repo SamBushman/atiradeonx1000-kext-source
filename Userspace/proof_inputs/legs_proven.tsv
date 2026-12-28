@@ -152,3 +152,4 @@ gld_h7_f362_p4	j288/j290 job script runs head (fnfuzz_cov), same-copy and rot in
 gld_h7_f304_sib_g07	j288/j290 job script runs head (fnfuzz_cov), same-copy and rot in one script with one env block (LISTDIFFS/COVBLOCKS/COVOUT differ per leg); no .legs files; inflight "sup started", rc 0 0 0
 gld_h7_f372_endloop200	j288/j290 job script runs head (fnfuzz_cov), same-copy and rot in one script with one env block (LISTDIFFS/COVBLOCKS/COVOUT differ per leg); no .legs files; inflight "sup started", rc 0 0 0
 gld_h7_f379_program13	j288/j290 job script runs head (fnfuzz_cov), same-copy and rot in one script with one env block (LISTDIFFS/COVBLOCKS/COVOUT differ per leg); no .legs files; inflight "sup started", rc 0 0 0
+gld_h7_fj388_edd98	j288/j290 job script runs head (fnfuzz_cov), same-copy and rot in one script with one env block (LISTDIFFS/COVBLOCKS/COVOUT differ per leg); no .legs files; inflight "sup started", rc 0 0 0
