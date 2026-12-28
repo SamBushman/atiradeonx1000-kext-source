@@ -1,0 +1,4 @@
+ROTDIFF	gleng_h7_f363_le6	_glCallList_ListExec
+ROTDIFF	gleng_h7_f363_le6	_glColor4_ListExec
+ROTDIFF	gleng_h7_f363_le6	_glFrustum_ListExec
+ROTDIFF	gleng_h7_f363_le6	_glRotateXYZ_ListExec

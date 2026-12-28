@@ -1,0 +1,5 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+30004	_glColor4_ListExec	43fa8	48010	92	ipdddddddd	i
+30102	_glRotateXYZ_ListExec	85158	961e0	644	iiddddddddddddd	i
+30100	_glFrustum_ListExec	68030	73bf0	360	iiddddddddddd	i
+30002	_glCallList_ListExec	6299c	6d790	40	ipdddddddd	i

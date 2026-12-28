@@ -1,0 +1,5 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+30004	_glColor4_ListExec	3	3	-	-
+30102	_glRotateXYZ_ListExec	9	9	-	-
+30100	_glFrustum_ListExec	7	7	-	-
+30002	_glCallList_ListExec	2	2	-	-

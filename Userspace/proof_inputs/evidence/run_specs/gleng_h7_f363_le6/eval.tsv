@@ -1,0 +1,7 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict
+_glColor4_ListExec	100	0	53	0	53	53	3/3	-	PASS
+_glColor3_ListExec	100	0	46	0	46	0	3/3	-	fail
+_glRotateXYZ_ListExec	100	0	100	0	100	100	9/9	-	PASS
+_glFrustum_ListExec	100	0	100	0	100	36	7/7	-	PASS
+_glCallList_ListExec	100	0	26	0	100	26	2/2	-	PASS
+_glOrtho_ListExec	100	0	100	0	100	0	7/7	-	fail
