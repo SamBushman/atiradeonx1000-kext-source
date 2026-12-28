@@ -405,6 +405,13 @@ def main():
             if l.startswith('#') or len(q) < 4: continue
             if not os.path.exists(os.path.join(R, q[2])): sys.exit('proof_ledger: return_uncompared_no_consumer.tsv %s %s: evidence file %s missing' % (q[0], q[1], q[2]))
             RUC[(q[0], q[1])] = 'RETURN-UNCOMPARED-NO-CONSUMER (credit run typed v/-: r3 not compared; G consumer audit class %s: no reader of r3; inclusive line only, never strict) [evidence %s]' % (q[3], q[2])
+    RLEFT = {}
+    _rl = os.path.join(PI, 'return_leftover_to_ruc.tsv')
+    if os.path.exists(_rl):
+        for l in open(_rl):
+            q = l.rstrip('\n').split('\t')
+            if l.startswith('#') or len(q) < 4: continue
+            RLEFT[(q[0], q[1])] = 'RETURN-UNCOMPARED-NO-CONSUMER (strict credit rested on runs typed v/- that compare no defined register; G retclass %s: r3/f1 is a leftover/passthrough; inclusive line only, never strict) [evidence %s]' % (q[3], q[2])
     FAD = {}
     _fd = os.path.join(PI, 'forced_arm_rows.tsv')   # coordinator Dec 19: closure that needs forced-arm data pokes (same poke on both images, sc control 0) gets its OWN inclusive line, never strict. columns: corpus function evidence_file note
     if os.path.exists(_fd):
@@ -469,9 +476,17 @@ def main():
             names = [x[1] for x in sl]
             # ret-type ingest check (coordinator Dec 19): a ledger row typed v where the stock audit (ret_need.tsv) says r3/f1 is defined cannot credit
             retref = set()
+            _dr = globals().get('_DASHREF')
+            if _dr is None:
+                _dr = set(); _dp = os.path.join(PI, 'return_dash_refuse.tsv')
+                if os.path.exists(_dp):
+                    for _l in open(_dp):
+                        _q = _l.rstrip('\n').split('\t')
+                        if not _l.startswith('#') and len(_q) >= 2: _dr.add((_q[0], _q[1]))
+                globals()['_DASHREF'] = _dr
             for x in sl:
                 nd = RETNEED.get((corpus, x[1]))
-                if (nd in ('i', 'd') and x[-1] == 'v') or (nd == 'd' and x[-1] == 'i'):   # reverse check (coordinator Dec 20): typed i where stock returns a double in f1
+                if (nd in ('i', 'd') and (x[-1] == 'v' or (x[-1] == '-' and (corpus, x[1]) in _dr))) or (nd == 'd' and x[-1] == 'i'):   # reverse check (coordinator Dec 20): typed i where stock returns a double in f1
                     retref.add(x[1])
             if retref:
                 RETREFUSED.append((run_id, corpus, sorted(retref)))
@@ -798,6 +813,7 @@ def main():
         if kk in FPT and st not in CLOSED + ('DEVIATION-TESTED',): f['notes'].append(FPT[kk]); st = 'FAULT-PATH-TESTED'
         if kk in CFU and st not in CLOSED + ('DEVIATION-TESTED',): f['notes'].append(CFU[kk]); st = 'CONSTANT-FOLDED-UNREACHABLE'
         if kk in RUC and st not in CLOSED + ('DEVIATION-TESTED',): f['notes'].append(RUC[kk]); st = 'RETURN-UNCOMPARED-NO-CONSUMER'
+        if kk in RLEFT and st in CLOSED: f['notes'].append(RLEFT[kk]); st = 'RETURN-UNCOMPARED-NO-CONSUMER'
         if kk in FAD and st in CLOSED: f['notes'].append(FAD[kk]); st = 'FORCED-ARM-DATA-POKE'
         if kk in DDU and st in CLOSED + ('COVERED-SHORT-EXTENT',): f['notes'].append(DDU[kk]); f['ddu'] = True; st = 'DEVIATION-TESTED'
         if f['corpus'] == 'GLEngine' and CHG:

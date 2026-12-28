@@ -1,726 +1,257 @@
-#corpus	function	class (strict rows with unmeasured-return runs under review; coordinator Dec 28)
-GA	__GetBeamPosition	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLDriver	Arena__allocZeroed	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLDriver	Compiler__setDefaultOptions	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLDriver	IRInst__findSameClassNode	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLDriver	IRInst__storeInvertedDestMask	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLDriver	KhanPs__vslot35_publishLimitsAndBindingTables	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLDriver	LaneStack__topFitsLaneCount	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLDriver	Lane__isValid	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLDriver	Lane__remapValue	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLDriver	LoopFooter__getKindName	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLDriver	LoopHeader__getKindName	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLDriver	LoopInfo__init	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLDriver	OpcodeSetup__mode5	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLDriver	OpcodeSetup__mode8	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLDriver	R300VMachineAssembler__vslot44_endLoopBody	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLDriver	R300VMachineAssembler__vslot46_leaveLoop	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLDriver	TempValue__ctor_124938	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLDriver	TempValue__ctor_124e04	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLDriver	Vector__elementRefGrow	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLDriver	Vector__insertAt	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLDriver	VertexRegister__ctor_1248a0	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLDriver	VertexRegister__ctor_1248ec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLDriver	arbEmitRecord2Src_op08	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLDriver	arbEmitRecord2Src_op0a	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLDriver	arbProgramFindIndex	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLDriver	ffvpInitBuilderOutputSlots	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLDriver	gld_drawPixelsAtRasterPos	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLDriver	gld_setFragmentShaderConstants	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLDriver	laneBytes__mapTwoThreeToOne	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLDriver	lanesToRgbMask	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLDriver	pairIndex	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLDriver	recordCombinedWriteMask	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_LFSParserCreate	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_LFSParserFree	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_LFSParserRewind	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_LFSStreamChunkCreateFromChunk	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_LFSStreamCreate	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glActiveTexture_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glAlphaFunc_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glBeginQuery_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glBindProgramARB_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glBindTexture_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glBindVertexArrayEXT_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glBindVertexArrayEXT_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glBlendColor_Comp	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glBlendColor_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glBlendEquationSeparateEXT_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glBlendEquation_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glBlendFuncSeparate_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glBlendFunc_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glCallLists_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glCallLists_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glClearAccum_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glClearColor_Comp	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glClearColor_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glClearDepth_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glClearDepth_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glClearIndex_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glClearIndex_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glClearStencil_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glClearStencil_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glColor3bv_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glColor3dv_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glColor3i_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glColor3iv_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glColor3sv_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glColor3uiv_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glColor4bv_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glColor4d_Comp	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glColor4dv_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glColor4f_Comp	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glColor4iv_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glColor4sv_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glColor4uiv_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glColorMask_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glColorSubTable_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glColorTableParameteriv_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glCombinerOutputNV_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glCombinerParameterfNV_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glCombinerParameterfNV_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glCombinerParameteriNV_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glCombinerStageParameterfvNV_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glCopyColorSubTable_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glCopyColorSubTable_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glCopyTexImage1D_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glCopyTexImage2D_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glCopyTexSubImage1D_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glCopyTexSubImage1D_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glCopyTexSubImage2D_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glCopyTexSubImage3D_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glCullFace_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glDepthBoundsEXT_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glDepthFunc_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glDepthFunc_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glDepthMask_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glDepthRange_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glDrawArrays_STD_Exec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glDrawBuffer_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glDrawElements_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glEdgeFlag_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glEndQuery_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glFinalCombinerInputNV_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glFinishFenceAPPLE_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glFogCoord_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glFogCoordd_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glFogCoorddv_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glFogCoordf_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glFogf_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glFogi_Comp	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glFogi_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glFogiv_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glFrontFace_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glFrontFace_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glHistogram_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glIndexMask_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glIndex_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glIndexd_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glIndexdv_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glIndexf_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glIndexub_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glIndexubv_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glInitNames_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glInitNames_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glLightModelf_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glLightModelfv_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glLightModeli_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glLightModeliv_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glLightf_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glLightf_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glLightfv_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glLighti_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glLightiv_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glLineStipple_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glLineWidth_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glListBase_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glListBase_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glLoadMatrixd_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glLoadMatrixd_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glLoadMatrixf_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glLoadName_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glLoadName_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glLoadTransposeMatrixd_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glLogicOp_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glMap1Texture4_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glMap2Vertex3_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glMap2VertexAttrib4ARB_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glMapGrid1_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glMapGrid2_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glMaterialf_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glMinmax_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glMinmax_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glMultMatrixd_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glMultMatrixf_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glMultTransposeMatrixd_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glMultTransposeMatrixf_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glMultTransposeMatrixf_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glMultiDrawElements_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glMultiDrawElements_Exec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glMultiTexCoord1_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glMultiTexCoord1d_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glMultiTexCoord1f_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glMultiTexCoord1s_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glMultiTexCoord2_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glMultiTexCoord2d_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glMultiTexCoord2f_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glMultiTexCoord2iv_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glMultiTexCoord3_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glMultiTexCoord3d_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glMultiTexCoord3f_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glMultiTexCoord3fv_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glMultiTexCoord3s_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glMultiTexCoord3sv_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glMultiTexCoord4_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glMultiTexCoord4d_Comp	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glMultiTexCoord4f_Comp	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glNormal3f_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glNormal3fv_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glNormal3sv_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glNormal_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glPassThrough_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glPassThrough_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glPixelMapfv_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glPixelMapuiv_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glPixelMapusv_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glPixelTransferi_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glPixelZoom_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glPixelZoom_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glPointParameterf_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glPointParameteriARB_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glPointParameterivARB_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glPointSize_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glPolygonMode_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glPolygonOffset_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glPolygonOffset_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glPolygonStipple_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glPopAttrib_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glPopMatrix_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glPopName_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glPrioritizeTextures_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glProgramLocalParameter4fvARB_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glProgramStringARB_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glPushAttrib_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glPushMatrix_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glPushMatrix_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glPushName_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glRasterPos2d_Comp	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glRasterPos2dv_Comp	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glRasterPos2f_Comp	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glRasterPos2fv_Comp	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glRasterPos2iv_Comp	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glRasterPos2sv_Comp	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glRasterPos3d_Comp	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glRasterPos3dv_Comp	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glRasterPos3f_Comp	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glRasterPos3fv_Comp	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glRasterPos3iv_Comp	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glRasterPos3s_Comp	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glRasterPos3sv_Comp	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glRasterPos4dv_Comp	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glRasterPos4iv_Comp	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glReadBuffer_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glRecti_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glResetHistogram_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glSampleCoverage_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glSampleCoverage_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glSamplePass_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glScaled_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glScalef_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glScissor_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glSecondaryColor3_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glSecondaryColor3b_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glSecondaryColor3bv_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glSecondaryColor3d_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glSecondaryColor3dv_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glSecondaryColor3f_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glSecondaryColor3fv_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glSecondaryColor3i_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glSecondaryColor3iv_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glSecondaryColor3s_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glSecondaryColor3sv_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glSecondaryColor3ub_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glSecondaryColor3ubv_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glSecondaryColor3us_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glSecondaryColor3usv_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glSetRasterPos_Comp	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glShadeModel_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glStencilFuncSeparateATI_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glStencilFuncSeparate_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glStencilMaskSeparate_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glStencilMask_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glStencilMask_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glStencilOpSeparateATI_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glStencilOp_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glTexCoord1_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glTexCoord1d_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glTexCoord1f_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glTexCoord2_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glTexCoord2d_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glTexCoord2f_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glTexCoord2i_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glTexCoord2sv_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glTexCoord3_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glTexCoord3d_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glTexCoord3dv_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glTexCoord3f_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glTexCoord4_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glTexCoord4d_Comp	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glTexCoord4f_Comp	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glTexCoord4fv_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glTexCoord4i_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glTexCoord4s_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glTexCoord4sv_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glTexEnvf_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glTexEnvfv_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glTexEnvi_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glTexEnviv_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glTexGen_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glTexGend_Comp	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glTexGenf_Comp	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glTexImage1D_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glTexImage2D_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glTexImage3D_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glTexParameterf_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glTexParameteri_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glTexSubImage1D_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glTexSubImage2D_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glTexSubImage3D_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glTranslated_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glTranslatef_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glUniform1fvARB_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glUniform1iARB_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glUniform1ivARB_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glUniform2iARB_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glUniform3iARB_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glUniform4fARB_Comp	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glUniform4iARB_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glUniformMatrix4fvARB_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glVertex4f_Comp	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glVertexArrayParameteriEXT_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glVertexAttrib1dARB_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glVertexAttrib1dvARB_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glVertexAttrib1fARB_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glVertexAttrib1fvARB_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glVertexAttrib1svARB_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glVertexAttrib2dARB_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glVertexAttrib2dvARB_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glVertexAttrib2fARB_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glVertexAttrib2fvARB_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glVertexAttrib2svARB_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glVertexAttrib3dARB_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glVertexAttrib3dvARB_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glVertexAttrib3fARB_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glVertexAttrib3fvARB_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glVertexAttrib3svARB_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glVertexAttrib4NbvARB_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glVertexAttrib4NivARB_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glVertexAttrib4NsvARB_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glVertexAttrib4NubARB_Exec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glVertexAttrib4NuivARB_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glVertexAttrib4bvARB_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glVertexAttrib4dARB_Comp	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glVertexAttrib4fARB_Comp	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glVertexAttrib4fvARB_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glVertexAttrib4ivARB_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glVertexAttrib4svARB_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glVertexAttrib4uivARB_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glVertexBlendARB_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glVertexBlendARB_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glWeightARB_ListExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glWindowPos2d_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glWindowPos2f_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glWindowPos2i_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glWindowPos2s_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glWindowPos3d_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glWindowPos3f_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glWindowPos3i_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glWindowPos3iv_CompExec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleAddListItemWithFree	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleAllocFunctions	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleAllocMaterials	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleAllocVertexArrays	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleApplyViewScissorTransform	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleArrayElemAddPrimitiveFlushFuncCall	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleCheckTexSubImageRange	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleCreateBufferObject	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleCreateFenceObject	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleCreateFramebufferObject	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleCullPolygonStack	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleExtractPixel_Index_Float	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleFPDisable	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleFeedbackBitmap	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleFeedbackLineLoop	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleFeedbackPoints	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleFeedbackPointsPtr	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleFeedbackQuadStrip	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleFreeFenceObject	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleFreeFunctions	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleFreePixelMap	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleGetMapData	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleImageSize	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleInitFuncCache	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleLoadForOptionsNO	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleMultiVtxTextureCoordGenReflectST	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleMultiVtxTextureCoordGenReflectSTR	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleOptimizeDisplayListCreateHashTable	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleRemoveAttribElem	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleSelectLineStrip	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleSelectLinesPtr	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleSelectPoints	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleSelectPointsPtr	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleSelectPolygonPtr	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleSelectQuadStrip	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleSelectTriangles	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleSetClipInterpFunc	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleSetEnable_CULL_FACE	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleSetEnable_FOG	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleSetEnable_TEXTURE_GEN_S	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleSetEnable_TEXTURE_GEN_T	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleSetEnable_TEXTURE_SHADER_NV	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleSetEnable_VERTEX_BLEND_ARB	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleShortFilter3	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleUpdateLightModel	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleVtxTextureCoordGenReflectST	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gleVtxTextureCoordGenReflectSTR	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_gliDestroyRendererInfo	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-VA	_AVACreateRendererDVDExt	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-VA	_AVAGetRendererInfo	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-VA	ava_delete_image	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-VA	ava_destroy_renderer	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-VA	ava_emit_register_data	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-VA	ava_queue_display	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-VA	ava_set_macrovision	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-VA	ava_wait_for_stamps	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	BindingTable__FindUniformBindingByIndex	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	BindingTable__FindUniformBindingByLocation	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	BindingTable__FindUniformBindingByName	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	BindingTable__GetAttribBindingByIndex	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	BindingTable__GetAttribBindingNameByLocation	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	BindingTable__GetMaxAttributeLength	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	BindingTable__GetMaxUniformLength	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	BindingTable__GetSizeActiveUserUniforms	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	BindingTable__InsertClientAttribBinding	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	Binding__ClearName	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	Binding__GetHash	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	Binding__SetName	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	Binding__operator_	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	ConstantAllocationList__clear	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	ConstructCompiler	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	DetachProcess	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	FreeGlobalPools	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	FunctionTable__addFunction	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	FunctionTable__clear	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	GetCompilerPoolAllocator	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	GetGlobalPoolAllocator	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	GetPreprocessorBuiltinString	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	GetResources	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	GetVec4sForType	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	InitProcess	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	ParseFunctionStack__current	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	ParseFunctionStack__empty	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	ParseFunctionStack__getCurrentNumParams	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	ParseFunctionStack__getCurrentParamList	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	ParseFunctionStack__push	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	ParseFunctionStack__setCurrentParamList	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	ParseFunctionStack__setLastParamOpIndex	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	ParseOperand__Clear	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	ParseOperand__ClearDirectIndex	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	ParseOperand__ClearSwizzles	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	ParseOperand__GetBaseSize	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	ParseOperand__GetDirectIndex	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	ParseOperand__GetLogicalSize	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	ParseOperand__IsMatrix	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	ParseSymbolTable__ChangeChunk	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	ParseSymbolTable__ClearCompilerTempData	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	ParseSymbolTable__CopySymbolTable	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	ParseSymbolTable__Dump	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	ParseSymbolTable__FindGlobalSymbolByName	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	ParseSymbolTable__FindSymbol	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	ParseSymbolTable__FindSymbolByName	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	ParseSymbolTable__FirstSymbolInHash	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	ParseSymbolTable__NextSymbolInHash	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	ParseSymbol__ClearDirectIndex	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	ParseSymbol__ClearName	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	ParseSymbol__GetDirectIndex	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	ParseSymbol__SetChunk	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	ParseSymbol__SetName	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	ParseWhileLoopStack__breakLabel	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	ParseWhileLoopStack__continueLabel	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	ParseWhileLoopStack__empty	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	ParseWhileLoopStack__pop	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	ParseWhileLoopStack__push	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	RemoveAggregate	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	RemoveBinary	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	RemoveSelection	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	RemoveUnary	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	TBuiltIns__getNumStringArrays	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	TGenericLinker__getNumShaderLocalParams	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	TGenericLinker__getPPStreamManager	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	TIntermAggregate__traverse	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	TIntermOperator__isConstructor	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	TIntermOperator__modifiesState	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	TIntermTyped__getNominalSize	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	TIntermTyped__getSize	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	TIntermTyped__isVector	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	TIntermTyped__setType	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	TIntermediate__addConstantUnion	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	TIntermediate__postProcess	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	TPPStreamCompiler__AddOperation	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	TPPStreamCompiler__getSymbolTableString	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	TPPStreamCompiler__getTableString	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	TPPStreamCompiler__newTemporary	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	TPPStreamCompiler__reset	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	TParseContext__unaryOpError	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	TPoolAllocator__popAll	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	TPoolAllocator__push	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	TType__getInstanceSize	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	TType__getNominalSize	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	TType__isVector	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	TType__setTypeName	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	TVariable__dump	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_AddTempRegister	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_BitSetExpandEquals	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_BitSetGetEquals	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_BitSetNew	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_BitSetNextSetBit	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_BlockAdd	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_BuildGenKill	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_ChkCorrectElseNesting	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_ClearDestedRegisters	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_ClearJumpTable	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_FinalizePreprocessor	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_FindFunctionIndex	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_FindHashLoc	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_FindMatchingAvailableCopy	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_FreeAtomTable	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_FreeCPP	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_FreeCPPStruct	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_FreeHashTable	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_FreeStringTable	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_GetLineNumber	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_GetRegisterIndicies	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_GetStreamArray_97c06668	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_GetStrfromTStr	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_GetStringNumber	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_HashString	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_HashString2	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_InitCPP	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_InitHashTable	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_InitStringTable	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_InsertLabel	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_InterpreterCreate	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_InterpreterNoiseGeneratorCalculate1D	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_InterpreterNoiseGeneratorCalculate2D	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_InterpreterNoiseGeneratorCalculate3D	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_InterpreterNoiseGeneratorInterpolatedNoise1D	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_InterpreterNoiseGeneratorInterpolatedNoise2D	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_InterpreterNoiseGeneratorInterpolatedNoise3D	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_InterpreterTextureSamplerCalculateLambda1D	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_InterpreterTextureSamplerCalculateLambda2D	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_InterpreterUnpackPixel	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_IsBadUsage	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_NewSymbol	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPCConstantsAndScratchInitialise	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPCNoiseGeneratorCalculate1DAVRTC	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPCNoiseGeneratorCalculate2DAVRTC	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPCNoiseGeneratorCalculate3DAVRTC	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPCRuntimeCompilerCreate	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPCRuntimeCompilerDirtyRegistersContainingAttributes	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPCRuntimeCompilerDirtyRegistersContainingParams	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPCRuntimeCompilerDirtyRegistersContainingTemps	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPCRuntimeCompilerDirtyRegistersWithIndirectData	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPCRuntimeCompilerFindVariableInfo	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPCRuntimeCompilerInitialiseRegisterAllocator	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPCRuntimeCompilerInitialiseVariableInfo	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPCRuntimeCompilerSaveAllTemporariesToMemory	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPCRuntimeCompilerSetRegister	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPCTextureSamplerWrapCoordinates2DRTCAV	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPEmulatorProgramCreate	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPParserAttachStream	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPParserCreate	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPParserGetCharacter	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPParserGetInteger	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPParserGetPart	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPParserIdentifierCreate	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPParserIdentifierCreateFromIdentifier	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPParserMacroCreateFromMacro	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPParserMacroSetParamString	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPParserMacroSetParamStringsCount	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPParserMacroSetReplaceString	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPParserMacroSetSearchString	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPParserParseBranchLabel	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPParserScopeAddIdentifier	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPParserScopeCreate	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPParserScopeCreateFromScope	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPParserScopeFindIdentifier	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPParserScopeFindMacro	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPStreamAttachOperationsChunkList	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPStreamAttachParamBindingArraysChunkList	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPStreamAttachParamBindingsChunkList	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPStreamAttribBindingIsEqual	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPStreamChunkListRemoveChunk	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPStreamCreate	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPStreamOutputBindingIsEqual	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPStreamParamBindingIsEqual	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PPStreamRemoveLabelsAtOperationIndex	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PopEofSrc	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_ProgramNew	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_PushEofSrc	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_RecordFunctionCall	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_RecordFunctionEdge	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_RegisterVectorIsFixed	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_RegistersReInterfere	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_RemoveFromAvailableCopyTable	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_ScanFromString	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_SetStringNumber	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_ShFinalize	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_ShGetActiveUserUniformsSize	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_ShGetLinkerBindingTable	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_ShGetLinkerStats	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_ShGetMaxAttributeLength	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_ShGetMaxUniformLength	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_ShGetNumShaderLocalParams	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_ShGetPPStreamManager	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_ShGetShaderLocalParamRemapTable	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_UngetToken	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_UnrollConstantLoopSimple	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_UpdateACUsingAvailableCopyTable	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_UpdateFunctionIndex	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__Z12read_sleb128PKhPi	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__Z12read_uleb128PKhPj	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__Z15get_ttype_entryP16lsda_header_infoj	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__Z21size_of_encoded_valueh	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZN12BindingTableC4Ej	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZN12ParseOperandC4ERKS_	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZN13TIntermSymbolD0Ev	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZN13TIntermSymbolD1Ev	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZN14TGenericLinkerC4Ei	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZN14TPoolAllocatorD4Ev	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZN16ParseSymbolTableC4Ej	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZN16TIntermAggregateD0Ev	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_S2_S2_	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZN17TPPStreamCompilerC4E11EShLanguagei	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZN18TemporaryAllocatorC4Ev	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZN18TemporaryAllocatorD4Ev	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZN7BindingC4ERKS_	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZN7TSymbolC4ERKS_	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZN9TCompilerD1Ev	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZNK10__cxxabiv117__class_type_info11__do_upcastEPKS0_PKvRNS0_15__upcast_resultE	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZNKSt9type_infoeqERKS_	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE12_S_constructIN9__gnu_cxx17__normal_iteratorIPcS3_EEEES7_T_S9_RKS2_St20forward_iterator_tag	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep9_S_createEmRKS2_	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendEPKcm	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendERKS3_	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendEmc	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4IPKcEET_S7_RKS2_	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZNSs12_S_empty_repEv	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZNSs15_M_replace_safeIN9__gnu_cxx17__normal_iteratorIPcSsEEEERSsS3_S3_T_S5_	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZNSs3endEv	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZNSs4_Rep8_M_cloneERKSaIcEm	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZNSs5beginEv	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_NS0_IPKcSsEES5_	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcS4_	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcm	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_RKSs	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S2_S2_	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZNSsC4ERKSaIcE	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZNSsD4Ev	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZNSt10bad_typeidD4Ev	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZNSt11range_errorC4ERKSs	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZNSt11range_errorD0Ev	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZNSt12domain_errorC4ERKSs	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZNSt12domain_errorD0Ev	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZNSt12length_errorC4ERKSs	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZNSt12length_errorD0Ev	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZNSt12out_of_rangeC4ERKSs	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZNSt12out_of_rangeD0Ev	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZNSt13bad_exceptionD4Ev	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZNSt13runtime_errorC4ERKSs	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZNSt14overflow_errorC4ERKSs	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZNSt14overflow_errorD0Ev	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZNSt15underflow_errorC4ERKSs	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZNSt15underflow_errorD0Ev	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZNSt16invalid_argumentC4ERKSs	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZNSt16invalid_argumentD0Ev	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZNSt8bad_castD4Ev	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZNSt9bad_allocD4Ev	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0_T1_ERKS7_S9_	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZeqRK11ParseSymbolS1_	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	__ZeqRK7BindingS1_	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	___cxa_begin_catch	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	___initialize_Cplusplus	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_add_fdes	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_adjustAllocation_97be9cb4	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_base_from_object	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_check_EOF	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_glpRTCAddAChunk_97bd7cbc	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_glpRTCAddAChunk_97be1c2c	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_glpRTCAddAChunk_97be4088	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_glpSourceSign	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_glpWriteAddressOperand	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_glpWriteClampSat	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_glpWriteComponentsWithDestinationSwizzle	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_glpWriteDestinationOperand_97bf3658	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_glpWriteOperandSize	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_glpWritePrecision	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_glpWriteSourceOperand_97be7fc0	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_glpWriteTextureOperand_97be8478	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_idstr	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_isParamArrayStart_97be9b80	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_isParamArrayStart_97c017c0	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_isTempArrayStart	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_lAddByte	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_lBuildFloatValue	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_lNewBlock	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_lReverse	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_linear_search_fdes	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_mem_Alloc	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_ncpy_97be5f58	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_ncpy_97bf2850	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_op_ge	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_op_gt	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_op_le	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_op_lt	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_pow_10	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_read_sleb128_97c1a41c	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_read_sleb128_97c1c44c	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_read_uleb128_97c1a3ec	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_read_uleb128_97c1c41c	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_size_of_encoded_value_97c1a2c8	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_uw_update_context	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	_uw_update_context_1	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	ncpy	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	scpy	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	std___Rb_tree_TVector_TTypeLine___std__pair_TVector_TTypeLine__const_TVector_TTypeLine____std___Select1st_std__pair_TVector_TTypeLine__const_TVector_TTypeLine_____std__less_TVector_TTypeLine____std__allocator_std__pair_TVector_TTypeLine__const_TVector_TTypeLine________M_erase	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	std___Rb_tree_std__string_std__pair_std__string_const_TBehavior__std___Select1st_std__pair_std__string_const_TBehavior___std__less_std__string__pool_allocator_std__pair_std__string_const_TBehavior______M_erase	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol_______M_erase	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string______M_erase	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	std__string___M_leak_hard	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	std__string___M_replace_safe___gnu_cxx____normal_iterator_char_const__std__string__	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	store	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-libGLProgrammability	yy_try_NUL_trans	definite (exact2 says r3/f1 really defined; runs typed -; classification real-return vs leftover pending G)
-GLEngine	_glEndNoMat_Exec	unresolved (defined only via unresolved callee/indirect tail call)
-GLEngine	_glVertexAttrib2fARB_Exec	unresolved (defined only via unresolved callee/indirect tail call)
-GLEngine	_glVertexAttrib3fARB_Exec	unresolved (defined only via unresolved callee/indirect tail call)
-GLEngine	_glVertexAttrib4fARB_Exec	unresolved (defined only via unresolved callee/indirect tail call)
-libGLProgrammability	RemoveAllTreeNodes	unresolved (defined only via unresolved callee/indirect tail call)
-libGLProgrammability	_ShAttributeBindingRequest	unresolved (defined only via unresolved callee/indirect tail call)
-libGLProgrammability	__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_	unresolved (defined only via unresolved callee/indirect tail call)
-libGLProgrammability	__ZNSs13_S_copy_charsEPcN9__gnu_cxx17__normal_iteratorIS_SsEES2_	unresolved (defined only via unresolved callee/indirect tail call)
-libGLProgrammability	__ZNSs13_S_copy_charsEPcPKcS1_	unresolved (defined only via unresolved callee/indirect tail call)
-libGLProgrammability	__ZNSs13_S_copy_charsEPcS_S_	unresolved (defined only via unresolved callee/indirect tail call)
-libGLProgrammability	__ZNSt11range_errorD1Ev	unresolved (defined only via unresolved callee/indirect tail call)
-libGLProgrammability	__ZNSt12domain_errorD1Ev	unresolved (defined only via unresolved callee/indirect tail call)
-libGLProgrammability	__ZNSt12length_errorD1Ev	unresolved (defined only via unresolved callee/indirect tail call)
-libGLProgrammability	__ZNSt12out_of_rangeD1Ev	unresolved (defined only via unresolved callee/indirect tail call)
-libGLProgrammability	__ZNSt14overflow_errorD1Ev	unresolved (defined only via unresolved callee/indirect tail call)
-libGLProgrammability	__ZNSt15underflow_errorD1Ev	unresolved (defined only via unresolved callee/indirect tail call)
-libGLProgrammability	__ZNSt16invalid_argumentD1Ev	unresolved (defined only via unresolved callee/indirect tail call)
-libGLProgrammability	__ZNSt9exceptionD4Ev	unresolved (defined only via unresolved callee/indirect tail call)
-libGLProgrammability	__ZdaPv	unresolved (defined only via unresolved callee/indirect tail call)
-libGLProgrammability	__ZdlPv	unresolved (defined only via unresolved callee/indirect tail call)
-libGLProgrammability	_handleDigit_97bf0d2c	unresolved (defined only via unresolved callee/indirect tail call)
-libGLProgrammability	_handleDigit_97c05b70	unresolved (defined only via unresolved callee/indirect tail call)
-libGLProgrammability	handleDigit	unresolved (defined only via unresolved callee/indirect tail call)
-libGLProgrammability	std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string_____clear	unresolved (defined only via unresolved callee/indirect tail call)
+#corpus	function	class (strict rows with unmeasured-return runs still under review after G classification; unresolved = defined only via unresolved callee/indirect tail call; coordinator Dec 28)	G class
+GA	__GetBeamPosition	definite	UNDETERMINED
+GLDriver	IRInst__storeInvertedDestMask	definite	UNDETERMINED
+GLDriver	KhanPs__vslot35_publishLimitsAndBindingTables	definite	UNDETERMINED
+GLDriver	Lane__isValid	definite	UNDETERMINED
+GLDriver	LoopFooter__getKindName	definite	UNDETERMINED
+GLDriver	R300VMachineAssembler__vslot44_endLoopBody	definite	REAL-RETURN-POSSIBLE
+GLDriver	R300VMachineAssembler__vslot46_leaveLoop	definite	REAL-RETURN-POSSIBLE
+GLDriver	VertexRegister__ctor_1248a0	definite	UNDETERMINED
+GLDriver	arbEmitRecord2Src_op08	definite	REAL-RETURN-POSSIBLE
+GLDriver	arbEmitRecord2Src_op0a	definite	REAL-RETURN-POSSIBLE
+GLDriver	ffvpInitBuilderOutputSlots	definite	REAL-RETURN-POSSIBLE
+GLEngine	_LFSParserFree	definite	UNDETERMINED
+GLEngine	_LFSParserRewind	definite	UNDETERMINED
+GLEngine	_gleApplyViewScissorTransform	definite	UNDETERMINED
+GLEngine	_gleExtractPixel_Index_Float	definite	UNDETERMINED
+GLEngine	_gleFPDisable	definite	UNDETERMINED
+GLEngine	_gleFeedbackBitmap	definite	REAL-RETURN-WEAK
+GLEngine	_gleFeedbackLineLoop	definite	UNDETERMINED
+GLEngine	_gleFeedbackPoints	definite	UNDETERMINED
+GLEngine	_gleFeedbackPointsPtr	definite	UNDETERMINED
+GLEngine	_gleFeedbackQuadStrip	definite	UNDETERMINED
+GLEngine	_gleFreeFenceObject	definite	UNDETERMINED
+GLEngine	_gleFreeFunctions	definite	UNDETERMINED
+GLEngine	_gleFreePixelMap	definite	UNDETERMINED
+GLEngine	_gleMultiVtxTextureCoordGenReflectST	definite	UNDETERMINED
+GLEngine	_gleMultiVtxTextureCoordGenReflectSTR	definite	UNDETERMINED
+GLEngine	_gleOptimizeDisplayListCreateHashTable	definite	UNDETERMINED
+GLEngine	_gleRemoveAttribElem	definite	UNDETERMINED
+GLEngine	_gleSelectLineStrip	definite	UNDETERMINED
+GLEngine	_gleSelectLinesPtr	definite	UNDETERMINED
+GLEngine	_gleSelectPoints	definite	UNDETERMINED
+GLEngine	_gleSelectPointsPtr	definite	UNDETERMINED
+GLEngine	_gleSelectPolygonPtr	definite	UNDETERMINED
+GLEngine	_gleSelectQuadStrip	definite	UNDETERMINED
+GLEngine	_gleSelectTriangles	definite	UNDETERMINED
+GLEngine	_gleSetClipInterpFunc	definite	UNDETERMINED
+GLEngine	_gleSetEnable_CULL_FACE	definite	UNDETERMINED
+GLEngine	_gleSetEnable_FOG	definite	UNDETERMINED
+GLEngine	_gleSetEnable_TEXTURE_GEN_S	definite	UNDETERMINED
+GLEngine	_gleSetEnable_TEXTURE_GEN_T	definite	UNDETERMINED
+GLEngine	_gleSetEnable_TEXTURE_SHADER_NV	definite	UNDETERMINED
+GLEngine	_gleSetEnable_VERTEX_BLEND_ARB	definite	UNDETERMINED
+GLEngine	_gleShortFilter3	definite	UNDETERMINED
+GLEngine	_gleUpdateLightModel	definite	UNDETERMINED
+GLEngine	_gleVtxTextureCoordGenReflectST	definite	UNDETERMINED
+GLEngine	_gleVtxTextureCoordGenReflectSTR	definite	UNDETERMINED
+GLEngine	_gliDestroyRendererInfo	definite	UNDETERMINED
+VA	_AVACreateRendererDVDExt	definite	UNDETERMINED
+VA	_AVAGetRendererInfo	definite	UNDETERMINED
+VA	ava_destroy_renderer	definite	UNDETERMINED
+VA	ava_queue_display	definite	UNDETERMINED
+VA	ava_set_macrovision	definite	UNDETERMINED
+VA	ava_wait_for_stamps	definite	UNDETERMINED
+libGLProgrammability	BindingTable__FindUniformBindingByIndex	definite	UNDETERMINED
+libGLProgrammability	BindingTable__FindUniformBindingByLocation	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	BindingTable__FindUniformBindingByName	definite	UNDETERMINED
+libGLProgrammability	BindingTable__GetAttribBindingByIndex	definite	UNDETERMINED
+libGLProgrammability	BindingTable__GetAttribBindingNameByLocation	definite	UNDETERMINED
+libGLProgrammability	BindingTable__GetMaxAttributeLength	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	BindingTable__GetMaxUniformLength	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	BindingTable__GetSizeActiveUserUniforms	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	BindingTable__InsertClientAttribBinding	definite	UNDETERMINED
+libGLProgrammability	Binding__ClearName	definite	UNDETERMINED
+libGLProgrammability	Binding__SetName	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	Binding__operator_	definite	UNDETERMINED
+libGLProgrammability	ConstantAllocationList__clear	definite	UNDETERMINED
+libGLProgrammability	ConstructCompiler	definite	UNDETERMINED
+libGLProgrammability	DetachProcess	definite	UNDETERMINED
+libGLProgrammability	FreeGlobalPools	definite	UNDETERMINED
+libGLProgrammability	FunctionTable__addFunction	definite	UNDETERMINED
+libGLProgrammability	FunctionTable__clear	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	GetCompilerPoolAllocator	definite	UNDETERMINED
+libGLProgrammability	GetPreprocessorBuiltinString	definite	UNDETERMINED
+libGLProgrammability	GetResources	definite	REAL-RETURN-WEAK
+libGLProgrammability	InitProcess	definite	UNDETERMINED
+libGLProgrammability	ParseFunctionStack__current	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	ParseFunctionStack__getCurrentNumParams	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	ParseFunctionStack__getCurrentParamList	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	ParseFunctionStack__push	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	ParseFunctionStack__setCurrentParamList	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	ParseFunctionStack__setLastParamOpIndex	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	ParseOperand__Clear	definite	UNDETERMINED
+libGLProgrammability	ParseOperand__ClearDirectIndex	definite	UNDETERMINED
+libGLProgrammability	ParseOperand__ClearSwizzles	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	ParseSymbolTable__ChangeChunk	definite	UNDETERMINED
+libGLProgrammability	ParseSymbolTable__ClearCompilerTempData	definite	UNDETERMINED
+libGLProgrammability	ParseSymbolTable__CopySymbolTable	definite	UNDETERMINED
+libGLProgrammability	ParseSymbolTable__Dump	definite	UNDETERMINED
+libGLProgrammability	ParseSymbolTable__FindGlobalSymbolByName	definite	UNDETERMINED
+libGLProgrammability	ParseSymbolTable__FindSymbolByName	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	ParseSymbol__ClearDirectIndex	definite	UNDETERMINED
+libGLProgrammability	ParseSymbol__ClearName	definite	UNDETERMINED
+libGLProgrammability	ParseSymbol__SetChunk	definite	UNDETERMINED
+libGLProgrammability	ParseSymbol__SetName	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	ParseWhileLoopStack__breakLabel	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	ParseWhileLoopStack__continueLabel	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	ParseWhileLoopStack__empty	definite	UNDETERMINED
+libGLProgrammability	ParseWhileLoopStack__pop	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	ParseWhileLoopStack__push	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	RemoveAggregate	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	RemoveAllTreeNodes	unresolved	REAL-RETURN-POSSIBLE
+libGLProgrammability	RemoveBinary	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	RemoveSelection	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	RemoveUnary	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	TBuiltIns__getNumStringArrays	definite	UNDETERMINED
+libGLProgrammability	TGenericLinker__getNumShaderLocalParams	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	TGenericLinker__getPPStreamManager	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	TIntermAggregate__traverse	definite	UNDETERMINED
+libGLProgrammability	TIntermOperator__isConstructor	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	TIntermOperator__modifiesState	definite	UNDETERMINED
+libGLProgrammability	TIntermTyped__getNominalSize	definite	UNDETERMINED
+libGLProgrammability	TIntermTyped__getSize	definite	UNDETERMINED
+libGLProgrammability	TIntermTyped__isVector	definite	UNDETERMINED
+libGLProgrammability	TIntermTyped__setType	definite	UNDETERMINED
+libGLProgrammability	TIntermediate__postProcess	definite	UNDETERMINED
+libGLProgrammability	TPPStreamCompiler__AddOperation	definite	UNDETERMINED
+libGLProgrammability	TPPStreamCompiler__getTableString	definite	UNDETERMINED
+libGLProgrammability	TPPStreamCompiler__reset	definite	UNDETERMINED
+libGLProgrammability	TPoolAllocator__popAll	definite	REAL-RETURN-WEAK
+libGLProgrammability	TPoolAllocator__push	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	TType__getInstanceSize	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	TType__getNominalSize	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	TType__isVector	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	TType__setTypeName	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	TVariable__dump	definite	UNDETERMINED
+libGLProgrammability	_BitSetExpandEquals	definite	UNDETERMINED
+libGLProgrammability	_BitSetNextSetBit	definite	UNDETERMINED
+libGLProgrammability	_BuildGenKill	definite	UNDETERMINED
+libGLProgrammability	_ClearDestedRegisters	definite	REAL-RETURN-WEAK
+libGLProgrammability	_ClearJumpTable	definite	UNDETERMINED
+libGLProgrammability	_FinalizePreprocessor	definite	UNDETERMINED
+libGLProgrammability	_FreeAtomTable	definite	UNDETERMINED
+libGLProgrammability	_FreeCPP	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	_FreeCPPStruct	definite	REAL-RETURN-WEAK
+libGLProgrammability	_FreeHashTable	definite	UNDETERMINED
+libGLProgrammability	_FreeStringTable	definite	UNDETERMINED
+libGLProgrammability	_GetLineNumber	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	_GetRegisterIndicies	definite	REAL-RETURN-WEAK
+libGLProgrammability	_GetStrfromTStr	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	_GetStringNumber	definite	UNDETERMINED
+libGLProgrammability	_InitCPP	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	_InterpreterCreate	definite	UNDETERMINED
+libGLProgrammability	_InterpreterNoiseGeneratorCalculate1D	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	_InterpreterNoiseGeneratorCalculate2D	definite	UNDETERMINED
+libGLProgrammability	_InterpreterNoiseGeneratorCalculate3D	definite	UNDETERMINED
+libGLProgrammability	_InterpreterNoiseGeneratorInterpolatedNoise1D	definite	REAL-RETURN-WEAK
+libGLProgrammability	_InterpreterNoiseGeneratorInterpolatedNoise2D	definite	REAL-RETURN-WEAK
+libGLProgrammability	_InterpreterNoiseGeneratorInterpolatedNoise3D	definite	REAL-RETURN-WEAK
+libGLProgrammability	_InterpreterUnpackPixel	definite	UNDETERMINED
+libGLProgrammability	_PPCConstantsAndScratchInitialise	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	_PPCNoiseGeneratorCalculate1DAVRTC	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	_PPCNoiseGeneratorCalculate2DAVRTC	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	_PPCNoiseGeneratorCalculate3DAVRTC	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	_PPCRuntimeCompilerCreate	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	_PPCRuntimeCompilerDirtyRegistersContainingAttributes	definite	UNDETERMINED
+libGLProgrammability	_PPCRuntimeCompilerDirtyRegistersContainingParams	definite	REAL-RETURN-WEAK
+libGLProgrammability	_PPCRuntimeCompilerDirtyRegistersContainingTemps	definite	UNDETERMINED
+libGLProgrammability	_PPCRuntimeCompilerDirtyRegistersWithIndirectData	definite	REAL-RETURN-WEAK
+libGLProgrammability	_PPCRuntimeCompilerInitialiseRegisterAllocator	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	_PPCRuntimeCompilerInitialiseVariableInfo	definite	UNDETERMINED
+libGLProgrammability	_PPCRuntimeCompilerSaveAllTemporariesToMemory	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	_PPCRuntimeCompilerSetRegister	definite	REAL-RETURN-WEAK
+libGLProgrammability	_PPEmulatorProgramCreate	definite	UNDETERMINED
+libGLProgrammability	_PPParserAttachStream	definite	UNDETERMINED
+libGLProgrammability	_PPParserMacroSetParamString	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	_PPParserMacroSetParamStringsCount	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	_PPParserMacroSetReplaceString	definite	UNDETERMINED
+libGLProgrammability	_PPParserMacroSetSearchString	definite	UNDETERMINED
+libGLProgrammability	_PPStreamAttachOperationsChunkList	definite	UNDETERMINED
+libGLProgrammability	_PPStreamAttachParamBindingArraysChunkList	definite	UNDETERMINED
+libGLProgrammability	_PPStreamAttachParamBindingsChunkList	definite	UNDETERMINED
+libGLProgrammability	_PPStreamAttribBindingIsEqual	definite	UNDETERMINED
+libGLProgrammability	_PPStreamChunkListRemoveChunk	definite	UNDETERMINED
+libGLProgrammability	_PPStreamOutputBindingIsEqual	definite	UNDETERMINED
+libGLProgrammability	_PPStreamParamBindingIsEqual	definite	UNDETERMINED
+libGLProgrammability	_PPStreamRemoveLabelsAtOperationIndex	definite	UNDETERMINED
+libGLProgrammability	_PopEofSrc	definite	UNDETERMINED
+libGLProgrammability	_ProgramNew	definite	UNDETERMINED
+libGLProgrammability	_PushEofSrc	definite	UNDETERMINED
+libGLProgrammability	_RegistersReInterfere	definite	UNDETERMINED
+libGLProgrammability	_RemoveFromAvailableCopyTable	definite	UNDETERMINED
+libGLProgrammability	_ScanFromString	definite	REAL-RETURN-WEAK
+libGLProgrammability	_SetStringNumber	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	_ShAttributeBindingRequest	unresolved	UNDETERMINED
+libGLProgrammability	_ShFinalize	definite	UNDETERMINED
+libGLProgrammability	_ShGetActiveUserUniformsSize	definite	UNDETERMINED
+libGLProgrammability	_ShGetLinkerBindingTable	definite	UNDETERMINED
+libGLProgrammability	_ShGetLinkerStats	definite	UNDETERMINED
+libGLProgrammability	_ShGetMaxAttributeLength	definite	UNDETERMINED
+libGLProgrammability	_ShGetMaxUniformLength	definite	UNDETERMINED
+libGLProgrammability	_ShGetNumShaderLocalParams	definite	UNDETERMINED
+libGLProgrammability	_ShGetPPStreamManager	definite	UNDETERMINED
+libGLProgrammability	_ShGetShaderLocalParamRemapTable	definite	UNDETERMINED
+libGLProgrammability	_UngetToken	definite	UNDETERMINED
+libGLProgrammability	_UnrollConstantLoopSimple	definite	REAL-RETURN-WEAK
+libGLProgrammability	__ZN12BindingTableC4Ej	definite	UNDETERMINED
+libGLProgrammability	__ZN12ParseOperandC4ERKS_	definite	UNDETERMINED
+libGLProgrammability	__ZN14TGenericLinkerC4Ei	definite	UNDETERMINED
+libGLProgrammability	__ZN16ParseSymbolTableC4Ej	definite	UNDETERMINED
+libGLProgrammability	__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_	unresolved	UNDETERMINED
+libGLProgrammability	__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_S2_S2_	definite	UNDETERMINED
+libGLProgrammability	__ZN17TPPStreamCompilerC4E11EShLanguagei	definite	UNDETERMINED
+libGLProgrammability	__ZN18TemporaryAllocatorC4Ev	definite	UNDETERMINED
+libGLProgrammability	__ZN7BindingC4ERKS_	definite	UNDETERMINED
+libGLProgrammability	__ZN7TSymbolC4ERKS_	definite	REAL-RETURN-WEAK
+libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE12_S_constructIN9__gnu_cxx17__normal_iteratorIPcS3_EEEES7_T_S9_RKS2_St20forward_iterator_tag	definite	UNDETERMINED
+libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep9_S_createEmRKS2_	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendEPKcm	definite	UNDETERMINED
+libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendERKS3_	definite	UNDETERMINED
+libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendEmc	definite	UNDETERMINED
+libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4IPKcEET_S7_RKS2_	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	__ZNSs12_S_empty_repEv	definite	UNDETERMINED
+libGLProgrammability	__ZNSs13_S_copy_charsEPcN9__gnu_cxx17__normal_iteratorIS_SsEES2_	unresolved	UNDETERMINED
+libGLProgrammability	__ZNSs13_S_copy_charsEPcPKcS1_	unresolved	UNDETERMINED
+libGLProgrammability	__ZNSs13_S_copy_charsEPcS_S_	unresolved	UNDETERMINED
+libGLProgrammability	__ZNSs3endEv	definite	UNDETERMINED
+libGLProgrammability	__ZNSs5beginEv	definite	UNDETERMINED
+libGLProgrammability	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_NS0_IPKcSsEES5_	definite	UNDETERMINED
+libGLProgrammability	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcS4_	definite	UNDETERMINED
+libGLProgrammability	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcm	definite	UNDETERMINED
+libGLProgrammability	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_RKSs	definite	UNDETERMINED
+libGLProgrammability	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S2_S2_	definite	UNDETERMINED
+libGLProgrammability	__ZNSsC4ERKSaIcE	definite	UNDETERMINED
+libGLProgrammability	__ZNSt11range_errorC4ERKSs	definite	UNDETERMINED
+libGLProgrammability	__ZNSt12domain_errorC4ERKSs	definite	UNDETERMINED
+libGLProgrammability	__ZNSt12length_errorC4ERKSs	definite	UNDETERMINED
+libGLProgrammability	__ZNSt12out_of_rangeC4ERKSs	definite	UNDETERMINED
+libGLProgrammability	__ZNSt13runtime_errorC4ERKSs	definite	UNDETERMINED
+libGLProgrammability	__ZNSt14overflow_errorC4ERKSs	definite	UNDETERMINED
+libGLProgrammability	__ZNSt15underflow_errorC4ERKSs	definite	UNDETERMINED
+libGLProgrammability	__ZNSt16invalid_argumentC4ERKSs	definite	UNDETERMINED
+libGLProgrammability	__ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0_T1_ERKS7_S9_	definite	UNDETERMINED
+libGLProgrammability	___cxa_begin_catch	definite	UNDETERMINED
+libGLProgrammability	___initialize_Cplusplus	definite	UNDETERMINED
+libGLProgrammability	_add_fdes	definite	REAL-RETURN-WEAK
+libGLProgrammability	_glpWritePrecision	definite	REAL-RETURN-WEAK
+libGLProgrammability	_handleDigit_97bf0d2c	unresolved	UNDETERMINED
+libGLProgrammability	_handleDigit_97c05b70	unresolved	UNDETERMINED
+libGLProgrammability	_lAddByte	definite	UNDETERMINED
+libGLProgrammability	_lBuildFloatValue	definite	UNDETERMINED
+libGLProgrammability	_op_ge	definite	UNDETERMINED
+libGLProgrammability	_op_gt	definite	UNDETERMINED
+libGLProgrammability	_op_le	definite	UNDETERMINED
+libGLProgrammability	_op_lt	definite	UNDETERMINED
+libGLProgrammability	_pow_10	definite	REAL-RETURN-WEAK
+libGLProgrammability	_uw_update_context	definite	UNDETERMINED
+libGLProgrammability	_uw_update_context_1	definite	UNDETERMINED
+libGLProgrammability	handleDigit	unresolved	UNDETERMINED
+libGLProgrammability	std___Rb_tree_TVector_TTypeLine___std__pair_TVector_TTypeLine__const_TVector_TTypeLine____std___Select1st_std__pair_TVector_TTypeLine__const_TVector_TTypeLine_____std__less_TVector_TTypeLine____std__allocator_std__pair_TVector_TTypeLine__const_TVector_TTypeLine________M_erase	definite	UNDETERMINED
+libGLProgrammability	std___Rb_tree_std__string_std__pair_std__string_const_TBehavior__std___Select1st_std__pair_std__string_const_TBehavior___std__less_std__string__pool_allocator_std__pair_std__string_const_TBehavior______M_erase	definite	UNDETERMINED
+libGLProgrammability	std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol_______M_erase	definite	UNDETERMINED
+libGLProgrammability	std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string______M_erase	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string_____clear	unresolved	REAL-RETURN-POSSIBLE
+libGLProgrammability	std__string___M_leak_hard	definite	REAL-RETURN-POSSIBLE
+libGLProgrammability	std__string___M_replace_safe___gnu_cxx____normal_iterator_char_const__std__string__	definite	UNDETERMINED
+libGLProgrammability	store	definite	REAL-RETURN-POSSIBLE

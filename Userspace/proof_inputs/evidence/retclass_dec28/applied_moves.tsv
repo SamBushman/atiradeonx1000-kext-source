@@ -1,0 +1,472 @@
+#corpus	function	prior	new	G class	G basis
+GLDriver	Arena__allocZeroed	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken False [r3]
+GLDriver	Compiler__setDefaultOptions	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	all 1 in-image callers ignore r3 (first event write or none); exit kinds C; in-image callers 1; consumer no; address-tak
+GLDriver	IRInst__findSameClassNode	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	REAL-RETURN	a caller reads r3 after the call; exit kinds IK; in-image callers 2; consumer YES; address-taken False [r3]
+GLDriver	LaneStack__topFitsLaneCount	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken False [r3]
+GLDriver	Lane__remapValue	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 6; consumer YES; address-taken False [r3]
+GLDriver	LoopHeader__getKindName	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	address-taken slot offset [4]: 16 indirect call sites through that offset, none reads r3 after the call; exit kinds K; i
+GLDriver	LoopInfo__init	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken False [r3]
+GLDriver	OpcodeSetup__mode5	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	all 1 in-image callers ignore r3 (first event write or none); exit kinds C; in-image callers 1; consumer no; address-tak
+GLDriver	OpcodeSetup__mode8	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	all 1 in-image callers ignore r3 (first event write or none); exit kinds C; in-image callers 1; consumer no; address-tak
+GLDriver	TempValue__ctor_124938	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	all 4 in-image callers ignore r3 (first event write or none); exit kinds C; in-image callers 4; consumer no; address-tak
+GLDriver	TempValue__ctor_124e04	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	all 1 in-image callers ignore r3 (first event write or none); exit kinds C; in-image callers 1; consumer no; address-tak
+GLDriver	Vector__elementRefGrow	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 723; consumer YES; address-taken False [r3]
+GLDriver	Vector__insertAt	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 2; consumer YES; address-taken False [r3]
+GLDriver	VertexRegister__ctor_1248ec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	all 1 in-image callers ignore r3 (first event write or none); exit kinds C; in-image callers 1; consumer no; address-tak
+GLDriver	arbProgramFindIndex	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 3; consumer YES; address-taken False [r3]
+GLDriver	gld_drawPixelsAtRasterPos	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	all 2 in-image callers ignore r3 (first event write or none); exit kinds C; in-image callers 2; consumer no; address-tak
+GLDriver	gld_setFragmentShaderConstants	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	all 1 in-image callers ignore r3 (first event write or none); exit kinds CK; in-image callers 1; consumer no; address-ta
+GLDriver	laneBytes__mapTwoThreeToOne	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	PASSTHROUGH: r3 is the incoming value at every return; exit kinds I; in-image callers 0; consumer no; address-taken Fals
+GLDriver	lanesToRgbMask	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 6; consumer YES; address-taken False [r3]
+GLDriver	pairIndex	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 3; consumer YES; address-taken False [r3]
+GLDriver	recordCombinedWriteMask	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	REAL-RETURN	a caller reads r3 after the call; exit kinds CK; in-image callers 3; consumer YES; address-taken False [r3]
+GLEngine	_LFSParserCreate	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken True [r3]
+GLEngine	_LFSStreamChunkCreateFromChunk	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken True [r3]
+GLEngine	_LFSStreamCreate	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken True [r3]
+GLEngine	_glActiveTexture_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glAlphaFunc_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glBeginQuery_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glBeginQuery_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no
+GLEngine	_glBindProgramARB_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glBindTexture_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glBindVertexArrayEXT_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glBindVertexArrayEXT_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; con
+GLEngine	_glBindVertexArrayEXT_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glBlendColor_Comp	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glBlendColor_Comp) and no in-image consumer; exit kinds C; in-image callers 1; consumer no; ad
+GLEngine	_glBlendColor_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glBlendEquationSeparateEXT_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glBlendEquation_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glBlendFuncSeparate_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glBlendFunc_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glCallLists_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glCallLists_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no;
+GLEngine	_glCallLists_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glClearAccum_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glClearColor_Comp	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glClearColor_Comp) and no in-image consumer; exit kinds C; in-image callers 1; consumer no; ad
+GLEngine	_glClearColor_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glClearDepth_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glClearDepth_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no
+GLEngine	_glClearDepth_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glClearIndex_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glClearIndex_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no
+GLEngine	_glClearIndex_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glClearStencil_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glClearStencil_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer 
+GLEngine	_glClearStencil_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glColor3bv_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glColor3bv_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no; 
+GLEngine	_glColor3dv_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glColor3dv_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no; 
+GLEngine	_glColor3i_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glColor3i_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no; a
+GLEngine	_glColor3iv_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glColor3iv_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no; 
+GLEngine	_glColor3sv_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glColor3sv_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no; 
+GLEngine	_glColor3uiv_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glColor3uiv_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no;
+GLEngine	_glColor4bv_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glColor4bv_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no; 
+GLEngine	_glColor4d_Comp	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glColor4d_Comp) and no in-image consumer; exit kinds C; in-image callers 1; consumer no; addre
+GLEngine	_glColor4dv_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glColor4dv_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no; 
+GLEngine	_glColor4f_Comp	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glColor4f_Comp) and no in-image consumer; exit kinds C; in-image callers 1; consumer no; addre
+GLEngine	_glColor4iv_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glColor4iv_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no; 
+GLEngine	_glColor4sv_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glColor4sv_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no; 
+GLEngine	_glColor4uiv_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glColor4uiv_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no;
+GLEngine	_glColorMask_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glColorMask_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no;
+GLEngine	_glColorSubTable_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glColorSubTable_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer
+GLEngine	_glColorTableParameteriv_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glCombinerOutputNV_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glCombinerOutputNV_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consu
+GLEngine	_glCombinerParameterfNV_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glCombinerParameterfNV_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; c
+GLEngine	_glCombinerParameterfNV_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glCombinerParameteriNV_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glCombinerStageParameterfvNV_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glCopyColorSubTable_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glCopyColorSubTable_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; cons
+GLEngine	_glCopyColorSubTable_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glCopyTexImage1D_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glCopyTexImage1D_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consume
+GLEngine	_glCopyTexImage2D_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glCopyTexImage2D_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consume
+GLEngine	_glCopyTexSubImage1D_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glCopyTexSubImage1D_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; cons
+GLEngine	_glCopyTexSubImage1D_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glCopyTexSubImage2D_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glCopyTexSubImage2D_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; cons
+GLEngine	_glCopyTexSubImage3D_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glCopyTexSubImage3D_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; cons
+GLEngine	_glCullFace_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glCullFace_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no; 
+GLEngine	_glDepthBoundsEXT_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glDepthBoundsEXT_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consume
+GLEngine	_glDepthFunc_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glDepthFunc_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no;
+GLEngine	_glDepthFunc_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glDepthMask_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glDepthMask_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no;
+GLEngine	_glDepthRange_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glDrawArrays_STD_Exec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glDrawArrays_STD_Exec) and no in-image consumer; exit kinds I; in-image callers 1; consumer no
+GLEngine	_glDrawBuffer_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glDrawElements_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glDrawElements_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer 
+GLEngine	_glEdgeFlag_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glEndNoMat_Exec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glEndNoMat_Exec) and no in-image consumer; exit kinds CI; in-image callers 0; consumer no; add
+GLEngine	_glEndQuery_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glEndQuery_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no; 
+GLEngine	_glFinalCombinerInputNV_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glFinishFenceAPPLE_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glFinishFenceAPPLE_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consu
+GLEngine	_glFogCoord_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glFogCoordd_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glFogCoordd_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no;
+GLEngine	_glFogCoorddv_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glFogCoorddv_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no
+GLEngine	_glFogCoordf_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glFogCoordf_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no;
+GLEngine	_glFogf_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glFogi_Comp	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glFogi_Comp) and no in-image consumer; exit kinds K; in-image callers 1; consumer no; address-
+GLEngine	_glFogi_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glFogiv_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glFrontFace_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glFrontFace_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no;
+GLEngine	_glFrontFace_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glHistogram_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glIndexMask_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glIndex_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glIndexd_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glIndexd_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no; ad
+GLEngine	_glIndexdv_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glIndexdv_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no; a
+GLEngine	_glIndexf_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glIndexf_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no; ad
+GLEngine	_glIndexub_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glIndexub_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no; a
+GLEngine	_glIndexubv_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glIndexubv_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no; 
+GLEngine	_glInitNames_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glInitNames_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no;
+GLEngine	_glInitNames_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glLightModelf_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glLightModelfv_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glLightModeli_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glLightModeliv_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glLightf_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glLightf_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no; ad
+GLEngine	_glLightf_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glLightfv_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glLighti_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glLightiv_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glLineStipple_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glLineWidth_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glLineWidth_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no;
+GLEngine	_glListBase_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glListBase_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no; 
+GLEngine	_glListBase_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glLoadMatrixd_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glLoadMatrixd_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer n
+GLEngine	_glLoadMatrixd_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glLoadMatrixf_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glLoadName_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glLoadName_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no; 
+GLEngine	_glLoadName_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glLoadTransposeMatrixd_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glLogicOp_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glMap1Texture4_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glMap2Vertex3_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glMap2VertexAttrib4ARB_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glMapGrid1_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glMapGrid2_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glMaterialf_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glMinmax_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glMinmax_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no; ad
+GLEngine	_glMinmax_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glMultMatrixd_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glMultMatrixf_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glMultTransposeMatrixd_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glMultTransposeMatrixf_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glMultTransposeMatrixf_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; c
+GLEngine	_glMultTransposeMatrixf_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glMultiDrawElements_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glMultiDrawElements_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; cons
+GLEngine	_glMultiDrawElements_Exec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glMultiDrawElements_Exec) and no in-image consumer; exit kinds CIK; in-image callers 2; consum
+GLEngine	_glMultiTexCoord1_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glMultiTexCoord1d_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glMultiTexCoord1d_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consum
+GLEngine	_glMultiTexCoord1f_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glMultiTexCoord1f_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consum
+GLEngine	_glMultiTexCoord1s_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glMultiTexCoord1s_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consum
+GLEngine	_glMultiTexCoord2_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glMultiTexCoord2d_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glMultiTexCoord2d_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consum
+GLEngine	_glMultiTexCoord2f_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glMultiTexCoord2f_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consum
+GLEngine	_glMultiTexCoord2iv_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glMultiTexCoord2iv_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consu
+GLEngine	_glMultiTexCoord3_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glMultiTexCoord3d_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glMultiTexCoord3d_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consum
+GLEngine	_glMultiTexCoord3f_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glMultiTexCoord3f_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consum
+GLEngine	_glMultiTexCoord3fv_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glMultiTexCoord3fv_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consu
+GLEngine	_glMultiTexCoord3s_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glMultiTexCoord3s_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consum
+GLEngine	_glMultiTexCoord3sv_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glMultiTexCoord3sv_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consu
+GLEngine	_glMultiTexCoord4_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glMultiTexCoord4d_Comp	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glMultiTexCoord4d_Comp) and no in-image consumer; exit kinds C; in-image callers 1; consumer n
+GLEngine	_glMultiTexCoord4f_Comp	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glMultiTexCoord4f_Comp) and no in-image consumer; exit kinds C; in-image callers 1; consumer n
+GLEngine	_glNormal3f_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glNormal3f_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no; 
+GLEngine	_glNormal3fv_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glNormal3fv_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no;
+GLEngine	_glNormal3sv_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glNormal3sv_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no;
+GLEngine	_glNormal_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glPassThrough_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glPassThrough_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer n
+GLEngine	_glPassThrough_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glPixelMapfv_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glPixelMapuiv_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glPixelMapusv_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glPixelTransferi_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glPixelZoom_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glPixelZoom_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no;
+GLEngine	_glPixelZoom_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glPointParameterf_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glPointParameterf_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consum
+GLEngine	_glPointParameteriARB_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glPointParameteriARB_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; con
+GLEngine	_glPointParameterivARB_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glPointSize_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glPolygonMode_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glPolygonOffset_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glPolygonOffset_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer
+GLEngine	_glPolygonOffset_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glPolygonStipple_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glPolygonStipple_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consume
+GLEngine	_glPopAttrib_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glPopMatrix_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glPopMatrix_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no;
+GLEngine	_glPopName_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glPrioritizeTextures_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glProgramLocalParameter4fvARB_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glProgramStringARB_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glPushAttrib_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glPushMatrix_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glPushMatrix_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no
+GLEngine	_glPushMatrix_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glPushName_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glRasterPos2d_Comp	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glRasterPos2d_Comp) and no in-image consumer; exit kinds I; in-image callers 1; consumer no; a
+GLEngine	_glRasterPos2dv_Comp	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glRasterPos2dv_Comp) and no in-image consumer; exit kinds I; in-image callers 1; consumer no; 
+GLEngine	_glRasterPos2f_Comp	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glRasterPos2f_Comp) and no in-image consumer; exit kinds I; in-image callers 1; consumer no; a
+GLEngine	_glRasterPos2fv_Comp	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glRasterPos2fv_Comp) and no in-image consumer; exit kinds I; in-image callers 1; consumer no; 
+GLEngine	_glRasterPos2iv_Comp	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glRasterPos2iv_Comp) and no in-image consumer; exit kinds C; in-image callers 1; consumer no; 
+GLEngine	_glRasterPos2sv_Comp	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glRasterPos2sv_Comp) and no in-image consumer; exit kinds C; in-image callers 1; consumer no; 
+GLEngine	_glRasterPos3d_Comp	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glRasterPos3d_Comp) and no in-image consumer; exit kinds I; in-image callers 1; consumer no; a
+GLEngine	_glRasterPos3dv_Comp	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glRasterPos3dv_Comp) and no in-image consumer; exit kinds I; in-image callers 1; consumer no; 
+GLEngine	_glRasterPos3f_Comp	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glRasterPos3f_Comp) and no in-image consumer; exit kinds I; in-image callers 1; consumer no; a
+GLEngine	_glRasterPos3fv_Comp	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glRasterPos3fv_Comp) and no in-image consumer; exit kinds I; in-image callers 1; consumer no; 
+GLEngine	_glRasterPos3iv_Comp	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glRasterPos3iv_Comp) and no in-image consumer; exit kinds C; in-image callers 1; consumer no; 
+GLEngine	_glRasterPos3s_Comp	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glRasterPos3s_Comp) and no in-image consumer; exit kinds C; in-image callers 1; consumer no; a
+GLEngine	_glRasterPos3sv_Comp	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glRasterPos3sv_Comp) and no in-image consumer; exit kinds C; in-image callers 1; consumer no; 
+GLEngine	_glRasterPos4dv_Comp	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glRasterPos4dv_Comp) and no in-image consumer; exit kinds I; in-image callers 1; consumer no; 
+GLEngine	_glRasterPos4iv_Comp	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glRasterPos4iv_Comp) and no in-image consumer; exit kinds C; in-image callers 1; consumer no; 
+GLEngine	_glReadBuffer_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glRecti_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glRecti_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no; add
+GLEngine	_glResetHistogram_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glResetHistogram_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consume
+GLEngine	_glSampleCoverage_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glSampleCoverage_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consume
+GLEngine	_glSampleCoverage_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glSamplePass_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glScaled_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glScaled_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no; ad
+GLEngine	_glScalef_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glScalef_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no; ad
+GLEngine	_glScissor_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glSecondaryColor3_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glSecondaryColor3b_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glSecondaryColor3b_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consu
+GLEngine	_glSecondaryColor3bv_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glSecondaryColor3bv_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; cons
+GLEngine	_glSecondaryColor3d_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glSecondaryColor3d_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consu
+GLEngine	_glSecondaryColor3dv_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glSecondaryColor3dv_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; cons
+GLEngine	_glSecondaryColor3f_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glSecondaryColor3f_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consu
+GLEngine	_glSecondaryColor3fv_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glSecondaryColor3fv_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; cons
+GLEngine	_glSecondaryColor3i_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glSecondaryColor3i_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consu
+GLEngine	_glSecondaryColor3iv_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glSecondaryColor3iv_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; cons
+GLEngine	_glSecondaryColor3s_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glSecondaryColor3s_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consu
+GLEngine	_glSecondaryColor3sv_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glSecondaryColor3sv_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; cons
+GLEngine	_glSecondaryColor3ub_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glSecondaryColor3ub_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; cons
+GLEngine	_glSecondaryColor3ubv_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glSecondaryColor3ubv_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; con
+GLEngine	_glSecondaryColor3us_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glSecondaryColor3us_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; cons
+GLEngine	_glSecondaryColor3usv_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glSecondaryColor3usv_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; con
+GLEngine	_glSetRasterPos_Comp	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glSetRasterPos_Comp) and no in-image consumer; exit kinds C; in-image callers 24; consumer no;
+GLEngine	_glShadeModel_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glStencilFuncSeparateATI_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glStencilFuncSeparate_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glStencilMaskSeparate_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glStencilMask_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glStencilMask_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer n
+GLEngine	_glStencilMask_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glStencilOpSeparateATI_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glStencilOp_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glStencilOp_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no;
+GLEngine	_glTexCoord1_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glTexCoord1d_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glTexCoord1d_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no
+GLEngine	_glTexCoord1f_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glTexCoord1f_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no
+GLEngine	_glTexCoord2_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glTexCoord2d_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glTexCoord2d_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no
+GLEngine	_glTexCoord2f_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glTexCoord2f_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no
+GLEngine	_glTexCoord2i_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glTexCoord2i_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no
+GLEngine	_glTexCoord2sv_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glTexCoord2sv_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer n
+GLEngine	_glTexCoord3_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glTexCoord3d_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glTexCoord3d_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no
+GLEngine	_glTexCoord3dv_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glTexCoord3dv_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer n
+GLEngine	_glTexCoord3f_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glTexCoord3f_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no
+GLEngine	_glTexCoord4_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glTexCoord4d_Comp	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glTexCoord4d_Comp) and no in-image consumer; exit kinds C; in-image callers 1; consumer no; ad
+GLEngine	_glTexCoord4f_Comp	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glTexCoord4f_Comp) and no in-image consumer; exit kinds C; in-image callers 1; consumer no; ad
+GLEngine	_glTexCoord4fv_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glTexCoord4fv_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer n
+GLEngine	_glTexCoord4i_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glTexCoord4i_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no
+GLEngine	_glTexCoord4s_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glTexCoord4s_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no
+GLEngine	_glTexCoord4sv_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glTexCoord4sv_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer n
+GLEngine	_glTexEnvf_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glTexEnvfv_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glTexEnvi_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glTexEnviv_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glTexGen_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glTexGend_Comp	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glTexGend_Comp) and no in-image consumer; exit kinds I; in-image callers 1; consumer no; addre
+GLEngine	_glTexGenf_Comp	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glTexGenf_Comp) and no in-image consumer; exit kinds I; in-image callers 1; consumer no; addre
+GLEngine	_glTexImage1D_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glTexImage1D_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no
+GLEngine	_glTexImage2D_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glTexImage2D_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no
+GLEngine	_glTexImage3D_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glTexImage3D_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no
+GLEngine	_glTexParameterf_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glTexParameteri_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glTexSubImage1D_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glTexSubImage1D_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer
+GLEngine	_glTexSubImage2D_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glTexSubImage2D_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer
+GLEngine	_glTexSubImage3D_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glTexSubImage3D_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer
+GLEngine	_glTranslated_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glTranslated_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no
+GLEngine	_glTranslatef_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glTranslatef_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer no
+GLEngine	_glUniform1fvARB_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glUniform1fvARB_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer
+GLEngine	_glUniform1iARB_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glUniform1iARB_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer 
+GLEngine	_glUniform1ivARB_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glUniform2iARB_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glUniform2iARB_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer 
+GLEngine	_glUniform3iARB_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glUniform3iARB_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer 
+GLEngine	_glUniform4fARB_Comp	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glUniform4fARB_Comp) and no in-image consumer; exit kinds C; in-image callers 1; consumer no; 
+GLEngine	_glUniform4iARB_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glUniform4iARB_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer 
+GLEngine	_glUniformMatrix4fvARB_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glVertex4f_Comp	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glVertex4f_Comp) and no in-image consumer; exit kinds C; in-image callers 1; consumer no; addr
+GLEngine	_glVertexArrayParameteriEXT_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glVertexAttrib1dARB_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glVertexAttrib1dARB_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; cons
+GLEngine	_glVertexAttrib1dvARB_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glVertexAttrib1fARB_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glVertexAttrib1fARB_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; cons
+GLEngine	_glVertexAttrib1fvARB_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glVertexAttrib1svARB_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glVertexAttrib2dARB_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glVertexAttrib2dARB_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; cons
+GLEngine	_glVertexAttrib2dvARB_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glVertexAttrib2fARB_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glVertexAttrib2fARB_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; cons
+GLEngine	_glVertexAttrib2fARB_Exec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glVertexAttrib2fARB_Exec) and no in-image consumer; exit kinds CI; in-image callers 1; consume
+GLEngine	_glVertexAttrib2fvARB_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glVertexAttrib2svARB_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glVertexAttrib3dARB_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glVertexAttrib3dARB_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; cons
+GLEngine	_glVertexAttrib3dvARB_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glVertexAttrib3fARB_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glVertexAttrib3fARB_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; cons
+GLEngine	_glVertexAttrib3fARB_Exec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glVertexAttrib3fARB_Exec) and no in-image consumer; exit kinds CI; in-image callers 1; consume
+GLEngine	_glVertexAttrib3fvARB_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glVertexAttrib3svARB_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glVertexAttrib4NbvARB_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glVertexAttrib4NivARB_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glVertexAttrib4NsvARB_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glVertexAttrib4NubARB_Exec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glVertexAttrib4NubARB_Exec) and no in-image consumer; exit kinds CIK; in-image callers 1; cons
+GLEngine	_glVertexAttrib4NuivARB_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glVertexAttrib4bvARB_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glVertexAttrib4dARB_Comp	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glVertexAttrib4dARB_Comp) and no in-image consumer; exit kinds C; in-image callers 1; consumer
+GLEngine	_glVertexAttrib4fARB_Comp	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glVertexAttrib4fARB_Comp) and no in-image consumer; exit kinds C; in-image callers 1; consumer
+GLEngine	_glVertexAttrib4fARB_Exec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glVertexAttrib4fARB_Exec) and no in-image consumer; exit kinds CI; in-image callers 1; consume
+GLEngine	_glVertexAttrib4fvARB_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glVertexAttrib4ivARB_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glVertexAttrib4svARB_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glVertexAttrib4uivARB_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glVertexBlendARB_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glVertexBlendARB_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consume
+GLEngine	_glVertexBlendARB_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glWeightARB_ListExec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	ListExec contract: returns the next list node (dispatch loop reads r3) [r3]
+GLEngine	_glWindowPos2d_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glWindowPos2d_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer n
+GLEngine	_glWindowPos2f_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glWindowPos2f_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer n
+GLEngine	_glWindowPos2i_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glWindowPos2i_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer n
+GLEngine	_glWindowPos2s_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glWindowPos2s_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer n
+GLEngine	_glWindowPos3d_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glWindowPos3d_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer n
+GLEngine	_glWindowPos3f_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glWindowPos3f_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer n
+GLEngine	_glWindowPos3i_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glWindowPos3i_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer n
+GLEngine	_glWindowPos3iv_CompExec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	void GL prototype entry (_glWindowPos3iv_CompExec) and no in-image consumer; exit kinds C; in-image callers 0; consumer 
+GLEngine	_gleAddListItemWithFree	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 3; consumer YES; address-taken True [r3]
+GLEngine	_gleAllocFunctions	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken True [r3]
+GLEngine	_gleAllocMaterials	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken True [r3]
+GLEngine	_gleAllocVertexArrays	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken True [r3]
+GLEngine	_gleArrayElemAddPrimitiveFlushFuncCall	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken True [r3]
+GLEngine	_gleCheckTexSubImageRange	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 14; consumer YES; address-taken True [r3]
+GLEngine	_gleCreateBufferObject	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds C; in-image callers 1; consumer YES; address-taken True [r3]
+GLEngine	_gleCreateFenceObject	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds C; in-image callers 1; consumer YES; address-taken True [r3]
+GLEngine	_gleCreateFramebufferObject	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds C; in-image callers 1; consumer YES; address-taken True [r3]
+GLEngine	_gleCullPolygonStack	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 5; consumer YES; address-taken True [r3]
+GLEngine	_gleGetMapData	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 64; consumer YES; address-taken True [r3]
+GLEngine	_gleImageSize	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 6; consumer YES; address-taken True [r3]
+GLEngine	_gleInitFuncCache	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 12; consumer YES; address-taken True [r3]
+GLEngine	_gleLoadForOptionsNO	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken True [r3]
+VA	ava_delete_image	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	all 7 in-image callers ignore r3 (first event write or none); exit kinds CK; in-image callers 7; consumer no; address-ta
+VA	ava_emit_register_data	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken False [r3]
+libGLProgrammability	Binding__GetHash	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 11; consumer YES; address-taken True [r3]
+libGLProgrammability	FreeGlobalPools	PROVEN-SEMANTIC	NOT-ESTABLISHED	UNDETERMINED	address-taken (slot offsets [0], 99 indirect sites); exit kinds CK; in-image callers 0; consumer no; address-taken True 
+libGLProgrammability	GetGlobalPoolAllocator	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 2; consumer YES; address-taken True [r3]
+libGLProgrammability	GetVec4sForType	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 5; consumer YES; address-taken True [r3]
+libGLProgrammability	ParseFunctionStack__empty	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 2; consumer YES; address-taken True [r3]
+libGLProgrammability	ParseOperand__GetBaseSize	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 5; consumer YES; address-taken True [r3]
+libGLProgrammability	ParseOperand__GetDirectIndex	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 7; consumer YES; address-taken True [r3]
+libGLProgrammability	ParseOperand__GetLogicalSize	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken True [r3]
+libGLProgrammability	ParseOperand__IsMatrix	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 6; consumer YES; address-taken True [r3]
+libGLProgrammability	ParseSymbolTable__FindSymbol	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 2; consumer YES; address-taken True [r3]
+libGLProgrammability	ParseSymbolTable__FirstSymbolInHash	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken True [r3]
+libGLProgrammability	ParseSymbolTable__NextSymbolInHash	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken True [r3]
+libGLProgrammability	ParseSymbol__GetDirectIndex	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 4; consumer YES; address-taken True [r3]
+libGLProgrammability	TIntermediate__addConstantUnion	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 4; consumer YES; address-taken True [r3]
+libGLProgrammability	TPPStreamCompiler__getSymbolTableString	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken True [r3]
+libGLProgrammability	TPPStreamCompiler__newTemporary	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 7; consumer YES; address-taken True [r3]
+libGLProgrammability	TParseContext__unaryOpError	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	PASSTHROUGH: r3 is the incoming value at every return; exit kinds I; in-image callers 0; consumer no; address-taken True
+libGLProgrammability	_AddTempRegister	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 12; consumer YES; address-taken True [r3]
+libGLProgrammability	_BitSetGetEquals	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 10; consumer YES; address-taken True [r3]
+libGLProgrammability	_BitSetNew	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken True [r3]
+libGLProgrammability	_BlockAdd	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken True [r3]
+libGLProgrammability	_ChkCorrectElseNesting	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 2; consumer YES; address-taken True [r3]
+libGLProgrammability	_FindFunctionIndex	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken True [r3]
+libGLProgrammability	_FindHashLoc	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 2; consumer YES; address-taken True [r3]
+libGLProgrammability	_FindMatchingAvailableCopy	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 2; consumer YES; address-taken True [r3]
+libGLProgrammability	_GetStreamArray_97c06668	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 4; consumer YES; address-taken True [r3]
+libGLProgrammability	_HashString	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken True [r3]
+libGLProgrammability	_HashString2	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken True [r3]
+libGLProgrammability	_InitHashTable	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken True [r3]
+libGLProgrammability	_InitStringTable	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken True [r3]
+libGLProgrammability	_InsertLabel	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken True [r3]
+libGLProgrammability	_InterpreterTextureSamplerCalculateLambda1D	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads f1 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken True [f1]
+libGLProgrammability	_InterpreterTextureSamplerCalculateLambda2D	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads f1 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken True [f1]
+libGLProgrammability	_IsBadUsage	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 4; consumer YES; address-taken True [r3]
+libGLProgrammability	_NewSymbol	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds C; in-image callers 1; consumer YES; address-taken True [r3]
+libGLProgrammability	_PPCRuntimeCompilerFindVariableInfo	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 3; consumer YES; address-taken True [r3]
+libGLProgrammability	_PPCTextureSamplerWrapCoordinates2DRTCAV	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 5; consumer YES; address-taken True [r3]
+libGLProgrammability	_PPParserCreate	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken True [r3]
+libGLProgrammability	_PPParserGetCharacter	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 3; consumer YES; address-taken True [r3]
+libGLProgrammability	_PPParserGetInteger	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 6; consumer YES; address-taken True [r3]
+libGLProgrammability	_PPParserGetPart	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 159; consumer YES; address-taken True [r3]
+libGLProgrammability	_PPParserIdentifierCreate	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds C; in-image callers 7; consumer YES; address-taken True [r3]
+libGLProgrammability	_PPParserIdentifierCreateFromIdentifier	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken True [r3]
+libGLProgrammability	_PPParserMacroCreateFromMacro	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken True [r3]
+libGLProgrammability	_PPParserParseBranchLabel	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken True [r3]
+libGLProgrammability	_PPParserScopeAddIdentifier	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 7; consumer YES; address-taken True [r3]
+libGLProgrammability	_PPParserScopeCreate	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 2; consumer YES; address-taken True [r3]
+libGLProgrammability	_PPParserScopeCreateFromScope	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken True [r3]
+libGLProgrammability	_PPParserScopeFindIdentifier	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 6; consumer YES; address-taken True [r3]
+libGLProgrammability	_PPParserScopeFindMacro	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 2; consumer YES; address-taken True [r3]
+libGLProgrammability	_PPStreamCreate	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken True [r3]
+libGLProgrammability	_RecordFunctionCall	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 2; consumer YES; address-taken True [r3]
+libGLProgrammability	_RecordFunctionEdge	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds IK; in-image callers 2; consumer YES; address-taken True [r3]
+libGLProgrammability	_RegisterVectorIsFixed	PROVEN-SEMANTIC	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken True [r3]
+libGLProgrammability	_ShFinalize	PROVEN-SEMANTIC	NOT-ESTABLISHED	UNDETERMINED	address-taken (slot offsets [0], 99 indirect sites); exit kinds K; in-image callers 0; consumer no; address-taken True [
+libGLProgrammability	_UpdateACUsingAvailableCopyTable	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken True [r3]
+libGLProgrammability	_UpdateFunctionIndex	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken True [r3]
+libGLProgrammability	__Z12read_sleb128PKhPi	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 3; consumer YES; address-taken True [r3]
+libGLProgrammability	__Z12read_uleb128PKhPj	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 5; consumer YES; address-taken True [r3]
+libGLProgrammability	__Z15get_ttype_entryP16lsda_header_infoj	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 2; consumer YES; address-taken True [r3]
+libGLProgrammability	__Z21size_of_encoded_valueh	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken True [r3]
+libGLProgrammability	__ZN13TIntermSymbolD0Ev	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	C++ operator delete/dtor/ctor: void return by the ABI (r3 is leftover) [r3]
+libGLProgrammability	__ZN13TIntermSymbolD1Ev	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	C++ operator delete/dtor/ctor: void return by the ABI (r3 is leftover) [r3]
+libGLProgrammability	__ZN14TPoolAllocatorD4Ev	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	C++ operator delete/dtor/ctor: void return by the ABI (r3 is leftover) [r3]
+libGLProgrammability	__ZN16TIntermAggregateD0Ev	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	C++ operator delete/dtor/ctor: void return by the ABI (r3 is leftover) [r3]
+libGLProgrammability	__ZN18TemporaryAllocatorD4Ev	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	C++ operator delete/dtor/ctor: void return by the ABI (r3 is leftover) [r3]
+libGLProgrammability	__ZN9TCompilerD1Ev	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	C++ operator delete/dtor/ctor: void return by the ABI (r3 is leftover) [r3]
+libGLProgrammability	__ZNK10__cxxabiv117__class_type_info11__do_upcastEPKS0_PKvRNS0_15__upcast_resultE	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 2; consumer YES; address-taken True [r3]
+libGLProgrammability	__ZNKSt9type_infoeqERKS_	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 12; consumer YES; address-taken True [r3]
+libGLProgrammability	__ZNSs15_M_replace_safeIN9__gnu_cxx17__normal_iteratorIPcSsEEEERSsS3_S3_T_S5_	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 6; consumer YES; address-taken True [r3]
+libGLProgrammability	__ZNSs4_Rep8_M_cloneERKSaIcEm	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 3; consumer YES; address-taken True [r3]
+libGLProgrammability	__ZNSsD4Ev	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	C++ operator delete/dtor/ctor: void return by the ABI (r3 is leftover) [r3]
+libGLProgrammability	__ZNSt10bad_typeidD4Ev	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	C++ operator delete/dtor/ctor: void return by the ABI (r3 is leftover) [r3]
+libGLProgrammability	__ZNSt11range_errorD0Ev	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	C++ operator delete/dtor/ctor: void return by the ABI (r3 is leftover) [r3]
+libGLProgrammability	__ZNSt11range_errorD1Ev	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	C++ operator delete/dtor/ctor: void return by the ABI (r3 is leftover) [r3]
+libGLProgrammability	__ZNSt12domain_errorD0Ev	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	C++ operator delete/dtor/ctor: void return by the ABI (r3 is leftover) [r3]
+libGLProgrammability	__ZNSt12domain_errorD1Ev	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	C++ operator delete/dtor/ctor: void return by the ABI (r3 is leftover) [r3]
+libGLProgrammability	__ZNSt12length_errorD0Ev	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	C++ operator delete/dtor/ctor: void return by the ABI (r3 is leftover) [r3]
+libGLProgrammability	__ZNSt12length_errorD1Ev	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	C++ operator delete/dtor/ctor: void return by the ABI (r3 is leftover) [r3]
+libGLProgrammability	__ZNSt12out_of_rangeD0Ev	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	C++ operator delete/dtor/ctor: void return by the ABI (r3 is leftover) [r3]
+libGLProgrammability	__ZNSt12out_of_rangeD1Ev	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	C++ operator delete/dtor/ctor: void return by the ABI (r3 is leftover) [r3]
+libGLProgrammability	__ZNSt13bad_exceptionD4Ev	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	C++ operator delete/dtor/ctor: void return by the ABI (r3 is leftover) [r3]
+libGLProgrammability	__ZNSt14overflow_errorD0Ev	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	C++ operator delete/dtor/ctor: void return by the ABI (r3 is leftover) [r3]
+libGLProgrammability	__ZNSt14overflow_errorD1Ev	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	C++ operator delete/dtor/ctor: void return by the ABI (r3 is leftover) [r3]
+libGLProgrammability	__ZNSt15underflow_errorD0Ev	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	C++ operator delete/dtor/ctor: void return by the ABI (r3 is leftover) [r3]
+libGLProgrammability	__ZNSt15underflow_errorD1Ev	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	C++ operator delete/dtor/ctor: void return by the ABI (r3 is leftover) [r3]
+libGLProgrammability	__ZNSt16invalid_argumentD0Ev	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	C++ operator delete/dtor/ctor: void return by the ABI (r3 is leftover) [r3]
+libGLProgrammability	__ZNSt16invalid_argumentD1Ev	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	C++ operator delete/dtor/ctor: void return by the ABI (r3 is leftover) [r3]
+libGLProgrammability	__ZNSt8bad_castD4Ev	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	C++ operator delete/dtor/ctor: void return by the ABI (r3 is leftover) [r3]
+libGLProgrammability	__ZNSt9bad_allocD4Ev	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	C++ operator delete/dtor/ctor: void return by the ABI (r3 is leftover) [r3]
+libGLProgrammability	__ZNSt9exceptionD4Ev	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	C++ operator delete/dtor/ctor: void return by the ABI (r3 is leftover) [r3]
+libGLProgrammability	__ZdaPv	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	C++ operator delete/dtor/ctor: void return by the ABI (r3 is leftover) [r3]
+libGLProgrammability	__ZdlPv	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	LEFTOVER	C++ operator delete/dtor/ctor: void return by the ABI (r3 is leftover) [r3]
+libGLProgrammability	__ZeqRK11ParseSymbolS1_	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 5; consumer YES; address-taken True [r3]
+libGLProgrammability	__ZeqRK7BindingS1_	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 5; consumer YES; address-taken True [r3]
+libGLProgrammability	_adjustAllocation_97be9cb4	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 8; consumer YES; address-taken True [r3]
+libGLProgrammability	_base_from_object	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 12; consumer YES; address-taken True [r3]
+libGLProgrammability	_check_EOF	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 2; consumer YES; address-taken True [r3]
+libGLProgrammability	_glpRTCAddAChunk_97bd7cbc	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 57; consumer YES; address-taken True [r3]
+libGLProgrammability	_glpRTCAddAChunk_97be1c2c	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 51; consumer YES; address-taken True [r3]
+libGLProgrammability	_glpRTCAddAChunk_97be4088	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 6; consumer YES; address-taken True [r3]
+libGLProgrammability	_glpSourceSign	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken True [r3]
+libGLProgrammability	_glpWriteAddressOperand	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken True [r3]
+libGLProgrammability	_glpWriteClampSat	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 7; consumer YES; address-taken True [r3]
+libGLProgrammability	_glpWriteComponentsWithDestinationSwizzle	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 3; consumer YES; address-taken True [r3]
+libGLProgrammability	_glpWriteDestinationOperand_97bf3658	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds C; in-image callers 91; consumer YES; address-taken True [r3]
+libGLProgrammability	_glpWriteOperandSize	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds IK; in-image callers 2; consumer YES; address-taken True [r3]
+libGLProgrammability	_glpWriteSourceOperand_97be7fc0	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds CK; in-image callers 13; consumer YES; address-taken True [r3]
+libGLProgrammability	_glpWriteTextureOperand_97be8478	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	REAL-RETURN	a caller reads r3 after the call; exit kinds CK; in-image callers 2; consumer YES; address-taken True [r3]
+libGLProgrammability	_idstr	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken True [r3]
+libGLProgrammability	_isParamArrayStart_97be9b80	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken True [r3]
+libGLProgrammability	_isParamArrayStart_97c017c0	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken True [r3]
+libGLProgrammability	_isTempArrayStart	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken True [r3]
+libGLProgrammability	_lNewBlock	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds C; in-image callers 2; consumer YES; address-taken True [r3]
+libGLProgrammability	_lReverse	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 2; consumer YES; address-taken True [r3]
+libGLProgrammability	_linear_search_fdes	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 2; consumer YES; address-taken True [r3]
+libGLProgrammability	_mem_Alloc	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken True [r3]
+libGLProgrammability	_ncpy_97be5f58	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 56; consumer YES; address-taken True [r3]
+libGLProgrammability	_ncpy_97bf2850	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 44; consumer YES; address-taken True [r3]
+libGLProgrammability	_read_sleb128_97c1a41c	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 8; consumer YES; address-taken True [r3]
+libGLProgrammability	_read_sleb128_97c1c44c	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 2; consumer YES; address-taken True [r3]
+libGLProgrammability	_read_uleb128_97c1a3ec	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 27; consumer YES; address-taken True [r3]
+libGLProgrammability	_read_uleb128_97c1c41c	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 3; consumer YES; address-taken True [r3]
+libGLProgrammability	_size_of_encoded_value_97c1a2c8	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken True [r3]
+libGLProgrammability	ncpy	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 12; consumer YES; address-taken True [r3]
+libGLProgrammability	scpy	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 20; consumer YES; address-taken True [r3]
+libGLProgrammability	yy_try_NUL_trans	VERIFIED-DIFFERENTIAL	NO-EVIDENCE	REAL-RETURN	a caller reads r3 after the call; exit kinds K; in-image callers 1; consumer YES; address-taken True [r3]
