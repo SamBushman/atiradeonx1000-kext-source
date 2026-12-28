@@ -1,0 +1,28 @@
+0 0 row	trials	realDT	class	stock0	sameDT	blocks
+BitSet__clearBit	150	0	{}	97	0	1/1
+Compiler__resetPerStageState	150	0	{}	150	0	4/4
+IRInst__clampOutputValue	150	0	{}	26	0	6/6
+IRVertexFetch__initSemantics	150	0	{}	150	0	2/2
+KhanPs__vslot21_appendRegisterBinding	150	0	{}	150	0	1/1
+OpcodeSetup__mode8	150	0	{}	0	0	0/2
+R300MachineAssembler__setRsTexCoordFields	150	0	{}	14	0	1/1
+R520MachineAssembler__setAluSourceAddresses	150	0	{}	31	0	17/23
+SelectWord__clearReferencedLanes	150	0	{}	150	0	9/9
+TempValue__ctor_124938	150	0	{}	0	0	1/3
+TempValue__ctor_124e04	150	0	{}	0	0	1/3
+Vector__elementRefGrow	150	0	{}	0	0	1/9
+Vector__insertAt	150	0	{}	0	0	5/10
+arbEmitRecord1Src_op43	150	0	{}	0	0	4/8
+arbEmitRecord1Src_op49	150	0	{}	0	0	4/8
+arbEmitRecord2Src_op03	150	0	{}	0	0	4/8
+arbEmitRecord2Src_op4f	150	0	{}	0	0	4/8
+arbEmitRecord3Src_op0c	150	0	{}	0	0	4/8
+extvsBuildProgramSymbolEntries	150	1	{'r3only': 1}	1	0	20/23
+ffvpInitContextState	150	0	{}	150	0	6/6
+fpilTranslateSourceWithSwizzle	150	0	{}	2	0	5/6
+gldResetProgramEntryDefaults	150	0	{}	18	0	2/4
+gld_setFragmentShaderConstants	150	0	{}	47	0	9/9
+ilRecordDefinedConstantSecondary	150	0	{}	15	0	1/1
+noop_e0ea0	150	0	{}	150	0	1/1
+
+[exited with code 0]

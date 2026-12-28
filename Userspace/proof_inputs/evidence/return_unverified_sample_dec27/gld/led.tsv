@@ -1,0 +1,26 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b090
+0	BitSet__clearBit	10dbfc	121680	36	0	i	-
+1	Compiler__resetPerStageState	e13b4	f3dc0	152	0	i	-
+2	IRInst__clampOutputValue	10b118	11f2e0	108	0	i	-
+3	IRVertexFetch__initSemantics	104330	117b40	52	0	i	-
+4	KhanPs__vslot21_appendRegisterBinding	127e48	13cdb0	132	0	i	-
+5	OpcodeSetup__mode8	11363c	127be0	84	0	i	-
+6	R300MachineAssembler__setRsTexCoordFields	1957d8	1ae9cc	68	0	i	-
+7	R520MachineAssembler__setAluSourceAddresses	19f310	1b9100	300	0	i	-
+8	SelectWord__clearReferencedLanes	f32cc	106400	116	pn	i	-
+9	TempValue__ctor_124938	124938	139cc0	100	0	i	-
+10	TempValue__ctor_124e04	124e04	13a0a0	100	0	i	-
+11	Vector__elementRefGrow	19423c	1ab3a8	152	pn	i	-
+12	Vector__insertAt	1942d4	1ab444	160	pn	i	-
+13	arbEmitRecord1Src_op43	86100	8d5e0	424	0	i	-
+14	arbEmitRecord1Src_op49	85da0	8cfa0	424	0	i	-
+15	arbEmitRecord2Src_op03	84710	89fe0	548	0	i	-
+16	arbEmitRecord2Src_op4f	864e0	8dda0	548	0	i	-
+17	arbEmitRecord3Src_op0c	84ec0	8b0c0	692	0	i	-
+18	extvsBuildProgramSymbolEntries	3b620	34370	592	0	i	-
+19	ffvpInitContextState	9bd60	a5090	160	0	i	-
+20	fpilTranslateSourceWithSwizzle	3f4e0	43740	232	0	i	-
+21	gldResetProgramEntryDefaults	4aa90	4cb70	196	0	i	-
+22	gld_setFragmentShaderConstants	3e420	366e0	152	0	i	-
+23	ilRecordDefinedConstantSecondary	c72f0	d1fb0	88	0	i	-
+24	noop_e0ea0	e0ea0	f38a0	28	iiiiiiii	i	-
