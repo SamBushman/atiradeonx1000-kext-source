@@ -1,0 +1,32 @@
+## j404 ListExec6 400 trials
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict
+_glColor4_ListExec	400	0	202	0	202	202	3/3	-	PASS
+_glColor3_ListExec	400	0	198	0	198	0	3/3	-	fail
+_glRotateXYZ_ListExec	400	0	400	0	400	400	9/9	-	PASS
+_glFrustum_ListExec	400	0	400	0	400	135	7/7	-	PASS
+_glCallList_ListExec	400	0	118	0	400	115	2/2	-	PASS
+_glOrtho_ListExec	400	0	400	0	400	0	7/7	-	fail
+## j405 p1 300 trials
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict
+OpcodeSetup__mode8	300	0	300	0	300	300	2/2	-	PASS
+OpcodeSetup__mode5	300	0	300	0	300	300	2/2	-	PASS
+## j405 p2 300 trials
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict
+TempValue__ctor_124938	300	0	300	0	300	300	3/3	-	PASS
+VertexRegister__ctor_1248a0	300	0	300	0	300	300	3/3	-	PASS
+## j405 p3 300 trials
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict
+TempValue__ctor_124e04	300	0	300	0	300	300	3/3	-	PASS
+VertexRegister__ctor_1248ec	300	0	300	0	300	300	3/3	-	PASS
+## j400 endLoop/leaveLoop 400 trials
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict
+R300VMachineAssembler__vslot44_endLoopBody	400	0	216	0	125	125	4/4	-	PASS
+R300VMachineAssembler__vslot46_leaveLoop	400	0	203	0	96	96	4/4	-	PASS
+## j394 ListExec6 200 trials
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict
+_glColor4_ListExec	200	0	100	0	100	100	3/3	-	PASS
+_glColor3_ListExec	200	0	99	0	99	0	3/3	-	fail
+_glRotateXYZ_ListExec	200	0	200	0	200	200	9/9	-	PASS
+_glFrustum_ListExec	200	0	200	0	200	63	7/7	-	PASS
+_glCallList_ListExec	200	0	55	0	200	52	2/2	-	PASS
+_glOrtho_ListExec	200	0	200	0	200	0	7/7	-	fail
