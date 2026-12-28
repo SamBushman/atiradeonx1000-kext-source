@@ -1,0 +1,14 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+40013	_glRotateX_Comp	43ad0	47870	100	iff	i
+40027	_glColor3usv_Exec	5bb28	67730	196	ipdddddddddddd	i
+40028	_glColor4usv_Exec	5d458	691e0	220	ipdddddddddddd	i
+40030	_glIndexf_Exec	5d770	67a50	36	if	d
+40056	_glRotateZ_Comp	853dc	96480	100	iff	i
+40062	_glTexCoord1d_Exec	93394	a6060	32	id	d
+40063	_glTexCoord2d_Exec	934fc	a61d0	36	idd	d
+40064	_glTexCoord3d_Exec	936a0	a6390	48	iddd	d
+40065	_glTexCoord4d_Exec	93890	a6580	48	idddd	d
+40066	_glMultiTexCoord1d_Exec	95658	a7c50	44	iid	d
+40067	_glMultiTexCoord2d_Exec	95800	a7cb0	48	iidd	d
+40068	_glMultiTexCoord3d_Exec	959e4	a7d20	60	iiddd	d
+40069	_glMultiTexCoord4d_Exec	95c14	a7db0	60	iidddd	d

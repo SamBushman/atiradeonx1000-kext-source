@@ -1,0 +1,14 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict
+_glRotateX_Comp	100	0	100	0	100	18	5/5	-	fail
+_glColor3usv_Exec	100	0	100	0	100	100	4/4	-	PASS
+_glColor4usv_Exec	100	0	100	0	100	100	4/4	-	PASS
+_glIndexf_Exec	200	0	200	0	200	200	2/2	-	PASS
+_glRotateZ_Comp	100	0	100	0	100	100	5/5	-	PASS
+_glTexCoord1d_Exec	200	0	200	0	200	200	1/1	-	PASS
+_glTexCoord2d_Exec	200	0	200	0	200	200	1/1	-	PASS
+_glTexCoord3d_Exec	200	0	200	0	200	200	1/1	-	PASS
+_glTexCoord4d_Exec	200	0	200	0	200	200	1/1	-	PASS
+_glMultiTexCoord1d_Exec	200	0	200	0	200	200	1/1	-	PASS
+_glMultiTexCoord2d_Exec	200	0	200	0	200	200	1/1	-	PASS
+_glMultiTexCoord3d_Exec	200	0	200	0	200	200	1/1	-	PASS
+_glMultiTexCoord4d_Exec	200	0	200	0	200	200	1/1	-	PASS

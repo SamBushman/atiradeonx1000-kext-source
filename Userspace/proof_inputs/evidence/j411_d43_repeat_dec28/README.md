@@ -1,0 +1,5 @@
+# j411: same-spec repeat of the 13 j408 credited rows (D43 cross-check)
+Run h7_f411_s13: spec46 61dd5bb5, image 6a22a35c, ARENA_KB 256, 100 trials, ledger_13 (md5 2ead5a7a), blocks = j408 blocks for those rows. DONE, rc 0/0/0, head.out/rot.out md5 stable x2, local == G5.
+Per-trial comparison of stock st / r3 / digest / args vs j408 (same trial id = row, trial, mode): all 13 rows IDENTICAL on every common trial (100/100 or 200/200 for st, r3, dg and args). No D43-type stock difference; no row reverted.
+Head leg: real DT 0, same-copy DT 0, stock-normal 100/100 (200/200 for d rows) on all 13, all blocks hit.
+Rot leg caveat: the 13-row ledger changes each row's "next row" partner vs j408's 46-row ledger. 12 rows pass the rot gates again (both-normal 100/200). _glRotateX_Comp rot both-normal is 18 here (<20) with its new partner (53 in j408 with its j408 partner): the stock side is identical, only the partner differs. j408's credit for RotateX_Comp stands on the j408 run; this repeat does not weaken it (stock identical) but does not independently reproduce the rot gate. Flagged for G.
