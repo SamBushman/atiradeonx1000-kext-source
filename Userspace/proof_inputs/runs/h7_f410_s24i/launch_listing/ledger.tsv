@@ -1,0 +1,25 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+40023	_glAlphaFunc_CompExec	56dc0	61c50	72	iif	i
+40025	_glClearAccum_Comp	59a98	63cf0	92	iffff	i
+40037	_glFogf_CompExec	675f4	73620	72	iif	i
+40038	_glLightModelf_CompExec	6ce68	77ed0	72	iif	i
+40039	_glMap1d_CompExec	6e938	7b690	116	iiiiiiiiidd	i
+40040	_glMap1f_CompExec	6f12c	7bfc0	112	iiiiiiiff	i
+40042	_glMapVertexAttrib1dARB_CompExec	6f90c	7c930	128	iiiiiiiiiidd	i
+40043	_glMaterialf_CompExec	76290	80320	80	iiif	i
+40044	_glNormal3d_CompExec	7807c	86560	124	iddd	i
+40048	_glProgramLocalParameter4fARB_Comp	7a3c0	8c000	108	iiiffff	i
+40049	_glPixelTransferf_CompExec	7dee0	8b930	72	iif	i
+40051	_glPointSize_CompExec	7f16c	8e250	64	if	i
+40053	_glRasterPos2f_CompExec	7fdc8	8f0d0	80	iff	i
+40055	_glRasterPos3f_CompExec	81678	911e0	96	ifff	i
+40057	_glRotateXYZ_Comp	85440	964e0	292	idfff	i
+40058	_glUniform3fARB_CompExec	8c674	9e4f0	104	iifff	i
+40059	_glUniform2fARB_CompExec	8c6dc	9e5f0	88	iiff	i
+40060	_glUniform1fARB_CompExec	8c734	9df10	72	iif	i
+40070	_glTexGend_Exec	9c178	aee50	40	iiid	i
+40071	_glTexGend_CompExec	9c1a0	b2150	80	iiid	i
+40072	_glTexGenf_Exec	9c2a4	aee70	36	iiif	i
+40073	_glTexGenf_CompExec	9c2c8	b2040	80	iiif	i
+40074	_glTexGeniv_Comp	9c498	b1e00	160	iiip	i
+40075	_glVertex4d_Comp	a1f14	b6bf0	108	idddd	i

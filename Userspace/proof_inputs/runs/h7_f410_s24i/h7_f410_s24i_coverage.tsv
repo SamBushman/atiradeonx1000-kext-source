@@ -1,0 +1,5 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+40025	_glClearAccum_Comp	6	6	-	-
+40048	_glProgramLocalParameter4fARB_Comp	6	6	-	-
+40074	_glTexGeniv_Comp	3	3	-	-
+40075	_glVertex4d_Comp	6	6	-	-

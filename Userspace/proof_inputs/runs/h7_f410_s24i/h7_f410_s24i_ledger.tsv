@@ -1,0 +1,5 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+40025	_glClearAccum_Comp	59a98	63cf0	92	iffff	i
+40048	_glProgramLocalParameter4fARB_Comp	7a3c0	8c000	108	iiiffff	i
+40074	_glTexGeniv_Comp	9c498	b1e00	160	iiip	i
+40075	_glVertex4d_Comp	a1f14	b6bf0	108	idddd	i
