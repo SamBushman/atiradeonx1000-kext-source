@@ -1,0 +1,18 @@
+_glBindAttribLocationARB_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glBindRenderbufferEXT_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glCompileShaderARB_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glDeleteObjectARB_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glDetachObjectARB_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glAttachObjectARB_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glGetActiveUniformARB_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glGetInfoLogARB_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glGetProgramInfoLog_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY

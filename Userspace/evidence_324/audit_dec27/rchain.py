@@ -46,3 +46,5 @@ for r in rows:
     bad=[x for x in o if 'READ@' in x or 'CALL-LIVE' in x or 'NO-REFS' in x or 'LOOP' in x]
     print(r[1],"INCLUSIVE" if not bad else "NEEDS-LOOK",sep="\t")
     for x in sorted(bad): print("   BAD",x)
+    if len(sys.argv)>3 and sys.argv[3]=="-v":
+        for x in sorted(o): print("   CHAIN",x)
