@@ -1,0 +1,7 @@
+row	trials	A_real_DT	B_real_DT	C_same_DT	D_same_DT	stock_st_A!=B	stock_r3_A!=B	stock_A!=C	stock_A!=D	stock_B!=D	stock_normal_A	stock_normal_B
+_gleAllocVertexMachine	99	0	0	0	0	0	0	1	0	0	78	78
+_gleFeedbackQuadStrip	100	0	0	0	0	0	0	0	0	0	91	91
+_glCallList_ListExec	100	0	0	0	0	0	0	0	0	0	0	0
+_glDisable_ListExec	300	0	0	0	0	0	0	0	0	0	300	300
+_glEnable_ListExec	300	0	0	0	0	0	0	0	0	0	300	300
+_glCheckFramebufferStatusEXT_Exec	300	0	0	0	0	0	0	0	0	0	300	300
