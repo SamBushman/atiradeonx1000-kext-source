@@ -1,0 +1,161 @@
+_glEvalMesh1_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+   CHAIN via:_glEvalMesh1_CompExec>SLOT-ONLY
+_glEvalMesh2_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+   CHAIN via:_glEvalMesh2_CompExec>SLOT-ONLY
+_glFeedbackBuffer_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glFinalCombinerInputNV_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+   CHAIN via:_glFinalCombinerInputNV_CompExec>SLOT-ONLY
+_glFinishObjectAPPLE_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+   CHAIN via:_glFinishObjectAPPLE_CompExec>SLOT-ONLY
+_glFogCoordPointer_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+_glFogf_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+   CHAIN via:_glFogf_CompExec>SLOT-ONLY
+_glFogi_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+_glFrustum_Exec	INCLUSIVE
+   CHAIN via:_glFrustum_CompExec>SLOT-ONLY
+_glGenFramebuffersEXT_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glGenProgramsARB_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glGenRenderbuffersEXT_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glGenTextures_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glGenVertexArraysEXT_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glGetBooleanv_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glGetBufferParameteriv_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glGetBufferPointerv_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glGetColorTableParameterfv_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glGetColorTableParameteriv_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glGetConvolutionParameterfv_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glGetConvolutionParameteriv_Exec	INCLUSIVE
+   CHAIN via:_glGetConvolutionParameterfv_Exec>SLOT-ONLY
+_glGetDoublev_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glGetFloatv_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glGetFramebufferAttachmentParameterivEXT_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glGetHistogram_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glGetIntegerv_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glGetLightiv_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glGetMapdv_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glGetMapfv_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glGetMapiv_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glGetMinmaxParameteriv_Exec	INCLUSIVE
+   CHAIN via:_glGetMinmaxParameterfv_Exec>SLOT-ONLY
+_glGetMinmax_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glGetPointerv_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glGetProgramiv_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glGetShaderiv_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glGetUniformfvARB_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glGetUniformivARB_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glGetVertexAttribPointervARB_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glHint_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+   CHAIN via:_glHint_CompExec>SLOT-ONLY
+_glHistogram_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+   CHAIN via:_glHistogram_CompExec>SLOT-ONLY
+_glIndexPointer_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+_glLighti_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+   CHAIN via:_glLighti_CompExec>SLOT-ONLY
+_glLinkProgramARB_Exec	INCLUSIVE
+   CHAIN SLOT-ONLY
+_glLogicOp_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+   CHAIN via:_glLogicOp_CompExec>SLOT-ONLY
+_glMapGrid1d_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+   CHAIN via:_glMapGrid1d_CompExec>SLOT-ONLY
+_glMapGrid1f_Exec	INCLUSIVE
+   CHAIN via:_glMapGrid1f_CompExec>SLOT-ONLY
+_glMapGrid2d_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+   CHAIN via:_glMapGrid2d_CompExec>SLOT-ONLY
+_glMapGrid2f_Exec	INCLUSIVE
+   CHAIN via:_glMapGrid2f_CompExec>SLOT-ONLY
+_glMapVertexAttrib1dARB_Exec	INCLUSIVE
+   CHAIN via:_glMapVertexAttrib1dARB_CompExec>SLOT-ONLY
+_glMapVertexAttrib1fARB_Exec	INCLUSIVE
+   CHAIN via:_glMapVertexAttrib1fARB_CompExec>SLOT-ONLY
+_glMapVertexAttrib2fARB_Exec	INCLUSIVE
+   CHAIN via:_glMapVertexAttrib2fARB_CompExec>SLOT-ONLY
+_glMaterialf_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+   CHAIN via:_glMaterialf_CompExec>SLOT-ONLY
+_glMateriali_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+   CHAIN via:_glMateriali_CompExec>SLOT-ONLY
+_glMatrixMode_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+   CHAIN via:_glMatrixMode_CompExec>SLOT-ONLY
+_glNormalPointer_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+_glOrtho_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+   CHAIN via:_glOrtho_CompExec>SLOT-ONLY
+_glPNTrianglesiATIX_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+   CHAIN via:_glPNTrianglesiATIX_CompExec>SLOT-ONLY
+_glPixelMapfv_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+   CHAIN via:_glPixelMapfv_CompExec>SLOT-ONLY
+_glPixelMapuiv_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+   CHAIN via:_glPixelMapuiv_CompExec>SLOT-ONLY
+_glPixelMapusv_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+   CHAIN via:_glPixelMapusv_CompExec>SLOT-ONLY
+_glPixelTransferf_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+   CHAIN via:_glPixelTransferf_CompExec>SLOT-ONLY
+_glPixelTransferi_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+   CHAIN via:_glPixelTransferi_CompExec>SLOT-ONLY
+_glPointSize_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+   CHAIN via:_glPointSize_CompExec>SLOT-ONLY
+_glPopName_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+   CHAIN via:_glPopName_CompExec>SLOT-ONLY
+_glProgramEnvParameter4dvARB_Exec	INCLUSIVE
+   CHAIN via:_glProgramEnvParameter4dvARB_CompExec>SLOT-ONLY
+_glProgramEnvParameter4fARB_Exec	INCLUSIVE
+   CHAIN via:_glProgramEnvParameter4fARB_CompExec>SLOT-ONLY
+_glProgramEnvParameter4fvARB_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+   CHAIN via:_glProgramEnvParameter4fvARB_CompExec>SLOT-ONLY
+_glProgramStringARB_Exec	INCLUSIVE
+   CHAIN ok-overwritten
+   CHAIN via:_glProgramStringARB_CompExec>SLOT-ONLY
