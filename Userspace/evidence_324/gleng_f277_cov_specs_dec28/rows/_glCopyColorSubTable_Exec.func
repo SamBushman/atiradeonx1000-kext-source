@@ -1,0 +1,14 @@
+func _glCopyColorSubTable_Exec
+  arg 0 ptr PRE_CTXA
+  arg 1 pick 0x80d0 0x80d1 0x80d2 0
+  arg 2 pick 0 1 2 8
+  arg 3 pick 0 1
+  arg 4 pick 0 1
+  arg 5 pick 1 2 4 0
+func _glCopyColorSubTable_Exec
+  arg 0 ptr PRE_CTXB
+  arg 1 pick 0x80d0 0x80d1 0x80d2 0
+  arg 2 pick 0 1 2 8
+  arg 3 pick 0 1
+  arg 4 pick 0 1
+  arg 5 pick 1 2 4 0

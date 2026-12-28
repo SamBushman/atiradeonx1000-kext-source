@@ -1,0 +1,20 @@
+func _glCopyTexSubImage2D_Exec
+  arg 0 ptr PRE_CTXA
+  arg 1 pick 0xde1 0xde1 0x8515 0x8516 0x8514 0xde0 0
+  arg 2 pick 0 1 2
+  arg 3 pick 0 1
+  arg 4 pick 0 1
+  arg 5 pick 0 1
+  arg 6 pick 0 1
+  arg 7 pick 1 2 4 8 0
+  arg 8 pick 1 2 4 0
+func _glCopyTexSubImage2D_Exec
+  arg 0 ptr PRE_CTXB
+  arg 1 pick 0xde1 0xde1 0x8515 0x8516 0x8514 0xde0 0
+  arg 2 pick 0 1 2
+  arg 3 pick 0 1
+  arg 4 pick 0 1
+  arg 5 pick 0 1
+  arg 6 pick 0 1
+  arg 7 pick 1 2 4 8 0
+  arg 8 pick 1 2 4 0
