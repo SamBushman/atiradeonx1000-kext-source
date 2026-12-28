@@ -165,7 +165,7 @@ def _load_two(R, fn, dst):
             q = l.rstrip('\n').split('\t')
             if len(q) >= 3 and not l.startswith('#'): dst[(q[0], q[1])] = q[2]
 CLOSED = ('PROVEN-STATIC', 'PROVEN-SEMANTIC', 'VERIFIED-DIFFERENTIAL', 'DOCUMENTED-DEVIATION', 'INTEGRATION-COVERED')
-STATES = CLOSED + ('COVERED-CONTROL-TRIAL-EXCLUDED', 'COVERED-CONTROLS-PENDING', 'DEVIATION-TESTED', 'DEVIATION-PARTIAL', 'PROVEN-STATIC-UNREFERENCED', 'ISOLATION-TESTED-HOLE', 'ARGUMENT-DOMAIN-RESTRICTED', 'D38-PENDING', 'DEREF-HOLD', 'CARRIED-WITH-OWNER', 'FAULT-PATH-TESTED', 'CONSTANT-FOLDED-UNREACHABLE', 'FORCED-ARM-DATA-POKE', 'COVERED-LOW-TRIALS', 'COVERED-SHORT-EXTENT', 'TRACE-EQUIVALENT', 'UNCOVERED', 'NOT-ESTABLISHED', 'NO-EVIDENCE')
+STATES = CLOSED + ('COVERED-CONTROL-TRIAL-EXCLUDED', 'COVERED-CONTROLS-PENDING', 'DEVIATION-TESTED', 'DEVIATION-PARTIAL', 'PROVEN-STATIC-UNREFERENCED', 'ISOLATION-TESTED-HOLE', 'ARGUMENT-DOMAIN-RESTRICTED', 'D38-PENDING', 'DEREF-HOLD', 'CARRIED-WITH-OWNER', 'FAULT-PATH-TESTED', 'CONSTANT-FOLDED-UNREACHABLE', 'FORCED-ARM-DATA-POKE', 'RETURN-UNCOMPARED-NO-CONSUMER', 'COVERED-LOW-TRIALS', 'COVERED-SHORT-EXTENT', 'TRACE-EQUIVALENT', 'UNCOVERED', 'NOT-ESTABLISHED', 'NO-EVIDENCE')
 
 
 def git(repo, *a):
@@ -390,6 +390,14 @@ def main():
             if l.startswith('#') or len(q) < 4: continue
             if not os.path.exists(os.path.join(R, q[2])): sys.exit('proof_ledger: constant_folded_unreachable.tsv %s %s: evidence file %s missing' % (q[0], q[1], q[2]))
             CFU[(q[0], q[1])] = 'CONSTANT-FOLDED-UNREACHABLE (static, read-only data; inclusive line only): %s [evidence %s]' % (q[3], q[2])
+    RUC = {}
+    _rc = os.path.join(PI, 'return_uncompared_no_consumer.tsv')   # coordinator Dec 27: stock exits via tail b/bctr, credit run typed v/- (r3 not compared), G consumer audit finds no reader of r3: inclusive line only, never strict. columns: corpus function evidence_file class
+    if os.path.exists(_rc):
+        for l in open(_rc):
+            q = l.rstrip('\n').split('\t')
+            if l.startswith('#') or len(q) < 4: continue
+            if not os.path.exists(os.path.join(R, q[2])): sys.exit('proof_ledger: return_uncompared_no_consumer.tsv %s %s: evidence file %s missing' % (q[0], q[1], q[2]))
+            RUC[(q[0], q[1])] = 'RETURN-UNCOMPARED-NO-CONSUMER (credit run typed v/-: r3 not compared; G consumer audit class %s: no reader of r3; inclusive line only, never strict) [evidence %s]' % (q[3], q[2])
     FAD = {}
     _fd = os.path.join(PI, 'forced_arm_rows.tsv')   # coordinator Dec 19: closure that needs forced-arm data pokes (same poke on both images, sc control 0) gets its OWN inclusive line, never strict. columns: corpus function evidence_file note
     if os.path.exists(_fd):
@@ -773,6 +781,7 @@ def main():
         if kk in FAS and st in CLOSED: f['notes'].append(FAS[kk][1]); f['fas'] = FAS[kk][0]
         if kk in FPT and st not in CLOSED + ('DEVIATION-TESTED',): f['notes'].append(FPT[kk]); st = 'FAULT-PATH-TESTED'
         if kk in CFU and st not in CLOSED + ('DEVIATION-TESTED',): f['notes'].append(CFU[kk]); st = 'CONSTANT-FOLDED-UNREACHABLE'
+        if kk in RUC and st not in CLOSED + ('DEVIATION-TESTED',): f['notes'].append(RUC[kk]); st = 'RETURN-UNCOMPARED-NO-CONSUMER'
         if kk in FAD and st in CLOSED: f['notes'].append(FAD[kk]); st = 'FORCED-ARM-DATA-POKE'
         if kk in DDU and st in CLOSED + ('COVERED-SHORT-EXTENT',): f['notes'].append(DDU[kk]); f['ddu'] = True; st = 'DEVIATION-TESTED'
         if f['corpus'] == 'GLEngine' and CHG:
@@ -848,7 +857,7 @@ def main():
             for (_run, _cal) in sorted(RSTUB.get(f['name'], ())):
                 if any(r == _run for r, _ in f['runs']):
                     _c = fn.get((f['corpus'], _cal))
-                    if _c is None or _c['state'] not in CLOSED + ('DEVIATION-TESTED', 'FAULT-PATH-TESTED', 'CONSTANT-FOLDED-UNREACHABLE', 'FORCED-ARM-DATA-POKE'):
+                    if _c is None or _c['state'] not in CLOSED + ('DEVIATION-TESTED', 'FAULT-PATH-TESTED', 'CONSTANT-FOLDED-UNREACHABLE', 'FORCED-ARM-DATA-POKE', 'RETURN-UNCOMPARED-NO-CONSUMER'):
                         f['notes'].append('callee-closure guard: credited run %s stubbed %s which is %s: demoted' % (_run, _cal, _c['state'] if _c else 'unknown')); f['state'] = 'NOT-ESTABLISHED'; _chg = True; break
     if True:
         with open(os.environ.get('LEDGER_AUDIT') or os.path.join(PI, 'audit_cross_run_md5.tsv'), 'w') as _o:
@@ -926,7 +935,7 @@ def main():
                 changed = True
 
     # ---- self-check (Dec 17): previous vs new row count per state; a row may not end in a LOWER-ranked state than in the previous ledger unless Userspace/proof_inputs/state_moves.tsv lists it (corpus, function, old, new, reason)
-    RANK = {'NO-EVIDENCE': 0, 'NOT-ESTABLISHED': 1, 'UNCOVERED': 1, 'TRACE-EQUIVALENT': 2, 'COVERED-CONTROLS-PENDING': 3, 'COVERED-LOW-TRIALS': 3, 'COVERED-SHORT-EXTENT': 3, 'COVERED-CONTROL-TRIAL-EXCLUDED': 3, 'DEVIATION-TESTED': 4, 'DEVIATION-PARTIAL': 3, 'PROVEN-STATIC-UNREFERENCED': 3, 'ISOLATION-TESTED-HOLE': 3, 'ARGUMENT-DOMAIN-RESTRICTED': 3, 'D38-PENDING': 3, 'DEREF-HOLD': 3, 'CARRIED-WITH-OWNER': 3, 'FAULT-PATH-TESTED': 4, 'CONSTANT-FOLDED-UNREACHABLE': 4, 'FORCED-ARM-DATA-POKE': 4}
+    RANK = {'NO-EVIDENCE': 0, 'NOT-ESTABLISHED': 1, 'UNCOVERED': 1, 'TRACE-EQUIVALENT': 2, 'COVERED-CONTROLS-PENDING': 3, 'COVERED-LOW-TRIALS': 3, 'COVERED-SHORT-EXTENT': 3, 'COVERED-CONTROL-TRIAL-EXCLUDED': 3, 'DEVIATION-TESTED': 4, 'DEVIATION-PARTIAL': 3, 'PROVEN-STATIC-UNREFERENCED': 3, 'ISOLATION-TESTED-HOLE': 3, 'ARGUMENT-DOMAIN-RESTRICTED': 3, 'D38-PENDING': 3, 'DEREF-HOLD': 3, 'CARRIED-WITH-OWNER': 3, 'FAULT-PATH-TESTED': 4, 'CONSTANT-FOLDED-UNREACHABLE': 4, 'FORCED-ARM-DATA-POKE': 4, 'RETURN-UNCOMPARED-NO-CONSUMER': 4}
     rk = lambda s_: 5 if s_ in CLOSED else RANK.get(s_, 0)
     oldst = {}; oldp = os.path.join(R, a.out)
     if os.path.exists(oldp):
@@ -947,7 +956,8 @@ def main():
         sys.exit('proof_ledger: %d row(s) moved to a lower state without an entry in state_moves.tsv; list them with a reason or restore the evidence' % len(bad))
     print('  current head, per-trial block credit verified: %d ; current head, raw coverage only (GLEngine g11_* runs): %d' % (sum(1 for f in fn.values() if f['state'] in CLOSED and not f.get('nohead')) - sum(1 for f in fn.values() if f['state'] in CLOSED and f['corpus'] == 'GLEngine' and f['state'] not in ('PROVEN-STATIC', 'PROVEN-SEMANTIC') and f.get('hstat') == 'current' and (f['corpus'], f['name']) not in PTC), sum(1 for f in fn.values() if f['state'] in CLOSED and f['corpus'] == 'GLEngine' and f['state'] not in ('PROVEN-STATIC', 'PROVEN-SEMANTIC') and f.get('hstat') == 'current' and (f['corpus'], f['name']) not in PTC)))
     print('  closed with evidence on the CURRENT head (GLEngine rows proved only on the old head excluded): %d of %d closed (%d GLEngine rows pending rerun on 11fe9981)' % (sum(1 for f in fn.values() if f['state'] in CLOSED and not f.get('nohead')), sum(1 for f in fn.values() if f['state'] in CLOSED), sum(1 for f in fn.values() if f['state'] in CLOSED and f.get('nohead'))))
-    print('  FAULT-PATH-TESTED (same-address fault, inclusive line only, not strict): %d ; strict + DEVIATION-TESTED + FAULT-PATH-TESTED + CONSTANT-FOLDED-UNREACHABLE + FORCED-ARM-DATA-POKE = %d' % (nc.get('FAULT-PATH-TESTED', 0), sum(1 for f in fn.values() if f['state'] in CLOSED) + nc.get('DEVIATION-TESTED', 0) + nc.get('FAULT-PATH-TESTED', 0) + nc.get('CONSTANT-FOLDED-UNREACHABLE', 0) + nc.get('FORCED-ARM-DATA-POKE', 0)))
+    print('  FAULT-PATH-TESTED (same-address fault, inclusive line only, not strict): %d ; strict + DEVIATION-TESTED + FAULT-PATH-TESTED + CONSTANT-FOLDED-UNREACHABLE + FORCED-ARM-DATA-POKE = %d' % (nc.get('FAULT-PATH-TESTED', 0), sum(1 for f in fn.values() if f['state'] in CLOSED) + nc.get('DEVIATION-TESTED', 0) + nc.get('FAULT-PATH-TESTED', 0) + nc.get('CONSTANT-FOLDED-UNREACHABLE', 0) + nc.get('FORCED-ARM-DATA-POKE', 0) + nc.get('RETURN-UNCOMPARED-NO-CONSUMER', 0)))
+    print('  RETURN-UNCOMPARED-NO-CONSUMER (stock tail exit, credit typed v/-, no reader of r3 per G audit; inclusive line only, NOT strict, NOT DEVIATION-TESTED): %d' % nc.get('RETURN-UNCOMPARED-NO-CONSUMER', 0))
     print('  CONSTANT-FOLDED-UNREACHABLE (arms non-executable by construction: read-only __text constant; inclusive line only, not strict): %d' % nc.get('CONSTANT-FOLDED-UNREACHABLE', 0))
     print('  FORCED-ARM-DATA-POKE (forced-arm closure; poked data, same poke both images, sc control 0; inclusive line only, not strict): %d' % nc.get('FORCED-ARM-DATA-POKE', 0))
     print('  DEVIATION-PARTIAL (deviation test observes only the rebuilt side; stock-side half pending; own line, NOT in strict, NOT in DEVIATION-TESTED, NOT in the headline): %d' % nc.get('DEVIATION-PARTIAL', 0))
