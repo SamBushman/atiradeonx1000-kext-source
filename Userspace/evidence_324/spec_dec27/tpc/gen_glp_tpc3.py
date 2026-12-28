@@ -18,7 +18,6 @@ for f in sorted(glob.glob(SRC+'/part_*.c')):
         decl.setdefault(m.group(1),(ps,ty))
 vt=''.join('  fnq 0x%x 2 0 1\n'%o for o in range(0,0x100,4))
 T='''# FAMILY spec v2: libGLProgrammability TParseContext__* — fork G Dec 27, from H j241 first faults (REPAIR). See spec_dec27/tpc_j241/README.md
-gset SRD_a7b7ba1c &NCTD
 type NCPAGE 0x800
 type NCPOOL 0x40 share
   set 0x4 0x800
@@ -27,6 +26,7 @@ type NCPOOL 0x40 share
   ptr 0x1c NCPAGE
 type NCTD 0x10
   ptr 0x0 NCPOOL
+gset SRD_a7b7ba1c &NCTD
 type GP_VT 0x100 share
 '''+vt+'''type GP_OBJ 0x200
   ptr 0x0 GP_VT

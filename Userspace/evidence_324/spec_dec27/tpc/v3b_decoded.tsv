@@ -1,0 +1,31 @@
+row	sig	pc	count	func+off	insn	prev3
+addConstMatrixNode	10	0x97b9f6e4	39	__ZN13TParseContext18addConstMatrixNodeEiP12TIntermTypedi+0xe4	lwz r2, 0(r30)	bl 0x97b9a7b8; cmpwi cr7, r30, 0; beq cr7, 0x97b9f74c
+addConstStruct	10	0x97b9fab0	83	__ZN13TParseContext14addConstStructERSbIcSt11char_traitsIcE1+0x128	lwz r0, 8(r27)	bctrl ; add r25, r25, r3; addi r26, r26, 1
+arrayErrorCheck	10	0x97c31c60	80	__ZN5TType13setStructSizeEP7TVectorI9TTypeLineE+0x1c	lwz r30, 4(r4)	stwu r1, -0x60(r1); mr r28, r3; li r29, 0
+arrayErrorCheck	10	0x97b9c3c4	4	__ZN13TParseContext15arrayErrorCheckEiRSbIcSt11char_traitsIc+0x244	lwz r2, 0(r21)	bctrl ; or. r21, r3, r3; beq 0x97b9c3ec
+arrayErrorCheck	11	0x97b9c3fc	2	__ZN13TParseContext15arrayErrorCheckEiRSbIcSt11char_traitsIc+0x27c	lwz r0, -0xc(r11)	lwz r11, 4(r26); lwz r2, -0x780(r2); addis r5, r31, 9
+canNodeBeRemoved	10	0x97b90474	35	__ZNK15TIntermOperator13isConstructorEv+0x0	lwz r3, 0x30(r3)	blr ; li r3, 0; blr 
+constructStruct	10	0x97b9eff4	87	__ZN13TParseContext15constructStructEP11TIntermNodeP5TTypeii+0x44	lwz r2, 0(r3)	mtctr r12; mr r28, r8; bctrl 
+executeInitializer	10	0x97c31c60	49	__ZN5TType13setStructSizeEP7TVectorI9TTypeLineE+0x1c	lwz r30, 4(r4)	stwu r1, -0x60(r1); mr r28, r3; li r29, 0
+executeInitializer	11	0x97c32a8c	30	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4ERKS3_mm+0x28	lwz r0, -0xc(r2)	mr r29, r4; mr r30, r5; mr r27, r3
+executeInitializer	10	0x97b9dc90	24	__ZN13TParseContext18executeInitializerEiRSbIcSt11char_trait+0x124	lwz r0, 8(r5)	stw r29, 0x58(r1); stw r29, 0x5c(r1); beq cr7, 0x97b9dd14
+extensionErrorCheck	10	0x97c32d14	78	__ZNSt8_Rb_treeISbIcSt11char_traitsIcE14pool_allocatorIcEESt+0x38	lwz r2, 4(r9)	addi r25, r1, 0x44; addi r9, r28, 0x10; mr r5, r25
+extensionErrorCheck	10	0x97c32e3c	12	__ZNSt8_Rb_treeISbIcSt11char_traitsIcE14pool_allocatorIcEESt+0xb0	lwz r9, 4(r2)	addi r5, r1, 0x6c; lwz r0, 4(r6); addi r2, r2, 0x10
+findFunction	10	0x97c32978	64	__ZNKSt8_Rb_treeISbIcSt11char_traitsIcE14pool_allocatorIcEES+0x2c	lwz r26, 4(r5)	mr r23, r27; cmpwi cr7, r28, 0; beq cr7, 0x97c329e8
+findFunction	10	0x97c32968	30	__ZNKSt8_Rb_treeISbIcSt11char_traitsIcE14pool_allocatorIcEES+0x1c	lwz r28, 4(r27)	stwu r1, -0x80(r1); mr r22, r5; lwz r27, 4(r4)
+initializeExtensionBehavior	10	0x97c32d14	84	__ZNSt8_Rb_treeISbIcSt11char_traitsIcE14pool_allocatorIcEESt+0x38	lwz r2, 4(r9)	addi r25, r1, 0x44; addi r9, r28, 0x10; mr r5, r25
+initializeExtensionBehavior	10	0x97c32e3c	6	__ZNSt8_Rb_treeISbIcSt11char_traitsIcE14pool_allocatorIcEESt+0xb0	lwz r9, 4(r2)	addi r5, r1, 0x6c; lwz r0, 4(r6); addi r2, r2, 0x10
+insertBuiltInArrayAtGlobalLevel	10	0x97c3298c	42	__ZNKSt8_Rb_treeISbIcSt11char_traitsIcE14pool_allocatorIcEES+0x40	lwz r2, 4(r9)	addi r25, r1, 0x44; addi r9, r28, 0x10; mr r5, r25
+insertBuiltInArrayAtGlobalLevel	10	0x97c32968	30	__ZNKSt8_Rb_treeISbIcSt11char_traitsIcE14pool_allocatorIcEES+0x1c	lwz r28, 4(r27)	stwu r1, -0x80(r1); mr r22, r5; lwz r27, 4(r4)
+insertBuiltInArrayAtGlobalLevel	11	0x97c32990	9	__ZNKSt8_Rb_treeISbIcSt11char_traitsIcE14pool_allocatorIcEES+0x44	lwz r29, -0xc(r2)	addi r9, r28, 0x10; mr r5, r25; lwz r2, 4(r9)
+lValueErrorCheck	10	0x97b9ab38	58	__ZN13TParseContext16lValueErrorCheckEiPcP12TIntermTyped+0x68	lwz r0, 0x30(r3)	cmpwi cr4, r3, 0; mr r29, r3; beq cr4, 0x97b9ac70
+nonInitErrorCheck	10	0x97c31c60	40	__ZN5TType13setStructSizeEP7TVectorI9TTypeLineE+0x1c	lwz r30, 4(r4)	stwu r1, -0x60(r1); mr r28, r3; li r29, 0
+nonInitErrorCheck	11	0x97c32a8c	30	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4ERKS3_mm+0x28	lwz r0, -0xc(r2)	mr r29, r4; mr r30, r5; mr r27, r3
+nonInitErrorCheck	10	0x97b9d0fc	26	__ZN13TParseContext17nonInitErrorCheckEiRSbIcSt11char_traits+0x114	lwz r0, 8(r4)	stw r9, 0x58(r1); stw r9, 0x5c(r1); beq cr7, 0x97b9d180
+parseMatrixFields	11	0x97b9a648	34	__ZN13TParseContext17parseMatrixFieldsERKSbIcSt11char_traits+0x60	stbx r0, r11, r9	addis r7, r31, 9; addi r5, r5, -0x14bc; lbz r0, 0(r2)
+parseMatrixFields	11	0x97b9a624	30	__ZN13TParseContext17parseMatrixFieldsERKSbIcSt11char_traits+0x3c	lwz r9, -0xc(r11)	stw r0, 0(r6); stw r2, 8(r6); lwz r11, 4(r4)
+parseVectorFields	11	0x97b9a340	30	__ZN13TParseContext17parseVectorFieldsERKSbIcSt11char_traits+0x24	lwz r0, -0xc(r2)	lwz r2, 4(r4); mr r8, r7; mr r12, r3
+parseVectorFields	11	0x97b9a550	18	__ZN13TParseContext17parseVectorFieldsERKSbIcSt11char_traits+0x234	stbx r9, r11, r0	addis r7, r31, 9; mr r3, r12; lbz r9, 0(r2)
+reservedErrorCheck	11	0x97c32a8c	30	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4ERKS3_mm+0x28	lwz r0, -0xc(r2)	mr r29, r4; mr r30, r5; mr r27, r3
+unaryOpError	10	0x97b9aa28	51	__ZN13TParseContext12unaryOpErrorEiPcSbIcSt11char_traitsIcE1+0x14	lwz r11, 4(r6)	stw r31, -4(r1); mflr r31; addis r2, r31, 0xffe
+unaryOpError	11	0x97b9aa4c	16	__ZN13TParseContext12unaryOpErrorEiPcSbIcSt11char_traitsIcE1+0x38	stbx r9, r11, r0	mr r6, r5; addis r7, r31, 9; addis r5, r31, 9

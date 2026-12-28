@@ -1,4 +1,4 @@
-# FAMILY spec v3 (v2 lacked type NCTD -> graphspec 'no type NCTD', all st=99): libGLProgrammability TParseContext__* — fork G Dec 27, from H j241 first faults (REPAIR). See spec_dec27/tpc_j241/README.md
+# FAMILY spec v2: libGLProgrammability TParseContext__* — fork G Dec 27, from H j241 first faults (REPAIR). See spec_dec27/tpc_j241/README.md
 type NCPAGE 0x800
 type NCPOOL 0x40 share
   set 0x4 0x800
