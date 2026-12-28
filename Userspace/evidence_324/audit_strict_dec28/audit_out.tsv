@@ -1,0 +1,62 @@
+(AlphaFunc;	NO-RUN
+Arena__allocZeroed	gld_h7_f304_sib_g07	150	0	0	72	139	61	3/3	i	i	OK
+(endLoopBody;	NO-RUN
+_glAlphaFunc_Exec	gleng_h7_f354_00_64220	200	0	78	200	44	44	11/11	d	d	OK
+_glBindVertexArrayEXT_Exec	gleng_h7_f369_bva	100	0	0	100	100	100	9/9	i	i	OK
+_glCallList_ListExec	gleng_h7_f363_le6	100	0	0	26	100	26	2/2	i	i	OK
+_glColor3_ListExec	gleng_h7_f363_le6	100	0	0	46	0	0	?/?	i	i	CHECK rotDT<20 rotBoth<20
+_glColor3_ListExec	gleng_h7_f371_pa	100	0	0	46	46	46	3/3	i	i	OK
+_glColor4_ListExec	gleng_h7_f363_le6	100	0	0	53	53	53	3/3	i	i	OK
+_glColor4_ListExec	gleng_h7_f371_pa	100	0	0	53	53	53	3/3	i	i	OK
+_glCullFace_Exec	gleng_h7_f354_00_64220	100	0	0	98	100	98	11/11	i	i	OK
+_glDeleteLists_Exec	gleng_h7_f370_dl	100	0	0	100	100	100	14/14	i	i	OK
+_glDisableVertexAttribARB_Exec	gleng_h7_f354_00_64220	100	0	76	100	40	40	14/14	v	-	OK
+_glDrawElements_Exec	gleng_h7_f354_00_64220	100	0	0	44	77	21	12/12	v	-	OK
+_glDrawElements_STD_Exec	gleng_h7_f354_00_64220	100	0	0	51	84	35	12/12	v	-	OK
+_glDrawRangeElements_VBO_Exec	gleng_h7_f354_00_64220	100	0	66	70	88	58	16/16	v	-	OK
+_glEndList_Exec	gleng_h7_f354_00_64220	100	0	0	100	47	47	4/4	v	-	OK
+_glEndNoMat_Exec	gleng_h7_f354_01_64220	100	0	0	100	100	100	4/4	v	-	OK
+_glEndQuery_ListExec	gleng_h7_f361_01	100	0	0	100	100	100	2/2	i	i	OK
+_glEvalCoord2d_ListExec	gleng_h7_f361_01	100	0	0	74	100	74	2/2	i	i	OK
+_glEvalMesh1_ListExec	gleng_h7_f354_01_64220	100	0	0	100	100	100	2/2	i	i	OK
+_glEvalMesh1_ListExec	gleng_h7_f361_01	100	0	0	100	0	0	?/?	i	i	CHECK rotDT<20 rotBoth<20
+_glEvalPoint1_ListExec	gleng_h7_f361_01	100	0	0	75	100	75	2/2	i	i	OK
+_glEvalPoint2_ListExec	gleng_h7_f361_01	100	0	0	81	100	81	2/2	i	i	OK
+_gleVtxLightFastRGBABackPtr	gleng_h7_f370_vl	100	0	41	74	83	57	19/19	v	-	OK
+_glFinishFenceAPPLE_Exec	gleng_h7_f354_01_64220	100	0	0	100	55	55	4/4	v	-	OK
+_glFlushRender_Exec	gleng_h7_f354_01_64220	100	0	0	100	48	48	4/4	v	-	OK
+_glFogfv_ListExec	gleng_h7_f361_01	100	0	0	100	100	100	2/2	i	i	OK
+_glFrustum_ListExec	gleng_h7_f363_le6	100	0	0	100	100	36	7/7	i	-	OK
+_glFrustum_ListExec	gleng_h7_f371_pb	100	0	0	100	83	83	7/7	i	-	OK
+_glGenFramebuffersEXT_Exec	gleng_h7_f354_01_64220	100	0	61	100	48	48	18/18	v	-	OK
+_glGenProgramsARB_Exec	gleng_h7_f354_01_64220	100	0	58	100	46	46	18/18	v	-	OK
+_glGenRenderbuffersEXT_Exec	gleng_h7_f354_01_64220	100	0	55	100	52	52	18/18	v	-	OK
+_glGenTextures_Exec	gleng_h7_f354_01_64220	100	0	57	100	57	57	18/18	v	-	OK
+_glGenVertexArraysEXT_Exec	gleng_h7_f354_01_64220	100	0	72	100	45	45	18/18	v	-	OK
+_glGetVertexAttribPointervARB_Exec	gleng_h7_f354_01_64220	100	0	75	100	83	83	8/8	v	-	OK
+_glHint_ListExec	gleng_h7_f361_01	100	0	0	100	100	100	2/2	i	i	OK
+_glLineStipple_Exec	gleng_h7_f354_02_64220	100	0	0	100	47	47	8/8	v	-	OK
+_glLoadIdentity_ListExec	gleng_h7_f354_02_64220	100	0	0	46	100	46	2/2	i	i	OK
+_glLoadIdentity_ListExec	gleng_h7_f360_02	100	0	0	49	100	49	2/2	i	i	OK
+_glLoadTransposeMatrixf_ListExec	gleng_h7_f360_02	100	0	0	49	100	49	2/2	i	i	OK
+_glMapGrid1d_Exec	gleng_h7_f354_02_64220	100	0	100	100	43	43	9/9	v	-	OK
+_glMapGrid1f_Exec	gleng_h7_f354_02_64220	100	0	100	100	53	53	9/9	v	-	OK
+_glMapGrid2f_Exec	gleng_h7_f354_02_64220	100	0	100	100	50	50	10/10	v	-	OK
+_glMaterialfv_ListExec	gleng_h7_f361_02	100	0	0	100	100	100	2/2	i	i	OK
+_glOrtho_ListExec	gleng_h7_f363_le6	100	0	0	100	0	0	?/?	i	-	CHECK rotDT<20 rotBoth<20
+_glOrtho_ListExec	gleng_h7_f371_pb	100	0	0	100	80	80	7/7	i	-	OK
+_glPixelTransferf_ListExec	gleng_h7_f361_02	100	0	0	100	100	100	2/2	i	i	OK
+_glPNTrianglesiATIX_ListExec	gleng_h7_f361_02	100	0	0	100	100	100	2/2	i	i	OK
+_glPopMatrix_ListExec	gleng_h7_f354_02_64220	100	0	0	100	100	100	2/2	i	i	OK
+_glPopMatrix_ListExec	gleng_h7_f360_02	100	0	0	100	100	100	2/2	i	i	OK
+_glRotateXYZ_ListExec	gleng_h7_f363_le6	100	0	0	100	100	100	9/9	i	-	OK
+OpcodeSetup__mode5	gld_h7_f362_p1	100	0	0	100	100	100	2/2	i	i	OK
+OpcodeSetup__mode8	gld_h7_f362_p1	100	0	0	100	100	100	2/2	i	i	OK
+pairIndex	gld_h7_f304_sib_g07	150	0	0	150	142	68	6/6	i	i	OK
+R300VMachineAssembler__vslot44_endLoopBody	gld_h7_f362_p4	100	0	0	55	27	27	4/4	i	i	OK
+R300VMachineAssembler__vslot44_endLoopBody	gld_h7_f372_endloop200	200	0	0	111	58	58	4/4	i	i	OK
+R300VMachineAssembler__vslot46_leaveLoop	gld_h7_f362_p4	100	0	0	40	0	0	?/?	i	i	CHECK rotDT<20 rotBoth<20
+R300VMachineAssembler__vslot46_leaveLoop	gld_h7_f372_endloop200	200	0	0	100	45	45	4/4	i	i	OK
+TempValue__ctor_124938	gld_h7_f362_p2	100	0	0	100	100	100	3/3	i	i	OK
+TempValue__ctor_124e04	gld_h7_f362_p3	100	0	0	100	100	100	3/3	i	i	OK
+TPPStreamCompiler__getPosition	glp_h7_f350_h8t	0	0	0	0	0	0	?/?	i	?	CHECK trials<50 stockN<20 rotDT<20 rotBoth<20 same?
