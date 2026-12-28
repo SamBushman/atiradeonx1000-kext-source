@@ -1,0 +1,1 @@
+stock status/r3/digest identical on the same 100 trial ids vs the j361 chunk-03 run (same ledger rows, image, spec, ARENA_KB 320) for all five rows; typed i; stock-normal 52/48/100/100/100 (Scale/Translate/ResetMinmax/StencilFunc/StencilOp), rot both-normal equal; 2/2 blocks every trial

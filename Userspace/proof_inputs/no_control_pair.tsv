@@ -1,8 +1,6 @@
 #corpus	function	note
 GLEngine	_glDepthMask_ListExec	rotated control with a new partner (>=100 ledger positions away, different arity, 60 trials, runs/GLEngine_head/rot217.out) shows no difference: no control pair
-GLEngine	_glScale_ListExec	rotated control with a new partner (>=100 ledger positions away, different arity, 60 trials, runs/GLEngine_head/rot217.out) shows no difference: no control pair
 GLEngine	_glColorMaterial_ListExec	rotated control with a new partner (>=100 ledger positions away, different arity, 60 trials, runs/GLEngine_head/rot217.out) shows no difference: no control pair
 GLEngine	_glColorTableParameterfv_ListExec	rotated control with a new partner (>=100 ledger positions away, different arity, 60 trials, runs/GLEngine_head/rot217.out) shows no difference: no control pair
 GLEngine	_glDepthBoundsEXT_ListExec	rotated control with a new partner (>=100 ledger positions away, different arity, 60 trials, runs/GLEngine_head/rot217.out) shows no difference: no control pair
-GLEngine	_glResetMinmax_ListExec	rotated control with a new partner (>=100 ledger positions away, different arity, 60 trials, runs/GLEngine_head/rot217.out) shows no difference: no control pair
 GLEngine	_pixelCenters	rotated control with a new partner (>=100 ledger positions away, different arity, 60 trials, runs/GLEngine_head/rot217.out) shows no difference: no control pair
