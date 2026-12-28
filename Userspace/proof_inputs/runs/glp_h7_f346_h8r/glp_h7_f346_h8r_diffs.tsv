@@ -1,0 +1,4 @@
+ROTDIFF	glp_h7_f346_h8r	FunctionTable__setLastOp
+ROTDIFF	glp_h7_f346_h8r	ParseSymbolTable__CopySymbolTable
+ROTDIFF	glp_h7_f346_h8r	RemoveAllTreeNodes
+ROTDIFF	glp_h7_f346_h8r	TPPStreamCompiler__newTemporary

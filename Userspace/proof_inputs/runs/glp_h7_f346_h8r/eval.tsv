@@ -1,0 +1,16 @@
+#name	status	trials	realDT	stock0	sameDT	rotDT	rotboth	verdict	partner
+AliveSymbol	no-rot							NONE	NONE
+BindingTable__ClearInternalBindings	no-rot							NONE	NONE
+BindingTable__FindAttribRequestBinding	no-rot							NONE	NONE
+BindingTable__FindUniformBinding	no-rot							NONE	NONE
+Binding__RemoveNameBackToChar	no-rot							NONE	NONE
+FunctionTable__setLastOp	ran	100	0	25	0	100	25	PASS	BindingTable__GetMaxAttributeLength
+FunctionTable__setNumParams	no-rot							NONE	NONE
+ParseOperand__PopDirectIndex	no-rot							NONE	NONE
+ParseSymbolTable__CopySymbolTable	ran	100	0	25	0	100	25	PASS	BindingTable__GetMaxAttributeLength
+ParseSymbol__PopDirectIndex	no-rot							NONE	NONE
+RemoveAllTreeNodes	ran	100	0	100	0	100	100	PASS	BindingTable__GetMaxAttributeLength
+TIntermAggregate__traverse	no-rot							NONE	NONE
+TIntermTyped__getType	no-rot							NONE	NONE
+TPPStreamCompiler__newTemporary	ran	100	0	26	0	100	26	PASS	BindingTable__GetMaxAttributeLength
+TPPStreamCompiler__reset	no-rot							NONE	NONE

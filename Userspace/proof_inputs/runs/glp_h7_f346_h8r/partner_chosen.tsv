@@ -1,0 +1,15 @@
+AliveSymbol ctx NONE
+RemoveAllTreeNodes ctx BindingTable__GetMaxAttributeLength
+TPPStreamCompiler__newTemporary ctx BindingTable__GetMaxAttributeLength
+BindingTable__ClearInternalBindings rz NONE
+BindingTable__FindAttribRequestBinding rz NONE
+BindingTable__FindUniformBinding rz NONE
+Binding__RemoveNameBackToChar rz NONE
+FunctionTable__setLastOp rz BindingTable__GetMaxAttributeLength
+FunctionTable__setNumParams rz NONE
+ParseOperand__PopDirectIndex rz NONE
+ParseSymbolTable__CopySymbolTable rz BindingTable__GetMaxAttributeLength
+ParseSymbol__PopDirectIndex rz NONE
+TIntermAggregate__traverse ctx NONE
+TIntermTyped__getType rz NONE
+TPPStreamCompiler__reset imp NONE

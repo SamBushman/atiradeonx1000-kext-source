@@ -1,0 +1,4 @@
+0	FunctionTable__setLastOp	-	-	-	-	i
+1	ParseSymbolTable__CopySymbolTable	-	-	-	-	i
+2	RemoveAllTreeNodes	-	-	-	-	i
+3	TPPStreamCompiler__newTemporary	-	-	-	-	i

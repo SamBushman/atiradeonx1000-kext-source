@@ -803,6 +803,7 @@ libGLProgrammability	FunctionTable__addFunction	VERIFIED-DIFFERENTIAL	tier2-stre
 libGLProgrammability	FunctionTable__clear	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,cc02624b:0,fbb8ab13:0	0
 libGLProgrammability	FunctionTable__setEmpty	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
 libGLProgrammability	FunctionTable__setFirstOp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
+libGLProgrammability	FunctionTable__setLastOp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,cc02624b:0,fbb8ab13:0	0
 libGLProgrammability	FunctionTable__setReturnVal	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
 libGLProgrammability	FunctionTable__updateForRemovingChunk	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,cc02624b:0,fbb8ab13:0	0
 libGLProgrammability	GetCompilerPoolAllocator	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,cc02624b:0,fbb8ab13:0	0
@@ -829,6 +830,7 @@ libGLProgrammability	ParseOperand__RemoveDirectIndex	VERIFIED-DIFFERENTIAL	tier2
 libGLProgrammability	ParseOperand__RemoveSwizzle	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
 libGLProgrammability	ParseSymbolTable__AddSymbol	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,cc02624b:0,fbb8ab13:0	0
 libGLProgrammability	ParseSymbolTable__ClearCompilerTempData	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,cc02624b:0,fbb8ab13:0	0
+libGLProgrammability	ParseSymbolTable__CopySymbolTable	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
 libGLProgrammability	ParseSymbolTable__Dump	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
 libGLProgrammability	ParseSymbolTable__FindGlobalSymbolByName	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,cc02624b:0,fbb8ab13:0	0
 libGLProgrammability	ParseSymbolTable__FindSymbol	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,cc02624b:0,fbb8ab13:0	0
@@ -847,6 +849,7 @@ libGLProgrammability	ParseWhileLoopStack__continueLabel	VERIFIED-DIFFERENTIAL	ti
 libGLProgrammability	ParseWhileLoopStack__empty	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,cc02624b:0,fbb8ab13:0	0
 libGLProgrammability	ParseWhileLoopStack__pop	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
 libGLProgrammability	ParseWhileLoopStack__push	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
+libGLProgrammability	RemoveAllTreeNodes	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,cc02624b:0,fbb8ab13:0	0
 libGLProgrammability	SetGlobalPoolAllocatorPtr	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,cc02624b:0,fbb8ab13:0	0
 libGLProgrammability	TBuiltIns__getNumStringArrays	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,cc02624b:0,fbb8ab13:0	0
 libGLProgrammability	TGenericLinker__getNumShaderLocalParams	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,cc02624b:0,fbb8ab13:0	0
@@ -862,6 +865,7 @@ libGLProgrammability	TIntermTyped__setType	VERIFIED-DIFFERENTIAL	tier2-stream-id
 libGLProgrammability	TIntermediate__addConstantUnion	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
 libGLProgrammability	TPPStreamCompiler__getSymbolTableString	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
 libGLProgrammability	TPPStreamCompiler__getTableString	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,cc02624b:0,fbb8ab13:0	0
+libGLProgrammability	TPPStreamCompiler__newTemporary	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
 libGLProgrammability	TPPStreamCompiler__reset	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
 libGLProgrammability	TParseContext__recover	VERIFIED-DIFFERENTIAL	tier2-stream-identical	e548fc14:0	0
 libGLProgrammability	TParseContext__unaryOpError	VERIFIED-DIFFERENTIAL	tier2-stream-identical	17b6fbb0:0,5062a153:1,fbb8ab13:1	0,1
