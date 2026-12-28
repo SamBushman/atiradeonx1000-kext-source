@@ -1,0 +1,4 @@
+A_cov3n_off0 9ccbba1ce5f86d35e0ba7c19a84c4575 600
+B_cov3n_off24000 68afd20fde81f94a8d3ca1540a66d602 600
+C_cov_off24000 7cd1d50205dd52c8959a9ac4cf56fbcd 600
+base_scan406 7cd1d50205dd52c8959a9ac4cf56fbcd 600

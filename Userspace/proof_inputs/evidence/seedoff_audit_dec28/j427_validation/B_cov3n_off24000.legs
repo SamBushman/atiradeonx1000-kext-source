@@ -1,0 +1,16 @@
+binary=/Users/bushmas/rung3/proof_h/cov/fnfuzz_cov3n
+md5=7ca046398e7ef8dd7cfca3510a28444f
+seedoff_support=1
+FNFUZZ_ALARM_US=3000000
+FNFUZZ_FLOATARGS=1
+FNFUZZ_LAZYSTOCK2=1
+FNFUZZ_LISTCTX=1
+FNFUZZ_LISTDIFFS=2
+FNFUZZ_LISTUNINF=1
+FNFUZZ_NANCANON=1
+FNFUZZ_RUNINIT=1
+FNFUZZ_SEEDOFF=24000
+FNFUZZ_STACKFILL2=5a5a5a5a
+FNFUZZ_STACKFILL=0
+FNFUZZ_TRIALLOG_EVERY=50
+args=/Users/bushmas/rung3/gld6/seedoff_val/s00/same.tsv /Library/ATIRadeonX1000-Rebuilt/stock/gld_ATIRadeonX1000GLDriver /Users/bushmas/rung3/gld6/seedoff_val/stockcopy 100
