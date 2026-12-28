@@ -1,0 +1,19 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+40022	_glAccum_CompExec	56c44	61b70	72	iif	v
+40037	_glFogf_CompExec	675f4	73620	72	iif	v
+40026	_glColor3d_CompExec	5a820	64600	156	iddd	v
+40075	_glVertex4d_Comp	a1f14	b6bf0	108	idddd	v
+40041	_glMapVertexAttrib1fARB_CompExec	6f508	7c430	120	iiiiiiiiff	v
+40043	_glMaterialf_CompExec	76290	80320	80	iiif	v
+40052	_glRasterPos2d_CompExec	7f744	8e8e0	80	idd	v
+40071	_glTexGend_CompExec	9c1a0	b2150	80	iiid	v
+40054	_glRasterPos3d_CompExec	80fe0	909f0	96	iddd	v
+40051	_glPointSize_CompExec	7f16c	8e250	64	if	v
+40029	_glIndexd_Exec	5d5e4	678e0	40	id	d
+40062	_glTexCoord1d_Exec	93394	a6060	32	id	d
+40045	_glProgramEnvParameter4dARB_Comp	79c70	8ba10	124	iiidddd	v
+40058	_glUniform3fARB_CompExec	8c674	9e4f0	104	iifff	v
+40046	_glProgramEnvParameter4fARB_Comp	79d74	8bc70	108	iiiffff	v
+40066	_glMultiTexCoord1d_Exec	95658	a7c50	44	iid	d
+40047	_glProgramLocalParameter4dARB_Comp	7a2bc	8bd90	124	iiidddd	v
+40044	_glNormal3d_CompExec	7807c	86560	124	iddd	v

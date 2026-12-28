@@ -11,3 +11,6 @@ Earlier text said "6 of 200 differ" with a mixed list: WRONG. The cmp tool's "r3
 - r3 and digest (1): trial 137.
 So stock r3 differs on 6 and stock digest on 6 (union 11). This is the D43 stock-side instability: Local4d is NOT-ESTABLISHED (stock side not reproducible same spec). j415 typed-i itself shows r3 DT 0 (rebuilt==stock within each run).
 Ledger state: the row had been RUC; RUC requires a passed numeric credit plus a known r3 DT, which Local4d lacks (r3 DT 0), so it is moved RETURN-UNCOMPARED-NO-CONSUMER -> NOT-ESTABLISHED (state_moves.tsv). Same-spec evidence for _glIndexd_Exec in the same runs: 0 stock differences on all 400 lines.
+
+## j414 (h7_f414_fix9rep), same-spec repeat of j412 (G5 13:40; DONE, rc 0/0/0, md5 stable x2, local==G5)
+j412 vs j414 head leg, per (trial id, mode), stock st/r3/digest/args: _glIndexd_Exec 0 differences on 400 common lines (also 0 vs j415): D43 clean, credit stands (PASS again: stock-normal 170, rot both-normal 163, blocks 2/2, typed d). _glAccum_CompExec, Color3d, MapVertexAttrib1fARB, RasterPos2d/3d: 0 differences (they remain RUC by the r3-DT ruling). _glProgramLocalParameter4dARB_Comp: stock r3 differs in 6 and digest in 6 of 200 vs j412 (see j412_vs_j414_head.txt; same pattern as j412 vs j415): stays NOT-ESTABLISHED.
