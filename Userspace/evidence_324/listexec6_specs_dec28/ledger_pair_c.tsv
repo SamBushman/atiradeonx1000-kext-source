@@ -1,0 +1,3 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+30002	_glCallList_ListExec	6299c	6d790	40	ipdddddddd	i
+30100	_glFrustum_ListExec	68030	73bf0	360	iiddddddddddd	i

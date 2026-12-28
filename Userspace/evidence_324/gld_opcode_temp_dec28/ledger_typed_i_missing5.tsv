@@ -1,0 +1,6 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b090
+50	gld_initContextHardwareState	2c790	295b0	932	0	i	-
+51	HwLimits__vslot43_prependDefaultMov	ed29c	100224	264	0	i	-
+52	HwLimits__vslot8_failNotSupported	10ddfc	1218a0	56	0	i	-
+53	KhanPs__vslot8_failNotSupported	1281b0	13d148	56	0	i	-
+54	FudoVs__vslot8_failNotSupported	129694	13da98	56	0	i	-
