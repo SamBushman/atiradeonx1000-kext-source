@@ -1,0 +1,8 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+40022	_glAccum_CompExec	2	2	-	-
+40026	_glColor3d_CompExec	4	4	-	-
+40041	_glMapVertexAttrib1fARB_CompExec	2	2	-	-
+40052	_glRasterPos2d_CompExec	2	2	-	-
+40054	_glRasterPos3d_CompExec	2	2	-	-
+40029	_glIndexd_Exec	2	2	-	-
+40047	_glProgramLocalParameter4dARB_Comp	6	6	-	-

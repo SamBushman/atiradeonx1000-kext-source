@@ -1,0 +1,8 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+40022	_glAccum_CompExec	56c44	61b70	72	iif	v
+40026	_glColor3d_CompExec	5a820	64600	156	iddd	v
+40041	_glMapVertexAttrib1fARB_CompExec	6f508	7c430	120	iiiiiiiiff	v
+40052	_glRasterPos2d_CompExec	7f744	8e8e0	80	idd	v
+40054	_glRasterPos3d_CompExec	80fe0	909f0	96	iddd	v
+40029	_glIndexd_Exec	5d5e4	678e0	40	id	d
+40047	_glProgramLocalParameter4dARB_Comp	7a2bc	8bd90	124	iiidddd	v
