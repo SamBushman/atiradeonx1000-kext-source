@@ -6,3 +6,5 @@ j407 (shard s03, rows _glGenLists_Exec and _glGenVertexArraysEXT_Exec, 100 trial
   ARENA_KB 304: GenLists 90, GenVertexArraysEXT 94
   ARENA_KB 480: GenLists 92, GenVertexArraysEXT 95
 This confirms the D43 signature (stock digest differs between plain and COVBLOCKS builds) at three more arena sizes (earlier: 160-512 in j380/j383/j384). No ledger change.
+
+CORRECTION (Dec 28, seedoff_audit_dec28): "seed offset 24000" in the title was ignored by fnfuzz_cov (no SEEDOFF support); j406 ran the base trial sequence (trials 1..100). Result "0/77 flagged" means no exposure at fills 0/5a5a5a5a on the base trials. j407 (ARENA_KB 200/304/480) is unaffected. No ledger credit depends on these runs.
