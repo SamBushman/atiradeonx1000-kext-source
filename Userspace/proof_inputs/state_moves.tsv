@@ -2665,3 +2665,4 @@ libGLProgrammability	_PopEofSrc	NOT-ESTABLISHED	RETURN-UNCOMPARED-NO-CONSUMER	H 
 GLEngine	_glUniformMatrix4fvARB_CompExec	DEVIATION-TESTED	NOT-ESTABLISHED	H Dec 28 G audit 0db3f0b7f: evidence on ea5fcb98 only, function code changed on 6a22a35c
 GLEngine	_glUniformMatrix4fvARB_CompExec	NOT-ESTABLISHED	DEVIATION-TESTED	H Dec 28 j327 head-image rerun on 6a22a35c (D21 basis native test; inclusive only)
 GLEngine	_glUniformMatrix2fvARB_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_f333_um2 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+libGLProgrammability	_PPStreamChunkGetStream	NOT-ESTABLISHED	FAULT-PATH-TESTED	H Dec 28 j331 rerun on sbs 17b6fbb0 (code-identical to 076704cf): gdb EXC_BAD_ACCESS 0x4 at head 0x9bc8 (+0x48), fnfuzz real 100/100 st=10 both no DT, same-copy 100/100 st=10; j328 on the wrong image (stock install name) not used
