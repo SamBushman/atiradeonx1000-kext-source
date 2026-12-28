@@ -486,7 +486,8 @@ def main():
                 globals()['_DASHREF'] = _dr
             for x in sl:
                 nd = RETNEED.get((corpus, x[1]))
-                if (nd in ('i', 'd') and (x[-1] == 'v' or (x[-1] == '-' and (corpus, x[1]) in _dr))) or (nd == 'd' and x[-1] == 'i'):   # reverse check (coordinator Dec 20): typed i where stock returns a double in f1
+                _rt = x[6] if len(x) > 7 else x[-1]   # ret-type column; 8-column ledgers carry a trailing non-type column
+                if (nd in ('i', 'd') and (_rt == 'v' or (_rt == '-' and (corpus, x[1]) in _dr))) or (nd == 'd' and _rt == 'i'):   # reverse check (coordinator Dec 20): typed i where stock returns a double in f1
                     retref.add(x[1])
             if retref:
                 RETREFUSED.append((run_id, corpus, sorted(retref)))

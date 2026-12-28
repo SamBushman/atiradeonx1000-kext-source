@@ -207,6 +207,8 @@ GLDriver	scDumpPixelProgramPsn	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb57
 GLDriver	scShaderStateFlag	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	scStoreIntConstantComponent	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	vsdisPrintShaderData	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
+GLEngine	_LFSParserCreate	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0
+GLEngine	_LFSStreamCreate	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0
 GLEngine	_glAccum_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0
 GLEngine	_glActiveStencilFace_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glActiveTexture_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
@@ -346,11 +348,11 @@ GLEngine	_glLoadMatrixf_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd5
 GLEngine	_glLoadName_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glLoadName_Exec	PROVEN-SEMANTIC	INSUFFICIENT	ea5fcb98:0	0
 GLEngine	_glLogicOp_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
-GLEngine	_glMap1VertexAttrib1ARB_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3e00644a:0,ea5fcb98:0	0
-GLEngine	_glMap1VertexAttrib3ARB_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3e00644a:0,ea5fcb98:0	0
-GLEngine	_glMap2Color_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
-GLEngine	_glMap2Texture2_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3e00644a:0,ea5fcb98:0	0
-GLEngine	_glMap2Texture4_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
+GLEngine	_glMap1VertexAttrib1ARB_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3e00644a:0	0
+GLEngine	_glMap1VertexAttrib3ARB_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3e00644a:0	0
+GLEngine	_glMap2Color_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0	0
+GLEngine	_glMap2Texture2_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3e00644a:0	0
+GLEngine	_glMap2Texture4_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0	0
 GLEngine	_glMaterialf_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0
 GLEngine	_glMateriali_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glMatrixMode_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
@@ -558,8 +560,10 @@ GLEngine	_glVertexAttrib4NivARB_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identica
 GLEngine	_glVertexAttrib4NsvARB_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glVertexAttrib4NubARB_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glVertexAttrib4NubvARB_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
+GLEngine	_glVertexAttrib4NubvARB_Exec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0	0
 GLEngine	_glVertexAttrib4NuivARB_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glVertexAttrib4NusvARB_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
+GLEngine	_glVertexAttrib4NusvARB_Exec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0	0
 GLEngine	_glVertexAttrib4bvARB_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glVertexAttrib4dvARB_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glVertexAttrib4fvARB_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
@@ -634,8 +638,10 @@ GLEngine	_gleExtractPixel_RGB_565	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3
 GLEngine	_gleExtractPixel_RGB_565Rev	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_gleExtractPixel_R_Short	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_gleExtractPixel_R_Ushort	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
+GLEngine	_gleGetMapData	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0
 GLEngine	_gleInitBufferState	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_gleInitDrawPixelsObject	PROVEN-SEMANTIC	tier2-stream-identical	ea5fcb98:0	0
+GLEngine	_gleInitFuncCache	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0
 GLEngine	_gleInitShaderState	PROVEN-SEMANTIC	tier2-stream-identical	ea5fcb98:0	0
 GLEngine	_gleInsertPixel_A_Ushort	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_gleInsertPixel_B_Ubyte	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
@@ -650,9 +656,8 @@ GLEngine	_gleInsertPixel_R_Ushort	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3
 GLEngine	_gleIsIndex	PROVEN-STATIC	tier2-stream-identical	3b8fd502:0	0
 GLEngine	_gleLightExponentPow	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0
 GLEngine	_gleMoveFuncCacheElem	PROVEN-STATIC	tier2-stream-identical	ea5fcb98:0	0
-GLEngine	_gleMultiVtxTextureCoordGenReflectSTR	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glePolyClipCode	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
-GLEngine	_gleSetClipInterpFunc	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
+GLEngine	_gleSetClipInterpFunc	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0	0
 GLEngine	_gleSetEnable_ALPHA_TEST	PROVEN-STATIC	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
 GLEngine	_gleSetEnable_BLEND	PROVEN-STATIC	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
 GLEngine	_gleSetEnable_CLIP_PLANE	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
@@ -698,7 +703,6 @@ GLEngine	_gleSetEnable_WEIGHT_SUM_UNITY_ARB	PROVEN-STATIC	tier2-stream-identical
 GLEngine	_gleUbyteFilter3	NOT-ESTABLISHED	INSUFFICIENT	3b8fd502:1,3e00644a:1	1,M
 GLEngine	_gleUpdateMatrixMode	PROVEN-SEMANTIC	INSUFFICIENT	ea5fcb98:0	0
 GLEngine	_gleUpdateScissorData	PROVEN-SEMANTIC	INSUFFICIENT	ea5fcb98:0	0
-GLEngine	_gleVtxTextureCoordGenReflectSTR	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_gles16s16Filter1	PROVEN-SEMANTIC	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
 GLEngine	_gles16s16Filter2	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_gles16s16Filter3	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
@@ -709,6 +713,7 @@ VA	_AVACreateRendererDVDExt	VERIFIED-DIFFERENTIAL	tier2-stream-identical	76ef891
 VA	_AVAGetRendererInfo	VERIFIED-DIFFERENTIAL	tier2-stream-identical	76ef8913:0	0
 VA	ava_build_stage_program	VERIFIED-DIFFERENTIAL	tier2-stream-identical	76ef8913:0	0
 VA	ava_destroy_renderer	VERIFIED-DIFFERENTIAL	tier2-stream-identical	76ef8913:0	0
+VA	ava_emit_register_data	VERIFIED-DIFFERENTIAL	tier2-stream-identical	76ef8913:0	0
 VA	ava_emit_shader_constants	VERIFIED-DIFFERENTIAL	tier2-stream-identical	76ef8913:0	0
 VA	ava_emit_shader_stage_setup	VERIFIED-DIFFERENTIAL	tier2-stream-identical	76ef8913:0	0
 VA	ava_emit_state_preamble	VERIFIED-DIFFERENTIAL	tier2-stream-identical	76ef8913:0	0
