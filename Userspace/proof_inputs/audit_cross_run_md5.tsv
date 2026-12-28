@@ -1038,6 +1038,7 @@ libGLProgrammability	_PPStreamOutputBindingIsEqual	VERIFIED-DIFFERENTIAL	tier2-s
 libGLProgrammability	_PPStreamParamBindingIsEqual	VERIFIED-DIFFERENTIAL	tier2-stream-identical	cc02624b:0,fbb8ab13:0	0
 libGLProgrammability	_PPStreamRemoveLabelsAtOperationIndex	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
 libGLProgrammability	_PPStreamRenumberOperandIndices	VERIFIED-DIFFERENTIAL	tier2-stream-identical	e548fc14:0,fbb8ab13:0	0
+libGLProgrammability	_PopEofSrc	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
 libGLProgrammability	_ProgramNew	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
 libGLProgrammability	_PushEofSrc	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
 libGLProgrammability	_RecordFunctionCall	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0

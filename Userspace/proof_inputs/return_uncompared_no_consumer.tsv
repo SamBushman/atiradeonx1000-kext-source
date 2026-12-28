@@ -546,3 +546,4 @@ GLEngine	_glTexGend_Exec	Userspace/proof_inputs/evidence/j297_dec28/README.md	SL
 GLEngine	_glTexGenf_Exec	Userspace/proof_inputs/evidence/j297_dec28/README.md	SLOT-ONLY
 GLEngine	_gleSetEnable_SCISSOR_TEST	Userspace/proof_inputs/evidence/j312_scissor_dec28/README.md	SLOT-ONLY
 libGLProgrammability	TParseContext__initializeExtensionBehavior	Userspace/proof_inputs/evidence/j312_scissor_dec28/README.md	NO-READ
+libGLProgrammability	_PopEofSrc	Userspace/proof_inputs/evidence/vexit_full_dec27/vexit_cons_classA_rescan.tsv	NO-READ
