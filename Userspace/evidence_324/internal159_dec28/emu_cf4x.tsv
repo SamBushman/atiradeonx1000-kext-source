@@ -1,0 +1,17 @@
+row	verdict	trials	informative	diffs	same_dt	rot_dt	rot_both_normal	blocks_hit	blocks_total	missing_blocks	first_stock_fault	note
+_gleInsertPixel_RGBA_Int	EMU-CREDITABLE	100	100	0	0/100	100	100	2	2	-		
+_gleByteFilter2	EMU-CREDITABLE	100	100	0	0/100	100	100	4	4	-		
+_gleInsertPixel_ABGR_EXT_Int	EMU-CREDITABLE	100	100	0	0/100	100	100	2	2	-		
+_gleShortFilter1	EMU-CREDITABLE	100	100	0	0/100	100	100	4	4	-		
+_gleInsertPixel_BGRA_EXT_Int	EMU-CREDITABLE	100	100	0	0/100	100	100	2	2	-		
+_gleFloatFilter1	EMU-CREDITABLE	100	100	0	0/100	100	100	5	5	-		
+_gleInsertPixel_BGR_EXT_Int	EMU-CREDITABLE	100	100	0	0/100	100	100	2	2	-		
+_gleFloatFilter2	EMU-CREDITABLE	100	100	0	0/100	100	100	5	5	-		
+_gleInsertPixel_RGB_Int	EMU-CREDITABLE	100	100	0	0/100	100	100	2	2	-		
+_glePolyArea	ROT-WEAK	200	150	0	0/150	150	0	5	5	-	trial 8 pc_off eb224 addr 50040000: lfs f0, 0(r9)	rot partner gives too few both-normal DT trials: choose another partner
+_gleCullTriangle	ROT-WEAK	100	100	0	0/100	0	0	3	3	-		rot partner gives too few both-normal DT trials: choose another partner
+_glePolyAreaPtr	ROT-WEAK	200	90	0	0/90	90	0	5	5	-	trial 1 pc_off eb2a8 addr 8016015: lfs f1, 0(r2)	rot partner gives too few both-normal DT trials: choose another partner
+_gleCullQuad	EMU-CREDITABLE	100	100	0	0/100	100	100	3	3	-		
+_gleCreateGlobalLevel	ROT-WEAK	100	100	0	0/100	0	0	1	1	-		rot partner gives too few both-normal DT trials: choose another partner
+_gleVtxTextureCoordGenEyeST	EMU-CREDITABLE+ASU-DROPPED	100	78	0	0/78	65	78	4	4	-	trial 8 pc_off f6498 addr 50040054: lfs f13, 0x24(r4)	
+_gleVtxTextureCoordGenObjectST	EMU-CREDITABLE+ASU-DROPPED	100	79	0	0/79	79	79	4	4	-	trial 1 pc_off f6524 addr 50040064: lfs f13, 0x24(r4)	

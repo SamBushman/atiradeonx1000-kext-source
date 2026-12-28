@@ -1,0 +1,25 @@
+row	verdict	trials	informative	diffs	same_dt	rot_dt	rot_both_normal	blocks_hit	blocks_total	missing_blocks	first_stock_fault	note
+_gleMap1ColordLoad	LOW-INFORMATIVE	120	0	0	0/84	0	0	0	5	0xde5bc,0xde5c4,0xde608,0xde610,0xde654	trial 0 pc_off de5ec addr 1700: stw r9, 0(r2)	stock runs normally in only 0/120 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+_gleMap1VertexAttrib4dLoad	LOW-INFORMATIVE	120	0	0	0/92	0	0	0	5	0xdeae4,0xdeaec,0xdeb30,0xdeb38,0xdeb7c	trial 0 pc_off deb14 addr 1: stw r9, 0(r2)	stock runs normally in only 0/120 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+_gleMap1Vertex3fLoad	LOW-INFORMATIVE	60	13	0	0/13	6	13	5	5	-	trial 0 pc_off debc8 addr 90005400: lfsx f0, r2, r8	stock runs normally in only 13/60 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+_gleMap1Vertex4fLoad	LOW-INFORMATIVE	60	19	0	0/19	0	19	5	5	-	trial 0 pc_off dec38 addr 90005400: lfsx f0, r2, r8	stock runs normally in only 19/60 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+_gleMap1ColorfLoad	LOW-INFORMATIVE	60	17	0	0/17	5	17	5	5	-	trial 0 pc_off decb0 addr 90005400: lfsx f0, r2, r8	stock runs normally in only 17/60 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+_gleMap1IndexfLoad	EMU-CREDITABLE+ASU-DROPPED	60	58	0	0/58	49	58	5	5	-	trial 3 pc_off ded24 addr 50040400: lfs f0, 0(r8)	
+_gleMap1NormalfLoad	LOW-INFORMATIVE	60	12	0	0/12	8	12	5	5	-	trial 0 pc_off ded84 addr 90005400: lfsx f0, r2, r8	stock runs normally in only 12/60 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+_gleMap1Texture1fLoad	EMU-CREDITABLE+ASU-DROPPED	60	54	0	0/54	43	54	5	5	-	trial 7 pc_off dedf0 addr 5004042c: lfs f0, 0(r8)	
+_gleMap1Texture2fLoad	EMU-CREDITABLE+ASU-DROPPED	60	55	0	0/55	46	55	5	5	-	trial 16 pc_off dee48 addr 5004042c: lfs f0, 0(r8)	
+_gleMap1Texture3fLoad	LOW-INFORMATIVE	60	17	0	0/17	8	17	5	5	-	trial 0 pc_off deeb0 addr 90005400: lfsx f0, r2, r8	stock runs normally in only 17/60 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+_gleMap1Texture4fLoad	LOW-INFORMATIVE	60	17	0	0/17	10	17	5	5	-	trial 0 pc_off def20 addr 90005400: lfsx f0, r2, r8	stock runs normally in only 17/60 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+_gleMap1VertexAttrib1fLoad	EMU-CREDITABLE+ASU-DROPPED	60	55	0	0/55	53	55	5	5	-	trial 6 pc_off def94 addr 5004042c: lfs f0, 0(r8)	
+_gleMap1VertexAttrib2fLoad	EMU-CREDITABLE+ASU-DROPPED	60	55	0	0/55	45	55	5	5	-	trial 11 pc_off defec addr 5004042c: lfs f0, 0(r8)	
+_gleMap1VertexAttrib3fLoad	LOW-INFORMATIVE	60	16	0	0/16	9	16	5	5	-	trial 0 pc_off df054 addr 90005400: lfsx f0, r2, r8	stock runs normally in only 16/60 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+_gleMap1VertexAttrib4fLoad	LOW-INFORMATIVE	60	11	0	0/11	8	5	5	5	-	trial 0 pc_off df0c4 addr 90005400: lfsx f0, r2, r8	stock runs normally in only 11/60 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+_gleMap2VertexAttrib4fLoad	LOW-INFORMATIVE	60	0	0	0/39	39	0	0	8	0xe0d1c,0xe0d24,0xe0d84,0xe0d88,0xe0d90,0xe0da8,0xe0dd4,0xe0de8	trial 0 pc_off e0d54 addr 3: stw r7, 0(r5)	stock runs normally in only 0/60 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+_gleGetFrac	ROT-WEAK	60	60	0	0/60	0	0	4	4	-		rot partner gives too few both-normal DT trials: choose another partner
+_gleModifyPixelStencil	DIFF	60	0	60	0/60	60	60	0	15	0xe6448,0xe6460,0xe646c,0xe6478,0xe6480,0xe648c,0xe6490,0xe64a0,0xe64ac,0xe64b4,0xe64c0,0xe64d4		
+_gleModifyPixelDepth	COVERAGE-GAP	60	60	0	0/60	52	52	4	6	0xe653c,0xe6554		missing leaders are behind guards on args/fields: see gld_gap_sources.tsv (F gap tool) for the compare source
+_gleModifyPixelR	COVERAGE-GAP	60	60	0	0/60	41	41	9	11	0xe65e8,0xe661c		missing leaders are behind guards on args/fields: see gld_gap_sources.tsv (F gap tool) for the compare source
+_gleModifyPixelG	COVERAGE-GAP	60	60	0	0/60	37	37	9	11	0xe66b0,0xe66e4		missing leaders are behind guards on args/fields: see gld_gap_sources.tsv (F gap tool) for the compare source
+_gleModifyPixelB	COVERAGE-GAP	60	60	0	0/60	45	45	10	11	0xe6778		missing leaders are behind guards on args/fields: see gld_gap_sources.tsv (F gap tool) for the compare source
+_gleModifyPixelA	COVERAGE-GAP	60	60	0	0/60	38	38	9	11	0xe6840,0xe6874		missing leaders are behind guards on args/fields: see gld_gap_sources.tsv (F gap tool) for the compare source
+_gleModifyPixelRGB	COVERAGE-GAP	60	60	0	0/60	45	14	19	25	0xe6988,0xe69a4,0xe69c0,0xe6a0c,0xe6a30,0xe6a54		missing leaders are behind guards on args/fields: see gld_gap_sources.tsv (F gap tool) for the compare source

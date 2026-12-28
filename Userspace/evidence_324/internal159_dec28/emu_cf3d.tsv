@@ -1,0 +1,6 @@
+row	verdict	trials	informative	diffs	same_dt	rot_dt	rot_both_normal	blocks_hit	blocks_total	missing_blocks	first_stock_fault	note
+_gleMap1Texture1fLoad	ROT-WEAK	100	92	0	0/92	0	92	5	5	-	trial 7 pc_off dedf0 addr 5004042c: lfs f0, 0(r8)	rot partner gives too few both-normal DT trials: choose another partner
+_gleMap1IndexfLoad	EMU-CREDITABLE+ASU-DROPPED	100	93	0	0/93	82	93	5	5	-	trial 3 pc_off ded24 addr 50040400: lfs f0, 0(r8)	
+_gleMap1Texture2fLoad	EMU-CREDITABLE+ASU-DROPPED	100	90	0	0/90	75	90	5	5	-	trial 16 pc_off dee48 addr 5004042c: lfs f0, 0(r8)	
+_gleMap1VertexAttrib1fLoad	EMU-CREDITABLE+ASU-DROPPED	100	93	0	0/93	86	93	5	5	-	trial 6 pc_off def94 addr 5004042c: lfs f0, 0(r8)	
+_gleMap1VertexAttrib2fLoad	EMU-CREDITABLE+ASU-DROPPED	100	92	0	0/92	80	92	5	5	-	trial 11 pc_off defec addr 5004042c: lfs f0, 0(r8)	
