@@ -1,0 +1,20 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+40172	_gleGetFrac	e1eb4	101030	208	f	i
+40173	_gleModifyPixelStencil	e6448	105480	196	ppiiiiii	i
+40174	_gleModifyPixelDepth	e650c	105570	84	pp	v
+40175	_gleModifyPixelR	e6560	107970	200	ppddddddddddd	v
+40176	_gleModifyPixelG	e6628	107a50	200	ppddddddddddd	v
+40177	_gleModifyPixelB	e66f0	107b30	200	ppddddddddddd	v
+40178	_gleModifyPixelA	e67b8	107c10	200	ppddddddddddd	v
+40179	_gleModifyPixelRGB	e6880	107cf0	488	pp	v
+40180	_gleModifyPixelRGBA	e6a68	107f30	636	pp	v
+40181	_gleModifyPixelRGBAIndex	e6ce4	1055b0	248	pp	v
+40182	_gleModifyPixelHILO	e6ddc	1056d0	132	ppdddddddddd	v
+40183	_gleModifyPixelDSDTMagVib	e6e60	105770	252	ppddddd	v
+40184	_gleModifyPixelSignedRGBA	e6f5c	108220	636	pp	v
+40185	_gleModifyPixelSignedRGB_UnsignedA	e71d8	108510	636	pp	v
+40191	_glePolyArea	eb1d8	10b7e0	128	ipiiiiidddddddddddd	d
+40192	_glePolyAreaPtr	eb258	10b870	136	ipiiiii	d
+40193	_gleCullTriangle	ebcc0	10c3c0	152	ppppipdddddddddd	i
+40194	_gleCullQuad	ebd58	10c450	160	ppppppddddddddddd	i
+40212	_gleCreateGlobalLevel	103534	126390	64	ipiiii	i
