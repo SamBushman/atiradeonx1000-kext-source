@@ -374,6 +374,5 @@ GLEngine	_glWindowPos2dv_CompExec	v-typed, stock exit tail/bctr, return value no
 GLEngine	_glWindowPos2iv_CompExec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
 GLEngine	_glWindowPos2sv_CompExec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
 GLDriver	ildisPrintCentroidFlag	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
-GLDriver	HwLimits__vslot24_resetBindingTables	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
 GLDriver	ValueKey__initCopy	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
 GLDriver	ValueKey__rebuild	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i

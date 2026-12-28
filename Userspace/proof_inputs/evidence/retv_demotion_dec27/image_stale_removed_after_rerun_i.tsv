@@ -16,3 +16,4 @@ GLEngine	_glColor4fv_ColorMat_Exec	ret typed v but stock exits via tail branch/b
 GLEngine	_glDrawArrays_Exec	ret typed v but stock exits via tail branch/bctr whose callee may define r3 (G audit 8467a9697, coordinator Dec 27): return value not compared; demoted until rerun typed i (or consumer audit)
 GLEngine	_glEvalMesh1_Exec	ret typed v but stock exits via tail branch/bctr whose callee may define r3 (G audit 8467a9697, coordinator Dec 27): return value not compared; demoted until rerun typed i (or consumer audit)
 GLEngine	_glFrustum_Exec	ret typed v but stock exits via tail branch/bctr whose callee may define r3 (G audit 8467a9697, coordinator Dec 27): return value not compared; demoted until rerun typed i (or consumer audit)
+GLDriver	HwLimits__vslot24_resetBindingTables	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
