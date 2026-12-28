@@ -43,10 +43,8 @@ GLDriver	EncoderState__sinkIsOverflowed	PROVEN-STATIC	tier2-stream-identical	bb5
 GLDriver	ExprRecordTable__eqByValueNumber	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	ExprRecordTable__hashByValueNumber	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	FudoChip__vslot2	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
-GLDriver	FudoPs__vslot96_installHardwareTables	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	ILReader__atFirstInst	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	ILReader__topScopeOpcode	PROVEN-SEMANTIC	INSUFFICIENT	bb5744bd:0	0
-GLDriver	IRInst__applyNegateModifier	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	IRInst__cloneInto	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	IRInst__dropCounterAndDeleteIfUnused	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	IRInst__findSameClassNode	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
@@ -76,7 +74,6 @@ GLDriver	KhanPs__vslot35_publishLimitsAndBindingTables	VERIFIED-DIFFERENTIAL	tie
 GLDriver	KhanPs__vslot78_getLimit_0x20Or0x40	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	KhanPs__vslot90_isProgramKind1	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	KhanVs__vslot100_appendIdentityRegisterBinding	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
-GLDriver	KhanVs__vslot21_appendRegisterBinding	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	KhanVs__vslot99_matchesRegisterMapEntry	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	LoopHeader__getKindName	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	LoopIndexedConstSet__dtor	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
@@ -189,13 +186,11 @@ GLDriver	extvsMarkStateDirty	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	extvsReserveSymbolIds	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	extvsSymbolListGetIndex	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	extvsSymbolListGetSymbol	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
-GLDriver	ffvpInitBuilderOutputSlots	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	ffvpPrepareNormalizedNormal	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	fpilClassifyDestination	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	fragmentTranslateFfw	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	gldAllocQueryRecord	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	gldClearHwTclFlag	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
-GLDriver	gldCopyProgramStreamState	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	gldEmitCurrentAttributeRegistersMasked	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	gldEmitProgramStatePacket	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	gldLoadUnitFlagBits	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
@@ -229,7 +224,6 @@ GLDriver	regBindingClear	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0
 GLDriver	scDumpPixelProgramPsn	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	scShaderStateFlag	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	scStoreIntConstantComponent	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
-GLDriver	setSelectedConstantWord	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	vsDisassemble	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	vsdisPrintShaderData	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLEngine	_LFSParserCreate	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0

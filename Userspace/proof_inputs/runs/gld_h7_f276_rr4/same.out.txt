@@ -1,0 +1,9 @@
+UNINF IRInst__resetFields                      104bf8 (pi->i) every one of 150 trials ended in a signal in both images
+UNINF R300VMachineAssembler__copyControlFlowToOutput 19a484 (p->i) every one of 150 trials ended in a signal in both images
+UNINF R520MachineAssembler__initNopAluRecord   19f138 (p->i) every one of 150 trials ended in a signal in both images
+UNINF R520MachineAssembler__writeHeaderRecord  19f7a4 (pii->i) every one of 150 trials ended in a signal in both images
+UNINF TempValue__ctor_124938                   124938 (piiip->i) every one of 150 trials ended in a signal in both images
+UNINF regBindingClear                          78db0 (pnn->i) every one of 150 trials ended in a signal in both images
+lazystock2: 7650 second stock runs skipped (trials where stock and rebuilt agreed)
+fnfuzz: 51 functions, 7650 trials (each: stock twice + rebuilt); 0 differ, 6 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS

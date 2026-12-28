@@ -1,0 +1,12 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b090
+0	FudoPs__vslot96_installHardwareTables	19ef2c	1b8d00	32	p	i	-
+2	IRInst__applyNegateModifier	10b284	11f350	88	ppni	i	-
+5	KhanPs__vslot21_appendRegisterBinding	127e48	13cdb0	132	piiiiniiii	i	-
+6	KhanVs__vslot21_appendRegisterBinding	129748	13db58	156	piniiniiii	i	-
+18	SelectWord__clearReadComponents	f3258	1063a0	116	pn	i	-
+22	WriteMask__fromUsedComponents	f366c	106820	76	pi	i	-
+42	ffvpInitBuilderOutputSlots	65610	654f0	152	ip	i	-
+43	ffvpInitContextState	9bd60	a5090	160	pi	i	-
+44	gldCopyProgramStreamState	4c100	4dd90	336	pp	i	-
+47	gld_setFragmentShaderConstants	3e420	366e0	152	iinpnp	i	-
+50	setSelectedConstantWord	103e84	117610	56	pn	i	-

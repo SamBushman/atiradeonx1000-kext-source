@@ -1,0 +1,12 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+0	FudoPs__vslot96_installHardwareTables	2	2	-	-
+2	IRInst__applyNegateModifier	5	5	-	-
+5	KhanPs__vslot21_appendRegisterBinding	1	1	-	-
+6	KhanVs__vslot21_appendRegisterBinding	4	4	-	-
+18	SelectWord__clearReadComponents	9	9	-	-
+22	WriteMask__fromUsedComponents	6	6	-	-
+42	ffvpInitBuilderOutputSlots	2	2	-	-
+43	ffvpInitContextState	6	6	-	-
+44	gldCopyProgramStreamState	9	9	-	-
+47	gld_setFragmentShaderConstants	9	9	-	-
+50	setSelectedConstantWord	4	4	-	-
