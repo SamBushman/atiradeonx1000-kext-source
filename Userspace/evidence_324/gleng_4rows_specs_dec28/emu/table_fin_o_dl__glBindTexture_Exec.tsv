@@ -1,0 +1,3 @@
+row	verdict	trials	informative	diffs	same_dt	rot_dt	rot_both_normal	blocks_hit	blocks_total	missing_blocks	first_stock_fault	note
+_glDeleteLists_Exec	EMU-CREDITABLE	200	200	0	0/200	200	200	14	14	-		
+_glBindTexture_Exec	DIFF	200	0	1	0/1	0	1	0	4	0x178b4,0x178d8,0x178e4,0x178ec	trial 0 pc_off 178cc addr 77972283: lha r0, 0x4a10(r3)	

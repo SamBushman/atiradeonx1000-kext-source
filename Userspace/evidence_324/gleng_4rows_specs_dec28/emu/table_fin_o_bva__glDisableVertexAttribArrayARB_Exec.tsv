@@ -1,0 +1,3 @@
+row	verdict	trials	informative	diffs	same_dt	rot_dt	rot_both_normal	blocks_hit	blocks_total	missing_blocks	first_stock_fault	note
+_glBindVertexArrayEXT_Exec	EMU-CREDITABLE	200	200	0	0/200	200	200	9	9	-		
+_glDisableVertexAttribArrayARB_Exec	LOW-INFORMATIVE	200	0	0	0/0	0	0	0	4	0xb05c4,0xb05ec,0xb05f8,0xb0600	trial 0 pc_off b05d8 addr 4a1b: lha r0, 0x4a10(r3)	stock runs normally in only 0/200 trials: spec does not satisfy the entry guards (arg shapes / ctx state)

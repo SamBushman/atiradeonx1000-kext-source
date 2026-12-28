@@ -1,0 +1,3 @@
+row	verdict	trials	informative	diffs	same_dt	rot_dt	rot_both_normal	blocks_hit	blocks_total	missing_blocks	first_stock_fault	note
+_gleVtxLightFastRGBABackPtr	EMU-CREDITABLE+ASU-DROPPED	200	156	0	0/156	135	156	19	19	-	trial 2 pc_off 2f394 addr 3e458f53: lwz r2, 0x20(r9)	
+_glConvolutionParameterf_Exec	DIFF	200	0	78	0/78	35	34	0	2	0x697fc,0x69818	trial 0 pc_off 69498 addr 20004a0f: lha r0, 0x4a10(r3)	
