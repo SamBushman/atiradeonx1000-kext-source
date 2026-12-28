@@ -1,0 +1,22 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+0	_gleSetEnable_MAP1_VERTEX_4	cb4cc	e5c50	76	pii	i	-
+1	_gleSetEnable_MAP2_COLOR_4	cb7b8	e5f30	52	pii	i	-
+2	_gleSetEnable_MAP2_NORMAL	cb7f4	e5f60	72	pii	i	-
+3	_gleSetEnable_MAP2_TEXTURE_COORD_1	cb83c	e5fa0	100	pii	i	-
+4	_gleSetEnable_MAP2_TEXTURE_COORD_2	cb8a0	e6000	100	pii	i	-
+5	_gleSetEnable_MAP2_TEXTURE_COORD_3	cb904	e6060	100	pii	i	-
+6	_gleSetEnable_MAP2_TEXTURE_COORD_4	cb968	e60c0	100	pii	i	-
+7	_gleSetEnable_MAP2_VERTEX_3	cb720	e5e90	76	pii	i	-
+8	_gleSetEnable_MAP2_VERTEX_4	cb76c	e5ee0	76	pii	i	-
+10	_gleSetEnable_TEXTURE_GEN_Q	cb420	e5b90	96	pin	i	-
+11	_gleSetEnable_TEXTURE_GEN_R	cb3c0	e5b20	96	pin	i	-
+12	_gleSetEnable_TEXTURE_GEN_S	cb2f0	e5a40	104	pin	i	-
+13	_gleSetEnable_TEXTURE_GEN_T	cb358	e5ab0	104	pin	i	-
+14	_gleSetEnable_TEXTURE_SHADER_NV	cbb8c	e6300	96	pin	i	-
+15	_gleSetEnable_VERTEX_BLEND_ARB	cbcd4	e6460	92	pin	i	-
+16	_gleSetEnable_VERTEX_PROGRAM_TWO_SIDE_ARB	cbd70	e6510	72	pin	i	-
+18	_gleUbyteFilter1	f77c8	11a5a0	52	ppnn	i	-
+19	_gleVPBeginPolygonTCLRDirty	107400	12ace0	60	p	i	-
+20	_gleVtxTextureCoordGenNormalST	f6728	118970	60	ipn	i	-
+21	_gleVtxTextureCoordGenNormalSTR	f6764	1189b0	80	ppn	i	-
+22	_gleVtxTextureCoordGenReflectST	f65c4	1187d0	168	ipn	i	-
