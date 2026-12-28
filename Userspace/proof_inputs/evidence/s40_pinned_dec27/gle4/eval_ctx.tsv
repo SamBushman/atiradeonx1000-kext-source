@@ -1,0 +1,2 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict
+_gleSwitchToNonRevertRenderer	100	0	0	0	0	0	2/31	c89ec,c89f4,c89fc,c8a04,c8a0c,c8a18	fail
