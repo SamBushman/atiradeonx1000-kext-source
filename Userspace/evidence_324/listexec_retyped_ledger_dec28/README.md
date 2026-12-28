@@ -7,3 +7,6 @@ Ids 30000+ are placeholders; H may renumber. Addresses come from PROOF_LEDGER.ts
 ## Dec 28 update: 54 rows (`ledger_retyped_54rows.tsv`)
 The 3 need `-` rows are decided from the disassembly (stock GLEngine_stockcopy and head j137/GLEngine_rebuilt): `_glFrustum_ListExec` (stock 0x68030) ends `li r3,0x18; b 0x8b60` (FPR-restore epilogue, r3 kept) and head 0x73bf0 `li r3,0x18`; `_glOrtho_ListExec` (stock 0x793f0 `li r3,0x18` at 0x79550; head 0x880b0 `li r3,0x18` at 0x88218); `_glRotateXYZ_ListExec` (stock 0x85158 `li r3,0x24` at 0x853d4; head 0x961e0 `li r3,0x24` at 0x96468): all three return the constant record length in r3 (defined, not void) => ret `i`.
 `spec_availability.tsv`: per row the F family spec holding a `func` block (fam2/fam_gleng_exec_0N.spec, md5 in the table) or NONE (Color3, Color4, Frustum, Ortho = no block).
+
+## Dec 28 (H's deref gate): `ledger_retyped_54rows_derefp.tsv`
+Same 54 rows with every position in `evidence/deref_positions_dec20.json` (GLEngine) typed `p` in pc: 31 rows changed (position 1 `i` -> `p`, e.g. `ipdddddddd`), the other 23 unchanged. The three Frustum/Ortho/RotateXYZ rows are not in the deref json (no flagged position). The spec's record layouts must match (arg 1 = pointer to the recorded-argument record).
