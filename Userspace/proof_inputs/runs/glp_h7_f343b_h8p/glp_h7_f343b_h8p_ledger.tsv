@@ -1,0 +1,3 @@
+0	FunctionTable__removeFunction	-	-	-	-	i
+1	ParseSymbol__GetDirectIndex	-	-	-	-	i
+2	ParseSymbol__RemoveNameBackToChar	-	-	-	-	i

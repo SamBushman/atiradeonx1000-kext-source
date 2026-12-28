@@ -1,0 +1,3 @@
+0	GetGlobalPoolAllocator	-	-	-	-	i
+1	SetGlobalPoolAllocatorPtr	-	-	-	-	i
+2	TIntermediate__addConstantUnion	-	-	-	-	i

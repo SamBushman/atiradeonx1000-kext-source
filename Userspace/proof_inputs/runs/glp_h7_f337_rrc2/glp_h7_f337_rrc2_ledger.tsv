@@ -1,0 +1,12 @@
+0	_PPEmulatorVariableMaskFromSwizzle	-	-	-	-	i
+1	_PPParserMacroSetReplaceString	-	-	-	-	i
+2	_SetLineNumber	-	-	-	-	i
+3	_SetStringNumber	-	-	-	-	i
+4	__Z21get_globals_init_oncev	-	-	-	-	i
+5	__ZN11TIntermLoopD0Ev	-	-	-	-	i
+6	__ZN11TIntermNodeD0Ev	-	-	-	-	i
+7	__ZN13TShHandleBaseD1Ev	-	-	-	-	i
+8	__ZN20TIntermConstantUnionD0Ev	-	-	-	-	i
+9	__ZN5TType7setTypeE10TBasicTypeibbi	-	-	-	-	i
+10	__ZN5TTypeD0Ev	-	-	-	-	i
+11	__ZN7TSymbolD0Ev	-	-	-	-	i

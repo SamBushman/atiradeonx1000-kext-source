@@ -1,0 +1,3 @@
+ROTDIFF	glp_h7_f343b_h8p	FunctionTable__removeFunction
+ROTDIFF	glp_h7_f343b_h8p	ParseSymbol__GetDirectIndex
+ROTDIFF	glp_h7_f343b_h8p	ParseSymbol__RemoveNameBackToChar

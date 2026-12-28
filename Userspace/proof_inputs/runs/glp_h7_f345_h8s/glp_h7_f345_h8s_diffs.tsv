@@ -1,0 +1,3 @@
+ROTDIFF	glp_h7_f345_h8s	GetGlobalPoolAllocator
+ROTDIFF	glp_h7_f345_h8s	SetGlobalPoolAllocatorPtr
+ROTDIFF	glp_h7_f345_h8s	TIntermediate__addConstantUnion
