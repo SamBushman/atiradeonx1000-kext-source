@@ -1,0 +1,6 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+20012	_glColor3dv_Exec	2	2	-	-
+20014	_glColor3ubv_Exec	2	2	-	-
+20015	_glColor4dv_Exec	2	2	-	-
+20088	_glColor4ub_Exec	2	2	-	-
+20017	_glColor4ubv_Exec	2	2	-	-

@@ -305,34 +305,12 @@ libGLProgrammability	__ZNKSbIcSt11char_traitsIcE14pool_allocatorIcEE7compareEPKc
 libGLProgrammability	TCompiler__getNewCompilationAllocator	ret-type audit (coordinator order Dec 19, fork H retaudit.py): every fuzz ledger that lists this row types its return v (r3/f1 not compared), but the STOCK function at 0x97c34c2c: r3 defined by a non-call instruction before a return; the differential evidence says nothing about the return value; demoted until rerun with the right ret type (memory digest comparison still holds)
 VA	ava_get_property	ret-type audit (coordinator order Dec 19, fork H retaudit.py): every fuzz ledger that lists this row types its return v (r3/f1 not compared), but the STOCK function at 0x2d80: r3 defined by a non-call instruction before a return; the differential evidence says nothing about the return value; demoted until rerun with the right ret type (memory digest comparison still holds)
 VA	ava_slot20_enqueue	ret-type audit (coordinator order Dec 19, fork H retaudit.py): every fuzz ledger that lists this row types its return v (r3/f1 not compared), but the STOCK function at 0x4280: r3 defined by a non-call instruction before a return; the differential evidence says nothing about the return value; demoted until rerun with the right ret type (memory digest comparison still holds)
-GLEngine	_glColor4ub_Exec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
-GLEngine	_glMaterialfv_CompExec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
-GLEngine	_glEnd_CompExec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
-GLEngine	_glColor3dv_Exec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
-GLEngine	_glColor3fv_CompExec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
 GLEngine	_glColor3ub_CompExec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
-GLEngine	_glColor3ubv_Exec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
-GLEngine	_glColor3ubv_CompExec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
-GLEngine	_glColor4dv_Exec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
-GLEngine	_glColor4ub_CompExec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
-GLEngine	_glColor4ubv_Exec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
-GLEngine	_glColor4ubv_CompExec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
-GLEngine	_glIndexfv_CompExec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
 GLEngine	_glIndexiv_CompExec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
 GLEngine	_glIndexsv_CompExec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
-GLEngine	_glEvalCoord1d_CompExec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
-GLEngine	_glEvalCoord1dv_CompExec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
-GLEngine	_glEvalCoord1fv_CompExec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
-GLEngine	_glEvalCoord2d_CompExec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
-GLEngine	_glEvalCoord2dv_CompExec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
-GLEngine	_glEvalCoord2fv_CompExec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
 GLEngine	_glSetFenceAPPLE_CompExec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
-GLEngine	_glConvolutionParameteri_CompExec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
-GLEngine	_glMapGrid1f_CompExec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
 GLEngine	_glNormal3d_CompExec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
 GLEngine	_glProgramLocalParameter4dvARB_CompExec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
-GLEngine	_glTexCoord1fv_CompExec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
-GLEngine	_glDrawRangeElements_IMM_Exec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
 GLEngine	_glDrawRangeElementArrayAPPLE_CompExec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
 GLEngine	_glVertexAttrib1fARB_Exec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
 GLEngine	_glVertexAttrib1fvARB_Exec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
@@ -343,9 +321,6 @@ GLEngine	_glVertexAttrib3fvARB_Exec	v-typed, stock exit tail/bctr, return value 
 GLEngine	_glVertexAttrib3dvARB_Exec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
 GLEngine	_glVertexAttrib4fvARB_Exec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
 GLEngine	_glVertexAttrib4dvARB_Exec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
-GLEngine	_glWindowPos2dv_CompExec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
-GLEngine	_glWindowPos2iv_CompExec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
-GLEngine	_glWindowPos2sv_CompExec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
 GLDriver	ildisPrintCentroidFlag	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
 GLDriver	ValueKey__initCopy	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
 GLDriver	ValueKey__rebuild	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i

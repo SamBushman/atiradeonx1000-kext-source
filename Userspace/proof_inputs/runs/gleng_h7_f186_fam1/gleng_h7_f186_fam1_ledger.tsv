@@ -1,0 +1,17 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+9000	_glEnd_CompExec	3a0b0	40850	48	i	i
+9001	_glEvalCoord1d_CompExec	64854	6fb60	72	id	i
+9008	_glEvalCoord2d_CompExec	64b1c	6fe40	92	idddddddddddd	i
+9012	_glColor3ubv_CompExec	5b50c	654a0	56	ii	i
+9013	_glColor4ubv_CompExec	5cd6c	659b0	56	ii	i
+9014	_glEvalCoord1dv_CompExec	648f0	6fc00	56	ii	i
+9015	_glEvalCoord1fv_CompExec	64a40	6fd60	56	ii	i
+9016	_glEvalCoord2dv_CompExec	64be0	725a0	56	ii	i
+9017	_glEvalCoord2fv_CompExec	64d68	72720	56	ii	i
+9019	_glIndexfv_CompExec	5d858	67b30	56	ii	i
+9021	_glTexCoord1fv_CompExec	93b9c	a6890	56	ii	i
+9035	_glWindowPos2dv_CompExec	b1acc	c8280	56	ii	i
+9036	_glWindowPos2iv_CompExec	b2324	cb3c0	56	ii	i
+9037	_glWindowPos2sv_CompExec	b2920	cba90	56	ii	i
+9070	_glColor4ub_CompExec	5cc30	65860	80	iiiii	i
+9113	_glColor3fv_CompExec	5ab6c	649b0	96	ni	i

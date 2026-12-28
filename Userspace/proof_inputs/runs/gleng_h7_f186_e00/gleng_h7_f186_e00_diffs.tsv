@@ -1,0 +1,6 @@
+DIFF	gleng_h7_f186_e00	_glDrawRangeElements_IMM_Exec
+ROTDIFF	gleng_h7_f186_e00	_glColor3dv_Exec
+ROTDIFF	gleng_h7_f186_e00	_glColor3ubv_Exec
+ROTDIFF	gleng_h7_f186_e00	_glColor4dv_Exec
+ROTDIFF	gleng_h7_f186_e00	_glColor4ub_Exec
+ROTDIFF	gleng_h7_f186_e00	_glColor4ubv_Exec

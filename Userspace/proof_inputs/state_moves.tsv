@@ -1612,3 +1612,28 @@ GLEngine	_glCompressedTexImage1D_CompExec	NOT-ESTABLISHED	DEVIATION-TESTED	H Dec
 GLEngine	_glVertexAttrib1fvARB_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 j186 f138 rerun typed ret i (gleng_h7_f186_f138, head 6a22a35c, spec da83b0a728ed, 100 trials): all gates pass, strict; undoes the v-exit demotion
 GLEngine	_glVertexAttrib2svARB_CompExec	NOT-ESTABLISHED	DEVIATION-TESTED	H Dec 27 j186 f138 rerun typed ret i (gleng_h7_f186_f138, head 6a22a35c, spec da83b0a728ed, 100 trials): r3-only DT, digests equal, D38 void-leftover class per G vexit_classification (inclusive only); undoes the v-exit demotion
 GLEngine	_glVertexAttrib4uivARB_CompExec	NOT-ESTABLISHED	DEVIATION-TESTED	H Dec 27 j186 f138 rerun typed ret i (gleng_h7_f186_f138, head 6a22a35c, spec da83b0a728ed, 100 trials): r3-only DT, digests equal, D38 void-leftover class per G vexit_classification (inclusive only); undoes the v-exit demotion
+GLEngine	_glEnd_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 j186 fam1 rerun typed ret i (gleng_h7_f186_fam1, head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glEvalCoord1d_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 j186 fam1 rerun typed ret i (gleng_h7_f186_fam1, head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glEvalCoord2d_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 j186 fam1 rerun typed ret i (gleng_h7_f186_fam1, head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glColor3ubv_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 j186 fam1 rerun typed ret i (gleng_h7_f186_fam1, head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glColor4ubv_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 j186 fam1 rerun typed ret i (gleng_h7_f186_fam1, head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glEvalCoord1dv_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 j186 fam1 rerun typed ret i (gleng_h7_f186_fam1, head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glEvalCoord1fv_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 j186 fam1 rerun typed ret i (gleng_h7_f186_fam1, head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glEvalCoord2dv_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 j186 fam1 rerun typed ret i (gleng_h7_f186_fam1, head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glEvalCoord2fv_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 j186 fam1 rerun typed ret i (gleng_h7_f186_fam1, head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glIndexfv_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 j186 fam1 rerun typed ret i (gleng_h7_f186_fam1, head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glTexCoord1fv_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 j186 fam1 rerun typed ret i (gleng_h7_f186_fam1, head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glWindowPos2dv_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 j186 fam1 rerun typed ret i (gleng_h7_f186_fam1, head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glWindowPos2iv_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 j186 fam1 rerun typed ret i (gleng_h7_f186_fam1, head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glWindowPos2sv_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 j186 fam1 rerun typed ret i (gleng_h7_f186_fam1, head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glColor4ub_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 j186 fam1 rerun typed ret i (gleng_h7_f186_fam1, head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glColor3fv_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 j186 fam1 rerun typed ret i (gleng_h7_f186_fam1, head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glMapGrid1f_CompExec	NOT-ESTABLISHED	DEVIATION-TESTED	H Dec 27 j186 gleng_h7_f186_fam1: r3-only DT, D38-wider inclusive only
+GLEngine	_glConvolutionParameteri_CompExec	NOT-ESTABLISHED	DEVIATION-TESTED	H Dec 27 j186 gleng_h7_f186_fam1: r3-only DT, D38-wider inclusive only
+GLEngine	_glMaterialfv_CompExec	NOT-ESTABLISHED	DEVIATION-TESTED	H Dec 27 j186 gleng_h7_f186_fam1: r3-only DT, D38-wider inclusive only
+GLEngine	_glColor3dv_Exec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 j186 e00 rerun typed ret i (gleng_h7_f186_e00, head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glColor3ubv_Exec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 j186 e00 rerun typed ret i (gleng_h7_f186_e00, head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glColor4dv_Exec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 j186 e00 rerun typed ret i (gleng_h7_f186_e00, head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glColor4ub_Exec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 j186 e00 rerun typed ret i (gleng_h7_f186_e00, head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glColor4ubv_Exec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 j186 e00 rerun typed ret i (gleng_h7_f186_e00, head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glDrawRangeElements_IMM_Exec	NOT-ESTABLISHED	DEVIATION-TESTED	H Dec 27 j186 gleng_h7_f186_e00: r3-only DT, D38-wider inclusive only

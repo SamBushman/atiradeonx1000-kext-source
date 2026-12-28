@@ -1,0 +1,6 @@
+SPEC _glColor3dv_Exec: graph spec APPLIED
+SPEC _glColor3ubv_Exec: graph spec APPLIED
+SPEC _glColor4dv_Exec: graph spec APPLIED
+SPEC _glColor4ub_Exec: graph spec APPLIED
+SPEC _glColor4ubv_Exec: graph spec APPLIED
+SPEC _glDrawRangeElements_IMM_Exec: graph spec APPLIED

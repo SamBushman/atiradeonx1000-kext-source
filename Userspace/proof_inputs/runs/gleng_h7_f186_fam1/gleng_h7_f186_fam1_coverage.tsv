@@ -1,0 +1,17 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+9000	_glEnd_CompExec	2	2	-	-
+9001	_glEvalCoord1d_CompExec	3	3	-	-
+9008	_glEvalCoord2d_CompExec	3	3	-	-
+9012	_glColor3ubv_CompExec	2	2	-	-
+9013	_glColor4ubv_CompExec	2	2	-	-
+9014	_glEvalCoord1dv_CompExec	2	2	-	-
+9015	_glEvalCoord1fv_CompExec	2	2	-	-
+9016	_glEvalCoord2dv_CompExec	2	2	-	-
+9017	_glEvalCoord2fv_CompExec	2	2	-	-
+9019	_glIndexfv_CompExec	2	2	-	-
+9021	_glTexCoord1fv_CompExec	2	2	-	-
+9035	_glWindowPos2dv_CompExec	2	2	-	-
+9036	_glWindowPos2iv_CompExec	2	2	-	-
+9037	_glWindowPos2sv_CompExec	2	2	-	-
+9070	_glColor4ub_CompExec	2	2	-	-
+9113	_glColor3fv_CompExec	4	4	-	-

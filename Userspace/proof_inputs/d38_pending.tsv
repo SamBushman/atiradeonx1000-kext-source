@@ -19,3 +19,7 @@ GLEngine	_glConvolutionParameterfv_CompExec	gleng_h7_f186_f138 real DT with r3-o
 GLEngine	_glCompressedTexImage1D_CompExec	gleng_h7_f186_f138 real DT with r3-only difference (digests equal; CompExec tail to the matching Exec leftover)
 GLEngine	_glVertexAttrib2svARB_CompExec	gleng_h7_f186_f138 real DT with r3-only difference (digests equal; CompExec tail to the matching Exec leftover)
 GLEngine	_glVertexAttrib4uivARB_CompExec	gleng_h7_f186_f138 real DT with r3-only difference (digests equal; CompExec tail to the matching Exec leftover)
+GLEngine	_glMapGrid1f_CompExec	gleng_h7_f186_fam1 real DT with r3-only difference (digests equal; tail to matching Exec leftover)
+GLEngine	_glConvolutionParameteri_CompExec	gleng_h7_f186_fam1 real DT with r3-only difference (digests equal; tail to matching Exec leftover)
+GLEngine	_glMaterialfv_CompExec	gleng_h7_f186_fam1 real DT with r3-only difference (digests equal; tail to matching Exec leftover)
+GLEngine	_glDrawRangeElements_IMM_Exec	gleng_h7_f186_e00 real DT with r3-only difference (digests equal; tail to matching Exec leftover)
