@@ -1,0 +1,5 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+1024	Compiler__getOrCreateLoadConst4	2	2	-	-
+1025	Compiler__getOrCreateLoadConst3	3	3	-	-
+1026	Compiler__getOrCreateLoadConst2	3	3	-	-
+1027	Compiler__getOrCreateLoadConst1	3	3	-	-

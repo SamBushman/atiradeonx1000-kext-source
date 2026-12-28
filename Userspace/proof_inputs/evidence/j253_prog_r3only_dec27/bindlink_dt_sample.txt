@@ -1,0 +1,4 @@
+DT Program__bindLinkRecordsToSlots          trial 40 mode 0: stock st=0 r3=50001000 dg=a1bf1f00 | rebuilt st=0 r3=00000000 dg=a1bf1f00 | args 50001000 50005000 4 4 50013540
+DT Program__bindLinkRecordsToSlots          trial 74 mode 0: stock st=0 r3=50001000 dg=c86b7141 | rebuilt st=0 r3=00000000 dg=c86b7141 | args 50001000 50005000 ffffffff 31 50015480
+DT Program__bindLinkRecordsToSlots          trial 85 mode 0: stock st=0 r3=50001000 dg=668562fd | rebuilt st=0 r3=00000000 dg=668562fd | args 50001000 50005000 1 1 50016980
+DT Program__bindLinkRecordsToSlots          trial 95 mode 0: stock st=0 r3=50001000 dg=89348b80 | rebuilt st=0 r3=00000000 dg=89348b80 | args 50001000 50005000 4 3 500160c0

@@ -1,0 +1,4 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+1031	Compiler__getOrCreateConstVector2	3	3	-	-
+1032	Compiler__getOrCreateConstVector1	3	3	-	-
+1029	Compiler__getOrCreateConstVector4	2	2	-	-
