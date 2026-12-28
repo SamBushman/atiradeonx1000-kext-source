@@ -1,0 +1,12 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+20001	_glActiveStencilFace_Exec	9039c	a1790	76	nn	v
+20046	_glAlphaFunc_Exec	16484	19070	120	iid	d
+20054	_glBlendEquationSeparateEXT_Exec	58430	618c0	176	nnn	v
+20055	_glBlendFunc_Exec	1b5fc	1e250	168	nnn	v
+20040	_glCullFace_Exec	39410	3f8f0	156	nn	i
+20069	_glDisableVertexAttribARB_Exec	b0880	c7820	192	nnn	v
+21109	_glDrawElements_Exec	a8c44	bed60	136	iiiiidddddddd	v
+21110	_glDrawElements_IMM_Exec	a899c	be9c0	136	iiiiidddddddd	v
+21111	_glDrawElements_STD_Exec	a8bbc	beca0	136	iiiiidddddddd	v
+21123	_glDrawRangeElements_VBO_Exec	a90a8	bf360	168	iiiiiiidddddddd	v
+21000	_glEndList_Exec	3adac	4cb60	40	n	v

@@ -1,0 +1,12 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+20001	_glActiveStencilFace_Exec	8	8	-	-
+20046	_glAlphaFunc_Exec	11	11	-	-
+20054	_glBlendEquationSeparateEXT_Exec	17	17	-	-
+20055	_glBlendFunc_Exec	17	17	-	-
+20040	_glCullFace_Exec	11	11	-	-
+20069	_glDisableVertexAttribARB_Exec	14	14	-	-
+21109	_glDrawElements_Exec	12	12	-	-
+21110	_glDrawElements_IMM_Exec	12	12	-	-
+21111	_glDrawElements_STD_Exec	12	12	-	-
+21123	_glDrawRangeElements_VBO_Exec	16	16	-	-
+21000	_glEndList_Exec	4	4	-	-
