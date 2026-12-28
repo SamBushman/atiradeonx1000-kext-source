@@ -1,0 +1,159 @@
+_gleVectorNormalizeNO	a900	204	ippd	d	1,2	0	3
+_gleAddHashNameAndObject	1a7e0	76	ii	i	2	2	0
+_gleTextureImagePut_Fast	1be60	900	ipiiiiiii	i		12	37
+_gleCreatePluginTextureLevel	1ccc0	1228	ippiii	i		4	54
+_gleResetLevels	1c810	1016	ipi	i		2	57
+_checkFastPath	22fb0	260	ipiiiiiiii	i		3	3
+_gleDeleteHashNamesAndObjects	23c10	340	ipii	v		4	16
+_gleCreateSurfaceLevel	24310	60	ipiiii	i	1	0	0
+_glePPLogParameters	26b00	728	ipiiii	v	1	3	18
+_PPEmulatorProgramSetupHandlesFromPPStream	27310	844	iip	i		7	12
+_glePPUpdateProgram	286a0	1144	ip	i		1	61
+_glePPUnlogParameters	36330	248	ipii	v	0,1,3	0	6
+_EstablishVertexFormat	41620	1196	ipiippp	i	0,1,4	0	69
+_gleSetupOutOfLineDrawPointers	486a0	416	ip	i		1	5
+_gleDrawArraysSyncState	483c0	736	ip	v		1	23
+_gleTextureLevelBytes	4e530	140	ip	i		1	2
+_gleFreeTextureLevel	52c60	132	iip	i	2	3	4
+_gleSetFunctionIDFromArray	53cb0	532	ipp	v	0,2	2	23
+_gleFogExp	5b260	88	if	d	0	0	2
+_gleUploadPluginTextureLevel	5f220	420	iipii	i		3	6
+_gleGetObjectParameter	9fc60	508	ipip	i	1,3	0	16
+_gleSetFunctionIDFromList	cd210	408	ipp	v	0,1,2	0	18
+_gleSetFunctionIDToList	cd3e0	508	ipp	v		2	16
+_gleInterpolEyeNO0000	cdc90	448	ipppfdddddddddddd	v	0,1,2,3	0	10
+_gleInterpolEyeNO0010	cde60	468	ipppfdddddddddddd	v	0,1,2,3	0	10
+_gleInterpolEyeNO0100	ce040	616	ipppfdddddddddddd	v	0,1,2,3	0	13
+_gleInterpolEyeNO0100w	ce2c0	528	ipppfdddddddddddd	v	0,1,2,3	0	10
+_gleInterpolEyeNO0110	ce4e0	636	ipppfdddddddddddd	v	0,1,2,3	0	13
+_gleInterpolEyeNO0110w	ce780	548	ipppfdddddddddddd	v	0,1,2,3	0	10
+_gleInterpolEyeNO0200	ce9b0	672	ipppfdddddddddddd	v	0,1,2,3	0	17
+_gleInterpolEyeNO0200w	ceca0	584	ipppfdddddddddddd	i	0,1,2,3	0	14
+_gleInterpolEyeNO0210	cef10	692	ipppfdddddddddddd	v	0,1,2,3	0	17
+_gleInterpolEyeNO0210w	cf210	604	ipppfdddddddddddd	i	0,1,2,3	0	14
+_gleInterpolEyeNO1000	cf490	476	ipppfdddddddddddd	d	0,1,2,3	0	9
+_gleInterpolEyeNO1001	cf660	480	ipppfdddddddddddd	d	0,1,2,3	0	10
+_gleInterpolEyeNO1010	cf830	496	ipppfdddddddddddd	d	0,1,2,3	0	9
+_gleInterpolEyeNO1011	cfa10	500	ipppfdddddddddddd	d	0,1,2,3	0	10
+_gleInterpolEyeNO1101	d0090	648	ipppfdddddddddddd	d	0,1,2,3	0	13
+_gleInterpolEyeNO1101w	d0310	560	ipppfdddddddddddd	d	0,1,2,3	0	10
+_gleInterpolEyeNO1111	d09f0	668	ipppfdddddddddddd	d	0,1,2,3	0	13
+_gleInterpolEyeNO1111w	d0c90	580	ipppfdddddddddddd	d	0,1,2,3	0	10
+_gleInterpolEyeNO1201	d13f0	704	ipppfdddddddddddd	d	0,1,2,3	0	17
+_gleInterpolEyeNO1201w	d16e0	616	ipppfdddddddddddd	d	0,1,2,3	0	14
+_gleInterpolEyeNO1211	d1eb0	724	ipppfdddddddddddd	d	0,1,2,3	0	17
+_gleInterpolEyeNO1211w	d21b0	636	ipppfdddddddddddd	d	0,1,2,3	0	14
+_gleInterpolEyeAllFlat	cd930	728	ipppfdddddddddddd	v	0,1,2,3	0	17
+_gleInterpolEyeAllFlatw	d6400	640	ipppfdddddddddddd	i	0,1,2,3	0	14
+_gleInterpolEyeAllSmooth	d66a0	892	ipppfdddddddddddd	d	0,1,2,3	0	17
+_gleInterpolEyeAllSmoothw	d6a40	804	ipppfdddddddddddd	d	0,1,2,3	0	14
+_gleInterpolClipNO0000	d6d60	732	ipppiddddddddddddd	i	0,1,2,3	0	24
+_gleInterpolClipNO0010	d70b0	752	ipppiddddddddddddd	i	0,1,2,3	0	24
+_gleInterpolClipNO0100	d7420	868	ipppiddddddddddddd	i	0,1,2,3	0	26
+_gleInterpolClipNO0100w	d7800	812	ipppiddddddddddddd	i	0,1,2,3	0	24
+_gleInterpolClipNO0110	d7ba0	888	ipppiddddddddddddd	i	0,1,2,3	0	26
+_gleInterpolClipNO0110w	d7f90	832	ipppiddddddddddddd	i	0,1,2,3	0	24
+_gleInterpolClipNO0200	d8350	924	ipppiddddddddddddd	i	0,1,2,3	0	30
+_gleInterpolClipNO0200w	d8750	868	ipppiddddddddddddd	i	0,1,2,3	0	28
+_gleInterpolClipNO0210	d8b00	944	ipppiddddddddddddd	i	0,1,2,3	0	30
+_gleInterpolClipNO0210w	d8f10	888	ipppiddddddddddddd	i	0,1,2,3	0	28
+_gleInterpolClipNO1000	d92d0	740	ipppiddddddddddddd	i	0,1,2,3	0	23
+_gleInterpolClipNO1001	d9600	824	ipppiddddddddddddd	i	0,1,2,3	0	24
+_gleInterpolClipNO1010	d9980	760	ipppiddddddddddddd	i	0,1,2,3	0	23
+_gleInterpolClipNO1011	d9cc0	844	ipppiddddddddddddd	i	0,1,2,3	0	24
+_gleInterpolClipNO1100	da060	876	ipppiddddddddddddd	i	0,1,2,3	0	25
+_gleInterpolClipNO1100w	da420	820	ipppiddddddddddddd	i	0,1,2,3	0	23
+_gleInterpolClipNO1101	da7a0	960	ipppiddddddddddddd	i	0,1,2,3	0	26
+_gleInterpolClipNO1101w	dabb0	904	ipppiddddddddddddd	i	0,1,2,3	0	24
+_gleInterpolClipNO1110	daf80	896	ipppiddddddddddddd	i	0,1,2,3	0	25
+_gleInterpolClipNO1110w	db350	840	ipppiddddddddddddd	v	0,1,2,3	0	23
+_gleInterpolClipNO1111	db6e0	980	ipppiddddddddddddd	i	0,1,2,3	0	26
+_gleInterpolClipNO1111w	dbb00	924	ipppiddddddddddddd	i	0,1,2,3	0	24
+_gleInterpolClipNO1200	dbef0	932	ipppiddddddddddddd	i	0,1,2,3	0	29
+_gleInterpolClipNO1200w	dc2c0	876	ipppiddddddddddddd	i	0,1,2,3	0	27
+_gleInterpolClipNO1201	dc650	1016	ipppiddddddddddddd	i	0,1,2,3	0	30
+_gleInterpolClipNO1201w	dca80	960	ipppiddddddddddddd	i	0,1,2,3	0	28
+_gleInterpolClipNO1210	dce60	952	ipppiddddddddddddd	i	0,1,2,3	0	29
+_gleInterpolClipNO1210w	dd240	896	ipppiddddddddddddd	i	0,1,2,3	0	27
+_gleInterpolClipNO1211	dd5e0	1036	ipppiddddddddddddd	i	0,1,2,3	0	30
+_gleInterpolClipNO1211w	dda20	980	ipppiddddddddddddd	i	0,1,2,3	0	28
+_gleInterpolClipAllFlat	dde20	980	ipppiddddddddddddd	i	0,1,2,3	0	30
+_gleInterpolClipAllFlatw	de250	924	ipppiddddddddddddd	i	0,1,2,3	0	28
+_gleInterpolClipAllSmooth	de640	1196	ipppiddddddddddddd	i	0,1,2,3	0	30
+_gleInterpolClipAllSmoothw	d2440	1140	ipppiddddddddddddd	i	0,1,2,3	0	28
+_gleSynchronizePluginBuffer	e0b70	160	ip	i		1	3
+_gleRecoveryRestoreState	e1ac0	276	ipddddddd	v		6	10
+_gleQuickOptimizeDisplayList	e2690	1292	iip	v	2	18	46
+_gleDrawPixelsRestoreState	e2fa0	408	ipi	v		11	10
+_gleUpdateFramebufferDirtyBits	e7b10	192	ip	v	1	0	7
+_gleCheckFramebufferAttachmentCompleteness	e8450	196	ippi	v	2	0	12
+_gleUpdateFramebufferCompleteness	e8540	588	ipiiiiiddddddd	v		2	29
+_gleCheckFramebufferStatus	e87b0	1200	ipddddddd	i		15	54
+_LFSParserCheckForNewline	e9100	96	ipiip	i	1,4	0	4
+_LFSStreamChunkListRemoveChunk	ecce0	120	pp	v	1	1	4
+_LFSStreamCompare	ed620	164	ip	i		5	4
+_gleColorTable	ee7a0	128	iipiiii	v		1	1
+_gleColorSubTable	ee820	160	iipiiiii	v	2	2	1
+_gleAddVertexMaterial	ee9f0	132	ip	i	1	0	6
+_gleVAClipLine	f6750	320	iip	i		2	11
+_glePreEvaluate	fb510	164	iiipfdddddddddddd	v	3	0	8
+_gleMap1ColordLoad	fd210	156	iiiiiiiipddddddddddddd	d	7	0	3
+_gleMap1VertexAttrib4dLoad	fdaf0	156	iiiiiiiipddddddddddddd	d	7	0	3
+_gleMap1Vertex3fLoad	fdc10	112	iiiiiipffddddddddddd	v	5,6	0	3
+_gleMap1Vertex4fLoad	fdca0	120	iiiiiipffddddddddddd	v	5,6	0	3
+_gleMap1ColorfLoad	fdd40	120	iiiiiipffddddddddddd	v	5,6	0	3
+_gleMap1IndexfLoad	fdde0	92	iiiiippffddddddddddd	v	5,6	0	3
+_gleMap1NormalfLoad	fde60	112	iiiiiipffddddddddddd	v	5,6	0	3
+_gleMap1Texture1fLoad	fdef0	92	iiiiippffddddddddddd	v	5,6	0	3
+_gleMap1Texture2fLoad	fdf70	96	iiiiippffddddddddddd	v	5,6	0	3
+_gleMap1Texture3fLoad	fe000	112	iiiiiipffddddddddddd	v	5,6	0	3
+_gleMap1Texture4fLoad	fe090	120	iiiiiipffddddddddddd	v	5,6	0	3
+_gleMap1VertexAttrib1fLoad	fe130	92	iiiiippffddddddddddd	v	5,6	0	3
+_gleMap1VertexAttrib2fLoad	fe1b0	96	iiiiippffddddddddddd	v	5,6	0	3
+_gleMap1VertexAttrib3fLoad	fe240	112	iiiiiipffddddddddddd	v	5,6	0	3
+_gleMap1VertexAttrib4fLoad	fe2d0	120	iiiiiipffddddddddddd	v	5,6	0	3
+_gleMap2VertexAttrib4fLoad	100390	212	iiiiiiiiiipffffddddddddd	i		0	5
+_gleGetFrac	101030	208	f	i		0	2
+_gleModifyPixelStencil	105480	196	ipiiiiii	i	0,1	0	10
+_gleModifyPixelDepth	105570	84	ip	v	0,1	0	4
+_gleModifyPixelR	107970	200	ipddddddddddd	v	0,1	0	8
+_gleModifyPixelG	107a50	200	ipddddddddddd	v	0,1	0	8
+_gleModifyPixelB	107b30	200	ipddddddddddd	v	0,1	0	8
+_gleModifyPixelA	107c10	200	ipddddddddddd	v	0,1	0	8
+_gleModifyPixelRGB	107cf0	488	ip	v	0,1	0	18
+_gleModifyPixelRGBA	107f30	636	ip	v	0,1	0	23
+_gleModifyPixelRGBAIndex	1055b0	248	ip	v	0,1	0	7
+_gleModifyPixelHILO	1056d0	132	ipdddddddddd	v	0,1	0	5
+_gleModifyPixelDSDTMagVib	105770	252	ipddddd	v	0,1	0	10
+_gleModifyPixelSignedRGBA	108220	636	ip	v	0,1	0	23
+_gleModifyPixelSignedRGB_UnsignedA	108510	636	ip	v	0,1	0	23
+_gleInsertPixel_RGBA_Int	106570	124	ipddddddddddddd	v	0,1	0	1
+_gleInsertPixel_ABGR_EXT_Int	108d60	124	ipddddddddddddd	v	0,1	0	1
+_gleInsertPixel_BGRA_EXT_Int	1091b0	124	ipddddddddddddd	v	0,1	0	1
+_gleInsertPixel_BGR_EXT_Int	109c00	100	ipddddddddddddd	v	0,1	0	1
+_gleInsertPixel_RGB_Int	109f50	100	ipddddddddddddd	v	0,1	0	1
+_glePolyArea	10b7e0	128	ipiiiiidddddddddddd	d		0	3
+_glePolyAreaPtr	10b870	136	ipiiiii	d		0	3
+_gleCullTriangle	10c3c0	152	ipppipdddddddddd	i	0,1,2,3,5	0	2
+_gleCullQuad	10c450	160	ipppppddddddddddd	i	0,1,2,3,4,5	0	2
+_gleDetachShaderObjectIterFunc	116660	180	ip	v	1	1	7
+_gleFreeShaderObject	116730	868	ip	v	1	29	38
+_gleShaderParse	116fc0	244	ip	v		8	5
+_gleVtxTextureCoordGenEyeST	1186b0	140	ipi	v		0	2
+_gleVtxTextureCoordGenObjectST	118740	140	ipi	v		0	2
+_gleMultiVtxTextureCoordGenEyeST	118d50	156	ipii	i		0	2
+_gleMultiVtxTextureCoordGenObjectST	118df0	156	ipii	i		0	2
+_gleTextureImageCopy	11a1c0	260	ipiiiii	i	1	1	0
+_gleTextureSubImageCopy	11a290	348	ipiiiiiii	i		1	6
+_gleByteFilter2	11a460	96	ipiii	v	0	0	2
+_gleShortFilter1	11a6f0	60	ipii	v	0,3	0	2
+_gleFloatFilter1	11a850	84	ipiiiii	v	0,3	0	3
+_gleFloatFilter2	11a8a0	104	ipiiiii	v	0,3,4	0	3
+_gleGenerateMipmapData	11b660	5348	ipiii	v	1	56	154
+_gleGenerateEmptyMipmaps	11d3c0	868	ipiiiii	v		6	36
+_gleGenMipmapsToLevel	11d790	384	ipiiii	i		5	11
+_gleGenSurfaceMipmaps	11d940	160	ipiii	i		2	3
+_gleCreateGlobalLevel	126390	64	ipiiii	i	1	0	0
+_gleSynchronizePluginTextureLevels	1263f0	308	ip	v		2	8
+_gleTextureTargetExtractor	1265d0	116	ip	i	1	0	3
+_gleSubmitVertexCopy	1269f0	88	ip	v	0,1	0	3

@@ -1,0 +1,13 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+40080	_gleInterpolEyeNO0000	b5390	cdc90	448	ppppfdddddddddddd	v
+40081	_gleInterpolEyeNO0010	b5550	cde60	468	ppppfdddddddddddd	v
+40082	_gleInterpolEyeNO0100	b5724	ce040	616	ppppfdddddddddddd	v
+40087	_gleInterpolEyeNO0200w	b62dc	ceca0	584	ppppfdddddddddddd	i
+40089	_gleInterpolEyeNO0210w	b67d8	cf210	604	ppppfdddddddddddd	i
+40090	_gleInterpolEyeNO1000	b6a34	cf490	476	ppppfdddddddddddd	d
+40091	_gleInterpolEyeNO1001	b6c10	cf660	480	ppppfdddddddddddd	d
+40092	_gleInterpolEyeNO1010	b6df0	cf830	496	ppppfdddddddddddd	d
+40093	_gleInterpolEyeNO1011	b6fe0	cfa10	500	ppppfdddddddddddd	d
+40094	_gleInterpolEyeNO1101	b767c	d0090	648	ppppfdddddddddddd	d
+40095	_gleInterpolEyeNO1101w	b7904	d0310	560	ppppfdddddddddddd	d
+40096	_gleInterpolEyeNO1111	b8004	d09f0	668	ppppfdddddddddddd	d

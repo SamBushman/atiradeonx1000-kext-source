@@ -1,0 +1,25 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+40156	_gleMap1ColordLoad	de5bc	fd210	156	iiiiiiiipddddddddddddd	d
+40157	_gleMap1VertexAttrib4dLoad	deae4	fdaf0	156	iiiiiiiipddddddddddddd	d
+40158	_gleMap1Vertex3fLoad	deb80	fdc10	112	iiiiiipffddddddddddd	v
+40159	_gleMap1Vertex4fLoad	debf0	fdca0	120	iiiiiipffddddddddddd	v
+40160	_gleMap1ColorfLoad	dec68	fdd40	120	iiiiiipffddddddddddd	v
+40161	_gleMap1IndexfLoad	dece0	fdde0	92	iiiiippffddddddddddd	v
+40162	_gleMap1NormalfLoad	ded3c	fde60	112	iiiiiipffddddddddddd	v
+40163	_gleMap1Texture1fLoad	dedac	fdef0	92	iiiiippffddddddddddd	v
+40164	_gleMap1Texture2fLoad	dee08	fdf70	96	iiiiippffddddddddddd	v
+40165	_gleMap1Texture3fLoad	dee68	fe000	112	iiiiiipffddddddddddd	v
+40166	_gleMap1Texture4fLoad	deed8	fe090	120	iiiiiipffddddddddddd	v
+40167	_gleMap1VertexAttrib1fLoad	def50	fe130	92	iiiiippffddddddddddd	v
+40168	_gleMap1VertexAttrib2fLoad	defac	fe1b0	96	iiiiippffddddddddddd	v
+40169	_gleMap1VertexAttrib3fLoad	df00c	fe240	112	iiiiiipffddddddddddd	v
+40170	_gleMap1VertexAttrib4fLoad	df07c	fe2d0	120	iiiiiipffddddddddddd	v
+40171	_gleMap2VertexAttrib4fLoad	e0d1c	100390	212	iiiiiiiiiipffffddddddddd	i
+40172	_gleGetFrac	e1eb4	101030	208	f	i
+40173	_gleModifyPixelStencil	e6448	105480	196	ipiiiiii	i
+40174	_gleModifyPixelDepth	e650c	105570	84	ip	v
+40175	_gleModifyPixelR	e6560	107970	200	ipddddddddddd	v
+40176	_gleModifyPixelG	e6628	107a50	200	ipddddddddddd	v
+40177	_gleModifyPixelB	e66f0	107b30	200	ipddddddddddd	v
+40178	_gleModifyPixelA	e67b8	107c10	200	ipddddddddddd	v
+40179	_gleModifyPixelRGB	e6880	107cf0	488	ip	v

@@ -1,0 +1,25 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+40097	_gleInterpolEyeNO1111w	b82a0	d0c90	580	ppppfdddddddddddd	d
+40098	_gleInterpolEyeNO1201	b89f4	d13f0	704	ppppfdddddddddddd	d
+40099	_gleInterpolEyeNO1201w	b8cb4	d16e0	616	ppppfdddddddddddd	d
+40100	_gleInterpolEyeNO1211	b9454	d1eb0	724	ppppfdddddddddddd	d
+40101	_gleInterpolEyeNO1211w	b9728	d21b0	636	ppppfdddddddddddd	d
+40102	_gleInterpolEyeAllFlat	b99a4	cd930	728	ppppfdddddddddddd	v
+40103	_gleInterpolEyeAllFlatw	b9c7c	d6400	640	ppppfdddddddddddd	i
+40104	_gleInterpolEyeAllSmooth	b9efc	d66a0	892	ppppfdddddddddddd	d
+40105	_gleInterpolEyeAllSmoothw	ba278	d6a40	804	ppppfdddddddddddd	d
+40106	_gleInterpolClipNO0000	ba59c	d6d60	732	ppppiddddddddddddd	i
+40107	_gleInterpolClipNO0010	ba878	d70b0	752	ppppiddddddddddddd	i
+40108	_gleInterpolClipNO0100	bab68	d7420	868	ppppiddddddddddddd	i
+40109	_gleInterpolClipNO0100w	baecc	d7800	812	ppppiddddddddddddd	i
+40110	_gleInterpolClipNO0110	bb1f8	d7ba0	888	ppppiddddddddddddd	i
+40111	_gleInterpolClipNO0110w	bb570	d7f90	832	ppppiddddddddddddd	i
+40112	_gleInterpolClipNO0200	bb8b0	d8350	924	ppppiddddddddddddd	i
+40113	_gleInterpolClipNO0200w	bbc4c	d8750	868	ppppiddddddddddddd	i
+40114	_gleInterpolClipNO0210	bbfb0	d8b00	944	ppppiddddddddddddd	i
+40115	_gleInterpolClipNO0210w	bc360	d8f10	888	ppppiddddddddddddd	i
+40116	_gleInterpolClipNO1000	bc6d8	d92d0	740	ppppiddddddddddddd	i
+40117	_gleInterpolClipNO1001	bc9bc	d9600	824	ppppiddddddddddddd	i
+40118	_gleInterpolClipNO1010	bccf4	d9980	760	ppppiddddddddddddd	i
+40119	_gleInterpolClipNO1011	bcfec	d9cc0	844	ppppiddddddddddddd	i
+40120	_gleInterpolClipNO1100	bd338	da060	876	ppppiddddddddddddd	i
