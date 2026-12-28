@@ -1,0 +1,72 @@
+GLEngine	_glColor4ub_Exec	NO-READ	{'tail TAIL (caller returns it)': 1}	1b754 bctr
+GLEngine	_glMaterialfv_CompExec	NO-ASM-CALLER(slot only)	{}	39648 b 32a5c
+GLEngine	_glColor4f_CompExec	NO-ASM-CALLER(slot only)	{}	39854 b 5c238;3988c b 398ec
+GLEngine	_glEnd_CompExec	NO-ASM-CALLER(slot only)	{}	3a0dc b 3a100
+GLEngine	_glBitmap_CompExec	NO-ASM-CALLER(slot only)	{}	57b50 b 54e2c
+GLEngine	_glBlendColor_CompExec	NO-ASM-CALLER(slot only)	{}	5809c b 57f5c
+GLEngine	_glClearAccum_CompExec	NO-ASM-CALLER(slot only)	{}	59c68 b 59af4
+GLEngine	_glClearColor_CompExec	NO-ASM-CALLER(slot only)	{}	59d58 b 59ca0
+GLEngine	_glColor3dv_Exec	NO-READ	{'tail TAIL (caller returns it)': 1}	5a930 bctr
+GLEngine	_glColor3f_CompExec	NO-ASM-CALLER(slot only)	{}	5aa84 b 5a9f8;5aab4 b 5a9e0
+GLEngine	_glColor3fv_CompExec	NO-ASM-CALLER(slot only)	{}	5abac b 5ab3c;5abc8 b 5ab18
+GLEngine	_glColor3ub_CompExec	NO-ASM-CALLER(slot only)	{}	5b434 b 5b3a4
+GLEngine	_glColor3ubv_Exec	NO-READ	{'tail TAIL (caller returns it)': 1}	5b508 bctr
+GLEngine	_glColor3ubv_CompExec	NO-ASM-CALLER(slot only)	{}	5b540 b 5b4b4
+GLEngine	_glColor4d_CompExec	NO-ASM-CALLER(slot only)	{}	5c138 b 52ac0
+GLEngine	_glColor4dv_Exec	NO-READ	{'tail TAIL (caller returns it)': 1}	5c1fc bctr
+GLEngine	_glColor4ub_CompExec	NO-ASM-CALLER(slot only)	{}	5cc7c b 1b708
+GLEngine	_glColor4ubv_Exec	NO-READ	{'tail TAIL (caller returns it)': 1}	5cd68 bctr
+GLEngine	_glColor4ubv_CompExec	NO-ASM-CALLER(slot only)	{}	5cda0 b 5cd0c
+GLEngine	_glIndexfv_CompExec	NO-ASM-CALLER(slot only)	{}	5d88c b 5d830
+GLEngine	_glIndexiv_CompExec	NO-ASM-CALLER(slot only)	{}	5da7c b 5da00
+GLEngine	_glIndexsv_CompExec	NO-ASM-CALLER(slot only)	{}	5dc6c b 5dbf0
+GLEngine	_glEvalCoord1d_CompExec	NO-ASM-CALLER(slot only)	{}	64890 b 6484c
+GLEngine	_glEvalCoord1dv_CompExec	NO-ASM-CALLER(slot only)	{}	64924 b 648e4
+GLEngine	_glEvalCoord1f_CompExec	NO-ASM-CALLER(slot only)	{}	649e4 b 649a4
+GLEngine	_glEvalCoord1fv_CompExec	NO-ASM-CALLER(slot only)	{}	64a74 b 64a38
+GLEngine	_glEvalCoord2d_CompExec	NO-ASM-CALLER(slot only)	{}	64b68 b 64b10
+GLEngine	_glEvalCoord2dv_CompExec	NO-ASM-CALLER(slot only)	{}	64c14 b 64bcc
+GLEngine	_glEvalCoord2f_CompExec	NO-ASM-CALLER(slot only)	{}	64d00 b 64cb0
+GLEngine	_glEvalCoord2fv_CompExec	NO-ASM-CALLER(slot only)	{}	64d9c b 64d5c
+GLEngine	_glEvalPoint2_CompExec	NO-ASM-CALLER(slot only)	{}	65844 b 65730
+GLEngine	_glSetFenceAPPLE_CompExec	NO-ASM-CALLER(slot only)	{}	65b88 b 4fb9c
+GLEngine	_glConvolutionParameterfv_CompExec	NO-ASM-CALLER(slot only)	{}	6b150 b 69828
+GLEngine	_glConvolutionParameteri_CompExec	NO-ASM-CALLER(slot only)	{}	6b198 b 69498
+GLEngine	_glMap2f_CompExec	NO-ASM-CALLER(slot only)	{}	71928 b 713f8
+GLEngine	_glMapVertexAttrib2dARB_CompExec	NO-ASM-CALLER(slot only)	{}	722fc b 7201c
+GLEngine	_glMapGrid1f_CompExec	NO-ASM-CALLER(slot only)	{}	75834 b 75750
+GLEngine	_glNormal3d_CompExec	NO-ASM-CALLER(slot only)	{}	780d8 b 78060
+GLEngine	_glProgramLocalParameter4dvARB_CompExec	NO-ASM-CALLER(slot only)	{}	7a558 b 7a154
+GLEngine	_glProgramLocalParameter4fARB_CompExec	NO-ASM-CALLER(slot only)	{}	7a5c8 b 5001c
+GLEngine	_glRasterPos4f_CompExec	NO-ASM-CALLER(slot only)	{}	8326c b 82f4c
+GLEngine	_glRectf_CompExec	NO-ASM-CALLER(slot only)	{}	84848 b 84728
+GLEngine	_glRectdv_CompExec	NO-ASM-CALLER(slot only)	{}	84cd8 b 84be8
+GLEngine	_glRectfv_CompExec	NO-ASM-CALLER(slot only)	{}	84e48 b 84d58
+GLEngine	_glRectsv_CompExec	NO-ASM-CALLER(slot only)	{}	85128 b 85038
+GLEngine	_glUniform4fARB_CompExec	NO-ASM-CALLER(slot only)	{}	8c670 b 88dcc
+GLEngine	_glUniformMatrix3fvARB_CompExec	NO-ASM-CALLER(slot only)	{}	8ddac b 8d1e4
+GLEngine	_glCompressedTexImage1D_CompExec	NO-ASM-CALLER(slot only)	{}	93184 b 92138
+GLEngine	_glTexCoord1fv_CompExec	NO-ASM-CALLER(slot only)	{}	93bd0 b 93b2c
+GLEngine	_glTexCoord4f_CompExec	NO-ASM-CALLER(slot only)	{}	93f28 b 93e50
+GLEngine	_glDrawRangeElements_IMM_Exec	NO-ASM-CALLER(slot only)	{}	a90a4 b 4d89c
+GLEngine	_glDrawRangeElementArrayAPPLE_CompExec	NO-ASM-CALLER(slot only)	{}	a9718 b a9698
+GLEngine	_glVertexAttrib1fARB_Exec	NO-READ	{'tail TAIL (caller returns it)': 1}	ac2d8 bctr
+GLEngine	_glVertexAttrib4fARB_CompExec	NO-ASM-CALLER(slot only)	{}	ad160 b ad018
+GLEngine	_glVertexAttrib1fvARB_Exec	NO-READ	{'tail TAIL (caller returns it)': 1}	ad770 bctr
+GLEngine	_glVertexAttrib1fvARB_CompExec	NO-ASM-CALLER(slot only)	{}	ad808 b ad6e4
+GLEngine	_glVertexAttrib1dvARB_Exec	NO-READ	{'tail TAIL (caller returns it)': 1}	ad8d0 bctr
+GLEngine	_glVertexAttrib2svARB_CompExec	NO-ASM-CALLER(slot only)	{}	adb5c b ad99c
+GLEngine	_glVertexAttrib2fvARB_Exec	NO-READ	{'tail TAIL (caller returns it)': 1}	adc20 bctr
+GLEngine	_glVertexAttrib2dvARB_Exec	NO-READ	{'tail TAIL (caller returns it)': 1}	add94 bctr
+GLEngine	_glVertexAttrib3fvARB_Exec	NO-READ	{'tail TAIL (caller returns it)': 1}	ae12c bctr
+GLEngine	_glVertexAttrib3dvARB_Exec	NO-READ	{'tail TAIL (caller returns it)': 1}	ae2b8 bctr
+GLEngine	_glVertexAttrib4uivARB_CompExec	NO-ASM-CALLER(slot only)	{}	af1cc b aefb8
+GLEngine	_glVertexAttrib4fvARB_Exec	NO-READ	{'tail TAIL (caller returns it)': 1}	af298 bctr
+GLEngine	_glVertexAttrib4dvARB_Exec	NO-READ	{'tail TAIL (caller returns it)': 1}	af438 bctr
+GLEngine	_glWindowPos2dv_CompExec	NO-ASM-CALLER(slot only)	{}	b1b00 b b1a1c
+GLEngine	_glWindowPos2iv_CompExec	NO-ASM-CALLER(slot only)	{}	b2358 b b21f4
+GLEngine	_glWindowPos2sv_CompExec	NO-ASM-CALLER(slot only)	{}	b2954 b b27f0
+GLDriver	ildisPrintCentroidFlag	NO-ASM-CALLER(slot only)	{}	dca5c b da904
+GLDriver	HwLimits__vslot24_resetBindingTables	NO-ASM-CALLER(slot only)	{}	10dad4 b 1a3760
+GLDriver	ValueKey__initCopy	NO-ASM-CALLER(slot only)	{}	173a44 b 17386c
+GLDriver	ValueKey__rebuild	NO-ASM-CALLER(slot only)	{}	1745ec b 173f1c
