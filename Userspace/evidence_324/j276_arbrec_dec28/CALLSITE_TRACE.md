@@ -1,4 +1,5 @@
-# arbEmitRecord slot call-site trace (fork G, Dec 28 06:0x) - RESULT: callers not found statically; NOT complete
+# arbEmitRecord slot call-site trace (fork G, Dec 28)
+**SUPERSEDED: the 'not found statically' sections below used capstone bulk decode, which stops at the first undecodable word, so those scans were invalid. See static_sites/README.md (complete enumeration) and the LIVE RESULT section.**
 Slots: gld_initContextDispatch @0xa7050 (part_015.c 3926-3953) stores the 19 pointers into ctx+0x1528..0x1568 (ctx = the driver context; neighbours: 0x14f0 gldFlushProgramStateForDraw, 0x157c gldValidateState, 0x1580.. memcpy/gld_setStreamCursor).
 Searches over the STOCK images (gld/stock_gld 5d63b5e3, GLEngine 6a22a35c stockcopy, libGL), all with capstone over __text/__textcoal_nt:
 1. `lwz rX, d(rY)` with d in 0x14c0..0x15c0, any base: GLDriver 9 hits, ALL data/PIC loads in 0x1d7b40..0x1d7c3c (the PIC table copier: `addis r2,r10,1; lwz r2,0x155c(r2)` = loads from the image's own nl_symbol area, not ctx); none followed by mtctr/bctrl within 13 instructions. GLEngine 0 hits. libGL 7 hits at 0x92f35b4c.., 0x92f45ad4.. none followed by mtctr.

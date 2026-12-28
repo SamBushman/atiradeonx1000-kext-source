@@ -1,0 +1,2 @@
+# g4p emulator-runaway rows queued for specs (low priority; fork G, Dec 28)
+Program__storeDominatorOrder, Program__renumberExportInsts, Program__bindLinkRecordsToSlots, Program__detachRegion: the emulator under gen4_Program.spec ran past the 120 s timeout (loop on graph links that never terminate; likely a self-referencing node from the 'rand' pointer fields). Next: give each a spec with an acyclic, bounded linked structure (counted list/dominator tree of 3 nodes) - not started.

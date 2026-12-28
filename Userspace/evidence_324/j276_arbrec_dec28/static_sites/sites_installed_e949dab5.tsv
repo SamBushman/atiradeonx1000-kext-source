@@ -1,0 +1,320 @@
+slot	offset	call_addr	caller	caller_addr	verdict	path_outcomes	examples
+1Src_op02	0x1528	0x12aa18	Compiler__initStaticLocals	0x12a348	NOCALL	PTR-STORED@12aa18 stw r28, -0x2400(r2)	slot load: value called on some paths and escapes on others
+1Src_op02	0x1528	0x12aa18	Compiler__initStaticLocals	0x12a348	NOCALL	PTR-STORED@12aa18 stw r28, -0x2400(r2)	slot load: value called on some paths and escapes on others
+1Src_op02	0x1528	0x99304	ffvpEmitBlendWeights	0x99140	COVERED	DEF=1	DEF:0x99314 mr r3, r31
+1Src_op02	0x1528	0x9939c	ffvpEmitBlendWeights	0x99140	COVERED	DEF=1	DEF:0x993b4 mr r3, r2
+1Src_op02	0x1528	0x9a0c4	ffvpEmitPositionPassThrough	0x9a010	COVERED	DEF=3	DEF:0x9a0e0 mr r3, r31
+1Src_op02	0x1528	0x9a138	ffvpEmitPositionPassThrough	0x9a010	COVERED	DEF=1	DEF:0x9a13c li r3, 0
+1Src_op02	0x1528	0x9a270	ffvpEmitColorPassThrough	0x9a170	COVERED	DEF=1	DEF:0x9a274 li r3, 0
+1Src_op02	0x1528	0x9a350	ffvpEmitTexCoordPassThrough	0x9a2b0	COVERED	DEF=1	DEF:0x9a3c8 mr r3, r2
+1Src_op02	0x1528	0x9a448	ffvpEmitPointSizePassThrough	0x9a3e0	COVERED	DEF=1	DEF:0x9a474 mr r3, r0
+1Src_op02	0x1528	0x9a608	ffvpEmitFogPassThrough	0x9a490	COVERED	DEF=1	DEF:0x9a644 mr r3, r9
+1Src_op02	0x1528	0x9c958	ffvpEmitBlendedClipPosition	0x9c4d0	COVERED	DEF=1	DEF:0x9c964 mr r3, r25
+1Src_op02	0x1528	0x9ca0c	ffvpEmitBlendedClipPosition	0x9c4d0	COVERED	DEF=1	DEF:0x9ca2c mr r3, r25
+1Src_op02	0x1528	0x9ca50	ffvpEmitBlendedClipPosition	0x9c4d0	COVERED	DEF=1	DEF:0x9ca54 mr r3, r25
+1Src_op02	0x1528	0x9d21c	ffvpEmitBlendedClipPosition	0x9c4d0	COVERED	DEF=1	DEF:0x9d224 mr r3, r25
+1Src_op02	0x1528	0x9d2d0	ffvpEmitBlendedClipPosition	0x9c4d0	COVERED	DEF=1	DEF:0x9d2f0 mr r3, r25
+1Src_op02	0x1528	0x9d314	ffvpEmitBlendedClipPosition	0x9c4d0	COVERED	DEF=1	DEF:0x9d31c mr r3, r25
+1Src_op02	0x1528	0x9e8b8	ffvpEmitProjectedPosition	0x9e5d0	COVERED	DEF=1	DEF:0x9e8c4 mr r3, r31
+1Src_op02	0x1528	0x9e93c	ffvpEmitProjectedPosition	0x9e5d0	COVERED	DEF=1	DEF:0x9e960 mr r3, r31
+1Src_op02	0x1528	0x9e978	ffvpEmitProjectedPosition	0x9e5d0	COVERED	DEF=1	DEF:0x9ed04 mr r3, r31
+1Src_op02	0x1528	0x9ec44	ffvpEmitProjectedPosition	0x9e5d0	COVERED	DEF=1	DEF:0x9ec50 mr r3, r31
+1Src_op02	0x1528	0x9ecc4	ffvpEmitProjectedPosition	0x9e5d0	COVERED	DEF=1	DEF:0x9ece8 mr r3, r31
+1Src_op02	0x1528	0x9ed00	ffvpEmitProjectedPosition	0x9e5d0	COVERED	DEF=1	DEF:0x9ed04 mr r3, r31
+1Src_op02	0x1528	0x9f414	ffvpEmitClipPosition	0x9f130	COVERED	DEF=1	DEF:0x9f420 mr r3, r31
+1Src_op02	0x1528	0x9f494	ffvpEmitClipPosition	0x9f130	COVERED	DEF=1	DEF:0x9f4b8 mr r3, r31
+1Src_op02	0x1528	0x9f4d0	ffvpEmitClipPosition	0x9f130	COVERED	DEF=1	DEF:0x9f870 mr r3, r31
+1Src_op02	0x1528	0x9f7b0	ffvpEmitClipPosition	0x9f130	COVERED	DEF=1	DEF:0x9f7bc mr r3, r31
+1Src_op02	0x1528	0x9f82c	ffvpEmitClipPosition	0x9f130	COVERED	DEF=1	DEF:0x9f850 mr r3, r31
+1Src_op02	0x1528	0x9f868	ffvpEmitClipPosition	0x9f130	COVERED	DEF=1	DEF:0x9f870 mr r3, r31
+1Src_op02	0x1528	0x9fccc	ffvpEmitTexCoordGen	0x9f9d0	COVERED	DEF=13	DEF:0x9fe90 mr r3, r31
+1Src_op02	0x1528	0x9fecc	ffvpEmitTexCoordGen	0x9f9d0	COVERED	DEF=13	DEF:0x9ff88 mr r3, r31
+1Src_op02	0x1528	0xa04f8	ffvpEmitSceneColor	0xa0240	COVERED	DEF=1	DEF:0xa0504 mr r3, r28
+1Src_op02	0x1528	0xa0554	ffvpEmitSceneColor	0xa0240	COVERED	DEF=5	DEF:0xa0610 mr r3, r28
+1Src_op02	0x1528	0xa2428	ffvpEmitLight	0xa1c60	COVERED	DEF=1	DEF:0xa27e8 mr r3, r30
+1Src_op02	0x1528	0xa3ee0	ffvpEmitPointSizeAttenuation	0xa38e0	COVERED	DEF=1	DEF:0xa3f08 mr r3, r31
+1Src_op02	0x1528	0xa4194	ffvpEmitFogDistance	0xa4020	COVERED	DEF=1	DEF:0xa4394 mr r3, r2
+1Src_op02	0x1528	0xa4368	ffvpEmitFogDistance	0xa4020	COVERED	DEF=1	DEF:0xa4394 mr r3, r2
+1Src_op02	0x1528	0xa47ac	ffvpEmitFogLinear	0xa44a0	COVERED	DEF=2	DEF:0xa487c mr r3, r31
+1Src_op02	0x1528	0xa4db0	ffvpEmitFogExp	0xa4aa0	COVERED	DEF=1	DEF:0xa4e34 mr r3, r31
+1Src_op02	0x1528	0xa56cc	ffvpEmitFogTexCoord	0xa5390	COVERED	DEF=1	DEF:0xa56f8 mr r3, r0
+1Src_op0e	0x1550	0x12a8f0	Compiler__initStaticLocals	0x12a348	NOCALL	PTR-STORED@12a8f0 stw r28, -0x2378(r2)	slot load: value called on some paths and escapes on others
+1Src_op0e	0x1550	0x12a8f0	Compiler__initStaticLocals	0x12a348	NOCALL	PTR-STORED@12a8f0 stw r28, -0x2378(r2)	slot load: value called on some paths and escapes on others
+1Src_op0e	0x1550	0x4df10	gldGrowProgramHashTable	0x4de10	NOCALL	calls=0 cmp=0 ESC@4df28 rotlwi r10, r10, 9;ESC@4df40 xor r0, r0, r10	slot load: value never called
+1Src_op0e	0x1550	0x4dfdc	gldGrowProgramHashTable	0x4de10	NOCALL	calls=0 cmp=0 ESC@4dff0 rotlwi r10, r10, 9;ESC@4e004 xor r0, r0, r10;ARG@4e07c	slot load: value never called
+1Src_op0e	0x1550	0x4e320	gldLookupProgramVariant	0x4e0a0	NOCALL	calls=0 cmp=1 	slot load: value never called
+1Src_op0e	0x1550	0x9a798	ffvpEmitVectorLength	0x9a660	COVERED	DEF=1	DEF:0x9a79c mr r3, r31
+1Src_op43	0x1560	0x4df50	gldGrowProgramHashTable	0x4de10	NOCALL	calls=0 cmp=0 ESC@4df68 rotlwi r11, r11, 0x15;ESC@4df74 xor r0, r0, r11	slot load: value never called
+1Src_op43	0x1560	0x99e7c	ffvpEmitFogExp2	0x99b80	COVERED	DEF=1	DEF:0x99e80 mr r3, r31
+1Src_op43	0x1560	0xa4edc	ffvpEmitFogExp	0xa4aa0	COVERED	DEF=1	DEF:0xa4ee0 mr r3, r31
+1Src_op47	0x1554	0x4df14	gldGrowProgramHashTable	0x4de10	NOCALL	calls=0 cmp=0 ESC@4df34 rotlwi r11, r11, 0xc;ESC@4df4c xor r0, r0, r11	slot load: value never called
+1Src_op47	0x1554	0x4dfe0	gldGrowProgramHashTable	0x4de10	NOCALL	calls=0 cmp=0 ESC@4dff8 rotlwi r9, r9, 0xc;ESC@4e008 xor r4, r0, r9	slot load: value never called
+1Src_op47	0x1554	0x4e330	gldLookupProgramVariant	0x4e0a0	NOCALL	calls=0 cmp=1 	slot load: value never called
+1Src_op47	0x1554	0x98c88	ffvpEmitInverseW	0x98c00	COVERED	DEF=1	DEF:0x98c94 mr r3, r2
+1Src_op47	0x1554	0xa23bc	ffvpEmitLight	0xa1c60	COVERED	DEF=3	DEF:0xa23f0 mr r3, r30
+1Src_op47	0x1554	0xd5750	ilRewriteForTextureState	0xd4460	NOCALL	calls=0 cmp=0 ESC@d5754 and. r2, r29, r0;ESC@d5720 clrlwi r0, r27, 0x1a;ESC@d5728 slw r29, r25, r0;ESC@d572c and. r0, r29, r2	slot load: value never called
+1Src_op47	0x1554	0xd57ac	ilRewriteForTextureState	0xd4460	NOCALL	calls=0 cmp=0 ESC@d57cc stw r0, 0x3748(r2)	slot load: value never called
+1Src_op49	0x1558	0x4df30	gldGrowProgramHashTable	0x4de10	NOCALL	calls=0 cmp=0 ESC@4df44 rotlwi r2, r2, 0xf;ESC@4df58 xor r0, r0, r2	slot load: value never called
+1Src_op49	0x1558	0x4ebd0	gldUploadProgramState	0x4e770	NOCALL	calls=0 cmp=0 ESC@4ebd8 rlwinm r0, r0, 0, 0x1b, 0x17	slot load: value never called
+1Src_op49	0x1558	0x98f74	ffvpEmitNormalizedNormal	0x98e20	COVERED	DEF=1	DEF:0x98fa8 mr r3, r31
+1Src_op49	0x1558	0x99470	ffvpEmitInverseEyeDistance	0x993d0	COVERED	DEF=1	DEF:0x99484 mr r3, r2
+1Src_op49	0x1558	0x99a4c	ffvpEmitSphereMapCoord	0x99850	COVERED	DEF=1	DEF:0x99a70 mr r3, r31
+1Src_op49	0x1558	0x9e438	ffvpEmitInverseEyeDistance_955a0	0x9e390	COVERED	DEF=1	DEF:0x9e444 mr r3, r2
+1Src_op49	0x1558	0xa1bb4	ffvpEmitDirectionalLight	0xa0930	COVERED	DEF=1	DEF:0xa1bd0 mr r3, r26
+1Src_op49	0x1558	0xa2274	ffvpEmitLight	0xa1c60	COVERED	DEF=1	DEF:0xa2284 mr r3, r30
+1Src_op49	0x1558	0xa2ddc	ffvpEmitLight	0xa1c60	COVERED	DEF=1	DEF:0xa2df8 mr r3, r30
+1Src_op49	0x1558	0xa3c94	ffvpEmitPointSizeAttenuation	0xa38e0	COVERED	DEF=3	DEF:0xa3e64 mr r3, r31
+1Src_op49	0x1558	0xa4250	ffvpEmitFogDistance	0xa4020	COVERED	DEF=1	DEF:0xa4290 mr r3, r31
+1Src_op49	0x1558	0xa4710	ffvpEmitFogLinear	0xa44a0	COVERED	DEF=1	DEF:0xa474c mr r3, r31
+1Src_op49	0x1558	0xa4d14	ffvpEmitFogExp	0xa4aa0	COVERED	DEF=1	DEF:0xa4d50 mr r3, r31
+1Src_op49	0x1558	0xa5588	ffvpEmitFogTexCoord	0xa5390	COVERED	DEF=1	DEF:0xa55cc mr r3, r31
+1Src_op49	0x1558	0xba9c8	gld_compileILProgram	0xba4d0	NOCALL	PTR-STORED@ba9c8 stw r2, 0(r30)	slot load: value called on some paths and escapes on others
+1Src_op4b	0x155c	0x4df3c	gldGrowProgramHashTable	0x4de10	NOCALL	calls=0 cmp=0 ESC@4df54 rotlwi r9, r9, 0x12;ESC@4df64 xor r0, r0, r9	slot load: value never called
+1Src_op4b	0x155c	0x99a80	ffvpEmitSphereMapCoord	0x99850	COVERED	DEF=1	DEF:0x99aa8 mr r3, r31
+2Src_op01	0x1524	0x98a04	ffvpEmitEyePositionDp4	0x98950	COVERED	DEF=1	DEF:0x98a38 mr r3, r31
+2Src_op01	0x1524	0x98a48	ffvpEmitEyePositionDp4	0x98950	COVERED	DEF=1	DEF:0x98a7c mr r3, r31
+2Src_op01	0x1524	0x98a8c	ffvpEmitEyePositionDp4	0x98950	COVERED	DEF=1	DEF:0x98a9c mr r3, r31
+2Src_op01	0x1524	0x98ad0	ffvpEmitEyePositionDp4	0x98950	COVERED	DEF=1	DEF:0x98ae4 mr r3, r2
+2Src_op01	0x1524	0x98bcc	ffvpEmitEyeDistanceSquared	0x98b00	COVERED	DEF=1	DEF:0x98be4 mr r3, r2
+2Src_op01	0x1524	0x98d64	ffvpEmitEyeNormal	0x98cb0	COVERED	DEF=1	DEF:0x98d98 mr r3, r31
+2Src_op01	0x1524	0x98da8	ffvpEmitEyeNormal	0x98cb0	COVERED	DEF=1	DEF:0x98db8 mr r3, r31
+2Src_op01	0x1524	0x98dec	ffvpEmitEyeNormal	0x98cb0	COVERED	DEF=1	DEF:0x98e04 mr r3, r2
+2Src_op01	0x1524	0x98f44	ffvpEmitNormalizedNormal	0x98e20	COVERED	DEF=1	DEF:0x98f64 mr r3, r31
+2Src_op01	0x1524	0x99358	ffvpEmitBlendWeights	0x99140	COVERED	DEF=1	DEF:0x993b4 mr r3, r2
+2Src_op01	0x1524	0x99764	ffvpEmitReflectionVector	0x995e0	COVERED	DEF=1	DEF:0x997f0 mr r3, r31
+2Src_op01	0x1524	0x99a1c	ffvpEmitSphereMapCoord	0x99850	COVERED	DEF=1	DEF:0x99a3c mr r3, r31
+2Src_op01	0x1524	0x99d68	ffvpEmitFogExp2	0x99b80	COVERED	DEF=1	DEF:0x99de0 mr r3, r31
+2Src_op01	0x1524	0x9a714	ffvpEmitVectorLength	0x9a660	COVERED	DEF=1	DEF:0x9a73c mr r3, r31
+2Src_op01	0x1524	0x9c174	ffvpEmitBlendedEyeNormal	0x9bef0	COVERED	DEF=1	DEF:0x9c1a4 mr r3, r31
+2Src_op01	0x1524	0x9c1b8	ffvpEmitBlendedEyeNormal	0x9bef0	COVERED	DEF=1	DEF:0x9c1e8 mr r3, r31
+2Src_op01	0x1524	0x9c1fc	ffvpEmitBlendedEyeNormal	0x9bef0	COVERED	DEF=1	DEF:0x9c204 mr r3, r31
+2Src_op01	0x1524	0x9c2f4	ffvpEmitBlendedEyeNormal	0x9bef0	COVERED	DEF=1	DEF:0x9c348 mr r3, r31
+2Src_op01	0x1524	0x9c360	ffvpEmitBlendedEyeNormal	0x9bef0	COVERED	DEF=1	DEF:0x9c3b8 mr r3, r31
+2Src_op01	0x1524	0x9c3d0	ffvpEmitBlendedEyeNormal	0x9bef0	COVERED	DEF=2	DEF:0x9c2d8 mr r3, r31
+2Src_op01	0x1524	0x9c7b0	ffvpEmitBlendedClipPosition	0x9c4d0	COVERED	DEF=1	DEF:0x9c7e0 mr r3, r25
+2Src_op01	0x1524	0x9c7f4	ffvpEmitBlendedClipPosition	0x9c4d0	COVERED	DEF=1	DEF:0x9c804 mr r3, r25
+2Src_op01	0x1524	0x9c838	ffvpEmitBlendedClipPosition	0x9c4d0	COVERED	DEF=2	DEF:0x9c874 mr r3, r25
+2Src_op01	0x1524	0x9c898	ffvpEmitBlendedClipPosition	0x9c4d0	COVERED	DEF=1	DEF:0x9c8a0 mr r3, r25
+2Src_op01	0x1524	0x9c924	ffvpEmitBlendedClipPosition	0x9c4d0	COVERED	DEF=1	DEF:0x9c94c mr r3, r25
+2Src_op01	0x1524	0x9cb28	ffvpEmitBlendedClipPosition	0x9c4d0	COVERED	DEF=1	DEF:0x9cb58 mr r3, r25
+2Src_op01	0x1524	0x9cb68	ffvpEmitBlendedClipPosition	0x9c4d0	COVERED	DEF=1	DEF:0x9cb98 mr r3, r25
+2Src_op01	0x1524	0x9cba8	ffvpEmitBlendedClipPosition	0x9c4d0	COVERED	DEF=1	DEF:0x9cbd0 mr r3, r25
+2Src_op01	0x1524	0x9cbe8	ffvpEmitBlendedClipPosition	0x9c4d0	COVERED	DEF=3	DEF:0x9caf0 mr r3, r25
+2Src_op01	0x1524	0x9d6d8	ffvpEmitBlendedEyePosition	0x9d3b0	COVERED	DEF=1	DEF:0x9d708 mr r3, r31
+2Src_op01	0x1524	0x9d71c	ffvpEmitBlendedEyePosition	0x9d3b0	COVERED	DEF=1	DEF:0x9d74c mr r3, r31
+2Src_op01	0x1524	0x9d760	ffvpEmitBlendedEyePosition	0x9d3b0	COVERED	DEF=1	DEF:0x9d788 mr r3, r31
+2Src_op01	0x1524	0x9d7a4	ffvpEmitBlendedEyePosition	0x9d3b0	COVERED	DEF=2	DEF:0x9d698 mr r3, r31
+2Src_op01	0x1524	0x9da4c	ffvpEmitBlendedEyePosition	0x9d3b0	COVERED	DEF=1	DEF:0x9da7c mr r3, r31
+2Src_op01	0x1524	0x9da8c	ffvpEmitBlendedEyePosition	0x9d3b0	COVERED	DEF=1	DEF:0x9dabc mr r3, r31
+2Src_op01	0x1524	0x9dacc	ffvpEmitBlendedEyePosition	0x9d3b0	COVERED	DEF=1	DEF:0x9dae4 mr r3, r31
+2Src_op01	0x1524	0x9db10	ffvpEmitBlendedEyePosition	0x9d3b0	COVERED	DEF=2	DEF:0x9da10 mr r3, r31
+2Src_op01	0x1524	0x9dc9c	ffvpEmitBlendedEyePosition	0x9d3b0	COVERED	DEF=1	DEF:0x9dcbc mr r3, r31
+2Src_op01	0x1524	0x9dce4	ffvpEmitBlendedEyePosition	0x9d3b0	COVERED	DEF=1	DEF:0x9dd04 mr r3, r31
+2Src_op01	0x1524	0x9dd2c	ffvpEmitBlendedEyePosition	0x9d3b0	COVERED	DEF=1	DEF:0x9dd48 mr r3, r31
+2Src_op01	0x1524	0x9dd78	ffvpEmitBlendedEyePosition	0x9d3b0	COVERED	DEF=1	DEF:0x9dd80 mr r3, r31
+2Src_op01	0x1524	0x9e71c	ffvpEmitProjectedPosition	0x9e5d0	COVERED	DEF=1	DEF:0x9e750 mr r3, r31
+2Src_op01	0x1524	0x9e760	ffvpEmitProjectedPosition	0x9e5d0	COVERED	DEF=1	DEF:0x9e770 mr r3, r31
+2Src_op01	0x1524	0x9e7a4	ffvpEmitProjectedPosition	0x9e5d0	COVERED	DEF=2	DEF:0x9e7e8 mr r3, r31
+2Src_op01	0x1524	0x9e80c	ffvpEmitProjectedPosition	0x9e5d0	COVERED	DEF=2	DEF:0x9e8f4 mr r3, r31
+2Src_op01	0x1524	0x9e884	ffvpEmitProjectedPosition	0x9e5d0	COVERED	DEF=1	DEF:0x9e8ac mr r3, r31
+2Src_op01	0x1524	0x9f008	ffvpEmitEyePosition	0x9ed50	COVERED	DEF=1	DEF:0x9f034 mr r3, r31
+2Src_op01	0x1524	0x9f058	ffvpEmitEyePosition	0x9ed50	COVERED	DEF=1	DEF:0x9f084 mr r3, r31
+2Src_op01	0x1524	0x9f0a8	ffvpEmitEyePosition	0x9ed50	COVERED	DEF=1	DEF:0x9f0b4 mr r3, r31
+2Src_op01	0x1524	0x9f0f8	ffvpEmitEyePosition	0x9ed50	COVERED	DEF=1	DEF:0x9f118 mr r3, r2
+2Src_op01	0x1524	0x9f26c	ffvpEmitClipPosition	0x9f130	COVERED	DEF=1	DEF:0x9f2a0 mr r3, r31
+2Src_op01	0x1524	0x9f2b0	ffvpEmitClipPosition	0x9f130	COVERED	DEF=1	DEF:0x9f2c0 mr r3, r31
+2Src_op01	0x1524	0x9f2f4	ffvpEmitClipPosition	0x9f130	COVERED	DEF=2	DEF:0x9f338 mr r3, r31
+2Src_op01	0x1524	0x9f35c	ffvpEmitClipPosition	0x9f130	COVERED	DEF=2	DEF:0x9f45c mr r3, r31
+2Src_op01	0x1524	0x9f3e0	ffvpEmitClipPosition	0x9f130	COVERED	DEF=1	DEF:0x9f408 mr r3, r31
+2Src_op01	0x1524	0x9fddc	ffvpEmitTexCoordGen	0x9f9d0	COVERED	DEF=13	DEF:0x9ff88 mr r3, r31
+2Src_op01	0x1524	0x9ff9c	ffvpEmitTexCoordGen	0x9f9d0	COVERED	DEF=1	DEF:0xa000c mr r3, r31
+2Src_op01	0x1524	0xa0020	ffvpEmitTexCoordGen	0x9f9d0	COVERED	DEF=1	DEF:0xa0094 mr r3, r31
+2Src_op01	0x1524	0xa00a4	ffvpEmitTexCoordGen	0x9f9d0	COVERED	DEF=1	DEF:0xa0124 mr r3, r31
+2Src_op01	0x1524	0xa012c	ffvpEmitTexCoordGen	0x9f9d0	COVERED	DEF=3	DEF:0xa014c mr r3, r31
+2Src_op01	0x1524	0xa0c50	ffvpEmitDirectionalLight	0xa0930	COVERED	DEF=3	DEF:0xa0ca0 mr r3, r26
+2Src_op01	0x1524	0xa0fd4	ffvpEmitDirectionalLight	0xa0930	COVERED	DEF=1	DEF:0xa1020 mr r3, r26
+2Src_op01	0x1524	0xa1af0	ffvpEmitDirectionalLight	0xa0930	COVERED	DEF=1	DEF:0xa1b74 mr r3, r26
+2Src_op01	0x1524	0xa1b84	ffvpEmitDirectionalLight	0xa0930	COVERED	DEF=1	DEF:0xa1ba4 mr r3, r26
+2Src_op01	0x1524	0xa223c	ffvpEmitLight	0xa1c60	COVERED	DEF=1	DEF:0xa2264 mr r3, r30
+2Src_op01	0x1524	0xa238c	ffvpEmitLight	0xa1c60	COVERED	DEF=1	DEF:0xa239c mr r3, r30
+2Src_op01	0x1524	0xa24cc	ffvpEmitLight	0xa1c60	COVERED	DEF=2	DEF:0xa2504 mr r3, r30
+2Src_op01	0x1524	0xa2808	ffvpEmitLight	0xa1c60	COVERED	DEF=1	DEF:0xa2810 mr r3, r30
+2Src_op01	0x1524	0xa2d08	ffvpEmitLight	0xa1c60	COVERED	DEF=1	DEF:0xa2d90 mr r3, r30
+2Src_op01	0x1524	0xa2da8	ffvpEmitLight	0xa1c60	COVERED	DEF=1	DEF:0xa2dc8 mr r3, r30
+2Src_op01	0x1524	0xa3bdc	ffvpEmitPointSizeAttenuation	0xa38e0	COVERED	DEF=1	DEF:0xa3c74 mr r3, r31
+2Src_op01	0x1524	0xa3c60	ffvpEmitPointSizeAttenuation	0xa38e0	COVERED	DEF=1	DEF:0xa3c74 mr r3, r31
+2Src_op01	0x1524	0xa4218	ffvpEmitFogDistance	0xa4020	COVERED	DEF=1	DEF:0xa4240 mr r3, r31
+2Src_op01	0x1524	0xa42a0	ffvpEmitFogDistance	0xa4020	COVERED	DEF=1	DEF:0xa42a4 mr r3, r31
+2Src_op01	0x1524	0xa46d8	ffvpEmitFogLinear	0xa44a0	COVERED	DEF=1	DEF:0xa4700 mr r3, r31
+2Src_op01	0x1524	0xa4760	ffvpEmitFogLinear	0xa44a0	COVERED	DEF=1	DEF:0xa4764 mr r3, r31
+2Src_op01	0x1524	0xa48b0	ffvpEmitFogLinear	0xa44a0	COVERED	DEF=1	DEF:0xa48b4 mr r3, r31
+2Src_op01	0x1524	0xa4924	ffvpEmitFogLinear	0xa44a0	COVERED	DEF=1	DEF:0xa4928 mr r3, r31
+2Src_op01	0x1524	0xa4cdc	ffvpEmitFogExp	0xa4aa0	COVERED	DEF=1	DEF:0xa4d04 mr r3, r31
+2Src_op01	0x1524	0xa4d64	ffvpEmitFogExp	0xa4aa0	COVERED	DEF=1	DEF:0xa4d68 mr r3, r31
+2Src_op01	0x1524	0xa5550	ffvpEmitFogTexCoord	0xa5390	COVERED	DEF=1	DEF:0xa5578 mr r3, r31
+2Src_op01	0x1524	0xa55dc	ffvpEmitFogTexCoord	0xa5390	COVERED	DEF=1	DEF:0xa55e0 mr r3, r31
+2Src_op02	0x152c	0x98810	ffvpEmitEyePositionMad	0x98750	COVERED	DEF=1	DEF:0x98838 mr r3, r31
+2Src_op02	0x152c	0x98fb8	ffvpEmitNormalizedNormal	0x98e20	COVERED	DEF=1	DEF:0x98fbc mr r3, r31
+2Src_op02	0x152c	0x99114	ffvpEmitRescaledNormal	0x99000	COVERED	DEF=1	DEF:0x99124 mr r3, r2
+2Src_op02	0x152c	0x995ac	ffvpEmitEyeVector	0x994a0	COVERED	DEF=1	DEF:0x995c4 mr r3, r2
+2Src_op02	0x152c	0x99db8	ffvpEmitFogExp2	0x99b80	COVERED	DEF=1	DEF:0x99de0 mr r3, r31
+2Src_op02	0x152c	0x99e08	ffvpEmitFogExp2	0x99b80	COVERED	DEF=1	DEF:0x99e70 mr r3, r31
+2Src_op02	0x152c	0x9a3ac	ffvpEmitTexCoordPassThrough	0x9a2b0	COVERED	DEF=1	DEF:0x9a3c8 mr r3, r2
+2Src_op02	0x152c	0x9a764	ffvpEmitVectorLength	0x9a660	COVERED	DEF=1	DEF:0x9a788 mr r3, r31
+2Src_op02	0x152c	0x9ce98	ffvpEmitBlendedClipPosition	0x9c4d0	COVERED	DEF=1	DEF:0x9cebc mr r3, r25
+2Src_op02	0x152c	0x9d04c	ffvpEmitBlendedClipPosition	0x9c4d0	COVERED	DEF=1	DEF:0x9d098 mr r3, r25
+2Src_op02	0x152c	0x9d870	ffvpEmitBlendedEyePosition	0x9d3b0	COVERED	DEF=1	DEF:0x9d8c0 mr r3, r31
+2Src_op02	0x152c	0x9e078	ffvpEmitBlendedEyePosition	0x9d3b0	COVERED	DEF=1	DEF:0x9e09c mr r3, r31
+2Src_op02	0x152c	0x9e204	ffvpEmitBlendedEyePosition	0x9d3b0	COVERED	DEF=1	DEF:0x9e250 mr r3, r31
+2Src_op02	0x152c	0x9e564	ffvpEmitEyeVector_955c0	0x9e460	COVERED	DEF=1	DEF:0x9e584 mr r3, r2
+2Src_op02	0x152c	0x9ea64	ffvpEmitProjectedPosition	0x9e5d0	COVERED	DEF=1	DEF:0x9ea90 mr r3, r31
+2Src_op02	0x152c	0x9ee38	ffvpEmitEyePosition	0x9ed50	COVERED	DEF=1	DEF:0x9ee5c mr r3, r31
+2Src_op02	0x152c	0x9f5b4	ffvpEmitClipPosition	0x9f130	COVERED	DEF=1	DEF:0x9f5d8 mr r3, r31
+2Src_op02	0x152c	0xa01a0	ffvpEmitTexCoordGen	0x9f9d0	COVERED	DEF=2	DEF:0xa01bc mr r3, r31
+2Src_op02	0x152c	0xa0700	ffvpEmitSceneColor	0xa0240	COVERED	DEF=7	DEF:0xa0710 mr r3, r28
+2Src_op02	0x152c	0xa1338	ffvpEmitDirectionalLight	0xa0930	COVERED	DEF=10	DEF:0xa1638 mr r3, r26
+2Src_op02	0x152c	0xa13dc	ffvpEmitDirectionalLight	0xa0930	COVERED	DEF=2	DEF:0xa1530 mr r3, r26
+2Src_op02	0x152c	0xa14d8	ffvpEmitDirectionalLight	0xa0930	COVERED	DEF=2	DEF:0xa143c mr r3, r26
+2Src_op02	0x152c	0xa1564	ffvpEmitDirectionalLight	0xa0930	COVERED	DEF=1	DEF:0xa1574 mr r3, r26
+2Src_op02	0x152c	0xa160c	ffvpEmitDirectionalLight	0xa0930	COVERED	DEF=10	DEF:0xa1638 mr r3, r26
+2Src_op02	0x152c	0xa16c4	ffvpEmitDirectionalLight	0xa0930	COVERED	DEF=10	DEF:0xa19bc mr r3, r26
+2Src_op02	0x152c	0xa1878	ffvpEmitDirectionalLight	0xa0930	COVERED	DEF=1	DEF:0xa1920 mr r3, r26
+2Src_op02	0x152c	0xa18f0	ffvpEmitDirectionalLight	0xa0930	COVERED	DEF=1	DEF:0xa1920 mr r3, r26
+2Src_op02	0x152c	0xa1bf4	ffvpEmitDirectionalLight	0xa0930	COVERED	DEF=1	DEF:0xa1020 mr r3, r26
+2Src_op02	0x152c	0xa2080	ffvpEmitLight	0xa1c60	COVERED	DEF=1	DEF:0xa2090 mr r3, r30
+2Src_op02	0x152c	0xa22c8	ffvpEmitLight	0xa1c60	COVERED	DEF=4	DEF:0xa2304 mr r3, r30
+2Src_op02	0x152c	0xa231c	ffvpEmitLight	0xa1c60	COVERED	DEF=1	DEF:0xa2358 mr r3, r30
+2Src_op02	0x152c	0xa2624	ffvpEmitLight	0xa1c60	COVERED	DEF=1	DEF:0xa263c mr r3, r30
+2Src_op02	0x152c	0xa26f0	ffvpEmitLight	0xa1c60	COVERED	DEF=1	DEF:0xa2764 mr r3, r30
+2Src_op02	0x152c	0xa275c	ffvpEmitLight	0xa1c60	COVERED	DEF=1	DEF:0xa2764 mr r3, r30
+2Src_op02	0x152c	0xa29b8	ffvpEmitLight	0xa1c60	COVERED	DEF=1	DEF:0xa29c8 mr r3, r30
+2Src_op02	0x152c	0xa2e20	ffvpEmitLight	0xa1c60	COVERED	DEF=1	DEF:0xa2e50 mr r3, r30
+2Src_op02	0x152c	0xa3034	ffvpEmitLight	0xa1c60	COVERED	DEF=11	DEF:0xa3078 mr r3, r30
+2Src_op02	0x152c	0xa30d4	ffvpEmitLight	0xa1c60	COVERED	DEF=11	DEF:0xa34a8 mr r3, r30
+2Src_op02	0x152c	0xa3258	ffvpEmitLight	0xa1c60	COVERED	DEF=2	DEF:0xa33a8 mr r3, r30
+2Src_op02	0x152c	0xa32ec	ffvpEmitLight	0xa1c60	COVERED	DEF=1	DEF:0xa33fc mr r3, r30
+2Src_op02	0x152c	0xa334c	ffvpEmitLight	0xa1c60	COVERED	DEF=2	DEF:0xa32b0 mr r3, r30
+2Src_op02	0x152c	0xa3478	ffvpEmitLight	0xa1c60	COVERED	DEF=11	DEF:0xa34a8 mr r3, r30
+2Src_op02	0x152c	0xa3538	ffvpEmitLight	0xa1c60	COVERED	DEF=11	DEF:0xa381c mr r3, r30
+2Src_op02	0x152c	0xa36d4	ffvpEmitLight	0xa1c60	COVERED	DEF=1	DEF:0xa3778 mr r3, r30
+2Src_op02	0x152c	0xa3744	ffvpEmitLight	0xa1c60	COVERED	DEF=1	DEF:0xa3778 mr r3, r30
+2Src_op02	0x152c	0xa3a90	ffvpEmitPointSizeAttenuation	0xa38e0	COVERED	DEF=7	DEF:0xa3e64 mr r3, r31
+2Src_op02	0x152c	0xa3b7c	ffvpEmitPointSizeAttenuation	0xa38e0	COVERED	DEF=1	DEF:0xa3ba8 mr r3, r31
+2Src_op02	0x152c	0xa4e5c	ffvpEmitFogExp	0xa4aa0	COVERED	DEF=1	DEF:0xa4ed0 mr r3, r31
+2Src_op02	0x152c	0xa5080	ffvpEmitColorOutputs	0xa4f30	COVERED	DEF=3	DEF:0xa50d8 mr r3, r31
+2Src_op02	0x152c	0xa5284	ffvpEmitColorOutputs	0xa4f30	COVERED	DEF=2	DEF:0xa52a4 li r3, 0
+2Src_op03	0x1530	0x99970	ffvpEmitSphereMapCoord	0x99850	COVERED	DEF=1	DEF:0x999a8 mr r3, r31
+2Src_op03	0x1530	0xa0788	ffvpEmitSceneColor	0xa0240	COVERED	DEF=5	DEF:0xa0890 mr r3, r28
+2Src_op03	0x1530	0xa0834	ffvpEmitSceneColor	0xa0240	COVERED	DEF=1	DEF:0xa0840 mr r3, r28
+2Src_op03	0x1530	0xa0cdc	ffvpEmitDirectionalLight	0xa0930	COVERED	DEF=3	DEF:0xa0d90 mr r3, r26
+2Src_op03	0x1530	0xa1aa8	ffvpEmitDirectionalLight	0xa0930	COVERED	DEF=1	DEF:0xa1acc mr r3, r26
+2Src_op03	0x1530	0xa28b4	ffvpEmitLight	0xa1c60	COVERED	DEF=4	DEF:0xa2a60 mr r3, r30
+2Src_op03	0x1530	0xa2c20	ffvpEmitLight	0xa1c60	COVERED	DEF=1	DEF:0xa2cc4 mr r3, r30
+2Src_op03	0x1530	0xa2cac	ffvpEmitLight	0xa1c60	COVERED	DEF=1	DEF:0xa2cc4 mr r3, r30
+2Src_op07	0x1544	0x4d4a0	gldInitProgramCacheEntry	0x4d450	NOCALL	calls=0 cmp=0 ESC@4d4a4 rlwinm r0, r0, 0, 0x1a, 9	slot load: value never called
+2Src_op07	0x1544	0x4df00	gldGrowProgramHashTable	0x4de10	NOCALL	calls=0 cmp=0 ESC@4df1c xor r0, r4, r0;ESC@4df2c xor r0, r0, r2;ESC@4df38 xor r0, r0, r9;ESC@4df40 xor r0, r0, r10	slot load: value never called
+2Src_op07	0x1544	0x4dfd0	gldGrowProgramHashTable	0x4de10	NOCALL	calls=0 cmp=0 ESC@4dfe4 xor r0, r4, r0;ESC@4dff4 xor r0, r0, r2;ESC@4dffc xor r0, r0, r11;ESC@4e004 xor r0, r0, r10	slot load: value never called
+2Src_op07	0x1544	0x4e010	gldGrowProgramHashTable	0x4de10	NOCALL	calls=0 cmp=0 ESC@4e024 rotlw r0, r0, r2;ESC@4e028 xor r4, r4, r0;ESC@4e038 divwu r0, r4, r2;ESC@4e040 mullw r2, r2, r0	slot load: value never called
+2Src_op07	0x1544	0x4e054	gldGrowProgramHashTable	0x4de10	NOCALL	PTR-STORED@4e054 sthx r12, r31, r2	slot load: value called on some paths and escapes on others
+2Src_op07	0x1544	0x4e07c	gldGrowProgramHashTable	0x4de10	NOCALL	PTR-ARG@4e07c	slot load: value called on some paths and escapes on others
+2Src_op07	0x1544	0x4e07c	gldGrowProgramHashTable	0x4de10	NOCALL	PTR-ARG@4e07c	slot load: value called on some paths and escapes on others
+2Src_op07	0x1544	0x4e2dc	gldLookupProgramVariant	0x4e0a0	NOCALL	calls=0 cmp=1 	slot load: value never called
+2Src_op07	0x1544	0x4e3e4	gldLookupProgramVariant	0x4e0a0	NOCALL	PTR-ARG@4e3e4	slot load: value called on some paths and escapes on others
+2Src_op07	0x1544	0x4e4b0	gldLookupProgramVariant	0x4e0a0	NOCALL	PTR-ARG@4e4b0	slot load: value called on some paths and escapes on others
+2Src_op07	0x1544	0x4e53c	gldLookupProgramVariant	0x4e0a0	NOCALL	PTR-ARG@4e53c	slot load: value called on some paths and escapes on others
+2Src_op07	0x1544	0x4e55c	gldLookupProgramVariant	0x4e0a0	NOCALL	PTR-ARG@4e55c	slot load: value called on some paths and escapes on others
+2Src_op07	0x1544	0x4e578	gldLookupProgramVariant	0x4e0a0	NOCALL	PTR-ARG@4e578	slot load: value called on some paths and escapes on others
+2Src_op07	0x1544	0x51554	gldValidateAlphaBlendEarlyZ	0x51380	NOCALL	calls=0 cmp=0 ESC@51558 andi. r0, r2, 0x10;ESC@51758 andis. r2, r0, 0x40;ESC@51778 andi. r2, r10, 0x200;ESC@517d4 andi. r2, r0, 1	slot load: value never called
+2Src_op07	0x1544	0x515ac	gldValidateAlphaBlendEarlyZ	0x51380	NOCALL	calls=0 cmp=0 ESC@515b0 andi. r0, r2, 0x10;ESC@51758 andis. r2, r0, 0x40;ESC@51778 andi. r2, r10, 0x200;ESC@517d4 andi. r2, r0, 1	slot load: value never called
+2Src_op07	0x1544	0xa4140	ffvpEmitFogDistance	0xa4020	COVERED	DEF=1	DEF:0xa4394 mr r3, r2
+2Src_op07	0x1544	0xa480c	ffvpEmitFogLinear	0xa44a0	COVERED	DEF=2	DEF:0xa487c mr r3, r31
+2Src_op07	0x1544	0xa4e0c	ffvpEmitFogExp	0xa4aa0	COVERED	DEF=1	DEF:0xa4e34 mr r3, r31
+2Src_op07	0x1544	0xa54b4	ffvpEmitFogTexCoord	0xa5390	COVERED	DEF=1	DEF:0xa56f8 mr r3, r0
+2Src_op08	0x1540	0x217f4	gld_emitPrimitiveVertices	0x21550	NOCALL	PTR-ARG@217f4	slot load: value called on some paths and escapes on others
+2Src_op08	0x1540	0x21af4	gld_emitPrimitiveVertices	0x21550	NOCALL	PTR-ARG@21af4	slot load: value called on some paths and escapes on others
+2Src_op09	0x154c	0x4df0c	gldGrowProgramHashTable	0x4de10	NOCALL	calls=0 cmp=0 ESC@4df24 rotlwi r9, r9, 6;ESC@4df38 xor r0, r0, r9	slot load: value never called
+2Src_op09	0x154c	0x4dfd8	gldGrowProgramHashTable	0x4de10	NOCALL	calls=0 cmp=0 ESC@4dfec rotlwi r11, r11, 6;ESC@4dffc xor r0, r0, r11	slot load: value never called
+2Src_op09	0x154c	0x4e300	gldLookupProgramVariant	0x4e0a0	NOCALL	calls=0 cmp=1 	slot load: value never called
+2Src_op09	0x154c	0xa2550	ffvpEmitLight	0xa1c60	COVERED	DEF=3	DEF:0xa26a8 mr r3, r30
+2Src_op09	0x154c	0xa25d8	ffvpEmitLight	0xa1c60	COVERED	DEF=1	DEF:0xa260c mr r3, r30
+2Src_op0a	0x1548	0x4df04	gldGrowProgramHashTable	0x4de10	NOCALL	calls=0 cmp=0 ESC@4df20 rotlwi r2, r2, 3;ESC@4df2c xor r0, r0, r2	slot load: value never called
+2Src_op0a	0x1548	0x4dfd4	gldGrowProgramHashTable	0x4de10	NOCALL	calls=0 cmp=0 ESC@4dfe8 rotlwi r2, r2, 3;ESC@4dff4 xor r0, r0, r2;ESC@4e018 clrlwi r2, r11, 0x1b;ESC@4e024 rotlw r0, r0, r2	slot load: value never called
+2Src_op0a	0x1548	0x4e2f0	gldLookupProgramVariant	0x4e0a0	NOCALL	calls=0 cmp=1 	slot load: value never called
+2Src_op45	0x1564	0x12a850	Compiler__initStaticLocals	0x12a348	NOCALL	PTR-STORED@12a850 stw r29, -0x2404(r2)	slot load: value called on some paths and escapes on others
+2Src_op45	0x1564	0x12a850	Compiler__initStaticLocals	0x12a348	NOCALL	PTR-STORED@12a850 stw r29, -0x2404(r2)	slot load: value called on some paths and escapes on others
+2Src_op45	0x1564	0x4df48	gldGrowProgramHashTable	0x4de10	NOCALL	calls=0 cmp=0 ESC@4df5c rotlwi r10, r10, 0x18;ESC@4df7c xor r0, r0, r10;ARG@4e07c	slot load: value never called
+2Src_op45	0x1564	0xa2680	ffvpEmitLight	0xa1c60	COVERED	DEF=1	DEF:0xa2684 mr r3, r30
+2Src_op4f	0x1568	0x4df6c	gldGrowProgramHashTable	0x4de10	NOCALL	calls=0 cmp=1 ESC@4df80 rotlwi r9, r9, 0x1b;ESC@4df84 xor r0, r0, r9;ESC@4dfc0 mr r9, r6;ESC@4dfa0 addi r8, r9, 0x14	slot load: value never called
+2Src_op4f	0x1568	0xa4998	ffvpEmitFogLinear	0xa44a0	COVERED	DEF=1	DEF:0xa49c4 mr r3, r9
+3Src_op04	0x1534	0x98874	ffvpEmitEyePositionMad	0x98750	COVERED	DEF=1	DEF:0x988bc mr r3, r31
+3Src_op04	0x1534	0x988cc	ffvpEmitEyePositionMad	0x98750	COVERED	DEF=1	DEF:0x988f4 mr r3, r31
+3Src_op04	0x1534	0x98924	ffvpEmitEyePositionMad	0x98750	COVERED	DEF=1	DEF:0x98934 mr r3, r2
+3Src_op04	0x1534	0x999dc	ffvpEmitSphereMapCoord	0x99850	COVERED	DEF=1	DEF:0x99a0c mr r3, r31
+3Src_op04	0x1534	0x99b2c	ffvpEmitSphereMapCoord	0x99850	COVERED	DEF=1	DEF:0x99b34 mr r3, r31
+3Src_op04	0x1534	0x9cef8	ffvpEmitBlendedClipPosition	0x9c4d0	COVERED	DEF=1	DEF:0x9cf40 mr r3, r25
+3Src_op04	0x1534	0x9cf50	ffvpEmitBlendedClipPosition	0x9c4d0	COVERED	DEF=1	DEF:0x9cf6c mr r3, r25
+3Src_op04	0x1534	0x9cfa8	ffvpEmitBlendedClipPosition	0x9c4d0	COVERED	DEF=2	DEF:0x9d000 mr r3, r25
+3Src_op04	0x1534	0x9d0a8	ffvpEmitBlendedClipPosition	0x9c4d0	COVERED	DEF=1	DEF:0x9d0b4 mr r3, r25
+3Src_op04	0x1534	0x9d100	ffvpEmitBlendedClipPosition	0x9c4d0	COVERED	DEF=2	DEF:0x9d13c mr r3, r25
+3Src_op04	0x1534	0x9d178	ffvpEmitBlendedClipPosition	0x9c4d0	COVERED	DEF=2	DEF:0x9d28c mr r3, r25
+3Src_op04	0x1534	0x9d1dc	ffvpEmitBlendedClipPosition	0x9c4d0	COVERED	DEF=2	DEF:0x9d1f8 mr r3, r25
+3Src_op04	0x1534	0x9d8d0	ffvpEmitBlendedEyePosition	0x9d3b0	COVERED	DEF=1	DEF:0x9dd80 mr r3, r31
+3Src_op04	0x1534	0x9e0d8	ffvpEmitBlendedEyePosition	0x9d3b0	COVERED	DEF=1	DEF:0x9e120 mr r3, r31
+3Src_op04	0x1534	0x9e130	ffvpEmitBlendedEyePosition	0x9d3b0	COVERED	DEF=1	DEF:0x9e14c mr r3, r31
+3Src_op04	0x1534	0x9e188	ffvpEmitBlendedEyePosition	0x9d3b0	COVERED	DEF=2	DEF:0x9e1a4 mr r3, r31
+3Src_op04	0x1534	0x9e260	ffvpEmitBlendedEyePosition	0x9d3b0	COVERED	DEF=1	DEF:0x9e2a8 mr r3, r31
+3Src_op04	0x1534	0x9e2b8	ffvpEmitBlendedEyePosition	0x9d3b0	COVERED	DEF=1	DEF:0x9e300 mr r3, r31
+3Src_op04	0x1534	0x9e310	ffvpEmitBlendedEyePosition	0x9d3b0	COVERED	DEF=1	DEF:0x9e318 mr r3, r31
+3Src_op04	0x1534	0x9eac0	ffvpEmitProjectedPosition	0x9e5d0	COVERED	DEF=1	DEF:0x9ead8 mr r3, r31
+3Src_op04	0x1534	0x9eb1c	ffvpEmitProjectedPosition	0x9e5d0	COVERED	DEF=2	DEF:0x9eb5c mr r3, r31
+3Src_op04	0x1534	0x9eb9c	ffvpEmitProjectedPosition	0x9e5d0	COVERED	DEF=2	DEF:0x9ec84 mr r3, r31
+3Src_op04	0x1534	0x9ec0c	ffvpEmitProjectedPosition	0x9e5d0	COVERED	DEF=2	DEF:0x9ec28 mr r3, r31
+3Src_op04	0x1534	0x9ee9c	ffvpEmitEyePosition	0x9ed50	COVERED	DEF=1	DEF:0x9eec0 mr r3, r31
+3Src_op04	0x1534	0x9ef00	ffvpEmitEyePosition	0x9ed50	COVERED	DEF=1	DEF:0x9ef08 mr r3, r31
+3Src_op04	0x1534	0x9ef64	ffvpEmitEyePosition	0x9ed50	COVERED	DEF=1	DEF:0x9f118 mr r3, r2
+3Src_op04	0x1534	0x9f618	ffvpEmitClipPosition	0x9f130	COVERED	DEF=1	DEF:0x9f628 mr r3, r31
+3Src_op04	0x1534	0x9f67c	ffvpEmitClipPosition	0x9f130	COVERED	DEF=2	DEF:0x9f6c8 mr r3, r31
+3Src_op04	0x1534	0x9f700	ffvpEmitClipPosition	0x9f130	COVERED	DEF=2	DEF:0x9f7fc mr r3, r31
+3Src_op04	0x1534	0x9f778	ffvpEmitClipPosition	0x9f130	COVERED	DEF=2	DEF:0x9f794 mr r3, r31
+3Src_op04	0x1534	0xa05dc	ffvpEmitSceneColor	0xa0240	COVERED	DEF=5	DEF:0xa0610 mr r3, r28
+3Src_op04	0x1534	0xa066c	ffvpEmitSceneColor	0xa0240	COVERED	DEF=4	DEF:0xa0890 mr r3, r28
+3Src_op04	0x1534	0xa0d54	ffvpEmitDirectionalLight	0xa0930	COVERED	DEF=3	DEF:0xa0d90 mr r3, r26
+3Src_op04	0x1534	0xa129c	ffvpEmitDirectionalLight	0xa0930	COVERED	DEF=10	DEF:0xa1638 mr r3, r26
+3Src_op04	0x1534	0xa1480	ffvpEmitDirectionalLight	0xa0930	COVERED	DEF=1	DEF:0xa1574 mr r3, r26
+3Src_op04	0x1534	0xa17e0	ffvpEmitDirectionalLight	0xa0930	COVERED	DEF=10	DEF:0xa19bc mr r3, r26
+3Src_op04	0x1534	0xa1960	ffvpEmitDirectionalLight	0xa0930	COVERED	DEF=1	DEF:0xa1968 mr r3, r26
+3Src_op04	0x1534	0xa21a4	ffvpEmitLight	0xa1c60	COVERED	DEF=1	DEF:0xa21e8 mr r3, r30
+3Src_op04	0x1534	0xa2918	ffvpEmitLight	0xa1c60	COVERED	DEF=4	DEF:0xa2a60 mr r3, r30
+3Src_op04	0x1534	0xa2a14	ffvpEmitLight	0xa1c60	COVERED	DEF=1	DEF:0xa2a1c mr r3, r30
+3Src_op04	0x1534	0xa31b4	ffvpEmitLight	0xa1c60	COVERED	DEF=11	DEF:0xa34a8 mr r3, r30
+3Src_op04	0x1534	0xa33f4	ffvpEmitLight	0xa1c60	COVERED	DEF=1	DEF:0xa33fc mr r3, r30
+3Src_op04	0x1534	0xa3648	ffvpEmitLight	0xa1c60	COVERED	DEF=11	DEF:0xa381c mr r3, r30
+3Src_op04	0x1534	0xa37c4	ffvpEmitLight	0xa1c60	COVERED	DEF=1	DEF:0xa37cc mr r3, r30
+3Src_op0b	0x1538	0x997f4	ffvpEmitReflectionVector	0x995e0	COVERED	DEF=1	DEF:0x997f8 mr r3, r31
+3Src_op0c	0x153c	0x12a978	Compiler__initStaticLocals	0x12a348	NOCALL	PTR-STORED@12a978 stw r29, -0x2178(r2)	slot load: value called on some paths and escapes on others
+3Src_op0c	0x153c	0x12a978	Compiler__initStaticLocals	0x12a348	NOCALL	PTR-STORED@12a978 stw r29, -0x2178(r2)	slot load: value called on some paths and escapes on others
+3Src_op0c	0x153c	0xa3f54	ffvpEmitPointSizeAttenuation	0xa38e0	COVERED	DEF=1	DEF:0xa3f58 mr r3, r31
+3Src_op0c	0x153c	0xa3fd0	ffvpEmitPointSizeAttenuation	0xa38e0	COVERED	DEF=1	DEF:0xa3fd4 mr r3, r31
+3Src_op44	0x156c	0x4df60	gldGrowProgramHashTable	0x4de10	NOCALL	calls=0 cmp=0 ESC@4df78 rotlwi r2, r2, 0x1e;ESC@4df88 xor r4, r0, r2;ESC@4e018 clrlwi r2, r11, 0x1b;ESC@4e024 rotlw r0, r0, r2	slot load: value never called
+3Src_op44	0x156c	0xa0e94	ffvpEmitDirectionalLight	0xa0930	COVERED	DEF=11	DEF:0xa0e68 mr r3, r26
+3Src_op44	0x156c	0xa1094	ffvpEmitDirectionalLight	0xa0930	COVERED	DEF=2	DEF:0xa10a8 mr r3, r26
+3Src_op44	0x156c	0xa2b3c	ffvpEmitLight	0xa1c60	COVERED	DEF=12	DEF:0xa2b08 mr r3, r30
+3Src_op44	0x156c	0xa2ecc	ffvpEmitLight	0xa1c60	COVERED	DEF=2	DEF:0xa2ee0 mr r3, r30
+ptr@1500	0x1500	0x12ab50	Compiler__initStaticLocals	0x12a348	NOCALL	PTR-STORED@12ab50 stw r28, -0x2090(r2)	slot load: value called on some paths and escapes on others
+ptr@1500	0x1500	0x12ab50	Compiler__initStaticLocals	0x12a348	NOCALL	PTR-STORED@12ab50 stw r28, -0x2090(r2)	slot load: value called on some paths and escapes on others
+ptr@1500	0x1500	0x21814	gld_emitPrimitiveVertices	0x21550	NOCALL	PTR-ARG@21814	slot load: value called on some paths and escapes on others
+ptr@1500	0x1500	0x21b1c	gld_emitPrimitiveVertices	0x21550	NOCALL	PTR-ARG@21b1c	slot load: value called on some paths and escapes on others
+ptr@1500	0x1500	0x58f64	extvsAppendSymbol	0x58f1c	NOCALL	PTR-ARG@58f64	slot load: value called on some paths and escapes on others
+ptr@1500	0x1500	0x590f8	extvsCreateSymbol	0x59090	NOCALL	PTR-ARG@590f8	slot load: value called on some paths and escapes on others
+ptr@1504	0x1504	0x19d18	glCopyPixels_impl	0x18910	NOCALL	PTR-STORED@19d18 stw r31, 0(r11)	slot load: value called on some paths and escapes on others
+ptr@1504	0x1504	0x1a234	glCopyPixels_impl	0x18910	NOCALL	PTR-BCTR-UNRESOLVED@1a234	slot load: value called on some paths and escapes on others
+ptr@1514	0x1514	0x12aab4	Compiler__initStaticLocals	0x12a348	NOCALL	PTR-STORED@12aab4 stw r28, -0x208c(r2)	slot load: value called on some paths and escapes on others
+ptr@1514	0x1514	0x12aab4	Compiler__initStaticLocals	0x12a348	NOCALL	PTR-STORED@12aab4 stw r28, -0x208c(r2)	slot load: value called on some paths and escapes on others
+ptr@1570	0x1570	0x4e050	gldGrowProgramHashTable	0x4de10	NOCALL	PTR-STORED@4e050 sth r0, 0(r5)	slot load: value called on some paths and escapes on others
+ptr@1570	0x1570	0x4e054	gldGrowProgramHashTable	0x4de10	NOCALL	PTR-STORED@4e054 sthx r12, r31, r2	slot load: value called on some paths and escapes on others
+ptr@1570	0x1570	0x4e054	gldGrowProgramHashTable	0x4de10	NOCALL	PTR-STORED@4e054 sthx r12, r31, r2	slot load: value called on some paths and escapes on others
+ptr@1570	0x1570	0x4e07c	gldGrowProgramHashTable	0x4de10	NOCALL	PTR-ARG@4e07c	slot load: value called on some paths and escapes on others
+ptr@1570	0x1570	0x4e07c	gldGrowProgramHashTable	0x4de10	NOCALL	PTR-ARG@4e07c	slot load: value called on some paths and escapes on others
+ptr@1570	0x1570	0x4e07c	gldGrowProgramHashTable	0x4de10	NOCALL	PTR-ARG@4e07c	slot load: value called on some paths and escapes on others
+ptr@1578	0x1578	0x12a7ac	Compiler__initStaticLocals	0x12a348	NOCALL	PTR-STORED@12a7ac stw r28, -0x2124(r2)	slot load: value called on some paths and escapes on others
+ptr@1578	0x1578	0x12a7ac	Compiler__initStaticLocals	0x12a348	NOCALL	PTR-STORED@12a7ac stw r28, -0x2124(r2)	slot load: value called on some paths and escapes on others
