@@ -1,0 +1,14 @@
+type LXAEREC 0x200
+  pick 0x4 0 0xc
+  pick 0x8 0 4 8 12 16
+  randfill 0x24 0x100 0x40
+@clone EX_CTXAa LXAE_CTXA
+@add u8 0x759c 1 1
+@clone EX_CTXBa LXAE_CTXB
+@add u8 0x759c 1 1
+func _glArrayElement_ListExec
+  arg 0 ptr LXAE_CTXA
+  arg 1 ptr LXAEREC
+func _glArrayElement_ListExec
+  arg 0 ptr LXAE_CTXB
+  arg 1 ptr LXAEREC

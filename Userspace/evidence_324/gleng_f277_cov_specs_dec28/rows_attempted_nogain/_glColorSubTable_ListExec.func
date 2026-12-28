@@ -1,0 +1,13 @@
+type LXCSREC 0x40
+  pick 0x0 0x80d0 0x80d1 0x80d2 0
+  pick 0x4 0 1 2
+  pick 0x8 1 2 4
+  pick 0xc 0x1907 0x1908 0x1903
+  pick 0x10 0x1401 0x1406 0x1403
+  pick 0x14 0 0x10
+func _glColorSubTable_ListExec
+  arg 0 ptr EX_CTXAa
+  arg 1 ptr LXCSREC
+func _glColorSubTable_ListExec
+  arg 0 ptr EX_CTXBa
+  arg 1 ptr LXCSREC

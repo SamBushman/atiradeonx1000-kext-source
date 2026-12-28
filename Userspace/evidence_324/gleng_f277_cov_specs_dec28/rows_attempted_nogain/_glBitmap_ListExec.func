@@ -1,0 +1,20 @@
+type LXBMBUF 0x800
+type LXBMREC 0x100
+  pick 0x0 0 1 2 4 0xffffffff
+  pick 0x4 0 1 2 4 0xffffffff
+  pick 0x8 0 0x3f800000 0xbf800000
+  pick 0xc 0 0x3f800000
+  pick 0x10 0 0x3f800000
+  pick 0x14 0 0x3f800000
+  pick 0x18 0 4 8
+  randfill 0x1c 0x40 0x40
+@clone EX_CTXAa LXBM_CTXA
+@add ptr 0x4854 LXBMBUF 100 +0x200
+@clone EX_CTXBa LXBM_CTXB
+@add ptr 0x4854 LXBMBUF 100 +0x200
+func _glBitmap_ListExec
+  arg 0 ptr LXBM_CTXA
+  arg 1 ptr LXBMREC
+func _glBitmap_ListExec
+  arg 0 ptr LXBM_CTXB
+  arg 1 ptr LXBMREC
