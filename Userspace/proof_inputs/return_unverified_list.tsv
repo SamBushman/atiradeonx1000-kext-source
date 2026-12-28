@@ -4,7 +4,6 @@ GA	__SwapSurface
 GA	__UnlockSurface
 GA	__WaitComplete
 GLDriver	Arena__alloc
-GLDriver	Arena__allocZeroed
 GLDriver	Arena__free
 GLDriver	DListNode__init
 GLDriver	HwLimits__installDefaults

@@ -1,0 +1,17 @@
+Dec 28 00:51:55 fork H killed j289 (pids 21178 10956 28180, mine) after g00 head leg complete: split into j303-j307 chunks of ~10 rows per coordinator Dec 28
+Dec 28 00:51:58 fork H queued j303-j307 (j289 split)
+Dec 28 00:52:02 pid=28324 sup started j303_gld_sib_A (live before=4) (fork H)
+Dec 28 00:52:02 pid=28324 j303_gld_sib_A split of j289 (coordinator Dec 28: chunks of ~10 rows): groups g00 of rr10/GLDriver_gNN, same ruling/legs/trials 150 SEEDOFF 8800 rz LISTCTX; g00 HEAD LEG REUSED from the j289 run (head.rc 0, 1500 trials complete) (fork
+Dec 28 03:01:56 j303_gld_sib_A done
+Dec 28 08:14:29 pid=247 sup started j304_gld_sib_B (live before=4) (fork H)
+Dec 28 08:14:29 pid=247 j304_gld_sib_B split of j289 (coordinator Dec 28: chunks of ~10 rows): groups g01 g02 g03 of rr10/GLDriver_gNN, same ruling/legs/trials 150 SEEDOFF 8800 rz LISTCTX (fork H)
+Dec 28 08:20:05 pid=565 sup started j305_gld_sib_C (live before=4) (fork H)
+Dec 28 08:20:05 pid=565 j305_gld_sib_C split of j289 (coordinator Dec 28: chunks of ~10 rows): groups g04 g05 g06 g07 g08 of rr10/GLDriver_gNN, same ruling/legs/trials 150 SEEDOFF 8800 rz LISTCTX (fork H)
+Dec 28 08:23:41 pid=5260 sup started j306_gld_sib_D (live before=4) (fork H)
+Dec 28 08:23:41 pid=5260 j306_gld_sib_D split of j289 (coordinator Dec 28: chunks of ~10 rows): groups g09 g10 g11 g12 g13 of rr10/GLDriver_gNN, same ruling/legs/trials 150 SEEDOFF 8800 rz LISTCTX (fork H)
+Dec 28 08:25:18 j305_gld_sib_C done
+Dec 28 08:25:47 pid=27457 sup started j307_gld_sib_E (live before=4) (fork H)
+Dec 28 08:25:47 pid=27457 j307_gld_sib_E split of j289 (coordinator Dec 28: chunks of ~10 rows): groups g14 g15 g16 g17 of rr10/GLDriver_gNN, same ruling/legs/trials 150 SEEDOFF 8800 rz LISTCTX (fork H)
+Dec 28 08:29:15 j306_gld_sib_D done
+Dec 28 08:30:45 j307_gld_sib_E done
+Dec 28 09:12:19 j304_gld_sib_B done
