@@ -1,0 +1,12 @@
+binary=/Users/bushmas/rung3/fnf_F/fnfuzz_F344b
+md5=1d1160c37beaefadfd963dc206694cbb
+seedoff_support=0
+FNFUZZ_ALARM_US=3000000
+FNFUZZ_FLOATARGS=1
+FNFUZZ_GRAPHSPEC=/Users/bushmas/rung3/proof_h/dyld2/libgl_dyld_slot_v2.spec
+FNFUZZ_LISTDIFFS=1
+FNFUZZ_LISTUNINF=1
+FNFUZZ_PROFILE=graph
+FNFUZZ_RUNINIT=1
+FNFUZZ_TRIALLOG_EVERY=20
+args=/Users/bushmas/rung3/proof_h/dyld2/same.tsv /Users/bushmas/rung3/proof_h/stockcopy_libgl /Users/bushmas/rung3/proof_h/stockcopy_libgl 100
