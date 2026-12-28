@@ -5,3 +5,6 @@ j291_sibling_eval_dec28.tsv = gle_eval.py per row (all 85 rows incl. partners). 
 
 == j290 / j288 (Dec 28): j288_j290_eval_dec28.tsv ==
 j290 VA: _AVAGetRendererInfo + _AVACreateRendererDVDExt PASS (VA _AVAGetRendererInfo re-earns strict). GA 4 rows (_ATIRadeonX1000GAFactory, __SwapSurface, __UnlockSurface, __WaitComplete) all fail rot both-normal (1/3/10/1 of 200) -> stay COVERED-CONTROLS-PENDING. j288: arbIrPrintCcAndSaturateSuffix PASS (300 trials, 16/16 blocks, rot both-normal 300) re-earns strict; arbIrPrintSizeTypeSuffix fails blocks (39/41); R520MachineAssembler__setRsColorFields shows REAL DT 1 and same-copy DT 1 again (stays demoted; G's rs_gld_v1.spec next); gld_resolveBoundTextures stock-normal 0.
+
+== j299 (Dec 28 00:45): rerun of the 34 failing j291 B rows with non-twin rot partners (G table 48f028b2f, map = j299_rotfix.map) ==
+j299_rotfix_eval_dec28.tsv: 25 PASS (22 of them were in COVERED-CONTROLS-PENDING and re-earn strict), 9 fail: blocks (BlendColor 4/24, ClearAccum 4/24, ClearDepth 4/11, ClearIndex 4/5, LineWidth 5/9, MapGrid2d 5/10, PixelZoom 4/11), _glScissor_ListExec stock-normal 16, _gleFloatFilter3 rot DT 6 / both-normal 0. Those stay pending. Real DT 0 and same-copy DT 0 everywhere.
