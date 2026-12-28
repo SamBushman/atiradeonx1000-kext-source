@@ -6,3 +6,6 @@ GLEngine	_glBindRenderbufferEXT_Exec	a head-leg run has real DT trials (void-cal
 GLEngine	_glBindBuffer_Exec	gleng_h7_f172_00 real DT with r3-only difference (rebuilt r3 = stock+0x7574 class)
 GLEngine	_glBindTexture_Exec	gleng_h7_f172_00 real DT with r3-only difference (rebuilt r3 = stock+0x7574 class)
 GLEngine	_glGetQueryiv_Exec	gleng_h7_f172_01 real DT with r3-only difference (rebuilt r3 = stock+0x7574 class)
+GLEngine	_glDrawArrays_Exec	gleng_h7_f184_00 or _01 real DT with r3-only difference (rebuilt r3 = ctx/ctx+0x7574 vs stock leftover, digests equal)
+GLEngine	_glEvalMesh1_Exec	gleng_h7_f184_00 or _01 real DT with r3-only difference (rebuilt r3 = ctx/ctx+0x7574 vs stock leftover, digests equal)
+GLEngine	_glFrustum_Exec	gleng_h7_f184_00 or _01 real DT with r3-only difference (rebuilt r3 = ctx/ctx+0x7574 vs stock leftover, digests equal)
