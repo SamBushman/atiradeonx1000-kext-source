@@ -1,0 +1,21 @@
+#anchor	_AddAtom	97b85cd8	97b85cd8
+679	__ZN7TSymbolD0Ev	97c34578	97c34578	36	p	v
+680	__ZN9TVariableD1Ev	97c345b4	97c345b4	52	p	v
+681	__ZN9TVariableD0Ev	97c345e8	97c345e8	52	p	v
+685	__ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0_T1_ERKS7_S9_	97c3487c	97c3487c	64	ppp	i
+688	__ZN13TShHandleBaseD1Ev	97c34ad8	97c34ad8	36	p	v
+690	__ZN9TCompilerD1Ev	97c34b34	97c34b34	88	p	v
+693	__ZNSt12domain_errorD1Ev	97c34c80	97c34c80	64	p	v
+694	__ZNSt16invalid_argumentD1Ev	97c34cc0	97c34cc0	64	p	v
+695	__ZNSt12length_errorD1Ev	97c34d00	97c34d00	64	p	v
+696	__ZNSt12out_of_rangeD1Ev	97c34d40	97c34d40	64	p	v
+697	__ZNSt11range_errorD1Ev	97c34d80	97c34d80	64	p	v
+698	__ZNSt14overflow_errorD1Ev	97c34dc0	97c34dc0	64	p	v
+699	__ZNSt15underflow_errorD1Ev	97c34e00	97c34e00	64	p	v
+700	__ZNSt12domain_errorD0Ev	97c34e40	97c34e40	76	p	v
+701	__ZNSt16invalid_argumentD0Ev	97c34e8c	97c34e8c	76	p	v
+702	__ZNSt12length_errorD0Ev	97c34ed8	97c34ed8	76	p	v
+703	__ZNSt12out_of_rangeD0Ev	97c34f24	97c34f24	76	p	v
+704	__ZNSt11range_errorD0Ev	97c34f70	97c34f70	76	p	v
+705	__ZNSt14overflow_errorD0Ev	97c34fbc	97c34fbc	76	p	v
+706	__ZNSt15underflow_errorD0Ev	97c35008	97c35008	76	p	v
