@@ -1,0 +1,3 @@
+UNINF _gleSetClipInterpFunc                    51648 (piiiiiii->i) every one of 100 trials ended in a signal in both images
+fnfuzz: 40 functions, 4000 trials (each: stock twice + rebuilt); 0 differ, 1 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
