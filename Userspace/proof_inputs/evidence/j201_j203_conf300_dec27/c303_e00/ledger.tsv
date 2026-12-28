@@ -1,0 +1,9 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+20100	_glAccum_ListExec	568d0	61a90	44	iidddddddd	i
+20002	_glActiveStencilFace_ListExec	902fc	a16e0	80	np	i
+20102	_glBegin_ListExec	44004	48070	76	iidddddddd	i
+20105	_glClear_ListExec	597bc	637e0	40	iidddddddd	i
+20067	_glDepthBoundsEXT_Exec	62878	70140	212	idd	i
+21008	_glDisable_ListExec	43f80	47fe0	40	ip	i
+21105	_glDrawArrays_Exec	4d538	55780	56	iiiidddddddd	i
+21013	_glEnable_ListExec	43efc	47f40	40	ip	i

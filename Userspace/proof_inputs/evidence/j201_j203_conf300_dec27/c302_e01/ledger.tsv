@@ -1,0 +1,7 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+21002	_glEnd_Exec	3a100	407b0	128	n	i
+21014	_glEvalCoord1f_ListExec	64928	6fc40	40	ip	i
+21107	_glEvalMesh1_Exec	64e30	727e0	296	iiiidddddddd	i
+21027	_glEvalPoint1_ListExec	65580	73380	40	iid	i
+21117	_glFrustum_Exec	31220	37420	660	iddddddddddddd	i
+21071	_glGetMinmaxParameteriv_Exec	6ac28	76c30	128	nnnp	i

@@ -1,0 +1,7 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+24034	_glVertex2s_Exec	a2d68	bc510	144	nnn	i
+24058	_glVertex3s_Exec	a302c	bc890	160	nnnn	i
+24037	_glVertexAttrib1dvARB_Exec	ad83c	c4df0	152	nnp	i
+24038	_glVertexAttrib1fARB_Exec	ac254	c2ca0	136	iid	i
+24040	_glVertexAttrib2dvARB_Exec	adcf4	c5180	164	nnp	i
+24041	_glVertexAttrib2fvARB_Exec	adb90	c5000	148	nnp	i

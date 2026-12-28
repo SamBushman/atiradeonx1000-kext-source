@@ -1,0 +1,7 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict
+_glVertex2s_Exec	300	0	300	0	300	82	5/5	-	PASS
+_glVertex3s_Exec	300	0	300	0	300	83	5/5	-	PASS
+_glVertexAttrib1dvARB_Exec	300	0	148	0	148	80	9/9	-	PASS
+_glVertexAttrib1fARB_Exec	300	0	267	0	267	74	9/9	-	PASS
+_glVertexAttrib2dvARB_Exec	300	0	136	0	136	85	9/9	-	PASS
+_glVertexAttrib2fvARB_Exec	300	0	148	0	148	86	9/9	-	PASS

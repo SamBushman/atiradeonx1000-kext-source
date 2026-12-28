@@ -1,0 +1,7 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+20121	_glCheckFramebufferStatusEXT_Exec	67194	720c0	216	iiiiiiidddddddd	i
+20010	_glClientActiveTexture_Exec	4f0b0	579d0	88	nn	i
+20088	_glColor4ub_Exec	1b708	1e3c0	80	nnnnn	i
+20058	_glCombinerParameterfNV_Exec	b3054	cc0e0	80	iid	i
+20114	_glCombinerParameteriNV_Exec	b32f4	cc3d0	80	iiidddddddddd	i
+21121	_glDrawRangeElements_IMM_Exec	a9000	bf290	168	iiiiiiidddddddd	i

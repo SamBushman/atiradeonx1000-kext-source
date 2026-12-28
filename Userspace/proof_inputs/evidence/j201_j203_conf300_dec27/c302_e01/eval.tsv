@@ -1,0 +1,7 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict
+_glEnd_Exec	300	0	300	0	300	63	6/6	-	PASS
+_glEvalCoord1f_ListExec	300	0	220	0	300	220	2/2	-	PASS
+_glEvalMesh1_Exec	300	192	281	0	300	189	23/23	-	fail
+_glEvalPoint1_ListExec	300	0	219	0	300	219	2/2	-	PASS
+_glFrustum_Exec	300	264	264	0	300	264	25/25	-	fail
+_glGetMinmaxParameteriv_Exec	300	300	300	0	300	164	13/13	-	fail
