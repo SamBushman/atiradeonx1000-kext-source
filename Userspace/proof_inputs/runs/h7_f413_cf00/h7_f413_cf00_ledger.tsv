@@ -1,0 +1,11 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+40000	_gleVectorNormalizeNO	76c0	a900	204	ippd	d
+40020	_gleFogExp	52eac	5b260	88	pf	d
+40080	_gleInterpolEyeNO0000	b5390	cdc90	448	ppppfdddddddddddd	v
+40081	_gleInterpolEyeNO0010	b5550	cde60	468	ppppfdddddddddddd	v
+40082	_gleInterpolEyeNO0100	b5724	ce040	616	ppppfdddddddddddd	v
+40083	_gleInterpolEyeNO0100w	b598c	ce2c0	528	ppppfdddddddddddd	v
+40084	_gleInterpolEyeNO0110	b5b9c	ce4e0	636	ppppfdddddddddddd	v
+40085	_gleInterpolEyeNO0110w	b5e18	ce780	548	ppppfdddddddddddd	v
+40086	_gleInterpolEyeNO0200	b603c	ce9b0	672	ppppfdddddddddddd	v
+40088	_gleInterpolEyeNO0210	b6524	cef10	692	ppppfdddddddddddd	v

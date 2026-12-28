@@ -1,0 +1,25 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+40000	_gleVectorNormalizeNO	76c0	a900	204	ippd	d
+40007	_gleCreateSurfaceLevel	20f84	24310	60	ipiiii	i
+40011	_glePPUnlogParameters	31064	36330	248	ppip	v
+40012	_EstablishVertexFormat	42e0c	41620	1196	ppiippp	i
+40020	_gleFogExp	52eac	5b260	88	pf	d
+40061	_gleGetObjectParameter	8ded8	9fc60	508	ipip	i
+40078	_gleSetFunctionIDFromList	b4d14	cd210	408	ppp	v
+40080	_gleInterpolEyeNO0000	b5390	cdc90	448	ppppfdddddddddddd	v
+40081	_gleInterpolEyeNO0010	b5550	cde60	468	ppppfdddddddddddd	v
+40082	_gleInterpolEyeNO0100	b5724	ce040	616	ppppfdddddddddddd	v
+40083	_gleInterpolEyeNO0100w	b598c	ce2c0	528	ppppfdddddddddddd	v
+40084	_gleInterpolEyeNO0110	b5b9c	ce4e0	636	ppppfdddddddddddd	v
+40085	_gleInterpolEyeNO0110w	b5e18	ce780	548	ppppfdddddddddddd	v
+40086	_gleInterpolEyeNO0200	b603c	ce9b0	672	ppppfdddddddddddd	v
+40087	_gleInterpolEyeNO0200w	b62dc	ceca0	584	ppppfdddddddddddd	i
+40088	_gleInterpolEyeNO0210	b6524	cef10	692	ppppfdddddddddddd	v
+40089	_gleInterpolEyeNO0210w	b67d8	cf210	604	ppppfdddddddddddd	i
+40090	_gleInterpolEyeNO1000	b6a34	cf490	476	ppppfdddddddddddd	d
+40091	_gleInterpolEyeNO1001	b6c10	cf660	480	ppppfdddddddddddd	d
+40092	_gleInterpolEyeNO1010	b6df0	cf830	496	ppppfdddddddddddd	d
+40093	_gleInterpolEyeNO1011	b6fe0	cfa10	500	ppppfdddddddddddd	d
+40094	_gleInterpolEyeNO1101	b767c	d0090	648	ppppfdddddddddddd	d
+40095	_gleInterpolEyeNO1101w	b7904	d0310	560	ppppfdddddddddddd	d
+40096	_gleInterpolEyeNO1111	b8004	d09f0	668	ppppfdddddddddddd	d

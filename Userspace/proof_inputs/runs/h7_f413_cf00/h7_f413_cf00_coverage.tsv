@@ -1,0 +1,11 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+40000	_gleVectorNormalizeNO	5	5	-	-
+40020	_gleFogExp	4	4	-	-
+40080	_gleInterpolEyeNO0000	19	19	-	-
+40081	_gleInterpolEyeNO0010	19	19	-	-
+40082	_gleInterpolEyeNO0100	25	25	-	-
+40083	_gleInterpolEyeNO0100w	19	19	-	-
+40084	_gleInterpolEyeNO0110	25	25	-	-
+40085	_gleInterpolEyeNO0110w	19	19	-	-
+40086	_gleInterpolEyeNO0200	31	31	-	-
+40088	_gleInterpolEyeNO0210	31	31	-	-
