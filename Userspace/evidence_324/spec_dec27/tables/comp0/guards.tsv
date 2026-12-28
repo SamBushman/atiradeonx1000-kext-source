@@ -1,0 +1,14 @@
+row	unreached_leader	guard_branch	side	compare	guard_block_unreached
+Compiler__isOptionEnabled	e0808	e0804: beq 0xe081c	fall	e0800: andi. r2,r0,0x1	no
+Compiler__isOptionEnabled	e0810	e080c: bl 0x10dc9c	fall	-	yes
+Compiler__clearOutputChunks	e0e48	e0e44: ble cr7,0xe0e7c	fall	e0e40: cmpwi cr7,r0,0x0	no
+Compiler__clearOutputChunks	e0e54	e0e50: li r28,0x0	fall	-	yes
+Compiler__clearOutputChunks	e0e54	e0e78: blt cr7,0xe0e54	taken	e0e74: cmpw cr7,r30,r0	yes
+Compiler__clearOutputChunks	e0e68	e0e64: bl 0x1a37e0	fall	-	yes
+Compiler__releaseOutputBuffer	e14a4	e14a0: beq cr7,0xe14c0	fall	e149c: cmpwi cr7,r4,0x0	no
+Compiler__releaseOutputBuffer	e14b8	e14b4: bctrl 	fall	-	yes
+Compiler__tryRetryAfterFailure	e1628	e1624: beq cr7,0xe16a0	fall	e1620: cmpwi cr7,r0,0x0	no
+Compiler__tryRetryAfterFailure	e1630	e162c: beq cr7,0xe1644	fall	e1628: cmpwi cr7,r4,0x5	yes
+Compiler__tryRetryAfterFailure	e1638	e1634: bne cr7,0xe16a0	fall	e1630: cmpwi cr7,r4,0x4	yes
+Compiler__tryRetryAfterFailure	e1644	e1640: beq cr7,0xe16a4	fall	e163c: cmpwi cr7,r9,0x0	yes
+Compiler__tryRetryAfterFailure	e1644	e162c: beq cr7,0xe1644	taken	e1628: cmpwi cr7,r4,0x5	yes

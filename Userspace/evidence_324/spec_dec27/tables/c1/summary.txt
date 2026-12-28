@@ -1,0 +1,4 @@
+spec gldspec/comp_v1.spec md5 3615ff2cad2dfbf0f739f6742662e5ba
+rows 10 trials 100 elapsed 17s
+    10 LOW-INFORMATIVE
+cmd /usr/bin/python3 /home/sam/g5logs/g181/emu/emurun.py sd_out/c1/ledger_sel.tsv /home/sam/g5logs/g181/emu/gld/stock_gld /home/sam/g5logs/g181/emu/gld/h7_gld 100 --full --jobs 8 --leaders-s sd_out/c1/lead_s.tsv --leaders-h sd_out/c1/lead_h.tsv --env FLOATARGS NANCANON PROFILE_GRAPH ARENA_KB=160 GRAPHSPEC=/home/sam/g5logs/g181/emu/gldspec/comp_v1.spec FPEXACT  --out sd_out/c1/raw.txt

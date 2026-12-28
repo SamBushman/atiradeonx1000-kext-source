@@ -1,0 +1,5 @@
+spec gldspec/fam_gld_Scheduler.spec md5 337743aa79e8d2d08ead42f4104c89b6
+rows 41 trials 100 elapsed 208s
+    39 LOW-INFORMATIVE
+     2 COVERAGE-GAP
+cmd /usr/bin/python3 /home/sam/g5logs/g181/emu/emurun.py sd_out/sched0/ledger_sel.tsv /home/sam/g5logs/g181/emu/gld/stock_gld /home/sam/g5logs/g181/emu/gld/h7_gld 100 --full --jobs 8 --leaders-s sd_out/sched0/lead_s.tsv --leaders-h sd_out/sched0/lead_h.tsv --env FLOATARGS NANCANON PROFILE_GRAPH ARENA_KB=160 GRAPHSPEC=/home/sam/g5logs/g181/emu/gldspec/fam_gld_Scheduler.spec FPEXACT  --out sd_out/sched0/raw.txt

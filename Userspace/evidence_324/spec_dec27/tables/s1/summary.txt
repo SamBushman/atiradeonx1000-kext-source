@@ -1,0 +1,5 @@
+spec gldspec/sched_v1.spec md5 cb2d2b8d977b0a857317615153f79f93
+rows 3 trials 100 elapsed 4s
+     2 COVERAGE-GAP
+     1 LOW-INFORMATIVE
+cmd /usr/bin/python3 /home/sam/g5logs/g181/emu/emurun.py sd_out/s1/ledger_sel.tsv /home/sam/g5logs/g181/emu/gld/stock_gld /home/sam/g5logs/g181/emu/gld/h7_gld 100 --full --jobs 8 --leaders-s sd_out/s1/lead_s.tsv --leaders-h sd_out/s1/lead_h.tsv --env FLOATARGS NANCANON PROFILE_GRAPH ARENA_KB=160 GRAPHSPEC=/home/sam/g5logs/g181/emu/gldspec/sched_v1.spec FPEXACT  --out sd_out/s1/raw.txt

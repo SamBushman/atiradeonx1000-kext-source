@@ -1,0 +1,18 @@
+row	unreached_leader	guard_branch	side	compare	guard_block_unreached
+Scheduler__hasOtherFlaggedProducer	166a38	166b74: bne 0x166a38	taken	166b70: andi. r2,r0,0x40	yes
+Scheduler__hasOtherFlaggedProducer	166a5c	166a58: blt cr7,0x166a84	fall	166a54: cmplw cr7,r27,r3	no
+Scheduler__hasOtherFlaggedProducer	166a7c	166a78: bl 0x1a3760	fall	-	yes
+Scheduler__hasOtherFlaggedProducer	166a94	166a4c: ble cr7,0x166a94	taken	166a48: cmplw cr7,r0,r27	no
+Scheduler__hasOtherFlaggedProducer	166ae8	166ae4: bgt cr7,0x166b10	fall	166ae0: cmplw cr7,r3,r29	no
+Scheduler__hasOtherFlaggedProducer	166b08	166b04: bl 0x1a3760	fall	-	yes
+Scheduler__hasOtherFlaggedProducer	166b20	166ad8: ble cr7,0x166b20	taken	166ad4: cmplw cr7,r0,r29	no
+Scheduler__hasOtherFlaggedProducer	166b48	166b44: beq cr7,0x166b78	fall	166b40: cmpw cr7,r24,r9	no
+Scheduler__hasOtherFlaggedProducer	166b58	166b54: bne cr7,0x166b78	fall	166b50: cmpw cr7,r0,r2	yes
+Scheduler__hasOtherFlaggedProducer	166b68	166b64: bne cr7,0x166b78	fall	166b60: cmpw cr7,r0,r2	yes
+Scheduler__isNodeReady	166c28	166c24: bgt cr7,0x166c50	fall	166c20: cmplw cr7,r3,r29	no
+Scheduler__isNodeReady	166c48	166c44: bl 0x1a3760	fall	-	yes
+Scheduler__isNodeReady	166c60	166c18: ble cr7,0x166c60	taken	166c14: cmplw cr7,r0,r29	no
+Scheduler__isNodeReady	166c94	166c90: bne cr7,0x166cd0	fall	166c8c: cmpw cr7,r2,r0	no
+Scheduler__isNodeReady	166cac	166ca8: bctrl 	fall	-	yes
+Scheduler__isNodeReady	166cb4	166cb0: beq cr7,0x166cd0	fall	166cac: cmpwi cr7,r3,0x0	yes
+Scheduler__isNodeReady	166cc0	166cbc: beq cr7,0x166cd0	fall	166cb8: cmpwi cr7,r0,0x0	yes

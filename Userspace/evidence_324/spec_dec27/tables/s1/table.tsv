@@ -1,0 +1,4 @@
+row	verdict	trials	informative	diffs	same_dt	rot_dt	rot_both_normal	blocks_hit	blocks_total	missing_blocks	first_stock_fault	note
+Scheduler__compareNodes	LOW-INFORMATIVE	100	38	0	0/100	38	38	16	29	0x1648fc,0x16490c,0x16491c,0x16492c,0x164938,0x164968,0x164978,0x164990,0x1649b0,0x1649b8,0x1649c8,0x164a3c		stock runs normally in only 38/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+Scheduler__hasOtherFlaggedProducer	COVERAGE-GAP	100	100	0	0/100	67	100	19	29	0x166a38,0x166a5c,0x166a7c,0x166a94,0x166ae8,0x166b08,0x166b20,0x166b48,0x166b58,0x166b68		missing leaders are behind guards on args/fields: see gld_gap_sources.tsv (F gap tool) for the compare source
+Scheduler__isNodeReady	COVERAGE-GAP	100	100	0	0/100	72	17	15	22	0x166c28,0x166c48,0x166c60,0x166c94,0x166cac,0x166cb4,0x166cc0		missing leaders are behind guards on args/fields: see gld_gap_sources.tsv (F gap tool) for the compare source

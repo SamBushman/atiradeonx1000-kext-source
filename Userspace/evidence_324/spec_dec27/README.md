@@ -1,0 +1,8 @@
+# Spec development, GLDriver/glprog (Fork G, Dec 27 on) — emulator measurements, NOT credit
+Tooling: mkledger_gld.py (emulator ledger from PROOF_LEDGER rows + head symbols + sigdecl + ret_need), specdev.py (emu differential).
+## Findings so far
+- F's family specs model arg0 of Scheduler__* as FM_COMP (Compiler). The real arg0 is the scheduler object (fields: +4 program, +8 target/model object with vtable slots 0x60/0x64, +0xc resource model vtable +0x20, +0x10 thread, +0x20/+0x24 flags, +0x2c cycle, +0x124); arg1 nodes have inst at +0x38, succ/pred edge vectors at +0x40/+0x44 (Vector: [cap,count,data]), edges: [0]=from,[4]=to,[8]=kind,[0x10],[0x14],[0x1c]. Same for Compiler__getOrCreateLoadConst*/ConstVector*: arg0 is a const manager (+0 Compiler, +8..+0x14 HashTables [mask+1, buckets +8, cmp fn +0xc, hash fn +0x10], +0x28 key buffer).
+- sched_v1.spec (md5 in SPEC_MD5.txt): compareNodes 0 -> 38 stock-normal/100 (16/29 blocks), hasOtherFlaggedProducer 100 normal 19/29 blocks, isNodeReady 100 normal 15/22 blocks (all with the real object model; F's spec: 0 normal).
+- comp_v1.spec: the 10 getOrCreateLoadConst*/ConstVector* rows go 0 -> 22-38 stock-normal; remaining first fault OpcodeTraits__instFlagBit2 reads inst+0x88 (opinfo) null on the freshly constructed inst.
+- Pitfalls: a cyclic type graph needs `share` types (else the graph pool is exhausted: native st=99); `gcall @IS Compiler__initStaticLocals 0` is required per func; a vector with cap<count drives Vector__elementRefGrow into a >20M-instruction loop in the emulator (do not use).
+tables/: s1 (sched_v1), c1 (comp_v1), comp0/sched0 (F's family specs on the current head, baseline: Compiler 37 LOW-INFO/5 UNSUPPORTED/4 GAP/1 ROT-WEAK of 47; Scheduler 39 LOW-INFO/2 GAP of 41).
