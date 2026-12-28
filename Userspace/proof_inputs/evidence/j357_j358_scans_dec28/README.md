@@ -1,0 +1,1 @@
+j357 (GLDriver j123 rows, 77 rows, 6 source dirs, SEEDOFF 9000, 100 trials, fill a5a5a5a5 vs 0) and j358 (GA 7 rows, VA 10 rows, smp ledgers, SEEDOFF 7600, 150 trials): stock-vs-stockcopy STACKFILL=0 vs 5a5a5a5a scans, all legs rc 0, scan only, no ledger change. Results in scan_eval_output.txt.
