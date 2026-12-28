@@ -16,6 +16,8 @@ SD='/home/sam/g5logs/proof_ledger/stock_dir/'
 STOCK={'GLEngine':SD+'gleng_GLEngine','GLDriver':SD+'gld_ATIRadeonX1000GLDriver','libGLProgrammability':SD+'libGLProgrammability.dylib','libGL':SD+'libGL.dylib','GA':SD+'ga_ATIRadeonX1000GA','VA':SD+'va_ATIRadeonX1000VADriver'}
 STATIC='/home/sam/g5logs/proof_ledger/wt/Userspace/proof_inputs/static/%s.tsv'
 NOWRITE=('st','cmp','fcmp','mt','b','tw','td','dcb','icb','sync','isync','eieio','cr','mcrf','nop','dst','dss','lwsync','ptesync','eciwx','ecowx','stvx','lvsl_','twi','tdi','sc','rfi','trap')
+import os
+OPT=os.environ.get('RETDEF_OPT')=='1'   # optimistic: unresolved callees / indirect tail calls do not define r3,f1 (used to split definite vs unresolved-only)
 class Fn: pass
 def writes_reg(mn,op,reg):
     """True if instruction (non-branch) writes `reg` (a GPR/FPR name)."""
@@ -134,7 +136,7 @@ class Analyzer:
                         summ=s.summary(t)
                     ns={}
                     for r in regs:
-                        if summ is None: ns[r]={'C'}
+                        if summ is None: ns[r]=set(st[r]) if OPT else {'C'}
                         else:
                             v=summ[0][r]
                             if not v: ns[r]=set(st[r]) if s.fns[t][1]<=0x40 else {'C'}   # tiny no-blr body = save/restore millicode falling into a later symbol: transparent; otherwise treat as defined
@@ -151,7 +153,7 @@ class Analyzer:
                         sw=any(b is not None and b.mnemonic in('lwzx','lwzux') for b in back) and any(b is not None and b.mnemonic=='mtctr' for b in back)
                         if sw: flags.add('SWITCH'); sw_states.append(st); 
                         else:
-                            for r in regs: rets[r]|={'C'}; flags.add('TAILCALL_IND')
+                            for r in regs: rets[r]|=(st[r] if OPT else {'C'}); flags.add('TAILCALL_IND')
                         if mn!='bctr' and mn!='bcctr' or mn.startswith('bc') and mn!='bctr': push(nxt,st)
                         continue
                     if t is None: flags.add('BADBR'); continue
@@ -169,7 +171,7 @@ class Analyzer:
                         else:
                             summ=s.summary(t) if t in s.fns else None
                             for r in regs:
-                                if summ is None: rets[r]|={'C'}
+                                if summ is None: rets[r]|=(st[r] if OPT else {'C'})
                                 else:
                                     v=summ[0][r]
                                     if not v or v=={'U'}: rets[r]|=st[r] if v else {'C'}
