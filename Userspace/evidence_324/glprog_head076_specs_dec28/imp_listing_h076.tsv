@@ -432,4 +432,11 @@
 491	__ZSt20__throw_out_of_rangePKc	97c12fb0	1480	108	p	v
 492	__ZNSsD4Ev	97c13a3c	b6fe0	92	p	v
 493	__ZNSsC1IPKcEET_S2_RKSaIcE	97c16930	ba530	4	pppp	v
+494	BindingTable__ClearInternalBindings	97bb07ac	40d20	336	p	v
+495	ParseSymbolTable__CopySymbolTable	97bbdfac	503c0	228	p	v
+496	ConstantAllocationList__addConstant	97bc3778	573c0	320	pnpn	v
+497	FunctionTable__removeFunction	97bccafc	62ad0	168	pn	v
+498	BindingTable__GetMaxAttributeLength	97bb1a54	42720	8	p	i
+499	BindingTable__GetMaxUniformLength	97bb1a5c	42730	8	p	i
+500	BindingTable__GetSizeActiveUserUniforms	97bb1a2c	426d0	8	p	i
 9100	TIntermediate__parseConstTree	97b9a170	1ad30	428	pnppnppn	i

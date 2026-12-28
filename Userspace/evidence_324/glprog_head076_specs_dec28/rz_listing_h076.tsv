@@ -715,3 +715,10 @@
 713	TGenericLinker__getActiveUniform	97bb8450	493e0	192	pnnpppp	v
 714	TGenericLinker__getActiveAttrib	97bb85bc	496a0	188	pnnpppp	v
 715	_InitCPP	97b86060	ec70	812	-	i
+716	BindingTable__ClearInternalBindings	97bb07ac	40d20	336	p	v
+717	ParseSymbolTable__CopySymbolTable	97bbdfac	503c0	228	p	v
+718	ConstantAllocationList__addConstant	97bc3778	573c0	320	pnpn	v
+719	FunctionTable__removeFunction	97bccafc	62ad0	168	pn	v
+720	BindingTable__GetMaxAttributeLength	97bb1a54	42720	8	p	i
+721	BindingTable__GetMaxUniformLength	97bb1a5c	42730	8	p	i
+722	BindingTable__GetSizeActiveUserUniforms	97bb1a2c	426d0	8	p	i
