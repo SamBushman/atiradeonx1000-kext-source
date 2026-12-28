@@ -1,0 +1,3 @@
+addrchk h7/led2277/gle277_00_t.tsv: 127 rows, 0 mismatch, 0 name-absent (address-only match 0) (md5 6a22a35c)
+retchk ok (0 rows not in table)
+recomputed by H Dec 28 with IMG=gleng_ca8c5050/gleng_link/GLEngine_rebuilt after ingest (the spec-mode legs script does not write addrchk.txt)

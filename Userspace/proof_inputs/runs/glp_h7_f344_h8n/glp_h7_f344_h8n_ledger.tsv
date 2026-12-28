@@ -1,0 +1,4 @@
+0	BindingTable__GetMaxAttributeLength	-	-	-	-	i
+1	BindingTable__GetMaxUniformLength	-	-	-	-	i
+2	BindingTable__GetSizeActiveUserUniforms	-	-	-	-	i
+3	TPPStreamCompiler__getSymbolTableString	-	-	-	-	i

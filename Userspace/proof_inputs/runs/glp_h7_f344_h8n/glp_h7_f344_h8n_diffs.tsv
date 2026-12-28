@@ -1,0 +1,4 @@
+ROTDIFF	glp_h7_f344_h8n	BindingTable__GetMaxAttributeLength
+ROTDIFF	glp_h7_f344_h8n	BindingTable__GetMaxUniformLength
+ROTDIFF	glp_h7_f344_h8n	BindingTable__GetSizeActiveUserUniforms
+ROTDIFF	glp_h7_f344_h8n	TPPStreamCompiler__getSymbolTableString
