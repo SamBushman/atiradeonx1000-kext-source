@@ -1,0 +1,36 @@
+AT TParseContext__canNodeBeRemoved          trial 0 mode 0: stock st=0 r3=00000000 dg=a2f6164f | rebuilt st=0 r3=00000000 dg=a2f6164f | args 50001000 500012a0 d 0 9
+AT TParseContext__canNodeBeRemoved          trial 1 mode 0: stock st=31 r3=00000000 dg=b5c576ba | rebuilt st=31 r3=00000000 dg=b5c576ba | args 50001000 50001260 502695e0 0 10
+AT TParseContext__canNodeBeRemoved          trial 2 mode 0: stock st=31 r3=00000000 dg=f2435820 | rebuilt st=31 r3=00000000 dg=f2435820 | args 50001000 50001260 d 5005dea8 5035a538
+AT TParseContext__canNodeBeRemoved          trial 3 mode 0: stock st=31 r3=00000000 dg=a6b37851 | rebuilt st=31 r3=00000000 dg=a6b37851 | args 50001000 50001260 fffffff0 503ca148 fda94bae
+AT TParseContext__canNodeBeRemoved          trial 4 mode 0: stock st=31 r3=00000000 dg=ed8f5c09 | rebuilt st=31 r3=00000000 dg=ed8f5c09 | args 50001000 50001260 4 795fa35e 0
+AT TParseContext__canNodeBeRemoved          trial 5 mode 0: stock st=31 r3=00000000 dg=29859491 | rebuilt st=31 r3=00000000 dg=29859491 | args 50001000 50001260 0 3ff a774d4b8
+AT TParseContext__canNodeBeRemoved          trial 6 mode 0: stock st=31 r3=00000000 dg=67d8fcea | rebuilt st=31 r3=00000000 dg=67d8fcea | args 50001000 50001260 fffffff9 c 0
+AT TParseContext__canNodeBeRemoved          trial 7 mode 0: stock st=31 r3=00000000 dg=beb2ce89 | rebuilt st=31 r3=00000000 dg=beb2ce89 | args 50001000 50001260 5001d44c 63d83f6 50408b28
+AT TParseContext__canNodeBeRemoved          trial 8 mode 0: stock st=31 r3=00000000 dg=803e50f2 | rebuilt st=31 r3=00000000 dg=803e50f2 | args 50001000 50001260 7 da942fdb 0
+AT TParseContext__canNodeBeRemoved          trial 9 mode 0: stock st=31 r3=00000000 dg=86292ac6 | rebuilt st=31 r3=00000000 dg=86292ac6 | args 50001000 50001260 90188e9e fffffff6 f
+AT TParseContext__canNodeBeRemoved          trial 10 mode 0: stock st=31 r3=00000000 dg=e13b846d | rebuilt st=31 r3=00000000 dg=e13b846d | args 50001000 50001260 10 50382938 a819bb31
+AT TParseContext__canNodeBeRemoved          trial 11 mode 0: stock st=31 r3=00000000 dg=d0fe135f | rebuilt st=31 r3=00000000 dg=d0fe135f | args 50001000 50001260 ec31ce37 1ffff 0
+AT TParseContext__canNodeBeRemoved          trial 12 mode 0: stock st=31 r3=00000000 dg=eceb7f6d | rebuilt st=31 r3=00000000 dg=eceb7f6d | args 50001000 50001260 98c fffffff6 8
+AT TParseContext__canNodeBeRemoved          trial 13 mode 0: stock st=31 r3=00000000 dg=d26349c5 | rebuilt st=31 r3=00000000 dg=d26349c5 | args 50001000 50001260 a fffffff2 2
+AT TParseContext__canNodeBeRemoved          trial 14 mode 0: stock st=0 r3=00000000 dg=fbda5786 | rebuilt st=0 r3=00000000 dg=fbda5786 | args 50001000 500012a0 75e073ed 0 ffffffff
+AT TParseContext__canNodeBeRemoved          trial 15 mode 0: stock st=31 r3=00000000 dg=1d7f45e8 | rebuilt st=31 r3=00000000 dg=1d7f45e8 | args 50001000 50001260 fd2059dc 0 3fffff
+AT TParseContext__canNodeBeRemoved          trial 16 mode 0: stock st=31 r3=00000000 dg=c3ef7187 | rebuilt st=31 r3=00000000 dg=c3ef7187 | args 50001000 50001260 9225208c 5039b4cc 50110838
+AT TParseContext__canNodeBeRemoved          trial 17 mode 0: stock st=0 r3=00000000 dg=cb6d578a | rebuilt st=0 r3=00000000 dg=cb6d578a | args 50001000 500012a0 1000000 0 0
+AT TParseContext__canNodeBeRemoved          trial 18 mode 0: stock st=0 r3=00000000 dg=94a3f426 | rebuilt st=0 r3=00000000 dg=94a3f426 | args 50001000 500012a0 9 fffffff7 fffffff3
+AT TParseContext__canNodeBeRemoved          trial 19 mode 0: stock st=0 r3=00000000 dg=c72d6224 | rebuilt st=0 r3=00000000 dg=c72d6224 | args 50001000 500012a0 315106ce 7135456 0
+AT TParseContext__canNodeBeRemoved          trial 20 mode 0: stock st=0 r3=00000000 dg=bb0e1008 | rebuilt st=0 r3=00000000 dg=bb0e1008 | args 50001000 500012a0 fffffff8 0 5026af98
+AT TParseContext__canNodeBeRemoved          trial 21 mode 0: stock st=0 r3=00000000 dg=6226e412 | rebuilt st=0 r3=00000000 dg=6226e412 | args 50001000 500012a0 61148461 0 4
+AT TParseContext__canNodeBeRemoved          trial 22 mode 0: stock st=0 r3=00000000 dg=8118e8c9 | rebuilt st=0 r3=00000000 dg=8118e8c9 | args 50001000 500012a0 7d8c3f7b 0 10
+AT TParseContext__canNodeBeRemoved          trial 23 mode 0: stock st=0 r3=00000000 dg=45c7b14d | rebuilt st=0 r3=00000000 dg=45c7b14d | args 50001000 500012a0 90562a50 0 10
+AT TParseContext__canNodeBeRemoved          trial 24 mode 0: stock st=31 r3=00000000 dg=2a18a661 | rebuilt st=31 r3=00000000 dg=2a18a661 | args 50001000 50001260 e5bf9ab3 fffffff8 500cf764
+AT TParseContext__canNodeBeRemoved          trial 25 mode 0: stock st=0 r3=00000000 dg=9e8127a0 | rebuilt st=0 r3=00000000 dg=9e8127a0 | args 50001000 500012a0 0 501c8d88 fffffff4
+AT TParseContext__canNodeBeRemoved          trial 26 mode 0: stock st=31 r3=00000000 dg=1598f496 | rebuilt st=31 r3=00000000 dg=1598f496 | args 50001000 50001260 0 0 8c0
+AT TParseContext__canNodeBeRemoved          trial 27 mode 0: stock st=0 r3=00000000 dg=d438dfbb | rebuilt st=0 r3=00000000 dg=d438dfbb | args 50001000 500012a0 fffffffb 1000000 0
+AT TParseContext__canNodeBeRemoved          trial 28 mode 0: stock st=31 r3=00000000 dg=df331fae | rebuilt st=31 r3=00000000 dg=df331fae | args 50001000 50001260 0 ca0bb206 0
+AT TParseContext__canNodeBeRemoved          trial 29 mode 0: stock st=0 r3=00000000 dg=e8c68198 | rebuilt st=0 r3=00000000 dg=e8c68198 | args 50001000 500012a0 0 0 50391e80
+RUN TParseContext__canNodeBeRemoved          12/30 trials ran to the end in both images (0 trials needed patches)
+IMP TParseContext__canNodeBeRemoved          live 0/30 trials (18 ended in a fault in both images), 0 calls, imports: -
+lazystock2: 30 second stock runs skipped (trials where stock and rebuilt agreed)
+interposer: 0 of 1 functions reached at least one stubbed import in a trial that ended normally in both images
+fnfuzz: 1 functions, 30 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS

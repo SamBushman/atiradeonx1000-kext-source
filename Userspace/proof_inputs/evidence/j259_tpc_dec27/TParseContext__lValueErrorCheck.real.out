@@ -1,0 +1,36 @@
+AT TParseContext__lValueErrorCheck          trial 0 mode 0: stock st=31 r3=00000000 dg=f1187d02 | rebuilt st=31 r3=00000000 dg=f1187d02 | args 50001000 1 50001620 50001260 1700
+AT TParseContext__lValueErrorCheck          trial 1 mode 0: stock st=10 r3=00000000 dg=6732b87a | rebuilt st=10 r3=00000000 dg=6732b87a | args 50001000 3 500015a0 500012a0 3
+AT TParseContext__lValueErrorCheck          trial 2 mode 0: stock st=0 r3=00000001 dg=4d417241 | rebuilt st=0 r3=00000001 dg=4d417241 | args 50001000 2 500015a0 500012a0 3
+AT TParseContext__lValueErrorCheck          trial 3 mode 0: stock st=31 r3=00000000 dg=16546503 | rebuilt st=31 r3=00000000 dg=16546503 | args 50001000 1700 50001620 50001260 1
+AT TParseContext__lValueErrorCheck          trial 4 mode 0: stock st=10 r3=00000000 dg=f5cfc8a1 | rebuilt st=10 r3=00000000 dg=f5cfc8a1 | args 50001000 2 500015a0 500012a0 1700
+AT TParseContext__lValueErrorCheck          trial 5 mode 0: stock st=0 r3=00000001 dg=05d535e8 | rebuilt st=0 r3=00000001 dg=05d535e8 | args 50001000 0 500015a0 500012a0 4
+AT TParseContext__lValueErrorCheck          trial 6 mode 0: stock st=31 r3=00000000 dg=b950fbc9 | rebuilt st=31 r3=00000000 dg=b950fbc9 | args 50001000 3 50001620 50001260 2
+AT TParseContext__lValueErrorCheck          trial 7 mode 0: stock st=31 r3=00000000 dg=b83d9f10 | rebuilt st=31 r3=00000000 dg=b83d9f10 | args 50001000 3 50001620 50001260 1700
+AT TParseContext__lValueErrorCheck          trial 8 mode 0: stock st=31 r3=00000000 dg=49a7733d | rebuilt st=31 r3=00000000 dg=49a7733d | args 50001000 1 50001620 50001260 1700
+AT TParseContext__lValueErrorCheck          trial 9 mode 0: stock st=0 r3=00000001 dg=734ddca0 | rebuilt st=0 r3=00000001 dg=734ddca0 | args 50001000 1 500015a0 500012a0 1
+AT TParseContext__lValueErrorCheck          trial 10 mode 0: stock st=31 r3=00000000 dg=07b6352e | rebuilt st=31 r3=00000000 dg=07b6352e | args 50001000 1 50001620 50001260 2
+AT TParseContext__lValueErrorCheck          trial 11 mode 0: stock st=0 r3=00000001 dg=71775e3c | rebuilt st=0 r3=00000001 dg=71775e3c | args 50001000 2 500015a0 500012a0 4
+AT TParseContext__lValueErrorCheck          trial 12 mode 0: stock st=10 r3=00000000 dg=b089b99f | rebuilt st=10 r3=00000000 dg=b089b99f | args 50001000 4 500015a0 500012a0 2
+AT TParseContext__lValueErrorCheck          trial 13 mode 0: stock st=0 r3=00000001 dg=6b4fccf6 | rebuilt st=0 r3=00000001 dg=6b4fccf6 | args 50001000 1 500015a0 500012a0 0
+AT TParseContext__lValueErrorCheck          trial 14 mode 0: stock st=31 r3=00000000 dg=6fcab8e0 | rebuilt st=31 r3=00000000 dg=6fcab8e0 | args 50001000 1700 50001620 50001260 1
+AT TParseContext__lValueErrorCheck          trial 15 mode 0: stock st=31 r3=00000000 dg=a28dc4aa | rebuilt st=31 r3=00000000 dg=a28dc4aa | args 50001000 1700 50001620 50001260 4
+AT TParseContext__lValueErrorCheck          trial 16 mode 0: stock st=0 r3=00000001 dg=8996c99b | rebuilt st=0 r3=00000001 dg=8996c99b | args 50001000 4 500015a0 500012a0 0
+AT TParseContext__lValueErrorCheck          trial 17 mode 0: stock st=31 r3=00000000 dg=8de52e59 | rebuilt st=31 r3=00000000 dg=8de52e59 | args 50001000 1 50001620 50001260 2
+AT TParseContext__lValueErrorCheck          trial 18 mode 0: stock st=31 r3=00000000 dg=a9b8ecce | rebuilt st=31 r3=00000000 dg=a9b8ecce | args 50001000 0 50001620 50001260 1700
+AT TParseContext__lValueErrorCheck          trial 19 mode 0: stock st=31 r3=00000000 dg=854414eb | rebuilt st=31 r3=00000000 dg=854414eb | args 50001000 0 50001620 50001260 2
+AT TParseContext__lValueErrorCheck          trial 20 mode 0: stock st=10 r3=00000000 dg=cde827f2 | rebuilt st=10 r3=00000000 dg=cde827f2 | args 50001000 2 500015a0 500012a0 3
+AT TParseContext__lValueErrorCheck          trial 21 mode 0: stock st=31 r3=00000000 dg=cd733251 | rebuilt st=31 r3=00000000 dg=cd733251 | args 50001000 2 50001620 50001260 3
+AT TParseContext__lValueErrorCheck          trial 22 mode 0: stock st=0 r3=00000001 dg=8e5c084f | rebuilt st=0 r3=00000001 dg=8e5c084f | args 50001000 1700 500015a0 500012a0 3
+AT TParseContext__lValueErrorCheck          trial 23 mode 0: stock st=0 r3=00000001 dg=c1c1d325 | rebuilt st=0 r3=00000001 dg=c1c1d325 | args 50001000 0 500015a0 500012a0 1
+AT TParseContext__lValueErrorCheck          trial 24 mode 0: stock st=31 r3=00000000 dg=d41780f5 | rebuilt st=31 r3=00000000 dg=d41780f5 | args 50001000 1700 50001620 50001260 1
+AT TParseContext__lValueErrorCheck          trial 25 mode 0: stock st=0 r3=00000001 dg=1f550bf5 | rebuilt st=0 r3=00000001 dg=1f550bf5 | args 50001000 1700 500015a0 500012a0 2
+AT TParseContext__lValueErrorCheck          trial 26 mode 0: stock st=0 r3=00000001 dg=51650d28 | rebuilt st=0 r3=00000001 dg=51650d28 | args 50001000 3 500015a0 500012a0 3
+AT TParseContext__lValueErrorCheck          trial 27 mode 0: stock st=31 r3=00000000 dg=662c03f1 | rebuilt st=31 r3=00000000 dg=662c03f1 | args 50001000 1 50001620 50001260 3
+AT TParseContext__lValueErrorCheck          trial 28 mode 0: stock st=31 r3=00000000 dg=0bec69f8 | rebuilt st=31 r3=00000000 dg=0bec69f8 | args 50001000 0 50001620 50001260 1
+AT TParseContext__lValueErrorCheck          trial 29 mode 0: stock st=0 r3=00000001 dg=5069bfd9 | rebuilt st=0 r3=00000001 dg=5069bfd9 | args 50001000 1700 500015a0 500012a0 1700
+RUN TParseContext__lValueErrorCheck          11/30 trials ran to the end in both images (0 trials needed patches)
+IMP TParseContext__lValueErrorCheck          live 11/30 trials (19 ended in a fault in both images), 191 calls, imports: malloc pthread_mutex_unlock pthread_mutex_lock
+lazystock2: 30 second stock runs skipped (trials where stock and rebuilt agreed)
+interposer: 1 of 1 functions reached at least one stubbed import in a trial that ended normally in both images
+fnfuzz: 1 functions, 30 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS

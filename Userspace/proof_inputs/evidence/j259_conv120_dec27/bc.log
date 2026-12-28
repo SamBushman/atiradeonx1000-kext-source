@@ -1,0 +1,475 @@
+ROWMARK 18 trials 5
+
+1 39410.367902 p25320 START rows /Users/bushmas/rung3/gld6/conv120/led18.tsv stock /Users/bushmas/rung3/gleng_fz/GLEngine_stockcopy image /Users/bushmas/rung3/gleng_ca8c5050/gleng_link/GLEngine_rebuilt trials 5
+2 39410.381906 p25320 IMAGES stock mh 01d1d000 rebuilt mh 02808000
+3 39410.382048 p25320 ROW id 18 _gleConvolutionFilter1D
+4 39410.382102 p25320 T id 18 seed 2654578303 mode 0 img S
+5 39410.387092 p25321 C id 18 img S
+6 39410.397947 p25321 W status 0
+5 39410.399118 p25320 R got 140 bytes after 13248 us
+6 39410.399264 p25320 E child 25321 status 0 exit 0 sig 0 result full after 13395 us utime 0.004115 stime 0.005358 maxrss 0 minflt 0 majflt 0
+7 39410.399294 p25320 T id 18 seed 2654578303 mode 0 img S
+8 39410.399923 p25323 C id 18 img S
+9 39410.407658 p25323 W status 0
+8 39410.408637 p25320 R got 140 bytes after 9293 us
+9 39410.408769 p25320 E child 25323 status 0 exit 0 sig 0 result full after 9425 us utime 0.004180 stime 0.004139 maxrss 0 minflt 0 majflt 0
+10 39410.408795 p25320 T id 18 seed 2654578303 mode 0 img R
+11 39410.409433 p25324 C id 18 img R
+12 39410.418544 p25324 W status 0
+11 39410.419672 p25320 R got 140 bytes after 10815 us
+12 39410.419782 p25320 E child 25324 status 0 exit 0 sig 0 result full after 10925 us utime 0.004250 stime 0.006056 maxrss 0 minflt 0 majflt 0
+13 39410.419986 p25320 T id 18 seed 1014046768 mode 0 img S
+14 39410.420669 p25325 C id 18 img S
+15 39410.431699 p25325 W status 0
+14 39410.431810 p25320 R got 140 bytes after 11695 us
+15 39410.432677 p25320 E child 25325 status 0 exit 0 sig 0 result full after 12561 us utime 0.007348 stime 0.004399 maxrss 0 minflt 0 majflt 0
+16 39410.432746 p25320 T id 18 seed 1014046768 mode 0 img S
+17 39410.433392 p25326 C id 18 img S
+18 39410.444404 p25326 W status 0
+17 39410.445447 p25320 R got 140 bytes after 12601 us
+18 39410.445575 p25320 E child 25326 status 0 exit 0 sig 0 result full after 12729 us utime 0.007339 stime 0.004256 maxrss 0 minflt 0 majflt 0
+19 39410.445601 p25320 T id 18 seed 1014046768 mode 0 img R
+20 39410.446325 p25327 C id 18 img R
+21 39410.455250 p25327 W status 0
+20 39410.456409 p25320 R got 140 bytes after 10720 us
+21 39410.456543 p25320 E child 25327 status 0 exit 0 sig 0 result full after 10853 us utime 0.004488 stime 0.005679 maxrss 0 minflt 0 majflt 0
+22 39410.456680 p25320 T id 18 seed 3668482529 mode 0 img S
+23 39410.457374 p25328 C id 18 img S
+24 39447.488641 p25328 W status 0
+23 39447.488742 p25320 R got 140 bytes after 37031993 us
+24 39447.490233 p25320 E child 25328 status 0 exit 0 sig 0 result full after 37033484 us utime 26.221492 stime 0.038527 maxrss 0 minflt 0 majflt 0
+25 39447.490334 p25320 T id 18 seed 3668482529 mode 0 img S
+26 39447.491117 p25833 C id 18 img S
+27 39484.023753 p25833 W status 0
+26 39484.024489 p25320 R got 140 bytes after 36534008 us
+27 39484.025225 p25320 E child 25833 status 0 exit 0 sig 0 result full after 36534744 us utime 26.219466 stime 0.037720 maxrss 0 minflt 0 majflt 0
+28 39484.025296 p25320 T id 18 seed 3668482529 mode 0 img R
+29 39484.026050 p26276 C id 18 img R
+30 39487.522281 p26276 W status 0
+29 39487.522419 p25320 R got 140 bytes after 3496981 us
+30 39487.523876 p25320 E child 26276 status 0 exit 0 sig 0 result full after 3498438 us utime 2.581944 stime 0.008844 maxrss 0 minflt 0 majflt 0
+31 39487.524056 p25320 T id 18 seed 2027950994 mode 0 img S
+32 39487.525184 p26314 C id 18 img S
+33 39607.521988 p26314 W status 14
+32 39607.522136 p25320 R got 140 bytes after 119997960 us
+33 39607.523358 p25320 E child 26314 status 14 exit 0 sig 0 result full after 119999181 us utime 85.538548 stime 0.116301 maxrss 0 minflt 0 majflt 0
+34 39607.523440 p25320 T id 18 seed 2027950994 mode 0 img S
+35 39607.524183 p27889 C id 18 img S
+36 39727.532175 p27889 W status 14
+35 39727.532320 p25320 R got 140 bytes after 120008749 us
+36 39727.533921 p25320 E child 27889 status 14 exit 0 sig 0 result full after 120010350 us utime 85.392832 stime 0.117053 maxrss 0 minflt 0 majflt 0
+37 39727.534029 p25320 T id 18 seed 2027950994 mode 0 img R
+38 39727.535212 p29455 C id 18 img R
+39 39727.543730 p29455 W status 0
+38 39727.544665 p25320 R got 140 bytes after 10486 us
+39 39727.545065 p25320 E child 29455 status 0 exit 0 sig 0 result full after 10887 us utime 0.004221 stime 0.005586 maxrss 0 minflt 0 majflt 0
+40 39727.545158 p25320 T id 18 seed 2027950994 mode 0 img S
+41 39727.545945 p29456 C id 18 img S
+42 39733.548118 p29456 W status 14
+41 39733.548251 p25320 R got 140 bytes after 6002947 us
+42 39733.549469 p25320 E child 29456 status 14 exit 0 sig 0 result full after 6004165 us utime 4.335065 stime 0.010417 maxrss 0 minflt 0 majflt 0
+43 39733.549500 p25320 T id 18 seed 2027950994 mode 0 img R
+44 39733.550261 p29532 C id 18 img R
+45 39733.558852 p29532 W status 0
+44 39733.559627 p25320 R got 140 bytes after 10005 us
+45 39733.560696 p25320 E child 29532 status 0 exit 0 sig 0 result full after 11075 us utime 0.004214 stime 0.005800 maxrss 0 minflt 0 majflt 0
+46 39733.560899 p25320 T id 18 seed 387419459 mode 0 img S
+47 39733.562178 p29535 C id 18 img S
+48 39848.974466 p29535 W status 0
+47 39848.974568 p25320 R got 140 bytes after 115413547 us
+48 39848.975623 p25320 E child 29535 status 0 exit 0 sig 0 result full after 115414602 us utime 82.339161 stime 0.112652 maxrss 0 minflt 0 majflt 0
+49 39848.975684 p25320 T id 18 seed 387419459 mode 0 img S
+50 39848.976397 p1119 C id 18 img S
+51 39964.739391 p1119 W status 0
+50 39964.740009 p25320 R got 140 bytes after 115764212 us
+51 39964.742043 p25320 E child 1119 status 0 exit 0 sig 0 result full after 115766245 us utime 82.334742 stime 0.121398 maxrss 0 minflt 0 majflt 0
+52 39964.742124 p25320 T id 18 seed 387419459 mode 0 img R
+53 39964.742975 p2705 C id 18 img R
+54 39964.751830 p2705 W status 0
+53 39964.752929 p25320 R got 140 bytes after 10643 us
+54 39964.753346 p25320 E child 2705 status 0 exit 0 sig 0 result full after 11061 us utime 0.004241 stime 0.006416 maxrss 0 minflt 0 majflt 0
+ROWMARK 19 trials 8
+
+1 39965.357646 p2718 START rows /Users/bushmas/rung3/gld6/conv120/led19.tsv stock /Users/bushmas/rung3/gleng_fz/GLEngine_stockcopy image /Users/bushmas/rung3/gleng_ca8c5050/gleng_link/GLEngine_rebuilt trials 8
+2 39965.689954 p2718 IMAGES stock mh 01d1d000 rebuilt mh 02808000
+3 39965.690048 p2718 ROW id 19 _gleConvolutionFilter2D
+4 39965.690062 p2718 T id 19 seed 2654586222 mode 0 img S
+5 39965.695121 p2724 C id 19 img S
+6 40085.691791 p2724 W status 14
+5 40085.692397 p2718 R got 140 bytes after 119998554 us
+6 40085.697340 p2718 E child 2724 status 14 exit 0 sig 0 result full after 120003497 us utime 84.240698 stime 0.146616 maxrss 0 minflt 0 majflt 0
+7 40085.697425 p2718 T id 19 seed 2654586222 mode 0 img S
+8 40085.698329 p5208 C id 19 img S
+9 40205.697228 p5208 W status 14
+8 40205.697408 p2718 R got 140 bytes after 119999867 us
+9 40205.699266 p2718 E child 5208 status 14 exit 0 sig 0 result full after 120001724 us utime 84.144628 stime 0.459809 maxrss 0 minflt 0 majflt 0
+10 40205.699363 p2718 T id 19 seed 2654586222 mode 0 img R
+11 40205.700140 p8920 C id 19 img R
+12 40208.519265 p8920 W status 0
+11 40208.519448 p2718 R got 140 bytes after 2819968 us
+12 40208.520593 p2718 E child 8920 status 0 exit 0 sig 0 result full after 2821113 us utime 2.167163 stime 0.023885 maxrss 0 minflt 0 majflt 0
+13 40208.520664 p2718 T id 19 seed 2654586222 mode 0 img S
+14 40208.521359 p8965 C id 19 img S
+15 40214.523553 p8965 W status 14
+14 40214.524878 p2718 R got 140 bytes after 6004118 us
+15 40214.525032 p2718 E child 8965 status 14 exit 0 sig 0 result full after 6004272 us utime 4.667171 stime 0.018071 maxrss 0 minflt 0 majflt 0
+16 40214.525052 p2718 T id 19 seed 2654586222 mode 0 img R
+17 40214.525753 p9018 C id 19 img R
+18 40217.531254 p9018 W status 0
+17 40217.531420 p2718 R got 140 bytes after 3006262 us
+18 40217.532905 p2718 E child 9018 status 0 exit 0 sig 0 result full after 3007748 us utime 2.166951 stime 0.012276 maxrss 0 minflt 0 majflt 0
+19 40217.533199 p2718 T id 19 seed 1014054687 mode 0 img S
+20 40217.534072 p9064 C id 19 img S
+21 40217.542170 p9064 W status 0
+20 40217.543337 p2718 R got 140 bytes after 9929 us
+21 40217.543495 p2718 E child 9064 status 0 exit 0 sig 0 result full after 10087 us utime 0.004130 stime 0.005551 maxrss 0 minflt 0 majflt 0
+22 40217.543525 p2718 T id 19 seed 1014054687 mode 0 img S
+23 40217.544925 p9065 C id 19 img S
+24 40217.553065 p9065 W status 0
+23 40217.554009 p2718 R got 140 bytes after 10331 us
+24 40217.554157 p2718 E child 9065 status 0 exit 0 sig 0 result full after 10479 us utime 0.004169 stime 0.005294 maxrss 0 minflt 0 majflt 0
+25 40217.554186 p2718 T id 19 seed 1014054687 mode 0 img R
+26 40217.555409 p9066 C id 19 img R
+27 40217.563859 p9066 W status 0
+26 40217.564888 p2718 R got 140 bytes after 10558 us
+27 40217.565018 p2718 E child 9066 status 0 exit 0 sig 0 result full after 10689 us utime 0.004160 stime 0.004729 maxrss 0 minflt 0 majflt 0
+28 40217.565112 p2718 T id 19 seed 3668490448 mode 0 img S
+29 40217.566331 p9067 C id 19 img S
+30 40217.573971 p9067 W status 0
+29 40217.575093 p2718 R got 140 bytes after 9848 us
+30 40217.575248 p2718 E child 9067 status 0 exit 0 sig 0 result full after 10004 us utime 0.004120 stime 0.004039 maxrss 0 minflt 0 majflt 0
+31 40217.575280 p2718 T id 19 seed 3668490448 mode 0 img S
+32 40217.576582 p9068 C id 19 img S
+33 40217.584648 p9068 W status 0
+32 40217.585761 p2718 R got 140 bytes after 10330 us
+33 40217.585944 p2718 E child 9068 status 0 exit 0 sig 0 result full after 10514 us utime 0.004156 stime 0.004478 maxrss 0 minflt 0 majflt 0
+34 40217.585971 p2718 T id 19 seed 3668490448 mode 0 img R
+35 40217.586822 p9069 C id 19 img R
+36 40217.595742 p9069 W status 0
+35 40217.604345 p2718 R got 140 bytes after 18217 us
+36 40217.604522 p2718 E child 9069 status 0 exit 0 sig 0 result full after 18394 us utime 0.004249 stime 0.006549 maxrss 0 minflt 0 majflt 0
+37 40217.604625 p2718 T id 19 seed 2027958913 mode 0 img S
+38 40217.605968 p9071 C id 19 img S
+39 40217.613974 p9071 W status 0
+38 40217.615088 p2718 R got 140 bytes after 10318 us
+39 40217.615243 p2718 E child 9071 status 0 exit 0 sig 0 result full after 10473 us utime 0.004120 stime 0.005436 maxrss 0 minflt 0 majflt 0
+40 40217.615273 p2718 T id 19 seed 2027958913 mode 0 img S
+41 40217.616522 p9072 C id 19 img S
+42 40217.624656 p9072 W status 0
+41 40217.625960 p2718 R got 140 bytes after 10543 us
+42 40217.626119 p2718 E child 9072 status 0 exit 0 sig 0 result full after 10703 us utime 0.004127 stime 0.005641 maxrss 0 minflt 0 majflt 0
+43 40217.626149 p2718 T id 19 seed 2027958913 mode 0 img R
+44 40217.627482 p9073 C id 19 img R
+45 40217.636490 p9073 W status 0
+44 40217.637742 p2718 R got 140 bytes after 11437 us
+45 40217.637878 p2718 E child 9073 status 0 exit 0 sig 0 result full after 11574 us utime 0.004247 stime 0.006182 maxrss 0 minflt 0 majflt 0
+46 40217.637978 p2718 T id 19 seed 387427378 mode 0 img S
+47 40217.638968 p9074 C id 19 img S
+48 40217.646613 p9074 W status 0
+47 40217.646743 p2718 R got 140 bytes after 8630 us
+48 40217.647617 p2718 E child 9074 status 0 exit 0 sig 0 result full after 9505 us utime 0.004090 stime 0.004168 maxrss 0 minflt 0 majflt 0
+49 40217.647681 p2718 T id 19 seed 387427378 mode 0 img S
+50 40217.648449 p9075 C id 19 img S
+51 40217.656189 p9075 W status 0
+50 40217.657293 p2718 R got 140 bytes after 9454 us
+51 40217.657443 p2718 E child 9075 status 0 exit 0 sig 0 result full after 9605 us utime 0.004075 stime 0.004742 maxrss 0 minflt 0 majflt 0
+52 40217.657471 p2718 T id 19 seed 387427378 mode 0 img R
+53 40217.658717 p9076 C id 19 img R
+54 40217.667257 p9076 W status 0
+53 40217.668291 p2718 R got 140 bytes after 10678 us
+54 40217.668716 p2718 E child 9076 status 0 exit 0 sig 0 result full after 11102 us utime 0.004186 stime 0.005726 maxrss 0 minflt 0 majflt 0
+55 40217.668859 p2718 T id 19 seed 3041863139 mode 0 img S
+56 40217.669662 p9077 C id 19 img S
+57 40217.677765 p9077 W status 0
+56 40217.678858 p2718 R got 140 bytes after 9863 us
+57 40217.679000 p2718 E child 9077 status 0 exit 0 sig 0 result full after 10005 us utime 0.004167 stime 0.004572 maxrss 0 minflt 0 majflt 0
+58 40217.679024 p2718 T id 19 seed 3041863139 mode 0 img S
+59 40217.679865 p9078 C id 19 img S
+60 40217.688097 p9078 W status 0
+59 40217.688852 p2718 R got 140 bytes after 9683 us
+60 40217.689249 p2718 E child 9078 status 0 exit 0 sig 0 result full after 10079 us utime 0.004254 stime 0.005459 maxrss 0 minflt 0 majflt 0
+61 40217.689316 p2718 T id 19 seed 3041863139 mode 0 img R
+62 40217.690137 p9079 C id 19 img R
+63 40217.699144 p9079 W status 0
+62 40217.700432 p2718 R got 140 bytes after 10942 us
+63 40217.700564 p2718 E child 9079 status 0 exit 0 sig 0 result full after 11074 us utime 0.004217 stime 0.005786 maxrss 0 minflt 0 majflt 0
+64 40217.700657 p2718 T id 19 seed 1401331604 mode 0 img S
+65 40217.701472 p9080 C id 19 img S
+66 40217.709686 p9080 W status 0
+65 40217.710836 p2718 R got 140 bytes after 10037 us
+66 40217.711011 p2718 E child 9080 status 0 exit 0 sig 0 result full after 10208 us utime 0.004183 stime 0.004595 maxrss 0 minflt 0 majflt 0
+67 40217.711111 p2718 T id 19 seed 1401331604 mode 0 img S
+68 40217.712013 p9081 C id 19 img S
+69 40217.720119 p9081 W status 0
+68 40217.721123 p2718 R got 140 bytes after 9817 us
+69 40217.721272 p2718 E child 9081 status 0 exit 0 sig 0 result full after 9967 us utime 0.004167 stime 0.005314 maxrss 0 minflt 0 majflt 0
+70 40217.721303 p2718 T id 19 seed 1401331604 mode 0 img R
+71 40217.722131 p9082 C id 19 img R
+72 40217.730464 p9082 W status 0
+71 40217.731503 p2718 R got 140 bytes after 10054 us
+72 40217.731624 p2718 E child 9082 status 0 exit 0 sig 0 result full after 10178 us utime 0.004158 stime 0.004761 maxrss 0 minflt 0 majflt 0
+73 40217.731716 p2718 T id 19 seed 4055767365 mode 0 img S
+74 40217.732453 p9083 C id 19 img S
+75 40337.730044 p9083 W status 14
+74 40337.730743 p2718 R got 140 bytes after 119998896 us
+75 40337.734269 p2718 E child 9083 status 14 exit 0 sig 0 result full after 120002423 us utime 79.444247 stime 0.521973 maxrss 0 minflt 0 majflt 0
+76 40337.734379 p2718 T id 19 seed 4055767365 mode 0 img S
+77 40337.735611 p10751 C id 19 img S
+78 40457.732441 p10751 W status 14
+77 40457.732610 p2718 R got 140 bytes after 119998144 us
+78 40457.734466 p2718 E child 10751 status 14 exit 0 sig 0 result full after 120000001 us utime 87.330255 stime 0.400370 maxrss 0 minflt 0 majflt 0
+79 40457.734574 p2718 T id 19 seed 4055767365 mode 0 img R
+80 40457.735537 p12670 C id 19 img R
+81 40457.744655 p12670 W status 0
+80 40457.744860 p2718 R got 140 bytes after 10195 us
+81 40457.745889 p2718 E child 12670 status 0 exit 0 sig 0 result full after 11224 us utime 0.004258 stime 0.005822 maxrss 0 minflt 0 majflt 0
+82 40457.745969 p2718 T id 19 seed 4055767365 mode 0 img S
+83 40457.746734 p12671 C id 19 img S
+84 40463.921718 p12671 W status 14
+83 40463.921860 p2718 R got 140 bytes after 6175816 us
+84 40463.923077 p2718 E child 12671 status 14 exit 0 sig 0 result full after 6177033 us utime 4.572758 stime 0.020459 maxrss 0 minflt 0 majflt 0
+85 40463.923114 p2718 T id 19 seed 4055767365 mode 0 img R
+86 40463.923892 p12777 C id 19 img R
+87 40463.932735 p12777 W status 0
+86 40463.934266 p2718 R got 140 bytes after 11011 us
+87 40463.934441 p2718 E child 12777 status 0 exit 0 sig 0 result full after 11187 us utime 0.004189 stime 0.005813 maxrss 0 minflt 0 majflt 0
+ROWMARK 20 trials 15
+
+1 40464.662481 p12786 START rows /Users/bushmas/rung3/gld6/conv120/led20.tsv stock /Users/bushmas/rung3/gleng_fz/GLEngine_stockcopy image /Users/bushmas/rung3/gleng_ca8c5050/gleng_link/GLEngine_rebuilt trials 15
+2 40464.920176 p12786 IMAGES stock mh 01d1d000 rebuilt mh 02808000
+3 40464.920268 p12786 ROW id 20 _gleSeparableFilter2D
+4 40464.920281 p12786 T id 20 seed 2654594141 mode 0 img S
+5 40464.926360 p12790 C id 20 img S
+6 40464.934999 p12790 W status 0
+5 40464.939888 p12786 R got 140 bytes after 14877 us
+6 40464.940071 p12786 E child 12790 status 0 exit 0 sig 0 result full after 15061 us utime 0.004136 stime 0.005257 maxrss 0 minflt 0 majflt 0
+7 40464.940109 p12786 T id 20 seed 2654594141 mode 0 img S
+8 40464.941320 p12792 C id 20 img S
+9 40464.949749 p12792 W status 0
+8 40464.951020 p12786 R got 140 bytes after 10792 us
+9 40464.951180 p12786 E child 12792 status 0 exit 0 sig 0 result full after 10952 us utime 0.004168 stime 0.005834 maxrss 0 minflt 0 majflt 0
+10 40464.951207 p12786 T id 20 seed 2654594141 mode 0 img R
+11 40464.952544 p12793 C id 20 img R
+12 40464.961648 p12793 W status 0
+11 40464.962599 p12786 R got 140 bytes after 11292 us
+12 40464.963010 p12786 E child 12793 status 0 exit 0 sig 0 result full after 11702 us utime 0.004194 stime 0.006491 maxrss 0 minflt 0 majflt 0
+13 40464.963283 p12786 T id 20 seed 1014062606 mode 0 img S
+14 40464.964076 p12794 C id 20 img S
+15 40469.446993 p12794 W status 0
+14 40469.447110 p12786 R got 140 bytes after 4483649 us
+15 40469.448789 p12786 E child 12794 status 0 exit 0 sig 0 result full after 4485328 us utime 3.436794 stime 0.012026 maxrss 0 minflt 0 majflt 0
+16 40469.448898 p12786 T id 20 seed 1014062606 mode 0 img S
+17 40469.450041 p12867 C id 20 img S
+18 40473.984559 p12867 W status 0
+17 40473.984686 p12786 R got 140 bytes after 4535666 us
+18 40473.986237 p12786 E child 12867 status 0 exit 0 sig 0 result full after 4537217 us utime 3.438432 stime 0.012557 maxrss 0 minflt 0 majflt 0
+19 40473.986334 p12786 T id 20 seed 1014062606 mode 0 img R
+20 40473.987520 p12915 C id 20 img R
+21 40478.184264 p12915 W status 0
+20 40478.184498 p12786 R got 140 bytes after 4198012 us
+21 40478.185816 p12786 E child 12915 status 0 exit 0 sig 0 result full after 4199330 us utime 2.951143 stime 0.039501 maxrss 0 minflt 0 majflt 0
+22 40478.186017 p12786 T id 20 seed 3668498367 mode 0 img S
+23 40478.186773 p12987 C id 20 img S
+24 40478.194480 p12987 W status 0
+23 40478.194607 p12786 R got 140 bytes after 8477 us
+24 40478.195415 p12786 E child 12987 status 0 exit 0 sig 0 result full after 9285 us utime 0.004136 stime 0.004154 maxrss 0 minflt 0 majflt 0
+25 40478.195482 p12786 T id 20 seed 3668498367 mode 0 img S
+26 40478.196252 p12988 C id 20 img S
+27 40478.204104 p12988 W status 0
+26 40478.204234 p12786 R got 140 bytes after 8625 us
+27 40478.205053 p12786 E child 12988 status 0 exit 0 sig 0 result full after 9444 us utime 0.004203 stime 0.004306 maxrss 0 minflt 0 majflt 0
+28 40478.205121 p12786 T id 20 seed 3668498367 mode 0 img R
+29 40478.205870 p12989 C id 20 img R
+30 40478.214360 p12989 W status 0
+29 40478.214545 p12786 R got 140 bytes after 9296 us
+30 40478.215370 p12786 E child 12989 status 0 exit 0 sig 0 result full after 10120 us utime 0.004255 stime 0.004813 maxrss 0 minflt 0 majflt 0
+31 40478.215505 p12786 T id 20 seed 2027966832 mode 0 img S
+32 40478.217148 p12990 C id 20 img S
+33 40478.225621 p12990 W status 0
+32 40478.226458 p12786 R got 140 bytes after 10884 us
+33 40478.226886 p12786 E child 12990 status 0 exit 0 sig 0 result full after 11311 us utime 0.004160 stime 0.005272 maxrss 0 minflt 0 majflt 0
+34 40478.226962 p12786 T id 20 seed 2027966832 mode 0 img S
+35 40478.228136 p12992 C id 20 img S
+36 40478.235813 p12992 W status 0
+35 40478.236757 p12786 R got 140 bytes after 9671 us
+36 40478.236902 p12786 E child 12992 status 0 exit 0 sig 0 result full after 9816 us utime 0.004103 stime 0.004160 maxrss 0 minflt 0 majflt 0
+37 40478.236929 p12786 T id 20 seed 2027966832 mode 0 img R
+38 40478.237785 p12993 C id 20 img R
+39 40478.246130 p12993 W status 0
+38 40478.247208 p12786 R got 140 bytes after 10168 us
+39 40478.247333 p12786 E child 12993 status 0 exit 0 sig 0 result full after 10294 us utime 0.004189 stime 0.004773 maxrss 0 minflt 0 majflt 0
+40 40478.247423 p12786 T id 20 seed 387435297 mode 0 img S
+41 40478.248211 p12994 C id 20 img S
+42 40478.255912 p12994 W status 0
+41 40478.256869 p12786 R got 140 bytes after 9351 us
+42 40478.257008 p12786 E child 12994 status 0 exit 0 sig 0 result full after 9491 us utime 0.004150 stime 0.004109 maxrss 0 minflt 0 majflt 0
+43 40478.257034 p12786 T id 20 seed 387435297 mode 0 img S
+44 40478.257772 p12995 C id 20 img S
+45 40478.265357 p12995 W status 0
+44 40478.266317 p12786 R got 140 bytes after 9180 us
+45 40478.266458 p12786 E child 12995 status 0 exit 0 sig 0 result full after 9321 us utime 0.004087 stime 0.004012 maxrss 0 minflt 0 majflt 0
+46 40478.266484 p12786 T id 20 seed 387435297 mode 0 img R
+47 40478.267268 p12996 C id 20 img R
+48 40478.275715 p12996 W status 0
+47 40478.278761 p12786 R got 140 bytes after 12173 us
+48 40478.280606 p12786 E child 12996 status 0 exit 0 sig 0 result full after 14017 us utime 0.004180 stime 0.005876 maxrss 0 minflt 0 majflt 0
+49 40478.280774 p12786 T id 20 seed 3041871058 mode 0 img S
+50 40478.281590 p12998 C id 20 img S
+51 40479.337944 p12998 W status 0
+50 40479.338083 p12786 R got 140 bytes after 1057206 us
+51 40479.339479 p12786 E child 12998 status 0 exit 0 sig 0 result full after 1058603 us utime 0.664441 stime 0.020071 maxrss 0 minflt 0 majflt 0
+52 40479.339569 p12786 T id 20 seed 3041871058 mode 0 img S
+53 40479.340432 p13032 C id 20 img S
+54 40480.251203 p13032 W status 0
+53 40480.251328 p12786 R got 140 bytes after 911641 us
+54 40480.252796 p12786 E child 13032 status 0 exit 0 sig 0 result full after 913109 us utime 0.660149 stime 0.006712 maxrss 0 minflt 0 majflt 0
+55 40480.252898 p12786 T id 20 seed 3041871058 mode 0 img R
+56 40480.253973 p13049 C id 20 img R
+57 40480.957392 p13049 W status 0
+56 40480.957553 p12786 R got 140 bytes after 704554 us
+57 40480.959403 p12786 E child 13049 status 0 exit 0 sig 0 result full after 706404 us utime 0.565277 stime 0.018215 maxrss 0 minflt 0 majflt 0
+58 40480.959606 p12786 T id 20 seed 1401339523 mode 0 img S
+59 40480.960794 p13056 C id 20 img S
+60 40480.968830 p13056 W status 0
+59 40480.969772 p12786 R got 140 bytes after 10039 us
+60 40480.970159 p12786 E child 13056 status 0 exit 0 sig 0 result full after 10427 us utime 0.004128 stime 0.005024 maxrss 0 minflt 0 majflt 0
+61 40480.970230 p12786 T id 20 seed 1401339523 mode 0 img S
+62 40480.971026 p13057 C id 20 img S
+63 40480.979090 p13057 W status 0
+62 40480.979768 p12786 R got 140 bytes after 9387 us
+63 40480.980230 p12786 E child 13057 status 0 exit 0 sig 0 result full after 9849 us utime 0.004167 stime 0.005295 maxrss 0 minflt 0 majflt 0
+64 40480.980301 p12786 T id 20 seed 1401339523 mode 0 img R
+65 40480.981102 p13058 C id 20 img R
+66 40480.989948 p13058 W status 0
+65 40480.991221 p12786 R got 140 bytes after 10765 us
+66 40480.991350 p12786 E child 13058 status 0 exit 0 sig 0 result full after 10894 us utime 0.004237 stime 0.006004 maxrss 0 minflt 0 majflt 0
+67 40480.991458 p12786 T id 20 seed 4055775284 mode 0 img S
+68 40480.992276 p13059 C id 20 img S
+69 40481.000624 p13059 W status 0
+68 40481.001459 p12786 R got 140 bytes after 9869 us
+69 40481.001892 p12786 E child 13059 status 0 exit 0 sig 0 result full after 10302 us utime 0.004206 stime 0.005892 maxrss 0 minflt 0 majflt 0
+70 40481.001923 p12786 T id 20 seed 4055775284 mode 0 img S
+71 40481.002731 p13060 C id 20 img S
+72 40481.011045 p13060 W status 0
+71 40481.012253 p12786 R got 140 bytes after 10193 us
+72 40481.012407 p12786 E child 13060 status 0 exit 0 sig 0 result full after 10348 us utime 0.004163 stime 0.005516 maxrss 0 minflt 0 majflt 0
+73 40481.012434 p12786 T id 20 seed 4055775284 mode 0 img R
+74 40481.013204 p13061 C id 20 img R
+75 40481.022730 p13061 W status 0
+74 40481.025446 p12786 R got 140 bytes after 12884 us
+75 40481.025615 p12786 E child 13061 status 0 exit 0 sig 0 result full after 13053 us utime 0.004288 stime 0.007069 maxrss 0 minflt 0 majflt 0
+76 40481.025709 p12786 T id 20 seed 2415243749 mode 0 img S
+77 40481.027032 p13063 C id 20 img S
+78 40481.041131 p13063 W status 0
+77 40481.041284 p12786 R got 140 bytes after 15500 us
+78 40481.042781 p12786 E child 13063 status 0 exit 0 sig 0 result full after 16998 us utime 0.009833 stime 0.005404 maxrss 0 minflt 0 majflt 0
+79 40481.042847 p12786 T id 20 seed 2415243749 mode 0 img S
+80 40481.043642 p13064 C id 20 img S
+81 40481.057544 p13064 W status 0
+80 40481.057696 p12786 R got 140 bytes after 14708 us
+81 40481.058992 p12786 E child 13064 status 0 exit 0 sig 0 result full after 16005 us utime 0.009810 stime 0.005570 maxrss 0 minflt 0 majflt 0
+82 40481.059054 p12786 T id 20 seed 2415243749 mode 0 img R
+83 40481.059834 p13065 C id 20 img R
+84 40481.068748 p13065 W status 0
+83 40481.069969 p12786 R got 140 bytes after 10778 us
+84 40481.070370 p12786 E child 13065 status 0 exit 0 sig 0 result full after 11179 us utime 0.004569 stime 0.006378 maxrss 0 minflt 0 majflt 0
+85 40481.070542 p12786 T id 20 seed 774712214 mode 0 img S
+86 40481.071371 p13066 C id 20 img S
+87 40481.079645 p13066 W status 0
+86 40481.080556 p12786 R got 140 bytes after 9879 us
+87 40481.080967 p12786 E child 13066 status 0 exit 0 sig 0 result full after 10290 us utime 0.004206 stime 0.005671 maxrss 0 minflt 0 majflt 0
+88 40481.081029 p12786 T id 20 seed 774712214 mode 0 img S
+89 40481.081872 p13067 C id 20 img S
+90 40481.090113 p13067 W status 0
+89 40481.090828 p12786 R got 140 bytes after 9627 us
+90 40481.091420 p12786 E child 13067 status 0 exit 0 sig 0 result full after 10220 us utime 0.004228 stime 0.005774 maxrss 0 minflt 0 majflt 0
+91 40481.091496 p12786 T id 20 seed 774712214 mode 0 img R
+92 40481.092318 p13068 C id 20 img R
+93 40481.101298 p13068 W status 0
+92 40481.102672 p12786 R got 140 bytes after 11018 us
+93 40481.102820 p12786 E child 13068 status 0 exit 0 sig 0 result full after 11167 us utime 0.004245 stime 0.005759 maxrss 0 minflt 0 majflt 0
+94 40481.102908 p12786 T id 20 seed 3429147975 mode 0 img S
+95 40481.103659 p13069 C id 20 img S
+96 40481.111349 p13069 W status 0
+95 40481.112461 p12786 R got 140 bytes after 9440 us
+96 40481.112610 p12786 E child 13069 status 0 exit 0 sig 0 result full after 9590 us utime 0.004149 stime 0.004239 maxrss 0 minflt 0 majflt 0
+97 40481.112636 p12786 T id 20 seed 3429147975 mode 0 img S
+98 40481.113437 p13070 C id 20 img S
+99 40481.121659 p13070 W status 0
+98 40481.122757 p12786 R got 140 bytes after 9991 us
+99 40481.122901 p12786 E child 13070 status 0 exit 0 sig 0 result full after 10136 us utime 0.004168 stime 0.004619 maxrss 0 minflt 0 majflt 0
+100 40481.122927 p12786 T id 20 seed 3429147975 mode 0 img R
+101 40481.123727 p13071 C id 20 img R
+102 40481.132638 p13071 W status 0
+101 40481.133738 p12786 R got 140 bytes after 10684 us
+102 40481.133859 p12786 E child 13071 status 0 exit 0 sig 0 result full after 10806 us utime 0.004223 stime 0.005835 maxrss 0 minflt 0 majflt 0
+103 40481.133951 p12786 T id 20 seed 1788616440 mode 0 img S
+104 40481.134704 p13072 C id 20 img S
+105 40481.142686 p13072 W status 0
+104 40481.143846 p12786 R got 140 bytes after 9775 us
+105 40481.144008 p12786 E child 13072 status 0 exit 0 sig 0 result full after 9938 us utime 0.004162 stime 0.005305 maxrss 0 minflt 0 majflt 0
+106 40481.144038 p12786 T id 20 seed 1788616440 mode 0 img S
+107 40481.145376 p13073 C id 20 img S
+108 40481.153555 p13073 W status 0
+107 40481.154489 p12786 R got 140 bytes after 10317 us
+108 40481.154631 p12786 E child 13073 status 0 exit 0 sig 0 result full after 10459 us utime 0.004174 stime 0.004783 maxrss 0 minflt 0 majflt 0
+109 40481.154657 p12786 T id 20 seed 1788616440 mode 0 img R
+110 40481.155418 p13074 C id 20 img R
+111 40481.163733 p13074 W status 0
+110 40481.164765 p12786 R got 140 bytes after 9983 us
+111 40481.164877 p12786 E child 13074 status 0 exit 0 sig 0 result full after 10095 us utime 0.004178 stime 0.005388 maxrss 0 minflt 0 majflt 0
+112 40481.164964 p12786 T id 20 seed 148084905 mode 0 img S
+113 40481.165670 p13075 C id 20 img S
+114 40481.173374 p13075 W status 0
+113 40481.174396 p12786 R got 140 bytes after 9365 us
+114 40481.174548 p12786 E child 13075 status 0 exit 0 sig 0 result full after 9517 us utime 0.004130 stime 0.004169 maxrss 0 minflt 0 majflt 0
+115 40481.174576 p12786 T id 20 seed 148084905 mode 0 img S
+116 40481.175380 p13076 C id 20 img S
+117 40481.183781 p13076 W status 0
+116 40481.184918 p12786 R got 140 bytes after 10205 us
+117 40481.185080 p12786 E child 13076 status 0 exit 0 sig 0 result full after 10368 us utime 0.004168 stime 0.005569 maxrss 0 minflt 0 majflt 0
+118 40481.185110 p12786 T id 20 seed 148084905 mode 0 img R
+119 40481.185903 p13077 C id 20 img R
+120 40481.197775 p13077 W status 0
+119 40481.198848 p12786 R got 140 bytes after 13604 us
+120 40481.199410 p12786 E child 13077 status 0 exit 0 sig 0 result full after 14165 us utime 0.004213 stime 0.008130 maxrss 0 minflt 0 majflt 0
+121 40481.199549 p12786 T id 20 seed 2802520666 mode 0 img S
+122 40481.200382 p13079 C id 20 img S
+123 40601.197259 p13079 W status 14
+122 40601.197531 p12786 R got 140 bytes after 119997853 us
+123 40601.198667 p12786 E child 13079 status 14 exit 0 sig 0 result full after 119998990 us utime 86.478560 stime 0.451241 maxrss 0 minflt 0 majflt 0
+124 40601.198767 p12786 T id 20 seed 2802520666 mode 0 img S
+125 40601.199942 p14853 C id 20 img S
+126 40721.210942 p14853 W status 14
+125 40721.211102 p12786 R got 140 bytes after 120012228 us
+126 40721.212878 p12786 E child 14853 status 14 exit 0 sig 0 result full after 120014004 us utime 83.079982 stime 0.592627 maxrss 0 minflt 0 majflt 0
+127 40721.212964 p12786 T id 20 seed 2802520666 mode 0 img R
+128 40721.213706 p17148 C id 20 img R
+129 40722.442972 p17148 W status 0
+128 40722.443767 p12786 R got 140 bytes after 1230672 us
+129 40722.445313 p12786 E child 17148 status 0 exit 0 sig 0 result full after 1232218 us utime 0.967383 stime 0.011886 maxrss 0 minflt 0 majflt 0
+130 40722.445412 p12786 T id 20 seed 2802520666 mode 0 img S
+131 40722.446418 p17234 C id 20 img S
+132 40728.448554 p17234 W status 14
+131 40728.448683 p12786 R got 140 bytes after 6003157 us
+132 40728.450148 p12786 E child 17234 status 14 exit 0 sig 0 result full after 6004622 us utime 4.494179 stime 0.023790 maxrss 0 minflt 0 majflt 0
+133 40728.450186 p12786 T id 20 seed 2802520666 mode 0 img R
+134 40728.450939 p17564 C id 20 img R
+135 40729.715739 p17564 W status 0
+134 40729.715911 p12786 R got 140 bytes after 1265601 us
+135 40729.720112 p12786 E child 17564 status 0 exit 0 sig 0 result full after 1269802 us utime 0.967262 stime 0.011790 maxrss 0 minflt 0 majflt 0
+136 40729.720339 p12786 T id 20 seed 1161989131 mode 0 img S
+137 40729.721146 p17647 C id 20 img S
+138 40729.729850 p17647 W status 0
+137 40729.730514 p12786 R got 140 bytes after 10098 us
+138 40729.731321 p12786 E child 17647 status 0 exit 0 sig 0 result full after 10905 us utime 0.004249 stime 0.006418 maxrss 0 minflt 0 majflt 0
+139 40729.731392 p12786 T id 20 seed 1161989131 mode 0 img S
+140 40729.732169 p17648 C id 20 img S
+141 40729.741636 p17648 W status 0
+140 40729.742410 p12786 R got 140 bytes after 10915 us
+141 40729.743339 p12786 E child 17648 status 0 exit 0 sig 0 result full after 11845 us utime 0.004270 stime 0.006536 maxrss 0 minflt 0 majflt 0
+142 40729.743374 p12786 T id 20 seed 1161989131 mode 0 img R
+143 40729.744131 p17650 C id 20 img R
+144 40729.753541 p17650 W status 0
+143 40729.753703 p12786 R got 140 bytes after 10239 us
+144 40729.754776 p12786 E child 17650 status 0 exit 0 sig 0 result full after 11311 us utime 0.004301 stime 0.005866 maxrss 0 minflt 0 majflt 0

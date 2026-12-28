@@ -216,7 +216,6 @@ GLDriver	copyLaneWord	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	ctxTempListPush	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	disjointSetFindRoot	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	evsFindFreeOutputRegister	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
-GLDriver	extvsBuildProgramSymbolEntries	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	extvsClearConstantsDirty	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	extvsConstantsDirty	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	extvsMarkStateDirty	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
@@ -856,7 +855,6 @@ GLEngine	_glViewport_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:
 GLEngine	_glWeightARB_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0	0
 GLEngine	_glWeightbvARB_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glWeightdvARB_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
-GLEngine	_glWeightdvARB_Exec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glWeightfvARB_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glWeightfvARB_Exec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glWeightivARB_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
@@ -1510,7 +1508,6 @@ libGLProgrammability	__ZN14TPoolAllocatorC4Ebii	VERIFIED-DIFFERENTIAL	tier2-stre
 libGLProgrammability	__ZN14TPoolAllocatorD4Ev	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
 libGLProgrammability	__ZN16ParseSymbolTableC4Ej	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
 libGLProgrammability	__ZN16TIntermAggregateD0Ev	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
-libGLProgrammability	__ZN16TIntermAggregateD1Ev	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
 libGLProgrammability	__ZN16TIntermSelectionD0Ev	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
 libGLProgrammability	__ZN16TIntermSelectionD1Ev	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
 libGLProgrammability	__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0

@@ -1,0 +1,36 @@
+AT TParseContext__parseMatrixFields         trial 0 mode 0: stock st=0 r3=00000000 dg=2e21e1b5 | rebuilt st=0 r3=00000000 dg=2e21e1b5 | args 50001000 500015a0 0 500012a0 0
+AT TParseContext__parseMatrixFields         trial 1 mode 0: stock st=0 r3=00000000 dg=fae9f174 | rebuilt st=0 r3=00000000 dg=fae9f174 | args 50001000 500015a0 3 500012a0 1
+AT TParseContext__parseMatrixFields         trial 2 mode 0: stock st=0 r3=00000000 dg=30239019 | rebuilt st=0 r3=00000000 dg=30239019 | args 50001000 50001620 1 50001260 1700
+AT TParseContext__parseMatrixFields         trial 3 mode 0: stock st=0 r3=00000000 dg=e12237d1 | rebuilt st=0 r3=00000000 dg=e12237d1 | args 50001000 50001620 1 50001260 1700
+AT TParseContext__parseMatrixFields         trial 4 mode 0: stock st=0 r3=00000000 dg=337c07f6 | rebuilt st=0 r3=00000000 dg=337c07f6 | args 50001000 50001620 4 50001260 1700
+AT TParseContext__parseMatrixFields         trial 5 mode 0: stock st=0 r3=00000000 dg=56617329 | rebuilt st=0 r3=00000000 dg=56617329 | args 50001000 500015a0 4 500012a0 0
+AT TParseContext__parseMatrixFields         trial 6 mode 0: stock st=0 r3=00000000 dg=9d35c96e | rebuilt st=0 r3=00000000 dg=9d35c96e | args 50001000 500015a0 2 500012a0 1
+AT TParseContext__parseMatrixFields         trial 7 mode 0: stock st=0 r3=00000000 dg=7821c770 | rebuilt st=0 r3=00000000 dg=7821c770 | args 50001000 500015a0 1 500012a0 2
+AT TParseContext__parseMatrixFields         trial 8 mode 0: stock st=0 r3=00000000 dg=28efd360 | rebuilt st=0 r3=00000000 dg=28efd360 | args 50001000 50001620 4 50001260 0
+AT TParseContext__parseMatrixFields         trial 9 mode 0: stock st=0 r3=00000000 dg=114c4101 | rebuilt st=0 r3=00000000 dg=114c4101 | args 50001000 50001620 1700 50001260 4
+AT TParseContext__parseMatrixFields         trial 10 mode 0: stock st=0 r3=00000000 dg=69f4c062 | rebuilt st=0 r3=00000000 dg=69f4c062 | args 50001000 500015a0 0 500012a0 0
+AT TParseContext__parseMatrixFields         trial 11 mode 0: stock st=0 r3=00000000 dg=006b2815 | rebuilt st=0 r3=00000000 dg=006b2815 | args 50001000 500015a0 0 500012a0 0
+AT TParseContext__parseMatrixFields         trial 12 mode 0: stock st=0 r3=00000000 dg=c6447b44 | rebuilt st=0 r3=00000000 dg=c6447b44 | args 50001000 50001620 0 50001260 4
+AT TParseContext__parseMatrixFields         trial 13 mode 0: stock st=0 r3=00000000 dg=097b373c | rebuilt st=0 r3=00000000 dg=097b373c | args 50001000 50001620 0 50001260 4
+AT TParseContext__parseMatrixFields         trial 14 mode 0: stock st=0 r3=00000000 dg=b5541818 | rebuilt st=0 r3=00000000 dg=b5541818 | args 50001000 50001620 1700 50001260 4
+AT TParseContext__parseMatrixFields         trial 15 mode 0: stock st=0 r3=00000000 dg=aa483198 | rebuilt st=0 r3=00000000 dg=aa483198 | args 50001000 500015a0 0 500012a0 0
+AT TParseContext__parseMatrixFields         trial 16 mode 0: stock st=0 r3=00000000 dg=65cb9519 | rebuilt st=0 r3=00000000 dg=65cb9519 | args 50001000 50001620 4 50001260 1
+AT TParseContext__parseMatrixFields         trial 17 mode 0: stock st=0 r3=00000000 dg=db1ee8af | rebuilt st=0 r3=00000000 dg=db1ee8af | args 50001000 500015a0 4 500012a0 2
+AT TParseContext__parseMatrixFields         trial 18 mode 0: stock st=0 r3=00000000 dg=fecc6fc4 | rebuilt st=0 r3=00000000 dg=fecc6fc4 | args 50001000 50001620 1700 50001260 3
+AT TParseContext__parseMatrixFields         trial 19 mode 0: stock st=0 r3=00000000 dg=9cc7e2ce | rebuilt st=0 r3=00000000 dg=9cc7e2ce | args 50001000 50001620 1700 50001260 1
+AT TParseContext__parseMatrixFields         trial 20 mode 0: stock st=0 r3=00000000 dg=bc6f741a | rebuilt st=0 r3=00000000 dg=bc6f741a | args 50001000 50001620 2 50001260 1700
+AT TParseContext__parseMatrixFields         trial 21 mode 0: stock st=0 r3=00000000 dg=b737838c | rebuilt st=0 r3=00000000 dg=b737838c | args 50001000 50001620 1 50001260 4
+AT TParseContext__parseMatrixFields         trial 22 mode 0: stock st=0 r3=00000000 dg=96617845 | rebuilt st=0 r3=00000000 dg=96617845 | args 50001000 500015a0 0 500012a0 4
+AT TParseContext__parseMatrixFields         trial 23 mode 0: stock st=0 r3=00000000 dg=894306b8 | rebuilt st=0 r3=00000000 dg=894306b8 | args 50001000 500015a0 0 500012a0 4
+AT TParseContext__parseMatrixFields         trial 24 mode 0: stock st=0 r3=00000000 dg=f6316504 | rebuilt st=0 r3=00000000 dg=f6316504 | args 50001000 500015a0 4 500012a0 1700
+AT TParseContext__parseMatrixFields         trial 25 mode 0: stock st=0 r3=00000000 dg=a6150495 | rebuilt st=0 r3=00000000 dg=a6150495 | args 50001000 50001620 2 50001260 3
+AT TParseContext__parseMatrixFields         trial 26 mode 0: stock st=0 r3=00000000 dg=6dd7f467 | rebuilt st=0 r3=00000000 dg=6dd7f467 | args 50001000 50001620 4 50001260 2
+AT TParseContext__parseMatrixFields         trial 27 mode 0: stock st=0 r3=00000000 dg=b8781723 | rebuilt st=0 r3=00000000 dg=b8781723 | args 50001000 500015a0 2 500012a0 1700
+AT TParseContext__parseMatrixFields         trial 28 mode 0: stock st=0 r3=00000000 dg=be5c485a | rebuilt st=0 r3=00000000 dg=be5c485a | args 50001000 50001620 1 50001260 1
+AT TParseContext__parseMatrixFields         trial 29 mode 0: stock st=0 r3=00000000 dg=d4b18e12 | rebuilt st=0 r3=00000000 dg=d4b18e12 | args 50001000 50001620 3 50001260 3
+RUN TParseContext__parseMatrixFields         30/30 trials ran to the end in both images (0 trials needed patches)
+IMP TParseContext__parseMatrixFields         live 30/30 trials (0 ended in a fault in both images), 607 calls, imports: malloc pthread_mutex_unlock pthread_mutex_lock
+lazystock2: 30 second stock runs skipped (trials where stock and rebuilt agreed)
+interposer: 1 of 1 functions reached at least one stubbed import in a trial that ended normally in both images
+fnfuzz: 1 functions, 30 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS

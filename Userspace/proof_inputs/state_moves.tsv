@@ -2428,3 +2428,6 @@ GLEngine	_glVertexAttrib3fARB_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H D
 GLEngine	_glVertexAttrib3dARB_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr08 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
 GLEngine	_glVertexAttrib4dARB_Comp	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr08 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
 GLEngine	_glVertexAttrib4NubARB_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr08 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glWeightdvARB_Exec	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	H Dec 27 typed-i rerun shows r3-only DT; G audit: no reader of r3; inclusive-only RETURN-UNCOMPARED-NO-CONSUMER
+libGLProgrammability	__ZN16TIntermAggregateD1Ev	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	H Dec 27 typed-i rerun shows r3-only DT; G audit: no reader of r3; inclusive-only RETURN-UNCOMPARED-NO-CONSUMER
+GLDriver	extvsBuildProgramSymbolEntries	VERIFIED-DIFFERENTIAL	RETURN-UNCOMPARED-NO-CONSUMER	H Dec 27 typed-i rerun shows r3-only DT; G audit: no reader of r3; inclusive-only RETURN-UNCOMPARED-NO-CONSUMER

@@ -1,0 +1,36 @@
+AT TParseContext__unaryOpError              trial 0 mode 0: stock st=0 r3=00000001 dg=6058dca2 | rebuilt st=0 r3=00000001 dg=6058dca2 | args 50001000 3 50001620 50001630 4
+AT TParseContext__unaryOpError              trial 1 mode 0: stock st=0 r3=00000001 dg=07190768 | rebuilt st=0 r3=00000001 dg=07190768 | args 50001000 1 500015a0 500015b0 f02
+AT TParseContext__unaryOpError              trial 2 mode 0: stock st=0 r3=50001560 dg=90b7c3b6 | rebuilt st=0 r3=50001560 dg=90b7c3b6 | args 50001000 0 50001620 50001630 87e
+AT TParseContext__unaryOpError              trial 3 mode 0: stock st=0 r3=50001560 dg=8dbfa042 | rebuilt st=0 r3=50001560 dg=8dbfa042 | args 50001000 4 50001620 50001630 5004a428
+AT TParseContext__unaryOpError              trial 4 mode 0: stock st=0 r3=50001560 dg=51f59f0f | rebuilt st=0 r3=50001560 dg=51f59f0f | args 50001000 1 50001620 50001630 0
+AT TParseContext__unaryOpError              trial 5 mode 0: stock st=0 r3=500011e0 dg=4faa8b06 | rebuilt st=0 r3=500011e0 dg=4faa8b06 | args 50001000 1 500015a0 500015b0 5
+AT TParseContext__unaryOpError              trial 6 mode 0: stock st=0 r3=00000001 dg=c0411c1f | rebuilt st=0 r3=00000001 dg=c0411c1f | args 50001000 0 50001620 50001630 0
+AT TParseContext__unaryOpError              trial 7 mode 0: stock st=0 r3=50001560 dg=df7806d0 | rebuilt st=0 r3=50001560 dg=df7806d0 | args 50001000 4 50001620 50001630 7ff
+AT TParseContext__unaryOpError              trial 8 mode 0: stock st=0 r3=00000001 dg=e290f38f | rebuilt st=0 r3=00000001 dg=e290f38f | args 50001000 3 50001620 50001630 fffffff7
+AT TParseContext__unaryOpError              trial 9 mode 0: stock st=0 r3=00000001 dg=98c9b088 | rebuilt st=0 r3=00000001 dg=98c9b088 | args 50001000 0 500015a0 500015b0 40
+AT TParseContext__unaryOpError              trial 10 mode 0: stock st=0 r3=00000001 dg=70142cf7 | rebuilt st=0 r3=00000001 dg=70142cf7 | args 50001000 4 50001620 50001630 50135494
+AT TParseContext__unaryOpError              trial 11 mode 0: stock st=0 r3=00000001 dg=302852cf | rebuilt st=0 r3=00000001 dg=302852cf | args 50001000 1 500015a0 500015b0 fffffffc
+AT TParseContext__unaryOpError              trial 12 mode 0: stock st=0 r3=00000001 dg=6789c97a | rebuilt st=0 r3=00000001 dg=6789c97a | args 50001000 4 500015a0 500015b0 f
+AT TParseContext__unaryOpError              trial 13 mode 0: stock st=0 r3=50001560 dg=96427db2 | rebuilt st=0 r3=50001560 dg=96427db2 | args 50001000 0 50001620 50001630 fffffff4
+AT TParseContext__unaryOpError              trial 14 mode 0: stock st=0 r3=00000001 dg=9e45e77e | rebuilt st=0 r3=00000001 dg=9e45e77e | args 50001000 4 50001620 50001630 7
+AT TParseContext__unaryOpError              trial 15 mode 0: stock st=0 r3=00000001 dg=8e9c5714 | rebuilt st=0 r3=00000001 dg=8e9c5714 | args 50001000 1 50001620 50001630 fffffffe
+AT TParseContext__unaryOpError              trial 16 mode 0: stock st=0 r3=50001560 dg=7fc5bf8d | rebuilt st=0 r3=50001560 dg=7fc5bf8d | args 50001000 4 50001620 50001630 0
+AT TParseContext__unaryOpError              trial 17 mode 0: stock st=0 r3=00000001 dg=e17bbc96 | rebuilt st=0 r3=00000001 dg=e17bbc96 | args 50001000 0 50001620 50001630 2
+AT TParseContext__unaryOpError              trial 18 mode 0: stock st=0 r3=00000001 dg=f8930cee | rebuilt st=0 r3=00000001 dg=f8930cee | args 50001000 1700 500015a0 500015b0 2
+AT TParseContext__unaryOpError              trial 19 mode 0: stock st=0 r3=00000001 dg=4c4f7661 | rebuilt st=0 r3=00000001 dg=4c4f7661 | args 50001000 0 50001620 50001630 5
+AT TParseContext__unaryOpError              trial 20 mode 0: stock st=0 r3=50001560 dg=aa370037 | rebuilt st=0 r3=50001560 dg=aa370037 | args 50001000 0 50001620 50001630 0
+AT TParseContext__unaryOpError              trial 21 mode 0: stock st=0 r3=500011e0 dg=314f6385 | rebuilt st=0 r3=500011e0 dg=314f6385 | args 50001000 3 500015a0 500015b0 8
+AT TParseContext__unaryOpError              trial 22 mode 0: stock st=0 r3=00000001 dg=cb97d8a6 | rebuilt st=0 r3=00000001 dg=cb97d8a6 | args 50001000 3 50001620 50001630 5
+AT TParseContext__unaryOpError              trial 23 mode 0: stock st=0 r3=00000001 dg=a4b7a015 | rebuilt st=0 r3=00000001 dg=a4b7a015 | args 50001000 1700 500015a0 500015b0 0
+AT TParseContext__unaryOpError              trial 24 mode 0: stock st=0 r3=500011e0 dg=14aca299 | rebuilt st=0 r3=500011e0 dg=14aca299 | args 50001000 1700 500015a0 500015b0 0
+AT TParseContext__unaryOpError              trial 25 mode 0: stock st=0 r3=00000001 dg=0080b5cc | rebuilt st=0 r3=00000001 dg=0080b5cc | args 50001000 1 50001620 50001630 79f87583
+AT TParseContext__unaryOpError              trial 26 mode 0: stock st=0 r3=500011e0 dg=6e5de410 | rebuilt st=0 r3=500011e0 dg=6e5de410 | args 50001000 2 500015a0 500015b0 10000
+AT TParseContext__unaryOpError              trial 27 mode 0: stock st=0 r3=00000001 dg=f62a59c1 | rebuilt st=0 r3=00000001 dg=f62a59c1 | args 50001000 4 500015a0 500015b0 0
+AT TParseContext__unaryOpError              trial 28 mode 0: stock st=0 r3=00000001 dg=7c182e26 | rebuilt st=0 r3=00000001 dg=7c182e26 | args 50001000 1 50001620 50001630 dc1b4433
+AT TParseContext__unaryOpError              trial 29 mode 0: stock st=0 r3=00000001 dg=c0bcdcca | rebuilt st=0 r3=00000001 dg=c0bcdcca | args 50001000 3 500015a0 500015b0 0
+RUN TParseContext__unaryOpError              30/30 trials ran to the end in both images (0 trials needed patches)
+IMP TParseContext__unaryOpError              live 30/30 trials (0 ended in a fault in both images), 476 calls, imports: malloc pthread_mutex_unlock pthread_mutex_lock
+lazystock2: 30 second stock runs skipped (trials where stock and rebuilt agreed)
+interposer: 1 of 1 functions reached at least one stubbed import in a trial that ended normally in both images
+fnfuzz: 1 functions, 30 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS

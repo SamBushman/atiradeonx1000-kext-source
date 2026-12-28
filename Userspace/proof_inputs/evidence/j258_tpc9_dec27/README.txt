@@ -1,0 +1,3 @@
+j258 TParseContext v3 full legs (100 trials, head+sc+rot, true-extent blocks): 8 rows stock-normal 100/100, real DT 0, sc DT 0; only globalErrorCheck hits all 5/5 blocks; every row fails rot both-normal (rebuilt st=10 on all 100 rot trials = partner crashes). Not credited. reservedErrorCheck stock-normal 0.
+j275 v4 spec 46fc9fb6 (15 rows, 30 trials): see j259_tpc_dec27/*.real.out; findFunction rebuilt st=10 vs stock st=0 on 9 trials; initializeExtensionBehavior r3 differs (50001600 vs 1a6e0002) 18 trials, digest equal.
+j259 conv120: stock st=14 (SIGALRM) persists at 120 s alarm on 1D trial 3 and 2D trials 0,7; rebuilt st=0.

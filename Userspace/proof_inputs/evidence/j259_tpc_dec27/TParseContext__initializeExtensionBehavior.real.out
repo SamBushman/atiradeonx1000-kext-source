@@ -1,0 +1,37 @@
+DT TParseContext__initializeExtensionBehavior trial 0 mode 0: stock st=0 r3=50001600 dg=ba659b7a | rebuilt st=0 r3=1a6e0002 dg=ba659b7a | args 50001000 3 440 6 0
+DT TParseContext__initializeExtensionBehavior trial 1 mode 0: stock st=0 r3=50001600 dg=4d8d502b | rebuilt st=0 r3=1a6e0002 dg=4d8d502b | args 50001000 0 0 20ceb03b 0
+AT TParseContext__initializeExtensionBehavior trial 2 mode 0: stock st=10 r3=00000000 dg=4888c4e8 | rebuilt st=10 r3=00000000 dg=4888c4e8 | args 50001000 50123e70 eb5 e07 fffffff9
+DT TParseContext__initializeExtensionBehavior trial 3 mode 0: stock st=0 r3=50001600 dg=f684b0c7 | rebuilt st=0 r3=1a6e0002 dg=f684b0c7 | args 50001000 fffffff1 b3b8cc5 0 0
+DT TParseContext__initializeExtensionBehavior trial 4 mode 0: stock st=0 r3=50001600 dg=6c5f72c6 | rebuilt st=0 r3=1a6e0002 dg=6c5f72c6 | args 50001000 fffffffa 504acac0 ffffffff 3ff
+AT TParseContext__initializeExtensionBehavior trial 5 mode 0: stock st=10 r3=00000000 dg=082d34a5 | rebuilt st=10 r3=00000000 dg=082d34a5 | args 50001000 5044d950 569 0 503e0b94
+DT TParseContext__initializeExtensionBehavior trial 6 mode 0: stock st=0 r3=50001600 dg=5fd664d6 | rebuilt st=0 r3=1a6e0002 dg=5fd664d6 | args 50001000 d6e f 3 0
+DT TParseContext__initializeExtensionBehavior trial 7 mode 0: stock st=0 r3=50001600 dg=5bd3d4be | rebuilt st=0 r3=1a6e0002 dg=5bd3d4be | args 50001000 400000 505 3ffff c39d7e51
+DT TParseContext__initializeExtensionBehavior trial 8 mode 0: stock st=0 r3=50001600 dg=b795c01d | rebuilt st=0 r3=1a6e0002 dg=b795c01d | args 50001000 919 80 fffffffb 20000000
+AT TParseContext__initializeExtensionBehavior trial 9 mode 0: stock st=10 r3=00000000 dg=692df485 | rebuilt st=10 r3=00000000 dg=692df485 | args 50001000 d8f15ba3 9259f0fa 5000ce30 fffffff6
+AT TParseContext__initializeExtensionBehavior trial 10 mode 0: stock st=10 r3=00000000 dg=f126f871 | rebuilt st=10 r3=00000000 dg=f126f871 | args 50001000 50339810 5047af30 fffffff2 f
+AT TParseContext__initializeExtensionBehavior trial 11 mode 0: stock st=10 r3=00000000 dg=fd37d8f8 | rebuilt st=10 r3=00000000 dg=fd37d8f8 | args 50001000 501a8960 0 0 80000000
+DT TParseContext__initializeExtensionBehavior trial 12 mode 0: stock st=0 r3=50001600 dg=90bb9248 | rebuilt st=0 r3=1a6e0002 dg=90bb9248 | args 50001000 0 814d1461 3 79269e05
+AT TParseContext__initializeExtensionBehavior trial 13 mode 0: stock st=10 r3=00000000 dg=56dce49a | rebuilt st=10 r3=00000000 dg=56dce49a | args 50001000 5045a9f0 8 8 0
+AT TParseContext__initializeExtensionBehavior trial 14 mode 0: stock st=10 r3=00000000 dg=d410b349 | rebuilt st=10 r3=00000000 dg=d410b349 | args 50001000 20 50147790 0 7
+DT TParseContext__initializeExtensionBehavior trial 15 mode 0: stock st=0 r3=50001600 dg=84c13a89 | rebuilt st=0 r3=1a6e0002 dg=84c13a89 | args 50001000 5004b7cc 1 503c241c 43200f11
+DT TParseContext__initializeExtensionBehavior trial 16 mode 0: stock st=0 r3=50001600 dg=41a3e57d | rebuilt st=0 r3=1a6e0002 dg=41a3e57d | args 50001000 fffffff 1ffffff fffffffa 0
+DT TParseContext__initializeExtensionBehavior trial 17 mode 0: stock st=0 r3=50001600 dg=e53e9ff2 | rebuilt st=0 r3=1a6e0002 dg=e53e9ff2 | args 50001000 0 10000 7 0
+DT TParseContext__initializeExtensionBehavior trial 18 mode 0: stock st=0 r3=50001600 dg=6bdaf7eb | rebuilt st=0 r3=1a6e0002 dg=6bdaf7eb | args 50001000 50326460 0 2de fe5
+AT TParseContext__initializeExtensionBehavior trial 19 mode 0: stock st=10 r3=00000000 dg=a43442be | rebuilt st=10 r3=00000000 dg=a43442be | args 50001000 500804c0 10000 6 cd6
+DT TParseContext__initializeExtensionBehavior trial 20 mode 0: stock st=0 r3=50001600 dg=590b7c4d | rebuilt st=0 r3=1a6e0002 dg=590b7c4d | args 50001000 10e54cbf 70136ec8 fffffff9 fffffff6
+DT TParseContext__initializeExtensionBehavior trial 21 mode 0: stock st=0 r3=50001600 dg=6f8ca46d | rebuilt st=0 r3=1a6e0002 dg=6f8ca46d | args 50001000 5036e4b8 ce4 502105d4 0
+DT TParseContext__initializeExtensionBehavior trial 22 mode 0: stock st=0 r3=50001600 dg=001be8ae | rebuilt st=0 r3=1a6e0002 dg=001be8ae | args 50001000 fffffff5 20 b 502c0ce4
+DT TParseContext__initializeExtensionBehavior trial 23 mode 0: stock st=0 r3=50001600 dg=4bed9010 | rebuilt st=0 r3=1a6e0002 dg=4bed9010 | args 50001000 e6b85860 20000 800000 1000
+AT TParseContext__initializeExtensionBehavior trial 24 mode 0: stock st=10 r3=00000000 dg=f52b44e7 | rebuilt st=10 r3=00000000 dg=f52b44e7 | args 50001000 5012a4a0 0 80000000 0
+AT TParseContext__initializeExtensionBehavior trial 25 mode 0: stock st=10 r3=00000000 dg=d361039a | rebuilt st=10 r3=00000000 dg=d361039a | args 50001000 501950d0 3 812 fffffffb
+DT TParseContext__initializeExtensionBehavior trial 26 mode 0: stock st=0 r3=50001600 dg=e6efc86e | rebuilt st=0 r3=1a6e0002 dg=e6efc86e | args 50001000 fffffff0 a 3fff ffffffff
+AT TParseContext__initializeExtensionBehavior trial 27 mode 0: stock st=10 r3=00000000 dg=fe5ae21c | rebuilt st=10 r3=00000000 dg=fe5ae21c | args 50001000 50300ba0 10 200 200
+AT TParseContext__initializeExtensionBehavior trial 28 mode 0: stock st=10 r3=00000000 dg=e2470c86 | rebuilt st=10 r3=00000000 dg=e2470c86 | args 50001000 50442860 3c2508a6 501934c8 7f
+DT TParseContext__initializeExtensionBehavior trial 29 mode 0: stock st=0 r3=50001600 dg=a867abbb | rebuilt st=0 r3=1a6e0002 dg=a867abbb | args 50001000 0 2 fffff 0
+RUN TParseContext__initializeExtensionBehavior 18/30 trials ran to the end in both images (12 trials needed patches)
+IMP TParseContext__initializeExtensionBehavior live 18/30 trials (12 ended in a fault in both images), 18 calls, imports: malloc
+DIFF TParseContext__initializeExtensionBehavior 97b9fcd8 (p->i, 30 trials: 18 differ, 12 agree) trial 0 mode 0: stock st=0 r3=50001600 f1=0000000000000000 dg=ba659b7a | rebuilt st=0 r3=1a6e0002 f1=0000000000000000 dg=ba659b7a | args 50001000 3 440 6 0 | dargs 402ee80000000000 c0c79ea492492492 0000000000000000 000fffffffffffff | calls 1/1 trace 7d7bbeff/7d7bbeff mask 0000000000000004/0000000000000004
+lazystock2: 12 second stock runs skipped (trials where stock and rebuilt agreed)
+interposer: 1 of 1 functions reached at least one stubbed import in a trial that ended normally in both images
+fnfuzz: 1 functions, 30 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL

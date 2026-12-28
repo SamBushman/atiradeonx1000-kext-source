@@ -1,0 +1,37 @@
+AT TParseContext__findFunction              trial 0 mode 0: stock st=11 r3=00000000 dg=87a1e130 | rebuilt st=10 r3=00000000 dg=87a1e130 | args 50001000 1700 500012a0 500012a0 1
+AT TParseContext__findFunction              trial 1 mode 0: stock st=31 r3=00000000 dg=81b5955d | rebuilt st=31 r3=00000000 dg=81b5955d | args 50001000 0 50001260 50001260 1700
+DT TParseContext__findFunction              trial 2 mode 0: stock st=0 r3=00000000 dg=76b69926 | rebuilt st=10 r3=00000000 dg=a681ef69 | args 50001000 4 500012a0 500012a0 4
+AT TParseContext__findFunction              trial 3 mode 0: stock st=31 r3=00000000 dg=748f5681 | rebuilt st=31 r3=00000000 dg=748f5681 | args 50001000 3 50001260 50001260 1
+DT TParseContext__findFunction              trial 4 mode 0: stock st=0 r3=00000000 dg=f216a56e | rebuilt st=10 r3=00000000 dg=09784edf | args 50001000 3 500012a0 500012a0 3
+AT TParseContext__findFunction              trial 5 mode 0: stock st=31 r3=00000000 dg=ec3b6cba | rebuilt st=31 r3=00000000 dg=ec3b6cba | args 50001000 1700 50001260 50001260 2
+AT TParseContext__findFunction              trial 6 mode 0: stock st=31 r3=00000000 dg=a38aaa0c | rebuilt st=31 r3=00000000 dg=a38aaa0c | args 50001000 3 50001260 50001260 1
+AT TParseContext__findFunction              trial 7 mode 0: stock st=11 r3=00000000 dg=c5e30b07 | rebuilt st=10 r3=00000000 dg=c5e30b07 | args 50001000 1 500012a0 500012a0 0
+AT TParseContext__findFunction              trial 8 mode 0: stock st=11 r3=00000000 dg=25e29e4f | rebuilt st=10 r3=00000000 dg=25e29e4f | args 50001000 3 500012a0 500012a0 3
+AT TParseContext__findFunction              trial 9 mode 0: stock st=10 r3=00000000 dg=9c5ce7bf | rebuilt st=10 r3=00000000 dg=9c5ce7bf | args 50001000 0 500012a0 500012a0 0
+AT TParseContext__findFunction              trial 10 mode 0: stock st=11 r3=00000000 dg=3a18e291 | rebuilt st=10 r3=00000000 dg=3a18e291 | args 50001000 3 500012a0 500012a0 1700
+AT TParseContext__findFunction              trial 11 mode 0: stock st=11 r3=00000000 dg=ee8a978a | rebuilt st=10 r3=00000000 dg=ee8a978a | args 50001000 1700 500012a0 500012a0 0
+AT TParseContext__findFunction              trial 12 mode 0: stock st=11 r3=00000000 dg=20beeaa9 | rebuilt st=10 r3=00000000 dg=20beeaa9 | args 50001000 3 500012a0 500012a0 1700
+DT TParseContext__findFunction              trial 13 mode 0: stock st=0 r3=00000000 dg=fd7208b9 | rebuilt st=10 r3=00000000 dg=42c743b2 | args 50001000 0 500012a0 500012a0 4
+AT TParseContext__findFunction              trial 14 mode 0: stock st=31 r3=00000000 dg=92719a85 | rebuilt st=31 r3=00000000 dg=92719a85 | args 50001000 0 50001260 50001260 1700
+AT TParseContext__findFunction              trial 15 mode 0: stock st=31 r3=00000000 dg=75a8a968 | rebuilt st=31 r3=00000000 dg=75a8a968 | args 50001000 1 50001260 50001260 0
+DT TParseContext__findFunction              trial 16 mode 0: stock st=0 r3=00000000 dg=5bed559a | rebuilt st=10 r3=00000000 dg=f7c63ce2 | args 50001000 0 500012a0 500012a0 3
+AT TParseContext__findFunction              trial 17 mode 0: stock st=31 r3=00000000 dg=e23b796f | rebuilt st=31 r3=00000000 dg=e23b796f | args 50001000 0 50001260 50001260 0
+AT TParseContext__findFunction              trial 18 mode 0: stock st=31 r3=00000000 dg=e3289b2f | rebuilt st=31 r3=00000000 dg=e3289b2f | args 50001000 1700 50001260 50001260 4
+DT TParseContext__findFunction              trial 19 mode 0: stock st=0 r3=00000000 dg=3fbf3ca8 | rebuilt st=10 r3=00000000 dg=fd31f585 | args 50001000 3 500012a0 500012a0 2
+AT TParseContext__findFunction              trial 20 mode 0: stock st=31 r3=00000000 dg=d962411a | rebuilt st=31 r3=00000000 dg=d962411a | args 50001000 0 50001260 50001260 1700
+AT TParseContext__findFunction              trial 21 mode 0: stock st=11 r3=00000000 dg=69a653e1 | rebuilt st=10 r3=00000000 dg=69a653e1 | args 50001000 0 500012a0 500012a0 2
+AT TParseContext__findFunction              trial 22 mode 0: stock st=31 r3=00000000 dg=e58987e6 | rebuilt st=31 r3=00000000 dg=e58987e6 | args 50001000 4 50001260 50001260 1
+AT TParseContext__findFunction              trial 23 mode 0: stock st=31 r3=00000000 dg=132f6f49 | rebuilt st=31 r3=00000000 dg=132f6f49 | args 50001000 3 50001260 50001260 1
+DT TParseContext__findFunction              trial 24 mode 0: stock st=0 r3=00000000 dg=b1ffe48a | rebuilt st=10 r3=00000000 dg=b384fc8a | args 50001000 4 500012a0 500012a0 3
+AT TParseContext__findFunction              trial 25 mode 0: stock st=11 r3=00000000 dg=e652ecb6 | rebuilt st=10 r3=00000000 dg=e652ecb6 | args 50001000 0 500012a0 500012a0 1700
+DT TParseContext__findFunction              trial 26 mode 0: stock st=0 r3=00000000 dg=56908384 | rebuilt st=10 r3=00000000 dg=e45be236 | args 50001000 0 500012a0 500012a0 2
+DT TParseContext__findFunction              trial 27 mode 0: stock st=0 r3=00000000 dg=1baa7fd8 | rebuilt st=10 r3=00000000 dg=44e91be8 | args 50001000 4 500012a0 500012a0 3
+DT TParseContext__findFunction              trial 28 mode 0: stock st=0 r3=00000000 dg=58686657 | rebuilt st=10 r3=00000000 dg=80bb169c | args 50001000 0 500012a0 500012a0 4
+AT TParseContext__findFunction              trial 29 mode 0: stock st=31 r3=00000000 dg=3ac7f9fb | rebuilt st=31 r3=00000000 dg=3ac7f9fb | args 50001000 0 50001260 50001260 0
+RUN TParseContext__findFunction              0/30 trials ran to the end in both images (18 trials needed patches)
+IMP TParseContext__findFunction              live 0/30 trials (13 ended in a fault in both images), 0 calls, imports: -
+DIFF TParseContext__findFunction              97b9da08 (pippii->i, 30 trials: 9 differ, 21 agree) trial 2 mode 0: stock st=0 r3=00000000 f1=0000000000000000 dg=76b69926 | rebuilt st=10 r3=00000000 f1=0000000000000000 dg=a681ef69 | args 50001000 4 500012a0 500012a0 4 | dargs c0b2c4db6db6db6e 0000000000000001 0000000000000000 fe37e43c8800759c | calls 5/0 trace 09718d1b/00000000 mask 000000000000001c/0000000000000000
+lazystock2: 21 second stock runs skipped (trials where stock and rebuilt agreed)
+interposer: 0 of 1 functions reached at least one stubbed import in a trial that ended normally in both images
+fnfuzz: 1 functions, 30 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL

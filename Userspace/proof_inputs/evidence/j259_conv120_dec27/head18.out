@@ -1,0 +1,8 @@
+AT _gleConvolutionFilter1D                  trial 0 mode 0: stock st=0 r3=00000000 dg=451319f3 | rebuilt st=0 r3=00000000 dg=451319f3 | args 2000 fffffff5 d1d2f8b6 0 0
+DT _gleConvolutionFilter1D                  trial 1 mode 0: stock st=0 r3=00003a4a dg=988cd2e6 | rebuilt st=0 r3=02e26000 dg=988cd2e6 | args fffffff2 366268fb 5c805350 20000 0
+DT _gleConvolutionFilter1D                  trial 2 mode 0: stock st=0 r3=0000e6f5 dg=95a99b99 | rebuilt st=0 r3=01b00f50 dg=95a99b99 | args fcf4a3e8 b fffffffb 40000000 1000
+DT _gleConvolutionFilter1D                  trial 3 mode 0: stock st=14 r3=00000000 dg=b9340df6 | rebuilt st=0 r3=00000000 dg=b9340df6 | args 3ffffff 50006238 50010a88 fffffff4 1ffffff
+DT _gleConvolutionFilter1D                  trial 4 mode 0: stock st=0 r3=00000000 dg=9af275bd | rebuilt st=0 r3=02e26000 dg=9af275bd | args fffffff1 0 5000b468 e30c67b5 b
+DIFF _gleConvolutionFilter1D                  d3be8 (niiniii->i, 5 trials: 4 differ, 1 agree) trial 1 mode 0: stock st=0 r3=00003a4a f1=0000000000000000 dg=988cd2e6 | rebuilt st=0 r3=02e26000 f1=0000000000000000 dg=988cd2e6 | args fffffff2 366268fb 5c805350 20000 0 | dargs 3fe0000000000000 c01e000000000000 0000000000000000 c015000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+fnfuzz: 1 functions, 5 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL

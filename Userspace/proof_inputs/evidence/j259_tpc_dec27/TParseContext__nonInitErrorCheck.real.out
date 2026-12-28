@@ -1,0 +1,36 @@
+AT TParseContext__nonInitErrorCheck         trial 0 mode 0: stock st=10 r3=00000000 dg=15ecac5f | rebuilt st=10 r3=00000000 dg=15ecac5f | args 50001000 2 500015a0 50001e40 efcf6b5a
+AT TParseContext__nonInitErrorCheck         trial 1 mode 0: stock st=0 r3=00000001 dg=00b476fc | rebuilt st=0 r3=00000001 dg=00b476fc | args 50001000 1 50001620 50001e80 f
+AT TParseContext__nonInitErrorCheck         trial 2 mode 0: stock st=0 r3=00000001 dg=fb7ebca0 | rebuilt st=0 r3=00000001 dg=fb7ebca0 | args 50001000 3 50001620 50001e80 502fad30
+AT TParseContext__nonInitErrorCheck         trial 3 mode 0: stock st=10 r3=00000000 dg=83fa73c0 | rebuilt st=10 r3=00000000 dg=83fa73c0 | args 50001000 2 500015a0 50001e40 50218ac0
+AT TParseContext__nonInitErrorCheck         trial 4 mode 0: stock st=0 r3=00000001 dg=4a482d0d | rebuilt st=0 r3=00000001 dg=4a482d0d | args 50001000 1700 50001620 50001e80 2
+AT TParseContext__nonInitErrorCheck         trial 5 mode 0: stock st=0 r3=00000001 dg=80006805 | rebuilt st=0 r3=00000001 dg=80006805 | args 50001000 3 50001620 50001e80 0
+AT TParseContext__nonInitErrorCheck         trial 6 mode 0: stock st=10 r3=00000000 dg=84c11b33 | rebuilt st=10 r3=00000000 dg=84c11b33 | args 50001000 4 500015a0 50001e40 5022eb30
+AT TParseContext__nonInitErrorCheck         trial 7 mode 0: stock st=0 r3=00000001 dg=fb4f4a24 | rebuilt st=0 r3=00000001 dg=fb4f4a24 | args 50001000 1 50001620 50001e80 46d3c554
+AT TParseContext__nonInitErrorCheck         trial 8 mode 0: stock st=10 r3=00000000 dg=c7641e81 | rebuilt st=10 r3=00000000 dg=c7641e81 | args 50001000 4 500015a0 50001e40 5035ed20
+AT TParseContext__nonInitErrorCheck         trial 9 mode 0: stock st=10 r3=00000000 dg=44347746 | rebuilt st=10 r3=00000000 dg=44347746 | args 50001000 4 500015a0 50001e40 501eaec0
+AT TParseContext__nonInitErrorCheck         trial 10 mode 0: stock st=0 r3=00000001 dg=0257b097 | rebuilt st=0 r3=00000001 dg=0257b097 | args 50001000 2 50001620 50001e80 0
+AT TParseContext__nonInitErrorCheck         trial 11 mode 0: stock st=10 r3=00000000 dg=b48781c6 | rebuilt st=10 r3=00000000 dg=b48781c6 | args 50001000 1700 500015a0 50001e40 d
+AT TParseContext__nonInitErrorCheck         trial 12 mode 0: stock st=10 r3=00000000 dg=62660a7f | rebuilt st=10 r3=00000000 dg=62660a7f | args 50001000 3 500015a0 50001e40 500b3f50
+AT TParseContext__nonInitErrorCheck         trial 13 mode 0: stock st=0 r3=00000001 dg=96100492 | rebuilt st=0 r3=00000001 dg=96100492 | args 50001000 3 50001620 50001e80 5ad8e5bb
+AT TParseContext__nonInitErrorCheck         trial 14 mode 0: stock st=10 r3=00000000 dg=1f59be2a | rebuilt st=10 r3=00000000 dg=1f59be2a | args 50001000 2 500015a0 50001e40 d
+AT TParseContext__nonInitErrorCheck         trial 15 mode 0: stock st=10 r3=00000000 dg=365aa743 | rebuilt st=10 r3=00000000 dg=365aa743 | args 50001000 504bb600 500015a0 50001e40 e55f87d1
+AT TParseContext__nonInitErrorCheck         trial 16 mode 0: stock st=10 r3=00000000 dg=3ed0acb4 | rebuilt st=10 r3=00000000 dg=3ed0acb4 | args 50001000 1 500015a0 50001e40 50394808
+AT TParseContext__nonInitErrorCheck         trial 17 mode 0: stock st=0 r3=00000001 dg=df61e22e | rebuilt st=0 r3=00000001 dg=df61e22e | args 50001000 0 50001620 50001e80 7ffff
+AT TParseContext__nonInitErrorCheck         trial 18 mode 0: stock st=10 r3=00000000 dg=6528db54 | rebuilt st=10 r3=00000000 dg=6528db54 | args 50001000 2 500015a0 50001e40 502bb950
+AT TParseContext__nonInitErrorCheck         trial 19 mode 0: stock st=10 r3=00000000 dg=18947d91 | rebuilt st=10 r3=00000000 dg=18947d91 | args 50001000 1700 500015a0 50001e40 5038e100
+AT TParseContext__nonInitErrorCheck         trial 20 mode 0: stock st=10 r3=00000000 dg=860ce796 | rebuilt st=10 r3=00000000 dg=860ce796 | args 50001000 50193940 500015a0 50001e40 10
+AT TParseContext__nonInitErrorCheck         trial 21 mode 0: stock st=0 r3=00000001 dg=918a2477 | rebuilt st=0 r3=00000001 dg=918a2477 | args 50001000 3 50001620 50001e80 e
+AT TParseContext__nonInitErrorCheck         trial 22 mode 0: stock st=0 r3=00000001 dg=1ea5824f | rebuilt st=0 r3=00000001 dg=1ea5824f | args 50001000 1700 50001620 50001e80 50212070
+AT TParseContext__nonInitErrorCheck         trial 23 mode 0: stock st=0 r3=00000001 dg=47e44c96 | rebuilt st=0 r3=00000001 dg=47e44c96 | args 50001000 0 50001620 50001e80 200
+AT TParseContext__nonInitErrorCheck         trial 24 mode 0: stock st=10 r3=00000000 dg=86841011 | rebuilt st=10 r3=00000000 dg=86841011 | args 50001000 1700 500015a0 50001e40 bdd2d913
+AT TParseContext__nonInitErrorCheck         trial 25 mode 0: stock st=0 r3=00000001 dg=40fde39f | rebuilt st=0 r3=00000001 dg=40fde39f | args 50001000 1 50001620 50001e80 20000
+AT TParseContext__nonInitErrorCheck         trial 26 mode 0: stock st=0 r3=00000001 dg=2b00e9bd | rebuilt st=0 r3=00000001 dg=2b00e9bd | args 50001000 2 50001620 50001e80 50051ec4
+AT TParseContext__nonInitErrorCheck         trial 27 mode 0: stock st=0 r3=00000001 dg=8f82ea36 | rebuilt st=0 r3=00000001 dg=8f82ea36 | args 50001000 1 50001620 50001e80 fffffffb
+AT TParseContext__nonInitErrorCheck         trial 28 mode 0: stock st=10 r3=00000000 dg=506ef2b5 | rebuilt st=10 r3=00000000 dg=506ef2b5 | args 50001000 1 500015a0 50001e40 10000
+AT TParseContext__nonInitErrorCheck         trial 29 mode 0: stock st=10 r3=00000000 dg=7de42e7f | rebuilt st=10 r3=00000000 dg=7de42e7f | args 50001000 50278a00 500015a0 50001e40 0
+RUN TParseContext__nonInitErrorCheck         14/30 trials ran to the end in both images (3 trials needed patches)
+IMP TParseContext__nonInitErrorCheck         live 14/30 trials (16 ended in a fault in both images), 288 calls, imports: malloc pthread_mutex_unlock pthread_mutex_lock
+lazystock2: 30 second stock runs skipped (trials where stock and rebuilt agreed)
+interposer: 1 of 1 functions reached at least one stubbed import in a trial that ended normally in both images
+fnfuzz: 1 functions, 30 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS

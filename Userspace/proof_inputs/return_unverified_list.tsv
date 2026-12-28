@@ -72,7 +72,6 @@ GLDriver	arbEmitRecord3Src_op04
 GLDriver	arbEmitRecord3Src_op0b
 GLDriver	arbEmitRecord3Src_op0c
 GLDriver	disjointSetFindRoot
-GLDriver	extvsBuildProgramSymbolEntries
 GLDriver	ffvpInitBuilderOutputSlots
 GLDriver	ffvpInitContextState
 GLDriver	ffvpSetOutputRoute
@@ -314,7 +313,6 @@ GLEngine	_glVertexAttrib4uivARB_Exec
 GLEngine	_glVertexAttrib4uivARB_ListExec
 GLEngine	_glVertexBlendARB_ListExec
 GLEngine	_glWeightARB_ListExec
-GLEngine	_glWeightdvARB_Exec
 GLEngine	_glWeightfvARB_Exec
 GLEngine	_glWeightsvARB_Exec
 GLEngine	_glWeightubvARB_Exec
@@ -837,7 +835,6 @@ libGLProgrammability	__ZN14TPoolAllocatorC4Ebii
 libGLProgrammability	__ZN14TPoolAllocatorD4Ev
 libGLProgrammability	__ZN16ParseSymbolTableC4Ej
 libGLProgrammability	__ZN16TIntermAggregateD0Ev
-libGLProgrammability	__ZN16TIntermAggregateD1Ev
 libGLProgrammability	__ZN16TIntermSelectionD0Ev
 libGLProgrammability	__ZN16TIntermSelectionD1Ev
 libGLProgrammability	__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_
