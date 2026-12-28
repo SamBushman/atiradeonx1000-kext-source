@@ -1,0 +1,3 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict
+_gleModifyPixelDepth	200	0	200	0	200	182	6/6	-	PASS
+_gleModifyPixelR	200	0	140	0	200	140	11/11	-	fail-partner-only
