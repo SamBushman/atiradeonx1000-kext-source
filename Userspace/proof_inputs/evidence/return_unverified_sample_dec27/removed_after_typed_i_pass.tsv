@@ -70,3 +70,11 @@ GLEngine	_gleLoadForOptionsNO
 GLEngine	_gleLoadMatrixd
 GLEngine	_gleMultMatrix
 GLEngine	_gliDestroyRendererInfo
+GLDriver	Compiler__clearOptionBit
+GLDriver	Compiler__resetPerStageState
+GLDriver	Compiler__setDefaultOptions
+GLDriver	HwLimits__dtor_10db58
+GLDriver	IRInst__storeInvertedDestMask
+GLDriver	IRVertexFetch__initSemantics
+GLDriver	SelectWord__clearReferencedLanes
+GLDriver	noop_e0ea0

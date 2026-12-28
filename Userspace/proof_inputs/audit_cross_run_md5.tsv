@@ -24,7 +24,6 @@ GLDriver	CompileInput__getIntConstCount	PROVEN-SEMANTIC	tier2-stream-identical	b
 GLDriver	CompileInput__readBoolConst	PROVEN-SEMANTIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	CompileInput__readIntConst	PROVEN-SEMANTIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	Compiler__bumpStatsCounter100	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
-GLDriver	Compiler__clearOptionBit	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	Compiler__getFailureCode	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	Compiler__isCurrentHandle	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	Compiler__nextNegativeValueNumber	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
@@ -32,11 +31,9 @@ GLDriver	Compiler__nextValueNumber	PROVEN-STATIC	tier2-stream-identical	bb5744bd
 GLDriver	Compiler__noteUnrollCount	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	Compiler__propagateFlag5a1Bit1	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	Compiler__resetOutputBufferState	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
-GLDriver	Compiler__resetPerStageState	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	Compiler__resetValueNumbers	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	Compiler__selectBlockByProgramFlags	PROVEN-SEMANTIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	Compiler__selectEntry534ByProgramFlags	PROVEN-SEMANTIC	INSUFFICIENT	bb5744bd:0	0
-GLDriver	Compiler__setDefaultOptions	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	Compiler__setOptionBit	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	Compiler__setSamplerCaps	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	Compiler__setTableEntry534	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
@@ -71,7 +68,6 @@ GLDriver	IRInst__readLastOperand	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0
 GLDriver	IRInst__restoreCounters	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	IRInst__saveCounters	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	IRInst__scaleByOutputScale	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
-GLDriver	IRInst__storeInvertedDestMask	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	IRInst__unlinkAndClearFlag0	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	IRInst__useCount	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	IRInst__vslot28_hasFlag0x4000AndClass0x24	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
@@ -82,7 +78,6 @@ GLDriver	IRLoadInterp__setLaneKindAndIndex	PROVEN-SEMANTIC	INSUFFICIENT	bb5744bd
 GLDriver	IROperand__copyModifiersAndSelect	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	IROperand__copyRegisterAndSelect	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	IROperand__setModifierBits	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
-GLDriver	IRVertexFetch__initSemantics	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	Inst__operandModifiersAndSelectMatch	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	InterferenceGraph__resolveNode	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	InterferenceGraph__storeAliasEntry	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0

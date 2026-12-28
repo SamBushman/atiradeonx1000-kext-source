@@ -1,0 +1,9 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+5	Compiler__clearOptionBit	1	1	-	-
+6	Compiler__setDefaultOptions	80	80	-	-
+7	noop_e0ea0	1	1	-	-
+8	Compiler__resetPerStageState	4	4	-	-
+9	SelectWord__clearReferencedLanes	9	9	-	-
+11	IRInst__storeInvertedDestMask	7	7	-	-
+12	IRVertexFetch__initSemantics	2	2	-	-
+13	HwLimits__dtor_10db58	2	2	-	-

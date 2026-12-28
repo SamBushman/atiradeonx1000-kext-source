@@ -10,12 +10,8 @@ GLDriver	Arena__alloc
 GLDriver	Arena__allocZeroed
 GLDriver	Arena__free
 GLDriver	BitSet__clearBit
-GLDriver	Compiler__clearOptionBit
-GLDriver	Compiler__resetPerStageState
-GLDriver	Compiler__setDefaultOptions
 GLDriver	DListNode__init
 GLDriver	FudoPs__vslot96_installHardwareTables
-GLDriver	HwLimits__dtor_10db58
 GLDriver	HwLimits__installDefaults
 GLDriver	IRInst__applyAbsModifier
 GLDriver	IRInst__applyNegateModifier
@@ -23,8 +19,6 @@ GLDriver	IRInst__clampOutputValue
 GLDriver	IRInst__getOperandRecord
 GLDriver	IRInst__getOperandSource
 GLDriver	IRInst__resetFields
-GLDriver	IRInst__storeInvertedDestMask
-GLDriver	IRVertexFetch__initSemantics
 GLDriver	KhanPs__vslot21_appendRegisterBinding
 GLDriver	KhanPs__vslot96_installHardwareTables
 GLDriver	KhanVs__vslot21_appendRegisterBinding
@@ -56,7 +50,6 @@ GLDriver	R520MachineAssembler__vslot79_setTexCompareFlags
 GLDriver	R520MachineAssembler__writeHeaderRecord
 GLDriver	RegAlloc__clearBit430
 GLDriver	SelectWord__clearReadComponents
-GLDriver	SelectWord__clearReferencedLanes
 GLDriver	SelectWord__compose
 GLDriver	TempValue__ctor_124938
 GLDriver	TempValue__ctor_124e04
@@ -104,7 +97,6 @@ GLDriver	laneBytes__mapTwoThreeToOne
 GLDriver	laneMask__fromSelectBytes
 GLDriver	laneMask__fromUsedLanes
 GLDriver	lanesToRgbMask
-GLDriver	noop_e0ea0
 GLDriver	recordMarkPairEmitted
 GLDriver	regBindingClear
 GLDriver	setSelectedConstantWord

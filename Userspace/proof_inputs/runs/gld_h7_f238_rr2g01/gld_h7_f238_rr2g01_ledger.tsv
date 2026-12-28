@@ -1,0 +1,9 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b090
+5	Compiler__clearOptionBit	e07b8	f3100	36	0	i	-
+6	Compiler__setDefaultOptions	e0850	f31c0	1112	0	i	-
+7	noop_e0ea0	e0ea0	f38a0	28	iiiiiiii	i	-
+8	Compiler__resetPerStageState	e13b4	f3dc0	152	0	i	-
+9	SelectWord__clearReferencedLanes	f32cc	106400	116	pn	i	-
+11	IRInst__storeInvertedDestMask	f472c	107a00	124	0	i	-
+12	IRVertexFetch__initSemantics	104330	117b40	52	0	i	-
+13	HwLimits__dtor_10db58	10db58	1215e0	128	p	i	-
