@@ -1,0 +1,4 @@
+h7_f351_DrawRangeElements_bf290	_glDrawRangeElements_Exec	100	0	78	0	22	22	16/16	-	PASS
+h7_f351_DrawRangeElements_CVA_bebe0	_glDrawRangeElements_CVA_Exec	100	0	77	0	68	45	16/16	-	PASS
+h7_f351_DrawRangeElements_CVA_beca0	_glDrawRangeElements_CVA_Exec	100	0	77	0	68	45	16/16	-	PASS
+h7_f351_DrawRangeElements_CVA_bf290	_glDrawRangeElements_CVA_Exec	100	0	77	0	0	0	16/16	-	fail

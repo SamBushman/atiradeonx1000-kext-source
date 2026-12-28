@@ -1,0 +1,4 @@
+DIFF	gleng_h7_f355_ti	_glLogicOp_Exec
+DIFF	gleng_h7_f355_ti	_glMapGrid2d_Exec
+ROTDIFF	gleng_h7_f355_ti	_glLineWidth_Exec
+ROTDIFF	gleng_h7_f355_ti	_glPixelZoom_Exec

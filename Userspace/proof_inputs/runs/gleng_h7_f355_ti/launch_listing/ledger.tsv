@@ -1,0 +1,5 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+22015	_glLineWidth_Exec	3a2dc	408d0	112	id	i
+22023	_glLogicOp_Exec	6d924	7a3a0	88	nn	i
+22126	_glMapGrid2d_Exec	75da8	848d0	212	iiiiiiiddddddddddddd	i
+22066	_glPixelZoom_Exec	7e078	8d530	156	idd	i
