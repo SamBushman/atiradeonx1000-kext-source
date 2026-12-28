@@ -1,0 +1,3 @@
+ROTDIFF	gleng_h7_f360_02	_glLoadIdentity_ListExec
+ROTDIFF	gleng_h7_f360_02	_glLoadTransposeMatrixf_ListExec
+ROTDIFF	gleng_h7_f360_02	_glPopMatrix_ListExec

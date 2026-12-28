@@ -1,0 +1,19 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+30022	_glLoadIdentity_ListExec	773ec	80ad0	36	iddddddddd	i
+30023	_glLoadTransposeMatrixf_ListExec	77720	85f60	36	iidddddddd	i
+30024	_glMap1Color_ListExec	6dadc	7a610	156	iidddddddd	i
+30025	_glMap1Index_ListExec	6db78	7a6b0	128	iidddddddd	i
+30026	_glMap1Normal_ListExec	6dbf8	7a740	140	iidddddddd	i
+30027	_glMap1Texture1_ListExec	6dc84	7a7e0	128	iidddddddd	i
+30028	_glMap1Texture2_ListExec	6dd04	7a870	140	iidddddddd	i
+30029	_glMap1Texture3_ListExec	6dd90	7a900	140	iidddddddd	i
+30030	_glMap1Vertex3_ListExec	6d9b4	7a4d0	140	iidddddddd	i
+30031	_glMap1Vertex4_ListExec	6da40	7a570	156	iidddddddd	i
+30032	_glMap2Index_ListExec	6fbd0	7cc10	168	iidddddddd	i
+30033	_glMap2Normal_ListExec	6fc78	7ccd0	180	iidddddddd	i
+30034	_glMap2Texture1_ListExec	6fd2c	7cd90	168	iidddddddd	i
+30035	_glMap2Texture3_ListExec	6fe8c	7cf00	180	iidddddddd	i
+30036	_glMap2VertexAttrib1ARB_ListExec	70008	7d080	200	iidddddddd	i
+30037	_glMap2VertexAttrib2ARB_ListExec	700d0	7d150	208	iidddddddd	i
+30038	_glMap2VertexAttrib3ARB_ListExec	701a0	7d220	216	iidddddddd	i
+30043	_glPopMatrix_ListExec	45338	49610	36	iddddddddd	i

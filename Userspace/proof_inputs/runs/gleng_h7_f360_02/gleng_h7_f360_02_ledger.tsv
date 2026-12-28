@@ -1,0 +1,4 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+30022	_glLoadIdentity_ListExec	773ec	80ad0	36	iddddddddd	i
+30023	_glLoadTransposeMatrixf_ListExec	77720	85f60	36	iidddddddd	i
+30043	_glPopMatrix_ListExec	45338	49610	36	iddddddddd	i
