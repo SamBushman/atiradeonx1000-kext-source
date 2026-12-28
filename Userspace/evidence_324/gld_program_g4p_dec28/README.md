@@ -14,3 +14,7 @@ Result: 13 of 101 rows reach >=20 stock-normal trials (g3p spec: 11). 87 LOW-INF
 - Program__splitExports COVERAGE-GAP 100 7/46
 - Program__trimOutputChain COVERAGE-GAP 74 1/4
 - Program__tryEliminateRedundantCopy COVERAGE-GAP 100 4/53
+
+## Dec 28 ~10:15 G5: gen4_Program_pw.spec (freeWorkArrays, isPreassignedHwReg)
+spec md5 deece604743a92cd4ef02b955d0141d8 (gen4_Program header types + PW_*/PH_* overlay; lint ok), ledger led_pw.tsv md5 02e3bba77956759f7c8c86157636d368, blocks_pw.tsv (ledger-size blocks; regenerate with --extent).
+Emulator (not a credit, 100 trials): isPreassignedHwReg stock-normal 81, rot DT 81, rot both-normal 81, 5/5 blocks (partner freeWorkArrays; model: prog+0x430 -> bitset, inst+0x14 has 0x40, inst+0x94 = register index). freeWorkArrays 10/10 blocks, sn 100, but with partner isPreassignedHwReg rot both-normal only 7 (the partner needs a second arg; faults), with partners ctor_ee29c / isTrivialBranchRegion / pinInputRegisters rot DT 0 in the emulator (the free path memsets the shared arena only on the first free of each pointer; model: arena share PW_ARENA with self 0x14 0 and flag 0x28 = 1, +0x394/+0x398/+0x39c ptr PW_ARENA). Try ledger orders on the native G5; do not expect credit for freeWorkArrays without a partner that shares the arg shape.

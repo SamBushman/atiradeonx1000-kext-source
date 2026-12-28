@@ -19,7 +19,7 @@ def parse(f):
 res={}
 for r in sorted(glob.glob(runs+'/*/')):
     run=os.path.basename(r.rstrip('/'))
-    if not re.search(r'f36[0-3]|f354|f369|f37[0-2]|f304_sib_g07|f350_h8t|f359',run): continue
+    if not re.search(os.environ.get('RUNRE', r'f36[0-3]|f354|f369|f37[0-9]|f38[0-9]|f304_sib_g07|f350_h8t|f359'),run): continue
     led=r+'launch_listing/ledger.tsv'
     if not os.path.exists(led):
         g=glob.glob(r+'*_ledger.tsv'); led=g[0] if g else None
