@@ -1,0 +1,91 @@
+
+warning: --arch option not supported in this gdb.
+Reading symbols for shared libraries .. done
+Reading symbols for shared libraries . done
+Reading symbols for shared libraries ............ done
+Reading symbols for shared libraries . done
+stock R520MachineAssembler__setRsColorFields at 0x1ebc094 trial 179
+
+Program received signal EXC_BAD_ACCESS, Could not access memory.
+Reason: KERN_PROTECTION_FAILURE at address: 0x029812d8
+0x01ebc0a0 in gldGetString ()
+#0  0x01ebc0a0 in gldGetString ()
+#1  0x00012c2c in child ()
+#2  0x000148c4 in main ()
+r0             0x1	1
+r1             0xbfffe780	3221219200
+r2             0x52	82
+r3             0x50001000	1342181376
+r4             0x3e029812d8	266331493080
+r5             0x10	16
+r6             0x0	0
+r7             0x50011d74	1342250356
+r8             0x9	9
+r9             0x0	0
+r10            0x4486bb6b	1149680491
+r11            0xbffff8a0	3221223584
+r12            0x1ebc094	32227476
+r13            0x0	0
+r14            0x0	0
+r15            0x0	0
+r16            0x0	0
+r17            0x0	0
+r18            0x0	0
+r19            0x0	0
+r20            0x1c05000	29380608
+r21            0x1ebc094	32227476
+r22            0xbffff82c	3221223468
+r23            0x0	0
+r24            0x3f0287ec	1057130476
+r25            0x3f019074	1057067124
+r26            0x50001000	1342181376
+r27            0x50012000	1342251008
+r28            0x8000	32768
+r29            0xbffffb8a	3221224330
+r30            0x173e8	95208
+r31            0x118e8	71912
+pc             0x1ebc0a0	32227488
+ps             0x100000000000f030	1152921504606908464
+cr             0x22000442	570426434
+lr             0x12c2c	76844
+ctr            0x1ebc094	32227476
+xer            0x0	0
+mq             0x0	0
+fpscr          0x82008000	2181070848
+vscr           0x10000	65536
+vrsave         0x0	0
+0x1ebc088 <gldGetString+1465912>:	lmw     r26,-24(r1)
+0x1ebc08c <gldGetString+1465916>:	mtlr    r0
+0x1ebc090 <gldGetString+1465920>:	blr
+0x1ebc094 <gldGetString+1465924>:	lwz     r9,168(r3)
+0x1ebc098 <gldGetString+1465928>:	mulli   r4,r4,72
+0x1ebc09c <gldGetString+1465932>:	li      r0,1
+0x1ebc0a0 <gldGetString+1465936>:	stwx    r0,r9,r4
+0x1ebc0a4 <gldGetString+1465940>:	lwz     r2,168(r3)
+0x1ebc0a8 <gldGetString+1465944>:	add     r2,r4,r2
+0x1ebc0ac <gldGetString+1465948>:	stb     r5,10(r2)
+0x1ebc0b0 <gldGetString+1465952>:	lwz     r9,168(r3)
+0x1ebc0b4 <gldGetString+1465956>:	add     r9,r4,r9
+The DYLD shared library state has been initialized from the executable's shared library information.  All symbols should be present, but the addresses of some symbols may move when the program is executed, as DYLD may relocate library load addresses if necessary.
+                                              Requested State Current State
+Num Basename                    Type Address         Reason | | Source     
+  | |                              | |                    | | | |          
+  1 dyld                           - 0x8fe00000        dyld Y Y /usr/lib/dyld at 0x8fe00000 (offset 0x0) with prefix "__dyld_"
+  2 libmathCommon.A.dylib          - 0x90214000        dyld Y Y /usr/lib/system/libmathCommon.A.dylib at 0x90214000 (offset 0x0)
+  3 libSystem.B.dylib              - 0x90000000        dyld Y Y /usr/lib/libSystem.B.dylib at 0x90000000 (offset 0x0)
+                                          (commpage objfile is) /usr/lib/libSystem.B.dylib[LC_SEGMENT.__DATA.__commpage]
+  4 fnfuzz_cov                     - 0x1000            exec Y Y /Volumes/Test HD/rung3/proof_h/cov/fnfuzz_cov (offset 0x0)
+  5 libgcc_s.1.dylib               - 0x91434000        dyld Y Y /usr/lib/libgcc_s.1.dylib at 0x91434000 (offset 0x0)
+  6 libstdc++.6.0.4.dylib          - 0x94c1d000        dyld Y Y /usr/lib/libstdc++.6.0.4.dylib at 0x94c1d000 (offset 0x0)
+  7 libGLProgrammability.dylib     - 0x2808000         dyld Y Y /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGLProgrammability.dylib at 0x2808000 (offset 0x2808000)
+  8 libGLImage.dylib               - 0x9455d000        dyld Y Y /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGLImage.dylib at 0x9455d000 (offset 0x0)
+  9 libicucore.A.dylib             - 0x908e0000        dyld Y Y /usr/lib/libicucore.A.dylib at 0x908e0000 (offset 0x0)
+ 10 libauto.dylib                  - 0x90b72000        dyld Y Y /usr/lib/libauto.dylib at 0x90b72000 (offset 0x0)
+ 11 libobjc.A.dylib                - 0x90a3c000        dyld Y Y /usr/lib/libobjc.A.dylib at 0x90a3c000 (offset 0x0)
+                                          (commpage objfile is) /usr/lib/libobjc.A.dylib[LC_SEGMENT.__DATA.__commpage]
+ 12 CoreFoundation                 F 0x907bb000        dyld Y Y /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation at 0x907bb000 (offset 0x0)
+ 13 SystemConfiguration            F 0x913f9000        dyld Y Y /System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration at 0x913f9000 (offset 0x0)
+ 14 libz.1.2.3.dylib               - 0x91112000        dyld Y Y /usr/lib/libz.1.2.3.dylib at 0x91112000 (offset 0x0)
+ 15 IOKit                          F 0x90aea000        dyld Y Y /System/Library/Frameworks/IOKit.framework/Versions/A/IOKit at 0x90aea000 (offset 0x0)
+ 16 gld_ATIRadeonX1000GLDriver     - 0x1d1d000         dyld Y Y /Library/ATIRadeonX1000-Rebuilt/stock/gld_ATIRadeonX1000GLDriver at 0x1d1d000 (offset 0x1d1d000)
+ 17 ATIRadeonX1000GLDriver_renamed - 0x2922000         dyld Y Y /Volumes/Test HD/rung3/gld_78b9ceda/gld_link/ATIRadeonX1000GLDriver_renamed at 0x2922000 (offset 0x2922000)

@@ -1,0 +1,14 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+14	_glWindowPos2d_CompExec	b19cc	c8180	80	idd	i	-
+15	_glWindowPos3d_CompExec	b1bb8	c8370	96	iddd	i	-
+17	_glWindowPos2f_CompExec	b1da0	c9f40	80	idd	i	-
+19	_glWindowPos3f_CompExec	b1f64	ca100	96	iddd	i	-
+21	_glWindowPos2i_CompExec	b21b4	cb240	64	iii	i	-
+22	_glWindowPos3i_CompExec	b24ac	cb590	72	iiii	i	-
+23	_glWindowPos3iv_CompExec	b2654	cb780	56	ii	i	-
+24	_glWindowPos2s_CompExec	b27b0	cb910	64	iii	i	-
+29	_glCombinerParameterfNV_CompExec	b4328	cc800	72	iid	i	-
+31	_glCombinerParameteriNV_CompExec	b43b0	cc890	64	iii	i	-
+33	_glCombinerOutputNV_CompExec	b4450	cc930	140	iiiiiiiinnn	i	-
+37	_gleFeedbackBitmap	cc0d0	e68b0	72	ii	i	-
+38	_LFSParserFree	cf0a0	e9560	48	i	i	-

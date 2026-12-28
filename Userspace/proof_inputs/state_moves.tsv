@@ -2562,3 +2562,14 @@ GLEngine	_glWeightuivARB_Exec	NOT-ESTABLISHED	RETURN-UNCOMPARED-NO-CONSUMER	H De
 GLEngine	_glWeightusvARB_Exec	NOT-ESTABLISHED	RETURN-UNCOMPARED-NO-CONSUMER	H Dec 27 G audit rchain (f852dd9f0): rerun DT r3-only, all chain terminals SLOT-ONLY/overwritten, no reader of r3
 GLEngine	_gleGetSeparableFilter	NOT-ESTABLISHED	RETURN-UNCOMPARED-NO-CONSUMER	H Dec 27 G audit rchain (f852dd9f0): rerun DT r3-only, all chain terminals SLOT-ONLY/overwritten, no reader of r3
 GLEngine	_gleInvertMatrices	NOT-ESTABLISHED	RETURN-UNCOMPARED-NO-CONSUMER	H Dec 27 G audit rchain (f852dd9f0): rerun DT r3-only, all chain terminals SLOT-ONLY/overwritten, no reader of r3
+GLEngine	_glWindowPos2d_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr09 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glWindowPos3d_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr09 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glWindowPos2f_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr09 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glWindowPos3f_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr09 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glWindowPos2i_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr09 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glWindowPos3i_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr09 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glWindowPos3iv_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr09 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glWindowPos2s_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr09 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glCombinerParameterfNV_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr09 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glCombinerParameteriNV_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr09 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glCombinerOutputNV_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr09 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
