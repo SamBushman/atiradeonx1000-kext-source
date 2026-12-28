@@ -23,3 +23,4 @@ GLEngine	_glMapGrid1f_CompExec	gleng_h7_f186_fam1 real DT with r3-only differenc
 GLEngine	_glConvolutionParameteri_CompExec	gleng_h7_f186_fam1 real DT with r3-only difference (digests equal; tail to matching Exec leftover)
 GLEngine	_glMaterialfv_CompExec	gleng_h7_f186_fam1 real DT with r3-only difference (digests equal; tail to matching Exec leftover)
 GLEngine	_glDrawRangeElements_IMM_Exec	gleng_h7_f186_e00 real DT with r3-only difference (digests equal; tail to matching Exec leftover)
+GLDriver	gld_normalizeVec3	evidence/j189_conf300_dec27/README.txt real DT 17/300 r3-only, digests equal

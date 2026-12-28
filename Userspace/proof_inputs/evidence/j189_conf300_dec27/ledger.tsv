@@ -1,0 +1,22 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b090
+118	gldTrimVertexCountToPrimitive	2bea0	259c0	116	inn	i
+453	gld_normalizeVec3	a6f90	ae740	168	iid	i
+475	gld_storeConstantVec4	b4f50	ba7e0	180	iiiiiiidddd	i
+558	scDumpShaderToString	cd264	d9530	40	iiiiiii	i
+684	noop_e0ea0	e0ea0	f38a0	28	iiiiiiii	i
+867	SelectWord__markLanesWhereSecondIsOne	f2f28	105ef0	92	pii	i
+868	SelectWord__mergeWrittenLanes	f2f84	105f80	92	pii	i
+869	SelectWord__fillUnusedLanes	f2fe0	106010	76	pii	i
+1148	isOutputScaleValue	10aafc	11e310	68	d	i
+1149	outputScaleExponent	10ab40	11e350	76	d	i
+1168	HwLimits__dtor_10db58	10db58	1215e0	128	p	i
+1183	RegKind__laneSourceCount	10e368	121e10	76	n	i
+1569	KhanVs__getOpcodeTraits	129678	13da8c	28	-	i
+1750	ValueKey__computeSwizzleTo	173164	18bcd8	196	ppp	i
+1888	isLiteralZeroHalfOrOne	191710	1aa7bc	76	d	i
+2787	ThreadModel__deleting_dtor	1d87a8	1c4770	56	p	i
+2789	ResourceModel__dtor	1d8874	1c47b0	36	p	i
+2790	R300SchedModel__dtor	1d8944	1c47c0	72	p	i
+2792	R300VSchedModel__deleting_dtor	1d8a5c	1c4810	72	p	i
+2796	FudoPs__dtor	1d8bc0	1c48a0	68	p	i
+2798	R520SchedModel__dtor	1d8c70	1c4900	68	p	i

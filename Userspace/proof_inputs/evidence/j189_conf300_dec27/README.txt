@@ -1,0 +1,1 @@
+j189 (G5 ~/rung3/fnf_F/h7/gldconf300, head 20782dd9, SEEDOFF 9000, 300 trials) confirmation of 21 credited GLDriver rows. gld_normalizeVec3: 17/300 real DT, all r3-only (stock r3 50001000 vs rebuilt 7ff00000/442073dc..., digests+status equal). Rot both-normal <20 (partner-dependent): scDumpShaderToString 0, KhanVs__getOpcodeTraits 2, R300SchedModel__dtor 0, FudoPs__dtor 0.
