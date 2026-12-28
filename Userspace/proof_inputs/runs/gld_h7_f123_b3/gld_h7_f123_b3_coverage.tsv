@@ -1,0 +1,10 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+1512	Table1ea904__hasFlag0x11	2	2	-	-
+1569	KhanVs__getOpcodeTraits	2	2	-	-
+1571	KhanVs__vslot22_appendRegisterBindingWithLaneArrays	5	5	-	-
+1750	ValueKey__computeSwizzleTo	13	13	-	-
+1775	KhanPs__vslot56_scaleFloat	2	2	-	-
+1877	PackState__copy	3	3	-	-
+1878	R520SchedModel__vslot2_reset	1	1	-	-
+1888	isLiteralZeroHalfOrOne	5	5	-	-
+1917	DListNode__init	2	2	-	-

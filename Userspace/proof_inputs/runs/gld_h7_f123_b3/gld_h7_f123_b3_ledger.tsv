@@ -1,0 +1,10 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b090
+1512	Table1ea904__hasFlag0x11	1267b8	13b880	52	n	i
+1569	KhanVs__getOpcodeTraits	129678	13da8c	28	-	i
+1571	KhanVs__vslot22_appendRegisterBindingWithLaneArrays	1296cc	13dad8	124	pppiin	v
+1750	ValueKey__computeSwizzleTo	173164	18bcd8	196	ppp	i
+1775	KhanPs__vslot56_scaleFloat	176304	18d9dc	32	d	d
+1877	PackState__copy	1895a0	1a0d58	100	pp	i
+1878	R520SchedModel__vslot2_reset	189604	1a86ec	40	p	v
+1888	isLiteralZeroHalfOrOne	191710	1aa7bc	76	d	i
+1917	DListNode__init	1940a8	1ab260	72	p	v

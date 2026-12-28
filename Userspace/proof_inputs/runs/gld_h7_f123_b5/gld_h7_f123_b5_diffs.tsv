@@ -1,0 +1,9 @@
+ROTDIFF	gld_h7_f123_b5	FudoPs__dtor
+ROTDIFF	gld_h7_f123_b5	IrRet__deleting_dtor
+ROTDIFF	gld_h7_f123_b5	KhanPs__dtor
+ROTDIFF	gld_h7_f123_b5	KhanVs__dtor_1d8548
+ROTDIFF	gld_h7_f123_b5	R300SchedModel__dtor
+ROTDIFF	gld_h7_f123_b5	R300VSchedModel__deleting_dtor
+ROTDIFF	gld_h7_f123_b5	R520SchedModel__dtor
+ROTDIFF	gld_h7_f123_b5	ResourceModel__dtor
+ROTDIFF	gld_h7_f123_b5	ThreadModel__deleting_dtor

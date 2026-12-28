@@ -1,0 +1,8 @@
+DIFF	gld_h7_f123_b2	PackEntry__bindToVectorRegister
+DIFF	gld_h7_f123_b2	PackEntry__lanesFitVector
+DIFF	gld_h7_f123_b2	Program__bindLinkRecordsToSlots
+DIFF	gld_h7_f123_b2	Program__renumberExportInsts
+ROTDIFF	gld_h7_f123_b2	HwLimits__dtor_10db58
+ROTDIFF	gld_h7_f123_b2	RegKind__laneSourceCount
+ROTDIFF	gld_h7_f123_b2	isOutputScaleValue
+ROTDIFF	gld_h7_f123_b2	outputScaleExponent

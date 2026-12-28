@@ -1,0 +1,9 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+2052	IRPseudo__getKindName	2	2	-	-
+2065	IRInst__dtor_1cdba4	2	2	-	-
+2123	IRLoopStart__getKindName	2	2	-	-
+2203	HwLimits__deleting_dtor	2	2	-	-
+2204	HwLimits__vslot7_initInterpolatorTypeDescriptor	2	2	-	-
+2205	HwLimits__vslot40_initTypeDescriptorB	2	2	-	-
+2206	HwLimits__vslot70_initExportValueTypeDescriptor	2	2	-	-
+2208	HwChip__deleting_dtor	2	2	-	-

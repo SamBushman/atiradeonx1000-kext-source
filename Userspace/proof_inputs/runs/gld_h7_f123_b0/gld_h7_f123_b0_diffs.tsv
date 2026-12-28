@@ -1,0 +1,17 @@
+DIFF	gld_h7_f123_b0	_gldInitializeLibrary
+DIFF	gld_h7_f123_b0	arbfpUnbindWorkArea
+DIFF	gld_h7_f123_b0	arbfpUnbindWorkAreaChecked
+DIFF	gld_h7_f123_b0	gldResetProgramEntry
+DIFF	gld_h7_f123_b0	gldTextureFormatLookup
+DIFF	gld_h7_f123_b0	gld_buildCoverageRampTable
+DIFF	gld_h7_f123_b0	gld_collectUsedTexCoordUnits
+DIFF	gld_h7_f123_b0	gld_updateInverseMatrix
+DIFF	gld_h7_f123_b0	gld_updateSampleCoverage
+DIFF	gld_h7_f123_b0	recordRetargetDestination
+ROTDIFF	gld_h7_f123_b0	gldLodBiasToFixed
+ROTDIFF	gld_h7_f123_b0	gldRendererFamilyString
+ROTDIFF	gld_h7_f123_b0	gldTrimVertexCountToPrimitive
+ROTDIFF	gld_h7_f123_b0	gld_drawPixelsDispatch
+ROTDIFF	gld_h7_f123_b0	gld_normalizeVec3
+ROTDIFF	gld_h7_f123_b0	gld_storeConstantVec4
+ROTDIFF	gld_h7_f123_b0	textPrintSignedDecimal

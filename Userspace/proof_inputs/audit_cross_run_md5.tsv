@@ -100,7 +100,6 @@ GLDriver	KhanPs__vslot90_isProgramKind1	PROVEN-STATIC	tier2-stream-identical	bb5
 GLDriver	KhanPs__vslot96_installHardwareTables	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	KhanVs__vslot100_appendIdentityRegisterBinding	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	KhanVs__vslot21_appendRegisterBinding	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
-GLDriver	KhanVs__vslot22_appendRegisterBindingWithLaneArrays	NOT-ESTABLISHED	INSUFFICIENT	bb5744bd:1	1
 GLDriver	KhanVs__vslot99_matchesRegisterMapEntry	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	LaneStack__topFitsLaneCount	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	Lane__isValid	VERIFIED-DIFFERENTIAL	tier2-stream-identical	2f9b2c2f:0	0
@@ -182,7 +181,6 @@ GLDriver	R520MachineAssembler__vslot80_setRecordByte9	PROVEN-SEMANTIC	tier2-stre
 GLDriver	R520MachineAssembler__vslot9_getRecordWordsUsed	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	R520MachineAssembler__writeHeaderRecord	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	R520SchedModel__vslot22	PROVEN-SEMANTIC	INSUFFICIENT	bb5744bd:0	0
-GLDriver	R520SchedModel__vslot2_reset	NOT-ESTABLISHED	INSUFFICIENT	bb5744bd:1	1
 GLDriver	Record__field98IsBelow2	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	RegAlloc__clearBit430	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	RegAlloc__nextTempId	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0

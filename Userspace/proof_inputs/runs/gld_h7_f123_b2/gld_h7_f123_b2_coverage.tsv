@@ -1,0 +1,5 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+1148	isOutputScaleValue	6	6	-	-
+1149	outputScaleExponent	6	6	-	-
+1168	HwLimits__dtor_10db58	2	2	-	-
+1183	RegKind__laneSourceCount	5	5	-	-

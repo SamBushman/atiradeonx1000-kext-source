@@ -1,0 +1,8 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+48	textPrintSignedDecimal	5	5	-	-
+65	gld_drawPixelsDispatch	6	6	-	-
+118	gldTrimVertexCountToPrimitive	8	8	-	-
+149	gldRendererFamilyString	2	2	-	-
+342	gldLodBiasToFixed	9	9	-	-
+453	gld_normalizeVec3	6	6	-	-
+475	gld_storeConstantVec4	8	8	-	-
