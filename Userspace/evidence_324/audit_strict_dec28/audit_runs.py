@@ -28,7 +28,7 @@ for r in sorted(glob.glob(runs+'/*/')):
     for l in open(led):
         p=l.rstrip('\n').split('\t')
         if len(p)>=7 and not l.startswith('#'): L[p[1]]=p
-    H=parse(r+'head.out.txt'); R=parse(r+'rot.out.txt')
+    H=parse(r+'head.out.txt'); R=parse(r+'rot.out.txt'); S=parse(r+'same.out.txt')
     sm=open(r+'same.out.txt',errors='replace').read() if os.path.exists(r+'same.out.txt') else ''
     sameok=bool(re.search(r' 0 differ',sm)) and 'RESULT: PASS' in sm
     cov={}
@@ -45,9 +45,12 @@ for r in sorted(glob.glob(runs+'/*/')):
             sn=sum(1 for x in h if x[4]=='0')
             rdt=len(ro); rb=sum(1 for x in ro if x[4]=='0' and x[7]=='0')
             c=cov.get(n,('?','?','?'))
+            sdt=len(S.get(n,[]))
+            hk={(x[2],x[3]):x for x in h}
+            xl=sum(1 for x in ro if (x[2],x[3]) in hk and hk[(x[2],x[3])][4:7]!=x[4:7])   # stock result head vs rot leg, same trial
             ret=L[n][6]; nd=need.get(('GLEngine',n)) or need.get(('GLDriver',n)) or '?'
             ok=len(h)>=50 and dt==0 and sn>=20 and rdt>=20 and rb>=20 and c[0]==c[1] and sameok and all(x=='0' for x in rcs)
-            flag=[]
+            flag=[]; info=''
             if len(h)<50: flag.append('trials<50')
             if dt: flag.append('realDT')
             if sn<20: flag.append('stockN<20')
@@ -55,8 +58,11 @@ for r in sorted(glob.glob(runs+'/*/')):
             if rb<20: flag.append('rotBoth<20')
             if c[0]!=c[1]: flag.append('cov %s/%s'%(c[1],c[0]))
             if not sameok: flag.append('same?')
+            if sdt: flag.append('sameDT%d'%sdt)
+            info=' xleg%d'%xl
             if any(x!='0' for x in rcs): flag.append('rc'+','.join(rcs))
+            if nd=='i' and ret!='i': flag.append('NOT typed i (ret=%s)'%ret)
             if nd in('i','d','f') and ret!=nd and not (ret in('i','d') and nd=='i'): flag.append('type ret=%s need=%s'%(ret,nd))
-            res.setdefault(n,[]).append((run,len(h),dt,r3d,sn,rdt,rb,'%s/%s'%(c[1],c[0]),ret,nd,'OK' if ok and not flag else 'CHECK '+' '.join(flag)))
+            res.setdefault(n,[]).append((run,len(h),dt,r3d,sn,rdt,rb,'%s/%s'%(c[1],c[0]),ret,nd,('OK' if ok and not flag else 'CHECK '+' '.join(flag))+info))
 for n in rows:
     for t in res.get(n,[('NO-RUN',)]): print(n,*t,sep='\t')
