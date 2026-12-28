@@ -1,0 +1,6 @@
+srz_s00 stock rc ['0', '0', '0'] trial-lines F0 30 F5 30 Ff 30 keymismatch 0
+srz_s00 head rc ['0', '0', '0'] trial-lines F0 30 F5 30 Ff 30 keymismatch 0
+rows scanned (side,row): 2 rows flagged: 2 not run: []
+rows with <20 stock-normal trials (low coverage): 0
+FLAG head gld_isStampRetired legs ['F5', 'Ff'] example (0, 0)
+FLAG stock gld_isStampRetired legs ['F5', 'Ff'] example (0, 0)

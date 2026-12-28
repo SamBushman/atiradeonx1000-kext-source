@@ -1,0 +1,12 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b810
+3	_gldDestroyFramebuffer	7cf0	70a0	96	pn	v	-
+4	gldAllocQueryRecord	9b70	9110	88	p	i	-
+5	_gldDestroyQuery	9c80	9230	76	pp	v	-
+33	fragmentTranslateFfw	43df0	48780	352	pip	v	-
+186	arbEmitRecord2Src_op08	85180	8be90	548	pnnpnnppnnpp	v	-
+188	arbEmitRecord2Src_op0a	855e0	8c7d0	548	pnnpnnppnnpp	v	-
+279	gld_freeProgramImage	b5f40	bbe80	100	ip	v	-
+291	ConstBank__storeBoolLane	d9d74	e7a30	228	ininpn	v	4:80
+370	IRInst__replaceBodyKeepLinks	10ae20	11ed00	200	ppp	v	1:0:c
+439	KhanPs__vslot35_publishLimitsAndBindingTables	12804c	13d65c	356	ppi	v	0:172c,0:68,0:1728,0:d68
+716	R520MachineAssembler__vslot23_emitTexRecord	1a1d24	1bc6d0	2180	ppip	v	0:0:158,0:0:f8,0:0:108,0:0:10c

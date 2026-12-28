@@ -1,0 +1,33 @@
+AT gld_isStampRetired                       trial 0 mode 0: stock st=0 r3=5a5a5a5a dg=fe69df6e | rebuilt st=0 r3=5a5a5a5a dg=fe69df6e | args 5000a080 0 0 d 3fffff
+AT gld_isStampRetired                       trial 1 mode 0: stock st=0 r3=5a5a5a5a dg=5e359e87 | rebuilt st=0 r3=5a5a5a5a dg=5e359e87 | args 50003938 0 10 0 2
+AT gld_isStampRetired                       trial 2 mode 0: stock st=0 r3=5a5a5a5a dg=526893e0 | rebuilt st=0 r3=5a5a5a5a dg=526893e0 | args 50015034 bb42003c 0 6 fffffff0
+AT gld_isStampRetired                       trial 3 mode 0: stock st=0 r3=5a5a5a5a dg=18f5f915 | rebuilt st=0 r3=5a5a5a5a dg=18f5f915 | args 50017200 7fff 5001e370 fffffffe 3
+AT gld_isStampRetired                       trial 4 mode 0: stock st=0 r3=5a5a5a5a dg=cd66f66f | rebuilt st=0 r3=5a5a5a5a dg=cd66f66f | args 500164cc 1ffff 80000000 0 66bcbf5b
+AT gld_isStampRetired                       trial 5 mode 0: stock st=0 r3=5a5a5a5a dg=394e9462 | rebuilt st=0 r3=5a5a5a5a dg=394e9462 | args 5000d978 0 422ed07e 5000766c 0
+AT gld_isStampRetired                       trial 6 mode 0: stock st=0 r3=5a5a5a5a dg=f1c438fb | rebuilt st=0 r3=5a5a5a5a dg=f1c438fb | args 5001beb8 7 186 500057cc 0
+AT gld_isStampRetired                       trial 7 mode 0: stock st=0 r3=5a5a5a5a dg=12fce01f | rebuilt st=0 r3=5a5a5a5a dg=12fce01f | args 5001aed8 4 0 0 0
+AT gld_isStampRetired                       trial 8 mode 0: stock st=0 r3=5a5a5a5a dg=1de0c93c | rebuilt st=0 r3=5a5a5a5a dg=1de0c93c | args 50015a10 218b394a c 2 0
+AT gld_isStampRetired                       trial 9 mode 0: stock st=0 r3=5a5a5a5a dg=7832bf5e | rebuilt st=0 r3=5a5a5a5a dg=7832bf5e | args 500066dc 8 20000000 8000 d
+AT gld_isStampRetired                       trial 10 mode 0: stock st=0 r3=5a5a5a5a dg=0344e478 | rebuilt st=0 r3=5a5a5a5a dg=0344e478 | args 50008710 c fffffffe 0 7432e5f6
+AT gld_isStampRetired                       trial 11 mode 0: stock st=0 r3=5a5a5a5a dg=e3c06af2 | rebuilt st=0 r3=5a5a5a5a dg=e3c06af2 | args 50017dbc f496ce7d 0 9d09edd1 9
+AT gld_isStampRetired                       trial 12 mode 0: stock st=0 r3=5a5a5a5a dg=ceae9ebc | rebuilt st=0 r3=5a5a5a5a dg=ceae9ebc | args 50010038 7fffff 4 5000f2f0 c83c1a14
+AT gld_isStampRetired                       trial 13 mode 0: stock st=0 r3=5a5a5a5a dg=510cdee9 | rebuilt st=0 r3=5a5a5a5a dg=510cdee9 | args 5001e418 fffffff0 fffffff4 0 50009994
+AT gld_isStampRetired                       trial 14 mode 0: stock st=0 r3=5a5a5a5a dg=6ab8a8df | rebuilt st=0 r3=5a5a5a5a dg=6ab8a8df | args 50008328 2 0 500167c8 684f4ac7
+AT gld_isStampRetired                       trial 15 mode 0: stock st=0 r3=5a5a5a5a dg=a8f94bf3 | rebuilt st=0 r3=5a5a5a5a dg=a8f94bf3 | args 5000b6f4 d3f 0 5 100
+AT gld_isStampRetired                       trial 16 mode 0: stock st=0 r3=5a5a5a5a dg=fcd0bf58 | rebuilt st=0 r3=5a5a5a5a dg=fcd0bf58 | args 50010804 2 5000a728 80 0
+AT gld_isStampRetired                       trial 17 mode 0: stock st=0 r3=5a5a5a5a dg=872da15f | rebuilt st=0 r3=5a5a5a5a dg=872da15f | args 500132e0 0 0 0 1fffffff
+AT gld_isStampRetired                       trial 18 mode 0: stock st=0 r3=5a5a5a5a dg=16346bf2 | rebuilt st=0 r3=5a5a5a5a dg=16346bf2 | args 50015e20 3 9 fffffff6 100
+AT gld_isStampRetired                       trial 19 mode 0: stock st=0 r3=5a5a5a5a dg=3fb51f3c | rebuilt st=0 r3=5a5a5a5a dg=3fb51f3c | args 50006dbc 9 6 50017408 5001bc2c
+AT gld_isStampRetired                       trial 20 mode 0: stock st=0 r3=5a5a5a5a dg=63193dc2 | rebuilt st=0 r3=5a5a5a5a dg=63193dc2 | args 5000739c a 0 e 0
+AT gld_isStampRetired                       trial 21 mode 0: stock st=0 r3=5a5a5a5a dg=823e608b | rebuilt st=0 r3=5a5a5a5a dg=823e608b | args 500135f4 800 0 7 3
+AT gld_isStampRetired                       trial 22 mode 0: stock st=0 r3=5a5a5a5a dg=a85b3a6f | rebuilt st=0 r3=5a5a5a5a dg=a85b3a6f | args 500110a4 3fc78699 1bceaa97 0 fffffffa
+AT gld_isStampRetired                       trial 23 mode 0: stock st=0 r3=5a5a5a5a dg=960dedbd | rebuilt st=0 r3=5a5a5a5a dg=960dedbd | args 5001e3c8 2a3a9819 ffff dad fffffff7
+AT gld_isStampRetired                       trial 24 mode 0: stock st=0 r3=5a5a5a5a dg=87a0fdbf | rebuilt st=0 r3=5a5a5a5a dg=87a0fdbf | args 5000a8f8 fffffffc 7 d 84b
+AT gld_isStampRetired                       trial 25 mode 0: stock st=0 r3=5a5a5a5a dg=3abb604a | rebuilt st=0 r3=5a5a5a5a dg=3abb604a | args 5001ca38 1 50003c60 571fd32d e
+AT gld_isStampRetired                       trial 26 mode 0: stock st=0 r3=5a5a5a5a dg=3cc42644 | rebuilt st=0 r3=5a5a5a5a dg=3cc42644 | args 5001b8a0 6 0 100 d
+AT gld_isStampRetired                       trial 27 mode 0: stock st=0 r3=5a5a5a5a dg=acb37299 | rebuilt st=0 r3=5a5a5a5a dg=acb37299 | args 50004848 0 0 679d94ed 5001abd4
+AT gld_isStampRetired                       trial 28 mode 0: stock st=0 r3=5a5a5a5a dg=a689a5f5 | rebuilt st=0 r3=5a5a5a5a dg=a689a5f5 | args 50011cd4 6 87ceb73b 0 0
+AT gld_isStampRetired                       trial 29 mode 0: stock st=0 r3=5a5a5a5a dg=5ae2e467 | rebuilt st=0 r3=5a5a5a5a dg=5ae2e467 | args 50015e3c fffffff6 3 0 400
+lazystock2: 30 second stock runs skipped (trials where stock and rebuilt agreed)
+fnfuzz: 1 functions, 30 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
