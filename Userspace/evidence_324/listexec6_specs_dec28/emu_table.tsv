@@ -1,0 +1,7 @@
+row	verdict	trials	informative	diffs	same_dt	rot_dt	rot_both_normal	blocks_hit	blocks_total	missing_blocks	first_stock_fault	note
+_glColor4_ListExec	EMU-CREDITABLE	100	100	0	0/100	100	100	3	3	-		
+_glColor3_ListExec	ROT-WEAK	100	100	0	0/100	100	0	3	3	-		rot partner gives too few both-normal DT trials: choose another partner
+_glRotateXYZ_ListExec	EMU-CREDITABLE	100	100	0	0/100	100	100	9	9	-		
+_glFrustum_ListExec	EMU-CREDITABLE	100	100	0	0/100	40	30	7	7	-		
+_glCallList_ListExec	LOW-INFORMATIVE	100	23	0	0/35	35	23	2	2	-	trial 0 pc_off 17c30 addr a: lwz r0, 4(r2)	stock runs normally in only 23/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+_glOrtho_ListExec	EMU-CREDITABLE	100	100	0	0/100	100	100	7	7	-		

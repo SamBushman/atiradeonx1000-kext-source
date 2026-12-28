@@ -1,0 +1,1 @@
+Spec for CallList/Color3/Color4/Frustum/Ortho/RotateXYZ ListExec (G, Dec 28). Emulator predictions only; md5 50cd6b388ff54ad7ccbad02cac57f817. ledger_6rows.tsv order = rot partner chain (partner = NEXT row). Use ledger order as given or ROTADDR 78ae0 as in j361.
