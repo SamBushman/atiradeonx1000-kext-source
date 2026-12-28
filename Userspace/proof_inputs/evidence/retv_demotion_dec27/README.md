@@ -1,3 +1,7 @@
 Dec 27 (G audit 8467a9697 + coordinator). 12 GLDriver rows (10 FAIL, ildisPrintCmpVal/ildisPrintUsage hold) typed ret v but the stock function ends in a tail branch / bctr, so r3 is left by a callee and was not compared. retaudit.py reports an empty r3/f1 set for such rows (it only scans blr exits), i.e. no evidence either way.
 Reverse retchk over all v-typed rows in j172 chunks, j123, j173, j176/j177, j180: 55 v-typed rows; 37 have a blr exit with no r3/f1 definition (L/L*: sound); 18 have no blr exit (tail/bctr): the 12 GLDriver rows above + 6 GLEngine (_glColor3fv_ColorMat_Exec, _glColor4f_ColorMat_Exec, _glColor4fv_ColorMat_Exec, _glDrawArrays_Exec, _glEvalMesh1_Exec, _glFrustum_Exec). All 18 demoted (image_stale.tsv + state_moves.tsv): strict 3160 -> 3142.
 Reruns typed i: j183 (GLDriver 12 rows, plain rz, 100 trials) and j184 (GLEngine 6 rows via F chunk 00/01 specs). j185 = glprog mutation controls on head sbs 17b6fbb0.
+
+## Reruns typed i (Dec 27)
+j183 (GLDriver 12 rows, image 20782dd9): 12/12 PASS (real DT 0, same 0, rot 100/100, true-extent blocks all hit, r3 now compared) -> image_stale entries removed (image_stale_removed_after_rerun_i.tsv, 12 of the 15), re-credited strict.
+j184 (GLEngine 6 rows, image 6a22a35c, F specs 6938f28ad437 / 0f9146821ded): _glColor3fv/_glColor4f/_glColor4fv_ColorMat_Exec PASS (3 re-credited); _glDrawArrays_Exec real DT 19, _glEvalMesh1_Exec 61, _glFrustum_Exec 89 (r3 differs: rebuilt r3 != stock leftover) -> stay demoted, to G's consumer audit (D38-wider inclusive candidates).

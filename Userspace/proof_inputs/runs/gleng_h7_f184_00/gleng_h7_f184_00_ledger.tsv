@@ -1,0 +1,4 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+20013	_glColor3fv_ColorMat_Exec	5ab3c	64980	48	np	i
+20087	_glColor4f_ColorMat_Exec	5c238	656b0	32	idddd	i
+20016	_glColor4fv_ColorMat_Exec	5c2c0	65730	48	np	i

@@ -1,0 +1,13 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+580	psnFormatRegister	4	4	-	-
+629	ildisPrintCmpVal	16	16	-	-
+630	ildisPrintUsage	18	18	-	-
+632	ildisPrintTexelOffsets	10	10	-	-
+638	ildisPrintFilterName	11	11	-	-
+639	ildisPrintFilterModes	18	18	-	-
+640	ildisPrintShadowMode	13	13	-	-
+641	ildisPrintBoundComponent	11	11	-	-
+647	ildisPrintDclptCoordMode	11	11	-	-
+648	ildisPrintDcldefComponent	9	9	-	-
+649	ildisPrintDcldefComponents	10	10	-	-
+1878	R520SchedModel__vslot2_reset	1	1	-	-

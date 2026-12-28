@@ -1,0 +1,4 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+20013	_glColor3fv_ColorMat_Exec	1	1	-	-
+20087	_glColor4f_ColorMat_Exec	1	1	-	-
+20016	_glColor4fv_ColorMat_Exec	1	1	-	-

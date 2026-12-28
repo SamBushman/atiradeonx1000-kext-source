@@ -1,0 +1,4 @@
+DIFF	gleng_h7_f184_00	_glDrawArrays_Exec
+ROTDIFF	gleng_h7_f184_00	_glColor3fv_ColorMat_Exec
+ROTDIFF	gleng_h7_f184_00	_glColor4f_ColorMat_Exec
+ROTDIFF	gleng_h7_f184_00	_glColor4fv_ColorMat_Exec

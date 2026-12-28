@@ -1,0 +1,13 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b090
+580	psnFormatRegister	d0450	daff0	56	iniiiii	i
+629	ildisPrintCmpVal	db350	e8cd0	244	pniiiini	i
+630	ildisPrintUsage	db458	e8e50	260	pniiiini	i
+632	ildisPrintTexelOffsets	db6d4	e9bb0	196	iniiiiii	i
+638	ildisPrintFilterName	dbb44	e9560	124	pniiiii	i
+639	ildisPrintFilterModes	dbbc0	e9920	284	iniiiiii	i
+640	ildisPrintShadowMode	dbcdc	e9d00	192	pniiiiii	i
+641	ildisPrintBoundComponent	dbd9c	e9e10	124	pniiiii	i
+647	ildisPrintDclptCoordMode	dc3b0	eaa50	164	pniiiii	i
+648	ildisPrintDcldefComponent	dc454	eab30	104	pniiiii	i
+649	ildisPrintDcldefComponents	dc4bc	eabc0	192	iniiiiii	i
+1878	R520SchedModel__vslot2_reset	189604	1a86ec	40	p	i
