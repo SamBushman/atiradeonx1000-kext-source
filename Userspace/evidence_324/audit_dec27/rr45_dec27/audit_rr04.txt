@@ -1,0 +1,47 @@
+image 6a22a35c
+_glBindProgramARB_CompExec                       ret i pc iii hd 100 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glProgramEnvParameter4dARB_Comp                 ret i pc iiidddd hd 0 sd 0 rot 0/0/100 blocks 6/6 FAIL rotDT=0;rotboth=0
+_glProgramEnvParameter4fARB_Comp                 ret i pc iiidddd hd 0 sd 0 rot 100/0/100 blocks 6/6 FAIL rotboth=0
+_glProgramEnvParameter4fvARB_CompExec            ret i pc iiii hd 19 sd 0 rot 100/19/19 blocks 2/2 FAIL headDT;stock0=19;rotboth=19
+_glProgramLocalParameter4dARB_Comp               ret i pc iiidddd hd 0 sd 0 rot 0/0/100 blocks 6/6 FAIL rotDT=0;rotboth=0
+_glProgramLocalParameter4fARB_Comp               ret i pc iiidddd hd 0 sd 0 rot 100/0/100 blocks 6/6 FAIL rotboth=0
+_glProgramLocalParameter4fvARB_CompExec          ret i pc iiii hd 0 sd 0 rot 66/16/17 blocks 2/2 FAIL stock0=17;rotboth=16
+_glProgramStringARB_CompExec                     ret i pc iiiii hd 64 sd 0 rot 89/52/64 blocks 2/2 FAIL headDT
+_glPixelMapfv_CompExec                           ret i pc iiii hd 62 sd 0 rot 62/62/62 blocks 2/2 FAIL headDT
+_glPixelMapuiv_CompExec                          ret i pc iiii hd 76 sd 0 rot 76/76/76 blocks 2/2 FAIL headDT
+_glPixelMapusv_CompExec                          ret i pc iiii hd 70 sd 0 rot 100/70/70 blocks 2/2 FAIL headDT
+_glPixelTransferf_CompExec                       ret i pc iid hd 100 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glPixelTransferi_CompExec                       ret i pc iii hd 100 sd 0 rot 99/99/100 blocks 2/2 FAIL headDT
+_glPixelZoom_CompExec                            ret i pc idd hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glPNTrianglesiATIX_CompExec                     ret i pc iii hd 100 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glPointParameterf_CompExec                      ret i pc iid hd 0 sd 0 rot 93/93/100 blocks 2/2 PASS
+_glPointParameterfv_CompExec                     ret i pc iii hd 0 sd 0 rot 100/13/13 blocks 2/2 FAIL stock0=13;rotboth=13
+_glPointParameteriARB_CompExec                   ret i pc iii hd 0 sd 0 rot 100/21/100 blocks 2/2 PASS
+_glPointParameterivARB_CompExec                  ret i pc iii hd 0 sd 0 rot 100/18/18 blocks 2/2 FAIL stock0=18;rotboth=18
+_glPointSize_CompExec                            ret i pc id hd 100 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glPolygonMode_CompExec                          ret i pc iii hd 100 sd 0 rot 99/99/100 blocks 2/2 FAIL headDT
+_glPolygonOffset_CompExec                        ret i pc idd hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glSetRasterPos_Comp                             ret i pc idddd hd 0 sd 0 rot 96/96/100 blocks 6/6 PASS
+_glRasterPos2d_Comp                              ret i pc idd hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glRasterPos2d_CompExec                          ret i pc idd hd 100 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glRasterPos2dv_Comp                             ret i pc ip hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glRasterPos2dv_CompExec                         ret i pc ii hd 20 sd 0 rot 100/20/20 blocks 2/2 FAIL headDT
+_glRasterPos2f_Comp                              ret i pc idd hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glRasterPos2f_CompExec                          ret i pc idd hd 100 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glRasterPos2fv_Comp                             ret i pc ip hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glRasterPos2fv_CompExec                         ret i pc ii hd 17 sd 0 rot 100/17/17 blocks 2/2 FAIL headDT;stock0=17;rotboth=17
+_glRasterPos2i_CompExec                          ret i pc iii hd 100 sd 0 rot 100/17/100 blocks 2/2 FAIL headDT;rotboth=17
+_glRasterPos2iv_CompExec                         ret i pc ii hd 11 sd 0 rot 100/11/11 blocks 2/2 FAIL headDT;stock0=11;rotboth=11
+_glRasterPos2s_CompExec                          ret i pc iii hd 100 sd 0 rot 100/12/100 blocks 2/2 FAIL headDT;rotboth=12
+_glRasterPos2sv_CompExec                         ret i pc ii hd 21 sd 0 rot 100/21/21 blocks 2/2 FAIL headDT
+_glRasterPos3d_Comp                              ret i pc iddd hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glRasterPos3d_CompExec                          ret i pc iddd hd 100 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glRasterPos3dv_Comp                             ret i pc ip hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glRasterPos3dv_CompExec                         ret i pc ii hd 24 sd 0 rot 100/24/24 blocks 2/2 FAIL headDT
+_glRasterPos3f_Comp                              ret i pc iddd hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glRasterPos3f_CompExec                          ret i pc iddd hd 100 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glRasterPos3fv_Comp                             ret i pc ip hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glRasterPos3fv_CompExec                         ret i pc ii hd 20 sd 0 rot 100/20/20 blocks 2/2 FAIL headDT
+_glRasterPos3i_CompExec                          ret i pc iiii hd 100 sd 0 rot 100/25/100 blocks 2/2 FAIL headDT
+_glRasterPos3iv_CompExec                         ret i pc ii hd 17 sd 0 rot 100/17/17 blocks 2/2 FAIL headDT;stock0=17;rotboth=17
+_glRasterPos3s_CompExec                          ret i pc iiii hd 100 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT

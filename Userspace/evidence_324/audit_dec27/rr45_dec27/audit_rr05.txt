@@ -1,0 +1,47 @@
+image 6a22a35c
+_glRasterPos3sv_CompExec                         ret i pc ii hd 20 sd 0 rot 20/20/20 blocks 2/2 FAIL headDT
+_glRasterPos4dv_Comp                             ret i pc ip hd 0 sd 0 rot 100/100/100 blocks 1/1 PASS
+_glRasterPos4dv_CompExec                         ret i pc ii hd 18 sd 0 rot 18/18/18 blocks 2/2 FAIL headDT;stock0=18;rotDT=18;rotboth=18
+_glRasterPos4fv_CompExec                         ret i pc ii hd 21 sd 0 rot 100/21/21 blocks 2/2 FAIL headDT
+_glRasterPos4i_CompExec                          ret i pc iiiii hd 100 sd 0 rot 100/15/100 blocks 2/2 FAIL headDT;rotboth=15
+_glRasterPos4iv_CompExec                         ret i pc ii hd 24 sd 0 rot 100/24/24 blocks 2/2 FAIL headDT
+_glRasterPos4s_CompExec                          ret i pc iiiii hd 100 sd 0 rot 100/16/100 blocks 2/2 FAIL headDT;rotboth=16
+_glRasterPos4sv_CompExec                         ret i pc ii hd 11 sd 0 rot 100/11/11 blocks 2/2 FAIL headDT;stock0=11;rotboth=11
+_glReadBuffer_CompExec                           ret i pc ii hd 100 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glRecti_Comp                                    ret i pc iiiii hd 0 sd 0 rot 100/100/100 blocks 6/6 PASS
+_glRecti_CompExec                                ret i pc iiiii hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glRects_Comp                                    ret i pc iiiii hd 0 sd 0 rot 100/100/100 blocks 6/6 PASS
+_glRects_CompExec                                ret i pc iiiii hd 0 sd 0 rot 100/5/100 blocks 2/2 FAIL rotboth=5
+_glRectdv_Comp                                   ret i pc ipp hd 0 sd 0 rot 69/69/100 blocks 6/6 PASS
+_glRectfv_Comp                                   ret i pc ipp hd 0 sd 0 rot 58/58/100 blocks 6/6 PASS
+_glRectiv_Comp                                   ret i pc ipp hd 0 sd 0 rot 100/100/100 blocks 6/6 PASS
+_glRectiv_CompExec                               ret i pc iii hd 0 sd 0 rot 3/3/3 blocks 2/2 FAIL stock0=3;rotDT=3;rotboth=3
+_glRectsv_Comp                                   ret i pc ipp hd 0 sd 0 rot 100/100/100 blocks 6/6 PASS
+_glRotateXYZ_Comp                                ret i pc idddd hd 100 sd 0 rot 100/100/100 blocks 9/9 FAIL headDT
+_glSampleCoverage_CompExec                       ret i pc iiid hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glSamplePass_CompExec                           ret i pc ii hd 100 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glScaled_CompExec                               ret i pc iddd hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glScissor_CompExec                              ret i pc iiiii hd 100 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glInitNames_Comp                                ret i pc i hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glInitNames_CompExec                            ret i pc i hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glPushName_CompExec                             ret i pc ii hd 100 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glPopName_Comp                                  ret i pc i hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glPopName_CompExec                              ret i pc i hd 100 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glShadeModel_CompExec                           ret i pc ii hd 100 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glUseProgramObjectARB_CompExec                  ret i pc ii hd 100 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glUniform4fARB_Comp                             ret i pc iidddd hd 0 sd 0 rot 100/100/100 blocks 6/6 PASS
+_glUniform3fARB_CompExec                         ret i pc iiddd hd 99 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glUniform2fARB_CompExec                         ret i pc iidd hd 98 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glUniform1fARB_CompExec                         ret i pc iid hd 100 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glUniform4fvARB_CompExec                        ret i pc iiii hd 0 sd 0 rot 5/4/46 blocks 2/2 FAIL rotDT=5;rotboth=4
+_glUniform3fvARB_CompExec                        ret i pc iiii hd 0 sd 0 rot 3/2/40 blocks 2/2 FAIL rotDT=3;rotboth=2
+_glUniform2fvARB_CompExec                        ret i pc iiii hd 0 sd 0 rot 10/5/44 blocks 2/2 FAIL rotDT=10;rotboth=5
+_glUniform1fvARB_CompExec                        ret i pc iiii hd 0 sd 0 rot 100/44/44 blocks 2/2 PASS
+_glUniform4iARB_CompExec                         ret i pc iiiiii hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glUniform3iARB_CompExec                         ret i pc iiiii hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glUniform2iARB_CompExec                         ret i pc iiii hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glUniform1iARB_CompExec                         ret i pc iii hd 0 sd 0 rot 100/55/100 blocks 2/2 PASS
+_glUniform3ivARB_CompExec                        ret i pc iiii hd 0 sd 0 rot 7/6/52 blocks 2/2 FAIL rotDT=7;rotboth=6
+_glUniform2ivARB_CompExec                        ret i pc iiii hd 0 sd 0 rot 11/6/61 blocks 2/2 FAIL rotDT=11;rotboth=6
+_glUniform1ivARB_CompExec                        ret i pc iiii hd 0 sd 0 rot 17/1/49 blocks 2/2 FAIL rotDT=17;rotboth=1
+_glUniformMatrix2fvARB_CompExec                  ret i pc iiiii hd 0 sd 0 rot 62/6/53 blocks 2/2 FAIL rotboth=6
