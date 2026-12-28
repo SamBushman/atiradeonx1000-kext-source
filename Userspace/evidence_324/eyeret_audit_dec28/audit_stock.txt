@@ -1,0 +1,332 @@
+scan: 2518 undecodable words in text range (data/padding), not sites
+51508 slot+49cc bctrl@5151c r3: ['READ@51524:or r3, r23, r3'] | f1: ['CALL@5151c', 'CALL@5155c', 'RET@515f8']
+51544 slot+49cc bctrl@5155c r3: ['READ@51564:or r3, r23, r3'] | f1: ['CALL@5151c', 'CALL@5155c', 'RET@515f8']
+d7bf8 slot+49cc bctrl@d7c14 r3: ['READ@d7c1c:or r3, r25, r3'] | f1: ['CALL@d7c14', 'CALL@d7c54', 'RET@d7cac']
+d7c38 slot+49cc bctrl@d7c54 r3: ['READ@d7c58:or r3, r25, r3'] | f1: ['CALL@d7c14', 'CALL@d7c54', 'RET@d7cac']
+d7dc4 slot+49c8 bctrl@d7dcc r3: ['WRITE@d7d8c', 'WRITE@d7db0', 'WRITE@d7dec'] | f1: ['RET@8b80', 'WRITE@d7d88', 'WRITE@d7dac']
+da0b8 slot+49c4 bctrl@da0e0 r3: ['WRITE@da120'] | f1: ['CALL@da0e0', 'CALL@da114', 'RET@da184']
+da0ec slot+49c4 bctrl@da114 r3: ['WRITE@da120'] | f1: ['CALL@da0e0', 'CALL@da114', 'RET@da184']
+da2a0 slot+49c4 bctrl@da2bc r3: ['WRITE@da2a4', 'WRITE@da340', 'WRITE@da3c8'] | f1: ['CALL@da2bc', 'CALL@da364', 'RET@da438']
+da344 slot+49c4 bctrl@da364 r3: ['WRITE@da2a4', 'WRITE@da340', 'WRITE@da3c8'] | f1: ['CALL@da2bc', 'CALL@da364', 'RET@da438']
+ebb0c slot+49c8 bctrl@ebb24 r3: ['RET@8b80', 'WRITE@ebb14', 'WRITE@ebb4c'] | f1: ['RET@8b80', 'WRITE@ebb08', 'WRITE@ebb40']
+ebb44 slot+49c8 bctrl@ebb60 r3: ['RET@8b80', 'WRITE@ebb14', 'WRITE@ebb4c'] | f1: ['RET@8b80', 'WRITE@ebb08', 'WRITE@ebb40']
+SUMMARY 11 {'KILLED/CHECK': 5, 'CHECK/CHECK': 6}
+--- transitive audit of functions that forward r3/f1 from a slot call (walk reached blr/bctr/out-of-function) ---
+scan: 2518 undecodable words in text range (data/padding), not sites
+FORWARDER _gleClipPoly @5144c: f1 from site 51508; f1 from site 51544
+  _gleClipPoly @5144c: 30 direct callers, 0 address-taken words []
+    bl@50cf4 in _gleFeedbackQuadsFunc_body r3:['RET@50e00', 'WRITE@50ca0', 'WRITE@50cd8', 'WRITE@50d20', 'WRITE@50d4c', 'WRITE@50d68', 'WRITE@50d98', 'WRITE@50dd0'] f1:['CALL@50cb0', 'CALL@50cf4', 'CALL@50d30', 'CALL@50d78', 'CALL@50da4', 'CALL@50dd8', 'RET@50e00']
+     forwarded again through _gleFeedbackQuadsFunc_body
+    _gleFeedbackQuadsFunc_body @50900: 0 direct callers, 0 address-taken words []
+    bl@ec0fc in _gleFeedbackPolygonFunc_body r3:['RET@ec308', 'WRITE@ec120', 'WRITE@ec148', 'WRITE@ec16c', 'WRITE@ec1d8', 'WRITE@ec1f0'] f1:['CALL@ec130', 'CALL@ec17c', 'CALL@ec1e4', 'CALL@ec200', 'RET@ec308']
+     forwarded again through _gleFeedbackPolygonFunc_body
+    _gleFeedbackPolygonFunc_body @ebeb4: 0 direct callers, 0 address-taken words []
+    bl@ec6fc in _gleFeedbackTrianglesFunc_body r3:['RET@ec808', 'WRITE@ec6a8', 'WRITE@ec6e0', 'WRITE@ec728', 'WRITE@ec754', 'WRITE@ec770', 'WRITE@ec7a0', 'WRITE@ec7d8'] f1:['CALL@ec6b8', 'CALL@ec6fc', 'CALL@ec738', 'CALL@ec780', 'CALL@ec7ac', 'CALL@ec7e0', 'RET@ec808']
+     forwarded again through _gleFeedbackTrianglesFunc_body
+    _gleFeedbackTrianglesFunc_body @ec310: 0 direct callers, 0 address-taken words []
+    bl@eccc4 in _gleFeedbackTriangleStripFunc_body r3:['RET@ece14', 'WRITE@ecc70', 'WRITE@ecca8', 'WRITE@eccf0', 'WRITE@ecd60', 'WRITE@ecd7c', 'WRITE@ecdac', 'WRITE@ecde4'] f1:['CALL@ecc80', 'CALL@eccc4', 'CALL@ecd00', 'CALL@ecd8c', 'CALL@ecdb8', 'CALL@ecdec', 'RET@ece14']
+     forwarded again through _gleFeedbackTriangleStripFunc_body
+    _gleFeedbackTriangleStripFunc_body @ec810: 0 direct callers, 0 address-taken words []
+    bl@ed270 in _gleFeedbackTriangleFanFunc_body r3:['RET@ed3c0', 'WRITE@ed21c', 'WRITE@ed254', 'WRITE@ed29c', 'WRITE@ed30c', 'WRITE@ed328', 'WRITE@ed358', 'WRITE@ed390'] f1:['CALL@ed22c', 'CALL@ed270', 'CALL@ed2ac', 'CALL@ed338', 'CALL@ed368', 'CALL@ed398', 'RET@ed3c0']
+     forwarded again through _gleFeedbackTriangleFanFunc_body
+    _gleFeedbackTriangleFanFunc_body @ece1c: 0 direct callers, 0 address-taken words []
+    bl@ed7e8 in _gleFeedbackQuadStripFunc_body r3:['RET@ed938', 'WRITE@ed794', 'WRITE@ed7cc', 'WRITE@ed814', 'WRITE@ed884', 'WRITE@ed8a0', 'WRITE@ed8d0', 'WRITE@ed908'] f1:['CALL@ed7a4', 'CALL@ed7e8', 'CALL@ed824', 'CALL@ed8b0', 'CALL@ed8dc', 'CALL@ed910', 'RET@ed938']
+     forwarded again through _gleFeedbackQuadStripFunc_body
+    _gleFeedbackQuadStripFunc_body @ed3c8: 0 direct callers, 0 address-taken words []
+    bl@edb40 in _gleRenderSmoothPolygonFunc_body r3:['RET@edcf8', 'WRITE@edb64', 'WRITE@edb8c', 'WRITE@edbb0', 'WRITE@edcd4'] f1:['CALL@edb74', 'CALL@edbc0', 'CALL@edcdc', 'RET@edcf8']
+     forwarded again through _gleRenderSmoothPolygonFunc_body
+    _gleRenderSmoothPolygonFunc_body @ed940: 0 direct callers, 0 address-taken words []
+    bl@edef4 in _gleRenderFlatPolygonFunc_body r3:['RET@ee0d4', 'WRITE@edf18', 'WRITE@edf40', 'WRITE@edf74', 'WRITE@ee0b0'] f1:['CALL@edf28', 'CALL@edf50', 'CALL@edf88', 'CALL@ee0b8', 'RET@ee0d4']
+     forwarded again through _gleRenderFlatPolygonFunc_body
+    _gleRenderFlatPolygonFunc_body @edd00: 0 direct callers, 0 address-taken words []
+    bl@ee494 in _gleRenderSmoothTrianglesFunc_body r3:['RET@ee574', 'WRITE@ee444', 'WRITE@ee478', 'WRITE@ee4bc', 'WRITE@ee4f0', 'WRITE@ee50c', 'WRITE@ee524'] f1:['CALL@ee454', 'CALL@ee494', 'CALL@ee4cc', 'CALL@ee51c', 'CALL@ee54c', 'RET@ee574']
+     forwarded again through _gleRenderSmoothTrianglesFunc_body
+    _gleRenderSmoothTrianglesFunc_body @ee104: 0 direct callers, 0 address-taken words []
+    bl@ee988 in _gleRenderFlatTrianglesFunc_body r3:['RET@eea98', 'WRITE@ee934', 'WRITE@ee96c', 'WRITE@ee9b4', 'WRITE@ee9dc', 'WRITE@eea10', 'WRITE@eea44'] f1:['CALL@ee944', 'CALL@ee988', 'CALL@ee9c4', 'CALL@ee9ec', 'CALL@eea24', 'CALL@eea70', 'RET@eea98']
+     forwarded again through _gleRenderFlatTrianglesFunc_body
+    _gleRenderFlatTrianglesFunc_body @ee57c: 0 direct callers, 0 address-taken words []
+    bl@eef28 in _gleRenderSmoothTriangleStripFunc_body r3:['RET@ef048', 'WRITE@eeed4', 'WRITE@eef0c', 'WRITE@eef54', 'WRITE@eefc4', 'WRITE@eefe0', 'WRITE@eeff8'] f1:['CALL@eeee4', 'CALL@eef28', 'CALL@eef64', 'CALL@eeff0', 'CALL@ef020', 'RET@ef048']
+     forwarded again through _gleRenderSmoothTriangleStripFunc_body
+    _gleRenderSmoothTriangleStripFunc_body @eeac8: 0 direct callers, 0 address-taken words []
+    bl@ef4d0 in _gleRenderFlatTriangleStripFunc_body r3:['RET@ef5c0', 'WRITE@ef47c', 'WRITE@ef4b4', 'WRITE@ef4fc', 'WRITE@ef538', 'WRITE@ef56c'] f1:['CALL@ef48c', 'CALL@ef4d0', 'CALL@ef50c', 'CALL@ef54c', 'CALL@ef598', 'RET@ef5c0']
+     forwarded again through _gleRenderFlatTriangleStripFunc_body
+    _gleRenderFlatTriangleStripFunc_body @ef050: 0 direct callers, 0 address-taken words []
+    bl@ef9e4 in _gleRenderSmoothTriangleFanFunc_body r3:['RET@efb04', 'WRITE@ef990', 'WRITE@ef9c8', 'WRITE@efa10', 'WRITE@efa80', 'WRITE@efa9c', 'WRITE@efab4'] f1:['CALL@ef9a0', 'CALL@ef9e4', 'CALL@efa20', 'CALL@efaac', 'CALL@efadc', 'RET@efb04']
+     forwarded again through _gleRenderSmoothTriangleFanFunc_body
+    _gleRenderSmoothTriangleFanFunc_body @ef5f4: 0 direct callers, 0 address-taken words []
+    bl@efef4 in _gleRenderFlatTriangleFanFunc_body r3:['RET@effe4', 'WRITE@efea4', 'WRITE@efed8', 'WRITE@eff1c', 'WRITE@eff5c', 'WRITE@eff90'] f1:['CALL@efeb4', 'CALL@efef4', 'CALL@eff2c', 'CALL@eff70', 'CALL@effbc', 'RET@effe4']
+     forwarded again through _gleRenderFlatTriangleFanFunc_body
+    _gleRenderFlatTriangleFanFunc_body @efb0c: 0 direct callers, 0 address-taken words []
+    bl@f0384 in _gleRenderSmoothQuadsFunc_body r3:['RET@f0464', 'WRITE@f0334', 'WRITE@f0368', 'WRITE@f03ac', 'WRITE@f03e0', 'WRITE@f03fc', 'WRITE@f0414'] f1:['CALL@f0344', 'CALL@f0384', 'CALL@f03bc', 'CALL@f040c', 'CALL@f043c', 'RET@f0464']
+     forwarded again through _gleRenderSmoothQuadsFunc_body
+    _gleRenderSmoothQuadsFunc_body @effec: 0 direct callers, 0 address-taken words []
+    bl@f0880 in _gleRenderFlatQuadsFunc_body r3:['RET@f0990', 'WRITE@f082c', 'WRITE@f0864', 'WRITE@f08ac', 'WRITE@f08d4', 'WRITE@f0908', 'WRITE@f093c'] f1:['CALL@f083c', 'CALL@f0880', 'CALL@f08bc', 'CALL@f08e4', 'CALL@f091c', 'CALL@f0968', 'RET@f0990']
+     forwarded again through _gleRenderFlatQuadsFunc_body
+    _gleRenderFlatQuadsFunc_body @f046c: 0 direct callers, 0 address-taken words []
+    bl@f0d84 in _gleRenderSmoothQuadStripFunc_body r3:['RET@f0ea4', 'WRITE@f0d30', 'WRITE@f0d68', 'WRITE@f0db0', 'WRITE@f0e20', 'WRITE@f0e3c', 'WRITE@f0e54'] f1:['CALL@f0d40', 'CALL@f0d84', 'CALL@f0dc0', 'CALL@f0e4c', 'CALL@f0e7c', 'RET@f0ea4']
+     forwarded again through _gleRenderSmoothQuadStripFunc_body
+    _gleRenderSmoothQuadStripFunc_body @f09c0: 0 direct callers, 0 address-taken words []
+    bl@f12d0 in _gleRenderFlatQuadStripFunc_body r3:['RET@f13e0', 'WRITE@f127c', 'WRITE@f12b4', 'WRITE@f12fc', 'WRITE@f1324', 'WRITE@f1358', 'WRITE@f138c'] f1:['CALL@f128c', 'CALL@f12d0', 'CALL@f130c', 'CALL@f1334', 'CALL@f136c', 'CALL@f13b8', 'RET@f13e0']
+     forwarded again through _gleRenderFlatQuadStripFunc_body
+    _gleRenderFlatQuadStripFunc_body @f0eac: 0 direct callers, 0 address-taken words []
+    bl@f1574 in _gleSelectPolygonFunc_body r3:['RET@f167c', 'WRITE@f1598', 'WRITE@f15e0', 'WRITE@f15f8'] f1:['CALL@f15a8', 'CALL@f15ec', 'CALL@f1604', 'RET@f167c']
+     forwarded again through _gleSelectPolygonFunc_body
+    _gleSelectPolygonFunc_body @f13e8: 0 direct callers, 0 address-taken words []
+    bl@f1918 in _gleSelectTrianglesFunc_body r3:['RET@f19d0', 'WRITE@f18c8', 'WRITE@f18fc', 'WRITE@f1940', 'WRITE@f1980', 'WRITE@f19a0'] f1:['CALL@f18d8', 'CALL@f1918', 'CALL@f1950', 'CALL@f198c', 'CALL@f19a8', 'RET@f19d0']
+     forwarded again through _gleSelectTrianglesFunc_body
+    _gleSelectTrianglesFunc_body @f1684: 0 direct callers, 0 address-taken words []
+    bl@f1cfc in _gleSelectTriangleStripFunc_body r3:['RET@f1db8', 'WRITE@f1cac', 'WRITE@f1ce0', 'WRITE@f1d28', 'WRITE@f1d68', 'WRITE@f1d88'] f1:['CALL@f1cbc', 'CALL@f1cfc', 'CALL@f1d38', 'CALL@f1d78', 'CALL@f1d90', 'RET@f1db8']
+     forwarded again through _gleSelectTriangleStripFunc_body
+    _gleSelectTriangleStripFunc_body @f19d8: 0 direct callers, 0 address-taken words []
+    bl@f2060 in _gleSelectTriangleFanFunc_body r3:['RET@f2118', 'WRITE@f2010', 'WRITE@f2044', 'WRITE@f2088', 'WRITE@f20c8', 'WRITE@f20e8'] f1:['CALL@f2020', 'CALL@f2060', 'CALL@f2098', 'CALL@f20d4', 'CALL@f20f0', 'RET@f2118']
+     forwarded again through _gleSelectTriangleFanFunc_body
+    _gleSelectTriangleFanFunc_body @f1dc0: 0 direct callers, 0 address-taken words []
+    bl@f23bc in _gleSelectQuadsFunc_body r3:['RET@f2474', 'WRITE@f236c', 'WRITE@f23a0', 'WRITE@f23e4', 'WRITE@f2424', 'WRITE@f2444'] f1:['CALL@f237c', 'CALL@f23bc', 'CALL@f23f4', 'CALL@f2430', 'CALL@f244c', 'RET@f2474']
+     forwarded again through _gleSelectQuadsFunc_body
+    _gleSelectQuadsFunc_body @f2120: 0 direct callers, 0 address-taken words []
+    bl@f2718 in _gleSelectQuadStripFunc_body r3:['RET@f27d0', 'WRITE@f26c8', 'WRITE@f26fc', 'WRITE@f2740', 'WRITE@f2780', 'WRITE@f27a0'] f1:['CALL@f26d8', 'CALL@f2718', 'CALL@f2750', 'CALL@f278c', 'CALL@f27a8', 'RET@f27d0']
+     forwarded again through _gleSelectQuadStripFunc_body
+    _gleSelectQuadStripFunc_body @f247c: 0 direct callers, 0 address-taken words []
+    bl@104ea8 in _gleVPRenderTriangles_body r3:['RET@104f78', 'WRITE@104e58', 'WRITE@104e8c', 'WRITE@104ed0', 'WRITE@104f08', 'WRITE@104f28'] f1:['CALL@104e68', 'CALL@104ea8', 'CALL@104ee0', 'CALL@104f14', 'CALL@104f50', 'RET@104f78']
+     forwarded again through _gleVPRenderTriangles_body
+    _gleVPRenderTriangles_body @104c10: 0 direct callers, 0 address-taken words []
+    bl@1052b4 in _gleVPRenderTriangleStrip_body r3:['RET@10538c', 'WRITE@105260', 'WRITE@105298', 'WRITE@1052e0', 'WRITE@10531c', 'WRITE@10533c'] f1:['CALL@105270', 'CALL@1052b4', 'CALL@1052f0', 'CALL@105328', 'CALL@105364', 'RET@10538c']
+     forwarded again through _gleVPRenderTriangleStrip_body
+    _gleVPRenderTriangleStrip_body @104f80: 0 direct callers, 0 address-taken words []
+    bl@105638 in _gleVPRenderTriangleFan_body r3:['RET@105708', 'WRITE@1055e8', 'WRITE@10561c', 'WRITE@105660', 'WRITE@105698', 'WRITE@1056b8'] f1:['CALL@1055f8', 'CALL@105638', 'CALL@105670', 'CALL@1056a4', 'CALL@1056e0', 'RET@105708']
+     forwarded again through _gleVPRenderTriangleFan_body
+    _gleVPRenderTriangleFan_body @105394: 0 direct callers, 0 address-taken words []
+    bl@1059b0 in _gleVPRenderQuads_body r3:['RET@105a80', 'WRITE@105960', 'WRITE@105994', 'WRITE@1059d8', 'WRITE@105a10', 'WRITE@105a30'] f1:['CALL@105970', 'CALL@1059b0', 'CALL@1059e8', 'CALL@105a1c', 'CALL@105a58', 'RET@105a80']
+     forwarded again through _gleVPRenderQuads_body
+    _gleVPRenderQuads_body @105710: 0 direct callers, 0 address-taken words []
+    bl@105d28 in _gleVPRenderQuadStrip_body r3:['RET@105df8', 'WRITE@105cd8', 'WRITE@105d0c', 'WRITE@105d50', 'WRITE@105d88', 'WRITE@105da8'] f1:['CALL@105ce8', 'CALL@105d28', 'CALL@105d60', 'CALL@105d94', 'CALL@105dd0', 'RET@105df8']
+     forwarded again through _gleVPRenderQuadStrip_body
+    _gleVPRenderQuadStrip_body @105a88: 0 direct callers, 0 address-taken words []
+    bl@105f44 in _gleVPRenderPolygon r3:['RET@1060d0', 'WRITE@105f68', 'WRITE@105fe0', 'WRITE@1060b4'] f1:['CALL@105f78', 'CALL@105fe8', 'CALL@1060bc', 'RET@1060d0']
+     forwarded again through _gleVPRenderPolygon
+    _gleVPRenderPolygon @105dfc: 0 direct callers, 1 address-taken words ['0x11162c']
+FORWARDER _gleClipLines @d7b94: f1 from site d7bf8; f1 from site d7c38
+  _gleClipLines @d7b94: 15 direct callers, 0 address-taken words []
+    bl@d809c in _gleFeedbackLinesFunc_body r3:['READ@d80a0:or. r28, r3, r3'] f1:['CALL@d80cc', 'RET@cc5fc', 'RET@d8114', 'WRITE@cc56c']
+     forwarded again through _gleFeedbackLinesFunc_body
+    _gleFeedbackLinesFunc_body @d7e1c: 0 direct callers, 0 address-taken words []
+    bl@d83d4 in _gleFeedbackLineStripFunc_body r3:['READ@d83d8:or. r28, r3, r3'] f1:['CALL@d8404', 'RET@cc5fc', 'RET@d8454', 'WRITE@cc56c']
+     forwarded again through _gleFeedbackLineStripFunc_body
+    _gleFeedbackLineStripFunc_body @d811c: 0 direct callers, 0 address-taken words []
+    bl@d877c in _gleFeedbackLineLoopFunc_body r3:['READ@d8780:or. r30, r3, r3'] f1:['CALL@d87ac', 'RET@cc5fc', 'RET@d87fc', 'WRITE@cc56c']
+     forwarded again through _gleFeedbackLineLoopFunc_body
+    _gleFeedbackLineLoopFunc_body @d845c: 0 direct callers, 0 address-taken words []
+    bl@d8a74 in _gleRenderSmoothLinesFunc_body r3:['READ@d8a78:or. r29, r3, r3'] f1:['CALL@d8aa0', 'RET@d8af0', 'TAIL@d8ad4']
+     forwarded again through _gleRenderSmoothLinesFunc_body
+    _gleRenderSmoothLinesFunc_body @d8828: 0 direct callers, 0 address-taken words []
+    bl@d8d48 in _gleRenderSmoothLineStripFunc_body r3:['READ@d8d4c:or. r30, r3, r3'] f1:['CALL@d8d74', 'RET@d8dcc', 'TAIL@d8db0']
+     forwarded again through _gleRenderSmoothLineStripFunc_body
+    _gleRenderSmoothLineStripFunc_body @d8af8: 0 direct callers, 0 address-taken words []
+    bl@d9084 in _gleRenderSmoothLineLoopFunc_body r3:['READ@d9088:or. r30, r3, r3'] f1:['CALL@d90b0', 'RET@d9108', 'TAIL@d90ec']
+     forwarded again through _gleRenderSmoothLineLoopFunc_body
+    _gleRenderSmoothLineLoopFunc_body @d8dd4: 0 direct callers, 0 address-taken words []
+    bl@d937c in _gleRenderFlatLinesFunc_body r3:['READ@d9380:or. r27, r3, r3'] f1:['CALL@d93c0', 'RET@d9418', 'TAIL@d93fc']
+     forwarded again through _gleRenderFlatLinesFunc_body
+    _gleRenderFlatLinesFunc_body @d9110: 0 direct callers, 0 address-taken words []
+    bl@d9670 in _gleRenderFlatLineStripFunc_body r3:['READ@d9674:or. r28, r3, r3'] f1:['CALL@d96b4', 'RET@d9714', 'TAIL@d96f8']
+     forwarded again through _gleRenderFlatLineStripFunc_body
+    _gleRenderFlatLineStripFunc_body @d9420: 0 direct callers, 0 address-taken words []
+    bl@d99cc in _gleRenderFlatLineLoopFunc_body r3:['READ@d99d0:or. r29, r3, r3'] f1:['CALL@d9a10', 'RET@d9a70', 'TAIL@d9a54']
+     forwarded again through _gleRenderFlatLineLoopFunc_body
+    _gleRenderFlatLineLoopFunc_body @d971c: 0 direct callers, 0 address-taken words []
+    bl@d9bd0 in _gleSelectLinesFunc r3:['READ@d9bd4:or. r28, r3, r3'] f1:['RET@d9c0c', 'RET@f3d38', 'WRITE@f3d04']
+     forwarded again through _gleSelectLinesFunc
+    _gleSelectLinesFunc @d9a74: 0 direct callers, 1 address-taken words ['0x11220c']
+    bl@d9da8 in _gleSelectLineStripFunc_body r3:['READ@d9dac:or. r28, r3, r3'] f1:['RET@d9df4', 'RET@f3d38', 'WRITE@f3d04']
+     forwarded again through _gleSelectLineStripFunc_body
+    _gleSelectLineStripFunc_body @d9c14: 0 direct callers, 0 address-taken words []
+    bl@d9ff8 in _gleSelectLineLoopFunc_body r3:['READ@d9ffc:or. r30, r3, r3'] f1:['RET@da044', 'RET@f3d38', 'WRITE@f3d04']
+     forwarded again through _gleSelectLineLoopFunc_body
+    _gleSelectLineLoopFunc_body @d9dfc: 0 direct callers, 0 address-taken words []
+    bl@1047f0 in _gleVPRenderLines r3:['READ@1047f4:or. r28, r3, r3'] f1:['RET@104838', 'TAIL@104824']
+     forwarded again through _gleVPRenderLines
+    _gleVPRenderLines @104698: 0 direct callers, 1 address-taken words ['0x111660']
+    bl@10499c in _gleVPRenderLineStrip r3:['READ@1049a0:or. r28, r3, r3'] f1:['RET@1049ec', 'TAIL@1049d8']
+     forwarded again through _gleVPRenderLineStrip
+    _gleVPRenderLineStrip @10483c: 0 direct callers, 1 address-taken words ['0x111650']
+    bl@104bb8 in _gleVPRenderLineLoop r3:['READ@104bbc:or. r29, r3, r3'] f1:['RET@104c08', 'TAIL@104bf4']
+     forwarded again through _gleVPRenderLineLoop
+    _gleVPRenderLineLoop @1049f0: 0 direct callers, 1 address-taken words ['0x111658']
+FORWARDER _gleClipLinesPlane @d7cb0: f1 from site d7dc4
+  _gleClipLinesPlane @d7cb0: 15 direct callers, 0 address-taken words []
+    bl@d8078 in _gleFeedbackLinesFunc_body r3:['READ@d807c:or. r28, r3, r3'] f1:['CALL@d809c', 'CALL@d80cc', 'RET@cc5fc', 'RET@d8114', 'WRITE@cc56c']
+     forwarded again through _gleFeedbackLinesFunc_body
+    _gleFeedbackLinesFunc_body @d7e1c: 0 direct callers, 0 address-taken words []
+    bl@d83b0 in _gleFeedbackLineStripFunc_body r3:['READ@d83b4:or. r28, r3, r3'] f1:['CALL@d83d4', 'CALL@d8404', 'RET@cc5fc', 'RET@d8454', 'WRITE@cc56c']
+     forwarded again through _gleFeedbackLineStripFunc_body
+    _gleFeedbackLineStripFunc_body @d811c: 0 direct callers, 0 address-taken words []
+    bl@d8758 in _gleFeedbackLineLoopFunc_body r3:['READ@d875c:or. r30, r3, r3'] f1:['CALL@d877c', 'CALL@d87ac', 'RET@cc5fc', 'RET@d87fc', 'WRITE@cc56c']
+     forwarded again through _gleFeedbackLineLoopFunc_body
+    _gleFeedbackLineLoopFunc_body @d845c: 0 direct callers, 0 address-taken words []
+    bl@d8a50 in _gleRenderSmoothLinesFunc_body r3:['READ@d8a54:or. r29, r3, r3'] f1:['CALL@d8a74', 'CALL@d8aa0', 'RET@d8af0', 'TAIL@d8ad4']
+     forwarded again through _gleRenderSmoothLinesFunc_body
+    _gleRenderSmoothLinesFunc_body @d8828: 0 direct callers, 0 address-taken words []
+    bl@d8d24 in _gleRenderSmoothLineStripFunc_body r3:['READ@d8d28:or. r30, r3, r3'] f1:['CALL@d8d48', 'CALL@d8d74', 'RET@d8dcc', 'TAIL@d8db0']
+     forwarded again through _gleRenderSmoothLineStripFunc_body
+    _gleRenderSmoothLineStripFunc_body @d8af8: 0 direct callers, 0 address-taken words []
+    bl@d9060 in _gleRenderSmoothLineLoopFunc_body r3:['READ@d9064:or. r30, r3, r3'] f1:['CALL@d9084', 'CALL@d90b0', 'RET@d9108', 'TAIL@d90ec']
+     forwarded again through _gleRenderSmoothLineLoopFunc_body
+    _gleRenderSmoothLineLoopFunc_body @d8dd4: 0 direct callers, 0 address-taken words []
+    bl@d9358 in _gleRenderFlatLinesFunc_body r3:['READ@d935c:or. r27, r3, r3'] f1:['CALL@d937c', 'CALL@d93c0', 'RET@d9418', 'TAIL@d93fc']
+     forwarded again through _gleRenderFlatLinesFunc_body
+    _gleRenderFlatLinesFunc_body @d9110: 0 direct callers, 0 address-taken words []
+    bl@d964c in _gleRenderFlatLineStripFunc_body r3:['READ@d9650:or. r28, r3, r3'] f1:['CALL@d9670', 'CALL@d96b4', 'RET@d9714', 'TAIL@d96f8']
+     forwarded again through _gleRenderFlatLineStripFunc_body
+    _gleRenderFlatLineStripFunc_body @d9420: 0 direct callers, 0 address-taken words []
+    bl@d99a8 in _gleRenderFlatLineLoopFunc_body r3:['READ@d99ac:or. r29, r3, r3'] f1:['CALL@d99cc', 'CALL@d9a10', 'RET@d9a70', 'TAIL@d9a54']
+     forwarded again through _gleRenderFlatLineLoopFunc_body
+    _gleRenderFlatLineLoopFunc_body @d971c: 0 direct callers, 0 address-taken words []
+    bl@d9bac in _gleSelectLinesFunc r3:['READ@d9bb0:or. r28, r3, r3'] f1:['CALL@d9bd0', 'RET@d9c0c', 'RET@f3d38', 'WRITE@f3d04']
+     forwarded again through _gleSelectLinesFunc
+    _gleSelectLinesFunc @d9a74: 0 direct callers, 1 address-taken words ['0x11220c']
+    bl@d9d84 in _gleSelectLineStripFunc_body r3:['READ@d9d88:or. r28, r3, r3'] f1:['CALL@d9da8', 'RET@d9df4', 'RET@f3d38', 'WRITE@f3d04']
+     forwarded again through _gleSelectLineStripFunc_body
+    _gleSelectLineStripFunc_body @d9c14: 0 direct callers, 0 address-taken words []
+    bl@d9fd4 in _gleSelectLineLoopFunc_body r3:['READ@d9fd8:or. r30, r3, r3'] f1:['CALL@d9ff8', 'RET@da044', 'RET@f3d38', 'WRITE@f3d04']
+     forwarded again through _gleSelectLineLoopFunc_body
+    _gleSelectLineLoopFunc_body @d9dfc: 0 direct callers, 0 address-taken words []
+    bl@1047cc in _gleVPRenderLines r3:['READ@1047d0:or. r28, r3, r3'] f1:['CALL@1047f0', 'RET@104838', 'TAIL@104824']
+     forwarded again through _gleVPRenderLines
+    _gleVPRenderLines @104698: 0 direct callers, 1 address-taken words ['0x111660']
+    bl@104978 in _gleVPRenderLineStrip r3:['READ@10497c:or. r28, r3, r3'] f1:['CALL@10499c', 'RET@1049ec', 'TAIL@1049d8']
+     forwarded again through _gleVPRenderLineStrip
+    _gleVPRenderLineStrip @10483c: 0 direct callers, 1 address-taken words ['0x111650']
+    bl@104b94 in _gleVPRenderLineLoop r3:['READ@104b98:or. r29, r3, r3'] f1:['CALL@104bb8', 'RET@104c08', 'TAIL@104bf4']
+     forwarded again through _gleVPRenderLineLoop
+    _gleVPRenderLineLoop @1049f0: 0 direct callers, 1 address-taken words ['0x111658']
+FORWARDER _gleVAClipLine @da048: f1 from site da0b8; f1 from site da0ec
+  _gleVAClipLine @da048: 4 direct callers, 0 address-taken words []
+    bl@db228 in _gleExecuteClippedVertexArray r3:['READ@db22c:cmpwi cr7, r3, 0'] f1:['CALL@db1d0', 'CALL@db214', 'CALL@db228', 'CALL@db258', 'CALL@dbe48', 'CALL@dc06c', 'RET@dc088']
+     forwarded again through _gleExecuteClippedVertexArray
+    _gleExecuteClippedVertexArray @dae98: 1 direct callers, 0 address-taken words []
+      tail-branch (b) from dc09c -> forwarded, UNPROVEN
+    bl@db354 in _gleExecuteClippedVertexArray r3:['READ@db358:cmpwi cr7, r3, 0'] f1:['CALL@db308', 'CALL@db340', 'CALL@db354', 'CALL@db384', 'CALL@db3e0', 'CALL@db414', 'CALL@dbe48', 'CALL@dc06c', 'RET@dc088']
+     forwarded again through _gleExecuteClippedVertexArray
+    (depth/seen cut at _gleExecuteClippedVertexArray)
+    bl@db414 in _gleExecuteClippedVertexArray r3:['READ@db418:cmpwi cr7, r3, 0'] f1:['CALL@dbe48', 'CALL@dc06c', 'RET@dc088']
+     forwarded again through _gleExecuteClippedVertexArray
+    (depth/seen cut at _gleExecuteClippedVertexArray)
+    bl@db520 in _gleExecuteClippedVertexArray r3:['READ@db524:cmpwi cr7, r3, 0'] f1:['CALL@db4d4', 'CALL@db50c', 'CALL@db520', 'CALL@db550', 'CALL@dbe48', 'CALL@dc06c', 'RET@dc088']
+     forwarded again through _gleExecuteClippedVertexArray
+    (depth/seen cut at _gleExecuteClippedVertexArray)
+FORWARDER _gleVAClipPoly @da188: f1 from site da2a0; f1 from site da344
+  _gleVAClipPoly @da188: 7 direct callers, 0 address-taken words []
+    bl@db674 in _gleExecuteClippedVertexArray r3:['READ@db678:or. r3, r3, r3'] f1:['CALL@db610', 'CALL@db65c', 'CALL@db674', 'CALL@db6a4', 'CALL@dbe48', 'CALL@dc06c', 'RET@dc088']
+     forwarded again through _gleExecuteClippedVertexArray
+    _gleExecuteClippedVertexArray @dae98: 1 direct callers, 0 address-taken words []
+      tail-branch (b) from dc09c -> forwarded, UNPROVEN
+    bl@db79c in _gleExecuteClippedVertexArray r3:['READ@db7a0:or. r3, r3, r3'] f1:['CALL@db72c', 'CALL@db784', 'CALL@db79c', 'CALL@db7cc', 'CALL@dbe48', 'CALL@dc06c', 'RET@dc088']
+     forwarded again through _gleExecuteClippedVertexArray
+    (depth/seen cut at _gleExecuteClippedVertexArray)
+    bl@db8f4 in _gleExecuteClippedVertexArray r3:['READ@db8f8:or. r3, r3, r3'] f1:['CALL@db884', 'CALL@db8dc', 'CALL@db8f4', 'CALL@db924', 'CALL@dbe48', 'CALL@dc06c', 'RET@dc088']
+     forwarded again through _gleExecuteClippedVertexArray
+    (depth/seen cut at _gleExecuteClippedVertexArray)
+    bl@dbb08 in _gleExecuteClippedVertexArray r3:['READ@dbb10:or. r3, r3, r3'] f1:['CALL@dbaf0', 'CALL@dbb08', 'CALL@dbb40', 'CALL@dc06c', 'RET@dc088']
+     forwarded again through _gleExecuteClippedVertexArray
+    (depth/seen cut at _gleExecuteClippedVertexArray)
+    bl@dbc54 in _gleExecuteClippedVertexArray r3:['READ@dbc58:or. r3, r3, r3'] f1:['CALL@dbbe8', 'CALL@dbc3c', 'CALL@dbc54', 'CALL@dbc84', 'CALL@dbe48', 'CALL@dc06c', 'RET@dc088']
+     forwarded again through _gleExecuteClippedVertexArray
+    (depth/seen cut at _gleExecuteClippedVertexArray)
+    bl@dbdd8 in _gleExecuteClippedVertexArray r3:['READ@dbddc:or. r3, r3, r3'] f1:['CALL@dbd74', 'CALL@dbdc0', 'CALL@dbdd8', 'CALL@dbe08', 'CALL@dbe48', 'CALL@dc06c', 'RET@dc088']
+     forwarded again through _gleExecuteClippedVertexArray
+    (depth/seen cut at _gleExecuteClippedVertexArray)
+    bl@dc01c in _gleExecuteClippedVertexArray r3:['READ@dc024:or. r3, r3, r3'] f1:['CALL@dc004', 'CALL@dc01c', 'CALL@dc054', 'CALL@dc06c', 'RET@dc088']
+     forwarded again through _gleExecuteClippedVertexArray
+    (depth/seen cut at _gleExecuteClippedVertexArray)
+FORWARDER _gleClipPolyPlane @eba10: r3 from site ebb0c; f1 from site ebb0c; r3 from site ebb44; f1 from site ebb44
+  _gleClipPolyPlane @eba10: 30 direct callers, 0 address-taken words []
+    bl@50cb0 in _gleFeedbackQuadsFunc_body r3:['RET@50e00', 'WRITE@50ca0', 'WRITE@50cd8', 'WRITE@50d20', 'WRITE@50d4c', 'WRITE@50d68', 'WRITE@50d98', 'WRITE@50dd0'] f1:['CALL@50cb0', 'CALL@50cf4', 'CALL@50d30', 'CALL@50d78', 'CALL@50da4', 'CALL@50dd8', 'RET@50e00']
+     forwarded again through _gleFeedbackQuadsFunc_body
+    _gleFeedbackQuadsFunc_body @50900: 0 direct callers, 0 address-taken words []
+    bl@ec0b8 in _gleFeedbackPolygonFunc_body r3:['RET@ec308', 'WRITE@ec0e8', 'WRITE@ec120', 'WRITE@ec148', 'WRITE@ec16c', 'WRITE@ec1d8', 'WRITE@ec1f0'] f1:['CALL@ec0fc', 'CALL@ec130', 'CALL@ec17c', 'CALL@ec1e4', 'CALL@ec200', 'RET@ec308']
+     forwarded again through _gleFeedbackPolygonFunc_body
+    _gleFeedbackPolygonFunc_body @ebeb4: 0 direct callers, 0 address-taken words []
+    bl@ec6b8 in _gleFeedbackTrianglesFunc_body r3:['RET@ec808', 'WRITE@ec6a8', 'WRITE@ec6e0', 'WRITE@ec728', 'WRITE@ec754', 'WRITE@ec770', 'WRITE@ec7a0', 'WRITE@ec7d8'] f1:['CALL@ec6b8', 'CALL@ec6fc', 'CALL@ec738', 'CALL@ec780', 'CALL@ec7ac', 'CALL@ec7e0', 'RET@ec808']
+     forwarded again through _gleFeedbackTrianglesFunc_body
+    _gleFeedbackTrianglesFunc_body @ec310: 0 direct callers, 0 address-taken words []
+    bl@ecc80 in _gleFeedbackTriangleStripFunc_body r3:['RET@ece14', 'WRITE@ecc70', 'WRITE@ecca8', 'WRITE@eccf0', 'WRITE@ecd60', 'WRITE@ecd7c', 'WRITE@ecdac', 'WRITE@ecde4'] f1:['CALL@ecc80', 'CALL@eccc4', 'CALL@ecd00', 'CALL@ecd8c', 'CALL@ecdb8', 'CALL@ecdec', 'RET@ece14']
+     forwarded again through _gleFeedbackTriangleStripFunc_body
+    _gleFeedbackTriangleStripFunc_body @ec810: 0 direct callers, 0 address-taken words []
+    bl@ed22c in _gleFeedbackTriangleFanFunc_body r3:['RET@ed3c0', 'WRITE@ed21c', 'WRITE@ed254', 'WRITE@ed29c', 'WRITE@ed30c', 'WRITE@ed328', 'WRITE@ed358', 'WRITE@ed390'] f1:['CALL@ed22c', 'CALL@ed270', 'CALL@ed2ac', 'CALL@ed338', 'CALL@ed368', 'CALL@ed398', 'RET@ed3c0']
+     forwarded again through _gleFeedbackTriangleFanFunc_body
+    _gleFeedbackTriangleFanFunc_body @ece1c: 0 direct callers, 0 address-taken words []
+    bl@ed7a4 in _gleFeedbackQuadStripFunc_body r3:['RET@ed938', 'WRITE@ed794', 'WRITE@ed7cc', 'WRITE@ed814', 'WRITE@ed884', 'WRITE@ed8a0', 'WRITE@ed8d0', 'WRITE@ed908'] f1:['CALL@ed7a4', 'CALL@ed7e8', 'CALL@ed824', 'CALL@ed8b0', 'CALL@ed8dc', 'CALL@ed910', 'RET@ed938']
+     forwarded again through _gleFeedbackQuadStripFunc_body
+    _gleFeedbackQuadStripFunc_body @ed3c8: 0 direct callers, 0 address-taken words []
+    bl@edafc in _gleRenderSmoothPolygonFunc_body r3:['RET@edcf8', 'WRITE@edb2c', 'WRITE@edb64', 'WRITE@edb8c', 'WRITE@edbb0', 'WRITE@edcd4'] f1:['CALL@edb40', 'CALL@edb74', 'CALL@edbc0', 'CALL@edcdc', 'RET@edcf8']
+     forwarded again through _gleRenderSmoothPolygonFunc_body
+    _gleRenderSmoothPolygonFunc_body @ed940: 0 direct callers, 0 address-taken words []
+    bl@edeb0 in _gleRenderFlatPolygonFunc_body r3:['RET@ee0d4', 'WRITE@edee0', 'WRITE@edf18', 'WRITE@edf40', 'WRITE@edf74', 'WRITE@ee0b0'] f1:['CALL@edef4', 'CALL@edf28', 'CALL@edf50', 'CALL@edf88', 'CALL@ee0b8', 'RET@ee0d4']
+     forwarded again through _gleRenderFlatPolygonFunc_body
+    _gleRenderFlatPolygonFunc_body @edd00: 0 direct callers, 0 address-taken words []
+    bl@ee454 in _gleRenderSmoothTrianglesFunc_body r3:['RET@ee574', 'WRITE@ee444', 'WRITE@ee478', 'WRITE@ee4bc', 'WRITE@ee4f0', 'WRITE@ee50c', 'WRITE@ee524'] f1:['CALL@ee454', 'CALL@ee494', 'CALL@ee4cc', 'CALL@ee51c', 'CALL@ee54c', 'RET@ee574']
+     forwarded again through _gleRenderSmoothTrianglesFunc_body
+    _gleRenderSmoothTrianglesFunc_body @ee104: 0 direct callers, 0 address-taken words []
+    bl@ee944 in _gleRenderFlatTrianglesFunc_body r3:['RET@eea98', 'WRITE@ee934', 'WRITE@ee96c', 'WRITE@ee9b4', 'WRITE@ee9dc', 'WRITE@eea10', 'WRITE@eea44'] f1:['CALL@ee944', 'CALL@ee988', 'CALL@ee9c4', 'CALL@ee9ec', 'CALL@eea24', 'CALL@eea70', 'RET@eea98']
+     forwarded again through _gleRenderFlatTrianglesFunc_body
+    _gleRenderFlatTrianglesFunc_body @ee57c: 0 direct callers, 0 address-taken words []
+    bl@eeee4 in _gleRenderSmoothTriangleStripFunc_body r3:['RET@ef048', 'WRITE@eeed4', 'WRITE@eef0c', 'WRITE@eef54', 'WRITE@eefc4', 'WRITE@eefe0', 'WRITE@eeff8'] f1:['CALL@eeee4', 'CALL@eef28', 'CALL@eef64', 'CALL@eeff0', 'CALL@ef020', 'RET@ef048']
+     forwarded again through _gleRenderSmoothTriangleStripFunc_body
+    _gleRenderSmoothTriangleStripFunc_body @eeac8: 0 direct callers, 0 address-taken words []
+    bl@ef48c in _gleRenderFlatTriangleStripFunc_body r3:['RET@ef5c0', 'WRITE@ef47c', 'WRITE@ef4b4', 'WRITE@ef4fc', 'WRITE@ef538', 'WRITE@ef56c'] f1:['CALL@ef48c', 'CALL@ef4d0', 'CALL@ef50c', 'CALL@ef54c', 'CALL@ef598', 'RET@ef5c0']
+     forwarded again through _gleRenderFlatTriangleStripFunc_body
+    _gleRenderFlatTriangleStripFunc_body @ef050: 0 direct callers, 0 address-taken words []
+    bl@ef9a0 in _gleRenderSmoothTriangleFanFunc_body r3:['RET@efb04', 'WRITE@ef990', 'WRITE@ef9c8', 'WRITE@efa10', 'WRITE@efa80', 'WRITE@efa9c', 'WRITE@efab4'] f1:['CALL@ef9a0', 'CALL@ef9e4', 'CALL@efa20', 'CALL@efaac', 'CALL@efadc', 'RET@efb04']
+     forwarded again through _gleRenderSmoothTriangleFanFunc_body
+    _gleRenderSmoothTriangleFanFunc_body @ef5f4: 0 direct callers, 0 address-taken words []
+    bl@efeb4 in _gleRenderFlatTriangleFanFunc_body r3:['RET@effe4', 'WRITE@efea4', 'WRITE@efed8', 'WRITE@eff1c', 'WRITE@eff5c', 'WRITE@eff90'] f1:['CALL@efeb4', 'CALL@efef4', 'CALL@eff2c', 'CALL@eff70', 'CALL@effbc', 'RET@effe4']
+     forwarded again through _gleRenderFlatTriangleFanFunc_body
+    _gleRenderFlatTriangleFanFunc_body @efb0c: 0 direct callers, 0 address-taken words []
+    bl@f0344 in _gleRenderSmoothQuadsFunc_body r3:['RET@f0464', 'WRITE@f0334', 'WRITE@f0368', 'WRITE@f03ac', 'WRITE@f03e0', 'WRITE@f03fc', 'WRITE@f0414'] f1:['CALL@f0344', 'CALL@f0384', 'CALL@f03bc', 'CALL@f040c', 'CALL@f043c', 'RET@f0464']
+     forwarded again through _gleRenderSmoothQuadsFunc_body
+    _gleRenderSmoothQuadsFunc_body @effec: 0 direct callers, 0 address-taken words []
+    bl@f083c in _gleRenderFlatQuadsFunc_body r3:['RET@f0990', 'WRITE@f082c', 'WRITE@f0864', 'WRITE@f08ac', 'WRITE@f08d4', 'WRITE@f0908', 'WRITE@f093c'] f1:['CALL@f083c', 'CALL@f0880', 'CALL@f08bc', 'CALL@f08e4', 'CALL@f091c', 'CALL@f0968', 'RET@f0990']
+     forwarded again through _gleRenderFlatQuadsFunc_body
+    _gleRenderFlatQuadsFunc_body @f046c: 0 direct callers, 0 address-taken words []
+    bl@f0d40 in _gleRenderSmoothQuadStripFunc_body r3:['RET@f0ea4', 'WRITE@f0d30', 'WRITE@f0d68', 'WRITE@f0db0', 'WRITE@f0e20', 'WRITE@f0e3c', 'WRITE@f0e54'] f1:['CALL@f0d40', 'CALL@f0d84', 'CALL@f0dc0', 'CALL@f0e4c', 'CALL@f0e7c', 'RET@f0ea4']
+     forwarded again through _gleRenderSmoothQuadStripFunc_body
+    _gleRenderSmoothQuadStripFunc_body @f09c0: 0 direct callers, 0 address-taken words []
+    bl@f128c in _gleRenderFlatQuadStripFunc_body r3:['RET@f13e0', 'WRITE@f127c', 'WRITE@f12b4', 'WRITE@f12fc', 'WRITE@f1324', 'WRITE@f1358', 'WRITE@f138c'] f1:['CALL@f128c', 'CALL@f12d0', 'CALL@f130c', 'CALL@f1334', 'CALL@f136c', 'CALL@f13b8', 'RET@f13e0']
+     forwarded again through _gleRenderFlatQuadStripFunc_body
+    _gleRenderFlatQuadStripFunc_body @f0eac: 0 direct callers, 0 address-taken words []
+    bl@f1530 in _gleSelectPolygonFunc_body r3:['RET@f167c', 'WRITE@f1560', 'WRITE@f1598', 'WRITE@f15e0', 'WRITE@f15f8'] f1:['CALL@f1574', 'CALL@f15a8', 'CALL@f15ec', 'CALL@f1604', 'RET@f167c']
+     forwarded again through _gleSelectPolygonFunc_body
+    _gleSelectPolygonFunc_body @f13e8: 0 direct callers, 0 address-taken words []
+    bl@f18d8 in _gleSelectTrianglesFunc_body r3:['RET@f19d0', 'WRITE@f18c8', 'WRITE@f18fc', 'WRITE@f1940', 'WRITE@f1980', 'WRITE@f19a0'] f1:['CALL@f18d8', 'CALL@f1918', 'CALL@f1950', 'CALL@f198c', 'CALL@f19a8', 'RET@f19d0']
+     forwarded again through _gleSelectTrianglesFunc_body
+    _gleSelectTrianglesFunc_body @f1684: 0 direct callers, 0 address-taken words []
+    bl@f1cbc in _gleSelectTriangleStripFunc_body r3:['RET@f1db8', 'WRITE@f1cac', 'WRITE@f1ce0', 'WRITE@f1d28', 'WRITE@f1d68', 'WRITE@f1d88'] f1:['CALL@f1cbc', 'CALL@f1cfc', 'CALL@f1d38', 'CALL@f1d78', 'CALL@f1d90', 'RET@f1db8']
+     forwarded again through _gleSelectTriangleStripFunc_body
+    _gleSelectTriangleStripFunc_body @f19d8: 0 direct callers, 0 address-taken words []
+    bl@f2020 in _gleSelectTriangleFanFunc_body r3:['RET@f2118', 'WRITE@f2010', 'WRITE@f2044', 'WRITE@f2088', 'WRITE@f20c8', 'WRITE@f20e8'] f1:['CALL@f2020', 'CALL@f2060', 'CALL@f2098', 'CALL@f20d4', 'CALL@f20f0', 'RET@f2118']
+     forwarded again through _gleSelectTriangleFanFunc_body
+    _gleSelectTriangleFanFunc_body @f1dc0: 0 direct callers, 0 address-taken words []
+    bl@f237c in _gleSelectQuadsFunc_body r3:['RET@f2474', 'WRITE@f236c', 'WRITE@f23a0', 'WRITE@f23e4', 'WRITE@f2424', 'WRITE@f2444'] f1:['CALL@f237c', 'CALL@f23bc', 'CALL@f23f4', 'CALL@f2430', 'CALL@f244c', 'RET@f2474']
+     forwarded again through _gleSelectQuadsFunc_body
+    _gleSelectQuadsFunc_body @f2120: 0 direct callers, 0 address-taken words []
+    bl@f26d8 in _gleSelectQuadStripFunc_body r3:['RET@f27d0', 'WRITE@f26c8', 'WRITE@f26fc', 'WRITE@f2740', 'WRITE@f2780', 'WRITE@f27a0'] f1:['CALL@f26d8', 'CALL@f2718', 'CALL@f2750', 'CALL@f278c', 'CALL@f27a8', 'RET@f27d0']
+     forwarded again through _gleSelectQuadStripFunc_body
+    _gleSelectQuadStripFunc_body @f247c: 0 direct callers, 0 address-taken words []
+    bl@104e68 in _gleVPRenderTriangles_body r3:['RET@104f78', 'WRITE@104e58', 'WRITE@104e8c', 'WRITE@104ed0', 'WRITE@104f08', 'WRITE@104f28'] f1:['CALL@104e68', 'CALL@104ea8', 'CALL@104ee0', 'CALL@104f14', 'CALL@104f50', 'RET@104f78']
+     forwarded again through _gleVPRenderTriangles_body
+    _gleVPRenderTriangles_body @104c10: 0 direct callers, 0 address-taken words []
+    bl@105270 in _gleVPRenderTriangleStrip_body r3:['RET@10538c', 'WRITE@105260', 'WRITE@105298', 'WRITE@1052e0', 'WRITE@10531c', 'WRITE@10533c'] f1:['CALL@105270', 'CALL@1052b4', 'CALL@1052f0', 'CALL@105328', 'CALL@105364', 'RET@10538c']
+     forwarded again through _gleVPRenderTriangleStrip_body
+    _gleVPRenderTriangleStrip_body @104f80: 0 direct callers, 0 address-taken words []
+    bl@1055f8 in _gleVPRenderTriangleFan_body r3:['RET@105708', 'WRITE@1055e8', 'WRITE@10561c', 'WRITE@105660', 'WRITE@105698', 'WRITE@1056b8'] f1:['CALL@1055f8', 'CALL@105638', 'CALL@105670', 'CALL@1056a4', 'CALL@1056e0', 'RET@105708']
+     forwarded again through _gleVPRenderTriangleFan_body
+    _gleVPRenderTriangleFan_body @105394: 0 direct callers, 0 address-taken words []
+    bl@105970 in _gleVPRenderQuads_body r3:['RET@105a80', 'WRITE@105960', 'WRITE@105994', 'WRITE@1059d8', 'WRITE@105a10', 'WRITE@105a30'] f1:['CALL@105970', 'CALL@1059b0', 'CALL@1059e8', 'CALL@105a1c', 'CALL@105a58', 'RET@105a80']
+     forwarded again through _gleVPRenderQuads_body
+    _gleVPRenderQuads_body @105710: 0 direct callers, 0 address-taken words []
+    bl@105ce8 in _gleVPRenderQuadStrip_body r3:['RET@105df8', 'WRITE@105cd8', 'WRITE@105d0c', 'WRITE@105d50', 'WRITE@105d88', 'WRITE@105da8'] f1:['CALL@105ce8', 'CALL@105d28', 'CALL@105d60', 'CALL@105d94', 'CALL@105dd0', 'RET@105df8']
+     forwarded again through _gleVPRenderQuadStrip_body
+    _gleVPRenderQuadStrip_body @105a88: 0 direct callers, 0 address-taken words []
+    bl@105f00 in _gleVPRenderPolygon r3:['RET@1060d0', 'WRITE@105f30', 'WRITE@105f68', 'WRITE@105fe0', 'WRITE@1060b4'] f1:['CALL@105f44', 'CALL@105f78', 'CALL@105fe8', 'CALL@1060bc', 'RET@1060d0']
+     forwarded again through _gleVPRenderPolygon
+    _gleVPRenderPolygon @105dfc: 0 direct callers, 1 address-taken words ['0x11162c']
