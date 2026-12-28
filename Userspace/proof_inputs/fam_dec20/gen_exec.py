@@ -59,6 +59,14 @@ if _pin:
     for l in open(_pin):
         n=l.rstrip('\n').split('\t')[1]
         if n not in rows and n in _all: rows[n]=_all[n]
+_only=os.environ.get('ROWS_ONLY')   # file of row names: generate ONLY these rows (state-independent), output prefix fam_gleng_extra
+if _only:
+    _al={}
+    for l in open(os.path.expanduser('~/g5logs/proof_ledger/wt/Userspace/PROOF_LEDGER.tsv')):
+        c=l.rstrip('\n').split('\t')
+        if c[0]=='GLEngine': _al[c[1]]=c
+    rows={n:_al[n] for n in open(_only).read().split() if n in _al and re.search(r'_(Exec|ListExec)$',n)}
+OUTP='fam_gleng_extra' if _only else 'fam_gleng_exec'
 base=open(W+'/proof_inputs/gleng_carry_dec20/fr_glColor3d_CompExec.spec').read().split('func _glColor3d_CompExec')[0]
 base=re.sub(r'(?m)^#.*\n','',base).replace('C3_CTX','EX_CTX')
 import itertools
@@ -99,15 +107,15 @@ for n,c in sorted(rows.items()):
                 if CNT.match(p) and alt!='C': vals=[0,1,2,0xffffffff]+cs[:4]
                 out.append('  arg %d pick %s'%(i,' '.join(hex(v) if v>9 else str(v) for v in dict.fromkeys(vals))))
     tsv.append('\t'.join([n,c[2],str(len(ps)),'decl' if n in decl else 'nodecl',c[5]]))
-open('fam_gleng_exec.spec','w').write('\n'.join(out)+'\n'); open('fam_gleng_exec.rows.tsv','w').write('#name\tstock_addr\tnparams\tsrc\tstate\n'+'\n'.join(tsv)+'\n')
+open(OUTP+'.spec','w').write('\n'.join(out)+'\n'); open(OUTP+'.rows.tsv','w').write('#name\tstock_addr\tnparams\tsrc\tstate\n'+'\n'.join(tsv)+'\n')
 print(len(rows),'rows;',nfound,'with a decompiled declaration')
 
 import re as _re
-parts=_re.split(r'(?m)^(?=func )',open('fam_gleng_exec.spec').read()); hdr=parts[0]; byn={}
+parts=_re.split(r'(?m)^(?=func )',open(OUTP+'.spec').read()); hdr=parts[0]; byn={}
 for p in parts[1:]: byn.setdefault(p.split()[1],[]).append(p)
 names=sorted(byn); CH=128
-for f in glob.glob('fam_gleng_exec_*.spec'): os.remove(f)
-with open('fam_gleng_exec.chunks.tsv','w') as o:
+for f in glob.glob(OUTP+'_*.spec'): os.remove(f)
+with open(OUTP+'.chunks.tsv','w') as o:
     for i,n in enumerate(names): o.write('%02d\t%s\n'%(i//CH,n))
-for i in range(0,len(names),CH): open('fam_gleng_exec_%02d.spec'%(i//CH),'w').write(hdr+''.join(''.join(byn[n]) for n in names[i:i+CH]))
-os.remove('fam_gleng_exec.spec')
+for i in range(0,len(names),CH): open(OUTP+'_%02d.spec'%(i//CH),'w').write(hdr+''.join(''.join(byn[n]) for n in names[i:i+CH]))
+os.remove(OUTP+'.spec')
