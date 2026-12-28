@@ -1,0 +1,47 @@
+row	verdict	trials	informative	diffs	same_dt	rot_dt	rot_both_normal	blocks_hit	blocks_total	missing_blocks	first_stock_fault	note
+_glRotateX_Comp	EMU-CREDITABLE	60	60	0	0/60	60	31	5	5	-		
+_glAccum_CompExec	LOW-INFORMATIVE	60	29	0	0/60	31	29	2	2	-	trial 2 pc_off 56988 addr 44: lwz r0, 0x44(r2)	stock runs normally in only 29/60 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+_glAlphaFunc_CompExec	EMU-CREDITABLE	60	60	0	0/60	60	60	2	2	-		
+_glClearAccum_Comp	EMU-CREDITABLE	60	60	0	0/60	60	60	6	6	-		
+_glColor3d_CompExec	ROT-WEAK	60	60	0	0/60	47	0	2	2	-		rot partner gives too few both-normal DT trials: choose another partner
+_glColor3usv_Exec	EMU-CREDITABLE	60	60	0	0/60	60	60	4	4	-		
+_glColor4usv_Exec	EMU-CREDITABLE	60	60	0	0/60	60	60	4	4	-		
+_glIndexd_Exec	ROT-WEAK	120	120	0	0/120	0	120	2	2	-		rot partner gives too few both-normal DT trials: choose another partner
+_glIndexf_Exec	EMU-CREDITABLE	120	120	0	0/120	120	120	2	2	-		
+_glFogf_CompExec	EMU-CREDITABLE	60	60	0	0/60	30	60	2	2	-		
+_glLightModelf_CompExec	EMU-CREDITABLE	60	60	0	0/60	60	60	2	2	-		
+_glMap1d_CompExec	EMU-CREDITABLE	60	60	0	0/60	16	60	2	2	-		
+_glMap1f_CompExec	EMU-CREDITABLE	60	60	0	0/60	48	36	2	2	-		
+_glMapVertexAttrib1fARB_CompExec	LOW-INFORMATIVE	60	46	0	0/54	11	34	2	2	-	trial 2 pc_off df0c4 addr 0: lfsx f0, r2, r8	stock runs normally in only 46/60 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+_glMapVertexAttrib1dARB_CompExec	LOW-INFORMATIVE	60	31	0	0/52	52	31	2	2	-	trial 0 pc_off de9c0 addr 1: lfd f0, 0(r10)	stock runs normally in only 31/60 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+_glMaterialf_CompExec	EMU-CREDITABLE	60	60	0	0/60	60	60	2	2	-		
+_glNormal3d_CompExec	EMU-CREDITABLE	60	60	0	0/60	60	60	2	2	-		
+_glProgramEnvParameter4dARB_Comp	ROT-WEAK	60	60	0	0/60	0	60	6	6	-		rot partner gives too few both-normal DT trials: choose another partner
+_glProgramEnvParameter4fARB_Comp	ROT-WEAK	60	60	0	0/60	0	60	6	6	-		rot partner gives too few both-normal DT trials: choose another partner
+_glProgramLocalParameter4dARB_Comp	ROT-WEAK	60	60	0	0/60	0	60	6	6	-		rot partner gives too few both-normal DT trials: choose another partner
+_glProgramLocalParameter4fARB_Comp	EMU-CREDITABLE	60	60	0	0/60	60	60	6	6	-		
+_glPixelTransferf_CompExec	EMU-CREDITABLE	60	60	0	0/60	60	39	2	2	-		
+_glPointSize_CompExec	LOW-INFORMATIVE	60	43	0	0/60	43	29	2	2	-	trial 3 pc_off 4ffc4 addr 325: lbz r0, 0x325(r2)	stock runs normally in only 43/60 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+_glRasterPos2d_CompExec	LOW-INFORMATIVE	60	34	0	0/60	0	34	2	2	-	trial 2 pc_off 5497c addr fffffe80: stfs f0, 0x80(r2)	stock runs normally in only 34/60 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+_glRasterPos2f_CompExec	LOW-INFORMATIVE	60	31	0	0/60	23	31	2	2	-	trial 1 pc_off 5497c addr fffffe80: stfs f0, 0x80(r2)	stock runs normally in only 31/60 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+_glRasterPos3d_CompExec	LOW-INFORMATIVE	60	30	0	0/60	0	30	2	2	-	trial 0 pc_off 5497c addr fffffe80: stfs f0, 0x80(r2)	stock runs normally in only 30/60 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+_glRasterPos3f_CompExec	LOW-INFORMATIVE	60	20	0	0/60	60	20	2	2	-	trial 0 pc_off 5497c addr fffffe80: stfs f0, 0x80(r2)	stock runs normally in only 20/60 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+_glRotateZ_Comp	EMU-CREDITABLE	60	60	0	0/60	60	60	5	5	-		
+_glRotateXYZ_Comp	EMU-CREDITABLE	60	60	0	0/60	60	60	9	9	-		
+_glUniform3fARB_CompExec	EMU-CREDITABLE	60	60	0	0/60	60	60	2	2	-		
+_glUniform2fARB_CompExec	EMU-CREDITABLE	60	60	0	0/60	60	60	2	2	-		
+_glUniform1fARB_CompExec	EMU-CREDITABLE	60	60	0	0/60	60	60	2	2	-		
+_glTexCoord1d_Exec	EMU-CREDITABLE	120	120	0	0/120	120	120	1	1	-		
+_glTexCoord2d_Exec	EMU-CREDITABLE	120	120	0	0/120	120	120	1	1	-		
+_glTexCoord3d_Exec	EMU-CREDITABLE	120	120	0	0/120	120	120	1	1	-		
+_glTexCoord4d_Exec	EMU-CREDITABLE	120	120	0	0/120	120	120	1	1	-		
+_glMultiTexCoord1d_Exec	EMU-CREDITABLE	120	120	0	0/120	120	120	1	1	-		
+_glMultiTexCoord2d_Exec	EMU-CREDITABLE	120	120	0	0/120	120	120	1	1	-		
+_glMultiTexCoord3d_Exec	EMU-CREDITABLE	120	120	0	0/120	120	120	1	1	-		
+_glMultiTexCoord4d_Exec	EMU-CREDITABLE	120	120	0	0/120	120	120	1	1	-		
+_glTexGend_Exec	EMU-CREDITABLE	60	60	0	0/60	60	60	2	2	-		
+_glTexGend_CompExec	EMU-CREDITABLE	60	60	0	0/60	60	60	2	2	-		
+_glTexGenf_Exec	EMU-CREDITABLE	60	60	0	0/60	60	60	2	2	-		
+_glTexGenf_CompExec	ROT-WEAK	60	60	0	0/60	40	0	2	2	-		rot partner gives too few both-normal DT trials: choose another partner
+_glTexGeniv_Comp	EMU-CREDITABLE	60	60	0	0/60	60	60	3	3	-		
+_glVertex4d_Comp	EMU-CREDITABLE	60	60	0	0/60	60	60	6	6	-		
