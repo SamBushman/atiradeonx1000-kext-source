@@ -213,7 +213,6 @@ GLDriver	arbEmitRecord2Src_op4f	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5
 GLDriver	arbEmitRecord3Src_op04	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	arbEmitRecord3Src_op0b	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	arbEmitRecord3Src_op0c	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
-GLDriver	arbEmitRecord3Src_op44	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	arbIrPrintCcAndSaturateSuffix	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	arbIrPrintPrecisionSuffix	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	arbProgramFindIndex	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
