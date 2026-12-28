@@ -1,0 +1,41 @@
+image 6a22a35c
+_glTexCoord3sv_Exec                              ret i pc np hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glTexCoord4s_Exec                               ret i pc nnnnn hd 0 sd 0 rot 100/8/100 blocks 2/2 FAIL rotboth=8
+_glTexCoord4sv_Exec                              ret i pc np hd 0 sd 0 rot 100/18/100 blocks 2/2 FAIL rotboth=18
+_glMultiTexCoord1dv_Exec                         ret i pc nnp hd 0 sd 0 rot 18/18/100 blocks 1/1 FAIL rotDT=18;rotboth=18
+_glMultiTexCoord2dv_Exec                         ret i pc nnp hd 0 sd 0 rot 100/100/100 blocks 1/1 PASS
+_glMultiTexCoord3dv_Exec                         ret i pc nnp hd 0 sd 0 rot 100/100/100 blocks 1/1 PASS
+_glMultiTexCoord4dv_Exec                         ret i pc nnp hd 0 sd 0 rot 100/100/100 blocks 1/1 PASS
+_glMultiTexCoord1f_Exec                          ret i pc iid hd 0 sd 0 rot 93/93/100 blocks 1/1 PASS
+_glMultiTexCoord1fv_Exec                         ret i pc nnp hd 0 sd 0 rot 32/32/100 blocks 1/1 PASS
+_glMultiTexCoord2fv_Exec                         ret i pc nnp hd 0 sd 0 rot 100/100/100 blocks 1/1 PASS
+_glMultiTexCoord3f_Exec                          ret i pc iiddd hd 0 sd 0 rot 100/100/100 blocks 1/1 PASS
+_glMultiTexCoord3fv_Exec                         ret i pc nnp hd 0 sd 0 rot 100/100/100 blocks 1/1 PASS
+_glMultiTexCoord4f_Exec                          ret i pc iidddd hd 0 sd 0 rot 100/100/100 blocks 1/1 PASS
+_glMultiTexCoord1i_Exec                          ret i pc nnn hd 0 sd 0 rot 100/3/100 blocks 2/2 FAIL rotboth=3
+_glMultiTexCoord1iv_Exec                         ret i pc nnp hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glMultiTexCoord2i_Exec                          ret i pc nnnn hd 0 sd 0 rot 100/4/100 blocks 2/2 FAIL rotboth=4
+_glMultiTexCoord2iv_Exec                         ret i pc nnp hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glMultiTexCoord3i_Exec                          ret i pc nnnnn hd 0 sd 0 rot 100/8/100 blocks 2/2 FAIL rotboth=8
+_glMultiTexCoord3iv_Exec                         ret i pc nnp hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glMultiTexCoord4i_Exec                          ret i pc nnnnnn hd 0 sd 0 rot 100/10/100 blocks 2/2 FAIL rotboth=10
+_glMultiTexCoord4iv_Exec                         ret i pc nnp hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glMultiTexCoord1s_Exec                          ret i pc nnn hd 0 sd 0 rot 100/5/100 blocks 2/2 FAIL rotboth=5
+_glMultiTexCoord1sv_Exec                         ret i pc nnp hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glMultiTexCoord2s_Exec                          ret i pc nnnn hd 0 sd 0 rot 100/3/100 blocks 2/2 FAIL rotboth=3
+_glMultiTexCoord2sv_Exec                         ret i pc nnp hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glMultiTexCoord3s_Exec                          ret i pc nnnnn hd 0 sd 0 rot 100/6/100 blocks 2/2 FAIL rotboth=6
+_glMultiTexCoord3sv_Exec                         ret i pc nnp hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glMultiTexCoord4s_Exec                          ret i pc nnnnnn hd 0 sd 0 rot 100/6/100 blocks 2/2 FAIL rotboth=6
+_glMultiTexCoord4sv_Exec                         ret i pc nnp hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glTexGeni_Exec                                  ret i pc iiin hd 100 sd 0 rot 100/5/100 blocks 3/3 FAIL headDT;rotboth=5
+_glTexGeniv_Exec                                 ret i pc iiip hd 100 sd 0 rot 100/49/100 blocks 3/3 FAIL headDT
+_glMultiDrawElements_Exec                        ret i pc iiiiiidddddddd hd 0 sd 0 rot 87/33/48 blocks 8/8 PASS
+_glWeightsvARB_Exec                              ret i pc nnp hd 55 sd 0 rot 55/55/100 blocks 10/10 FAIL headDT
+_glWeightfvARB_Exec                              ret i pc nnp hd 49 sd 0 rot 49/49/100 blocks 9/9 FAIL headDT
+_glWeightdvARB_Exec                              ret i pc nnp hd 48 sd 0 rot 50/50/100 blocks 9/9 FAIL headDT
+_glWeightubvARB_Exec                             ret i pc nnn hd 48 sd 0 rot 48/48/89 blocks 9/10 FAIL blocks ['10', '9'] vs true 10;headDT
+_glWeightusvARB_Exec                             ret i pc nnp hd 56 sd 0 rot 58/58/100 blocks 10/10 FAIL headDT
+_glWeightuivARB_Exec                             ret i pc nnp hd 56 sd 0 rot 69/41/100 blocks 10/10 FAIL headDT
+_glVertexAttrib1sARB_Exec                        ret i pc nnn hd 22 sd 0 rot 22/22/65 blocks 10/10 FAIL headDT
+_glVertexAttrib2sARB_Exec                        ret i pc nnnn hd 19 sd 0 rot 69/9/69 blocks 10/10 FAIL headDT;rotboth=9

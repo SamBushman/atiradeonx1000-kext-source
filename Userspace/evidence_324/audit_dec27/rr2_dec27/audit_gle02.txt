@@ -1,0 +1,41 @@
+image 6a22a35c
+_glSecondaryColor3us_Exec                        ret i pc nnnn hd 0 sd 0 rot 100/8/100 blocks 2/2 FAIL rotboth=8
+_glSecondaryColor3usv_Exec                       ret i pc np hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glSecondaryColor3ui_Exec                        ret i pc niii hd 0 sd 0 rot 100/14/100 blocks 2/2 FAIL rotboth=14
+_glSecondaryColor3uiv_Exec                       ret i pc np hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glFogi_Comp                                     ret i pc iii hd 0 sd 0 rot 100/100/100 blocks 5/5 PASS
+_glLogicOp_Exec                                  ret i pc nn hd 100 sd 0 rot 100/100/100 blocks 4/8 FAIL blocks ['8', '4'] vs true 8;headDT
+_glMapGrid2d_Exec                                ret i pc iiiiiiiddddddddddddd hd 100 sd 0 rot 100/100/100 blocks 5/10 FAIL blocks ['10', '5'] vs true 10;headDT
+_glNormal3b_Exec                                 ret i pc nnnn hd 0 sd 0 rot 100/2/100 blocks 2/2 FAIL rotboth=2
+_glNormal3bv_Exec                                ret i pc np hd 0 sd 0 rot 33/33/100 blocks 2/2 PASS
+_glNormal3dv_Exec                                ret i pc np hd 0 sd 0 rot 42/42/100 blocks 1/1 PASS
+_glNormal3iv_Exec                                ret i pc iiddddddddddd hd 0 sd 0 rot 100/19/19 blocks 2/2 FAIL stock0=19;rotboth=19
+_glNormal3s_Exec                                 ret i pc nnnn hd 0 sd 0 rot 100/7/100 blocks 2/2 FAIL rotboth=7
+_glNormal3sv_Exec                                ret i pc np hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glPixelZoom_Exec                                ret i pc idd hd 0 sd 0 rot 0/0/100 blocks 4/11 FAIL blocks ['11', '4'] vs true 11;rotDT=0;rotboth=0
+_glPolygonOffset_Exec                            ret i pc idd hd 0 sd 0 rot 100/100/100 blocks 3/4 FAIL blocks ['4', '3'] vs true 4
+_glSampleCoverage_Exec                           ret i pc iiid hd 0 sd 0 rot 100/100/100 blocks 1/1 PASS
+_glCompressedTexImage1D_Exec                     ret i pc niin hd 100 sd 0 rot 100/100/100 blocks 6/8 FAIL blocks ['8', '6'] vs true 8;headDT
+_glCompressedTexSubImage1D_Exec                  ret i pc niiiin hd 100 sd 0 rot 100/14/100 blocks 6/8 FAIL blocks ['8', '6'] vs true 8;headDT;rotboth=14
+_glTexCoord1dv_Exec                              ret i pc np hd 0 sd 0 rot 16/16/100 blocks 1/1 FAIL rotDT=16;rotboth=16
+_glTexCoord2dv_Exec                              ret i pc np hd 0 sd 0 rot 100/100/100 blocks 1/1 PASS
+_glTexCoord3dv_Exec                              ret i pc np hd 0 sd 0 rot 100/100/100 blocks 1/1 PASS
+_glTexCoord4dv_Exec                              ret i pc np hd 0 sd 0 rot 100/100/100 blocks 1/1 PASS
+_glTexCoord1f_Exec                               ret i pc id hd 0 sd 0 rot 100/100/100 blocks 1/1 PASS
+_glTexCoord1fv_Exec                              ret i pc np hd 0 sd 0 rot 100/100/100 blocks 1/1 PASS
+_glTexCoord3fv_Exec                              ret i pc np hd 0 sd 0 rot 100/100/100 blocks 1/1 PASS
+_glTexCoord4f_Exec                               ret i pc idddd hd 0 sd 0 rot 100/100/100 blocks 1/1 PASS
+_glTexCoord4fv_Exec                              ret i pc np hd 0 sd 0 rot 100/100/100 blocks 1/1 PASS
+_glTexCoord1i_Exec                               ret i pc nn hd 0 sd 0 rot 100/6/100 blocks 2/2 FAIL rotboth=6
+_glTexCoord1iv_Exec                              ret i pc np hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glTexCoord2i_Exec                               ret i pc nnn hd 0 sd 0 rot 100/4/100 blocks 2/2 FAIL rotboth=4
+_glTexCoord2iv_Exec                              ret i pc np hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glTexCoord3i_Exec                               ret i pc nnnn hd 0 sd 0 rot 100/11/100 blocks 2/2 FAIL rotboth=11
+_glTexCoord3iv_Exec                              ret i pc np hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glTexCoord4i_Exec                               ret i pc nnnnn hd 0 sd 0 rot 100/7/100 blocks 2/2 FAIL rotboth=7
+_glTexCoord4iv_Exec                              ret i pc np hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glTexCoord1s_Exec                               ret i pc nn hd 0 sd 0 rot 100/7/100 blocks 2/2 FAIL rotboth=7
+_glTexCoord1sv_Exec                              ret i pc np hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glTexCoord2s_Exec                               ret i pc nnn hd 0 sd 0 rot 100/9/100 blocks 2/2 FAIL rotboth=9
+_glTexCoord2sv_Exec                              ret i pc np hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glTexCoord3s_Exec                               ret i pc nnnn hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS

@@ -1,0 +1,15 @@
+image 6a22a35c
+_gleAllocVertexMachine                           ret i pc nn hd 0 sd 0 rot 100/80/78 blocks 5/5 PASS
+_gleAllocMaterials                               ret i pc n hd 0 sd 0 rot 100/100/100 blocks 3/3 PASS
+_gleAllocVertexArrays                            ret i pc n hd 0 sd 0 rot 100/100/100 blocks 6/6 PASS
+_gleAllocFunctions                               ret i pc n hd 0 sd 0 rot 100/100/100 blocks 22/22 PASS
+_gleLoadForOptionsNO                             ret i pc pn hd 0 sd 0 rot 100/30/100 blocks 12/12 PASS
+_gleCheckTexSubImageRange                        ret i pc nnnnn hd 0 sd 0 rot 80/19/24 blocks 6/6 FAIL rotboth=19
+_gleAddListItemWithFree                          ret i pc niiin hd 0 sd 0 rot 100/78/78 blocks 6/6 PASS
+_gleCreateFenceObject                            ret i pc i hd 0 sd 0 rot 100/100/100 blocks 5/5 PASS
+_gleArrayElemAddPrimitiveFlushFuncCall           ret i pc pn hd 0 sd 0 rot 100/100/100 blocks 1/1 PASS
+_gleCreateBufferObject                           ret i pc ni hd 0 sd 0 rot 29/29/100 blocks 8/8 PASS
+_gleCreateFramebufferObject                      ret i pc ni hd 0 sd 0 rot 40/40/100 blocks 16/16 PASS
+_LFSStreamChunkCreateFromChunk                   ret i pc i hd 0 sd 0 rot 100/100/100 blocks 3/3 PASS
+_gleImageSize                                    ret i pc iiin hd 0 sd 0 rot 100/0/100 blocks 2/2 FAIL rotboth=0
+_gleCullPolygonStack                             ret i pc npnnp hd 0 sd 0 rot 77/0/77 blocks 6/6 FAIL rotboth=0

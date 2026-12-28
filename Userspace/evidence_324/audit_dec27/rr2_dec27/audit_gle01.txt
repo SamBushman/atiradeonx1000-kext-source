@@ -1,0 +1,41 @@
+image 6a22a35c
+_gliDestroyRendererInfo                          ret i pc n hd 0 sd 0 rot 100/100/100 blocks 4/4 PASS
+_gleMakeIdentityMatrix                           ret i pc p hd 0 sd 0 rot 100/3/100 blocks 1/1 FAIL rotboth=3
+_gleMultMatrix                                   ret i pc ppp hd 0 sd 0 rot 99/99/100 blocks 1/1 PASS
+_glTexCoord2f_Exec                               ret i pc idd hd 0 sd 0 rot 0/0/100 blocks 1/1 FAIL rotDT=0;rotboth=0
+_glMultiTexCoord2f_Exec                          ret i pc iidd hd 0 sd 0 rot 100/100/100 blocks 1/1 PASS
+_glMultiTexCoord4fv_Exec                         ret i pc nnp hd 0 sd 0 rot 100/8/100 blocks 1/1 FAIL rotboth=8
+_glTexCoord2fv_Exec                              ret i pc np hd 0 sd 0 rot 100/100/100 blocks 1/1 PASS
+_glShadeModel_Exec                               ret i pc nn hd 100 sd 0 rot 0/0/100 blocks 6/11 FAIL blocks ['11', '6'] vs true 11;headDT;rotDT=0;rotboth=0
+_glClearDepth_Exec                               ret i pc id hd 0 sd 0 rot 100/100/100 blocks 4/11 FAIL blocks ['11', '4'] vs true 11
+_gleCopyMatrix                                   ret i pc pp hd 0 sd 0 rot 100/100/100 blocks 1/1 PASS
+_glColor4f_NoColorMat_Exec                       ret i pc idddd hd 0 sd 0 rot 100/100/100 blocks 1/1 PASS
+_glLineWidth_Exec                                ret i pc id hd 0 sd 0 rot 100/100/100 blocks 5/9 FAIL blocks ['9', '5'] vs true 9
+_glNormal3f_Exec                                 ret i pc iddd hd 0 sd 0 rot 100/100/100 blocks 1/1 PASS
+_gleInvertMatrices                               ret i pc nn hd 64 sd 0 rot 100/3/100 blocks 10/10 FAIL headDT;rotboth=3
+_gleGetMatrixd                                   ret i pc pp hd 0 sd 0 rot 42/42/100 blocks 1/1 PASS
+_gleLoadMatrixf                                  ret i pc pp hd 0 sd 0 rot 0/0/100 blocks 1/1 FAIL rotDT=0;rotboth=0
+_gleLoadMatrixd                                  ret i pc pp hd 0 sd 0 rot 100/100/100 blocks 1/1 PASS
+_glTexCoord3f_Exec                               ret i pc iddd hd 0 sd 0 rot 100/100/100 blocks 1/1 PASS
+_glBlendColor_Exec                               ret i pc idddd hd 0 sd 0 rot 100/100/100 blocks 4/24 FAIL blocks ['24', '4'] vs true 24
+_glBlendEquation_Exec                            ret i pc nn hd 100 sd 0 rot 100/100/100 blocks 4/12 FAIL blocks ['12', '4'] vs true 12;headDT
+_glBlendFuncSeparate_Exec                        ret i pc nnnnn hd 100 sd 0 rot 0/0/100 blocks 4/27 FAIL blocks ['27', '4'] vs true 27;headDT;rotDT=0;rotboth=0
+_glClearAccum_Exec                               ret i pc idddd hd 0 sd 0 rot 0/0/100 blocks 4/24 FAIL blocks ['24', '4'] vs true 24;rotDT=0;rotboth=0
+_glClearIndex_Exec                               ret i pc id hd 0 sd 0 rot 100/100/100 blocks 4/5 FAIL blocks ['5', '4'] vs true 5
+_glIndexdv_Exec                                  ret i pc np hd 0 sd 0 rot 34/34/100 blocks 2/2 PASS
+_glIndexfv_Exec                                  ret i pc np hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glIndexi_Exec                                   ret i pc nn hd 0 sd 0 rot 0/0/100 blocks 2/2 FAIL rotDT=0;rotboth=0
+_glIndexs_Exec                                   ret i pc nn hd 0 sd 0 rot 0/0/100 blocks 2/2 FAIL rotDT=0;rotboth=0
+_glIndexub_Exec                                  ret i pc nn hd 0 sd 0 rot 100/6/100 blocks 2/2 FAIL rotboth=6
+_glIndexubv_Exec                                 ret i pc np hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glSecondaryColor3b_Exec                         ret i pc nnnn hd 0 sd 0 rot 100/4/100 blocks 2/2 FAIL rotboth=4
+_glSecondaryColor3bv_Exec                        ret i pc np hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glSecondaryColor3s_Exec                         ret i pc nnnn hd 0 sd 0 rot 100/11/100 blocks 2/2 FAIL rotboth=11
+_glSecondaryColor3sv_Exec                        ret i pc np hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glSecondaryColor3i_Exec                         ret i pc nnnn hd 0 sd 0 rot 100/7/100 blocks 2/2 FAIL rotboth=7
+_glSecondaryColor3iv_Exec                        ret i pc np hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glSecondaryColor3f_Exec                         ret i pc iddd hd 0 sd 0 rot 100/100/100 blocks 1/1 PASS
+_glSecondaryColor3fv_Exec                        ret i pc np hd 0 sd 0 rot 33/33/100 blocks 1/1 PASS
+_glSecondaryColor3dv_Exec                        ret i pc np hd 0 sd 0 rot 100/100/100 blocks 1/1 PASS
+_glSecondaryColor3ub_Exec                        ret i pc nnnn hd 0 sd 0 rot 100/7/100 blocks 2/2 FAIL rotboth=7
+_glSecondaryColor3ubv_Exec                       ret i pc np hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS

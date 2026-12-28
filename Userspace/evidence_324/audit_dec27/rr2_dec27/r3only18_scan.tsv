@@ -1,0 +1,19 @@
+ERRORS 0
+GLEngine	_glShadeModel_Exec	0x314b4	CHAINED-UNRESOLVED(rerun i)	{'overwritten': 1, 'tail-in(caller returns it)': 1}	1
+GLEngine	_gleInvertMatrices	0x48e78	CHAINED-UNRESOLVED(rerun i)	{'returned/unresolved': 1}	0
+GLEngine	_glBlendEquation_Exec	0x58114	CHAINED-UNRESOLVED(rerun i)	{'overwritten': 1, 'tail-in(caller returns it)': 1}	1
+GLEngine	_glBlendFuncSeparate_Exec	0x58268	CHAINED-UNRESOLVED(rerun i)	{'overwritten': 1, 'tail-in(caller returns it)': 1}	1
+GLEngine	_glLogicOp_Exec	0x6d924	CHAINED-UNRESOLVED(rerun i)	{'overwritten': 1, 'tail-in(caller returns it)': 1}	1
+GLEngine	_glMapGrid2d_Exec	0x75da8	CHAINED-UNRESOLVED(rerun i)	{'overwritten': 1, 'tail-in(caller returns it)': 1}	1
+GLEngine	_glCompressedTexImage1D_Exec	0x92138	CHAINED-UNRESOLVED(rerun i)	{'tail-in(caller returns it)': 1}	1
+GLEngine	_glCompressedTexSubImage1D_Exec	0x92d4c	CHAINED-UNRESOLVED(rerun i)	{'tail-in(caller returns it)': 1}	1
+GLEngine	_glTexGeni_Exec	0x9c3ec	CHAINED-UNRESOLVED(rerun i)	{'tail-in(caller returns it)': 1}	1
+GLEngine	_glTexGeniv_Exec	0x9c538	CHAINED-UNRESOLVED(rerun i)	{'tail-in(caller returns it)': 1}	1
+GLEngine	_glWeightsvARB_Exec	0xab054	CHAINED-UNRESOLVED(rerun i)	{'returned/unresolved': 1, 'tail-in(caller returns it)': 1}	1
+GLEngine	_glWeightfvARB_Exec	0xab3fc	CHAINED-UNRESOLVED(rerun i)	{'returned/unresolved': 1, 'tail-in(caller returns it)': 1}	1
+GLEngine	_glWeightdvARB_Exec	0xab54c	CHAINED-UNRESOLVED(rerun i)	{'returned/unresolved': 1, 'tail-in(caller returns it)': 1}	1
+GLEngine	_glWeightubvARB_Exec	0xab6a4	CHAINED-UNRESOLVED(rerun i)	{'returned/unresolved': 1, 'tail-in(caller returns it)': 1}	1
+GLEngine	_glWeightusvARB_Exec	0xab858	CHAINED-UNRESOLVED(rerun i)	{'returned/unresolved': 1, 'tail-in(caller returns it)': 1}	1
+GLEngine	_glWeightuivARB_Exec	0xaba10	CHAINED-UNRESOLVED(rerun i)	{'returned/unresolved': 1, 'tail-in(caller returns it)': 1}	1
+GLEngine	_glVertexAttrib1sARB_Exec	0xac0d4	CHAINED-UNRESOLVED(rerun i)	{'tail-in(caller returns it)': 1}	1
+GLEngine	_glVertexAttrib2sARB_Exec	0xac4b4	CHAINED-UNRESOLVED(rerun i)	{'tail-in(caller returns it)': 1}	1
