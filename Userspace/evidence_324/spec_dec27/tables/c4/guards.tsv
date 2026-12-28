@@ -1,0 +1,26 @@
+row	unreached_leader	guard_branch	side	compare	guard_block_unreached
+Compiler__isOptionEnabled	e0808	e0804: beq 0xe081c	fall	e0800: andi. r2,r0,0x1	no
+Compiler__isOptionEnabled	e0810	e080c: bl 0x10dc9c	fall	-	yes
+Compiler__clearOutputChunks	e0e48	e0e44: ble cr7,0xe0e7c	fall	e0e40: cmpwi cr7,r0,0x0	no
+Compiler__clearOutputChunks	e0e54	e0e50: li r28,0x0	fall	-	yes
+Compiler__clearOutputChunks	e0e54	e0e78: blt cr7,0xe0e54	taken	e0e74: cmpw cr7,r30,r0	yes
+Compiler__clearOutputChunks	e0e68	e0e64: bl 0x1a37e0	fall	-	yes
+Compiler__releaseOutputBuffer	e14a4	e14a0: beq cr7,0xe14c0	fall	e149c: cmpwi cr7,r4,0x0	no
+Compiler__releaseOutputBuffer	e14b8	e14b4: bctrl 	fall	-	yes
+Compiler__tryRetryAfterFailure	e1628	e1624: beq cr7,0xe16a0	fall	e1620: cmpwi cr7,r0,0x0	no
+Compiler__tryRetryAfterFailure	e1630	e162c: beq cr7,0xe1644	fall	e1628: cmpwi cr7,r4,0x5	yes
+Compiler__tryRetryAfterFailure	e1638	e1634: bne cr7,0xe16a0	fall	e1630: cmpwi cr7,r4,0x4	yes
+Compiler__tryRetryAfterFailure	e1644	e1640: beq cr7,0xe16a4	fall	e163c: cmpwi cr7,r9,0x0	yes
+Compiler__tryRetryAfterFailure	e1644	e162c: beq cr7,0xe1644	taken	e1628: cmpwi cr7,r4,0x5	yes
+Compiler__valueNumberForExpr	173ef0	173ec0: bge cr7,0x173ef0	taken	173ebc: cmplw cr7,r28,r0	no
+Compiler__internPointer	174798	174768: bge cr7,0x174798	taken	174764: cmplw cr7,r27,r0	no
+Compiler__internLaneExpr	174de0	174db0: bge cr7,0x174de0	taken	174dac: cmplw cr7,r28,r0	no
+Compiler__internFloatConstant	175b14	175ae4: bge cr7,0x175b14	taken	175ae0: cmplw cr7,r28,r0	no
+Compiler__valueNumbersRelatedByFields20	176dc8	176dc4: beq cr7,0x176dd4	fall	176dc0: cmpwi cr7,r0,0x0	no
+Compiler__valueNumbersRelatedByFields20	176de0	176ddc: beq cr7,0x176dec	fall	176dd8: cmpwi cr7,r0,0x0	no
+Compiler__valueNumbersRelatedByFields20	176df4	176dd0: beq cr7,0x176df4	taken	176dcc: cmpw cr7,r30,r0	yes
+Compiler__valueNumbersRelatedByFields20	176df4	176de8: beq cr7,0x176df4	taken	176de4: cmpw cr7,r27,r0	yes
+Compiler__valueNumbersRelatedByFields28	176e7c	176e78: beq cr7,0x176e88	fall	176e74: cmpwi cr7,r0,0x0	no
+Compiler__valueNumbersRelatedByFields28	176e94	176e90: beq cr7,0x176ea0	fall	176e8c: cmpwi cr7,r0,0x0	no
+Compiler__valueNumbersRelatedByFields28	176ea8	176e84: beq cr7,0x176ea8	taken	176e80: cmpw cr7,r30,r0	yes
+Compiler__valueNumbersRelatedByFields28	176ea8	176e9c: beq cr7,0x176ea8	taken	176e98: cmpw cr7,r27,r0	yes
