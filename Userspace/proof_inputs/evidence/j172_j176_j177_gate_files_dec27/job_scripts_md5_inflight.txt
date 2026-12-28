@@ -1,0 +1,14 @@
+MD5 (j172_exec00_v7.sh) = 2d74af6dae4cbd7ece528c656a285a5b
+MD5 (j172_exec01_v7.sh) = b4eff8372ba5e57918ee702f620e9b79
+MD5 (j172_exec02_v7.sh) = 37f9e7b83bd938bec2e401c68a663e4e
+MD5 (j172_exec03_v7.sh) = 067fa9aea6cfe26d9799f02d1e4d27ae
+MD5 (j172_exec04_v7.sh) = 38125e84c2f1a269ca2f6f2a48073169
+MD5 (j176_sigfix.sh) = 42583c81698ac9cc4ec4ac1088a00593
+MD5 (j177_sigfix04.sh) = db014a8573388b0a45c30a8013d9ec02
+Dec 20 08:24:42 pid=29948 sup started j172_exec00_v7 (live before=3) (fork H)
+Dec 20 08:24:47 pid=760 sup started j172_exec03_v7 (live before=4) (fork H)
+Dec 20 09:12:34 pid=27524 sup started j172_exec04_v7 (live before=4) (fork H)
+Dec 20 09:14:10 pid=11761 sup started j172_exec01_v7 (live before=4) (fork H)
+Dec 20 09:27:48 pid=2694 sup started j172_exec02_v7 (live before=4) (fork H)
+Dec 20 11:01:18 pid=1775 sup started j176_sigfix (live before=4) (fork H)
+Dec 20 11:04:24 pid=12866 sup started j177_sigfix04 (live before=4) (fork H)
