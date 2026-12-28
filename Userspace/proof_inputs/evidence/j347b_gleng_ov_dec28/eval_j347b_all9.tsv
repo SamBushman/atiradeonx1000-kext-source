@@ -1,0 +1,10 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict
+_glBeginQuery_Exec	100	0	71	0	100	38	50/56	78cac,78cb8,78cc4,78cd0,78cd8,78ce4	fail
+_glBufferSubData_Exec	100	0	97	0	100	91	35/49	58df8,58ea4,58eb0,58ee0,58ee8,58f24	fail
+_glCombinerParameterfvNV_Exec	100	0	100	0	47	30	34/37	b2da8,b2e4c,b2e58	fail
+_glCombinerParameterivNV_Exec	100	0	100	0	48	32	35/37	b328c,b32b4	fail
+_glConvolutionParameterfv_Exec	100	0	100	0	39	21	25/25	-	PASS
+_glConvolutionParameteriv_Exec	100	0	100	0	41	21	27/27	-	PASS
+_glCreateShaderObjectARB_Exec	100	0	100	0	100	76	28/28	-	PASS
+_glDrawRangeElements_Exec	100	0	78	0	78	0	16/16	-	fail
+_glDrawRangeElements_CVA_Exec	100	0	77	0	77	0	16/16	-	fail

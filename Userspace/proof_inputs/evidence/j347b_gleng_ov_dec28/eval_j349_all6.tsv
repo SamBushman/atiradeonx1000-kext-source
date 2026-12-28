@@ -1,0 +1,7 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict
+_glColorTable_ListExec	100	0	50	0	100	50	31/35	5f66c,5f674,5f680,5f6e4	fail
+_glCopyColorSubTable_Exec	100	0	38	0	73	7	58/71	60f98,60fa4,60fb0,60fb8,60fc0,60fd0	fail
+_glCopyConvolutionFilter1D_Exec	100	0	30	0	61	11	50/58	69b98,69ba4,69bb0,69bb8,69bc0,69bd0	fail
+_glCopyConvolutionFilter2D_Exec	100	0	40	0	64	10	53/61	69ed4,69ee0,69eec,69ef4,69efc,69f0c	fail
+_glCopyTexImage2D_Exec	100	0	33	0	47	2	47/110	53c7c,53c88,53c94,53c9c,53ca4,53cb4	fail
+_glCopyTexSubImage2D_Exec	100	0	28	0	47	5	46/91	988d0,988dc,988e8,988f0,988f8,98908	fail
