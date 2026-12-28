@@ -7,3 +7,4 @@ cb2d2b8d977b0a857317615153f79f93  sched_v1.spec
 gen3_Program.spec b07aed5a3105df2cb974812e181be781 (Program family, generator output; emulator baseline 105 rows: 92 LOW-INFO/9 gap/2 ROT-WEAK/2 DIFF)
 fam_glp_TParseContext_v3.spec ee35c8add51fae06bd1d1966835c51d9 (adds NCPAGE/NCPOOL/NCTD pool types before gset; v2 failed 'no type NCTD')
 gen4_Compiler.spec 581f64f408c1a71bb6b68cba7d192281 (adds Compiler +0x3e4/+0x3ec hash tables, +0x3d8/0x3dc/0x408/0x40c vectors; valueNumberForExpr/internPointer/internLaneExpr/internFloatConstant now 99-100 stock-normal, 10-12 blocks)
+gen6_Compiler.spec a64f5b19a45db684cc97e1edd11f8306 (gen4 + CM_VEC cap/count 4 + arena ptr 0xc so Vector__elementRefGrow runs; CM_ELEM +0x20/24/28/2c; valueNumber[AB] small picks. Emu: valueNumberForExpr 12/12, internPointer 10/10, internLaneExpr 12/12, internFloatConstant 11/11, VNRBF20/28 13/13)

@@ -299,6 +299,10 @@ type SM_SCH 0x400
 '''
 CM_TYPES='''type CM_ELEM 0x400 share
   ptr 0x0 FM_VT
+  pick 0x20 0 1 1
+  pick 0x24 1 2 3
+  pick 0x28 0 1 1
+  pick 0x2c 1 2 3
 type CM_BDATA 0x40
   ptr 0x0 CM_ELEM
   ptr 0x4 CM_ELEM
@@ -309,8 +313,9 @@ type CM_BUCKET 0x40
   ptr 0x8 CM_BDATA
 type CM_VEC 0x40 share
   set 0x0 4
-  pick 0x4 0 1 2
+  pick 0x4 0 1 2 4
   ptr 0x8 CM_BDATA
+  ptr 0xc FM_ARENA
 type CM_BARR 0x40
   ptr 0x0 CM_BUCKET
   ptr 0x4 CM_BUCKET
@@ -345,7 +350,8 @@ for c in rows:
             ptype=ty.get(p,'')
             fp=bool(re.match(r'\s*(float|double)\b',ptype))
             if fp: continue
-            if re.match(r'^(bitIndex|index|slot|bit)$',p): out.append('  arg %d pick 0 1 5 31 32 33 64 100'%i)
+            if re.match(r'^valueNumber[AB]$',p): out.append('  arg %d pick 0 1 2 3'%i)
+            elif re.match(r'^(bitIndex|index|slot|bit)$',p): out.append('  arg %d pick 0 1 5 31 32 33 64 100'%i)
             elif C=='Scheduler' and i==0: out.append('  arg 0 ptr SM_SCH')
             elif C=='Scheduler' and NODE_P.match(p): out.append('  arg %d ptr %s'%(i,'SM_NODEB' if any(q in ps[:i] and NODE_P.match(q) for q in ps) else 'SM_NODE'))
             elif C=='Scheduler' and p=='nodeB': out.append('  arg %d ptr SM_NODEB'%i)
