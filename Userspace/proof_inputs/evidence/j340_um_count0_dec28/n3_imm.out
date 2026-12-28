@@ -1,0 +1,2 @@
+case N=3 mode=imm: calling glUniformMatrix3fvARB(loc, 0, GL_FALSE, v)
+RESULT: RETURNED glGetError=0x0

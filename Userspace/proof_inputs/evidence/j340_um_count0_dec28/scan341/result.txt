@@ -1,0 +1,8 @@
+s00 ['trials=100'] trials F0 600 F5 600 keymismatch 0
+s01 ['trials=100'] trials F0 4300 F5 4300 keymismatch 0
+s02 ['trials=100'] trials F0 400 F5 400 keymismatch 0
+s03 ['trials=100'] trials F0 700 F5 700 keymismatch 0
+s04 ['trials=100'] trials F0 800 F5 800 keymismatch 0
+s05 ['trials=100'] trials F0 900 F5 900 keymismatch 0
+ND lines per row (stock disagreed with itself): {} summary nondeterministic count 0
+rows scanned 77 rows flagged 0

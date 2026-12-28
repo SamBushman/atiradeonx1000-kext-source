@@ -1,0 +1,1 @@
+case N=3 mode=compile: calling glUniformMatrix3fvARB(loc, 0, GL_FALSE, v)

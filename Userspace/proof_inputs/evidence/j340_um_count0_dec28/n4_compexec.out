@@ -1,0 +1,1 @@
+case N=4 mode=compexec: calling glUniformMatrix4fvARB(loc, 0, GL_FALSE, v)

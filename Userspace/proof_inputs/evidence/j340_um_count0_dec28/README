@@ -1,0 +1,3 @@
+j340 (head/rebuilt driver, G binary ca2af6b0, perl alarm 20 s): imm control RETURNED glGetError=0 for N=2,3,4; compile and compexec modes for N=2,3,4 all ended rc=139 (SIGSEGV, no hang). Queue launch aborted (bootstrap_register 1100), rerun from ssh session at 06:17. No stock leg.
+scan341: GLDriver j123 family 77 strict rows, STACKFILL 0 vs 5a5a5a5a, stock vs stockcopy plain: 0 flagged, 0 ND.
+arena334: Gen* rows ARENA_KB 256/384: real DT 0; stock-normal GenVertexArraysEXT 29/27, GenLists 18/17, no ND.

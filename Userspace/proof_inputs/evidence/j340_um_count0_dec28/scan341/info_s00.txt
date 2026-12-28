@@ -1,0 +1,1 @@
+rows=textPrintSignedDecimal,gld_drawPixelsDispatch,gldTrimVertexCountToPrimitive,gldRendererFamilyString,gldLodBiasToFixed,gld_storeConstantVec4 trials=100 src=/Users/bushmas/rung3/fnf_F/h7/gldbulk0
