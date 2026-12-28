@@ -387,6 +387,7 @@ GLEngine	_glMap2Vertex3_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b
 GLEngine	_glMapGrid1_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3e00644a:0	0
 GLEngine	_glMapGrid2_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3e00644a:0	0
 GLEngine	_glMaterialf_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0
+GLEngine	_glMaterialf_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0	0
 GLEngine	_glMateriali_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glMatrixMode_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glMinmax_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
