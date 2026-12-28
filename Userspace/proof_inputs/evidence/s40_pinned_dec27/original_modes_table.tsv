@@ -1,0 +1,10 @@
+row	original_run(s)	original_mode	original_coverage_in_repo	my_plain_j174b_100trials	status
+IRInst__applyAbsModifier	solo_gldptr_rz, gld_rt2_rz	rz LISTCTX=1 solo S/R + j20 cov 150 trials	5/5 (solo/gld_rz_coverage.tsv, gld_rt2/rz_cov.tsv)	4/5 (10b318 missing)	rerun in original mode j197 (rz 150 trials SEEDOFF 8000)
+arbIrPrintCcAndSaturateSuffix	same	rz	16/16	16/16 (rot both-normal 0)	j197
+gldEmitScissorRegs / gldEmitViewportAndGuardBand	same	rz	1/1	PASS	j197
+IRInst__replaceExtraData	solo_gldptr_rz	rz	2/2	2/2 (stock-normal 11)	j197
+R520MachineAssembler__setRsColorFields	same	rz	1/1	1/1 (stock-normal 6)	j197
+_gldDestroyFramebuffer	solo_gldptr_ctx/imp_nameid, gld_rt2_ctx/imp	ctx LISTCTX=1 and imp INTERPOSE 150 trials	5/5 ctx, 5/5 imp (extent_rerun imp 0/5 on an older image)	5/5 (rot both-normal 0)	j197 ctx+imp
+arbEmitRecord3Src_op44	solo_gldptr_ctx, solo_gldptr_imp_nameid	ctx 5/8 (solo/gld_ctx_coverage.tsv), imp 8/8 (solo/gld_imp_coverage.tsv); extent_rerun/gld_imp_coverage_ext 0/8	imp 8/8 is the credit; ctx alone is 5/8 in the original too	5/8 (plain=ctx-like)	j197 ctx+imp. ORIGINAL ctx evidence already <full (5/8): credit rests on imp only
+LoopHeader__getKindName, LoopIndexedConstSet__dtor	gld_gld59 (G, head bb5744bd, fnfuzz_stubfn_cov4)	plain stub harness, G special runs	4/4, 2/2	3/4 (e77dc), 2/2	needs G's exact invocation; head is bb5744bd ('NO-HEAD' on current)
+LoopRegister__deleting_dtor, Block__dtor_ea270	gld_gld59_nn, gld_dlist2_nn (G, nn image 2f9b2c2f, NULL-this)	nn (-fno-delete-null-pointer-checks) NULL-this runs	3/3, 19/19	3/3, 6/19	needs G's nn image + invocation
