@@ -4238,11 +4238,11 @@ func _glBufferSubData_Exec
 func _glCallLists_Exec
   arg 0 ptr EX_CTXAa
   arg 1 pick 0 1 2 0xffffffff 3 4
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 2 pick 0 1 2 3 4 0x1700 0x1701 0x1400 0x1401 0x1402 0x1403 0x1404 0x1405 0x1406 0x1407 0x1408 0x1409
 func _glCallLists_Exec
   arg 0 ptr EX_CTXBa
   arg 1 pick 0 1 2 0xffffffff 3 4
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 2 pick 0 1 2 3 4 0x1700 0x1701 0x1400 0x1401 0x1402 0x1403 0x1404 0x1405 0x1406 0x1407 0x1408 0x1409
 func _glCheckFramebufferStatusEXT_Exec
   arg 0 ptr EX_CTXAa
   arg 1 pick 0 0x8d40
@@ -5225,86 +5225,286 @@ func _glDrawRangeElements_IMM_Exec
   arg 5 pick 0 0x1403 0x1401 0x1404 0x1405
   arg 6 ptr CX_DATA
 func _glDrawRangeElements_VAR_Exec
-  arg 0 ptr EX_CTXAa
+  arg 0 ptr EX_CTXBa
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 pick 0 0x1403 0x1401 0x1404 0x1405
   arg 6 ptr CX_DATA
+func _glDrawRangeElements_VBO_Exec
+  arg 0 ptr EX_CTXBa
+  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+  arg 2 pick 0 1 2 3 4 0x1700 0x1701
+  arg 3 pick 0 1 2 3 4 0x1700 0x1701
+  arg 4 pick 0 1 2 3 4 0x1700 0x1701
+  arg 5 pick 0 0x1403 0x1401 0x1404 0x1405
+  arg 6 ptr CX_DATA
+func _glEdgeFlagPointer_Exec
+  arg 0 ptr EX_CTXAa
+  arg 1 pick 0 2
+  arg 2 ptr CX_DATA
+func _glEdgeFlagPointer_Exec
+  arg 0 ptr EX_CTXBa
+  arg 1 pick 0 2
+  arg 2 ptr CX_DATA
+func _glElementPointerAPPLE_Exec
+  arg 0 ptr EX_CTXAa
+  arg 1 pick 0 0x1403 0x1401 0x1404 0x1405
+  arg 2 ptr CX_DATA
+func _glElementPointerAPPLE_Exec
+  arg 0 ptr EX_CTXBa
+  arg 1 pick 0 0x1403 0x1401 0x1404 0x1405
+  arg 2 ptr CX_DATA
+func _glEnableVertexAttribARB_Exec
+  arg 0 ptr EX_CTXAa
+  arg 1 pick 0 0x10 0xf
+  arg 2 pick 0 0x8a00 0x8a01
+func _glEnableVertexAttribARB_Exec
+  arg 0 ptr EX_CTXBa
+  arg 1 pick 0 0x10 0xf
+  arg 2 pick 0 0x8a00 0x8a01
+func _glEnableVertexAttribARB_ListExec
+  arg 0 ptr EX_CTXAa
+  arg 1 ptr CX_DATA
+func _glEnableVertexAttribARB_ListExec
+  arg 0 ptr EX_CTXBa
+  arg 1 ptr CX_DATA
+func _glEnableVertexAttribArrayARB_Exec
+  arg 0 ptr EX_CTXAa
+  arg 1 pick 0 0x10 0xf
+func _glEnableVertexAttribArrayARB_Exec
+  arg 0 ptr EX_CTXBa
+  arg 1 pick 0 0x10 0xf
+func _glEnable_Exec
+  arg 0 ptr EX_CTXAa
+  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+func _glEnable_Exec
+  arg 0 ptr EX_CTXBa
+  arg 1 pick 0 1 2 3 4 0x1700 0x1701
+func _glEnable_ListExec
+  arg 0 ptr EX_CTXAa
+  arg 1 ptr CX_DATA
+func _glEnable_ListExec
+  arg 0 ptr EX_CTXBa
+  arg 1 ptr CX_DATA
+func _glEndList_Exec
+  arg 0 ptr EX_CTXBa
+
+type RF0__glEndList_Exec 0x5600
+  fnq 0x4884 4 0 1
+  fnq 0x28 5 0 1
+  fnq 0x4de0 6 0 1
+  fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
+  pick 0x4858 0x1000 0x2000
+  pick 0x485c 0x1000 0x2000
+  rand 0x20
+  rand 0x24
+  rand 0xd8
+  u8 0x4df8 1 1
+  u16 0x4a10 0x8000 0xffff
+  ptr 0x4674 VXTAB
+  pick 0x7574 0 0x501
+  objfill 0x5000 0x400
+  ptr 0x5148 EX_SHP
+  ptr 0x468c EX_RINF
+  ptr 0x5430 EX_O5430
+  ptr 0x5420 EX_OBJ4E0
+  ptr 0x4a60 EX_OBJ360
+  ptr 0x4684 EX_OBJ660
+  ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
+  ptr 0x4dd4 EX_OBJ240
+  ptr 0x744c EX_OBJF0
+  ptr 0x53e8 VXLH
+  set 0x53fc 0x8000
+  set 0x5400 0x1c
+  set 0x4a6c 0
+set 0x5408 1
+func _glEndList_Exec
+  arg 0 ptr RF0__glEndList_Exec
+type RFA_V 0x400
+  randfill 0 0x360 0x40
+  ptr 0x35c RFB_V
+type RFB_V 0x100
+  randfill
+type RF0__glDrawRangeElemen 0x5600
+  fnq 0x4884 4 0 1
+  fnq 0x28 5 0 1
+  fnq 0x4de0 6 0 1
+  fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
+  pick 0x4858 0x1000 0x2000
+  pick 0x485c 0x1000 0x2000
+  rand 0x20
+  rand 0x24
+  rand 0xd8
+  u8 0x4df8 1 1
+  u16 0x4a10 0x8000 0xffff
+  ptr 0x4674 VXTAB
+  pick 0x7574 0 0x501
+  objfill 0x5000 0x400
+  ptr 0x5148 EX_SHP
+  ptr 0x468c EX_RINF
+  ptr 0x5430 EX_O5430
+  ptr 0x5420 EX_OBJ4E0
+  ptr 0x4a60 EX_OBJ360
+  ptr 0x4684 EX_OBJ660
+  ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
+  ptr 0x4dd4 EX_OBJ240
+  ptr 0x744c EX_OBJF0
+  ptr 0x53e8 VXLH
+  set 0x53fc 0x8000
+  set 0x5400 0x1c
+  set 0x4a6c 0
+ptr 0x4a60 RFA_V
 func _glDrawRangeElements_VAR_Exec
-  arg 0 ptr EX_CTXBa
+  arg 0 ptr RF0__glDrawRangeElemen
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 pick 0 0x1403 0x1401 0x1404 0x1405
   arg 6 ptr CX_DATA
+type RFA_B 0x400
+  randfill 0 0x360 0x40
+  ptr 0x35c RFB_B
+type RFB_B 0x100
+  randfill
+type RF0__glDrawRangeElemen 0x5600
+  fnq 0x4884 4 0 1
+  fnq 0x28 5 0 1
+  fnq 0x4de0 6 0 1
+  fnq 0x4a08 7 0 1
+  fnq 0x49e0 8 0 1
+  fnq 0x49e4 9 0 1
+  fnq 0x49e8 10 0 1
+  fnq 0x49ec 11 0 1
+  fnq 0x49f0 8 0 1
+  fnq 0x49f4 9 0 1
+  fnq 0x49f8 10 0 1
+  fnq 0x49fc 11 0 1
+  fnq 0x4a00 8 0 1
+  fnq 0x4a04 9 0 1
+  fnq 0x4788 10 0 1
+  fnq 0x4710 11 0 1
+  fnq 0x470c 8 0 1
+  fnq 0x47ac 9 0 1
+  fnq 0x46ac 10 0 1
+  fnq 0x481c 11 0 1
+  fnq 0x46a8 8 0 1
+  fnq 0x46a4 9 0 1
+  fnq 0x4810 10 0 1
+  fnq 0x4894 11 0 1
+  fnq 0x4700 8 0 1
+  fnq 0x4718 9 0 1
+  fnq 0x469c 10 0 1
+  fnq 0x4704 11 0 1
+  fnq 0x46f0 8 0 1
+  fnq 0x47b4 9 0 1
+  fnq 0x46f4 10 0 1
+  fnq 0x47dc 11 0 1
+  fnq 0x479c 8 0 1
+  fnq 0x47bc 9 0 1
+  fnq 0x46a0 10 0 1
+  fnq 0x46fc 11 0 1
+  fnq 0x46f8 8 0 1
+  pick 0x4858 0x1000 0x2000
+  pick 0x485c 0x1000 0x2000
+  rand 0x20
+  rand 0x24
+  rand 0xd8
+  u8 0x4df8 1 1
+  u16 0x4a10 0x8000 0xffff
+  ptr 0x4674 VXTAB
+  pick 0x7574 0 0x501
+  objfill 0x5000 0x400
+  ptr 0x5148 EX_SHP
+  ptr 0x468c EX_RINF
+  ptr 0x5430 EX_O5430
+  ptr 0x5420 EX_OBJ4E0
+  ptr 0x4a60 EX_OBJ360
+  ptr 0x4684 EX_OBJ660
+  ptr 0x4dd0 EX_OBJ240
+  ptr 0x2e58 EX_OBJ240
+  ptr 0x4dd4 EX_OBJ240
+  ptr 0x744c EX_OBJF0
+  ptr 0x53e8 VXLH
+  set 0x53fc 0x8000
+  set 0x5400 0x1c
+  set 0x4a6c 0
+ptr 0x4a60 RFA_B
 func _glDrawRangeElements_VBO_Exec
-  arg 0 ptr EX_CTXAa
+  arg 0 ptr RF0__glDrawRangeElemen
   arg 1 pick 0 1 2 3 4 0x1700 0x1701
   arg 2 pick 0 1 2 3 4 0x1700 0x1701
   arg 3 pick 0 1 2 3 4 0x1700 0x1701
   arg 4 pick 0 1 2 3 4 0x1700 0x1701
   arg 5 pick 0 0x1403 0x1401 0x1404 0x1405
   arg 6 ptr CX_DATA
-func _glDrawRangeElements_VBO_Exec
-  arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-  arg 2 pick 0 1 2 3 4 0x1700 0x1701
-  arg 3 pick 0 1 2 3 4 0x1700 0x1701
-  arg 4 pick 0 1 2 3 4 0x1700 0x1701
-  arg 5 pick 0 0x1403 0x1401 0x1404 0x1405
-  arg 6 ptr CX_DATA
-func _glEdgeFlagPointer_Exec
-  arg 0 ptr EX_CTXAa
-  arg 1 pick 0 2
-  arg 2 ptr CX_DATA
-func _glEdgeFlagPointer_Exec
-  arg 0 ptr EX_CTXBa
-  arg 1 pick 0 2
-  arg 2 ptr CX_DATA
-func _glElementPointerAPPLE_Exec
-  arg 0 ptr EX_CTXAa
-  arg 1 pick 0 0x1403 0x1401 0x1404 0x1405
-  arg 2 ptr CX_DATA
-func _glElementPointerAPPLE_Exec
-  arg 0 ptr EX_CTXBa
-  arg 1 pick 0 0x1403 0x1401 0x1404 0x1405
-  arg 2 ptr CX_DATA
-func _glEnableVertexAttribARB_Exec
-  arg 0 ptr EX_CTXAa
-  arg 1 pick 0 0x10 0xf
-  arg 2 pick 0 0x8a00 0x8a01
-func _glEnableVertexAttribARB_Exec
-  arg 0 ptr EX_CTXBa
-  arg 1 pick 0 0x10 0xf
-  arg 2 pick 0 0x8a00 0x8a01
-func _glEnableVertexAttribARB_ListExec
-  arg 0 ptr EX_CTXAa
-  arg 1 ptr CX_DATA
-func _glEnableVertexAttribARB_ListExec
-  arg 0 ptr EX_CTXBa
-  arg 1 ptr CX_DATA
-func _glEnableVertexAttribArrayARB_Exec
-  arg 0 ptr EX_CTXAa
-  arg 1 pick 0 0x10 0xf
-func _glEnableVertexAttribArrayARB_Exec
-  arg 0 ptr EX_CTXBa
-  arg 1 pick 0 0x10 0xf
-func _glEnable_Exec
-  arg 0 ptr EX_CTXAa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-func _glEnable_Exec
-  arg 0 ptr EX_CTXBa
-  arg 1 pick 0 1 2 3 4 0x1700 0x1701
-func _glEnable_ListExec
-  arg 0 ptr EX_CTXAa
-  arg 1 ptr CX_DATA
-func _glEnable_ListExec
-  arg 0 ptr EX_CTXBa
-  arg 1 ptr CX_DATA
-func _glEndList_Exec
-  arg 0 ptr EX_CTXAa
-func _glEndList_Exec
-  arg 0 ptr EX_CTXBa
