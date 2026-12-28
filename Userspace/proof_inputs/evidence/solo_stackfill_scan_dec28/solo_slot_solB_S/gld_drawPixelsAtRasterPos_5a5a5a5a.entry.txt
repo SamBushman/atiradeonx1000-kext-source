@@ -1,0 +1,1 @@
+stock gld_drawPixelsAtRasterPos at 0x28218b0 trial 18

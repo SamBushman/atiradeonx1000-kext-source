@@ -1,0 +1,1 @@
+stock trial 18: status 10 r3 00000000 digest bae46ff8 fault_pc 00000000 ra 00000000 disp 0 word@pc 00000000

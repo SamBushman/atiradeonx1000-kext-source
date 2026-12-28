@@ -1,0 +1,4 @@
+gld_drawPixelsAtRasterPos 00000000 addr 0x28218b0 p1      641 p2 30000
+gld_drawPixelsAtRasterPos 5a5a5a5a addr 0x28218b0 p1      641 p2 30000
+vsDisassemble 00000000 addr 0x28d802c p1      737 p2 30000
+vsDisassemble 5a5a5a5a addr 0x28d802c p1      737 p2 30000

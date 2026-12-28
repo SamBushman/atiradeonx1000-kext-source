@@ -1,0 +1,641 @@
+
+warning: --arch option not supported in this gdb.
+Reading symbols for shared libraries ..
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_muldi3_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_negdi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_lshrdi3_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_ashldi3_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_ashrdi3_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_cmpdi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_ucmpdi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_clear_cache_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/__main_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_absvsi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_absvdi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_addvsi3_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_addvdi3_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_subvsi3_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_subvdi3_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_mulvsi3_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_mulvdi3_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_negvsi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_negvdi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_ffssi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_ffsdi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_clz_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_clzsi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_clzdi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_ctzsi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_ctzdi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_popcount_tab_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_popcountsi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_popcountdi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_paritysi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_paritydi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_powisf2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_powidf2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_powitf2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_mulsc3_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_muldc3_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_multc3_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_divsc3_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_divdc3_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_divtc3_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_bswapsi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_bswapdi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_clrsbsi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_clrsbdi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_fixunssfsi_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_fixunsdfsi_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_fixsfdi_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_fixdfdi_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_fixtfdi_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_fixunssfdi_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_fixunsdfdi_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_fixunstfdi_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_floatdisf_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_floatdidf_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_floatditf_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_floatundisf_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_floatundidf_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_floatunditf_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_divdi3_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_moddi3_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_divmoddi4_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_udivdi3_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_umoddi3_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_udivmoddi4_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_udiv_w_sdiv_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/ibm-ldouble_s.o" - no debug information available for "../../../libgcc/config/rs6000/ibm-ldouble.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/enable-execute-stack_s.o" - no debug information available for "enable-execute-stack.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/unwind-dw2_s.o" - no debug information available for "../../../libgcc/unwind-dw2.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/unwind-dw2-fde-darwin_s.o" - no debug information available for "../../../libgcc/config/unwind-dw2-fde-darwin.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/unwind-c_s.o" - no debug information available for "../../../libgcc/unwind-c.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/darwin-fallback_s.o" - no debug information available for "../../../libgcc/config/rs6000/darwin-fallback.c".
+
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/emutls_s.o" - no debug information available for "../../../libgcc/emutls.c".
+
+.. done
+Breakpoint 1 at 0x28218b0
+Reading symbols for shared libraries .warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_muldi3_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_negdi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_lshrdi3_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_ashldi3_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_ashrdi3_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_cmpdi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_ucmpdi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_clear_cache_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/__main_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_absvsi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_absvdi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_addvsi3_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_addvdi3_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_subvsi3_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_subvdi3_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_mulvsi3_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_mulvdi3_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_negvsi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_negvdi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_ffssi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_ffsdi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_clz_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_clzsi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_clzdi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_ctzsi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_ctzdi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_popcount_tab_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_popcountsi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_popcountdi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_paritysi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_paritydi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_powisf2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_powidf2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_powitf2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_mulsc3_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_muldc3_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_multc3_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_divsc3_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_divdc3_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_divtc3_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_bswapsi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_bswapdi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_clrsbsi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_clrsbdi2_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_fixunssfsi_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_fixunsdfsi_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_fixsfdi_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_fixdfdi_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_fixtfdi_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_fixunssfdi_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_fixunsdfdi_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_fixunstfdi_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_floatdisf_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_floatdidf_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_floatditf_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_floatundisf_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_floatundidf_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_floatunditf_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_divdi3_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_moddi3_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_divmoddi4_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_udivdi3_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_umoddi3_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_udivmoddi4_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/_udiv_w_sdiv_s.o" - no debug information available for "../../../libgcc/libgcc2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/ibm-ldouble_s.o" - no debug information available for "../../../libgcc/config/rs6000/ibm-ldouble.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/enable-execute-stack_s.o" - no debug information available for "enable-execute-stack.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/unwind-dw2_s.o" - no debug information available for "../../../libgcc/unwind-dw2.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/unwind-dw2-fde-darwin_s.o" - no debug information available for "../../../libgcc/config/unwind-dw2-fde-darwin.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/unwind-c_s.o" - no debug information available for "../../../libgcc/unwind-c.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/darwin-fallback_s.o" - no debug information available for "../../../libgcc/config/rs6000/darwin-fallback.c".
+
+warning: Could not find object file "/private/tmp/gcc720260814-26410-1c9anae/gcc-7.5.0/build/powerpc-apple-darwin8.11.0/libgcc/emutls_s.o" - no debug information available for "../../../libgcc/emutls.c".
+
+. done
+Reading symbols for shared libraries ........... done
+stock gld_drawPixelsAtRasterPos at 0x1d368b0 trial 18
+Re-enabling shared library breakpoint 1
+
+Program received signal EXC_BAD_ACCESS, Could not access memory.
+Reason: KERN_PROTECTION_FAILURE at address: 0x01d1d000
+0x94563be4 in glgProcessColor ()
+==ENTRY==
+r0             0x94563bac	2488679340
+r1             0xbfffc2c0	3221209792
+r2             0x94563ab4	2488679092
+r3             0x0	0
+r4             0xbfffc620	3221210656
+r5             0x0	0
+r6             0xad8d9f09	2911739657
+r7             0xad8d9f09	2911739657
+r8             0xfffffff9	4294967289
+r9             0x44	68
+r10            0x0	0
+r11            0x0	0
+r12            0x9455fdd8	2488663512
+r13            0x1	1
+r14            0x0	0
+r15            0x1b00d90	28315024
+r16            0x5a5a5a5a	1515870810
+r17            0x0	0
+r18            0xbfffc620	3221210656
+r19            0x6	6
+r20            0x21ec20	2223136
+r21            0xaaaaaaab	2863311531
+r22            0x1ec20	125984
+r23            0x11	17
+r24            0x6	6
+r25            0x0	0
+r26            0x80000000	2147483648
+r27            0x0	0
+r28            0x0	0
+r29            0x80000000	2147483648
+r30            0x1d1d000	30527488
+r31            0x9455fe00	2488663552
+pc             0x94563be4	2488679396
+ps             0x100000000000f030	1152921504606908464
+cr             0x24028488	604144776
+lr             0x9455fe00	2488663552
+ctr            0x94563bac	2488679340
+xer            0x0	0
+mq             0x0	0
+fpscr          0xa2068100	2718335232
+vscr           0x10000	65536
+vrsave         0x0	0
+0xbfffbec0:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffbed0:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffbee0:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffbef0:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffbf00:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffbf10:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffbf20:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffbf30:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffbf40:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffbf50:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffbf60:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffbf70:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffbf80:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffbf90:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffbfa0:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffbfb0:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffbfc0:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffbfd0:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffbfe0:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffbff0:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc000:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc010:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc020:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc030:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc040:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc050:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc060:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc070:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc080:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc090:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc0a0:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc0b0:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc0c0:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc0d0:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc0e0:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc0f0:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc100:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc110:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc120:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc130:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc140:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc150:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc160:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc170:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc180:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc190:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc1a0:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc1b0:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc1c0:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc1d0:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc1e0:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc1f0:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc200:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc210:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc220:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc230:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc240:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc250:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc260:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc270:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc280:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc290:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc2a0:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc2b0:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0x5001d348:	0x50017668	0x00000000	0x500108c0	0x2e151471
+0x5001d358:	0x5000367c	0xac06cdae	0x0000003f	0x00000000
+0x5001d368:	0x00000000	0x00000034	0x00000000	0x6860df93
+0x5001d378:	0x00000000	0x00000000	0x00000014	0x0000003b
+0x5001d388:	0x5000d3e8	0x00000012	0x00000000	0x5000b53c
+0x5001d398:	0x00000000	0x00000037	0x00000012	0x50017340
+0x5001d3a8:	0x0000003d	0x00000000	0x00000000	0x50017288
+0x5001d3b8:	0xfa60f8b4	0x00000023	0x0000003d	0x500150a8
+0x5001d3c8:	0x5001bf48	0x00000000	0x5001b344	0x5001432c
+0x5001d3d8:	0x00000023	0x5000dbb8	0x0000001d	0x00000000
+0x5001d3e8:	0x00000000	0x00000000	0x5000dbf8	0x00000000
+0x5001d3f8:	0x50016cb4	0x00000001	0x00000000	0x00000000
+
+Program received signal EXC_BAD_ACCESS, Could not access memory.
+Reason: KERN_PROTECTION_FAILURE at address: 0x01d1d000
+0x94563be4 in glgProcessColor ()
+==STOP1==
+r0             0x94563bac	2488679340
+r1             0xbfffc2c0	3221209792
+r2             0x94563ab4	2488679092
+r3             0x0	0
+r4             0xbfffc620	3221210656
+r5             0x0	0
+r6             0xad8d9f09	2911739657
+r7             0xad8d9f09	2911739657
+r8             0xfffffff9	4294967289
+r9             0x44	68
+r10            0x0	0
+r11            0x0	0
+r12            0x9455fdd8	2488663512
+r13            0x1	1
+r14            0x0	0
+r15            0x1b00d90	28315024
+r16            0x5a5a5a5a	1515870810
+r17            0x0	0
+r18            0xbfffc620	3221210656
+r19            0x6	6
+r20            0x21ec20	2223136
+r21            0xaaaaaaab	2863311531
+r22            0x1ec20	125984
+r23            0x11	17
+r24            0x6	6
+r25            0x0	0
+r26            0x80000000	2147483648
+r27            0x0	0
+r28            0x0	0
+r29            0x80000000	2147483648
+r30            0x1d1d000	30527488
+r31            0x9455fe00	2488663552
+pc             0x94563be4	2488679396
+ps             0x100000000000d030	1152921504606900272
+cr             0x24028488	604144776
+lr             0x9455fe00	2488663552
+ctr            0x94563bac	2488679340
+xer            0x0	0
+mq             0x0	0
+fpscr          0xa2068100	2718335232
+vscr           0x10000	65536
+vrsave         0x0	0
+0x94563bc4 <_Z15glgProcessColorPK12GLDPixelModePK12GLGOperationm+15852>:	fadds   f27,f31,f23
+0x94563bc8 <_Z15glgProcessColorPK12GLDPixelModePK12GLGOperationm+15856>:	rlwimi  r27,r26,12,10,19
+0x94563bcc <_Z15glgProcessColorPK12GLDPixelModePK12GLGOperationm+15860>:	rlwimi  r27,r29,2,20,29
+0x94563bd0 <_Z15glgProcessColorPK12GLDPixelModePK12GLGOperationm+15864>:	b       0x945639c0 <_Z15glgProcessColorPK12GLDPixelModePK12GLGOperationm+15336>
+0x94563bd4 <_Z15glgProcessColorPK12GLDPixelModePK12GLGOperationm+15868>:	fadds   f27,f31,f23
+0x94563bd8 <_Z15glgProcessColorPK12GLDPixelModePK12GLGOperationm+15872>:	rlwimi  r28,r27,30,0,1
+0x94563bdc <_Z15glgProcessColorPK12GLDPixelModePK12GLGOperationm+15876>:	rlwimi  r28,r29,20,2,11
+0x94563be0 <_Z15glgProcessColorPK12GLDPixelModePK12GLGOperationm+15880>:	rlwimi  r28,r26,10,12,21
+0x94563be4 <_Z15glgProcessColorPK12GLDPixelModePK12GLGOperationm+15884>:	stw     r28,0(r30)
+0x94563be8 <_Z15glgProcessColorPK12GLDPixelModePK12GLGOperationm+15888>:	b       0x94563e68 <_Z15glgProcessColorPK12GLDPixelModePK12GLGOperationm+16528>
+0x94563bec <_Z15glgProcessColorPK12GLDPixelModePK12GLGOperationm+15892>:	cmplwi  cr7,r23,7
+0x94563bf0 <_Z15glgProcessColorPK12GLDPixelModePK12GLGOperationm+15896>:	bgt-    cr7,0x94565ab8 <_Z15glgProcessColorPK12GLDPixelModePK12GLGOperationm+23776>
+0x94563bf4 <_Z15glgProcessColorPK12GLDPixelModePK12GLGOperationm+15900>:	addis   r2,r31,0
+0x94563bf8 <_Z15glgProcessColorPK12GLDPixelModePK12GLGOperationm+15904>:	rlwinm  r9,r23,2,0,29
+0x94563bfc <_Z15glgProcessColorPK12GLDPixelModePK12GLGOperationm+15908>:	addi    r2,r2,15888
+0x94563c00 <_Z15glgProcessColorPK12GLDPixelModePK12GLGOperationm+15912>:	lwzx    r0,r9,r2
+0xbfffc1c0:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc1d0:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc1e0:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc1f0:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc200:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc210:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc220:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc230:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc240:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc250:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc260:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc270:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc280:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc290:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc2a0:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc2b0:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc2c0:	0xbfffc4f0	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc2d0:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc2e0:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc2f0:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc300:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc310:	0x43300000	0x00000000	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc320:	0xfff80000	0x00000000	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc330:	0x80000000	0xe1de0cac	0xe1de0cac	0x80000000
+0xbfffc340:	0x00000000	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc350:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc360:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc370:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc380:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc390:	0x5a5a5a5a	0x5a5a5a5a	0x00000000	0x00000000
+0xbfffc3a0:	0x00000001	0x0002d034	0x00000000	0x5a5a5a5a
+0xbfffc3b0:	0x00000016	0x00000000	0x00000000	0xffffffe4
+0xbfffc3c0:	0x5a5a5a5a	0x00000002	0xfffffff9	0xad8d9f09
+0xbfffc3d0:	0x0008709c	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc3e0:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x00000000
+0xbfffc3f0:	0x00000001	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc400:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc410:	0x5a5a5a5a	0x00000001	0x000080e1	0x00000004
+0xbfffc420:	0x7fffffff	0x00000000	0x01b00d90	0x01c05230
+0xbfffc430:	0x0021ec20	0xaaaaaaab	0x0001ec20	0x00000000
+0xbfffc440:	0xad8d9f09	0x5001d348	0xfffffff9	0x00000000
+0xbfffc450:	0xbfffc620	0xb68d1000	0x00000000	0x9455e0ec
+0xbfffc460:	0xc24bc195	0x87859393	0xc24bc195	0x87859393
+0xbfffc470:	0xc24bc195	0x87859393	0xc24bc195	0x87859393
+0xbfffc480:	0xc24bc195	0x87859393	0xc24bc195	0x87859393
+0xbfffc490:	0xc24bc195	0x87859393	0xc24bc195	0x87859393
+0xbfffc4a0:	0xc24bc195	0x87859393	0xc24bc195	0x87859393
+0xbfffc4b0:	0xc24bc195	0x87859393	0xc24bc195	0x87859393
+0xbfffc4c0:	0xc24bc195	0x87859393	0xc24bc195	0x87859393
+0xbfffc4d0:	0xc24bc195	0x87859393	0xc24bc195	0x87859393
+0xbfffc4e0:	0x00000000	0x00000000	0x43300000	0x80000000
+0xbfffc4f0:	0xbfffc5d0	0x24042422	0x9455e3f8	0x5a5a5a5a
+0xbfffc500:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc510:	0xbfffc560	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc520:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x01c05230
+0xbfffc530:	0x0021ec20	0xaaaaaaab	0x0001ec20	0x00000000
+0xbfffc540:	0xa0002f90	0x5001d348	0x02000000	0x00000000
+0xbfffc550:	0xa0002f90	0xa0002f90	0x00000000	0x90002f90
+0xbfffc560:	0xbfffc5d0	0x44044442	0x90003200	0x5a5a5a5a
+0xbfffc570:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc580:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc590:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc5a0:	0x5a5a5a5a	0x5a5a5a5a	0x0001ec20	0x00000000
+0xbfffc5b0:	0xad8d9f09	0x5001d348	0xfffffff9	0x00000000
+0xbfffc5c0:	0x00000000	0x00000000	0x00000000	0x01d35a58
+0xbfffc5d0:	0xbfffca40	0x44044444	0x01d36698	0x5a5a5a5a
+0xbfffc5e0:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc5f0:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0xbfffc600:	0x5a5a5a5a	0x5a5a5a5a	0x00000000	0x5a5a5a5a
+0xbfffc610:	0x5a5a5a5a	0x5a5a5a5a	0x00000004	0x00000000
+0xbfffc620:	0x00000000	0xffffffe4	0x00000006	0x5a5a5a5a
+0xbfffc630:	0x01b00d90	0x00000000	0x00000006	0x00000011
+0xbfffc640:	0x00000002	0x00000000	0x0007ffff	0xfffffff9
+0xbfffc650:	0xad8d9f09	0x00000000	0x00000000	0x5a5a5a5a
+0xbfffc660:	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a	0x5a5a5a5a
+0x5001d348:	0x50017668	0x00000000	0x500108c0	0x2e151471
+0x5001d358:	0x5000367c	0xac06cdae	0x0000003f	0x00000000
+0x5001d368:	0x00000000	0x00000034	0x00000000	0x6860df93
+0x5001d378:	0x00000000	0x00000000	0x00000014	0x0000003b
+0x5001d388:	0x5000d3e8	0x00000012	0x00000000	0x5000b53c
+0x5001d398:	0x00000000	0x00000037	0x00000012	0x50017340
+0x5001d3a8:	0x0000003d	0x00000000	0x00000000	0x50017288
+0x5001d3b8:	0xfa60f8b4	0x00000023	0x0000003d	0x500150a8
+0x5001d3c8:	0x5001bf48	0x00000000	0x5001b344	0x5001432c
+0x5001d3d8:	0x00000023	0x5000dbb8	0x0000001d	0x00000000
+0x5001d3e8:	0x00000000	0x00000000	0x5000dbf8	0x00000000
+0x5001d3f8:	0x50016cb4	0x00000001	0x00000000	0x00000000
