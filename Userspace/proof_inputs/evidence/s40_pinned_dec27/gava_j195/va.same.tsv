@@ -1,0 +1,4 @@
+#anchor	_AVACreateRenderer	2100	2100
+5	ava_get_image_descs	3830	3830	136	pp	i
+19	ava_push_reservation_word	7760	7760	204	pin	i
+26	ava_get_driver_name	9670	9670	28	-	i

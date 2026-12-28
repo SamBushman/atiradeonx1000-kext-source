@@ -671,7 +671,6 @@ GLEngine	_glMap2Vertex3_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b
 GLEngine	_glMap2Vertex4_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3e00644a:0,ea5fcb98:0	0
 GLEngine	_glMap2VertexAttrib4ARB_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0	0
 GLEngine	_glMapGrid1_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3e00644a:0	0
-GLEngine	_glMapGrid1d_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0	0
 GLEngine	_glMapGrid2_ListExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3e00644a:0	0
 GLEngine	_glMapVertexAttrib1dARB_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0
 GLEngine	_glMapVertexAttrib1fARB_CompExec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0

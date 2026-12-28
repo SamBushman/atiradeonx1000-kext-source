@@ -1,0 +1,1 @@
+j195 pinned sample-40 GA(1)+VA(3), plain F344b head/same/rot, 100 trials, images GA 82bb0231 / VA 76ef8913, G5 ~/rung3/fnf_F/h7/s40_gava. VA: head DT 0, same 0, rot 268 DT (informative). GA __AddRef: head 0, same 0, rot 0 but single-row ledger has no rot partner => control NOT informative; rerun with partner needed. Not coverage-checked (plain).

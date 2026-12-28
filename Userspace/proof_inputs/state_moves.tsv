@@ -1637,3 +1637,4 @@ GLEngine	_glColor4dv_Exec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 j186 e0
 GLEngine	_glColor4ub_Exec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 j186 e00 rerun typed ret i (gleng_h7_f186_e00, head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
 GLEngine	_glColor4ubv_Exec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 j186 e00 rerun typed ret i (gleng_h7_f186_e00, head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
 GLEngine	_glDrawRangeElements_IMM_Exec	NOT-ESTABLISHED	DEVIATION-TESTED	H Dec 27 j186 gleng_h7_f186_e00: r3-only DT, D38-wider inclusive only
+GLEngine	_glMapGrid1d_CompExec	VERIFIED-DIFFERENTIAL	NOT-ESTABLISHED	v-typed g11_plain27 credit, stock exit tail b 75a0c->75920 (return not compared); j194 plain typed i real DT 100/100 r3-only (coordinator Dec 27); demoted until rerun typed i / D38 path

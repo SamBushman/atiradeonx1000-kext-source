@@ -324,3 +324,4 @@ GLEngine	_glVertexAttrib4dvARB_Exec	v-typed, stock exit tail/bctr, return value 
 GLDriver	ildisPrintCentroidFlag	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
 GLDriver	ValueKey__initCopy	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
 GLDriver	ValueKey__rebuild	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
+GLEngine	_glMapGrid1d_CompExec	v-typed, stock exit tail b 75a0c->75920, return value not compared (coordinator Dec 27 j194: real DT 100/100 plain typed i; original credit g11_plain27 typed v); demoted until rerun typed i
