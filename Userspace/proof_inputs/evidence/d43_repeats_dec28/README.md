@@ -21,3 +21,6 @@ Same spec 19e67faf, ledger 1fccec8a, image 6a22a35c, ARENA 256, 200 trials. Per 
 
 ## j420 (h7_f420_cfc02rep) same-spec repeat of j417 cfc02, and j423 (h7_f423_cf4drep) same-spec repeat of j419 cf4d (G5 14:08; both DONE, rc 0/0/0, md5 stable x2, local==G5)
 Per (row, trial id, mode) stock st/r3/digest/args, first run vs repeat, head leg and rot leg (cfc02_j417_vs_j420_*.txt, cf4d_j419_vs_j423_*.txt): 0 differences on every common trial of all 19 cfc02 rows (200 each, incl. NO1110w) and all 11 cf4d rows (200 each). D43 clean: the 18 typed-i cfc02 credits and the 10 typed-v cf4d credits stand.
+
+## j425 (h7_f425_cf3ei, typed-i) and its same-spec repeat (h7_f425_cf3eirep); also vs j419 cf3e (typed v) (G5 14:11; DONE, rc 0/0/0, md5 stable x2, local==G5)
+Per (row, trial id, mode) stock st/r3/digest/args: j425 vs repeat (cf3ei_j425_vs_rep_head.txt) and j419 cf3e vs j425 (cf3e_j419_vs_j425_head.txt): 0 differences on all 4 Map1*Load rows, 200 trials; rot leg j425 vs repeat 0 differences. Typed i: r3 compared, rebuilt==stock 200/200 (r3 = incoming arg0 pass-through per G whole-function check).

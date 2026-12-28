@@ -1,0 +1,5 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict
+_gleMap1Texture1fLoad	200	0	186	0	157	157	5/5	-	PASS
+_gleMap1Texture2fLoad	200	0	186	0	159	159	5/5	-	PASS
+_gleMap1VertexAttrib1fLoad	200	0	188	0	161	161	5/5	-	PASS
+_gleMap1VertexAttrib2fLoad	200	0	191	0	169	169	5/5	-	PASS

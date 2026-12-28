@@ -1,0 +1,5 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+40163	_gleMap1Texture1fLoad	dedac	fdef0	92	iiiiippffddddddddddd	i
+40164	_gleMap1Texture2fLoad	dee08	fdf70	96	iiiiippffddddddddddd	i
+40167	_gleMap1VertexAttrib1fLoad	def50	fe130	92	iiiiippffddddddddddd	i
+40168	_gleMap1VertexAttrib2fLoad	defac	fe1b0	96	iiiiippffddddddddddd	i

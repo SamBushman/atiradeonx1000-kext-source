@@ -1,0 +1,4 @@
+_gleMap1Texture1fLoad              common 200  stock st diff   0 r3 diff   0 dg diff   0 args diff   0
+_gleMap1Texture2fLoad              common 200  stock st diff   0 r3 diff   0 dg diff   0 args diff   0
+_gleMap1VertexAttrib1fLoad         common 200  stock st diff   0 r3 diff   0 dg diff   0 args diff   0
+_gleMap1VertexAttrib2fLoad         common 200  stock st diff   0 r3 diff   0 dg diff   0 args diff   0
