@@ -1,0 +1,9 @@
+name	old_stale_reason_excerpt	ret_need_wanted	run	run_ledger_pc	run_ledger_ret	in_changed_11fe9981_list
+_glBegin_ListExec	demoted until rerun with the right ret type (memory digest comparison still holds)	i	gleng_h7_f176_00	ip	i	False
+_glUseProgramObjectARB_ListExec	demoted until rerun with the right ret type (memory digest comparison still holds)	i	gleng_h7_f177_04	ip	i	False
+_glCopyTexSubImage3D_ListExec	demoted until rerun with the right ret type (memory digest comparison still holds)	i	gleng_h7_f176_00	ip	i	False
+_glVertexAttrib4ubvARB_ListExec	demoted until rerun with the right ret type (memory digest comparison still holds)	i	gleng_h7_f177_04	ip	i	True
+_glVertexAttrib4usvARB_ListExec	demoted until rerun with the right ret type (memory digest comparison still holds)	i	gleng_h7_f177_04	ip	i	True
+_glVertexAttrib4NubvARB_ListExec	demoted until rerun with the right ret type (memory digest comparison still holds)	i	gleng_h7_f177_04	ip	i	True
+_glVertexAttrib4NusvARB_ListExec	demoted until rerun with the right ret type (memory digest comparison still holds)	i	gleng_h7_f177_04	ip	i	True
+_glCombinerParameterivNV_ListExec	demoted until rerun with the right ret type (memory digest comparison still holds)	i	gleng_h7_f176_00	ipdd	i	True

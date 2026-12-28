@@ -1,0 +1,28 @@
+h7_f172_00: image md5 6a22a35c55f91e4cd1e4fb8a4831b442
+h7_f172_00: ledger md5 061bbb91da215edb582d7592d845e542
+h7_f172_00: retchk ok (0 rows not in table)
+h7_f172_00: addrchk /Users/bushmas/rung3/gleng_pt/h7_f172_00/ledger.tsv: 127 rows, 0 mismatch, 0 name-absent (address-only match 0) (md5 6a22a35c)
+h7_f172_01: image md5 6a22a35c55f91e4cd1e4fb8a4831b442
+h7_f172_01: ledger md5 b49d91fcfaa777cc136c65090e7f64cc
+h7_f172_01: retchk ok (0 rows not in table)
+h7_f172_01: addrchk /Users/bushmas/rung3/gleng_pt/h7_f172_01/ledger.tsv: 123 rows, 0 mismatch, 0 name-absent (address-only match 0) (md5 6a22a35c)
+h7_f172_02: image md5 6a22a35c55f91e4cd1e4fb8a4831b442
+h7_f172_02: ledger md5 4dff66e7b96aeddcbd878f2e41f27eed
+h7_f172_02: retchk ok (0 rows not in table)
+h7_f172_02: addrchk /Users/bushmas/rung3/gleng_pt/h7_f172_02/ledger.tsv: 118 rows, 0 mismatch, 0 name-absent (address-only match 0) (md5 6a22a35c)
+h7_f172_03: image md5 6a22a35c55f91e4cd1e4fb8a4831b442
+h7_f172_03: ledger md5 1946dac5579e61d635e610263de8c03a
+h7_f172_03: retchk ok (0 rows not in table)
+h7_f172_03: addrchk /Users/bushmas/rung3/gleng_pt/h7_f172_03/ledger.tsv: 112 rows, 0 mismatch, 0 name-absent (address-only match 0) (md5 6a22a35c)
+h7_f172_04: image md5 6a22a35c55f91e4cd1e4fb8a4831b442
+h7_f172_04: ledger md5 d519f097a5b4a6bc85fbf8ab42c14025
+h7_f172_04: retchk ok (0 rows not in table)
+h7_f172_04: addrchk /Users/bushmas/rung3/gleng_pt/h7_f172_04/ledger.tsv: 71 rows, 0 mismatch, 0 name-absent (address-only match 0) (md5 6a22a35c)
+h7_f176_00: image md5 6a22a35c55f91e4cd1e4fb8a4831b442
+h7_f176_00: ledger md5 03de6567339cce53b22c564cbbcd29c5
+h7_f176_00: retchk ok (0 rows not in table)
+h7_f176_00: addrchk /Users/bushmas/rung3/gleng_pt/h7_f176_00/ledger.tsv: 8 rows, 0 mismatch, 0 name-absent (address-only match 0) (md5 6a22a35c)
+h7_f177_04: image md5 6a22a35c55f91e4cd1e4fb8a4831b442
+h7_f177_04: ledger md5 6a72cfe147916df2ba3cab8729886f96
+h7_f177_04: retchk ok (0 rows not in table)
+h7_f177_04: addrchk /Users/bushmas/rung3/gleng_pt/h7_f177_04/ledger.tsv: 7 rows, 0 mismatch, 0 name-absent (address-only match 0) (md5 6a22a35c)
