@@ -967,6 +967,14 @@ def main():
     print('  D38-PENDING (real DT with rebuilt r3 = stock r3 + 0x7574 in some run; held outside strict and inclusive until G eligibility tool): %d' % nc.get('D38-PENDING', 0))
     print('  ARGUMENT-DOMAIN-RESTRICTED (stock out-of-bounds read outside the domain every direct stock call site uses; own line, NOT strict, NOT in the headline): %d' % nc.get('ARGUMENT-DOMAIN-RESTRICTED', 0))
     print('  ISOLATION-TESTED-HOLE (unowned text hole executed stock vs head3xx7 in isolation; own line, NOT strict, NOT in the headline): %d' % nc.get('ISOLATION-TESTED-HOLE', 0))
+    _ru = set()
+    _rf = os.path.join(PI, 'return_unverified_list.tsv')
+    if os.path.exists(_rf):
+        for l in open(_rf):
+            q = l.rstrip('\n').split('\t')
+            if not l.startswith('#') and len(q) >= 2: _ru.add((q[0], q[1]))
+    RU_N = sum(1 for f in fn.values() if f['state'] in CLOSED and (f['corpus'], f['name']) in _ru)
+    print('  of which strict rows RETURN-UNVERIFIED (credited only by v/-/NONE-typed runs, not in the v-exit audit; r3/f1 never compared; coordinator Dec 27 disclosure): %d' % RU_N)
     print('  strict %d + DEVIATION-TESTED %d = %d' % (sum(1 for f in fn.values() if f['state'] in CLOSED), nc.get('DEVIATION-TESTED', 0), sum(1 for f in fn.values() if f['state'] in CLOSED) + nc.get('DEVIATION-TESTED', 0)))
 
     # ---- write ledger
@@ -1011,6 +1019,7 @@ def main():
     L.append('**Of which closed under argument-domain restriction (statically validated callers; included in the strict count; closure holds only over the restricted domain): %d (%s).**\n' % (sum(_nad.values()), ', '.join('%s %d' % kv for kv in sorted(_nad.items())) or 'none'))
     L.append('**Shown separately, NOT in the strict count: %d function(s) at COVERED-CONTROL-TRIAL-EXCLUDED (control trial 117 exclusion pending a user decision); %d function(s) in the simulated tier (trace_diff, 14 fnfuzz alarm-stub/status14 rows, partial body coverage).**\n' % (nexct, nsim))
     L.append('**Closed under the rule (>= %d trials/row for VERIFIED-DIFFERENTIAL): %d of %d (%.1f%%). Including COVERED-LOW-TRIALS (%d rows, trials too few, rerun pending): %d (%.1f%%). Demoted for short ledger extent (COVERED-SHORT-EXTENT): %d rows.**\n\n**DEVIATION-TESTED (deviation test passes, rest of the function not established; not closed): %d rows. Including them: %d (%.1f%%).**\n' % (MINTRIALS, closed, total, 100.0 * closed / total, nlow, closed + nlow, 100.0 * (closed + nlow) / total, nshort, ndt, closed + ndt, 100.0 * (closed + ndt) / total))
+    L.append('**Of the strict rows, RETURN-UNVERIFIED (credited only by v/-/NONE-typed runs; r3/f1 never compared; not in the v-exit audit): %d.**\n' % RU_N)
     L.append('**%d of %d functions closed (%.1f%%)** = PROVEN-STATIC + PROVEN-SEMANTIC + VERIFIED-DIFFERENTIAL + DOCUMENTED-DEVIATION + INTEGRATION-COVERED.\n' % (closed, total, 100.0 * closed / total))
     _ga = _gb = 0
     _hp = os.path.join(PI, 'head_pairing.tsv')
