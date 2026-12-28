@@ -1,0 +1,4 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+1	IRInst__applyAbsModifier	5	5	-	-
+4	gldEmitViewportAndGuardBand	1	1	-	-
+9	gldEmitScissorRegs	1	1	-	-

@@ -50,7 +50,6 @@ GLDriver	FudoPs__vslot96_installHardwareTables	VERIFIED-DIFFERENTIAL	tier2-strea
 GLDriver	HwLimits__installDefaults	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	ILReader__atFirstInst	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	ILReader__topScopeOpcode	PROVEN-SEMANTIC	INSUFFICIENT	bb5744bd:0	0
-GLDriver	IRInst__applyAbsModifier	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	IRInst__applyNegateModifier	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	IRInst__cloneInto	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	IRInst__dropCounterAndDeleteIfUnused	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
@@ -236,8 +235,6 @@ GLDriver	gldClearHwTclFlag	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	gldCopyProgramStreamState	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	gldEmitCurrentAttributeRegistersMasked	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	gldEmitProgramStatePacket	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
-GLDriver	gldEmitScissorRegs	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
-GLDriver	gldEmitViewportAndGuardBand	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	gldLoadUnitFlagBits	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	gldSaveRasterState	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	gld_buildTextureStatePacket	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0

@@ -1,0 +1,4 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b090
+1	IRInst__applyAbsModifier	10b2dc	11f390	80	ppni	v
+4	gldEmitViewportAndGuardBand	4dd40	513d0	116	pp	i
+9	gldEmitScissorRegs	4dd10	513a0	40	pp	i

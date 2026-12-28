@@ -1,0 +1,4 @@
+DIFF	gld_h7_f216_rz600	R520MachineAssembler__setRsColorFields
+ROTDIFF	gld_h7_f216_rz600	IRInst__applyAbsModifier
+ROTDIFF	gld_h7_f216_rz600	gldEmitScissorRegs
+ROTDIFF	gld_h7_f216_rz600	gldEmitViewportAndGuardBand

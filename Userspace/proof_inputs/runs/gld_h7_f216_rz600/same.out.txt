@@ -1,0 +1,4 @@
+DIFF R520MachineAssembler__setRsColorFields   19f094 (pniii->v, 600 trials: 1 differ, 599 agree) trial 179 mode 0: stock st=10 r3=00000000 f1=0000000000000000 dg=ea30f4b5 | rebuilt st=0 r3=50001000 f1=0000000000000000 dg=ea30f4b5 | args 50019a4c dc7b0043 10 0 50011d74 | dargs 3fe0000000000000 4020b80000000000 c01d000000000000 4007400000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+lazystock2: 3599 second stock runs skipped (trials where stock and rebuilt agreed)
+fnfuzz: 6 functions, 3600 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
