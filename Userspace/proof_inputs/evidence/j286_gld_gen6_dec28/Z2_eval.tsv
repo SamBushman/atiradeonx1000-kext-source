@@ -1,0 +1,6 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict
+arbEmitRecord1Src_op43	100	100	100	0	100	100	2/8	86144,86154,86160,8616c,86174,86180	fail
+arbEmitRecord1Src_op49	100	100	100	0	100	28	2/8	85de4,85df4,85e00,85e0c,85e14,85e20	fail
+arbEmitRecord2Src_op03	100	100	100	0	100	100	2/8	8475c,8476c,84778,84784,8478c,84790	fail
+arbEmitRecord2Src_op4f	100	100	100	0	100	24	2/8	8652c,8653c,86548,86554,8655c,86560	fail
+arbEmitRecord3Src_op0c	100	100	100	0	100	100	2/8	84f14,84f24,84f30,84f3c,84f44,84f50	fail

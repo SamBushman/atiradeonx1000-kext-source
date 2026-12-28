@@ -543,3 +543,5 @@ libGLProgrammability	ParseSymbolTable__CopySymbolTable
 libGLProgrammability	RemoveAllTreeNodes
 libGLProgrammability	TPPStreamCompiler__newTemporary
 libGLProgrammability	TPPStreamCompiler__getPosition
+GLDriver	Vector__elementRefGrow
+GLDriver	Vector__insertAt

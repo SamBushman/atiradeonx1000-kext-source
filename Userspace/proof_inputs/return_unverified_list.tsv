@@ -37,8 +37,6 @@ GLDriver	RegAlloc__clearBit430
 GLDriver	SelectWord__compose
 GLDriver	TempValue__ctor_124938
 GLDriver	TempValue__ctor_124e04
-GLDriver	Vector__elementRefGrow
-GLDriver	Vector__insertAt
 GLDriver	WriteMask__fromSelectWord
 GLDriver	WriteMask__fromUsedLanes
 GLDriver	arbEmitRecord1Src_op02
