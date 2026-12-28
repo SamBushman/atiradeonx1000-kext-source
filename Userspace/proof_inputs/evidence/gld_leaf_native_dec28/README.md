@@ -1,3 +1,6 @@
 # j432: native run of G's 8 gld_decodeProgramOperandOffset_frag_* rows (G5 15:43 Dec 28)
 Inputs: gld_leaf_dec28 ledger_gld_leaf_frags c9ee92b9, blocks 029c8dbc, spec e886dfc6 (G dcd97b7d4); head GLDriver 20782dd9, graph profile, 200 trials, runs a and b are same-spec repeats (head.out and rot.out md5 identical across a and b).
 Result: NOT credited. Every row shows a real DT on 200/200 trials in the head leg (stock and rebuilt return the same r3, e.g. r3=00000004, but the digest dg differs: stock 72375cd0 vs rebuilt 8844dadf on trial 0 of 000098c8). Same-copy DT 0, rot both-normal 200, blocks 1/1. G's emulator predicted 0 diffs. The diff is deterministic across the repeat, so it is not noise; cause not yet analysed (digest content differs; r3 equal).
+
+## G's classification (Dec 28, message to H)
+FRAGMENT-OF-PARENT: these rows are arms of the jump-table switch inside gld_decodeProgramOperandOffset (stock 0x96b0, head 0x8480). Stock frag_000098c8 at 0x98c8 is mulli r2,r11,0x240; addi r2,r2,0x28c0; stw r2,0(r5); blr (input in r11); head frag at 0x8b40 uses r2 as input. The register contract is a compiler allocation, not an ABI, so the digest differs whenever r2 != r11 at entry. Not comparable standalone; creditable only through the parent with real arm inputs. All 12 _frag_ rows stay uncredited.
