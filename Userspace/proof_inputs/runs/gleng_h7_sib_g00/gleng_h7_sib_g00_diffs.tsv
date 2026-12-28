@@ -1,0 +1,8 @@
+ROTDIFF	gleng_h7_sib_g00	_glMultiTexCoord2s_Exec
+ROTDIFF	gleng_h7_sib_g00	_glNormal3b_Exec
+ROTDIFF	gleng_h7_sib_g00	_glNormal3s_Exec
+ROTDIFF	gleng_h7_sib_g00	_glSecondaryColor3b_Exec
+ROTDIFF	gleng_h7_sib_g00	_glSecondaryColor3s_Exec
+ROTDIFF	gleng_h7_sib_g00	_glSecondaryColor3ub_Exec
+ROTDIFF	gleng_h7_sib_g00	_glSecondaryColor3us_Exec
+ROTDIFF	gleng_h7_sib_g00	_glTexCoord3i_Exec

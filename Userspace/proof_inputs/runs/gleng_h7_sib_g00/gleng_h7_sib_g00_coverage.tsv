@@ -1,0 +1,9 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+1	_glMultiTexCoord2s_Exec	2	2	-	-
+2	_glNormal3b_Exec	2	2	-	-
+3	_glNormal3s_Exec	2	2	-	-
+4	_glSecondaryColor3b_Exec	2	2	-	-
+5	_glSecondaryColor3s_Exec	2	2	-	-
+6	_glSecondaryColor3ub_Exec	2	2	-	-
+7	_glSecondaryColor3us_Exec	2	2	-	-
+8	_glTexCoord3i_Exec	2	2	-	-

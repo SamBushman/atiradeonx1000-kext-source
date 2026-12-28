@@ -1,0 +1,3 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+0	_gleCheckTexSubImageRange	1f88c	22d70	76	ppnnn	i	-
+1	_gleUbyteFilter2	f77fc	11a5e0	80	ppnnn	v	-

@@ -1,0 +1,3 @@
+BindingTable__GetMaxAttributeLength
+BindingTable__GetMaxUniformLength
+BindingTable__GetSizeActiveUserUniforms

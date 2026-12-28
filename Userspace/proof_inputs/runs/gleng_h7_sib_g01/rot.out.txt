@@ -1,0 +1,92 @@
+DT _gleFeedbackPointsPtr                    trial 1 mode 0: stock st=0 r3=50001000 dg=7358b893 | rebuilt st=10 r3=00000000 dg=fcfcb002 | args 5001d9a4 50015d98 ae476c4f 3c4ee2e1 0
+DT _gleFeedbackPointsPtr                    trial 3 mode 0: stock st=0 r3=50001000 dg=56bad707 | rebuilt st=10 r3=00000000 dg=3abd2234 | args 5001794c 5001c1fc ecd 10 10000000
+DT _gleFeedbackPointsPtr                    trial 7 mode 0: stock st=0 r3=50001000 dg=a4a01053 | rebuilt st=0 r3=50001000 dg=28e51f0b | args 50005b54 50012088 1 0 5000eb24
+DT _gleFeedbackPointsPtr                    trial 8 mode 0: stock st=0 r3=50001000 dg=3d3e1a6f | rebuilt st=0 r3=50001000 dg=dc76f7ac | args 0 5000d59c aa d68 0
+DT _gleFeedbackPointsPtr                    trial 10 mode 0: stock st=0 r3=50001000 dg=eae40cf3 | rebuilt st=0 r3=50001000 dg=63d3a536 | args b2cac8f0 5001cb58 e 9b118287 6
+DT _gleFeedbackPointsPtr                    trial 11 mode 0: stock st=0 r3=50001000 dg=9200b461 | rebuilt st=0 r3=50001000 dg=bf50738a | args 50003264 50010e60 4 0 0
+DT _gleFeedbackPointsPtr                    trial 13 mode 0: stock st=0 r3=50001000 dg=1f7d26c4 | rebuilt st=10 r3=00000000 dg=77766a4d | args 50013fdc 5000761c bf3c13a2 10 9
+DT _gleFeedbackPointsPtr                    trial 16 mode 0: stock st=0 r3=50001000 dg=ead08a6a | rebuilt st=0 r3=50001000 dg=9cff3572 | args 0 5001a488 1 50007104 100000
+DT _gleFeedbackPointsPtr                    trial 17 mode 0: stock st=0 r3=50001000 dg=578e1612 | rebuilt st=0 r3=50001000 dg=05c41b3a | args 5001aa7c 5000b20c d 5000ddd4 8
+DT _gleFeedbackPointsPtr                    trial 19 mode 0: stock st=0 r3=50001000 dg=c4eaeaeb | rebuilt st=0 r3=50001000 dg=74f5baf5 | args 5000b348 5000ac10 8 0 1000
+DT _gleFeedbackPointsPtr                    trial 20 mode 0: stock st=0 r3=50001000 dg=7a3bb8b4 | rebuilt st=10 r3=00000000 dg=611b91f4 | args 5001c72c 5000916c faa92e32 50013e68 a7396305
+DT _gleFeedbackPointsPtr                    trial 23 mode 0: stock st=0 r3=50001000 dg=1ce32dd7 | rebuilt st=0 r3=50001000 dg=c4804263 | args 5000561c 5000a784 d 0 d41
+DT _gleFeedbackPointsPtr                    trial 24 mode 0: stock st=0 r3=50001000 dg=7140f27b | rebuilt st=10 r3=00000000 dg=30f7cac8 | args 1 5000af98 5d2 400000 c34e81d6
+DT _gleFeedbackPointsPtr                    trial 28 mode 0: stock st=0 r3=50001000 dg=93f9c4d2 | rebuilt st=0 r3=50001000 dg=38448dc2 | args 50004258 500120f8 10 b5e0939f 0
+DT _gleFeedbackPointsPtr                    trial 34 mode 0: stock st=0 r3=50001000 dg=cf3e503d | rebuilt st=10 r3=00000000 dg=b49e456a | args 1e3 50014ca0 7468bb36 1db8b93a 0
+DT _gleFeedbackPointsPtr                    trial 36 mode 0: stock st=0 r3=50001000 dg=3b8d5c75 | rebuilt st=0 r3=50001000 dg=bebf43fb | args 0 5000dfe4 6 fffffff4 4000000
+DT _gleFeedbackPointsPtr                    trial 37 mode 0: stock st=0 r3=50001000 dg=bbfb2ebb | rebuilt st=10 r3=00000000 dg=00e28275 | args c 50001b5c be0d66f9 fffffff7 f07d930e
+DT _gleFeedbackPointsPtr                    trial 39 mode 0: stock st=0 r3=50001000 dg=cf91114e | rebuilt st=0 r3=50001000 dg=625527bd | args 5001a9e0 500159dc f f7c47cf1 3
+DT _gleFeedbackPointsPtr                    trial 40 mode 0: stock st=0 r3=50001000 dg=b3b20a5d | rebuilt st=0 r3=50001000 dg=ec532995 | args 0 5001eb78 c 20000000 4000
+DT _gleFeedbackPointsPtr                    trial 41 mode 0: stock st=0 r3=50001000 dg=eebebf26 | rebuilt st=0 r3=50001000 dg=b2c6056b | args 0 5000e794 4 fffffff1 e
+DT _gleFeedbackPointsPtr                    trial 44 mode 0: stock st=0 r3=50001000 dg=fc401fd6 | rebuilt st=0 r3=50001000 dg=e16fafbb | args 5001a8d0 500159a4 7f 50002524 5000b710
+DT _gleFeedbackPointsPtr                    trial 45 mode 0: stock st=0 r3=50001000 dg=561ab80b | rebuilt st=10 r3=00000000 dg=615f8205 | args 5001b574 5000adbc 2000 95fb7820 f1f40fc1
+DT _gleFeedbackPointsPtr                    trial 48 mode 0: stock st=10 r3=00000000 dg=2ee07657 | rebuilt st=0 r3=50001000 dg=95af2c22 | args 50015554 50003ad0 1ffffff 63f9e70e ff
+DT _gleFeedbackPointsPtr                    trial 50 mode 0: stock st=0 r3=50001000 dg=5ac635e1 | rebuilt st=10 r3=00000000 dg=e50ddfdc | args f 50013868 8a6 800000 ad097e3f
+DT _gleFeedbackPointsPtr                    trial 51 mode 0: stock st=0 r3=50001000 dg=435c7c92 | rebuilt st=0 r3=50001000 dg=bb12d1c3 | args 40 50014b2c 9 0 f
+DT _gleFeedbackPointsPtr                    trial 52 mode 0: stock st=0 r3=50001000 dg=1ce4c909 | rebuilt st=0 r3=50001000 dg=90e51946 | args 500033c0 50015860 20 10000000 fac194e
+DT _gleFeedbackPointsPtr                    trial 60 mode 0: stock st=0 r3=50001000 dg=1c4197c7 | rebuilt st=0 r3=50001000 dg=d6a36ea4 | args 500198c4 500099e0 6 8 16a
+DT _gleFeedbackPointsPtr                    trial 62 mode 0: stock st=0 r3=50001000 dg=4e701b72 | rebuilt st=0 r3=50001000 dg=4cb5270d | args 0 50019ad4 b 6189519 b
+DT _gleFeedbackPointsPtr                    trial 63 mode 0: stock st=0 r3=50001000 dg=292028d1 | rebuilt st=0 r3=50001000 dg=763b23d0 | args 500091f8 50008870 1 50010794 50003ebc
+DT _gleFeedbackPointsPtr                    trial 64 mode 0: stock st=0 r3=50001000 dg=20793722 | rebuilt st=0 r3=50001000 dg=618cd360 | args 679009d0 50007600 8 50008c9c 3ff
+DT _gleFeedbackPointsPtr                    trial 66 mode 0: stock st=0 r3=50001000 dg=83c3d73f | rebuilt st=0 r3=50001000 dg=e4f788ba | args 5001cfc4 50017cf8 7 50017f54 fffffff3
+DT _gleFeedbackPointsPtr                    trial 68 mode 0: stock st=0 r3=50001000 dg=be85cdcb | rebuilt st=10 r3=00000000 dg=bdd557d5 | args 20 500119d0 f15be7f9 0 0
+DT _gleFeedbackPointsPtr                    trial 70 mode 0: stock st=0 r3=50001000 dg=dacaae30 | rebuilt st=10 r3=00000000 dg=74d30c95 | args 5000c7f4 50009a38 74404d22 0 80ae1afe
+DT _gleFeedbackPointsPtr                    trial 72 mode 0: stock st=0 r3=50001000 dg=dd3e63b7 | rebuilt st=0 r3=50001000 dg=e945d53f | args c 5000b7f8 1 ed7 80000000
+DT _gleFeedbackPointsPtr                    trial 80 mode 0: stock st=10 r3=00000000 dg=b60649d0 | rebuilt st=0 r3=50001000 dg=bc5f3fa2 | args 4 50004cec db4b039 f 0
+DT _gleFeedbackPointsPtr                    trial 83 mode 0: stock st=0 r3=50001000 dg=3a79d807 | rebuilt st=0 r3=50001000 dg=df5c9931 | args 7 5001e3f8 e 0 3c8
+DT _gleFeedbackPointsPtr                    trial 87 mode 0: stock st=0 r3=50001000 dg=8521388e | rebuilt st=10 r3=00000000 dg=a675a49d | args 3 500188ec 7f f d
+DT _gleFeedbackPointsPtr                    trial 92 mode 0: stock st=0 r3=50001000 dg=690d82bd | rebuilt st=10 r3=00000000 dg=588fe1a2 | args 0 5001c344 ad1b892c 2000000 0
+DT _gleFeedbackPointsPtr                    trial 93 mode 0: stock st=0 r3=50001000 dg=09c197f1 | rebuilt st=10 r3=00000000 dg=754e14b8 | args 5000a6a0 5000195c 371f6e51 50013f14 0
+DT _gleFeedbackPointsPtr                    trial 94 mode 0: stock st=0 r3=50001000 dg=ceb33951 | rebuilt st=0 r3=50001000 dg=370e35d5 | args 0 50004618 c fffffff9 50004a40
+DT _gleFeedbackPointsPtr                    trial 95 mode 0: stock st=0 r3=50001000 dg=86542421 | rebuilt st=0 r3=50001000 dg=3fb53ecb | args 0 500172a8 7 5000a62c 0
+DT _gleFeedbackPointsPtr                    trial 98 mode 0: stock st=0 r3=50001000 dg=c91d91d9 | rebuilt st=10 r3=00000000 dg=365ea782 | args 50012c44 5000e980 d6b 0 c
+DT _gleFeedbackPointsPtr                    trial 99 mode 0: stock st=0 r3=50001000 dg=a688c2cb | rebuilt st=0 r3=50001000 dg=d3d6d639 | args fffffff7 5000c470 a 0 0
+DIFF _gleFeedbackPointsPtr                    cc188 (ipn->v, 100 trials: 43 differ, 57 agree) trial 1 mode 0: stock st=0 r3=50001000 f1=0000000000000000 dg=7358b893 | rebuilt st=10 r3=00000000 f1=0000000000000000 dg=fcfcb002 | args 5001d9a4 50015d98 ae476c4f 3c4ee2e1 0 | dargs 4013000000000000 0000000000000000 0000000000000000 4028080000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DIFF _gleSelectLineStrip                      f3bf0 (ipn->v, 100 trials: 27 differ, 73 agree) trial 3 mode 0: stock st=0 r3=50001000 f1=0000000000000000 dg=429eeea7 | rebuilt st=10 r3=00000000 f1=0000000000000000 dg=895ac4f1 | args 5 50008e38 1f 2000 19d | dargs 3ff0000000000000 0000000000000000 401a400000000000 c000000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DIFF _gleSelectLinesPtr                       f3cd0 (ipn->v, 100 trials: 38 differ, 62 agree) trial 5 mode 0: stock st=10 r3=00000000 f1=0000000000000000 dg=0909a28f | rebuilt st=0 r3=50001000 f1=0000000000000000 dg=a53b5106 | args 42de3f9a 50017708 10 0 50017c58 | dargs bff0000000000000 40beee4924924925 4002a00000000000 3f25e39713ad5bee | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DIFF _gleSelectPoints                         f3ae0 (ipn->v, 100 trials: 36 differ, 64 agree) trial 1 mode 0: stock st=10 r3=00000000 f1=0000000000000000 dg=ea29b14f | rebuilt st=0 r3=50001000 f1=0000000000000000 dg=0fc592f5 | args 0 50005158 6fa9bc35 2000000 89d8b01b | dargs 3fe0000000000000 4011000000000000 c004200000000000 401e000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DIFF _gleSelectPolygonPtr                     f3d90 (ipn->v, 100 trials: 45 differ, 55 agree) trial 1 mode 0: stock st=10 r3=00000000 f1=0000000000000000 dg=b03af9c0 | rebuilt st=0 r3=50001000 f1=0000000000000000 dg=b03af9c0 | args 50002afc 50018960 c 1000 50011b44 | dargs c019000000000000 bffd400000000000 0000000000000000 3ff5800000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DT _gleSelectTriangles                      trial 5 mode 0: stock st=0 r3=50001000 dg=ca2fc61f | rebuilt st=0 r3=50001000 dg=73ece80e | args 0 500030c4 e fffffff6 2
+DT _gleSelectTriangles                      trial 6 mode 0: stock st=10 r3=00000000 dg=45f16867 | rebuilt st=0 r3=50001000 dg=dd92e5ae | args 2 5000b4d0 2000 1f 50012a24
+DT _gleSelectTriangles                      trial 8 mode 0: stock st=10 r3=00000000 dg=3d56ec7b | rebuilt st=0 r3=50001000 dg=24a4b93b | args 5001692c 5000be9c eab 0 9f288933
+DT _gleSelectTriangles                      trial 10 mode 0: stock st=10 r3=00000000 dg=e982ca8b | rebuilt st=0 r3=50001000 dg=5e7cd9e4 | args 10 50019788 ff 1ffff 4e80ecd3
+DT _gleSelectTriangles                      trial 14 mode 0: stock st=0 r3=50001000 dg=94c45011 | rebuilt st=0 r3=50001000 dg=3b63aaab | args 50014818 50003d64 1 a 89ed2caf
+DT _gleSelectTriangles                      trial 16 mode 0: stock st=0 r3=50001000 dg=c96ce3f4 | rebuilt st=10 r3=00000000 dg=2d06dbbc | args d 50015440 8c751c45 f 0
+DT _gleSelectTriangles                      trial 17 mode 0: stock st=10 r3=00000000 dg=82b57f2e | rebuilt st=0 r3=50001000 dg=7e77fad5 | args 50002e70 5000eba0 eba d 7
+DT _gleSelectTriangles                      trial 19 mode 0: stock st=0 r3=50001000 dg=e075e997 | rebuilt st=0 r3=50001000 dg=f895a1f4 | args 5000c5e8 5000767c a 0 0
+DT _gleSelectTriangles                      trial 20 mode 0: stock st=0 r3=50001000 dg=728f08a1 | rebuilt st=0 r3=50001000 dg=9f7e44cf | args 500115e4 500025f0 e 50002e94 0
+DT _gleSelectTriangles                      trial 21 mode 0: stock st=10 r3=00000000 dg=c552faa1 | rebuilt st=0 r3=50001000 dg=64e109a7 | args 50012448 500187d4 fa2 fffff 0
+DT _gleSelectTriangles                      trial 26 mode 0: stock st=10 r3=00000000 dg=346b3c8a | rebuilt st=0 r3=50001000 dg=075062ad | args 5000f148 50017510 3a70a1cf 0 9a7
+DT _gleSelectTriangles                      trial 34 mode 0: stock st=10 r3=00000000 dg=bf3d2618 | rebuilt st=0 r3=50001000 dg=b79943f3 | args 0 50009638 2000 0 abce017b
+DT _gleSelectTriangles                      trial 36 mode 0: stock st=0 r3=50001000 dg=52687372 | rebuilt st=0 r3=50001000 dg=2f0a6ab4 | args e6c8ec98 500141ac 8 fffffffb fffffffc
+DT _gleSelectTriangles                      trial 40 mode 0: stock st=0 r3=50001000 dg=454c8821 | rebuilt st=0 r3=50001000 dg=29b5b203 | args 50014940 5000dc48 a 0 0
+DT _gleSelectTriangles                      trial 41 mode 0: stock st=0 r3=50001000 dg=f383475e | rebuilt st=10 r3=00000000 dg=e24e2f11 | args 5000821c 5001ca14 d0294314 0 7ff
+DT _gleSelectTriangles                      trial 48 mode 0: stock st=0 r3=50001000 dg=d11048fa | rebuilt st=0 r3=50001000 dg=73586d6f | args 500134d8 50016e5c 4 5000c5d8 b
+DT _gleSelectTriangles                      trial 50 mode 0: stock st=0 r3=50001000 dg=0d7daccb | rebuilt st=0 r3=50001000 dg=b0cff99e | args 5000d330 50009c30 2 ae3bffd5 5
+DT _gleSelectTriangles                      trial 51 mode 0: stock st=0 r3=50001000 dg=00d3e878 | rebuilt st=0 r3=50001000 dg=e387f68f | args 5000503c 5001ad1c 1 0 66cb12c9
+DT _gleSelectTriangles                      trial 54 mode 0: stock st=10 r3=00000000 dg=c35e7c3c | rebuilt st=0 r3=50001000 dg=1a8bf0dd | args 0 50016b98 61f 0 0
+DT _gleSelectTriangles                      trial 55 mode 0: stock st=0 r3=50001000 dg=f543ea70 | rebuilt st=0 r3=50001000 dg=00ebe6d6 | args c648adf 5000cf98 3 2 0
+DT _gleSelectTriangles                      trial 56 mode 0: stock st=0 r3=50001000 dg=9ea60982 | rebuilt st=0 r3=50001000 dg=6f9daa4e | args 50011274 50005888 4 0 fffffffe
+DT _gleSelectTriangles                      trial 61 mode 0: stock st=10 r3=00000000 dg=a27d3feb | rebuilt st=0 r3=50001000 dg=bfcdee8b | args 50004c9c 50002468 7118872d 7 a
+DT _gleSelectTriangles                      trial 62 mode 0: stock st=10 r3=00000000 dg=ca5dda50 | rebuilt st=0 r3=50001000 dg=a7b82f89 | args 8 5000d1a4 3c08cb5d 1 400
+DT _gleSelectTriangles                      trial 64 mode 0: stock st=10 r3=00000000 dg=02a7ad63 | rebuilt st=0 r3=50001000 dg=44f04730 | args 400000 5000e1bc 1000 0 0
+DT _gleSelectTriangles                      trial 66 mode 0: stock st=0 r3=50001000 dg=ab1850e1 | rebuilt st=10 r3=00000000 dg=e9785db5 | args fffffffd 5000cc80 e5706de6 f fffffffd
+DT _gleSelectTriangles                      trial 67 mode 0: stock st=10 r3=00000000 dg=868c9c50 | rebuilt st=0 r3=50001000 dg=832d710f | args fffffff3 500117e0 a7b 0 5
+DT _gleSelectTriangles                      trial 69 mode 0: stock st=0 r3=50001000 dg=3998509f | rebuilt st=0 r3=50001000 dg=89578d3f | args 0 50001a74 d 0 0
+DT _gleSelectTriangles                      trial 70 mode 0: stock st=10 r3=00000000 dg=2ad05c46 | rebuilt st=0 r3=50001000 dg=f8839168 | args fffffff7 50001fe8 c58 e 1
+DT _gleSelectTriangles                      trial 72 mode 0: stock st=0 r3=50001000 dg=3e476bc6 | rebuilt st=0 r3=50001000 dg=84844cb2 | args 8 5001a0f0 10 1 a
+DT _gleSelectTriangles                      trial 73 mode 0: stock st=10 r3=00000000 dg=1696b246 | rebuilt st=0 r3=50001000 dg=349e06ed | args 50016f08 500159d0 f15 0 8d3399cb
+DT _gleSelectTriangles                      trial 74 mode 0: stock st=10 r3=00000000 dg=d187f8af | rebuilt st=0 r3=50001000 dg=2dbe7492 | args 5000dcb4 5000b17c 3c579f30 20000 761
+DT _gleSelectTriangles                      trial 75 mode 0: stock st=0 r3=50001000 dg=310d46f6 | rebuilt st=0 r3=50001000 dg=8a39bf26 | args 5000101c 50019148 9 0 5001d4fc
+DT _gleSelectTriangles                      trial 77 mode 0: stock st=0 r3=50001000 dg=fab0c437 | rebuilt st=0 r3=50001000 dg=27aee0fa | args 500183e8 500040f4 b 3 0
+DT _gleSelectTriangles                      trial 78 mode 0: stock st=0 r3=50001000 dg=d0ad1b18 | rebuilt st=0 r3=50001000 dg=a447d902 | args 9 5000b4fc 1 f 1000000
+DT _gleSelectTriangles                      trial 79 mode 0: stock st=0 r3=50001000 dg=12c62f64 | rebuilt st=0 r3=50001000 dg=530a9214 | args 2a281a5b 500097d8 7 500173e4 5
+DT _gleSelectTriangles                      trial 87 mode 0: stock st=0 r3=50001000 dg=485c31cd | rebuilt st=0 r3=50001000 dg=e73e8ca4 | args fffffffd 50017d74 2 7a2 ffffffff
+DT _gleSelectTriangles                      trial 88 mode 0: stock st=0 r3=50001000 dg=dd983269 | rebuilt st=0 r3=50001000 dg=f487a340 | args fffffffe 50018a3c 3 5000a6c0 5001ee38
+DT _gleSelectTriangles                      trial 89 mode 0: stock st=0 r3=50001000 dg=25c3ed8e | rebuilt st=0 r3=50001000 dg=05e8c820 | args 5000b638 50015408 1 335c1a5e a
+DT _gleSelectTriangles                      trial 93 mode 0: stock st=0 r3=50001000 dg=3fbb6699 | rebuilt st=0 r3=50001000 dg=84eb0158 | args 5001eddc 5001ddf8 10 0 6d4
+DT _gleSelectTriangles                      trial 98 mode 0: stock st=0 r3=50001000 dg=27bd8220 | rebuilt st=10 r3=00000000 dg=5bc6da8b | args 500010d4 500034d0 e1f5dc61 5ee 38291d10
+DT _gleSelectTriangles                      trial 99 mode 0: stock st=0 r3=50001000 dg=8c8a376a | rebuilt st=10 r3=00000000 dg=f87688bf | args 500159c0 50012160 91049fd3 50008b18 3ff
+DIFF _gleSelectTriangles                      f3de8 (ipn->v, 100 trials: 41 differ, 59 agree) trial 5 mode 0: stock st=0 r3=50001000 f1=0000000000000000 dg=ca2fc61f | rebuilt st=0 r3=50001000 f1=0000000000000000 dg=73ece80e | args 0 500030c4 e fffffff6 2 | dargs 3fe0000000000000 0000000000000000 3fe0000000000000 3ff0000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+fnfuzz: 7 functions, 700 trials (each: stock twice + rebuilt); 6 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL

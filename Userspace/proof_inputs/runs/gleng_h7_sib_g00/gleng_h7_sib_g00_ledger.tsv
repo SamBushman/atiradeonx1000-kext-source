@@ -1,0 +1,9 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+1	_glMultiTexCoord2s_Exec	9730c	a9d50	112	pnnn	v	-
+2	_glNormal3b_Exec	77d74	875c0	128	pnnn	v	-
+3	_glNormal3s_Exec	78670	87dd0	128	pnnn	v	-
+4	_glSecondaryColor3b_Exec	5dffc	68380	136	pnnn	v	-
+5	_glSecondaryColor3s_Exec	5e34c	68780	136	pnnn	v	-
+6	_glSecondaryColor3ub_Exec	5ed1c	6c620	120	pnnn	v	-
+7	_glSecondaryColor3us_Exec	5f01c	6c920	120	pnnn	v	-
+8	_glTexCoord3i_Exec	94460	a7240	128	pnnn	v	-

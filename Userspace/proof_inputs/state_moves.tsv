@@ -2573,3 +2573,35 @@ GLEngine	_glWindowPos2s_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 
 GLEngine	_glCombinerParameterfNV_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr09 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
 GLEngine	_glCombinerParameteriNV_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr09 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
 GLEngine	_glCombinerOutputNV_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_rr09 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glNormal3i_CompExec	NOT-ESTABLISHED	VERIFIED-DIFFERENTIAL	H Dec 27 gleng_h7_sib_g17 typed ret i rerun (head 6a22a35c, 100 trials): all gates pass; undoes the v-exit demotion
+GLEngine	_glBlendColor_Exec	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H Dec 28 bucket B failed j291 rerun (rot DT 0<20; rot both-normal 0<20; blocks 4/24); coordinator hard rule
+GLEngine	_glClearAccum_Exec	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H Dec 28 bucket B failed j291 rerun (rot DT 0<20; rot both-normal 0<20; blocks 4/24); coordinator hard rule
+GLEngine	_glClearDepth_Exec	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H Dec 28 bucket B failed j291 rerun (rot DT 0<20; rot both-normal 0<20; blocks 4/11); coordinator hard rule
+GLEngine	_glIndexi_Exec	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H Dec 28 bucket B failed j291 rerun (rot DT 0<20; rot both-normal 0<20); coordinator hard rule
+GLEngine	_glIndexs_Exec	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H Dec 28 bucket B failed j291 rerun (rot DT 0<20; rot both-normal 0<20); coordinator hard rule
+GLEngine	_glLineWidth_Exec	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H Dec 28 bucket B failed j291 rerun (rot DT 0<20; rot both-normal 0<20; blocks 5/9); coordinator hard rule
+GLEngine	_glMultiTexCoord1i_Exec	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H Dec 28 bucket B failed j291 rerun (rot DT 0<20; rot both-normal 0<20); coordinator hard rule
+GLEngine	_glMultiTexCoord2i_Exec	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H Dec 28 bucket B failed j291 rerun (rot DT 0<20; rot both-normal 0<20); coordinator hard rule
+GLEngine	_glMultiTexCoord3i_Exec	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H Dec 28 bucket B failed j291 rerun (rot DT 0<20; rot both-normal 0<20); coordinator hard rule
+GLEngine	_glMultiTexCoord4i_Exec	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H Dec 28 bucket B failed j291 rerun (rot DT 0<20; rot both-normal 0<20); coordinator hard rule
+GLEngine	_glMultiTexCoord4s_Exec	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H Dec 28 bucket B failed j291 rerun (rot DT 0<20; rot both-normal 0<20); coordinator hard rule
+GLEngine	_glNormal3iv_Exec	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H Dec 28 bucket B failed j291 rerun (rot DT 9<20; rot both-normal 4<20); coordinator hard rule
+GLEngine	_glPixelZoom_Exec	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H Dec 28 bucket B failed j291 rerun (rot DT 0<20; rot both-normal 0<20; blocks 4/11); coordinator hard rule
+GLEngine	_glPopAttrib_ListExec	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H Dec 28 bucket B failed j291 rerun (rot DT 0<20; rot both-normal 0<20); coordinator hard rule
+GLEngine	_glScissor_ListExec	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H Dec 28 bucket B failed j291 rerun (rot both-normal 0<20); coordinator hard rule
+GLEngine	_glTexCoord1i_Exec	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H Dec 28 bucket B failed j291 rerun (rot DT 0<20; rot both-normal 0<20); coordinator hard rule
+GLEngine	_glTexCoord2i_Exec	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H Dec 28 bucket B failed j291 rerun (rot DT 0<20; rot both-normal 0<20); coordinator hard rule
+GLEngine	_glTexCoord4i_Exec	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H Dec 28 bucket B failed j291 rerun (rot DT 0<20; rot both-normal 0<20); coordinator hard rule
+GLEngine	_glVertexAttrib4NubARB_Exec	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H Dec 28 bucket B failed j291 rerun (rot both-normal 0<20); coordinator hard rule
+GLEngine	_glVertexAttrib4NusvARB_Exec	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H Dec 28 bucket B failed j291 rerun (rot DT 2<20; rot both-normal 2<20); coordinator hard rule
+GLEngine	_gleBeginLineStripRenderTCL	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H Dec 28 bucket B failed j291 rerun (rot DT 0<20; rot both-normal 0<20); coordinator hard rule
+GLEngine	_gleFloatFilter3	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H Dec 28 bucket B failed j291 rerun (rot DT 9<20; rot both-normal 0<20); coordinator hard rule
+GLEngine	_gleMap1Vertex3fLoad	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H Dec 28 bucket B failed j291 rerun (stock-normal 6<20; rot both-normal 6<20; blocks 4/5); coordinator hard rule
+GLEngine	_gleMultMatrixd	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H Dec 28 bucket B failed j291 rerun (rot DT 0<20; rot both-normal 0<20); coordinator hard rule
+GLEngine	_glePreEvaluateWithDeriv	VERIFIED-DIFFERENTIAL	COVERED-CONTROLS-PENDING	H Dec 28 bucket B failed j291 rerun (stock-normal 4<20; rot DT 11<20; rot both-normal 1<20; blocks 15/17); coordinator hard rule
+GLEngine	_glMultiTexCoord4fv_Exec	COVERED-CONTROLS-PENDING	VERIFIED-DIFFERENTIAL	H Dec 28 bucket C re-earned: j291 sibling rerun passes all gates (100 trials, real DT 0, same 0, stock-normal>=20, rot DT/both-normal>=20, true-extent blocks)
+GLEngine	_gleFeedbackPoints	COVERED-CONTROLS-PENDING	VERIFIED-DIFFERENTIAL	H Dec 28 bucket C re-earned: j291 sibling rerun passes all gates (100 trials, real DT 0, same 0, stock-normal>=20, rot DT/both-normal>=20, true-extent blocks)
+GLEngine	_gleFeedbackPointsPtr	COVERED-CONTROLS-PENDING	VERIFIED-DIFFERENTIAL	H Dec 28 bucket C re-earned: j291 sibling rerun passes all gates (100 trials, real DT 0, same 0, stock-normal>=20, rot DT/both-normal>=20, true-extent blocks)
+GLEngine	_gleGetTransposeMatrixd	COVERED-CONTROLS-PENDING	VERIFIED-DIFFERENTIAL	H Dec 28 bucket C re-earned: j291 sibling rerun passes all gates (100 trials, real DT 0, same 0, stock-normal>=20, rot DT/both-normal>=20, true-extent blocks)
+GLEngine	_gleMultTransposeMatrix	COVERED-CONTROLS-PENDING	VERIFIED-DIFFERENTIAL	H Dec 28 bucket C re-earned: j291 sibling rerun passes all gates (100 trials, real DT 0, same 0, stock-normal>=20, rot DT/both-normal>=20, true-extent blocks)
+GLEngine	_gleSelectTriangles	COVERED-CONTROLS-PENDING	VERIFIED-DIFFERENTIAL	H Dec 28 bucket C re-earned: j291 sibling rerun passes all gates (100 trials, real DT 0, same 0, stock-normal>=20, rot DT/both-normal>=20, true-extent blocks)
