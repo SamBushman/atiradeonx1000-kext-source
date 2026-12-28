@@ -1,0 +1,7 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+0	_AVACreateRendererDVDExt	5	5	-	-
+2	ava_delete_image	9	9	-	-
+3	ava_emit_register_data	5	5	-	-
+7	ava_queue_display	1	1	-	-
+8	ava_set_macrovision	5	5	-	-
+9	ava_wait_for_stamps	6	6	-	-

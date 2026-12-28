@@ -84,3 +84,12 @@ GLEngine	_gleFeedbackQuadStrip
 GLEngine	_gleGetTransposeMatrixf
 GLEngine	_gleSelectQuadStrip
 
+GA	__AddRef
+GA	__GetBeamPosition
+GA	__Probe
+VA	_AVACreateRendererDVDExt
+VA	ava_delete_image
+VA	ava_emit_register_data
+VA	ava_queue_display
+VA	ava_set_macrovision
+VA	ava_wait_for_stamps

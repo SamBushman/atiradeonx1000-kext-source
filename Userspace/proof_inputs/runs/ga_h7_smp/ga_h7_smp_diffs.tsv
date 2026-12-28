@@ -1,0 +1,3 @@
+ROTDIFF	ga_h7_smp	__AddRef
+ROTDIFF	ga_h7_smp	__GetBeamPosition
+ROTDIFF	ga_h7_smp	__Probe

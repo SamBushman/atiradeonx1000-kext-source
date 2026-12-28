@@ -1,8 +1,5 @@
 #corpus	function	strict rows credited only by v/-/NONE-typed runs (Dec 27 coordinator disclosure; not in the v-exit audit)
 GA	_ATIRadeonX1000GAFactory
-GA	__AddRef
-GA	__GetBeamPosition
-GA	__Probe
 GA	__SwapSurface
 GA	__UnlockSurface
 GA	__WaitComplete
@@ -585,17 +582,11 @@ GLEngine	_gles16s16Filter2
 GLEngine	_gles16s16Filter3
 GLEngine	_gles8s8Filter2
 GLEngine	_gles8s8Filter3
-VA	_AVACreateRendererDVDExt
 VA	_AVAGetRendererInfo
-VA	ava_delete_image
 VA	ava_destroy_renderer
-VA	ava_emit_register_data
 VA	ava_get_driver_name
 VA	ava_get_image_descs
 VA	ava_push_reservation_word
-VA	ava_queue_display
-VA	ava_set_macrovision
-VA	ava_wait_for_stamps
 libGLProgrammability	AddressTempAllocator__releaseTemporary
 libGLProgrammability	AliveSymbol
 libGLProgrammability	BindingTable__ClearInternalBindings

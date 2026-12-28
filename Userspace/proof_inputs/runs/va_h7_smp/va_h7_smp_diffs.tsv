@@ -1,0 +1,6 @@
+ROTDIFF	va_h7_smp	_AVACreateRendererDVDExt
+ROTDIFF	va_h7_smp	ava_delete_image
+ROTDIFF	va_h7_smp	ava_emit_register_data
+ROTDIFF	va_h7_smp	ava_queue_display
+ROTDIFF	va_h7_smp	ava_set_macrovision
+ROTDIFF	va_h7_smp	ava_wait_for_stamps
