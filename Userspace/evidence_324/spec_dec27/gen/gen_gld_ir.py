@@ -37,6 +37,7 @@ type FM_TARGET 0x80 share
   ptr 0x0 FM_TVT
   pick 0x2c 1 100
 type FM_PROG 0x4000 share
+  pick 0x30 0 1 0x2000 0x4000 0x10000 0x6000
   pick 0xa8 0 1 100
   set 0x3a0 0
   pick 0x3ac 0
@@ -46,6 +47,16 @@ type FM_COMP 0x800 share
   ptr 0x378 FM_ARENA
   ptr 0x6c4 FM_PROG
   pick 0x658 5 100
+  ptr 0x398 CM2_SEL
+  ptr 0x3e0 CM_HT
+  ptr 0x3e8 CM_HT
+  ptr 0x3f0 CM_KEYBUF
+  ptr 0x3f4 CM_KEYBUF
+type CM2_BLK 0x100 share
+type CM2_SEL 0x80 share
+  ptr 0x38 CM2_BLK
+  ptr 0x3c CM2_BLK
+  ptr 0x40 CM2_BLK
 type FM_OPINFO 0x40 share
   pick 0x8 0 1 2 0x31 0xfb 0x1f
   ptr 0xc FM_COMP
@@ -279,7 +290,7 @@ type SM_SCH 0x400
   pick 0x2c 0 1 2 3
   pick 0x124 0 1 3
 '''
-CM_TYPES='''type CM_ELEM 0x400
+CM_TYPES='''type CM_ELEM 0x400 share
   ptr 0x0 FM_VT
 type CM_BDATA 0x40
   ptr 0x0 CM_ELEM
@@ -311,7 +322,7 @@ type CM_OBJ 0x100
 CM_ROWS=re.compile(r'^Compiler__getOrCreate(LoadConst|ConstVector)(N|\d)$')
 NODE_P=re.compile(r'^(node|nodeA|fromNode|toNode|consumerNode|producerNode|srcNode|dstNode)$')
 ptr_names=re.compile(r'^(inst\d?|srcInst|newSource|source|src|use|def|producer|creator|dstInst|other\w*)$')
-out=['# FAMILY spec: GLDriver %s__* (%d open rows), fork F Dec 20 (gen_gld_ir.py); Dec 27 fork G: Scheduler arg0 = scheduler object (SM_SCH), nodes SM_NODE/SM_NODEB, const-manager rows arg0 = CM_OBJ. NOT G5-run; emulator-measured.'%(C,len(rows)),T+(SM_TYPES if C=='Scheduler' else '')+(CM_TYPES if C=='Compiler' else '')]
+out=['# FAMILY spec: GLDriver %s__* (%d open rows), fork F Dec 20 (gen_gld_ir.py); Dec 27 fork G: Scheduler arg0 = scheduler object (SM_SCH), nodes SM_NODE/SM_NODEB, const-manager rows arg0 = CM_OBJ. NOT G5-run; emulator-measured.'%(C,len(rows)),T+(SM_TYPES if C=='Scheduler' else '')+CM_TYPES]
 tsv=[]
 for c in rows:
     ps,ty=decl.get(c[1],([],{}))
@@ -323,7 +334,8 @@ for c in rows:
             ptype=ty.get(p,'')
             fp=bool(re.match(r'\s*(float|double)\b',ptype))
             if fp: continue
-            if C=='Scheduler' and i==0: out.append('  arg 0 ptr SM_SCH')
+            if re.match(r'^(bitIndex|index|slot|bit)$',p): out.append('  arg %d pick 0 1 5 31 32 33 64 100'%i)
+            elif C=='Scheduler' and i==0: out.append('  arg 0 ptr SM_SCH')
             elif C=='Scheduler' and NODE_P.match(p): out.append('  arg %d ptr %s'%(i,'SM_NODEB' if any(q in ps[:i] and NODE_P.match(q) for q in ps) else 'SM_NODE'))
             elif C=='Scheduler' and p=='nodeB': out.append('  arg %d ptr SM_NODEB'%i)
             elif C=='Compiler' and i==0 and CM_ROWS.match(c[1]): out.append('  arg 0 ptr CM_OBJ')

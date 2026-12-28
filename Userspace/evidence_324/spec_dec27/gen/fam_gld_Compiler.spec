@@ -14,6 +14,7 @@ type FM_TARGET 0x80 share
   ptr 0x0 FM_TVT
   pick 0x2c 1 100
 type FM_PROG 0x4000 share
+  pick 0x30 0 1 0x2000 0x4000 0x10000 0x6000
   pick 0xa8 0 1 100
   set 0x3a0 0
   pick 0x3ac 0
@@ -23,6 +24,16 @@ type FM_COMP 0x800 share
   ptr 0x378 FM_ARENA
   ptr 0x6c4 FM_PROG
   pick 0x658 5 100
+  ptr 0x398 CM2_SEL
+  ptr 0x3e0 CM_HT
+  ptr 0x3e8 CM_HT
+  ptr 0x3f0 CM_KEYBUF
+  ptr 0x3f4 CM_KEYBUF
+type CM2_BLK 0x100 share
+type CM2_SEL 0x80 share
+  ptr 0x38 CM2_BLK
+  ptr 0x3c CM2_BLK
+  ptr 0x40 CM2_BLK
 type FM_OPINFO 0x40 share
   pick 0x8 0 1 2 0x31 0xfb 0x1f
   ptr 0xc FM_COMP
@@ -205,7 +216,7 @@ type FM_IRI 0x600
   pick 0x10 0 0x01010101 0x00010101
   ptr 0x158 FM_BLOCK
   set 0x14c 0x77
-type CM_ELEM 0x400
+type CM_ELEM 0x400 share
   ptr 0x0 FM_VT
 type CM_BDATA 0x40
   ptr 0x0 CM_ELEM
@@ -280,15 +291,15 @@ func Compiler__tryRetryAfterFailure
 func Compiler__setBitInSelectedBlockB8
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
-  arg 1 ptr FM_IRI
+  arg 1 pick 0 1 5 31 32 33 64 100
 func Compiler__setBitInSelectedBlockD8
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
-  arg 1 ptr FM_IRI
+  arg 1 pick 0 1 5 31 32 33 64 100
 func Compiler__setBitInSelectedBlock98
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP
-  arg 1 ptr FM_IRI
+  arg 1 pick 0 1 5 31 32 33 64 100
 func Compiler__getOrCreateSlotObject
   gcall @IS Compiler__initStaticLocals 0
   arg 0 ptr FM_COMP

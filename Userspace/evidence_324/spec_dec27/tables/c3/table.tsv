@@ -1,0 +1,10 @@
+row	verdict	trials	informative	diffs	same_dt	rot_dt	rot_both_normal	blocks_hit	blocks_total	missing_blocks	first_stock_fault	note
+Compiler__isOptionEnabled	COVERAGE-GAP	100	100	0	0/100	100	72	3	5	0xe0808,0xe0810		missing leaders are behind guards on args/fields: see gld_gap_sources.tsv (F gap tool) for the compare source
+Compiler__setBitInSelectedBlockB8	EMU-CREDITABLE	100	70	0	0/100	70	70	2	2	-	trial 1 pc_off e1734 addr bc: lwz r9, 0xb8(r2)	
+Compiler__setBitInSelectedBlockD8	EMU-CREDITABLE	100	69	0	0/100	69	69	2	2	-	trial 1 pc_off e178c addr d8: lwz r9, 0xd8(r2)	
+Compiler__setBitInSelectedBlock98	ROT-WEAK	100	67	0	0/100	67	0	2	2	-	trial 8 pc_off e17e4 addr 98: lwz r9, 0x98(r2)	rot partner gives too few both-normal DT trials: choose another partner
+Compiler__getOrCreateLoadConst4	LOW-INFORMATIVE	100	33	0	0/100	0	33	2	2	-	trial 0 pc_off 11349c addr 8: lwz r0, 8(r2)	stock runs normally in only 33/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+Compiler__getOrCreateConstVector4	LOW-INFORMATIVE	100	36	0	0/100	36	0	2	2	-	trial 1 pc_off 11349c addr 8: lwz r0, 8(r2)	stock runs normally in only 36/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+Compiler__findInPtrSet	EMU-CREDITABLE	100	100	0	0/100	100	100	2	2	-		
+Compiler__exprRecordForValueNumber	ROT-WEAK	100	100	0	0/100	100	0	2	2	-		rot partner gives too few both-normal DT trials: choose another partner
+Compiler__valueNumberForExpr	LOW-INFORMATIVE	100	0	0	0/100	0	0	0	12	0x173e10,0x173e48,0x173e50,0x173e60,0x173e94,0x173ea4,0x173eb0,0x173ec4,0x173edc,0x173ef0,0x173efc,0x173f04	trial 0 pc_off 19484c addr 10: lwz r0, 0x10(r3)	stock runs normally in only 0/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)

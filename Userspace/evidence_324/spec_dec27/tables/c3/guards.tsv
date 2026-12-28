@@ -1,0 +1,3 @@
+row	unreached_leader	guard_branch	side	compare	guard_block_unreached
+Compiler__isOptionEnabled	e0808	e0804: beq 0xe081c	fall	e0800: andi. r2,r0,0x1	no
+Compiler__isOptionEnabled	e0810	e080c: bl 0x10dc9c	fall	-	yes

@@ -14,6 +14,7 @@ type FM_TARGET 0x80 share
   ptr 0x0 FM_TVT
   pick 0x2c 1 100
 type FM_PROG 0x4000 share
+  pick 0x30 0 1 0x2000 0x4000 0x10000 0x6000
   pick 0xa8 0 1 100
   set 0x3a0 0
   pick 0x3ac 0
@@ -23,6 +24,16 @@ type FM_COMP 0x800 share
   ptr 0x378 FM_ARENA
   ptr 0x6c4 FM_PROG
   pick 0x658 5 100
+  ptr 0x398 CM2_SEL
+  ptr 0x3e0 CM_HT
+  ptr 0x3e8 CM_HT
+  ptr 0x3f0 CM_KEYBUF
+  ptr 0x3f4 CM_KEYBUF
+type CM2_BLK 0x100 share
+type CM2_SEL 0x80 share
+  ptr 0x38 CM2_BLK
+  ptr 0x3c CM2_BLK
+  ptr 0x40 CM2_BLK
 type FM_OPINFO 0x40 share
   pick 0x8 0 1 2 0x31 0xfb 0x1f
   ptr 0xc FM_COMP
@@ -253,6 +264,34 @@ type SM_SCH 0x400
   pick 0x24 0 1
   pick 0x2c 0 1 2 3
   pick 0x124 0 1 3
+type CM_ELEM 0x400
+  ptr 0x0 FM_VT
+type CM_BDATA 0x40
+  ptr 0x0 CM_ELEM
+  ptr 0x4 CM_ELEM
+  ptr 0x8 CM_ELEM
+type CM_BUCKET 0x40
+  set 0x0 4
+  pick 0x4 0 1 1 2 0
+  ptr 0x8 CM_BDATA
+type CM_BARR 0x40
+  ptr 0x0 CM_BUCKET
+  ptr 0x4 CM_BUCKET
+  ptr 0x8 CM_BUCKET
+  ptr 0xc CM_BUCKET
+type CM_HT 0x40
+  set 0x0 4
+  ptr 0x8 CM_BARR
+  fnq 0xc 2 0 1
+  fnq 0x10 4 0 1 2 3
+type CM_KEYBUF 0x400
+type CM_OBJ 0x100
+  ptr 0x0 FM_COMP
+  ptr 0x8 CM_HT
+  ptr 0xc CM_HT
+  ptr 0x10 CM_HT
+  ptr 0x14 CM_HT
+  ptr 0x28 CM_KEYBUF
 
 func Scheduler__compareNodes
   gcall @IS Compiler__initStaticLocals 0
