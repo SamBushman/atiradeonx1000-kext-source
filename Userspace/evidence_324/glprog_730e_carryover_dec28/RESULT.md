@@ -14,8 +14,8 @@ The displacement differs only because the function moved (function address minus
 and points at the same-named symbol in each image. Symbol moves are 0x8 (the data layout shifts by 8 after `_macros`).
 Init content: `_macros` 16 zero bytes in both; `_gPollAllocThreadData` first words 0, then in-image function pointers that
 are the same functions shifted (0x2bdf0/0x2bd90/0x2be60 vs 0x2bf70/0x2bf10/0x2bfe0); `_PerProcessGPA` 0, 0xebec0, 0xebec0, 0xe98d8 vs 0xebec8, 0xebec8, 0xe98e0 (all +8 in the same layout). Same init content modulo the +8 / function-move relocation.
-`_FreeCPP` second load (`0x10(r2)` deref via `_gl2_yycheck`-adjacent slot 0xee01c/0xee15c) is a data read of `*_macros` pointer; the same
-symbol-relative form in both. Verdict: the three differences are layout-only, so the 18 byte-equal + these 3 are equal in 076704cf.
+`_FreeCPP` second row in slots.py output (0xe02c/0xe16c) is a false hit: r2 was reloaded by `lwz r2,0(r30)` there, so `0x10(r2)` is a field of the object `*_macros`, not a PIC slot.
+Verdict: the three differences are layout-only, so the 18 byte-equal + these 3 are equal in 076704cf.
 
 ## 2. The 14 size-changed functions vs credited rows
 Ledger (proof-ledger 87e41fc2b): the 10 named functions that have ledger rows are all NOT-ESTABLISHED / NO-EVIDENCE
