@@ -1,1 +1,6 @@
 Re-audit of glprog solver-style credits under the gle_eval.py rules (normal = status 0; fnfuzz_cov.c:1048 status=WTERMSIG). Raw outs pulled from G5 fnf_F/d_* (d_h3xx_A/B/P, d_h4_P2..., d_auto*). CAVEATS: dirs may hold outs overwritten by later rounds; a row can have other credit runs not tabled here. NO DEMOTIONS MADE; list for G audit.
+
+## Applied Dec 28 (push b6477ff8d)
+- 24 rows moved strict -> COVERED-CONTROLS-PENDING (17 rot both-normal<20 in every raw dir, 7 stock-normal 0). G's final table lists 28 failing rows (21 + 7); the 4 of the 21 NOT moved were re-earned by finished typed-i reruns: AddressTempAllocator__releaseTemporary, ConstantAllocationList__addConstant, ConstantAllocationList__updateConstant (j343, glp_h7_f343_h8p) and FunctionTable__updateForRemovingChunk (j335 under the status-0 rule, glp_h7_f335_rra2). All four are in G's 21 (G message 06:5x: rot both-normal 13, 9, 3, 0).
+- libGLProgrammability FreeGlobalPools PROVEN-SEMANTIC -> NOT-ESTABLISHED is a cascade, conditional on GetGlobalPoolAllocator re-earning (its SMT EQUIVALENT is conditional on that callee being closed); it returns when GetGlobalPoolAllocator re-earns (j345 spec run).
+- j344 additionally credited BindingTable__GetMaxAttributeLength/GetMaxUniformLength/GetSizeActiveUserUniforms and TPPStreamCompiler__getSymbolTableString (no-raw-data group) via glp_h7_f344_h8n.
