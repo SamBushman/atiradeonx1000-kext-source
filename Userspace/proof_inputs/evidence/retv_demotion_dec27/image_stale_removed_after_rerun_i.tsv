@@ -321,3 +321,4 @@ GLEngine	_glNormal3i_CompExec	RETURN-NOT-COMPARED-PENDING: stock exit non-blr (7
 
 GLEngine	_glUniformMatrix2fvARB_CompExec	RETURN-NOT-COMPARED-PENDING: stock exit non-blr (8dd5c b 8ceb4); credit rests on ret type v/-/NONE (fnfuzz.c same() lines 1005-1007: only i/d compare r3/f1); G vexit_full_cat.tsv class A, coordinator ruling Dec 27; demoted until rerun typed i
 
+
