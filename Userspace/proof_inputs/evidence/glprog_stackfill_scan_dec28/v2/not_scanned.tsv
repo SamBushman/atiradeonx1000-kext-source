@@ -1,0 +1,37 @@
+libGLProgrammability	row	state	reason
+libGLProgrammability	_dyld_func_lookup_call_97b85470	DEVIATION-TESTED	NOT SCANNED: untagged (no recorded credit run)
+libGLProgrammability	_PopEofSrc	VERIFIED-DIFFERENTIAL	NOT SCANNED: untagged (no recorded credit run)
+libGLProgrammability	_ChkCorrectElseNesting	VERIFIED-DIFFERENTIAL	NOT SCANNED: untagged (no recorded credit run)
+libGLProgrammability	TIntermediate__addUnaryMath	DEVIATION-TESTED	NOT SCANNED: untagged (no recorded credit run)
+libGLProgrammability	TIntermediate__addConstantUnion	VERIFIED-DIFFERENTIAL	NOT SCANNED: untagged (no recorded credit run)
+libGLProgrammability	__ZN13TIntermediate15removeChildNodeER7TVectorIP11TIntermNodeER5TTypeRiRN9__gnu_cxx17__normal_iteratorIPS2_St6vectorIS2_14pool_allocatorIS2_EEEEP16TIntermAggregate	DEVIATION-TESTED	NOT SCANNED: name >= 96 chars (needs renamed ledger), tag ctx
+libGLProgrammability	OutputConstantUnion	DEVIATION-TESTED	NOT SCANNED: untagged (no recorded credit run)
+libGLProgrammability	ParseSymbol	DEVIATION-TESTED	NOT SCANNED: untagged (no recorded credit run)
+libGLProgrammability	TParseContext__recover	VERIFIED-DIFFERENTIAL	NOT SCANNED: credited only by solver harness: glprog_solver_cu354
+libGLProgrammability	TParseContext__constructorErrorCheck	DEVIATION-TESTED	NOT SCANNED: untagged (no recorded credit run)
+libGLProgrammability	TParseContext__arraySetMaxSize	DEVIATION-TESTED	NOT SCANNED: untagged (no recorded credit run)
+libGLProgrammability	TParseContext__addConstVectorNode	DEVIATION-TESTED	NOT SCANNED: untagged (no recorded credit run)
+libGLProgrammability	GetGlobalPoolAllocator	VERIFIED-DIFFERENTIAL	NOT SCANNED: untagged (no recorded credit run)
+libGLProgrammability	__ZN7TSymbolC4ERKS_	VERIFIED-DIFFERENTIAL	NOT SCANNED: untagged (no recorded credit run)
+libGLProgrammability	__ZN9TVariableC2ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	DEVIATION-TESTED	NOT SCANNED: untagged (no recorded credit run)
+libGLProgrammability	__ZN9TVariableC1ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	DEVIATION-TESTED	NOT SCANNED: untagged (no recorded credit run)
+libGLProgrammability	yylex	DEVIATION-TESTED	NOT SCANNED: untagged (no recorded credit run)
+libGLProgrammability	BindingTable__GetSizeActiveUserUniforms	VERIFIED-DIFFERENTIAL	NOT SCANNED: credited only by solver harness: glprog_solver_cu354
+libGLProgrammability	BindingTable__GetMaxAttributeLength	VERIFIED-DIFFERENTIAL	NOT SCANNED: credited only by solver harness: glprog_solver_cu354
+libGLProgrammability	BindingTable__GetMaxUniformLength	VERIFIED-DIFFERENTIAL	NOT SCANNED: credited only by solver harness: glprog_solver_cu354
+libGLProgrammability	TIntermAggregate__compileNode	DEVIATION-TESTED	NOT SCANNED: untagged (no recorded credit run)
+libGLProgrammability	TPPStreamCompiler__newTemporary	VERIFIED-DIFFERENTIAL	NOT SCANNED: untagged (no recorded credit run)
+libGLProgrammability	_InterpreterTextureSamplerCalculateLambda2D	VERIFIED-DIFFERENTIAL	NOT SCANNED: untagged (no recorded credit run)
+libGLProgrammability	_PPCTextureSamplerWrapCoordinates2DRTCAV	VERIFIED-DIFFERENTIAL	NOT SCANNED: untagged (no recorded credit run)
+libGLProgrammability	__ZNSsD4Ev	VERIFIED-DIFFERENTIAL	NOT SCANNED: credited only by solver harness: glprog_solver_cu354
+libGLProgrammability	save_world	DEVIATION-TESTED	NOT SCANNED: untagged (no recorded credit run)
+libGLProgrammability	eh_rest_world_r10	DEVIATION-TESTED	NOT SCANNED: untagged (no recorded credit run)
+libGLProgrammability	TType__setTypeName	VERIFIED-DIFFERENTIAL	NOT SCANNED: untagged (no recorded credit run)
+libGLProgrammability	std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string______M_erase	VERIFIED-DIFFERENTIAL	NOT SCANNED: name >= 96 chars (needs renamed ledger), tag rz
+libGLProgrammability	TIntermConstantUnion__getAsConstantUnion	DEVIATION-TESTED	NOT SCANNED: untagged (no recorded credit run)
+libGLProgrammability	std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string_____clear	VERIFIED-DIFFERENTIAL	NOT SCANNED: name >= 96 chars (needs renamed ledger), tag rz
+libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE12_S_constructIN9__gnu_cxx17__normal_iteratorIPcS3_EEEES7_T_S9_RKS2_St20forward_iterator_tag	VERIFIED-DIFFERENTIAL	NOT SCANNED: name >= 96 chars (needs renamed ledger), tag rz
+libGLProgrammability	std___Rb_tree_std__string_std__pair_std__string_const_TBehavior__std___Select1st_std__pair_std__string_const_TBehavior___std__less_std__string__pool_allocator_std__pair_std__string_const_TBehavior______M_erase	VERIFIED-DIFFERENTIAL	NOT SCANNED: name >= 96 chars (needs renamed ledger), tag rz
+libGLProgrammability	std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol_______M_erase	VERIFIED-DIFFERENTIAL	NOT SCANNED: name >= 96 chars (needs renamed ledger), tag rz
+libGLProgrammability	std___Rb_tree_TVector_TTypeLine___std__pair_TVector_TTypeLine__const_TVector_TTypeLine____std___Select1st_std__pair_TVector_TTypeLine__const_TVector_TTypeLine_____std__less_TVector_TTypeLine____std__allocator_std__pair_TVector_TTypeLine__const_TVector_TTypeLine________M_erase	VERIFIED-DIFFERENTIAL	NOT SCANNED: name >= 96 chars (needs renamed ledger), tag rz
+libGLProgrammability	std___Rb_tree_TVector_TTypeLine___std__pair_TVector_TTypeLine__const_TVector_TTypeLine____std___Select1st_std__pair_TVector_TTypeLine__const_TVector_TTypeLine_____std__less_TVector_TTypeLine____std__allocator_std__pair_TVector_TTypeLine__const_TVector_TTypeLine_______find	VERIFIED-DIFFERENTIAL	NOT SCANNED: name >= 96 chars (needs renamed ledger), tag rz

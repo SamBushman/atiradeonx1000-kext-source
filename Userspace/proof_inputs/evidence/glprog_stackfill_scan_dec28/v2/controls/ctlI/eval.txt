@@ -1,0 +1,6 @@
+srz_00 stock rc ['0', '0', '0', '0', '0'] trial-lines F0 40 F5 40 Ff 40 keymismatch 0
+srz_00 head rc ['0', '0', '0', '0', '0'] trial-lines F0 40 F5 40 Ff 40 keymismatch 0
+rows scanned (side,row): 2 rows flagged: 2 not run: []
+rows with <20 stock-normal trials (low coverage): 0
+FLAG head _PPParserGetCharacter legs ['F5', 'Ff', 'X05', 'X5f'] example (0, 0)
+FLAG stock _PPParserGetCharacter legs ['F5', 'Ff', 'X05', 'X5f'] example (0, 0)

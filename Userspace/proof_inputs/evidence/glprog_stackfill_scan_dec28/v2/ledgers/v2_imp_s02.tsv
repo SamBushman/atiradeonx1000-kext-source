@@ -1,0 +1,23 @@
+#anchor	_AddAtom	97b85cd8	97b85cd8
+381	_ProgramNew	97c0b170	97c0b170	152	i	v
+383	_AddTempRegister	97c0b4d0	97c0b4d0	128	pnnn	i
+392	_UnrollConstantLoopSimple	97c102f4	97c102f4	596	pppn	v
+397	_PPParserMacroCreateFromMacro	97c10a30	97c10a30	200	p	i
+398	_PPParserScopeCreateFromScope	97c10b5c	97c10b5c	172	p	i
+438	__ZNSs15_M_replace_safeIN9__gnu_cxx17__normal_iteratorIPcSsEEEERSsS3_S3_T_S5_	97c16cf4	97c16cf4	168	pnnnn	i
+439	std__string___M_replace_safe___gnu_cxx____normal_iterator_char_const__std__string__	97c16d9c	97c16d9c	168	pnnnn	i
+442	___cxa_pure_virtual	97c1731c	97c1731c	48	-	v
+443	__ZdlPv	97c1734c	97c1734c	40	p	i
+448	__ZdaPv	97c17b10	97c17b10	32	p	i
+450	__ZNSt13runtime_errorC4ERKSs	97c17dd4	97c17dd4	56	pp	v
+451	__ZNSt8bad_castD4Ev	97c18044	97c18044	88	pn	v
+452	__ZNSt10bad_typeidD4Ev	97c180b4	97c180b4	88	pn	v
+453	__ZNSt9exceptionD4Ev	97c18f88	97c18f88	72	pn	v
+454	__ZNSt13bad_exceptionD4Ev	97c18fe8	97c18fe8	88	pn	v
+455	__ZNSt9bad_allocD4Ev	97c190dc	97c190dc	88	pn	v
+459	__Z21size_of_encoded_valueh	97c193e0	97c193e0	120	n	i
+465	___cxa_begin_catch	97c19f80	97c19f80	108	p	i
+469	___eprintf	97c1a1d8	97c1a1d8	76	piii	v
+470	_size_of_encoded_value_97c1a2c8	97c1a2c8	97c1a2c8	120	n	i
+476	_uw_update_context_1	97c1b618	97c1b618	320	pp	i
+484	_base_from_object	97c1c884	97c1c884	120	np	i
