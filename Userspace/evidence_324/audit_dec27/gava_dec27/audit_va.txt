@@ -1,0 +1,11 @@
+image 76ef8913
+_AVACreateRendererDVDExt                         ret i pc p hd 0 sd 0 rot 150/150/150 blocks 5/5 PASS
+_AVAGetRendererInfo                              ret i pc p hd 0 sd 0 rot 150/9/150 blocks 3/3 FAIL rotboth=9
+ava_delete_image                                 ret i pc ppn hd 0 sd 0 rot 101/20/81 blocks 9/9 PASS
+ava_emit_register_data                           ret i pc pnpn hd 0 sd 0 rot 150/79/79 blocks 5/5 PASS
+ava_get_driver_name                              ret i pc - hd 0 sd 0 rot 150/10/150 blocks 2/2 FAIL rotboth=10
+ava_get_image_descs                              ret i pc pp hd 0 sd 0 rot 100/1/49 blocks 4/4 FAIL rotboth=1
+ava_push_reservation_word                        ret i pc pin hd 0 sd 0 rot 145/0/145 blocks 11/12 FAIL blocks ['12', '11'] vs true 12;rotboth=0
+ava_queue_display                                ret i pc pppp hd 0 sd 0 rot 150/31/31 blocks 1/1 PASS
+ava_set_macrovision                              ret i pc pi hd 0 sd 0 rot 150/150/150 blocks 5/5 PASS
+ava_wait_for_stamps                              ret i pc pin hd 0 sd 0 rot 150/149/149 blocks 6/6 PASS

@@ -1,0 +1,8 @@
+image 82bb0231
+_ATIRadeonX1000GAFactory                         ret i pc ii hd 0 sd 0 rot 74/8/18 blocks 5/11 FAIL blocks ['11', '5'] vs true 11;stock0=18;rotboth=8
+__AddRef                                         ret i pc p hd 0 sd 0 rot 150/27/150 blocks 1/1 PASS
+__GetBeamPosition                                ret i pc pip hd 0 sd 0 rot 150/22/150 blocks 2/2 PASS
+__Probe                                          ret i pc iiip hd 0 sd 0 rot 150/23/150 blocks 1/1 PASS
+__SwapSurface                                    ret i pc nipp hd 0 sd 0 rot 38/3/64 blocks 6/6 FAIL rotboth=3
+__UnlockSurface                                  ret i pc pipp hd 0 sd 0 rot 95/10/93 blocks 7/7 FAIL rotboth=10
+__WaitComplete                                   ret i pc pi hd 0 sd 0 rot 32/2/17 blocks 7/7 FAIL stock0=17;rotboth=2
