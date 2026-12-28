@@ -1,0 +1,22 @@
+image 6a22a35c
+_gleUpdateLightModel                             ret i pc i hd 0 sd 0 rot 100/100/100 blocks 4/4 PASS
+_glEnd_Comp                                      ret i pc i hd 0 sd 0 rot 100/18/100 blocks 2/2 FAIL rotboth=18
+_gleRemoveAttribElem                             ret i pc ip hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glClearColor_Comp                               ret i pc idddd hd 0 sd 0 rot 0/0/100 blocks 6/6 FAIL rotDT=0;rotboth=0
+_glSetRasterPos_Comp                             ret i pc idddd hd 0 sd 0 rot 100/100/100 blocks 6/6 PASS
+_glRotateXYZ_Comp                                ret i pc idddd hd 100 sd 0 rot 100/100/100 blocks 9/9 FAIL headDT
+_glTexCoord4d_Comp                               ret i pc idddd hd 0 sd 0 rot 0/0/100 blocks 6/6 FAIL rotDT=0;rotboth=0
+_glTexCoord4f_Comp                               ret i pc idddd hd 0 sd 0 rot 100/100/100 blocks 6/6 PASS
+_glMultiTexCoord4d_Comp                          ret i pc iidddd hd 0 sd 0 rot 100/100/100 blocks 6/6 PASS
+_glTexGend_Exec                                  ret i pc iiid hd 100 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glTexGenf_Exec                                  ret i pc iiid hd 100 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glDrawArrays_STD_Exec                           ret i pc iiiidddddddd hd 0 sd 0 rot 100/73/100 blocks 3/3 PASS
+_glVertexAttrib2fARB_Exec                        ret i pc iidd hd 0 sd 0 rot 19/19/69 blocks 9/9 FAIL rotDT=19;rotboth=19
+_glVertexAttrib3fARB_Exec                        ret i pc iiddd hd 0 sd 0 rot 18/18/73 blocks 9/9 FAIL rotDT=18;rotboth=18
+_glVertexAttrib4fARB_Exec                        ret i pc iidddd hd 0 sd 0 rot 100/78/78 blocks 9/9 PASS
+_glVertexAttrib4fARB_Comp                        ret i pc iidddd hd 0 sd 0 rot 100/100/100 blocks 6/6 PASS
+_gleFeedbackBitmap                               ret i pc ii hd 0 sd 0 rot 100/100/100 blocks 3/3 PASS
+_LFSParserFree                                   ret i pc i hd 0 sd 0 rot 100/87/100 blocks 2/2 PASS
+_gleConvolutionFilter1D                          ret i pc niiniii hd 63 sd 0 rot 97/88/70 blocks 7/8 FAIL blocks ['8', '7'] vs true 8;headDT
+_gleConvolutionFilter2D                          ret i pc niinniii hd 35 sd 0 rot 82/74/72 blocks 8/9 FAIL blocks ['9', '8'] vs true 9;headDT
+_gleSeparableFilter2D                            ret i pc niinniiii hd 51 sd 0 rot 100/90/79 blocks 10/11 FAIL blocks ['11', '10'] vs true 11;headDT

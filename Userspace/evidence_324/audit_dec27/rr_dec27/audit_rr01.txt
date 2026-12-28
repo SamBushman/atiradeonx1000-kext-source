@@ -1,0 +1,47 @@
+image 6a22a35c
+_glClipPlane_CompExec                            ret i pc iii hd 19 sd 0 rot 100/19/19 blocks 2/2 FAIL headDT;stock0=19;rotboth=19
+_glColor3b_CompExec                              ret i pc iiii hd 0 sd 0 rot 100/18/100 blocks 2/2 FAIL rotboth=18
+_glColor3bv_CompExec                             ret i pc ii hd 0 sd 0 rot 100/18/18 blocks 2/2 FAIL stock0=18;rotboth=18
+_glColor3d_CompExec                              ret i pc iddd hd 100 sd 0 rot 99/99/100 blocks 2/2 FAIL headDT
+_glColor3dv_CompExec                             ret i pc ii hd 0 sd 0 rot 100/15/15 blocks 2/2 FAIL stock0=15;rotboth=15
+_glColor3i_CompExec                              ret i pc iiii hd 0 sd 0 rot 100/24/100 blocks 2/2 PASS
+_glColor3iv_CompExec                             ret i pc ii hd 0 sd 0 rot 100/16/16 blocks 2/2 FAIL stock0=16;rotboth=16
+_glColor3s_CompExec                              ret i pc iiii hd 0 sd 0 rot 100/11/100 blocks 2/2 FAIL rotboth=11
+_glColor3sv_CompExec                             ret i pc ii hd 0 sd 0 rot 100/20/20 blocks 2/2 PASS
+_glColor3ui_CompExec                             ret i pc iiii hd 0 sd 0 rot 100/8/100 blocks 2/2 FAIL rotboth=8
+_glColor3uiv_CompExec                            ret i pc ii hd 0 sd 0 rot 100/19/19 blocks 2/2 FAIL stock0=19;rotboth=19
+_glColor3us_CompExec                             ret i pc iiii hd 0 sd 0 rot 100/18/100 blocks 2/2 FAIL rotboth=18
+_glColor3usv_CompExec                            ret i pc ii hd 0 sd 0 rot 100/19/19 blocks 2/2 FAIL stock0=19;rotboth=19
+_glColor4b_CompExec                              ret i pc iiiii hd 0 sd 0 rot 100/19/100 blocks 2/2 FAIL rotboth=19
+_glColor4bv_CompExec                             ret i pc ii hd 0 sd 0 rot 100/26/26 blocks 2/2 PASS
+_glColor4d_Comp                                  ret i pc idddd hd 0 sd 0 rot 100/100/100 blocks 6/6 PASS
+_glColor4dv_CompExec                             ret i pc ii hd 0 sd 0 rot 100/16/16 blocks 2/2 FAIL stock0=16;rotboth=16
+_glColor4i_CompExec                              ret i pc iiiii hd 0 sd 0 rot 100/16/100 blocks 2/2 FAIL rotboth=16
+_glColor4iv_CompExec                             ret i pc ii hd 0 sd 0 rot 100/16/16 blocks 2/2 FAIL stock0=16;rotboth=16
+_glColor4s_CompExec                              ret i pc iiiii hd 0 sd 0 rot 100/16/100 blocks 2/2 FAIL rotboth=16
+_glColor4sv_CompExec                             ret i pc ii hd 0 sd 0 rot 100/18/18 blocks 2/2 FAIL stock0=18;rotboth=18
+_glColor4ui_CompExec                             ret i pc iiiii hd 0 sd 0 rot 100/12/100 blocks 2/2 FAIL rotboth=12
+_glColor4uiv_CompExec                            ret i pc ii hd 0 sd 0 rot 100/23/23 blocks 2/2 PASS
+_glColor4us_CompExec                             ret i pc iiiii hd 0 sd 0 rot 100/22/100 blocks 2/2 PASS
+_glColor4usv_CompExec                            ret i pc ii hd 0 sd 0 rot 100/18/18 blocks 2/2 FAIL stock0=18;rotboth=18
+_glIndexd_CompExec                               ret i pc id hd 0 sd 0 rot 84/84/100 blocks 2/2 PASS
+_glIndexdv_CompExec                              ret i pc ii hd 0 sd 0 rot 97/17/20 blocks 2/2 FAIL rotboth=17
+_glIndexf_CompExec                               ret i pc id hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glIndexi_CompExec                               ret i pc ii hd 0 sd 0 rot 0/0/100 blocks 2/2 FAIL rotDT=0;rotboth=0
+_glIndexs_CompExec                               ret i pc ii hd 0 sd 0 rot 0/0/100 blocks 2/2 FAIL rotDT=0;rotboth=0
+_glIndexub_CompExec                              ret i pc ii hd 0 sd 0 rot 100/17/100 blocks 2/2 FAIL rotboth=17
+_glIndexubv_CompExec                             ret i pc ii hd 0 sd 0 rot 100/17/17 blocks 2/2 FAIL stock0=17;rotboth=17
+_glColorMaterial_CompExec                        ret i pc iii hd 100 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glSecondaryColor3b_CompExec                     ret i pc iiii hd 0 sd 0 rot 100/12/100 blocks 2/2 FAIL rotboth=12
+_glSecondaryColor3bv_CompExec                    ret i pc ii hd 0 sd 0 rot 100/21/21 blocks 2/2 PASS
+_glSecondaryColor3s_CompExec                     ret i pc iiii hd 0 sd 0 rot 100/13/100 blocks 2/2 FAIL rotboth=13
+_glSecondaryColor3sv_CompExec                    ret i pc ii hd 0 sd 0 rot 100/17/17 blocks 2/2 FAIL stock0=17;rotboth=17
+_glSecondaryColor3i_CompExec                     ret i pc iiii hd 0 sd 0 rot 100/21/100 blocks 2/2 PASS
+_glSecondaryColor3iv_CompExec                    ret i pc ii hd 0 sd 0 rot 100/24/24 blocks 2/2 PASS
+_glSecondaryColor3f_CompExec                     ret i pc iddd hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glSecondaryColor3fv_CompExec                    ret i pc ii hd 0 sd 0 rot 100/18/18 blocks 2/2 FAIL stock0=18;rotboth=18
+_glSecondaryColor3d_CompExec                     ret i pc iddd hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glSecondaryColor3dv_CompExec                    ret i pc ii hd 0 sd 0 rot 100/20/20 blocks 2/2 PASS
+_glSecondaryColor3ub_CompExec                    ret i pc iiii hd 0 sd 0 rot 100/25/100 blocks 2/2 PASS
+_glSecondaryColor3ubv_CompExec                   ret i pc ii hd 0 sd 0 rot 100/17/17 blocks 2/2 FAIL stock0=17;rotboth=17
+_glSecondaryColor3us_CompExec                    ret i pc iiii hd 0 sd 0 rot 100/23/100 blocks 2/2 PASS

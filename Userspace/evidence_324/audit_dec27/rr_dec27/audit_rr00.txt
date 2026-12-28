@@ -1,0 +1,47 @@
+image 6a22a35c
+_gleUpdateLightModel                             ret i pc i hd 0 sd 0 rot 100/100/100 blocks 4/4 PASS
+_gleApplyViewScissorTransform                    ret i pc n hd 0 sd 0 rot 100/20/100 blocks 3/3 PASS
+_gleSetEnable_CULL_FACE                          ret i pc nin hd 0 sd 0 rot 100/27/27 blocks 4/4 PASS
+_gleFreeFunctions                                ret i pc n hd 0 sd 0 rot 100/100/100 blocks 10/10 PASS
+_glCullFace_CompExec                             ret i pc ii hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glEnable_CompExec                               ret i pc ii hd 100 sd 0 rot 0/0/100 blocks 2/2 FAIL headDT;rotDT=0;rotboth=0
+_glLoadName_CompExec                             ret i pc ii hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glDisable_CompExec                              ret i pc ii hd 100 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glColor4f_Comp                                  ret i pc idddd hd 0 sd 0 rot 100/100/100 blocks 6/6 PASS
+_glEnd_Comp                                      ret i pc i hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glLineWidth_CompExec                            ret i pc id hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glClear_CompExec                                ret i pc ii hd 100 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glStencilFunc_CompExec                          ret i pc iiii hd 0 sd 0 rot 0/0/100 blocks 2/2 FAIL rotDT=0;rotboth=0
+_glStencilOp_CompExec                            ret i pc iiii hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glColorMask_CompExec                            ret i pc iiiii hd 0 sd 0 rot 95/95/100 blocks 2/2 PASS
+_glDepthMask_CompExec                            ret i pc ii hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glNormal3f_CompExec                             ret i pc iddd hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glPushMatrix_CompExec                           ret i pc i hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glPushMatrix_Comp                               ret i pc i hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glScalef_CompExec                               ret i pc iddd hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glPopMatrix_CompExec                            ret i pc i hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glPopMatrix_Comp                                ret i pc i hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glTranslatef_CompExec                           ret i pc iddd hd 0 sd 0 rot 0/0/100 blocks 2/2 FAIL rotDT=0;rotboth=0
+_glTranslated_CompExec                           ret i pc iddd hd 0 sd 0 rot 100/0/100 blocks 2/2 FAIL rotboth=0
+_gleOptimizedListFreeFunc                        ret i pc ip hd 0 sd 0 rot 100/7/7 blocks 3/5 FAIL blocks ['5', '3'] vs true 5;stock0=7;rotboth=7
+_gleSetEnable_TEXTURE_2D                         ret i pc nin hd 0 sd 0 rot 100/20/100 blocks 3/5 FAIL blocks ['5', '3'] vs true 5
+_gleRemoveAttribElem                             ret i pc ip hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_gleSetEnable_TEXTURE_3D                         ret i pc nin hd 0 sd 0 rot 100/56/100 blocks 3/5 FAIL blocks ['5', '3'] vs true 5
+_gleFreeFenceObject                              ret i pc in hd 0 sd 0 rot 100/62/62 blocks 2/2 PASS
+_glAccum_CompExec                                ret i pc iid hd 100 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glActiveTexture_CompExec                        ret i pc ii hd 100 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glAlphaFunc_CompExec                            ret i pc iid hd 100 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glVertexArrayParameteriEXT_CompExec             ret i pc iii hd 100 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glPushAttrib_CompExec                           ret i pc ii hd 100 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glPopAttrib_Comp                                ret i pc i hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glPopAttrib_CompExec                            ret i pc i hd 100 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glBlendFunc_CompExec                            ret i pc iii hd 100 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glBlendColor_Comp                               ret i pc idddd hd 0 sd 0 rot 100/100/100 blocks 6/6 PASS
+_glBlendEquation_CompExec                        ret i pc ii hd 100 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glBlendFuncSeparate_CompExec                    ret i pc iiiii hd 100 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glBlendEquationSeparateEXT_CompExec             ret i pc iii hd 100 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glClearAccum_Comp                               ret i pc idddd hd 0 sd 0 rot 0/0/100 blocks 6/6 FAIL rotDT=0;rotboth=0
+_glClearColor_Comp                               ret i pc idddd hd 0 sd 0 rot 100/100/100 blocks 6/6 PASS
+_glClearDepth_CompExec                           ret i pc id hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glClearIndex_CompExec                           ret i pc id hd 0 sd 0 rot 91/91/100 blocks 2/2 PASS
+_glClearStencil_CompExec                         ret i pc ii hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
