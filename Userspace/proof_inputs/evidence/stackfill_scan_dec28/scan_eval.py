@@ -8,6 +8,8 @@ def ld(p):
     return d
 flag=collections.defaultdict(lambda:[0,0,0,0,set()]); allrows=collections.defaultdict(int)
 for dd in sorted(glob.glob(sys.argv[1]+'/s*')):
+    if not os.path.exists(dd+'/F0.out'):
+        print(os.path.basename(dd),'NOT RUN',[x for x in ('SKIP','INVALID') if os.path.exists(dd+'/'+x)]); continue
     a=ld(dd+'/F0.out'); b=ld(dd+'/F5.out')
     miss=len(set(a)^set(b))
     for k in set(a)|set(b):

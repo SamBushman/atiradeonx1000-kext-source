@@ -1,0 +1,30 @@
+stackfill319/s00	_glAreTexturesResident_Exec	STRICT-ELIGIBLE (stock insensitive, normal>=20 both fills, DT 0)	real_dt=0	normal=69/69	Hp1!=Hp2=0 Hp1!=Hc1=0 Hp2!=Hc2=0
+stackfill319/s00	_glBindAttribLocationARB_Exec	REAL-DT>0 (to G)	real_dt=79	normal=79/79	Hp1!=Hp2=0 Hp1!=Hc1=0 Hp2!=Hc2=0
+stackfill319/s00	_glBindRenderbufferEXT_Exec	REAL-DT>0 (to G)	real_dt=82	normal=85/85	Hp1!=Hp2=0 Hp1!=Hc1=0 Hp2!=Hc2=0
+stackfill319/s00	_glBindVertexArrayEXT_Exec	STRICT-ELIGIBLE (stock insensitive, normal>=20 both fills, DT 0)	real_dt=0	normal=48/48	Hp1!=Hp2=0 Hp1!=Hc1=0 Hp2!=Hc2=0
+stackfill319/s00	_glCompileShaderARB_Exec	REAL-DT>0 (to G)	real_dt=8	normal=67/67	Hp1!=Hp2=0 Hp1!=Hc1=0 Hp2!=Hc2=0
+stackfill319/s00	_glDeleteLists_Exec	STRICT-ELIGIBLE (stock insensitive, normal>=20 both fills, DT 0)	real_dt=0	normal=64/64	Hp1!=Hp2=0 Hp1!=Hc1=0 Hp2!=Hc2=0
+stackfill319/s00	_glDeleteObjectARB_Exec	REAL-DT>0 (to G)	real_dt=53	normal=63/63	Hp1!=Hp2=0 Hp1!=Hc1=0 Hp2!=Hc2=0
+stackfill319/s00	_glDetachObjectARB_Exec	REAL-DT>0 (to G)	real_dt=61	normal=61/61	Hp1!=Hp2=0 Hp1!=Hc1=0 Hp2!=Hc2=0
+stackfill319/s01	_glAttachObjectARB_Exec	REAL-DT>0 (to G)	real_dt=12	normal=12/12	Hp1!=Hp2=0 Hp1!=Hc1=0 Hp2!=Hc2=0
+stackfill319/s01	_glCreateProgramObjectARB_Exec	STOCK-NORMAL<20 (pending)	real_dt=0	normal=13/13	Hp1!=Hp2=0 Hp1!=Hc1=13 Hp2!=Hc2=13
+stackfill319/s03	_glGenBuffers_Exec	STOCK-NORMAL<20 (pending)	real_dt=0	normal=18/18	Hp1!=Hp2=0 Hp1!=Hc1=8 Hp2!=Hc2=8
+stackfill319/s03	_glGenFramebuffersEXT_Exec	STOCK-NORMAL<20 (pending)	real_dt=0	normal=19/19	Hp1!=Hp2=0 Hp1!=Hc1=5 Hp2!=Hc2=5
+stackfill319/s03	_glGenLists_Exec	STOCK-SENSITIVE (status differs by fill/leg; DT candidate stock-uninit-read; needs D-entry)	real_dt=0	normal=24/24	Hp1!=Hp2=0 Hp1!=Hc1=13 Hp2!=Hc2=13
+stackfill319/s03	_glGenProgramsARB_Exec	STOCK-NORMAL<20 (pending)	real_dt=0	normal=13/13	Hp1!=Hp2=0 Hp1!=Hc1=3 Hp2!=Hc2=3
+stackfill319/s03	_glGenTextures_Exec	STOCK-NORMAL<20 (pending)	real_dt=0	normal=19/19	Hp1!=Hp2=0 Hp1!=Hc1=9 Hp2!=Hc2=9
+stackfill319/s03	_glGenVertexArraysEXT_Exec	STOCK-SENSITIVE (status differs by fill/leg; DT candidate stock-uninit-read; needs D-entry)	real_dt=0	normal=20/20	Hp1!=Hp2=0 Hp1!=Hc1=8 Hp2!=Hc2=8
+stackfill319/s03	_glGetActiveUniformARB_Exec	REAL-DT>0 (to G)	real_dt=17	normal=17/17	Hp1!=Hp2=0 Hp1!=Hc1=0 Hp2!=Hc2=0
+stackfill319/s03	_glGetAttribLocationARB_Exec	STOCK-NORMAL<20 (pending)	real_dt=0	normal=11/11	Hp1!=Hp2=0 Hp1!=Hc1=0 Hp2!=Hc2=0
+stackfill319/s03	_glGetInfoLogARB_Exec	REAL-DT>0 (to G)	real_dt=22	normal=22/22	Hp1!=Hp2=0 Hp1!=Hc1=0 Hp2!=Hc2=0
+stackfill319/s03	_glGetObjectParameterivARB_Exec	STOCK-NORMAL<20 (pending)	real_dt=0	normal=17/17	Hp1!=Hp2=0 Hp1!=Hc1=0 Hp2!=Hc2=0
+stackfill319/s03	_glGetProgramInfoLog_Exec	REAL-DT>0 (to G)	real_dt=12	normal=12/12	Hp1!=Hp2=0 Hp1!=Hc1=0 Hp2!=Hc2=0
+stackfill319/s03	_glGetProgramiv_Exec	STOCK-NORMAL<20 (pending)	real_dt=0	normal=9/9	Hp1!=Hp2=0 Hp1!=Hc1=0 Hp2!=Hc2=0
+stackfill319/s04	_glMap2VertexAttrib1ARB_ListExec	STOCK-NORMAL<20 (pending)	real_dt=0	normal=0/0	Hp1!=Hp2=0 Hp1!=Hc1=0 Hp2!=Hc2=0
+stackfill319/s04	_glMap2VertexAttrib2ARB_ListExec	STOCK-NORMAL<20 (pending)	real_dt=0	normal=0/0	Hp1!=Hp2=0 Hp1!=Hc1=0 Hp2!=Hc2=0
+stackfill319/s06	_gleAddVertexMaterial2Sided	STOCK-NORMAL<20 (pending)	real_dt=0	normal=0/0	Hp1!=Hp2=0 Hp1!=Hc1=0 Hp2!=Hc2=0
+stackfill319/s06	_gleBindVertexArray	STOCK-NORMAL<20 (pending)	real_dt=0	normal=0/0	Hp1!=Hp2=0 Hp1!=Hc1=0 Hp2!=Hc2=0
+stackfill319/s06	_gleGenerateEmptyMipmaps	STOCK-NORMAL<20 (pending)	real_dt=0	normal=4/4	Hp1!=Hp2=0 Hp1!=Hc1=0 Hp2!=Hc2=0
+stackfill319/s06	_gleVtxLightFastRGBABackPtr	STRICT-ELIGIBLE (stock insensitive, normal>=20 both fills, DT 0)	real_dt=0	normal=36/36	Hp1!=Hp2=0 Hp1!=Hc1=0 Hp2!=Hc2=0
+stackfill318/s00	_gleImagingPackData	STOCK-NORMAL<20 (pending)	real_dt=0	normal=6/6	Hp1!=Hp2=70 Hp1!=Hc1=0 Hp2!=Hc2=0
+SUMMARY {'STRICT-ELIGIBLE (stock insensitive, normal>=20 both fills, DT 0)': 4, 'REAL-DT>0 (to G)': 9, 'STOCK-NORMAL<20 (pending)': 14, 'STOCK-SENSITIVE (status differs by fill/leg; DT candidate stock-uninit-read; needs D-entry)': 2} rows 29
