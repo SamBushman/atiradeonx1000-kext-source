@@ -1,0 +1,21 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+0	_gliDestroyRendererInfo	2bcc	4a90	52	n	i	-
+2	_gleMultMatrix	87ec	ac30	836	ppp	i	-
+4	_glMultiTexCoord2f_Exec	1d1e4	1f700	40	iidd	i	-
+6	_glTexCoord2fv_Exec	30c08	36bd0	36	np	i	-
+9	_gleCopyMatrix	33470	39a00	68	pp	i	-
+10	_glColor4f_NoColorMat_Exec	398ec	3fe20	20	idddd	i	-
+12	_glNormal3f_Exec	3a940	41050	16	iddd	i	-
+14	_gleGetMatrixd	4c8f4	52e60	132	pp	i	-
+16	_gleLoadMatrixd	522a4	5a900	196	pp	i	-
+17	_glTexCoord3f_Exec	55adc	5f1f0	36	iddd	i	-
+23	_glIndexdv_Exec	5d6ac	679a0	44	np	i	-
+24	_glIndexfv_Exec	5d830	67b10	40	np	i	-
+28	_glIndexubv_Exec	5dde0	682f0	72	np	i	-
+30	_glSecondaryColor3bv_Exec	5e198	68570	160	np	i	-
+32	_glSecondaryColor3sv_Exec	5e4e8	68970	148	np	i	-
+34	_glSecondaryColor3iv_Exec	5e820	68d50	148	np	i	-
+35	_glSecondaryColor3f_Exec	5e9bc	692f0	16	iddd	i	-
+36	_glSecondaryColor3fv_Exec	5eaa0	693d0	28	np	i	-
+37	_glSecondaryColor3dv_Exec	5ec50	69580	40	np	i	-
+39	_glSecondaryColor3ubv_Exec	5ee9c	6c7a0	132	np	i	-

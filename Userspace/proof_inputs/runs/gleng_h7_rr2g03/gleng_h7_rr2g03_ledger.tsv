@@ -1,0 +1,20 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+0	_glTexCoord3sv_Exec	95088	a85c0	140	np	i	-
+4	_glMultiTexCoord2dv_Exec	95900	a7ce0	56	nnp	i	-
+5	_glMultiTexCoord3dv_Exec	95b14	a7d60	72	nnp	i	-
+6	_glMultiTexCoord4dv_Exec	95d30	a7df0	76	nnp	i	-
+7	_glMultiTexCoord1f_Exec	95e40	a7e40	40	iid	i	-
+8	_glMultiTexCoord1fv_Exec	95f10	a7e70	44	nnp	i	-
+9	_glMultiTexCoord2fv_Exec	960a0	a7f40	48	nnp	i	-
+10	_glMultiTexCoord3f_Exec	96174	a8020	48	iiddd	i	-
+11	_glMultiTexCoord3fv_Exec	9628c	a9540	60	nnp	i	-
+12	_glMultiTexCoord4f_Exec	96374	a9630	44	iidddd	i	-
+14	_glMultiTexCoord1iv_Exec	9663c	a9830	96	nnp	i	-
+16	_glMultiTexCoord2iv_Exec	968b0	a9910	120	nnp	i	-
+18	_glMultiTexCoord3iv_Exec	96ba0	a9a40	152	nnp	i	-
+20	_glMultiTexCoord4iv_Exec	96f08	a9bc0	172	nnp	i	-
+22	_glMultiTexCoord1sv_Exec	971ec	a9cf0	96	nnp	i	-
+24	_glMultiTexCoord2sv_Exec	97460	a9dd0	120	nnp	i	-
+26	_glMultiTexCoord3sv_Exec	97750	a9f10	152	nnp	i	-
+28	_glMultiTexCoord4sv_Exec	97ab8	aa090	172	nnp	i	-
+31	_glMultiDrawElements_Exec	aaa80	c1620	136	iiiiiidddddddd	i	-

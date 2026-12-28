@@ -1,0 +1,23 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+1	_glSecondaryColor3usv_Exec	5f19c	6caa0	132	np	i	-
+3	_glSecondaryColor3uiv_Exec	5f490	6cdf0	128	np	i	-
+4	_glFogi_Comp	67748	73790	84	iii	i	-
+8	_glNormal3bv_Exec	77f10	877c0	152	np	i	-
+9	_glNormal3dv_Exec	78148	86640	40	np	i	-
+12	_glNormal3sv_Exec	78800	87fc0	140	np	i	-
+15	_glSampleCoverage_Exec	85ef0	97070	32	iiid	i	-
+19	_glTexCoord2dv_Exec	935dc	a62c0	44	np	i	-
+20	_glTexCoord3dv_Exec	937b0	a6490	60	np	i	-
+21	_glTexCoord4dv_Exec	9398c	a6680	64	np	i	-
+22	_glTexCoord1f_Exec	93a7c	a6770	28	id	i	-
+23	_glTexCoord1fv_Exec	93b2c	a6820	32	np	i	-
+24	_glTexCoord3fv_Exec	93d88	a6a80	48	np	i	-
+25	_glTexCoord4f_Exec	93e50	a6b50	32	idddd	i	-
+26	_glTexCoord4fv_Exec	93f2c	a6c30	48	np	i	-
+28	_glTexCoord1iv_Exec	940f4	a6e50	84	np	i	-
+30	_glTexCoord2iv_Exec	94328	a70d0	108	np	i	-
+32	_glTexCoord3iv_Exec	945d8	a7420	140	np	i	-
+34	_glTexCoord4iv_Exec	94900	a7810	160	np	i	-
+36	_glTexCoord1sv_Exec	94ba4	a6d00	84	np	i	-
+38	_glTexCoord2sv_Exec	94dd8	a8280	108	np	i	-
+39	_glTexCoord3s_Exec	94f10	a83e0	128	nnnn	i	-

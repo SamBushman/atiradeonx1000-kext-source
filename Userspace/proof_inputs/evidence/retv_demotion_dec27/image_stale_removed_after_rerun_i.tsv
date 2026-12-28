@@ -134,3 +134,7 @@ libGLProgrammability	_PPCRasterOpMachineUpdateStencilBufferRTCAV	RETURN-NOT-COMP
 libGLProgrammability	_glpWriteSizeTypePrecision	RETURN-NOT-COMPARED-PENDING: stock exit non-blr (97be60c8 bctr); credit rests on ret type v/-/NONE (fnfuzz.c same() lines 1005-1007: only i/d compare r3/f1); G vexit_full_cat.tsv class A, coordinator ruling Dec 27; demoted until rerun typed i
 libGLProgrammability	_glpWriteSizeType	RETURN-NOT-COMPARED-PENDING: stock exit non-blr (97be6548 bctr); credit rests on ret type v/-/NONE (fnfuzz.c same() lines 1005-1007: only i/d compare r3/f1); G vexit_full_cat.tsv class A, coordinator ruling Dec 27; demoted until rerun typed i
 libGLProgrammability	_glpWriteTextureOperand_97be8478	RETURN-NOT-COMPARED-PENDING: stock exit non-blr (97be857c bctr); credit rests on ret type v/-/NONE (fnfuzz.c same() lines 1005-1007: only i/d compare r3/f1); G vexit_full_cat.tsv class A, coordinator ruling Dec 27; demoted until rerun typed i
+
+
+
+

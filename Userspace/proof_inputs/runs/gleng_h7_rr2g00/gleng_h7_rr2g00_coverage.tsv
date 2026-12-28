@@ -1,0 +1,12 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+0	_gleAllocVertexMachine	5	5	-	-
+1	_gleAllocMaterials	3	3	-	-
+2	_gleAllocVertexArrays	6	6	-	-
+3	_gleAllocFunctions	22	22	-	-
+4	_gleLoadForOptionsNO	12	12	-	-
+6	_gleAddListItemWithFree	6	6	-	-
+7	_gleCreateFenceObject	5	5	-	-
+8	_gleArrayElemAddPrimitiveFlushFuncCall	1	1	-	-
+9	_gleCreateBufferObject	8	8	-	-
+10	_gleCreateFramebufferObject	16	16	-	-
+11	_LFSStreamChunkCreateFromChunk	3	3	-	-

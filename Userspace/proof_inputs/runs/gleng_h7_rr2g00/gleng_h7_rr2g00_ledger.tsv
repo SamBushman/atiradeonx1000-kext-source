@@ -1,0 +1,12 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+0	_gleAllocVertexMachine	4034	5aa0	228	nn	i	-
+1	_gleAllocMaterials	4118	5b80	60	n	i	-
+2	_gleAllocVertexArrays	4174	61d0	192	n	i	-
+3	_gleAllocFunctions	42c0	6020	452	n	i	-
+4	_gleLoadForOptionsNO	1e0f8	1fad0	172	pn	i	-
+6	_gleAddListItemWithFree	43ca8	41bb0	140	niiin	i	-
+7	_gleCreateFenceObject	4fe64	586c0	112	i	i	-
+8	_gleArrayElemAddPrimitiveFlushFuncCall	b50d8	cd630	104	pn	i	-
+9	_gleCreateBufferObject	c7208	e0a90	212	ni	i	-
+10	_gleCreateFramebufferObject	cd928	e7910	344	ni	i	-
+11	_LFSStreamChunkCreateFromChunk	d1350	eba60	64	i	i	-
