@@ -1,0 +1,9 @@
+row	head_trial_lines	r3_differs	first_stock_r3	first_rebuilt_r3
+_gleInterpolEyeNO0000	100	100	50001000	1a52587d
+_gleInterpolEyeNO0010	100	100	50001000	20b907cb
+_gleInterpolEyeNO0100	100	100	50001000	25431ee4
+_gleInterpolEyeNO0100w	100	100	50001000	15306f79
+_gleInterpolEyeNO0110	100	100	50001000	277b2ba9
+_gleInterpolEyeNO0110w	100	100	50001000	235045bc
+_gleInterpolEyeNO0200	100	100	00001701	1e99bc1c
+_gleInterpolEyeNO0210	100	100	00000002	3d7cdb2c
