@@ -1,0 +1,124 @@
+#chunk	row	trials	stock_normal	real_DT	same_DT	rot_DT	rot_both_normal	blocks	uncovered	why
+rr00	_glEnable_CompExec	100	stock-normal 100/100	realDT 100	sameDT 0	rotDT 0	rotboth 0	blocks 2/2	uncov -	real-DT(r3-only or other: see dtclass);rot-both-normal<20;rot-DT<20
+rr00	_glDisable_CompExec	100	stock-normal 100/100	realDT 100	sameDT 0	rotDT 100	rotboth 100	blocks 2/2	uncov -	real-DT(r3-only or other: see dtclass)
+rr00	_glClear_CompExec	100	stock-normal 100/100	realDT 100	sameDT 0	rotDT 100	rotboth 100	blocks 2/2	uncov -	real-DT(r3-only or other: see dtclass)
+rr00	_glStencilFunc_CompExec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 0	rotboth 0	blocks 2/2	uncov -	rot-both-normal<20;rot-DT<20
+rr00	_glTranslatef_CompExec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 0	rotboth 0	blocks 2/2	uncov -	rot-both-normal<20;rot-DT<20
+rr00	_glTranslated_CompExec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 0	blocks 2/2	uncov -	rot-both-normal<20
+rr00	_gleOptimizedListFreeFunc	100	stock-normal 7/100	realDT 0	sameDT 0	rotDT 100	rotboth 7	blocks 3/5	uncov 459fc,45a04	stock-normal<20;rot-both-normal<20;uncovered-blocks
+rr00	_gleSetEnable_TEXTURE_2D	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 20	blocks 3/5	uncov 48824,48830	uncovered-blocks
+rr00	_gleSetEnable_TEXTURE_3D	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 56	blocks 3/5	uncov 4f268,4f274	uncovered-blocks
+rr00	_glAccum_CompExec	100	stock-normal 100/100	realDT 100	sameDT 0	rotDT 100	rotboth 100	blocks 2/2	uncov -	real-DT(r3-only or other: see dtclass)
+rr00	_glActiveTexture_CompExec	100	stock-normal 100/100	realDT 100	sameDT 0	rotDT 100	rotboth 100	blocks 2/2	uncov -	real-DT(r3-only or other: see dtclass)
+rr00	_glAlphaFunc_CompExec	100	stock-normal 100/100	realDT 100	sameDT 0	rotDT 100	rotboth 100	blocks 2/2	uncov -	real-DT(r3-only or other: see dtclass)
+rr00	_glVertexArrayParameteriEXT_CompExec	100	stock-normal 100/100	realDT 100	sameDT 0	rotDT 100	rotboth 100	blocks 2/2	uncov -	real-DT(r3-only or other: see dtclass)
+rr00	_glPushAttrib_CompExec	100	stock-normal 100/100	realDT 100	sameDT 0	rotDT 100	rotboth 100	blocks 2/2	uncov -	real-DT(r3-only or other: see dtclass)
+rr00	_glPopAttrib_CompExec	100	stock-normal 100/100	realDT 100	sameDT 0	rotDT 100	rotboth 100	blocks 2/2	uncov -	real-DT(r3-only or other: see dtclass)
+rr00	_glBlendFunc_CompExec	100	stock-normal 100/100	realDT 100	sameDT 0	rotDT 100	rotboth 100	blocks 2/2	uncov -	real-DT(r3-only or other: see dtclass)
+rr00	_glBlendEquation_CompExec	100	stock-normal 100/100	realDT 100	sameDT 0	rotDT 100	rotboth 100	blocks 2/2	uncov -	real-DT(r3-only or other: see dtclass)
+rr00	_glBlendFuncSeparate_CompExec	100	stock-normal 100/100	realDT 100	sameDT 0	rotDT 100	rotboth 100	blocks 2/2	uncov -	real-DT(r3-only or other: see dtclass)
+rr00	_glBlendEquationSeparateEXT_CompExec	100	stock-normal 100/100	realDT 100	sameDT 0	rotDT 100	rotboth 100	blocks 2/2	uncov -	real-DT(r3-only or other: see dtclass)
+rr00	_glClearAccum_Comp	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 0	rotboth 0	blocks 6/6	uncov -	rot-both-normal<20;rot-DT<20
+rr01	_glClipPlane_CompExec	100	stock-normal 19/100	realDT 19	sameDT 0	rotDT 100	rotboth 19	blocks 2/2	uncov -	real-DT(r3-only or other: see dtclass);stock-normal<20;rot-both-normal<20
+rr01	_glColor3b_CompExec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 18	blocks 2/2	uncov -	rot-both-normal<20
+rr01	_glColor3bv_CompExec	100	stock-normal 18/100	realDT 0	sameDT 0	rotDT 100	rotboth 18	blocks 2/2	uncov -	stock-normal<20;rot-both-normal<20
+rr01	_glColor3d_CompExec	100	stock-normal 100/100	realDT 100	sameDT 0	rotDT 99	rotboth 99	blocks 2/2	uncov -	real-DT(r3-only or other: see dtclass)
+rr01	_glColor3dv_CompExec	100	stock-normal 15/100	realDT 0	sameDT 0	rotDT 100	rotboth 15	blocks 2/2	uncov -	stock-normal<20;rot-both-normal<20
+rr01	_glColor3iv_CompExec	100	stock-normal 16/100	realDT 0	sameDT 0	rotDT 100	rotboth 16	blocks 2/2	uncov -	stock-normal<20;rot-both-normal<20
+rr01	_glColor3s_CompExec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 11	blocks 2/2	uncov -	rot-both-normal<20
+rr01	_glColor3ui_CompExec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 8	blocks 2/2	uncov -	rot-both-normal<20
+rr01	_glColor3uiv_CompExec	100	stock-normal 19/100	realDT 0	sameDT 0	rotDT 100	rotboth 19	blocks 2/2	uncov -	stock-normal<20;rot-both-normal<20
+rr01	_glColor3us_CompExec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 18	blocks 2/2	uncov -	rot-both-normal<20
+rr01	_glColor3usv_CompExec	100	stock-normal 19/100	realDT 0	sameDT 0	rotDT 100	rotboth 19	blocks 2/2	uncov -	stock-normal<20;rot-both-normal<20
+rr01	_glColor4b_CompExec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 19	blocks 2/2	uncov -	rot-both-normal<20
+rr01	_glColor4dv_CompExec	100	stock-normal 16/100	realDT 0	sameDT 0	rotDT 100	rotboth 16	blocks 2/2	uncov -	stock-normal<20;rot-both-normal<20
+rr01	_glColor4i_CompExec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 16	blocks 2/2	uncov -	rot-both-normal<20
+rr01	_glColor4iv_CompExec	100	stock-normal 16/100	realDT 0	sameDT 0	rotDT 100	rotboth 16	blocks 2/2	uncov -	stock-normal<20;rot-both-normal<20
+rr01	_glColor4s_CompExec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 16	blocks 2/2	uncov -	rot-both-normal<20
+rr01	_glColor4sv_CompExec	100	stock-normal 18/100	realDT 0	sameDT 0	rotDT 100	rotboth 18	blocks 2/2	uncov -	stock-normal<20;rot-both-normal<20
+rr01	_glColor4ui_CompExec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 12	blocks 2/2	uncov -	rot-both-normal<20
+rr01	_glColor4usv_CompExec	100	stock-normal 18/100	realDT 0	sameDT 0	rotDT 100	rotboth 18	blocks 2/2	uncov -	stock-normal<20;rot-both-normal<20
+rr01	_glIndexdv_CompExec	100	stock-normal 20/100	realDT 0	sameDT 0	rotDT 97	rotboth 17	blocks 2/2	uncov -	rot-both-normal<20
+rr01	_glIndexi_CompExec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 0	rotboth 0	blocks 2/2	uncov -	rot-both-normal<20;rot-DT<20
+rr01	_glIndexs_CompExec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 0	rotboth 0	blocks 2/2	uncov -	rot-both-normal<20;rot-DT<20
+rr01	_glIndexub_CompExec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 17	blocks 2/2	uncov -	rot-both-normal<20
+rr01	_glIndexubv_CompExec	100	stock-normal 17/100	realDT 0	sameDT 0	rotDT 100	rotboth 17	blocks 2/2	uncov -	stock-normal<20;rot-both-normal<20
+rr01	_glColorMaterial_CompExec	100	stock-normal 100/100	realDT 100	sameDT 0	rotDT 100	rotboth 100	blocks 2/2	uncov -	real-DT(r3-only or other: see dtclass)
+rr01	_glSecondaryColor3b_CompExec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 12	blocks 2/2	uncov -	rot-both-normal<20
+rr01	_glSecondaryColor3s_CompExec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 13	blocks 2/2	uncov -	rot-both-normal<20
+rr01	_glSecondaryColor3sv_CompExec	100	stock-normal 17/100	realDT 0	sameDT 0	rotDT 100	rotboth 17	blocks 2/2	uncov -	stock-normal<20;rot-both-normal<20
+rr01	_glSecondaryColor3fv_CompExec	100	stock-normal 18/100	realDT 0	sameDT 0	rotDT 100	rotboth 18	blocks 2/2	uncov -	stock-normal<20;rot-both-normal<20
+rr01	_glSecondaryColor3ubv_CompExec	100	stock-normal 17/100	realDT 0	sameDT 0	rotDT 100	rotboth 17	blocks 2/2	uncov -	stock-normal<20;rot-both-normal<20
+rr10	_glEnd_Comp	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 18	blocks 2/2	uncov -	rot-both-normal<20
+rr10	_glClearColor_Comp	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 0	rotboth 0	blocks 6/6	uncov -	rot-both-normal<20;rot-DT<20
+rr10	_glRotateXYZ_Comp	100	stock-normal 100/100	realDT 100	sameDT 0	rotDT 100	rotboth 100	blocks 9/9	uncov -	real-DT(r3-only or other: see dtclass)
+rr10	_glTexCoord4d_Comp	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 0	rotboth 0	blocks 6/6	uncov -	rot-both-normal<20;rot-DT<20
+rr10	_glTexGend_Exec	100	stock-normal 100/100	realDT 100	sameDT 0	rotDT 100	rotboth 100	blocks 2/2	uncov -	real-DT(r3-only or other: see dtclass)
+rr10	_glTexGenf_Exec	100	stock-normal 100/100	realDT 100	sameDT 0	rotDT 100	rotboth 100	blocks 2/2	uncov -	real-DT(r3-only or other: see dtclass)
+rr10	_glVertexAttrib2fARB_Exec	100	stock-normal 69/100	realDT 0	sameDT 0	rotDT 19	rotboth 19	blocks 9/9	uncov -	rot-both-normal<20;rot-DT<20
+rr10	_glVertexAttrib3fARB_Exec	100	stock-normal 73/100	realDT 0	sameDT 0	rotDT 18	rotboth 18	blocks 9/9	uncov -	rot-both-normal<20;rot-DT<20
+rr10	_gleConvolutionFilter1D	100	stock-normal 70/100	realDT 63	sameDT 0	rotDT 97	rotboth 88	blocks 7/8	uncov d3c20	real-DT(r3-only or other: see dtclass);uncovered-blocks
+rr10	_gleConvolutionFilter2D	100	stock-normal 72/100	realDT 35	sameDT 0	rotDT 82	rotboth 74	blocks 8/9	uncov d3d04	real-DT(r3-only or other: see dtclass);uncovered-blocks
+rr10	_gleSeparableFilter2D	100	stock-normal 79/100	realDT 51	sameDT 0	rotDT 100	rotboth 90	blocks 10/11	uncov d3e6c	real-DT(r3-only or other: see dtclass);uncovered-blocks
+rr2_gle00	_gleCheckTexSubImageRange	100	stock-normal 24/100	realDT 0	sameDT 0	rotDT 80	rotboth 19	blocks 6/6	uncov -	rot-both-normal<20
+rr2_gle00	_gleImageSize	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 0	blocks 2/2	uncov -	rot-both-normal<20
+rr2_gle00	_gleCullPolygonStack	100	stock-normal 77/100	realDT 0	sameDT 0	rotDT 77	rotboth 0	blocks 6/6	uncov -	rot-both-normal<20
+rr2_gle01	_gleMakeIdentityMatrix	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 3	blocks 1/1	uncov -	rot-both-normal<20
+rr2_gle01	_glTexCoord2f_Exec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 0	rotboth 0	blocks 1/1	uncov -	rot-both-normal<20;rot-DT<20
+rr2_gle01	_glMultiTexCoord4fv_Exec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 8	blocks 1/1	uncov -	rot-both-normal<20
+rr2_gle01	_glShadeModel_Exec	100	stock-normal 100/100	realDT 100	sameDT 0	rotDT 0	rotboth 0	blocks 6/11	uncov 314f0,314fc,31508,31514,3151c	real-DT(r3-only or other: see dtclass);rot-both-normal<20;rot-DT<20;uncovered-blocks
+rr2_gle01	_glClearDepth_Exec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 100	blocks 4/11	uncov 31588,315a4,315ac,315bc,315c0,315c8	uncovered-blocks
+rr2_gle01	_glLineWidth_Exec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 100	blocks 5/9	uncov 3a30c,3a320,3a32c,3a338	uncovered-blocks
+rr2_gle01	_gleInvertMatrices	100	stock-normal 100/100	realDT 64	sameDT 0	rotDT 100	rotboth 3	blocks 10/10	uncov -	real-DT(r3-only or other: see dtclass);rot-both-normal<20
+rr2_gle01	_gleLoadMatrixf	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 0	rotboth 0	blocks 1/1	uncov -	rot-both-normal<20;rot-DT<20
+rr2_gle01	_glBlendColor_Exec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 100	blocks 4/24	uncov 57f90,57fb4,57fbc,57fc4,57fcc,57fd0	uncovered-blocks
+rr2_gle01	_glBlendEquation_Exec	100	stock-normal 100/100	realDT 100	sameDT 0	rotDT 100	rotboth 100	blocks 4/12	uncov 58134,5813c,58144,58154,58160,58164	real-DT(r3-only or other: see dtclass);uncovered-blocks
+rr2_gle01	_glBlendFuncSeparate_Exec	100	stock-normal 100/100	realDT 100	sameDT 0	rotDT 0	rotboth 0	blocks 4/27	uncov 58288,58290,58298,582a0,582ac,582b0	real-DT(r3-only or other: see dtclass);rot-both-normal<20;rot-DT<20;uncovered-blocks
+rr2_gle01	_glClearAccum_Exec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 0	rotboth 0	blocks 4/24	uncov 59b2c,59b48,59b50,59b60,59b68,59b6c	rot-both-normal<20;rot-DT<20;uncovered-blocks
+rr2_gle01	_glClearIndex_Exec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 100	blocks 4/5	uncov 59ec8	uncovered-blocks
+rr2_gle01	_glIndexi_Exec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 0	rotboth 0	blocks 2/2	uncov -	rot-both-normal<20;rot-DT<20
+rr2_gle01	_glIndexs_Exec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 0	rotboth 0	blocks 2/2	uncov -	rot-both-normal<20;rot-DT<20
+rr2_gle01	_glIndexub_Exec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 6	blocks 2/2	uncov -	rot-both-normal<20
+rr2_gle01	_glSecondaryColor3b_Exec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 4	blocks 2/2	uncov -	rot-both-normal<20
+rr2_gle01	_glSecondaryColor3s_Exec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 11	blocks 2/2	uncov -	rot-both-normal<20
+rr2_gle01	_glSecondaryColor3i_Exec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 7	blocks 2/2	uncov -	rot-both-normal<20
+rr2_gle01	_glSecondaryColor3ub_Exec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 7	blocks 2/2	uncov -	rot-both-normal<20
+rr2_gle02	_glSecondaryColor3us_Exec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 8	blocks 2/2	uncov -	rot-both-normal<20
+rr2_gle02	_glSecondaryColor3ui_Exec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 14	blocks 2/2	uncov -	rot-both-normal<20
+rr2_gle02	_glLogicOp_Exec	100	stock-normal 100/100	realDT 100	sameDT 0	rotDT 100	rotboth 100	blocks 4/8	uncov 6d944,6d950,6d95c,6d968	real-DT(r3-only or other: see dtclass);uncovered-blocks
+rr2_gle02	_glMapGrid2d_Exec	100	stock-normal 100/100	realDT 100	sameDT 0	rotDT 100	rotboth 100	blocks 5/10	uncov 75dd8,75de0,75de8,75df4,75e00	real-DT(r3-only or other: see dtclass);uncovered-blocks
+rr2_gle02	_glNormal3b_Exec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 2	blocks 2/2	uncov -	rot-both-normal<20
+rr2_gle02	_glNormal3iv_Exec	100	stock-normal 19/100	realDT 0	sameDT 0	rotDT 100	rotboth 19	blocks 2/2	uncov -	stock-normal<20;rot-both-normal<20
+rr2_gle02	_glNormal3s_Exec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 7	blocks 2/2	uncov -	rot-both-normal<20
+rr2_gle02	_glPixelZoom_Exec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 0	rotboth 0	blocks 4/11	uncov 7e0ac,7e0c4,7e0d0,7e0d8,7e0ec,7e0f8	rot-both-normal<20;rot-DT<20;uncovered-blocks
+rr2_gle02	_glPolygonOffset_Exec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 100	blocks 3/4	uncov 7f320	uncovered-blocks
+rr2_gle02	_glCompressedTexImage1D_Exec	100	stock-normal 100/100	realDT 100	sameDT 0	rotDT 100	rotboth 100	blocks 6/8	uncov 92158,92164	real-DT(r3-only or other: see dtclass);uncovered-blocks
+rr2_gle02	_glCompressedTexSubImage1D_Exec	100	stock-normal 100/100	realDT 100	sameDT 0	rotDT 100	rotboth 14	blocks 6/8	uncov 92d6c,92d78	real-DT(r3-only or other: see dtclass);rot-both-normal<20;uncovered-blocks
+rr2_gle02	_glTexCoord1dv_Exec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 16	rotboth 16	blocks 1/1	uncov -	rot-both-normal<20;rot-DT<20
+rr2_gle02	_glTexCoord1i_Exec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 6	blocks 2/2	uncov -	rot-both-normal<20
+rr2_gle02	_glTexCoord2i_Exec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 4	blocks 2/2	uncov -	rot-both-normal<20
+rr2_gle02	_glTexCoord3i_Exec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 11	blocks 2/2	uncov -	rot-both-normal<20
+rr2_gle02	_glTexCoord4i_Exec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 7	blocks 2/2	uncov -	rot-both-normal<20
+rr2_gle02	_glTexCoord1s_Exec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 7	blocks 2/2	uncov -	rot-both-normal<20
+rr2_gle02	_glTexCoord2s_Exec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 9	blocks 2/2	uncov -	rot-both-normal<20
+rr2_gle03	_glTexCoord4s_Exec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 8	blocks 2/2	uncov -	rot-both-normal<20
+rr2_gle03	_glTexCoord4sv_Exec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 18	blocks 2/2	uncov -	rot-both-normal<20
+rr2_gle03	_glMultiTexCoord1dv_Exec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 18	rotboth 18	blocks 1/1	uncov -	rot-both-normal<20;rot-DT<20
+rr2_gle03	_glMultiTexCoord1i_Exec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 3	blocks 2/2	uncov -	rot-both-normal<20
+rr2_gle03	_glMultiTexCoord2i_Exec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 4	blocks 2/2	uncov -	rot-both-normal<20
+rr2_gle03	_glMultiTexCoord3i_Exec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 8	blocks 2/2	uncov -	rot-both-normal<20
+rr2_gle03	_glMultiTexCoord4i_Exec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 10	blocks 2/2	uncov -	rot-both-normal<20
+rr2_gle03	_glMultiTexCoord1s_Exec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 5	blocks 2/2	uncov -	rot-both-normal<20
+rr2_gle03	_glMultiTexCoord2s_Exec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 3	blocks 2/2	uncov -	rot-both-normal<20
+rr2_gle03	_glMultiTexCoord3s_Exec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 6	blocks 2/2	uncov -	rot-both-normal<20
+rr2_gle03	_glMultiTexCoord4s_Exec	100	stock-normal 100/100	realDT 0	sameDT 0	rotDT 100	rotboth 6	blocks 2/2	uncov -	rot-both-normal<20
+rr2_gle03	_glTexGeni_Exec	100	stock-normal 100/100	realDT 100	sameDT 0	rotDT 100	rotboth 5	blocks 3/3	uncov -	real-DT(r3-only or other: see dtclass);rot-both-normal<20
+rr2_gle03	_glTexGeniv_Exec	100	stock-normal 100/100	realDT 100	sameDT 0	rotDT 100	rotboth 49	blocks 3/3	uncov -	real-DT(r3-only or other: see dtclass)
+rr2_gle03	_glWeightsvARB_Exec	100	stock-normal 100/100	realDT 55	sameDT 0	rotDT 55	rotboth 55	blocks 10/10	uncov -	real-DT(r3-only or other: see dtclass)
+rr2_gle03	_glWeightfvARB_Exec	100	stock-normal 100/100	realDT 49	sameDT 0	rotDT 49	rotboth 49	blocks 9/9	uncov -	real-DT(r3-only or other: see dtclass)
+rr2_gle03	_glWeightdvARB_Exec	100	stock-normal 100/100	realDT 48	sameDT 0	rotDT 50	rotboth 50	blocks 9/9	uncov -	real-DT(r3-only or other: see dtclass)
+rr2_gle03	_glWeightubvARB_Exec	100	stock-normal 89/100	realDT 48	sameDT 0	rotDT 48	rotboth 48	blocks 9/10	uncov ab724	real-DT(r3-only or other: see dtclass);uncovered-blocks
+rr2_gle03	_glWeightusvARB_Exec	100	stock-normal 100/100	realDT 56	sameDT 0	rotDT 58	rotboth 58	blocks 10/10	uncov -	real-DT(r3-only or other: see dtclass)
+rr2_gle03	_glWeightuivARB_Exec	100	stock-normal 100/100	realDT 56	sameDT 0	rotDT 69	rotboth 41	blocks 10/10	uncov -	real-DT(r3-only or other: see dtclass)
+rr2_gle03	_glVertexAttrib1sARB_Exec	100	stock-normal 65/100	realDT 22	sameDT 0	rotDT 22	rotboth 22	blocks 10/10	uncov -	real-DT(r3-only or other: see dtclass)
+rr2_gle03	_glVertexAttrib2sARB_Exec	100	stock-normal 69/100	realDT 19	sameDT 0	rotDT 69	rotboth 9	blocks 10/10	uncov -	real-DT(r3-only or other: see dtclass);rot-both-normal<20
