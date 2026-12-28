@@ -1,0 +1,1 @@
+GLDriver 12 pinned rows (rawless_sample40_dec20.tsv), j174b plain rz ledger (head addresses from nm of 20782dd9), fresh SEEDOFF 7000, 100 trials: real DT 0 for all 12 (no divergence); 2/12 pass every credit gate in this weaker plain harness; the rest fail control/coverage gates only (rot both-normal, stock-normal, 2 short blocks) - not credit, not divergence.

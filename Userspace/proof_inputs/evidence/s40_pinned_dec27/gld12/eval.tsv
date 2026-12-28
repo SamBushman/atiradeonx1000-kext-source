@@ -1,0 +1,13 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict
+IRInst__applyAbsModifier	100	0	66	0	85	51	4/5	10b318	fail
+_gldDestroyFramebuffer	100	0	100	0	100	0	5/5	-	fail
+Block__dtor_ea270	100	0	0	0	12	0	6/19	ea2a8,ea2b8,ea2d0,ea2e0,ea2f8,ea308	fail
+gldEmitViewportAndGuardBand	100	0	100	0	100	100	1/1	-	PASS
+arbIrPrintCcAndSaturateSuffix	100	0	100	0	100	0	16/16	-	fail
+arbEmitRecord3Src_op44	100	0	12	0	12	0	5/8	83e80,83e8c,83e94	fail
+IRInst__replaceExtraData	100	0	11	0	14	0	2/2	-	fail
+R520MachineAssembler__setRsColorFields	100	0	6	0	8	0	1/1	-	fail
+gldEmitScissorRegs	100	0	100	0	100	100	1/1	-	PASS
+LoopHeader__getKindName	100	0	100	0	100	27	3/4	e77dc	fail
+LoopRegister__deleting_dtor	100	0	19	0	100	19	3/3	-	fail
+LoopIndexedConstSet__dtor	100	0	100	0	100	16	2/2	-	fail

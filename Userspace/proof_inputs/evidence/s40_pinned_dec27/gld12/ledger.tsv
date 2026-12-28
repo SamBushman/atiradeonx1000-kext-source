@@ -1,0 +1,13 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b090
+1	IRInst__applyAbsModifier	10b2dc	11f390	80	ppni	v
+2	_gldDestroyFramebuffer	7cf0	6ab0	96	pn	i
+3	Block__dtor_ea270	ea270	fd6a0	304	p	v
+4	gldEmitViewportAndGuardBand	4dd40	513d0	116	pp	i
+5	arbIrPrintCcAndSaturateSuffix	c930	b190	284	pnnn	i
+6	arbEmitRecord3Src_op44	83e10	88d50	692	pnnpnnppnnppnnpp	v
+7	IRInst__replaceExtraData	1044e0	117d10	60	pip	i
+8	R520MachineAssembler__setRsColorFields	19f094	1b8e40	56	pniii	v
+9	gldEmitScissorRegs	4dd10	513a0	40	pp	i
+10	LoopHeader__getKindName	e77c0	f8fc0	52	pnnn	i
+11	LoopRegister__deleting_dtor	1d7c18	1c40e0	72	pnnn	i
+12	LoopIndexedConstSet__dtor	1d80f0	1c4400	68	pnnn	i
