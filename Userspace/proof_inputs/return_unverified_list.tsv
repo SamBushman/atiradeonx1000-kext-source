@@ -88,14 +88,11 @@ GLDriver	setSelectedConstantWord
 GLDriver	vec4StoreAtIndex
 GLEngine	_glAlphaFunc_ListExec
 GLEngine	_glBindProgramARB_ListExec
-GLEngine	_glBlendColor_Exec
 GLEngine	_glBlendEquation_Exec
 GLEngine	_glBlendFuncSeparate_Exec
-GLEngine	_glClearAccum_Exec
 GLEngine	_glClearAccum_ListExec
 GLEngine	_glClearColor_Exec
 GLEngine	_glClearDepth_Exec
-GLEngine	_glClearIndex_Exec
 GLEngine	_glClearIndex_ListExec
 GLEngine	_glClearStencil_ListExec
 GLEngine	_glColorTableParameteriv_ListExec
@@ -129,7 +126,6 @@ GLEngine	_glLightfv_ListExec
 GLEngine	_glLighti_ListExec
 GLEngine	_glLightiv_ListExec
 GLEngine	_glLineStipple_ListExec
-GLEngine	_glLineWidth_Exec
 GLEngine	_glListBase_ListExec
 GLEngine	_glLoadMatrixd_ListExec
 GLEngine	_glLoadMatrixf_ListExec
@@ -165,12 +161,10 @@ GLEngine	_glPixelMapfv_ListExec
 GLEngine	_glPixelMapuiv_ListExec
 GLEngine	_glPixelMapusv_ListExec
 GLEngine	_glPixelTransferi_ListExec
-GLEngine	_glPixelZoom_Exec
 GLEngine	_glPixelZoom_ListExec
 GLEngine	_glPointParameterivARB_ListExec
 GLEngine	_glPointSize_ListExec
 GLEngine	_glPolygonMode_ListExec
-GLEngine	_glPolygonOffset_Exec
 GLEngine	_glPolygonOffset_ListExec
 GLEngine	_glPopName_ListExec
 GLEngine	_glPrioritizeTextures_ListExec
@@ -188,9 +182,7 @@ GLEngine	_glRasterPos4sv_Comp
 GLEngine	_glReadBuffer_ListExec
 GLEngine	_glSampleCoverage_ListExec
 GLEngine	_glSamplePass_ListExec
-GLEngine	_glScissor_ListExec
 GLEngine	_glSecondaryColor3_ListExec
-GLEngine	_glSecondaryColor3i_Exec
 GLEngine	_glShadeModel_Exec
 GLEngine	_glShadeModel_ListExec
 GLEngine	_glStencilFuncSeparateATI_ListExec

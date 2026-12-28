@@ -188,3 +188,11 @@ GLDriver	LoopFooter__getKindName
 GLDriver	laneBytes__mapTwoThreeToOne
 GLDriver	laneMask__fromSelectBytes
 GLDriver	laneMask__fromUsedLanes
+GLEngine	_glBlendColor_Exec
+GLEngine	_glClearAccum_Exec
+GLEngine	_glClearIndex_Exec
+GLEngine	_glLineWidth_Exec
+GLEngine	_glPixelZoom_Exec
+GLEngine	_glPolygonOffset_Exec
+GLEngine	_glScissor_ListExec
+GLEngine	_glSecondaryColor3i_Exec
