@@ -1,73 +1,116 @@
-import struct
+"""r3 liveness after a call. NO exception swallowing anywhere: any capstone/decoding problem raises."""
+import struct, collections
 from capstone import *
 md=Cs(CS_ARCH_PPC,CS_MODE_32|CS_MODE_BIG_ENDIAN); md.detail=True
-R3=None
-def regnum(i,op):
-    n=i.reg_name(op.reg); return n
-NOWRITE=('st','cmp','mt','tw','dcb','icb','sync','isync','eieio','b','cr','mcr')   # op0 is a source
+SRC_FIRST=('st','cmp','mt','tw','dcb','icb','sync','isync','eieio','cr','mcr')
+def dis1(w,addr):
+    got=list(md.disasm(struct.pack('>I',w),addr))
+    return got[0] if got else None
 def rw(i):
-    """returns (reads_r3, writes_r3) for one non-branch instruction"""
-    m=i.mnemonic; ops=i.operands
-    names=[]
-    for o in ops:
+    """(reads_r3, writes_r3) for one NON-branch instruction"""
+    m=i.mnemonic; names=[]
+    for o in i.operands:
         if o.type==1: names.append(('r',i.reg_name(o.reg)))
-        elif o.type==3: names.append(('m',i.reg_name(o.mem.base) if o.mem.base else None,i.reg_name(o.mem.index) if getattr(o.mem,'index',0) else None))
+        elif o.type==3:
+            base=i.reg_name(o.mem.base) if o.mem.base else None
+            idx=i.reg_name(o.mem.index) if getattr(o.mem,'index',0) else None
+            names.append(('m',base,idx))
         else: names.append(('i',None))
-    reads=False; writes=False
-    if m in ('lmw',):
-        if names and names[0][0]=='r' and names[0][1].startswith('r'):
-            try: n=int(names[0][1][1:]); writes=n<=3
-            except: pass
-        if len(names)>1 and names[1][0]=='m' and names[1][1]=='r3': reads=True
+    reads=writes=False
+    if m=='lmw':
+        n=int(names[0][1][1:]); writes=n<=3
+        if names[1][0]=='m' and names[1][1]=='r3': reads=True
         return reads,writes
     if m=='stmw':
-        try:
-            n=int(names[0][1][1:]); reads=n<=3
-        except: pass
-        if len(names)>1 and names[1][0]=='m' and names[1][1]=='r3': reads=True
+        n=int(names[0][1][1:]); reads=n<=3
+        if names[1][0]=='m' and names[1][1]=='r3': reads=True
         return reads,writes
-    src_first=any(m.startswith(p) for p in ('st','cmp','mt','tw','dcb','icb','sync','isync','eieio','cr','mcr')) and not m.startswith(('stw',)) or m.startswith(('stw','stb','sth','stf','stm','mtctr','mtlr','mtspr','mtcrf','mtfsf'))
+    src_first=m.startswith(SRC_FIRST)
     for k,nm in enumerate(names):
-        if nm[0]=='r':
-            if nm[1]=='r3':
-                if k==0 and not src_first: writes=True
-                else: reads=True
+        if nm[0]=='r' and nm[1]=='r3':
+            if k==0 and not src_first: writes=True
+            else: reads=True
         elif nm[0]=='m':
             if nm[1]=='r3' or nm[2]=='r3': reads=True
-            if m.endswith('u') or m.endswith('ux'):
-                if nm[1]=='r3': writes=True
-    # instructions like 'rlwimi r3,...' read dest too; ignore
+            if (m.endswith('u') or m.endswith('ux')) and nm[1]=='r3': writes=True
     if m.startswith(('rlwimi','insrwi','inslwi')) and writes: reads=True
     return reads,writes
-def classify(words,lo,k,maxn=80):
-    """after a call at word index k: does any path read r3 before it is written? returns READ/CALL-LIVE/returned/overwritten/window-end"""
-    seen=set(); stack=[k+1]; res=set(); n=0
-    while stack and n<400:
-        j=stack.pop()
-        steps=0
-        while 0<=j<len(words) and steps<maxn and j not in seen:
-            seen.add(j); n+=1; steps+=1
-            w=words[j]; got=list(md.disasm(struct.pack('>I',w),lo+4*j))
-            if not got: res.add('invalid'); break
-            i=got[0]; m=i.mnemonic
-            if m=='blr': res.add('returned'); break
-            if m in('bl','bla','bctrl','blrl'): res.add('CALL-LIVE'); break
-            if m=='bctr': res.add('indirect-jump'); break
-            if m in('b','ba'):
-                t=int(i.op_str,16); jt=(t-lo)//4
-                if abs(jt-j)>200: res.add('tail-jump'); break
-                j=jt; continue
-            if m.startswith('b'):    # conditional
-                try:
-                    t=int(i.op_str.split(',')[-1].strip(),16); jt=(t-lo)//4
-                    if abs(jt-j)<=200: stack.append(jt)
-                    else: res.add('tail-jump')
-                except Exception: pass
-                j+=1; continue
+def decode_branch(w,addr):
+    """returns None if not a branch, else dict(kind,link,always,target)"""
+    op=w>>26
+    if op==18:
+        d=w&0x3fffffc; d=d-0x4000000 if d&0x2000000 else d
+        t=d if w&2 else (addr+d)&0xffffffff
+        return dict(kind='b',link=bool(w&1),always=True,target=t)
+    if op==16:
+        d=w&0xfffc; d=d-0x10000 if d&0x8000 else d
+        t=d if w&2 else (addr+d)&0xffffffff
+        bo=(w>>21)&31
+        return dict(kind='bc',link=bool(w&1),always=bool(bo&0x14==0x14),target=t)
+    if op==19 and ((w>>1)&0x3ff) in (16,528):
+        bo=(w>>21)&31
+        return dict(kind='lr' if ((w>>1)&0x3ff)==16 else 'ctr',link=bool(w&1),always=bool(bo&0x14==0x14),target=None)
+    return None
+def classify(words,lo,k,maxn=80,near=200):
+    """paths after the call at word index k. returns set of: READ, overwritten, returned, CALL-LIVE, tail-jump, indirect-jump, window-end, invalid"""
+    seen=set(); stack=[k+1]; res=set(); budget=0
+    while stack:
+        j=stack.pop(); steps=0
+        while True:
+            if not (0<=j<len(words)): res.add('window-end'); break
+            if j in seen: break
+            if steps>=maxn: res.add('window-end'); break
+            seen.add(j); steps+=1; budget+=1
+            w=words[j]; addr=lo+4*j
+            br=decode_branch(w,addr)
+            if br:
+                if br['link']:           # call (unconditional or conditional): r3 may be an argument
+                    res.add('CALL-LIVE')
+                    if br['always']: break
+                    j+=1; continue
+                if br['kind']=='lr':
+                    res.add('returned')
+                    if br['always']: break
+                    j+=1; continue
+                if br['kind']=='ctr':
+                    res.add('indirect-jump')
+                    if br['always']: break
+                    j+=1; continue
+                jt=(br['target']-lo)//4
+                if abs(jt-j)>near:
+                    res.add('tail-jump')
+                    if br['always']: break
+                    j+=1; continue
+                if br['always']: j=jt; continue
+                stack.append(jt); j+=1; continue
+            i=dis1(w,addr)
+            if i is None: res.add('invalid'); break
             r,wr=rw(i)
             if r: res.add('READ'); break
             if wr: res.add('overwritten'); break
             j+=1
-        else:
-            if steps>=maxn: res.add('window-end')
     return res
+def build_tg(words,lo):
+    tg=collections.defaultdict(list)
+    for k,w in enumerate(words):
+        if (w>>26)==18 and not (w&2):
+            d=w&0x3fffffc; d=d-0x4000000 if d&0x2000000 else d
+            tg[(lo+4*k+d)&0xffffffff].append((k,'bl' if w&1 else 'b'))
+    return tg
+def kinds_for(words,lo,tg,a):
+    kinds=collections.Counter()
+    for k,m in tg.get(a,[]):
+        if m=='b': kinds['tail-in(caller returns it)']+=1; continue
+        R=classify(words,lo,k)
+        if 'READ' in R: res='READ'
+        elif R&{'CALL-LIVE','invalid'}: res='call-live'
+        elif R&{'returned','tail-jump','indirect-jump','window-end'}: res='returned/unresolved'
+        else: res='overwritten'
+        kinds[res]+=1
+    return kinds
+def klass(kinds,refs):
+    if kinds.get('READ'): return 'READ-NEEDS-RERUN'
+    if kinds.get('returned/unresolved') or kinds.get('call-live') or any(k.startswith('tail-in') for k in kinds): return 'CHAINED-UNRESOLVED(rerun i)'
+    if not kinds and refs==0: return 'NO-REFS-UNKNOWN(rerun i)'
+    if not kinds: return 'SLOT-ONLY(inclusive candidate)'
+    return 'NO-READ(inclusive candidate)'
