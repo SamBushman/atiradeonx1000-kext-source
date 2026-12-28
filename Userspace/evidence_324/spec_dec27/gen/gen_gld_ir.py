@@ -37,6 +37,7 @@ type FM_TARGET 0x80 share
   ptr 0x0 FM_TVT
   pick 0x2c 1 100
 type FM_PROG 0x4000 share
+  ptr 0x8 FM_COMP
   pick 0x30 0 1 0x2000 0x4000 0x10000 0x6000
   pick 0xa8 0 1 100
   set 0x3a0 0
@@ -363,6 +364,8 @@ for c in rows:
             elif i==0 and C in('Compiler','Scheduler'): out.append('  arg 0 ptr FM_COMP')
             elif ptr_names.match(p): out.append('  arg %d ptr FM_IRI'%i)
             elif p in('compiler','compilerCtx','ctx','compilerContext'): out.append('  arg %d ptr FM_COMP'%i)
+            elif p in('program','pass') and C=='Program': out.append('  arg %d ptr FM_PROG'%i)
+            elif re.match(r'^(ilRegisterType|registerFileKind|registerIndex|tempIndex|destVRegId|vregId|scopeId)$',p): out.append('  arg %d pick 0 1 2 3 4 5 6 7'%i)
             elif p=='program': out.append('  arg %d ptr FM_PROG'%i)
             elif p in('block','blockPtr'): out.append('  arg %d ptr FM_BLOCK'%i)
             elif re.search(r'(Reg|reg|vreg|operandRef|ref)$',p) and '*' in ptype: out.append('  arg %d ptr FM_VREG'%i)
