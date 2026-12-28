@@ -1,0 +1,1 @@
+Repeat j395 (200 trials, same spec, pairs p2/p3): VR ctor 1248a0 and 1248ec stock-normal 200, rot both-normal 200, 3/3 blocks. Stock status/r3 identical head vs rot on the same 100 trial ids (j396).
