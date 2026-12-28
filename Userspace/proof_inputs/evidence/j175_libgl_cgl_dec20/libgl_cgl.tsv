@@ -1,0 +1,3 @@
+#anchor	_glAccum	92f2ab84	3ff0
+0	_CGLSetCurrentContext	92f279e4	ee0	96	p	i
+1	_CGLGetCurrentContext	92f27a74	f60	168	-	i
