@@ -8,3 +8,10 @@ Tool audit_run.py (gates recomputed from the run's .out files: head 0 DT, same 0
 - _glProgramLocalParameter4dvARB_CompExec: rotboth 2/100 (<20): correctly NOT credited (NOT-ESTABLISHED).
 Note: the repo has only legs/spec for f186 (raw .out/ledger/covout remain on the G5); recommend copying head.out/rot.out/ledger.tsv/covout.txt into runs/gleng_h7_f186_f138 so the credit is reproducible from the repo.
 RESULT: PASS for all 17+12+1+3 strict credits; inclusive 10 rows confirmed.
+
+## Addendum: 59db22133 (j186 fam1 + e00; strict 3103 -> 3124)
+Raw outs from the repo runs/gleng_h7_f186_{fam1,e00} (head.out.full), same gates (audit_run2.py).
+- fam1: 16/16 strict credits PASS (End, EvalCoord1d/2d/1dv/1fv/2dv/2fv, Color3ubv/4ubv/4ub/3fv, Indexfv, TexCoord1fv, WindowPos2dv/2iv/2sv _CompExec): head 0, same 0, stock-normal ≥25, rotboth ≥25 (min Color3fv 25, Color4ub 27), all true-extent blocks hit, sigdecl ok, ret i. Correctly not credited: _glSetFenceAPPLE_CompExec (rotboth 3), _glDrawRangeElementArrayAPPLE_CompExec (rotboth 1).
+- e00: 5 strict... 5/5 PASS (Color3dv/3ubv/4dv/4ubv/4ub _Exec): rot 100, rotboth ≥28, blocks 2/2.
+- 4 D38-wider inclusive rows (_glMapGrid1f/_glConvolutionParameteri/_glMaterialfv_CompExec, _glDrawRangeElements_IMM_Exec): CONFIRMED r3-only: every head DT trial (100/100/100/63) has equal status and digest. Stock r3 = ctx (0x50001000) in all; rebuilt r3 = 0x50008574 (ctx+0x7574) in most trials, but _glMapGrid1f_CompExec also shows rebuilt r3 = 0x80000001/2/3 and 0x80001700 (32/100) — a forwarded callee leftover varying with the arguments (GL-error-like constants), still digest-equal and unread (CompExec: 0 direct callers, 1 dispatch-slot ref; vexit_classification priority 3). One IMM_Exec trial: stock 0, rebuilt ctx. Inclusive line only, as ledgered (DEVIATION-TESTED).
+RESULT: PASS (21 strict, 4 inclusive).
