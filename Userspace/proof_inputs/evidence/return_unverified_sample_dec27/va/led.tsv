@@ -1,0 +1,11 @@
+#anchor	_AVACreateRenderer	2100	14b4
+0	_AVACreateRendererDVDExt	2450	1b20	164	p	i	-
+1	_AVAGetRendererInfo	2500	1c4c	108	p	i	-
+2	ava_delete_image	2930	2560	132	ppn	i	-
+3	ava_emit_register_data	9930	12358	80	pnpn	i	-
+4	ava_get_driver_name	9670	11e5c	28	-	i	-
+5	ava_get_image_descs	3830	4768	136	pp	i	-
+6	ava_push_reservation_word	7760	cfac	204	pin	i	-
+7	ava_queue_display	4a10	6e60	296	pppp	i	-
+8	ava_set_macrovision	5280	81ec	108	pi	i	-
+9	ava_wait_for_stamps	2d00	2ce8	120	pin	i	-

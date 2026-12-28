@@ -1,0 +1,8 @@
+#anchor	_ATIRadeonX1000GAFactory	22d0	2a28
+0	_ATIRadeonX1000GAFactory	22d0	2a28	324	ii	i	-
+1	__AddRef	1b80	1b1c	20	p	i	-
+2	__GetBeamPosition	2200	288c	104	pip	i	-
+3	__Probe	1950	17ac	16	iiip	i	-
+4	__SwapSurface	18c0	16b4	128	nipp	i	-
+5	__UnlockSurface	1820	1590	144	pipp	i	-
+6	__WaitComplete	3ea0	6350	140	pi	i	-
