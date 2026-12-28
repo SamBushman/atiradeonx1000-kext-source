@@ -447,6 +447,21 @@ def main():
         if not cred: return nc
         NBCL[0] += 1
         return (nc[0], nc[1] + len(cred), ','.join(keep) or '-', nc[3])
+    LEDGER_LAYOUTS = collections.Counter()
+    def ledger_ret(x, run_id):
+        """ret type of a run-ledger row, mapped by layout (self-test, coordinator Dec 28): layouts are
+        A: 7 cols  id name stock head size args ret      (ret in v/i/d/-)
+        B: 8 cols  id name stock head size args ret ctx  (ret in v/i/d/-; trailing col = ctx/rot spec such as '-' or '0:4884')
+        C: 7 cols  id name stock head size args ctx      (col 6 is a ctx spec like '4:80'; no ret column -> '-')
+        any other layout aborts the run (never guess a column)."""
+        n = len(x)
+        if n in (7, 8) and x[6] in ('v', 'i', 'd', '-'):
+            LEDGER_LAYOUTS['A(7 cols, ret=col7)' if n == 7 else 'B(8 cols, ret=col7, trailing ctx col)'] += 1
+            return x[6]
+        if n == 7 and re.fullmatch(r'\d+:[0-9a-fA-F]+(,\d+:[0-9a-fA-F]+)*', x[6]):
+            LEDGER_LAYOUTS['C(7 cols, col7 is a ctx spec, no ret column)'] += 1
+            return '-'
+        sys.exit('proof_ledger: ledger layout self-test FAILED: run %s row %s has %d columns and col7 %r: cannot map the ret column by layout' % (run_id, x[:2], n, x[6] if n > 6 else None))
     RETNEED = {}
     RETREFUSED = []
     SIGREFUSED = []
@@ -486,7 +501,7 @@ def main():
                 globals()['_DASHREF'] = _dr
             for x in sl:
                 nd = RETNEED.get((corpus, x[1]))
-                _rt = x[6] if len(x) > 7 else x[-1]   # ret-type column; 8-column ledgers carry a trailing non-type column
+                _rt = ledger_ret(x, run_id)   # ret column mapped by layout (self-test)
                 if (nd in ('i', 'd') and (_rt == 'v' or (_rt == '-' and (corpus, x[1]) in _dr))) or (nd == 'd' and _rt == 'i'):   # reverse check (coordinator Dec 20): typed i where stock returns a double in f1
                     retref.add(x[1])
             if retref:
@@ -1022,6 +1037,7 @@ def main():
             if _f is not None and _f['state'] in CLOSED:
                 if q[2].startswith('definite'): RV_D += 1
                 elif q[2].startswith('unresolved'): RV_U += 1
+    print('  ledger layouts found by the ret-column self-test (all mapped): %s' % ', '.join('%s x %d' % kv for kv in sorted(LEDGER_LAYOUTS.items())))
     print('  strict rows with unmeasured-return runs under review: %d (definite) + %d (unresolved)  (return_review_rows.tsv; coordinator Dec 28)' % (RV_D, RV_U))
     print('  strict %d + DEVIATION-TESTED %d = %d' % (sum(1 for f in fn.values() if f['state'] in CLOSED), nc.get('DEVIATION-TESTED', 0), sum(1 for f in fn.values() if f['state'] in CLOSED) + nc.get('DEVIATION-TESTED', 0)))
 
