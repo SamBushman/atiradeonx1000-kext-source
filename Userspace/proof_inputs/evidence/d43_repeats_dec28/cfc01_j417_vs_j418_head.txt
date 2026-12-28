@@ -1,0 +1,15 @@
+_gleInterpolClipNO0000             common 200  stock st diff   0 r3 diff   0 dg diff   0 args diff   0
+_gleInterpolClipNO0010             common 200  stock st diff   0 r3 diff   0 dg diff   0 args diff   0
+_gleInterpolClipNO0100             common 200  stock st diff   0 r3 diff   0 dg diff   0 args diff   0
+_gleInterpolClipNO0100w            common 200  stock st diff   0 r3 diff   0 dg diff   0 args diff   0
+_gleInterpolClipNO0110             common 200  stock st diff   0 r3 diff   0 dg diff   0 args diff   0
+_gleInterpolClipNO0110w            common 200  stock st diff   0 r3 diff   0 dg diff   0 args diff   0
+_gleInterpolClipNO0200             common 200  stock st diff   0 r3 diff   0 dg diff   0 args diff   0
+_gleInterpolClipNO0200w            common 200  stock st diff   0 r3 diff   0 dg diff   0 args diff   0
+_gleInterpolClipNO0210             common 200  stock st diff   0 r3 diff   0 dg diff   0 args diff   0
+_gleInterpolClipNO0210w            common 200  stock st diff   0 r3 diff   0 dg diff   0 args diff   0
+_gleInterpolClipNO1000             common 200  stock st diff   0 r3 diff   0 dg diff   0 args diff   0
+_gleInterpolClipNO1001             common 200  stock st diff   0 r3 diff   0 dg diff   0 args diff   0
+_gleInterpolClipNO1010             common 200  stock st diff   0 r3 diff   0 dg diff   0 args diff   0
+_gleInterpolClipNO1011             common 200  stock st diff   0 r3 diff   0 dg diff   0 args diff   0
+_gleInterpolClipNO1100             common 200  stock st diff   0 r3 diff   0 dg diff   0 args diff   0
