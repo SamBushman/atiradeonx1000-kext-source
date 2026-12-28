@@ -1,0 +1,47 @@
+image 6a22a35c
+_glTexImage3D_CompExec                           ret i pc iiiiiiiiiii hd 0 sd 0 rot 21/21/100 blocks 2/2 PASS
+_glTexSubImage1D_CompExec                        ret i pc iiiiiiii hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glTexSubImage2D_FlushExec                       ret i pc iiiiiiiiii hd 100 sd 0 rot 62/62/100 blocks 2/2 FAIL headDT
+_glTexSubImage2D_CompExec                        ret i pc iiiiiiiiii hd 0 sd 0 rot 41/41/100 blocks 2/2 PASS
+_glTexSubImage3D_CompExec                        ret i pc iiiiiiiiiiii hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glVertex4d_Comp                                 ret i pc idddd hd 0 sd 0 rot 0/0/100 blocks 6/6 FAIL rotDT=0;rotboth=0
+_glVertex4f_Comp                                 ret i pc idddd hd 0 sd 0 rot 100/100/100 blocks 6/6 PASS
+_glDrawArrays_STD_Exec                           ret i pc iiiidddddddd hd 0 sd 0 rot 100/100/100 blocks 3/3 PASS
+_glDrawElements_CompExec                         ret i pc iiiii hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glDrawRangeElements_CompExec                    ret i pc iiiiiii hd 100 sd 0 rot 57/0/100 blocks 2/2 FAIL headDT;rotboth=0
+_glMultiDrawRangeElementArrayAPPLE_CompExec      ret i pc iiiiiii hd 0 sd 0 rot 66/12/48 blocks 2/2 FAIL rotboth=12
+_glMultiDrawArrays_CompExec                      ret i pc iiiii hd 0 sd 0 rot 65/8/49 blocks 2/2 FAIL rotboth=8
+_glMultiDrawElements_CompExec                    ret i pc iiiiii hd 0 sd 0 rot 88/33/49 blocks 2/2 PASS
+_glWeightbvARB_CompExec                          ret i pc nnn hd 57 sd 0 rot 57/57/94 blocks 2/2 FAIL headDT
+_glWeightsvARB_CompExec                          ret i pc nnn hd 48 sd 0 rot 48/48/92 blocks 2/2 FAIL headDT
+_glWeightivARB_CompExec                          ret i pc nnn hd 49 sd 0 rot 49/49/93 blocks 2/2 FAIL headDT
+_glWeightfvARB_CompExec                          ret i pc iii hd 52 sd 0 rot 52/52/93 blocks 2/2 FAIL headDT
+_glWeightdvARB_CompExec                          ret i pc nnn hd 50 sd 0 rot 50/50/96 blocks 2/2 FAIL headDT
+_glWeightubvARB_CompExec                         ret i pc nnn hd 48 sd 0 rot 48/48/95 blocks 2/2 FAIL headDT
+_glWeightusvARB_CompExec                         ret i pc nnn hd 52 sd 0 rot 53/53/93 blocks 2/2 FAIL headDT
+_glWeightuivARB_CompExec                         ret i pc nnn hd 48 sd 0 rot 100/95/95 blocks 2/2 FAIL headDT
+_glVertexBlendARB_CompExec                       ret i pc ii hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glBindVertexArrayEXT_CompExec                   ret i pc ii hd 0 sd 0 rot 100/73/100 blocks 2/2 PASS
+_glVertexAttrib1sARB_CompExec                    ret i pc iii hd 22 sd 0 rot 72/72/72 blocks 2/2 FAIL headDT
+_glVertexAttrib1fARB_CompExec                    ret i pc iid hd 0 sd 0 rot 70/70/70 blocks 2/2 PASS
+_glVertexAttrib1dARB_CompExec                    ret i pc iid hd 0 sd 0 rot 78/78/78 blocks 2/2 PASS
+_glVertexAttrib2sARB_CompExec                    ret i pc iiii hd 22 sd 0 rot 83/83/83 blocks 2/2 FAIL headDT
+_glVertexAttrib2fARB_Exec                        ret i pc iidd hd 0 sd 0 rot 82/82/82 blocks 9/9 PASS
+_glVertexAttrib2fARB_CompExec                    ret i pc iidd hd 0 sd 0 rot 72/72/72 blocks 2/2 PASS
+_glVertexAttrib2dARB_CompExec                    ret i pc iidd hd 0 sd 0 rot 76/76/76 blocks 2/2 PASS
+_glVertexAttrib3sARB_CompExec                    ret i pc iiiii hd 21 sd 0 rot 81/81/81 blocks 2/2 FAIL headDT
+_glVertexAttrib3fARB_Exec                        ret i pc iiddd hd 0 sd 0 rot 73/73/73 blocks 9/9 PASS
+_glVertexAttrib3fARB_CompExec                    ret i pc iiddd hd 0 sd 0 rot 70/70/70 blocks 2/2 PASS
+_glVertexAttrib3dARB_CompExec                    ret i pc iiddd hd 0 sd 0 rot 75/75/75 blocks 2/2 PASS
+_glVertexAttrib4sARB_CompExec                    ret i pc iiiiii hd 21 sd 0 rot 80/80/80 blocks 2/2 FAIL headDT
+_glVertexAttrib4fARB_Exec                        ret i pc iidddd hd 0 sd 0 rot 100/77/77 blocks 9/9 PASS
+_glVertexAttrib4fARB_Comp                        ret i pc iidddd hd 0 sd 0 rot 100/100/100 blocks 6/6 PASS
+_glVertexAttrib4dARB_Comp                        ret i pc iidddd hd 0 sd 0 rot 100/78/100 blocks 6/6 PASS
+_glVertexAttrib4NubARB_CompExec                  ret i pc iiiiii hd 0 sd 0 rot 79/20/79 blocks 2/2 PASS
+_glVertexAttrib1svARB_CompExec                   ret i pc iii hd 4 sd 0 rot 16/16/16 blocks 2/2 FAIL headDT;stock0=16;rotDT=16;rotboth=16
+_glVertexAttrib1dvARB_CompExec                   ret i pc iii hd 0 sd 0 rot 2/2/11 blocks 2/2 FAIL stock0=11;rotDT=2;rotboth=2
+_glVertexAttrib2fvARB_CompExec                   ret i pc iii hd 0 sd 0 rot 18/18/18 blocks 2/2 FAIL stock0=18;rotDT=18;rotboth=18
+_glVertexAttrib2dvARB_CompExec                   ret i pc iii hd 0 sd 0 rot 11/11/11 blocks 2/2 FAIL stock0=11;rotDT=11;rotboth=11
+_glVertexAttrib3svARB_CompExec                   ret i pc iii hd 3 sd 0 rot 20/20/20 blocks 2/2 FAIL headDT
+_glVertexAttrib3fvARB_CompExec                   ret i pc iii hd 0 sd 0 rot 9/9/9 blocks 2/2 FAIL stock0=9;rotDT=9;rotboth=9
+_glVertexAttrib3dvARB_CompExec                   ret i pc iii hd 0 sd 0 rot 100/19/19 blocks 2/2 FAIL stock0=19;rotboth=19

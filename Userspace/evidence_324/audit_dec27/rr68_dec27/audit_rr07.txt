@@ -1,0 +1,47 @@
+image 6a22a35c
+_glMultiTexCoord4dv_CompExec                     ret i pc iii hd 0 sd 0 rot 100/19/19 blocks 2/2 FAIL stock0=19;rotboth=19
+_glMultiTexCoord1f_CompExec                      ret i pc iid hd 0 sd 0 rot 94/94/100 blocks 2/2 PASS
+_glMultiTexCoord1fv_CompExec                     ret i pc iii hd 0 sd 0 rot 100/19/19 blocks 2/2 FAIL stock0=19;rotboth=19
+_glMultiTexCoord2f_CompExec                      ret i pc iidd hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glMultiTexCoord2fv_CompExec                     ret i pc iii hd 0 sd 0 rot 100/18/18 blocks 2/2 FAIL stock0=18;rotboth=18
+_glMultiTexCoord3f_CompExec                      ret i pc iiddd hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glMultiTexCoord3fv_CompExec                     ret i pc iii hd 0 sd 0 rot 100/24/24 blocks 2/2 PASS
+_glMultiTexCoord4f_Comp                          ret i pc iidddd hd 0 sd 0 rot 100/100/100 blocks 6/6 PASS
+_glMultiTexCoord4fv_CompExec                     ret i pc iii hd 0 sd 0 rot 100/15/15 blocks 2/2 FAIL stock0=15;rotboth=15
+_glMultiTexCoord1i_CompExec                      ret i pc iii hd 0 sd 0 rot 100/15/100 blocks 2/2 FAIL rotboth=15
+_glMultiTexCoord1iv_CompExec                     ret i pc iii hd 0 sd 0 rot 100/16/16 blocks 2/2 FAIL stock0=16;rotboth=16
+_glMultiTexCoord2i_CompExec                      ret i pc iiii hd 0 sd 0 rot 100/11/100 blocks 2/2 FAIL rotboth=11
+_glMultiTexCoord2iv_CompExec                     ret i pc iii hd 0 sd 0 rot 100/26/26 blocks 2/2 PASS
+_glMultiTexCoord3i_CompExec                      ret i pc iiiii hd 0 sd 0 rot 100/13/100 blocks 2/2 FAIL rotboth=13
+_glMultiTexCoord3iv_CompExec                     ret i pc iii hd 0 sd 0 rot 100/15/15 blocks 2/2 FAIL stock0=15;rotboth=15
+_glMultiTexCoord4i_CompExec                      ret i pc iiiiii hd 0 sd 0 rot 100/14/100 blocks 2/2 FAIL rotboth=14
+_glMultiTexCoord4iv_CompExec                     ret i pc iii hd 0 sd 0 rot 100/13/13 blocks 2/2 FAIL stock0=13;rotboth=13
+_glMultiTexCoord1s_CompExec                      ret i pc iii hd 0 sd 0 rot 100/21/100 blocks 2/2 PASS
+_glMultiTexCoord1sv_CompExec                     ret i pc iii hd 0 sd 0 rot 100/18/18 blocks 2/2 FAIL stock0=18;rotboth=18
+_glMultiTexCoord2s_CompExec                      ret i pc iiii hd 0 sd 0 rot 100/16/100 blocks 2/2 FAIL rotboth=16
+_glMultiTexCoord2sv_CompExec                     ret i pc iii hd 0 sd 0 rot 100/18/18 blocks 2/2 FAIL stock0=18;rotboth=18
+_glMultiTexCoord3s_CompExec                      ret i pc iiiii hd 0 sd 0 rot 100/23/100 blocks 2/2 PASS
+_glMultiTexCoord3sv_CompExec                     ret i pc iii hd 0 sd 0 rot 100/24/24 blocks 2/2 PASS
+_glMultiTexCoord4s_CompExec                      ret i pc iiiiii hd 0 sd 0 rot 100/17/100 blocks 2/2 FAIL rotboth=17
+_glMultiTexCoord4sv_CompExec                     ret i pc iii hd 0 sd 0 rot 100/18/18 blocks 2/2 FAIL stock0=18;rotboth=18
+_glCopyTexSubImage1D_CompExec                    ret i pc iiiiiii hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glCopyTexSubImage2D_CompExec                    ret i pc iiiiiiiii hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glCopyTexSubImage3D_CompExec                    ret i pc iiiiiiiiii hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glTexEnvf_CompExec                              ret i pc iiid hd 100 sd 0 rot 100/0/100 blocks 2/2 FAIL headDT;rotboth=0
+_glTexEnvfv_CompExec                             ret i pc iiii hd 12 sd 0 rot 100/12/12 blocks 2/2 FAIL headDT;stock0=12;rotboth=12
+_glTexEnvi_CompExec                              ret i pc iiii hd 100 sd 0 rot 100/17/100 blocks 2/2 FAIL headDT;rotboth=17
+_glTexEnviv_CompExec                             ret i pc iiii hd 20 sd 0 rot 100/20/20 blocks 2/2 FAIL headDT
+_glTexGend_Comp                                  ret i pc iiid hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glTexGend_Exec                                  ret i pc iiid hd 100 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glTexGend_CompExec                              ret i pc iiid hd 100 sd 0 rot 100/0/100 blocks 2/2 FAIL headDT;rotboth=0
+_glTexGendv_Comp                                 ret i pc iiip hd 0 sd 0 rot 0/0/100 blocks 1/1 FAIL rotDT=0;rotboth=0
+_glTexGenf_Comp                                  ret i pc iiid hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glTexGenf_Exec                                  ret i pc iiid hd 100 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glTexGenf_CompExec                              ret i pc iiid hd 100 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glTexGeni_CompExec                              ret i pc iiii hd 100 sd 0 rot 100/15/100 blocks 2/2 FAIL headDT;rotboth=15
+_glTexGeniv_CompExec                             ret i pc iiii hd 15 sd 0 rot 100/15/15 blocks 2/2 FAIL headDT;stock0=15;rotboth=15
+_glCopyTexImage1D_CompExec                       ret i pc iiiiiiii hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glCopyTexImage2D_CompExec                       ret i pc iiiiiiiii hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glTexImage1D_CompExec                           ret i pc iiiiiiiii hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glTexImage2D_FlushExec                          ret i pc iiiiiiiiii hd 100 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glTexImage2D_CompExec                           ret i pc iiiiiiiiii hd 0 sd 0 rot 100/23/100 blocks 2/2 PASS

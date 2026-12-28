@@ -1,0 +1,15 @@
+== Y1
+Compiler__valueNumberForExpr                     ret i pc ii hd 0 sd 0 rot 100/100/100 blocks 12/12 PASS
+Compiler__internFloatConstant                    ret i pc iiif hd 0 sd 0 rot 100/100/100 blocks 11/11 PASS
+== Y2
+Compiler__internLaneExpr                         ret i pc iii hd 0 sd 0 rot 100/100/100 blocks 12/12 PASS
+Compiler__valueNumberForExpr                     ret i pc ii hd 0 sd 0 rot 100/100/100 blocks 12/12 PASS
+== Y3
+Compiler__valueNumbersRelatedByFields20          ret i pc iii hd 0 sd 0 rot 100/0/100 blocks 13/13 FAIL rotboth=0
+Compiler__valueNumberForExpr                     ret i pc ii hd 0 sd 0 rot 100/0/100 blocks 12/12 FAIL rotboth=0
+== Y4
+Compiler__valueNumbersRelatedByFields28          ret i pc iii hd 0 sd 0 rot 100/0/100 blocks 13/13 FAIL rotboth=0
+Compiler__internFloatConstant                    ret i pc iiif hd 0 sd 0 rot 100/32/100 blocks 11/11 PASS
+== Y5
+Compiler__internPointer                          ret i pc ii hd 0 sd 0 rot 100/100/100 blocks 10/10 PASS
+Compiler__valueNumberForExpr                     ret i pc ii hd 0 sd 0 rot 100/100/100 blocks 12/12 PASS

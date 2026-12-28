@@ -1,0 +1,47 @@
+image 6a22a35c
+_glActiveStencilFace_CompExec                    ret i pc ii hd 100 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glStencilFuncSeparateATI_CompExec               ret i pc iiiii hd 100 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glStencilOpSeparateATI_CompExec                 ret i pc iiiii hd 100 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glStencilFuncSeparate_CompExec                  ret i pc iiiii hd 100 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glLineStipple_CompExec                          ret i pc iii hd 0 sd 0 rot 100/15/100 blocks 2/2 FAIL rotboth=15
+_glPolygonStipple_CompExec                       ret i pc ii hd 0 sd 0 rot 100/24/24 blocks 2/2 PASS
+_glBindTexture_CompExec                          ret i pc iii hd 100 sd 0 rot 100/64/100 blocks 2/2 FAIL headDT
+_glPrioritizeTextures_CompExec                   ret i pc iiii hd 73 sd 0 rot 100/73/73 blocks 2/2 FAIL headDT
+_glCompressedTexSubImage1D_CompExec              ret i pc iiiiiiii hd 100 sd 0 rot 100/100/100 blocks 2/2 FAIL headDT
+_glTexCoord1d_CompExec                           ret i pc id hd 0 sd 0 rot 81/81/100 blocks 2/2 PASS
+_glTexCoord1dv_CompExec                          ret i pc ii hd 0 sd 0 rot 100/19/19 blocks 2/2 FAIL stock0=19;rotboth=19
+_glTexCoord2d_CompExec                           ret i pc idd hd 0 sd 0 rot 96/96/100 blocks 2/2 PASS
+_glTexCoord2dv_CompExec                          ret i pc ii hd 0 sd 0 rot 100/19/19 blocks 2/2 FAIL stock0=19;rotboth=19
+_glTexCoord3d_CompExec                           ret i pc iddd hd 0 sd 0 rot 98/98/100 blocks 2/2 PASS
+_glTexCoord3dv_CompExec                          ret i pc ii hd 0 sd 0 rot 100/26/26 blocks 2/2 PASS
+_glTexCoord4d_Comp                               ret i pc idddd hd 0 sd 0 rot 100/100/100 blocks 6/6 PASS
+_glTexCoord4dv_CompExec                          ret i pc ii hd 0 sd 0 rot 100/16/16 blocks 2/2 FAIL stock0=16;rotboth=16
+_glTexCoord1f_CompExec                           ret i pc id hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glTexCoord2f_CompExec                           ret i pc idd hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glTexCoord2fv_CompExec                          ret i pc ii hd 0 sd 0 rot 100/16/16 blocks 2/2 FAIL stock0=16;rotboth=16
+_glTexCoord3f_CompExec                           ret i pc iddd hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glTexCoord3fv_CompExec                          ret i pc ii hd 0 sd 0 rot 100/12/12 blocks 2/2 FAIL stock0=12;rotboth=12
+_glTexCoord4f_Comp                               ret i pc idddd hd 0 sd 0 rot 100/100/100 blocks 6/6 PASS
+_glTexCoord4fv_CompExec                          ret i pc ii hd 0 sd 0 rot 100/22/22 blocks 2/2 PASS
+_glTexCoord1i_CompExec                           ret i pc ii hd 0 sd 0 rot 100/18/100 blocks 2/2 FAIL rotboth=18
+_glTexCoord1iv_CompExec                          ret i pc ii hd 0 sd 0 rot 100/19/19 blocks 2/2 FAIL stock0=19;rotboth=19
+_glTexCoord2i_CompExec                           ret i pc iii hd 0 sd 0 rot 100/20/100 blocks 2/2 PASS
+_glTexCoord2iv_CompExec                          ret i pc ii hd 0 sd 0 rot 100/15/15 blocks 2/2 FAIL stock0=15;rotboth=15
+_glTexCoord3i_CompExec                           ret i pc iiii hd 0 sd 0 rot 100/18/100 blocks 2/2 FAIL rotboth=18
+_glTexCoord3iv_CompExec                          ret i pc ii hd 0 sd 0 rot 100/18/18 blocks 2/2 FAIL stock0=18;rotboth=18
+_glTexCoord4i_CompExec                           ret i pc iiiii hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glTexCoord1s_CompExec                           ret i pc ii hd 0 sd 0 rot 100/17/100 blocks 2/2 FAIL rotboth=17
+_glTexCoord1sv_CompExec                          ret i pc ii hd 0 sd 0 rot 100/11/11 blocks 2/2 FAIL stock0=11;rotboth=11
+_glTexCoord2s_CompExec                           ret i pc iii hd 0 sd 0 rot 100/12/100 blocks 2/2 FAIL rotboth=12
+_glTexCoord2sv_CompExec                          ret i pc ii hd 0 sd 0 rot 100/21/21 blocks 2/2 PASS
+_glTexCoord3s_CompExec                           ret i pc iiii hd 0 sd 0 rot 100/13/100 blocks 2/2 FAIL rotboth=13
+_glTexCoord3sv_CompExec                          ret i pc ii hd 0 sd 0 rot 100/17/17 blocks 2/2 FAIL stock0=17;rotboth=17
+_glTexCoord4s_CompExec                           ret i pc iiiii hd 0 sd 0 rot 100/21/100 blocks 2/2 PASS
+_glTexCoord4sv_CompExec                          ret i pc ii hd 0 sd 0 rot 100/24/24 blocks 2/2 PASS
+_glMultiTexCoord1d_CompExec                      ret i pc iid hd 0 sd 0 rot 95/95/100 blocks 2/2 PASS
+_glMultiTexCoord1dv_CompExec                     ret i pc iii hd 0 sd 0 rot 100/14/14 blocks 2/2 FAIL stock0=14;rotboth=14
+_glMultiTexCoord2d_CompExec                      ret i pc iidd hd 0 sd 0 rot 98/98/100 blocks 2/2 PASS
+_glMultiTexCoord2dv_CompExec                     ret i pc iii hd 0 sd 0 rot 100/19/19 blocks 2/2 FAIL stock0=19;rotboth=19
+_glMultiTexCoord3d_CompExec                      ret i pc iiddd hd 0 sd 0 rot 100/100/100 blocks 2/2 PASS
+_glMultiTexCoord3dv_CompExec                     ret i pc iii hd 0 sd 0 rot 100/14/14 blocks 2/2 FAIL stock0=14;rotboth=14
+_glMultiTexCoord4d_Comp                          ret i pc iidddd hd 0 sd 0 rot 100/100/100 blocks 6/6 PASS
