@@ -78,3 +78,4 @@ GLEngine	_glVertexAttrib3fvARB_Exec	v-typed, stock exit tail/bctr, return value 
 GLEngine	_glVertexAttrib3dvARB_Exec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
 GLEngine	_glVertexAttrib4fvARB_Exec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
 GLEngine	_glVertexAttrib4dvARB_Exec	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i
+GLDriver	ildisPrintCentroidFlag	v-typed, stock exit tail/bctr, return value not compared (G v-exit audit 0ef38a170, coordinator Dec 27); demoted until rerun typed i

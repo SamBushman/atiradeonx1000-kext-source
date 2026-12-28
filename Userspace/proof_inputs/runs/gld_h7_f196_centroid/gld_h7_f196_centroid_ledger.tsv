@@ -1,0 +1,3 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b090
+580	psnFormatRegister	d0450	daff0	56	iniiiii	i
+658	ildisPrintCentroidFlag	dca3c	eb400	36	iniiiii	i
