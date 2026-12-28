@@ -1,0 +1,16 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict
+_gleInterpolClipNO0000	200	0	200	0	200	200	34/34	-	PASS
+_gleInterpolClipNO0010	200	0	200	0	200	200	34/34	-	PASS
+_gleInterpolClipNO0100	200	0	200	0	82	82	38/38	-	PASS
+_gleInterpolClipNO0100w	200	0	200	0	200	200	34/34	-	PASS
+_gleInterpolClipNO0110	200	0	200	0	83	83	38/38	-	PASS
+_gleInterpolClipNO0110w	200	0	200	0	200	200	34/34	-	PASS
+_gleInterpolClipNO0200	200	0	200	0	67	67	44/44	-	PASS
+_gleInterpolClipNO0200w	200	0	200	0	200	200	40/40	-	PASS
+_gleInterpolClipNO0210	200	0	200	0	64	64	44/44	-	PASS
+_gleInterpolClipNO0210w	200	0	200	0	200	200	40/40	-	PASS
+_gleInterpolClipNO1000	200	0	200	0	200	200	32/32	-	PASS
+_gleInterpolClipNO1001	200	0	200	0	200	200	34/34	-	PASS
+_gleInterpolClipNO1010	200	0	200	0	200	200	32/32	-	PASS
+_gleInterpolClipNO1011	200	0	200	0	200	200	34/34	-	PASS
+_gleInterpolClipNO1100	200	0	200	0	200	200	36/36	-	PASS
