@@ -1,0 +1,7 @@
+UNINF _gle1616Filter3                          fa55c (ppinpp->i) every one of 100 trials ended in a signal in both images
+UNINF _gle233RevFilter3                        f858c (ppinpp->i) every one of 100 trials ended in a signal in both images
+UNINF _gle332Filter3                           f83b4 (ppinpp->i) every one of 100 trials ended in a signal in both images
+UNINF _gle4444Filter3                          f8974 (ppinpp->i) every one of 100 trials ended in a signal in both images
+UNINF _gle565Filter3                           f8764 (ppinpp->i) every one of 100 trials ended in a signal in both images
+fnfuzz: 40 functions, 4000 trials (each: stock twice + rebuilt); 0 differ, 5 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS

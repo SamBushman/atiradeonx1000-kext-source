@@ -1,0 +1,23 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+0	_glVertexAttrib4uivARB_ListExec	af1d0	c69a0	48	ip	i	-
+1	_glVertexBlendARB_ListExec	abcb4	c27a0	40	ip	i	-
+2	_glWeightARB_ListExec	aae1c	c1b30	100	pp	i	-
+21	_gleBeginRSLNoop	f34d4	115810	44	p	i	-
+22	_gleByteFilter1	f767c	11a420	60	ppnn	i	-
+23	_gleExtractPixel_ABGR_EXT_Byte	e28b0	101d50	188	pp	i	-
+24	_gleExtractPixel_ABGR_EXT_Float	e2cd8	100f40	36	pp	i	-
+25	_gleExtractPixel_ABGR_EXT_Int	e2b70	101f60	188	pp	i	-
+26	_gleExtractPixel_ABGR_EXT_Short	e2a18	101e60	172	pp	i	-
+27	_gleExtractPixel_ABGR_EXT_Ubyte	e296c	103790	172	pp	i	-
+28	_gleExtractPixel_ABGR_EXT_Uint	e2c2c	102070	172	pp	i	-
+29	_gleExtractPixel_ABGR_EXT_Ushort	e2ac4	103830	172	pp	i	-
+30	_gleExtractPixel_A_Byte	e45a4	104110	80	pp	i	-
+31	_gleExtractPixel_A_Int	e46c8	1041b0	80	pp	i	-
+32	_gleExtractPixel_A_Short	e4638	104160	76	pp	i	-
+33	_gleExtractPixel_A_Uint	e4718	104200	76	pp	i	-
+34	_gleExtractPixel_A_Ushort	e4684	104a30	68	pp	i	-
+35	_gleExtractPixel_BGRA_1010102	e3568	102b80	180	pp	i	-
+36	_gleExtractPixel_BGRA_1555Rev	e3378	102860	184	pp	i	-
+37	_gleExtractPixel_BGRA_2101010Rev	e361c	102c70	180	pp	i	-
+38	_gleExtractPixel_BGRA_4444	e3148	102530	188	pp	i	-
+39	_gleExtractPixel_BGRA_4444Rev	e3204	102640	188	pp	i	-
