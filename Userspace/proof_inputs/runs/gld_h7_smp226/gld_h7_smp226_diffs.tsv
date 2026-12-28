@@ -1,0 +1,5 @@
+DIFF	gld_h7_smp226	extvsBuildProgramSymbolEntries
+ROTDIFF	gld_h7_smp226	BitSet__clearBit
+ROTDIFF	gld_h7_smp226	Compiler__resetPerStageState
+ROTDIFF	gld_h7_smp226	IRInst__clampOutputValue
+ROTDIFF	gld_h7_smp226	IRVertexFetch__initSemantics

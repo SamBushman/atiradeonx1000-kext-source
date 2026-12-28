@@ -1,0 +1,5 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b090
+0	BitSet__clearBit	10dbfc	121680	36	0	i	-
+1	Compiler__resetPerStageState	e13b4	f3dc0	152	0	i	-
+2	IRInst__clampOutputValue	10b118	11f2e0	108	0	i	-
+3	IRVertexFetch__initSemantics	104330	117b40	52	0	i	-

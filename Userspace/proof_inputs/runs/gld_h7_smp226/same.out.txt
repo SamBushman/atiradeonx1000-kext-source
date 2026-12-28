@@ -1,0 +1,13 @@
+UNINF OpcodeSetup__mode8                       11363c (0->i) every one of 150 trials ended in a signal in both images
+UNINF TempValue__ctor_124938                   124938 (0->i) every one of 150 trials ended in a signal in both images
+UNINF TempValue__ctor_124e04                   124e04 (0->i) every one of 150 trials ended in a signal in both images
+UNINF Vector__elementRefGrow                   19423c (pn->i) every one of 150 trials ended in a signal in both images
+UNINF Vector__insertAt                         1942d4 (pn->i) every one of 150 trials ended in a signal in both images
+UNINF arbEmitRecord1Src_op43                   86100 (0->i) every one of 150 trials ended in a signal in both images
+UNINF arbEmitRecord1Src_op49                   85da0 (0->i) every one of 150 trials ended in a signal in both images
+UNINF arbEmitRecord2Src_op03                   84710 (0->i) every one of 150 trials ended in a signal in both images
+UNINF arbEmitRecord2Src_op4f                   864e0 (0->i) every one of 150 trials ended in a signal in both images
+UNINF arbEmitRecord3Src_op0c                   84ec0 (0->i) every one of 150 trials ended in a signal in both images
+lazystock2: 3750 second stock runs skipped (trials where stock and rebuilt agreed)
+fnfuzz: 25 functions, 3750 trials (each: stock twice + rebuilt); 0 differ, 10 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS

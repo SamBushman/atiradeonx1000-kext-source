@@ -93,3 +93,5 @@ VA	ava_emit_register_data
 VA	ava_queue_display
 VA	ava_set_macrovision
 VA	ava_wait_for_stamps
+GLDriver	BitSet__clearBit
+GLDriver	IRInst__clampOutputValue

@@ -3,7 +3,6 @@ GA	_radeon3DCopySetup	VERIFIED-DIFFERENTIAL	INSUFFICIENT		M
 GLDriver	Arena__alloc	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	Arena__allocZeroed	VERIFIED-DIFFERENTIAL	tier2-stream-identical	2f9b2c2f:0	0
 GLDriver	Arena__free	VERIFIED-DIFFERENTIAL	tier2-stream-identical	2f9b2c2f:0,bb5744bd:0	0
-GLDriver	BitSet__clearBit	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	BitSet__initDefault	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	BitSet__setBit	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	BitSet__setBit42c	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
@@ -53,7 +52,6 @@ GLDriver	ILReader__atFirstInst	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	ILReader__topScopeOpcode	PROVEN-SEMANTIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	IRInst__applyAbsModifier	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	IRInst__applyNegateModifier	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
-GLDriver	IRInst__clampOutputValue	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	IRInst__cloneInto	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	IRInst__dropCounterAndDeleteIfUnused	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	IRInst__findSameClassNode	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0

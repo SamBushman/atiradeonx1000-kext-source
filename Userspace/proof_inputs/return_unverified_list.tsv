@@ -6,13 +6,11 @@ GA	__WaitComplete
 GLDriver	Arena__alloc
 GLDriver	Arena__allocZeroed
 GLDriver	Arena__free
-GLDriver	BitSet__clearBit
 GLDriver	DListNode__init
 GLDriver	FudoPs__vslot96_installHardwareTables
 GLDriver	HwLimits__installDefaults
 GLDriver	IRInst__applyAbsModifier
 GLDriver	IRInst__applyNegateModifier
-GLDriver	IRInst__clampOutputValue
 GLDriver	IRInst__getOperandRecord
 GLDriver	IRInst__getOperandSource
 GLDriver	IRInst__resetFields
