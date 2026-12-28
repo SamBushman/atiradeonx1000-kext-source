@@ -1,0 +1,7 @@
+spec gldspec/gen2_Compiler.spec md5 36df8fddcd6a1d8f33e70a9313cab34b
+rows 47 trials 100 elapsed 622s
+    37 LOW-INFORMATIVE
+     5 UNSUPPORTED
+     4 COVERAGE-GAP
+     1 ROT-WEAK
+cmd /usr/bin/python3 /home/sam/g5logs/g181/emu/emurun.py sd_out/g2c/ledger_sel.tsv /home/sam/g5logs/g181/emu/gld/stock_gld /home/sam/g5logs/g181/emu/gld/h7_gld 100 --full --jobs 10 --leaders-s sd_out/g2c/lead_s.tsv --leaders-h sd_out/g2c/lead_h.tsv --env FLOATARGS NANCANON PROFILE_GRAPH ARENA_KB=160 GRAPHSPEC=/home/sam/g5logs/g181/emu/gldspec/gen2_Compiler.spec FPEXACT  --out sd_out/g2c/raw.txt
