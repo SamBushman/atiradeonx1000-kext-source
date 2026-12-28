@@ -1,0 +1,19 @@
+row	verdict	trials	informative	diffs	same_dt	rot_dt	rot_both_normal	blocks_hit	blocks_total	missing_blocks	first_stock_fault	note
+_glAccum_CompExec	NO-LEADERS	100	70	0	0/100	58	70	0	0	-		
+_glFogf_CompExec	UNINIT-DEP	100	13	2	2/27	15	5	0	0	-	trial 0 pc_off 39304 addr 53fc: lwz r0, 0x53fc(r3)	
+_glColor3d_CompExec	NO-LEADERS	100	100	0	0/100	100	100	0	0	-		
+_glVertex4d_Comp	LOW-INFORMATIVE	100	13	0	0/28	28	13	0	0	-	trial 0 pc_off 39304 addr 3ff23420: lwz r0, 0x53fc(r3)	stock runs normally in only 13/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+_glMapVertexAttrib1fARB_CompExec	NO-LEADERS	100	100	0	0/100	100	100	0	0	-		
+_glMaterialf_CompExec	LOW-INFORMATIVE	100	8	0	0/32	10	8	0	0	-	trial 0 pc_off 39304 addr 53fc: lwz r0, 0x53fc(r3)	stock runs normally in only 8/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+_glRasterPos2d_CompExec	LOW-INFORMATIVE	100	45	0	0/100	100	45	0	0	-		stock runs normally in only 45/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+_glTexGend_CompExec	LOW-INFORMATIVE	100	14	0	0/28	1	14	0	0	-	trial 0 pc_off 39304 addr 53fc: lwz r0, 0x53fc(r3)	stock runs normally in only 14/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+_glRasterPos3d_CompExec	NO-LEADERS	100	52	0	0/100	79	52	0	0	-		
+_glPointSize_CompExec	LOW-INFORMATIVE	100	8	0	0/26	26	8	0	0	-	trial 0 pc_off 393c8 addr a0044b14: stwx r26, r8, r10	stock runs normally in only 8/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+_glIndexd_Exec	NO-LEADERS	200	94	0	0/176	94	94	0	0	-	trial 2 pc_off 5d604 addr 80002bc: stfs f1, 0x2bc(r3)	
+_glTexCoord1d_Exec	NO-LEADERS	200	90	0	0/176	66	24	0	0	-	trial 0 pc_off 93398 addr 800020: lfs f13, 0x20(r3)	
+_glProgramEnvParameter4dARB_Comp	DIFF	100	10	1	1/24	1	11	0	0	-	trial 0 pc_off 39304 addr 50042bf8: lwz r0, 0x53fc(r3)	
+_glUniform3fARB_CompExec	DIFF	100	12	1	1/21	2	13	0	0	-	trial 0 pc_off 39304 addr 53fc: lwz r0, 0x53fc(r3)	
+_glProgramEnvParameter4fARB_Comp	DIFF	100	10	1	1/23	23	11	0	0	-	trial 0 pc_off 39304 addr 53fc: lwz r0, 0x53fc(r3)	
+_glMultiTexCoord1d_Exec	NO-LEADERS	200	94	0	0/160	76	26	0	0	-	trial 0 pc_off 95660 addr 24: lfs f13, 0x24(r3)	
+_glProgramLocalParameter4dARB_Comp	LOW-INFORMATIVE	100	14	0	0/31	14	14	0	0	-	trial 0 pc_off 39304 addr 53f3: lwz r0, 0x53fc(r3)	stock runs normally in only 14/100 trials: spec does not satisfy the entry guards (arg shapes / ctx state)
+_glNormal3d_CompExec	DIFF	100	14	2	2/29	16	16	0	0	-	trial 0 pc_off 39304 addr 53ff: lwz r0, 0x53fc(r3)	
