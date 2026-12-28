@@ -1,0 +1,7 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+30014	_glEndQuery_ListExec	79198	87220	40	ipdddddddd	i
+30015	_glEvalCoord2d_ListExec	64a78	6fda0	44	ipdddddddd	i
+30017	_glEvalPoint1_ListExec	65580	73380	40	ipdddddddd	i
+30018	_glEvalPoint2_ListExec	656b0	73570	44	ipdddddddd	i
+30019	_glFogfv_ListExec	6763c	73670	48	ipdddddddd	i
+30021	_glHint_ListExec	683a8	73f90	44	ipdddddddd	i

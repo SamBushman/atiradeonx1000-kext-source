@@ -1,0 +1,6 @@
+ROTDIFF	gleng_h7_f361_01	_glEndQuery_ListExec
+ROTDIFF	gleng_h7_f361_01	_glEvalCoord2d_ListExec
+ROTDIFF	gleng_h7_f361_01	_glEvalPoint1_ListExec
+ROTDIFF	gleng_h7_f361_01	_glEvalPoint2_ListExec
+ROTDIFF	gleng_h7_f361_01	_glFogfv_ListExec
+ROTDIFF	gleng_h7_f361_01	_glHint_ListExec
