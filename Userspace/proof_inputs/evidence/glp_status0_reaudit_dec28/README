@@ -1,0 +1,1 @@
+Re-audit of glprog solver-style credits under the gle_eval.py rules (normal = status 0; fnfuzz_cov.c:1048 status=WTERMSIG). Raw outs pulled from G5 fnf_F/d_* (d_h3xx_A/B/P, d_h4_P2..., d_auto*). CAVEATS: dirs may hold outs overwritten by later rounds; a row can have other credit runs not tabled here. NO DEMOTIONS MADE; list for G audit.
