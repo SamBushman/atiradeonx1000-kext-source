@@ -1,0 +1,8 @@
+ROTDIFF	glp_h7_f338_rrd2	__ZNSt15underflow_errorD0Ev
+ROTDIFF	glp_h7_f338_rrd2	__ZNSt15underflow_errorD1Ev
+ROTDIFF	glp_h7_f338_rrd2	___cxa_begin_catch
+ROTDIFF	glp_h7_f338_rrd2	_op_ge
+ROTDIFF	glp_h7_f338_rrd2	_op_gt
+ROTDIFF	glp_h7_f338_rrd2	_op_le
+ROTDIFF	glp_h7_f338_rrd2	_op_lt
+ROTDIFF	glp_h7_f338_rrd2	store
