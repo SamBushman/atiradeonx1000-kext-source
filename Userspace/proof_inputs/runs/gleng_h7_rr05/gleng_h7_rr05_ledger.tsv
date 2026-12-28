@@ -1,0 +1,20 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+1	_glRasterPos4dv_Comp	82c2c	91a40	36	ip	i	-
+9	_glRecti_Comp	8484c	92a70	132	iiiii	i	-
+10	_glRecti_CompExec	8498c	92bd0	80	iiiii	i	-
+11	_glRects_Comp	849dc	957f0	132	iiiii	i	-
+13	_glRectdv_Comp	84b6c	959d0	124	ipp	i	-
+14	_glRectfv_Comp	84cdc	95c20	124	ipp	i	-
+15	_glRectiv_Comp	84e4c	95e50	124	ipp	i	-
+17	_glRectsv_Comp	84fbc	96000	124	ipp	i	-
+19	_glSampleCoverage_CompExec	85f14	971a0	72	iiid	i	-
+21	_glScaled_CompExec	86014	97270	96	iddd	i	-
+23	_glInitNames_Comp	861e8	974b0	32	i	i	-
+24	_glInitNames_CompExec	8624c	974c0	48	i	i	-
+26	_glPopName_Comp	863b8	976e0	32	i	i	-
+30	_glUniform4fARB_Comp	8be44	9e320	100	iidddd	i	-
+37	_glUniform1fvARB_CompExec	8c854	9e050	72	iiii	i	-
+38	_glUniform4iARB_CompExec	8c89c	9e0a0	88	iiiiii	i	-
+39	_glUniform3iARB_CompExec	8c8f4	9e100	80	iiiii	i	-
+40	_glUniform2iARB_CompExec	8c944	9e150	72	iiii	i	-
+41	_glUniform1iARB_CompExec	8c98c	9e1a0	64	iii	i	-

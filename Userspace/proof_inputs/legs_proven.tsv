@@ -64,3 +64,5 @@ gld_h7_f257X3_gen4	j257_gld_gen4.sh runs head (fnfuzz_cov), same-copy and rot (F
 gleng_h7_rr02	gleng_pt_real_legs.sh head/same/rot legs (head.legs same.legs rot.legs copied), one script, identical env; inflight "sup started"
 gleng_h7_rr03	gleng_pt_real_legs.sh head/same/rot legs (head.legs same.legs rot.legs copied), one script, identical env; inflight "sup started"
 gleng_h7_rr2g04	gleng_pt_real_legs.sh head/same/rot legs (head.legs same.legs rot.legs copied), one script, identical env; inflight "sup started"
+gleng_h7_rr04	gleng_pt_real_legs.sh head/same/rot legs (head.legs same.legs rot.legs copied), one script, identical env; inflight "sup started"
+gleng_h7_rr05	gleng_pt_real_legs.sh head/same/rot legs (head.legs same.legs rot.legs copied), one script, identical env; inflight "sup started"

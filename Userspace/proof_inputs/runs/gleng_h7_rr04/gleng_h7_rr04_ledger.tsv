@@ -1,0 +1,14 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+13	_glPixelZoom_CompExec	7e114	8d660	80	idd	i	-
+15	_glPointParameterf_CompExec	7e66c	8dc40	72	iid	i	-
+17	_glPointParameteriARB_CompExec	7eca8	8f7b0	64	iii	i	-
+21	_glPolygonOffset_CompExec	7f338	8e440	80	idd	i	-
+22	_glSetRasterPos_Comp	7f3e0	8e4f0	92	idddd	i	-
+23	_glRasterPos2d_Comp	7f43c	8e550	44	idd	i	-
+25	_glRasterPos2dv_Comp	7f794	8e950	52	ip	i	-
+27	_glRasterPos2f_Comp	7fac8	8ed40	36	idd	i	-
+29	_glRasterPos2fv_Comp	7fe18	8f140	44	ip	i	-
+35	_glRasterPos3d_Comp	80cd0	90660	40	iddd	i	-
+37	_glRasterPos3dv_Comp	81040	90a70	52	ip	i	-
+39	_glRasterPos3f_Comp	81374	90e60	28	iddd	i	-
+41	_glRasterPos3fv_Comp	816d8	91260	40	ip	i	-
