@@ -1707,11 +1707,8 @@ libGLProgrammability	_glpWriteComponentsWithDestinationSwizzle	VERIFIED-DIFFEREN
 libGLProgrammability	_glpWriteDestinationOperand_97bf3658	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
 libGLProgrammability	_glpWriteOperandSize	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
 libGLProgrammability	_glpWritePrecision	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
-libGLProgrammability	_glpWriteSizeType	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
-libGLProgrammability	_glpWriteSizeTypePrecision	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
 libGLProgrammability	_glpWriteSourceOperandSwizzle	NOT-ESTABLISHED	INSUFFICIENT	fbb8ab13:1	1
 libGLProgrammability	_glpWriteSourceOperand_97be7fc0	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
-libGLProgrammability	_glpWriteTextureOperand_97be8478	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
 libGLProgrammability	_handleDigit_97bf0d2c	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
 libGLProgrammability	_handleDigit_97c05b70	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
 libGLProgrammability	_idstr	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0

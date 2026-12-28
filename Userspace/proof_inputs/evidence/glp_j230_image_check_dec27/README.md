@@ -1,0 +1,4 @@
+# j230 re-credit check (coordinator Dec 27 20:2x)
+Original credited run glprogb7_inproc_rz used head us_b7f2a7aa (libGLProgrammability md5 b3f46dfbbbe17245aae7cc804f003549); j230 head is us_f7e3be71 (17b6fbb0583d1ae108e00a0e9f4421c4). cmp.py compares the function bodies of the two (symbol-bounded __text bytes).
+- _PPCRasterOpMachineCalculateBlendingFactorsRTCAV, _PPCRasterOpMachineUpdateStencilBufferRTCAV: byte-identical in both images. Original coverage 21/21 and 16/16 true-extent blocks (extent_audit_dec20 OK) stands. Remain strict.
+- _glpWriteSizeTypePrecision, _glpWriteSizeType, _glpWriteTextureOperand_97be8478: same instructions modulo b/bl displacement but lwz/addi data-address immediates differ (layout shift). Not byte-identical, so original coverage is not borrowed: moved to COVERED-CONTROLS-PENDING (controls_pending.tsv) until j244 (coverage leg on the j230 trials, true-extent blocks b7cb03f4...) hits all blocks.
