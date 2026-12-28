@@ -767,7 +767,6 @@ GLEngine	_gleSetEnable_RESCALE_NORMAL_EXT	PROVEN-SEMANTIC	tier2-stream-identical
 GLEngine	_gleSetEnable_SAMPLE_ALPHA_TO_COVERAGE	PROVEN-STATIC	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
 GLEngine	_gleSetEnable_SAMPLE_ALPHA_TO_ONE	PROVEN-STATIC	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
 GLEngine	_gleSetEnable_SAMPLE_COVERAGE	PROVEN-STATIC	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
-GLEngine	_gleSetEnable_SCISSOR_TEST	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0	0
 GLEngine	_gleSetEnable_SEPARABLE_2D	PROVEN-SEMANTIC	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
 GLEngine	_gleSetEnable_SHARED_TEXTURE_PALETTE_EXT	PROVEN-SEMANTIC	INSUFFICIENT	ea5fcb98:0	0
 GLEngine	_gleSetEnable_STENCIL_TEST	PROVEN-SEMANTIC	tier2-stream-identical	3b8fd502:0,ea5fcb98:0	0
