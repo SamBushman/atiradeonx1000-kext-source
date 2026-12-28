@@ -5,3 +5,6 @@
 Both flag on the stock image as well, so the exposure is stock-side stack-fill sensitivity, not rebuilt-only (classification is G's).
 Low coverage (<20 stock-normal of 100): 45 rows (coverage.tsv, column stock_normal). Controls (injected, gld_isStampRetired) flag on both sides (see ../controls).
 Wording: 0 flags on the other rows means "no exposure at fills 00000000/5a5a5a5a/ffffffff, 100 trials", NOT clean. No f1 check in the solo harness; no stock-twice ND check.
+
+## G's classification (message to H, Dec 28; stack-slot source NOT resolved yet)
+Both flags are stock-origin uninit exposure reproduced faithfully by the rebuilt image (rebuilt == stock at every fill; fill-dependence identical): gld_drawPixelsAtRasterPos trial 18 = fault-type change (st 10 at F0, 11 at F5/Ff; r3 0, digest identical), vsDisassemble trial 92 = st 14 on all fills, digest differs across fills but rebuilt==stock at each. No rebuilt action, no ledger change. G is tracing the uninit slot deeper in the callee chain.
