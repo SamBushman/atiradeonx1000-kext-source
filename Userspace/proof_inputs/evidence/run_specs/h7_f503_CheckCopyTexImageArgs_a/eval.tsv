@@ -1,0 +1,3 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict	lines(trials,stock0,rotDT,rotboth)
+_gleCheckCopyTexImageArgs	300	0	300	0	300	300	50/50	-	PASS	300,300,300,300
+_CheckNVShaderOperation	300	0	300	0	232	232	0/0	-	fail	300,300,232,232
