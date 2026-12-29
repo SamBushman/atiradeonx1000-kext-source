@@ -1,2 +1,3 @@
 #corpus	function	reason
 libGLProgrammability	TIntermBranch__indirectNode	coordinator Dec 18: SMT-proved row keeps PROVEN-SEMANTIC; the p46 differential result is supplementary evidence
+libGLProgrammability	ParseSymbolTable__ChangeChunk	coordinator Dec 29 (G: callee ParseSymbol__SetChunk is VERIFIED-DIFFERENTIAL and runs unstubbed): SMT-proved row keeps PROVEN-SEMANTIC; the j526 native run (glp_h7_f526_dash168_a, blocks 10/10, stock-normal 120, rot both-normal 32) is supplementary and would keep the row closed on its own if the callee were ever demoted
