@@ -404,6 +404,23 @@ def main():
             if l.startswith('#') or len(q) < 4: continue
             if not os.path.exists(os.path.join(R, q[2])): sys.exit('proof_ledger: constant_folded_unreachable.tsv %s %s: evidence file %s missing' % (q[0], q[1], q[2]))
             CFU[(q[0], q[1])] = 'CONSTANT-FOLDED-UNREACHABLE (static, read-only data; inclusive line only): %s [evidence %s]' % (q[3], q[2])
+    # H Dec 29 (coordinator): typed-v head-scan gate ON. G table (wr_table.py 8b50a0d8, md5 pinned): verdict per strict typed-v row. A strict row credited only by typed v/'-' run ledgers with exact2 need '-'
+    # stays strict-clean only when its verdict is VOID-BOTH; HEAD-WRITES rows listed in typed_v_head_writes_demoted.tsv are demoted to NO-EVIDENCE (RUC pending); every other non-VOID-BOTH row is disclosed as typed-v head-unverified.
+    TVT = {}; TVDEM = {}
+    _tp = os.path.join(PI, 'typed_v_head_scan_table.tsv'); _tm = os.path.join(PI, 'typed_v_head_scan_table.md5')
+    if os.path.exists(_tp):
+        import hashlib
+        _pin = open(_tm).read().split()[0] if os.path.exists(_tm) else ''
+        if hashlib.md5(open(_tp, 'rb').read()).hexdigest() != _pin: sys.exit('proof_ledger: typed_v_head_scan_table.tsv md5 does not match the pin in typed_v_head_scan_table.md5')
+        for _l in open(_tp):
+            _q = _l.rstrip('\n').split('\t')
+            if _l.startswith('corpus') or len(_q) < 11: continue
+            TVT[(_q[0], _q[1])] = (_q[3], _q[10], _q[15] if len(_q) > 15 else '')
+    _dp2 = os.path.join(PI, 'typed_v_head_writes_demoted.tsv')
+    if os.path.exists(_dp2):
+        for _l in open(_dp2):
+            _q = _l.rstrip('\n').split('\t')
+            if not _l.startswith('#') and len(_q) >= 4: TVDEM[(_q[0], _q[1])] = 'typed-v head-write demotion (coordinator ruling Dec 29): strict credit rested on typed v/- run ledgers that never compared r3; G table typed_v_head_scan_table.tsv verdict HEAD-WRITES (md5 35b01779), head r3 write at %s [%s]; needs the RUC route (native typed-i DT, typed-v numeric-only, CFG consumer audit)' % (_q[2], _q[3][-120:])
     RUC = {}; RUCCLS = {}
     PUB = {}   # coordinator ruling Dec 28 (dead blocks): corpus, function, block addr(s) comma list, evidence_ref (G static proof + independent H re-verification + stock-dead), note
     _pb = os.path.join(PI, 'proven_unreachable_blocks.tsv')
@@ -881,6 +898,7 @@ def main():
         if kk in RLEFT and st in CLOSED: f['notes'].append(RLEFT[kk]); st = 'RETURN-UNCOMPARED-NO-CONSUMER'
         if kk in FAD and st in CLOSED: f['notes'].append(FAD[kk]); st = 'FORCED-ARM-DATA-POKE'
         if kk in DDU and st in CLOSED + ('COVERED-SHORT-EXTENT',): f['notes'].append(DDU[kk]); f['ddu'] = True; st = 'DEVIATION-TESTED'
+        if kk in TVDEM and st in CLOSED: f['notes'].append(TVDEM[kk]); st = 'NO-EVIDENCE'
         if f['corpus'] == 'GLEngine' and CHG:
             if st in CLOSED and not f.get('curexempt') and ((f['name'] in CHG and not f.get('g11')) or (f.get('g11') and f['name'] in CHG2)):
                 f['notes'].append('closure was on the old GLEngine head; function CHANGED on 11fe9981 and not re-established there: demoted'); st = 'NOT-ESTABLISHED'
@@ -1076,24 +1094,25 @@ def main():
             q = l.rstrip('\n').split('\t')
             if not l.startswith('#') and len(q) >= 2: _ru.add((q[0], q[1]))
     RU_N = sum(1 for f in fn.values() if f['state'] in CLOSED and (f['corpus'], f['name']) in _ru)
-    print('  strict with return verified = strict - RETURN-UNVERIFIED (labelled; headline strict unchanged): %d - %d = %d' % (sum(1 for _f in fn.values() if _f['state'] in CLOSED), RU_N, sum(1 for _f in fn.values() if _f['state'] in CLOSED) - RU_N))
     _pubrows = sorted(f['name'] for f in fn.values() if f['state'] in CLOSED and f.get('pub'))
-    # H Dec 29 (coordinator): typed-v head-scan gate, REPORT-ONLY (changes no state). A strict row whose every credit run ledger types it v/- needs a head-scan entry
-    # (typed_v_head_scan.tsv: corpus, function, verdict 'no-r3f1-write-no-calls'; table from G, md5 pinned in typed_v_head_scan.md5). Rows without an entry would be 'typed-v head-unscanned', not strict.
-    _hs = set(); _hsf = os.path.join(PI, 'typed_v_head_scan.tsv')
-    if os.path.exists(_hsf):
-        for _l in open(_hsf):
-            _q = _l.rstrip('\n').split('\t')
-            if not _l.startswith('#') and len(_q) >= 3 and _q[2].startswith('no-r3f1-write-no-calls'): _hs.add((_q[0], _q[1]))
-    _vo = []
+    # typed-v head-scan gate (ON): strict rows credited only by v/- run ledgers (credit runs AGREE/AGREE-CTL) whose exact2 need is '-' are strict-clean only with verdict VOID-BOTH
+    _hu = []; _hu_why = collections.Counter()
     for _f in fn.values():
         if _f['state'] not in CLOSED: continue
         _rr = RUNRET.get((_f['corpus'], _f['name']), {})
         _ty = {_rr.get(r_[0], '?') for r_ in _f.get('runs', []) if r_[1] in ('AGREE', 'AGREE-CTL')}
-        if _ty and _ty <= {'v', '-'}: _vo.append((_f['corpus'], _f['name']))
-    _un = [k for k in _vo if k not in _hs]
-    _nstrict = sum(1 for _f in fn.values() if _f['state'] in CLOSED)
-    print('  [REPORT-ONLY, no state change] typed-v head-scan gate: strict rows credited only by v/- typed run ledgers: %d; with a head-scan entry: %d; would-be typed-v head-unscanned: %d; would-be strict: %d (scan table %s)' % (len(_vo), len(_vo) - len(_un), len(_un), _nstrict - len(_un), 'present' if os.path.exists(_hsf) else 'ABSENT'))
+        if not (_ty and _ty <= {'v', '-'}): continue
+        _t = TVT.get((_f['corpus'], _f['name']))
+        _need = RETNEED.get((_f['corpus'], _f['name']))
+        if _need != '-': continue   # stock defines r3/f1: disclosed through return_unverified_list.tsv, the typed-v rule does not apply
+        if _t is None: _hu.append(_f['name']); _hu_why['not in G table'] += 1
+        elif _t[1] != 'VOID-BOTH': _hu.append(_f['name']); _hu_why[_t[1]] += 1
+    _nstrict2 = sum(1 for _f in fn.values() if _f['state'] in CLOSED)
+    _ruset = set(_k for _k in _ru)
+    _unver = {(_f['corpus'], _f['name']) for _f in fn.values() if _f['state'] in CLOSED and ((_f['corpus'], _f['name']) in _ru or _f['name'] in set(_hu))}
+    print('  typed-v head-unverified (strict, NOT strict-clean; need - but head scan verdict is not VOID-BOTH, coordinator Dec 29): %d (%s)' % (len(_hu), ', '.join('%s %d' % kv for kv in sorted(_hu_why.items()))))
+    _SWRV = 'strict with return verified = strict - |RETURN-UNVERIFIED union typed-v head-unverified| (labelled; headline strict unchanged): %d - %d = %d (RETURN-UNVERIFIED %d, typed-v head-unverified %d, overlap %d)' % (_nstrict2, len(_unver), _nstrict2 - len(_unver), RU_N, len(_hu), RU_N + len(_hu) - len(_unver))
+    print('  ' + _SWRV)
     _dump = os.environ.get('PROOF_DUMP_STRICT_RET')
     if _dump:   # H Dec 29 (coordinator): every strict row with the ret type of each credit run ledger
         with open(_dump, 'w') as _o:
@@ -1169,7 +1188,8 @@ def main():
     L.append('**Proven-unreachable (RUC rows; inclusive only, credit relies on the excluded blocks): %d%s.**\n' % (len(_pubruc), (' (' + '; '.join(_pubruc) + ')') if _pubruc else ''))
     L.append('**Strict rows with proven-unreachable block exclusions (static proof + independent re-verification + dead in stock; blocks excluded from hit==total): %d%s.**\n' % (len(_pubrows), (' (' + ', '.join(_pubrows) + ')') if _pubrows else ''))
     L.append('**Of the strict rows, RETURN-UNVERIFIED (credited only by v/-/NONE-typed runs; r3/f1 never compared; not in the v-exit audit): %d.**\n' % RU_N)
-    L.append('**Strict with return verified = strict - RETURN-UNVERIFIED (labelled; headline strict unchanged): %d - %d = %d.**\n' % (sum(1 for _f in fn.values() if _f['state'] in CLOSED), RU_N, sum(1 for _f in fn.values() if _f['state'] in CLOSED) - RU_N))
+    L.append('**Typed-v head-unverified (strict, not strict-clean; exact2 need - but G head-scan verdict not VOID-BOTH): %d (%s).**\n' % (len(_hu), ', '.join('%s %d' % kv for kv in sorted(_hu_why.items()))))
+    L.append('**' + _SWRV[0].upper() + _SWRV[1:] + '.**\n')
     L.append('**%d of %d functions closed (%.1f%%)** = PROVEN-STATIC + PROVEN-SEMANTIC + VERIFIED-DIFFERENTIAL + DOCUMENTED-DEVIATION + INTEGRATION-COVERED.\n' % (closed, total, 100.0 * closed / total))
     _ga = _gb = 0
     _hp = os.path.join(PI, 'head_pairing.tsv')

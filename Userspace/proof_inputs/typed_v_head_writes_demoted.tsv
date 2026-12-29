@@ -1,0 +1,13 @@
+#corpus	function	head_r3_write_sites	evidence (coordinator ruling Dec 29; G table typed_v_head_scan_table.tsv md5 35b01779 verdict HEAD-WRITES; H re-verified each write instruction by capstone disassembly of the head image; stock side: H scan of the stock extent found no r3/f1 write and no call for the 10 GLEngine/GLDriver rows, glprog stock side rests on G)
+GLEngine	_glViewport_Exec	15584,155a4	strict credit rested on typed-v/- run ledgers that never compared r3; head 15584 addi r3,r3,0x7574; 155a4 addi r3,r3,0x7574
+GLEngine	_glBlendFunc_Exec	1e264,1e330	strict credit rested on typed-v/- run ledgers that never compared r3; head 1e264/1e330 addi r3,r3,0x7574
+GLEngine	_glBlendEquationSeparateEXT_Exec	618d4,619a0	strict credit rested on typed-v/- run ledgers that never compared r3; head 618d4/619a0 addi r3,r3,0x7574
+GLEngine	_glMapGrid1f_Exec	84684,846c0	strict credit rested on typed-v/- run ledgers that never compared r3; head 84684 mr r3,r2; 846c0 addi r3,r3,0x7574
+GLEngine	_glMapGrid1d_Exec	84720,84760	strict credit rested on typed-v/- run ledgers that never compared r3; head 84720 mr r3,r2; 84760 addi r3,r3,0x7574
+GLEngine	_glMapGrid2f_Exec	84818,84894	strict credit rested on typed-v/- run ledgers that never compared r3; head 84818 mr r3,r2; 84894 addi r3,r11,0x7574
+GLEngine	_glActiveStencilFace_Exec	a17c8,a17e4	strict credit rested on typed-v/- run ledgers that never compared r3; head a17c8/a17e4 addi r3,r3,0x7574
+GLEngine	_glDisableVertexAttribARB_Exec	c78c4,c78e8	strict credit rested on typed-v/- run ledgers that never compared r3; head c78c4/c78e8 addi r3,r3,0x7574
+GLEngine	_glGetVertexAttribPointervARB_Exec	c7f38,c7f54	strict credit rested on typed-v/- run ledgers that never compared r3; head c7f38/c7f54 addi r3,r3,0x7574
+GLDriver	WriteMask__fromUsedLanes	1068e4,1068ec	strict credit rested on typed-v/- run ledgers that never compared r3; head 1068e4 addi r3,r3,1; 1068ec mr r3,r9
+libGLProgrammability	ParseSymbolTable__AddSymbol	4e418	strict credit rested on typed-v/- run ledgers that never compared r3; head 4e418 mr r3,r10
+libGLProgrammability	_PPCRuntimeCompilerBuildTransferSwizzle	72628,72634	strict credit rested on typed-v/- run ledgers that never compared r3; head 72628 addi r3,r3,1; 72634 mr r3,r11

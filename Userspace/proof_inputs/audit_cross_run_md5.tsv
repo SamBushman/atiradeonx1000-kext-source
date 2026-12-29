@@ -757,7 +757,6 @@ libGLProgrammability	ParseOperand__ClearDirectIndex	VERIFIED-DIFFERENTIAL	tier2-
 libGLProgrammability	ParseOperand__ClearSwizzles	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
 libGLProgrammability	ParseOperand__RemoveDirectIndex	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
 libGLProgrammability	ParseOperand__RemoveSwizzle	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
-libGLProgrammability	ParseSymbolTable__AddSymbol	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,cc02624b:0,fbb8ab13:0	0
 libGLProgrammability	ParseSymbolTable__ClearCompilerTempData	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,cc02624b:0,fbb8ab13:0	0
 libGLProgrammability	ParseSymbolTable__CopySymbolTable	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
 libGLProgrammability	ParseSymbolTable__Dump	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:0,fbb8ab13:0	0
@@ -842,7 +841,6 @@ libGLProgrammability	_PPCNoiseGeneratorCalculate1DAVRTC	VERIFIED-DIFFERENTIAL	ti
 libGLProgrammability	_PPCNoiseGeneratorCalculate2DAVRTC	VERIFIED-DIFFERENTIAL	tier2-stream-identical	cc02624b:0,fbb8ab13:0	0
 libGLProgrammability	_PPCNoiseGeneratorCalculate3DAVRTC	VERIFIED-DIFFERENTIAL	tier2-stream-identical	cc02624b:0,fbb8ab13:0	0
 libGLProgrammability	_PPCRasterOpMachineInitialise	PROVEN-SEMANTIC	tier2-stream-identical	fbb8ab13:0	0
-libGLProgrammability	_PPCRuntimeCompilerBuildTransferSwizzle	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
 libGLProgrammability	_PPCRuntimeCompilerCalculateIndirectAddress	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
 libGLProgrammability	_PPCRuntimeCompilerCreate	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
 libGLProgrammability	_PPCRuntimeCompilerDirtyRegister	PROVEN-SEMANTIC	tier2-stream-identical	fbb8ab13:0	0
