@@ -1,0 +1,37 @@
+== stock 15f6c / head 15520
+ENTRY 15f6c {'bl': ['b17d8'], 'b': ['b18a0'], 'ptr': [], 'lispair': []}
+  site bl@b17d8: OK all paths kill r3 | ['KILL@b17e0 li r3, 0x10']
+ENTRY 15520 {'bl': ['c7f98'], 'b': ['c805c'], 'ptr': [], 'lispair': []}
+  site bl@c7f98: OK all paths kill r3 | ['KILL@c7fa0 li r3, 0x10']
+== stock 1b5fc / head 1e250
+ENTRY 1b5fc {'bl': ['57e20'], 'b': ['57ec8'], 'ptr': [], 'lispair': []}
+  site bl@57e20: OK all paths kill r3 | ['KILL@57e28 li r3, 8']
+ENTRY 1e250 {'bl': ['61224'], 'b': ['612dc'], 'ptr': [], 'lispair': []}
+  site bl@61224: OK all paths kill r3 | ['KILL@6122c li r3, 8']
+== stock 58430 / head 618c0
+ENTRY 58430 {'bl': ['583c4'], 'b': ['5851c'], 'ptr': [], 'lispair': []}
+  site bl@583c4: OK all paths kill r3 | ['KILL@583cc li r3, 8']
+ENTRY 618c0 {'bl': ['619d4'], 'b': ['61a8c'], 'ptr': [], 'lispair': []}
+  site bl@619d4: OK all paths kill r3 | ['KILL@619dc li r3, 8']
+== stock 75750 / head 84650
+ENTRY 75750 {'bl': [], 'b': ['75834'], 'ptr': [], 'lispair': []}
+ENTRY 84650 {'bl': [], 'b': ['85834'], 'ptr': [], 'lispair': []}
+== stock 75920 / head 846f0
+ENTRY 75920 {'bl': ['75658'], 'b': ['75a0c'], 'ptr': [], 'lispair': []}
+  site bl@75658: OK all paths kill r3 | ['KILL@75660 li r3, 0x10']
+ENTRY 846f0 {'bl': ['847c4'], 'b': ['859c4'], 'ptr': [], 'lispair': []}
+  site bl@847c4: OK all paths kill r3 | ['KILL@847cc li r3, 0x10']
+== stock 75b58 / head 847e0
+ENTRY 75b58 {'bl': [], 'b': ['75c88'], 'ptr': [], 'lispair': []}
+ENTRY 847e0 {'bl': [], 'b': ['85bdc'], 'ptr': [], 'lispair': []}
+== stock 9039c / head a1790
+ENTRY 9039c {'bl': [], 'b': ['9041c'], 'ptr': [], 'lispair': []}
+ENTRY a1790 {'bl': [], 'b': ['a1834'], 'ptr': [], 'lispair': []}
+== stock b0880 / head c7820
+ENTRY b0880 {'bl': ['b09e8'], 'b': ['b09d0'], 'ptr': [], 'lispair': []}
+  site bl@b09e8: OK all paths kill r3 | ['KILL@b09f0 li r3, 8']
+ENTRY c7820 {'bl': ['c79d4'], 'b': ['c79bc'], 'ptr': [], 'lispair': []}
+  site bl@c79d4: OK all paths kill r3 | ['KILL@c79dc li r3, 8']
+== stock b175c / head c7f00
+ENTRY b175c {'bl': [], 'b': [], 'ptr': [], 'lispair': []}
+ENTRY c7f00 {'bl': [], 'b': [], 'ptr': [], 'lispair': []}
