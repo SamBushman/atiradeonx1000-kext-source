@@ -1,0 +1,1 @@
+rot.out differs run vs repeat only on _gleGetSeparableFilter (stock r3) and _gleModifyPixelR (args): neither PASS, not credited. _gleShortFilter3 and _gleSetVertexSubmitFunc typed v but exact2 needs i: excluded (eval marked fail). 12 other PASS rows were already VD.

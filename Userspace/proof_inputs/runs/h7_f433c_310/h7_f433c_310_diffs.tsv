@@ -1,0 +1,17 @@
+DIFF	h7_f433c_310	_gleGetSeparableFilter
+DIFF	h7_f433c_310	_gleImagingPackData
+DIFF	h7_f433c_310	_gleInvertMatrices
+DIFF	h7_f433c_310	_gleSetFunctionIDToList
+ROTDIFF	h7_f433c_310	_glRasterPos3s_Comp
+ROTDIFF	h7_f433c_310	_gleCheckTexSubImageRange
+ROTDIFF	h7_f433c_310	_gleCullPolygonStack
+ROTDIFF	h7_f433c_310	_gleFeedbackLineLoop
+ROTDIFF	h7_f433c_310	_gleFloatFilter3
+ROTDIFF	h7_f433c_310	_gleGetTransposeMatrixd
+ROTDIFF	h7_f433c_310	_gleLoadMatrixf
+ROTDIFF	h7_f433c_310	_gleMultMatrixd
+ROTDIFF	h7_f433c_310	_gleMultiVtxTextureCoordGenNormalST
+ROTDIFF	h7_f433c_310	_glePreEvaluateWithDeriv
+ROTDIFF	h7_f433c_310	_gleSelectPoints
+ROTDIFF	h7_f433c_310	_gleShortFilter2
+ROTDIFF	h7_f433c_310	_gleUpdateClipPlane

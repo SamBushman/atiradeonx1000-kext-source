@@ -1,0 +1,14 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+3	_glRasterPos3s_Comp	3	3	-	-
+5	_gleCullPolygonStack	6	6	-	-
+6	_gleFeedbackLineLoop	21	21	-	-
+12	_gleSelectPoints	4	4	-	-
+18	_gleFloatFilter3	5	5	-	-
+19	_gleGetTransposeMatrixd	1	1	-	-
+21	_gleLoadMatrixf	1	1	-	-
+24	_gleMultMatrixd	1	1	-	-
+26	_glePreEvaluateWithDeriv	17	17	-	-
+29	_gleShortFilter2	4	4	-	-
+31	_gleUpdateClipPlane	6	6	-	-
+33	_gleCheckTexSubImageRange	6	6	-	-
+34	_gleMultiVtxTextureCoordGenNormalST	4	4	-	-

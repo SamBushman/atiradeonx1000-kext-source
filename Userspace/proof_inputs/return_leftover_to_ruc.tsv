@@ -102,7 +102,6 @@ GLEngine	_glRasterPos3dv_Comp	Userspace/proof_inputs/evidence/retclass_dec28/cla
 GLEngine	_glRasterPos3f_Comp	Userspace/proof_inputs/evidence/retclass_dec28/class725.tsv	LEFTOVER
 GLEngine	_glRasterPos3fv_Comp	Userspace/proof_inputs/evidence/retclass_dec28/class725.tsv	LEFTOVER
 GLEngine	_glRasterPos3iv_Comp	Userspace/proof_inputs/evidence/retclass_dec28/class725.tsv	LEFTOVER
-GLEngine	_glRasterPos3s_Comp	Userspace/proof_inputs/evidence/retclass_dec28/class725.tsv	LEFTOVER
 GLEngine	_glRasterPos3sv_Comp	Userspace/proof_inputs/evidence/retclass_dec28/class725.tsv	LEFTOVER
 GLEngine	_glRasterPos4dv_Comp	Userspace/proof_inputs/evidence/retclass_dec28/class725.tsv	LEFTOVER
 GLEngine	_glRasterPos4iv_Comp	Userspace/proof_inputs/evidence/retclass_dec28/class725.tsv	LEFTOVER
