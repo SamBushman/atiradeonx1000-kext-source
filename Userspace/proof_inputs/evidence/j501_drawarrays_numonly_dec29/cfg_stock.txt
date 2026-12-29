@@ -1,0 +1,9 @@
+== site 0x44814 bl 0x4500c -> callee 0x4500c
+   paths: 1 distinct terminal events, 3 instructions visited
+   KILLED(li r3, 0x10)                              at 0x44820
+== site 0x45940 bl 0x4500c -> callee 0x4500c
+   paths: 1 distinct terminal events, 3 instructions visited
+   KILLED(li r3, 8)                                 at 0x4594c
+== site 0xa6da0 bl 0x4500c -> callee 0x4500c
+   paths: 1 distinct terminal events, 6 instructions visited
+   KILLED(addi r3, r2, 0x40)                        at 0xa6db8

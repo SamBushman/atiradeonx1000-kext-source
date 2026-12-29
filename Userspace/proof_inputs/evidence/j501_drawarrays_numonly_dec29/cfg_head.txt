@@ -1,0 +1,9 @@
+== site 0x49588 bl 0x483c0 -> callee 0x483c0
+   paths: 1 distinct terminal events, 3 instructions visited
+   KILLED(li r3, 0x10)                              at 0x49594
+== site 0x49d64 bl 0x483c0 -> callee 0x483c0
+   paths: 1 distinct terminal events, 4 instructions visited
+   KILLED(li r3, 8)                                 at 0x49d74
+== site 0xb9b24 bl 0x483c0 -> callee 0x483c0
+   paths: 1 distinct terminal events, 3 instructions visited
+   KILLED(mullw r3, r29, r22)                       at 0xb9b78
