@@ -1,0 +1,9 @@
+ROTDIFF	h7_f512_exec9_v_a	_glActiveStencilFace_Exec
+ROTDIFF	h7_f512_exec9_v_a	_glBlendEquationSeparateEXT_Exec
+ROTDIFF	h7_f512_exec9_v_a	_glBlendFunc_Exec
+ROTDIFF	h7_f512_exec9_v_a	_glDisableVertexAttribARB_Exec
+ROTDIFF	h7_f512_exec9_v_a	_glGetVertexAttribPointervARB_Exec
+ROTDIFF	h7_f512_exec9_v_a	_glMapGrid1d_Exec
+ROTDIFF	h7_f512_exec9_v_a	_glMapGrid1f_Exec
+ROTDIFF	h7_f512_exec9_v_a	_glMapGrid2f_Exec
+ROTDIFF	h7_f512_exec9_v_a	_glViewport_Exec

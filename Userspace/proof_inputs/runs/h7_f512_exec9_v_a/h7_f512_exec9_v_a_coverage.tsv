@@ -1,0 +1,10 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+40100	_glViewport_Exec	15	15	-	-
+40107	_glDisableVertexAttribARB_Exec	14	14	-	-
+40101	_glBlendFunc_Exec	17	17	-	-
+40108	_glGetVertexAttribPointervARB_Exec	8	8	-	-
+40103	_glMapGrid1f_Exec	9	9	-	-
+40102	_glBlendEquationSeparateEXT_Exec	17	17	-	-
+40104	_glMapGrid1d_Exec	9	9	-	-
+40106	_glActiveStencilFace_Exec	8	8	-	-
+40105	_glMapGrid2f_Exec	10	10	-	-
