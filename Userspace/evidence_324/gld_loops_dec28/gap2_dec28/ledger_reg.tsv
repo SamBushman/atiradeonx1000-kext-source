@@ -1,0 +1,3 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b090
+43117	regBindingSetFixedRegister	77c40	7c4c0	124	piii	i
+43110	gldTextureFormatCodeFromFormatType	2f7c0	2fd10	716	ip	i
