@@ -1,0 +1,3 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b090
+42048	gld_convertDestOperand	ab940	b3550	96	iiippi	v
+42034	recordSetWriteMask	798f0	7dfa0	28	pi	v

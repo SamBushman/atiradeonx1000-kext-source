@@ -1,0 +1,10 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b090
+42001	gldDepthBitsToFormatMask	7ec0	6c90	256	i	i
+42002	gldColorBitsToFormatMask	7fc0	6da0	112	i	i
+42034	recordSetWriteMask	798f0	7dfa0	28	pi	v
+42016	gldFormatAlphaBits	a120	9140	92	i	i
+42036	recordSetSourceSelect	79a90	7e150	100	pii	v
+42062	ExprRecordTable__hashByExpr	172af4	18b690	56	p	i
+42060	Compare__descendingByField140	10e8c4	1224b0	32	pp	i
+42048	gld_convertDestOperand	ab940	b3550	96	iiippi	v
+42064	KhanPs__vslot66_callHelper189788	1897f0	1aa0f8	8	ip	i

@@ -1,0 +1,3 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b090
+42036	recordSetSourceSelect	79a90	7e150	100	pii	v
+42002	gldColorBitsToFormatMask	7fc0	6da0	112	i	i
