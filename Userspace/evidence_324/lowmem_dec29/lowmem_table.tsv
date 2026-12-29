@@ -1,0 +1,37 @@
+_checkFastPath EMU-CREDITABLE	100	100	0	0/100	98	100	8	8
+_glBitmap_ListExec COVERAGE-GAP	100	100	0	0/100	100	100	5	58
+_glCopyPixels_ListExec COVERAGE-GAP	100	100	0	0/100	100	100	9	59
+_glDrawArraysOrElements_ListExec COVERAGE-GAP	100	100	0	0/100	100	100	6	129
+_glDrawPixels_ListExec COVERAGE-GAP	100	100	0	0/100	100	100	5	100
+_gleCheckFramebufferStatus LOW-INFORMATIVE	100	9	0	0/12	12	9	3	85
+_gleColorSubTable UNSUPPORTED	100	0	0	0/0	0	0	0	3
+_gleColorTable UNSUPPORTED	100	0	0	0/0	0	0	0	2
+_gleCreatePluginTextureLevel UNSUPPORTED	100	52	0	0/99	99	52	47	81
+_gleDeleteHashNamesAndObjects COVERAGE-GAP	100	57	0	0/100	100	57	6	24
+_gleDetachShaderObjectIterFunc COVERAGE-GAP	100	100	0	0/100	91	100	4	14
+_gleDrawArraysSyncState DIFF	100	0	43	0/98	98	43	0	42
+_gleDrawPixelsRestoreState LOW-INFORMATIVE	100	42	0	0/53	53	42	21	26
+_gleFreeShaderObject COVERAGE-GAP	100	100	0	0/100	100	100	3	82
+_gleGenerateEmptyMipmaps UNSUPPORTED	100	63	0	0/82	82	63	51	59
+_gleGenerateMipmapData UNSUPPORTED	100	75	0	0/75	75	75	58	251
+_gleGenMipmapsToLevel UNSUPPORTED	100	45	0	0/76	76	45	5	21
+_gleGenSurfaceMipmaps UNSUPPORTED	100	22	0	0/48	48	22	2	7
+_glePPUpdateProgram DIFF	100	46	54	0/100	100	100	6	10
+_gleQuickOptimizeDisplayList DIFF	100	0	7	0/100	34	2	0	78
+_gleRecoveryRestoreState LOW-INFORMATIVE	100	0	0	0/99	99	0	0	18
+_gleResetLevels LOW-INFORMATIVE	100	33	0	0/100	100	33	59	89
+_gleSetFunctionIDFromArray COVERAGE-GAP	100	100	0	0/100	100	100	8	33
+_gleSetupOutOfLineDrawPointers DIFF	100	0	59	0/100	100	59	0	10
+_gleShaderParse UNSUPPORTED	100	20	0	0/20	20	20	2	15
+_gleSynchronizePluginBuffer LOW-INFORMATIVE	100	0	0	0/100	100	0	0	6
+_gleSynchronizePluginTextureLevels LOW-INFORMATIVE	100	31	0	0/100	100	31	13	15
+_gleTextureImageCopy LOW-INFORMATIVE	100	0	0	0/100	100	0	0	2
+_gleTextureImagePut_Fast LOW-INFORMATIVE	100	29	0	0/100	85	29	23	53
+_gleTextureLevelBytes TIMEOUT-OR-FAIL rc=1
+_gleTextureSubImageCopy LOW-INFORMATIVE	100	0	0	0/100	100	0	0	10
+_gleUpdateFramebufferCompleteness COVERAGE-GAP	100	56	0	0/56	56	56	8	39
+_gleUploadPluginTextureLevel UNSUPPORTED	100	2	0	0/60	60	2	5	13
+_glGetFinalCombinerInputParameterfvNV_Exec COVERAGE-GAP	100	100	0	0/100	80	21	3	13
+_LFSStreamChunkListRemoveChunk EMU-CREDITABLE	100	100	0	0/100	100	100	8	8
+_LFSStreamCompare LOW-INFORMATIVE	100	0	0	0/100	100	0	0	11
+_PPEmulatorProgramSetupHandlesFromPPStream TIMEOUT-OR-FAIL rc=1
