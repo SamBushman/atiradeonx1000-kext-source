@@ -191,3 +191,4 @@ gld_h7_f482_SelectWord__firstWrittenComponent	j481/j482 GLDriver loop script run
 gld_h7_f486_ConstantSlots__rowsCompatible	j481/j482 GLDriver loop script runs head (fnfuzz_cov), same-copy and rot (F344b) in one script with ONE exported env block; no .legs files; sup started the job, rc 0 0 0
 gld_h7_f487_psnRaAssignDefinition	j481/j482 GLDriver loop script runs head (fnfuzz_cov), same-copy and rot (F344b) in one script with ONE exported env block; no .legs files; sup started the job, rc 0 0 0
 gld_h7_f485_extvsOperandDataType	j481/j482 GLDriver loop script runs head (fnfuzz_cov), same-copy and rot (F344b) in one script with ONE exported env block; no .legs files; sup started the job, rc 0 0 0
+gld_h7_f486_ilRecordRegisterUse	j481/j482 GLDriver loop script runs head (fnfuzz_cov), same-copy and rot (F344b) in one script with ONE exported env block; no .legs files; sup started the job, rc 0 0 0
