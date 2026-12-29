@@ -869,7 +869,7 @@ def main():
             for r_ in sorted(f['numonly_runs']): f['evid'].append('numeric-only run ' + r_)
             f['evid'].append(RUC[kk].rsplit('[evidence ', 1)[-1].rstrip(']'))
         if RUCCLS.get(kk, '').startswith('NUMONLY') and not f.get('numonly_runs') and not os.environ.get('PROOF_NUMONLY_GATE_OFF'): sys.exit('proof_ledger: return_uncompared_no_consumer.tsv %s %s is class NUMONLY but no typed-v numeric-only run is recorded in ruc_numeric_only.tsv' % kk)
-        if kk in PUB and st in CLOSED:
+        if kk in PUB and st in CLOSED + ('RETURN-UNCOMPARED-NO-CONSUMER',):
             f['notes'].append('%d block(s) proven unreachable (excluded from the hit==total denominator): %s [static proof + independent re-verification + dead in stock: %s; %s]' % (PUB[kk][0], PUB[kk][1], PUB[kk][2], PUB[kk][3])); f['pub'] = PUB[kk][0]
         if kk in RLEFT and st in CLOSED: f['notes'].append(RLEFT[kk]); st = 'RETURN-UNCOMPARED-NO-CONSUMER'
         if kk in FAD and st in CLOSED: f['notes'].append(FAD[kk]); st = 'FORCED-ARM-DATA-POKE'
@@ -1070,7 +1070,9 @@ def main():
             if not l.startswith('#') and len(q) >= 2: _ru.add((q[0], q[1]))
     RU_N = sum(1 for f in fn.values() if f['state'] in CLOSED and (f['corpus'], f['name']) in _ru)
     _pubrows = sorted(f['name'] for f in fn.values() if f['state'] in CLOSED and f.get('pub'))
-    print('  strict rows with proven-unreachable block exclusions (coordinator Dec 28; static proof + independent re-verification + dead in stock): %d%s' % (len(_pubrows), (' (' + ', '.join(_pubrows) + ')') if _pubrows else ''))
+    _pubruc = sorted('%s, %d blocks' % (f['name'], f['pub']) for f in fn.values() if f['state'] == 'RETURN-UNCOMPARED-NO-CONSUMER' and f.get('pub'))
+    print('  proven-unreachable (RUC rows; inclusive only, credit RELIES on the excluded blocks; coordinator Dec 29): %d%s' % (len(_pubruc), (' (' + '; '.join(_pubruc) + ')') if _pubruc else ''))
+    print('  proven-unreachable (strict rows) -- strict rows with proven-unreachable block exclusions (coordinator Dec 28; static proof + independent re-verification + dead in stock): %d%s' % (len(_pubrows), (' (' + ', '.join(_pubrows) + ')') if _pubrows else ''))
     print('  of which strict rows RETURN-UNVERIFIED (credited only by v/-/NONE-typed runs, not in the v-exit audit; r3/f1 never compared; coordinator Dec 27 disclosure): %d' % RU_N)
     _rv = os.path.join(PI, 'return_review_rows.tsv'); RV_D = RV_U = 0
     if os.path.exists(_rv):
@@ -1128,6 +1130,7 @@ def main():
     L.append('**Of which closed under argument-domain restriction (statically validated callers; included in the strict count; closure holds only over the restricted domain): %d (%s).**\n' % (sum(_nad.values()), ', '.join('%s %d' % kv for kv in sorted(_nad.items())) or 'none'))
     L.append('**Shown separately, NOT in the strict count: %d function(s) at COVERED-CONTROL-TRIAL-EXCLUDED (control trial 117 exclusion pending a user decision); %d function(s) in the simulated tier (trace_diff, 14 fnfuzz alarm-stub/status14 rows, partial body coverage).**\n' % (nexct, nsim))
     L.append('**Closed under the rule (>= %d trials/row for VERIFIED-DIFFERENTIAL): %d of %d (%.1f%%). Including COVERED-LOW-TRIALS (%d rows, trials too few, rerun pending): %d (%.1f%%). Demoted for short ledger extent (COVERED-SHORT-EXTENT): %d rows.**\n\n**DEVIATION-TESTED (deviation test passes, rest of the function not established; not closed): %d rows. Including them: %d (%.1f%%).**\n' % (MINTRIALS, closed, total, 100.0 * closed / total, nlow, closed + nlow, 100.0 * (closed + nlow) / total, nshort, ndt, closed + ndt, 100.0 * (closed + ndt) / total))
+    L.append('**Proven-unreachable (RUC rows; inclusive only, credit relies on the excluded blocks): %d%s.**\n' % (len(_pubruc), (' (' + '; '.join(_pubruc) + ')') if _pubruc else ''))
     L.append('**Strict rows with proven-unreachable block exclusions (static proof + independent re-verification + dead in stock; blocks excluded from hit==total): %d%s.**\n' % (len(_pubrows), (' (' + ', '.join(_pubrows) + ')') if _pubrows else ''))
     L.append('**Of the strict rows, RETURN-UNVERIFIED (credited only by v/-/NONE-typed runs; r3/f1 never compared; not in the v-exit audit): %d.**\n' % RU_N)
     L.append('**%d of %d functions closed (%.1f%%)** = PROVEN-STATIC + PROVEN-SEMANTIC + VERIFIED-DIFFERENTIAL + DOCUMENTED-DEVIATION + INTEGRATION-COVERED.\n' % (closed, total, 100.0 * closed / total))
