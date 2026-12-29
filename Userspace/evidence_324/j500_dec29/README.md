@@ -32,3 +32,7 @@ Still unreached in the emulator and likely natively: a67f4, the first-tail block
 
 ## g4 glBitmap (Dec 29, after H's native j517: 56/58, missed 5781c 57828)
 _gleUpdateDispatchCodeChange (0xc8ba0) ends with ctx[0x759d] = ((arg^8)>>3)&1 (c8d7c..c8d90), so after the mismatch call 5781c/57828 are reached only when the callback result (0x4788) has bit 3 SET (759d becomes 0) [5781c], and ctx[0x7574]==0 for 57828. spec_glBitmap_g4.spec = g3 + T5 (callback returns 8 or 0xc, 0x7580=1, 0x759d=0) + T6 (0x7580=1, returns 8/9/0xc/0xd, objptr). Emulator cannot reach them (the 0xc8ba0 callee chain faults on the modelled ctx; cov_all 50/58 unchanged), so this is a static-derived, natively-testable spec, not emulator-validated.
+
+## g4 glCopyPixels (Dec 29, after H's native j517 g3: 55/59, missed 61ee0 62054 62060 6206c)
+62054/62060/6206c follow `bl 0xc8ba0` exactly as in Bitmap: 0xc8ba0 sets ctx[0x759d]=((arg^8)>>3)&1, so a mismatch callback result (0x4788) with bit 3 set gives 759d==0 -> 62060 (then 7574==0 -> 6206c). 61ee0 is the block after `bl 0xce418` (obj[0xec]!=0, 0x744c object); the objptr variants of g3 did not return natively, cause not determined (not modelled).
+spec_glCopyPixels_g4.spec = g3 + T6 (returns 8/0xc, 0x7580=1, 0x759d=0), T7 (objptr + returns 8/9/0xc/0xd), T8 (objptr, 0x4e1c 0x1c01/0x1c02); 15 func blocks. Emulator cov_all 52/59 (g3 emulator 50): 62054 and 62060 reached; 6206c, 61ee0 (+ 61f3c-61f68) not. Prediction only.
