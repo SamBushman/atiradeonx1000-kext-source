@@ -24,7 +24,7 @@ STATES (only these; nothing is upgraded on inference - a function with no demons
 Extra columns (after notes): diff_evidence (NONE | AGREE-NOCOV | AGREE-CTL-NOCOV | DIFF), static_class, head_addr.
 Evidence text is read from `git show REF:path` for each ref given (so other forks' branches are read, never checked out).
 """
-import argparse, collections, csv, json, os, re, subprocess, sys
+import argparse, collections, csv, glob, json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 CORPORA = [('GLEngine', 'GLEngine'), ('GLDriver', 'ATIRadeonX1000GLDriver'), ('libGLProgrammability', 'libGLProgrammability'),
@@ -1121,6 +1121,24 @@ def main():
     _ruset = set(_k for _k in _ru)
     _unver = {(_f['corpus'], _f['name']) for _f in fn.values() if _f['state'] in CLOSED and ((_f['corpus'], _f['name']) in _ru or _f['name'] in set(_hu))}
     print('  typed-v head-unverified (strict, NOT strict-clean; need - but head scan verdict is not VOID-BOTH, coordinator Dec 29): %d (%s)' % (len(_hu), ', '.join('%s %d' % kv for kv in sorted(_hu_why.items()))))
+    # coordinator Dec 29 disclosures: PROVEN-SEMANTIC rows proved on older images (current head by stream-identity only, SMT rerun pending; list from G) and PROVEN-STATIC rows conditional on callee equivalence
+    _psp = os.path.join(PI, 'proven_semantic_rerun_pending.tsv'); _PSP = set()
+    if os.path.exists(_psp):
+        for _l in open(_psp):
+            _q = _l.rstrip('\n').split('\t')
+            if not _l.startswith('#') and len(_q) >= 2: _PSP.add((_q[0], _q[1]))
+    _psn = sum(1 for _f in fn.values() if _f['state'] == 'PROVEN-SEMANTIC' and (_f['corpus'], _f['name']) in _PSP)
+    _psub = sum(1 for _f in fn.values() if _f['state'] == 'PROVEN-SEMANTIC' and any('stream-identical' in n_ or 'identical instruction stream' in n_ for n_ in _f['notes']))
+    _STC = set()
+    for _sf in glob.glob(os.path.join(PI, 'static', '*.tsv')):
+        for _l in open(_sf):
+            _q = _l.rstrip('\n').split('\t')
+            if not _l.startswith('#') and len(_q) > 6 and _q[6] == 'calls': _STC.add((_q[0], _q[1]))
+    _stn = sum(1 for _f in fn.values() if _f['state'] == 'PROVEN-STATIC' and (_f['corpus'], _f['name']) in _STC)
+    _stt = sum(1 for _f in fn.values() if _f['state'] == 'PROVEN-STATIC')
+    _D1 = 'PROVEN-SEMANTIC rows proved on older images, current head by stream-identity only, SMT rerun pending: %s' % (('%d (list proven_semantic_rerun_pending.tsv from G)' % _psn) if _PSP else 'list from G ABSENT (rows whose note says stream-identical, an upper bound: %d)' % _psub)
+    _D2 = 'PROVEN-STATIC conditional on callee equivalence (closure column pending): %d rows with calls of %d PROVEN-STATIC' % (_stn, _stt)
+    print('  ' + _D1); print('  ' + _D2)
     _SWRV = 'strict with return verified = strict - |RETURN-UNVERIFIED union typed-v head-unverified| (labelled; headline strict unchanged): %d - %d = %d (RETURN-UNVERIFIED %d, typed-v head-unverified %d, overlap %d)' % (_nstrict2, len(_unver), _nstrict2 - len(_unver), RU_N, len(_hu), RU_N + len(_hu) - len(_unver))
     print('  ' + _SWRV)
     _dump = os.environ.get('PROOF_DUMP_STRICT_RET')
@@ -1198,6 +1216,7 @@ def main():
     L.append('**Proven-unreachable (RUC rows; inclusive only, credit relies on the excluded blocks): %d%s.**\n' % (len(_pubruc), (' (' + '; '.join(_pubruc) + ')') if _pubruc else ''))
     L.append('**Strict rows with proven-unreachable block exclusions (static proof + independent re-verification + dead in stock; blocks excluded from hit==total): %d%s.**\n' % (len(_pubrows), (' (' + ', '.join(_pubrows) + ')') if _pubrows else ''))
     L.append('**Of the strict rows, RETURN-UNVERIFIED (credited only by v/-/NONE-typed runs; r3/f1 never compared; not in the v-exit audit): %d.**\n' % RU_N)
+    L.append('**' + _D1 + '.**\n'); L.append('**' + _D2 + '.**\n')
     L.append('**Typed-v head-unverified (strict, not strict-clean; exact2 need - but G head-scan verdict not VOID-BOTH): %d (%s).**\n' % (len(_hu), ', '.join('%s %d' % kv for kv in sorted(_hu_why.items()))))
     L.append('**' + _SWRV[0].upper() + _SWRV[1:] + '.**\n')
     L.append('**%d of %d functions closed (%.1f%%)** = PROVEN-STATIC + PROVEN-SEMANTIC + VERIFIED-DIFFERENTIAL + DOCUMENTED-DEVIATION + INTEGRATION-COVERED.\n' % (closed, total, 100.0 * closed / total))
