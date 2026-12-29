@@ -416,11 +416,20 @@ def main():
             _q = _l.rstrip('\n').split('\t')
             if _l.startswith('corpus') or len(_q) < 11: continue
             TVT[(_q[0], _q[1])] = (_q[3], _q[10], _q[15] if len(_q) > 15 else '')
+    _cp = os.path.join(PI, 'typed_v_head_scan_closure.tsv'); _cm = os.path.join(PI, 'typed_v_head_scan_closure.md5')   # G closure verdicts (Dec 29) supersede the first table for the 39 non-VOID-BOTH need-'-' rows
+    if os.path.exists(_cp):
+        import hashlib
+        _pin2 = open(_cm).read().split()[0] if os.path.exists(_cm) else ''
+        if hashlib.md5(open(_cp, 'rb').read()).hexdigest() != _pin2: sys.exit('proof_ledger: typed_v_head_scan_closure.tsv md5 does not match the pin in typed_v_head_scan_closure.md5')
+        for _l in open(_cp):
+            _q = _l.rstrip('\n').split('\t')
+            if _l.startswith('corpus') or len(_q) < 8: continue
+            TVT[(_q[0], _q[1])] = ('-', _q[7], _q[8] if len(_q) > 8 else '')
     _dp2 = os.path.join(PI, 'typed_v_head_writes_demoted.tsv')
     if os.path.exists(_dp2):
         for _l in open(_dp2):
             _q = _l.rstrip('\n').split('\t')
-            if not _l.startswith('#') and len(_q) >= 4: TVDEM[(_q[0], _q[1])] = 'typed-v head-write demotion (coordinator ruling Dec 29): strict credit rested on typed v/- run ledgers that never compared r3; G table typed_v_head_scan_table.tsv verdict HEAD-WRITES (md5 35b01779), head r3 write at %s [%s]; needs the RUC route (native typed-i DT, typed-v numeric-only, CFG consumer audit)' % (_q[2], _q[3][-120:])
+            if not _l.startswith('#') and len(_q) >= 4: TVDEM[(_q[0], _q[1])] = 'typed-v head-write demotion (coordinator ruling Dec 29): strict credit rested on typed v/- run ledgers that never compared r3; G head-scan verdict HEAD-WRITES/HEAD-DEFINES (typed_v_head_scan_table.tsv md5 35b01779, closure typed_v_head_scan_closure.tsv md5 c9d3b122), head r3 write/define at %s [%s]; needs the RUC route (native typed-i DT, typed-v numeric-only, CFG consumer audit)' % (_q[2], _q[3][-120:])
     RUC = {}; RUCCLS = {}
     PUB = {}   # coordinator ruling Dec 28 (dead blocks): corpus, function, block addr(s) comma list, evidence_ref (G static proof + independent H re-verification + stock-dead), note
     _pb = os.path.join(PI, 'proven_unreachable_blocks.tsv')
@@ -1106,6 +1115,7 @@ def main():
         _need = RETNEED.get((_f['corpus'], _f['name']))
         if _need != '-': continue   # stock defines r3/f1: disclosed through return_unverified_list.tsv, the typed-v rule does not apply
         if _t is None: _hu.append(_f['name']); _hu_why['not in G table'] += 1
+        elif _t[1] == 'NORETURN': _f['notes'].append('typed-v head-scan closure (G, md5 c9d3b122): NORETURN - no return path in either image (%s); r3/f1 at return is not observable, stays strict' % _t[2][:90])
         elif _t[1] != 'VOID-BOTH': _hu.append(_f['name']); _hu_why[_t[1]] += 1
     _nstrict2 = sum(1 for _f in fn.values() if _f['state'] in CLOSED)
     _ruset = set(_k for _k in _ru)
