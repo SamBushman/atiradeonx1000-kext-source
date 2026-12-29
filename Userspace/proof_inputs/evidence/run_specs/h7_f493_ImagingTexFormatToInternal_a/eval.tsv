@@ -1,0 +1,3 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict	lines(trials,stock0,rotDT,rotboth)
+_gleImagingTexFormatToInternal	300	0	300	0	174	174	57/57	-	PASS	300,300,174,174
+_CheckInternalFormat	300	0	300	0	146	146	0/0	-	fail	300,300,146,146
