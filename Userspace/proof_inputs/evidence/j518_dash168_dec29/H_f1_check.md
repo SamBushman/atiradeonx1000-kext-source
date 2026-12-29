@@ -18,3 +18,8 @@ Caveat kept in the disclosure: tolerance 1e-5 relative.
 (2) Per-trial f1 values or raw bits are NOT recorded in this run's outputs (AT/DT lines print r3 and the digest only; no FNFUZZ_TRIALLOG / RETDUMP set; grep for "f1=" in head/same/rot.out finds nothing). Whether stock and head f1 are bit-identical in the 300 mode-1 trials of the two Vertex/Attrib4N*v rows, and the maximum relative difference, therefore cannot be computed from this evidence: all that is known is that they agree within the 1e-5 relative tolerance (or are bit-equal / both NaN) in all 300 mode-1 compares of the head leg.
 (3) Nusv has no f1-only control trial of its own (see above).
 (4) Asked G whether a bitwise-f1 harness variant exists (binaries are not rebuilt by H).
+
+## j532 knob-off control (Dec 29 04:5x; coordinator ruling: NOT a passing byte-level control)
+Binaries: G f1bits builds fnfuzz_cov_f1bits a4a73884 / fnfuzz_F344b_f1bits 9a349d5d, knob OFF, same ledger/spec/blocks/image as j518, tags h7_f532_gleng7_f1off_i_{a,b}.
+Verdict-level match with j518 (h7_f518_gleng7_i_a): head 0 DT, same 0 DT, rot the same 2270 DT trials (same set of row/trial/mode). Knob-off a vs b byte-identical on head/same/rot.
+NOT byte-level: per-trial arena digests (dg=) differ from j518 for 6 of 7 rows (only _gleIsIndex identical); one rot trial differs beyond the digest (_glRasterPos4fv_Comp trial 223: rebuilt st=11 in the f1off run vs st=0 in j518; DT in both). Stock and rebuilt digests agree within each run, so a stock-vs-head bit comparison within one binary is internally valid, but the f1bits binary does not reproduce the deployed fnfuzz_cov / F344b behaviour exactly. Cause not established (G asked).
