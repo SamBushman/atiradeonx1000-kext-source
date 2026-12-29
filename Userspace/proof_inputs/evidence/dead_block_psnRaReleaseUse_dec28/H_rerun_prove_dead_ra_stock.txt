@@ -1,0 +1,18 @@
+c5af0 cmplw cr7, r10, r7
+c5af4 bge cr7, 0xc5b3c
+c5af8 addi r0, r7, -1
+c5afc subf r2, r10, r7
+c5b00 slwi r9, r7, 2
+c5b04 mtctr r2
+c5b08 cmplw cr7, r10, r0
+c5b0c ble cr7, 0xc5b24
+c5b10 li r0, 1
+c5b14 mtctr r0
+c5b18 b 0xc5b24
+c5b1c nop 
+c5b20 lwz r11, 0(r5)
+branches targeting 0xc5b10 exactly: []
+branches targeting (0xc5af0, 0xc5b10] (any mid-region entry that could bypass the r0=r7-1 setup): []
+branches from OUTSIDE the function into its interior: [('0xc5c0c', 'blt', '0xc5ac0'), ('0xc5c1c', 'b', '0xc5aa4'), ('0xc5c38', 'b', '0xc5ba0')]
+data words pointing into (F,END): []
+z3 (all 2^32 x 2^32): entry condition of 0xc5b10 = (r10 <u r7) and (r10 >u r7-1) -> unsat

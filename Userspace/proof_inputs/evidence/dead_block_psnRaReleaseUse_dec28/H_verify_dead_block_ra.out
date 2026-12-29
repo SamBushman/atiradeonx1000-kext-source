@@ -1,0 +1,21 @@
+0xc5ae0 b 0xc5b5c
+0xc5ae4 nop 
+0xc5ae8 nop 
+0xc5aec nop 
+0xc5af0 cmplw cr7, r10, r7
+0xc5af4 bge cr7, 0xc5b3c
+0xc5af8 addi r0, r7, -1
+0xc5afc subf r2, r10, r7
+0xc5b00 slwi r9, r7, 2
+0xc5b04 mtctr r2
+0xc5b08 cmplw cr7, r10, r0
+0xc5b0c ble cr7, 0xc5b24
+0xc5b10 li r0, 1
+0xc5b14 mtctr r0
+0xc5b18 b 0xc5b24
+0xc5b1c nop 
+0xc5b20 lwz r11, 0(r5)
+branches into (0xc5af0,0xc5b10]: []
+bctr in function+tail 0xc59c0..0xc5c44: 0
+aligned words in the image slice pointing into (0xc5af0,0xc5b10]: []
+guard: cmplw cr7,r10,r7 @c5af0; bge@c5af4 -> 0xc5b3c; so c5af8 only if r10<u r7; r0=r7-1 (addi @c5af8); cmplw cr7,r10,r0 @c5b08; ble@c5b0c -> c5b24; falls to c5b10 only if r10>u r7-1. r10<u r7 => r7>=1 => r7-1 no wrap => r10<=u r7-1. contradiction
