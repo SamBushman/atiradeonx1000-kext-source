@@ -1,5 +1,4 @@
 #corpus	function	note
-GLEngine	_gleSetEnable_TEXTURE_RECTANGLE_EXT	COVERED-CONTROLS-PENDING: coverage from directed patch but rotated control under the patch does not differ (class to be named by G if a harness effect)
 GLEngine	_glIsEnabled_Exec	COVERED-CONTROLS-PENDING: coverage from directed patch but rotated control under the patch does not differ (class to be named by G if a harness effect)
 GLEngine	_glWindowPos2f_Exec	COVERED-CONTROLS-PENDING: coverage from directed patch but rotated control under the patch does not differ (class to be named by G if a harness effect)
 GLEngine	_glWindowPos3iv_Exec	COVERED-CONTROLS-PENDING: coverage from a directed patch but all 50 patched trials end in a signal in both images (uninformative): the block is hit but the patched outcome is not compared
