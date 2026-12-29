@@ -1343,6 +1343,7 @@ static void repair_loop(void *fn0, cand_t *c, unsigned seed, int mode) {
 }
 
 int main(int argc, char **argv) {
+    solo_parse();   /* cov18: validate FNFUZZ_STACKFILL_SOLO once in the parent so a bad value exits 3 loudly before any child runs */
     alarm_us = alarm_base();
     { const char *ak = getenv("FNFUZZ_ARENA_KB"); if (ak) { unsigned kb = (unsigned)atoi(ak); if (kb >= 128 && kb * 1024u <= ARENA_MAX) arena_size = kb * 1024u; else { fprintf(stderr, "FNFUZZ_ARENA_KB must be 128..512\n"); return 2; } } }
     if (argc >= 4) bc("START rows %s stock %s image %s trials %s", argv[1], argv[2], argv[3], argc > 4 ? argv[4] : "?");
