@@ -1,0 +1,4 @@
+#corpus	function	note (G head_value_class.tsv md5 2164c831, commit 34d01978e, class b: head r3 write is a copy of the incoming r3)
+GLDriver	WriteMask__fromUsedLanes	value-preserving head copy, static proof (z3 head_value_class)
+libGLProgrammability	ParseSymbolTable__AddSymbol	value-preserving head copy, static proof (z3 head_value_class)
+libGLProgrammability	_PPCRuntimeCompilerBuildTransferSwizzle	value-preserving head copy, static proof (z3 head_value_class)

@@ -77,8 +77,6 @@ GLDriver	KhanVs__vslot99_matchesRegisterMapEntry	PROVEN-SEMANTIC	tier2-stream-id
 GLDriver	LoopIndexedConstSet__dtor	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	LoopIndexedInputSet__dtor	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	LoopIndexedOutputSet__dtor	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
-GLDriver	LoopIndexedSet__dtor	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
-GLDriver	LoopRegister__dtor	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	Node__isNotAmong3	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	Object__setThreeWords	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	Object__sumWords4And8	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0

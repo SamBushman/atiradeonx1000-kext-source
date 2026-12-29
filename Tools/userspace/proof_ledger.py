@@ -430,6 +430,27 @@ def main():
         for _l in open(_dp2):
             _q = _l.rstrip('\n').split('\t')
             if not _l.startswith('#') and len(_q) >= 4: TVDEM[(_q[0], _q[1])] = 'typed-v head-write demotion (coordinator ruling Dec 29): strict credit rested on typed v/- run ledgers that never compared r3; G head-scan verdict HEAD-WRITES/HEAD-DEFINES (typed_v_head_scan_table.tsv md5 35b01779, closure typed_v_head_scan_closure.tsv md5 c9d3b122), head r3 write/define at %s [%s]; needs the RUC route (native typed-i DT, typed-v numeric-only, CFG consumer audit)' % (_q[2], _q[3][-120:])
+    # ---- head-address audit (coordinator Dec 29; G head_addr_audit_dec29 commit 90c21334a, ha_all.tsv md5 35b0b527): a strict/RUC row whose ledger head address is not a verified entry of the head of record
+    # (G verdict not OK-*) is accepted only with a row in head_addr_resolution.tsv; REALIGN-FAIL rows (credit rests only on runs on an older head image whose function cannot be found uniquely in the head of record) are demoted to NO-EVIDENCE.
+    import hashlib as _hl
+    HAV = {}; HARR = {}
+    _hap = os.path.join(PI, 'evidence', 'head_addr_audit_dec29', 'ha_all.tsv')
+    if os.path.exists(_hap):
+        if _hl.md5(open(_hap, 'rb').read()).hexdigest() != '35b0b52762e3371e9568ba4793d34556': sys.exit('proof_ledger: head_addr_audit_dec29/ha_all.tsv md5 differs from the pinned 35b0b527')
+        for _l in open(_hap):
+            _q = _l.rstrip('\n').split('\t')
+            if len(_q) >= 8 and not _q[0].startswith('corpus'): HAV[(_q[0], _q[1])] = _q[7]
+    _hrp = os.path.join(PI, 'head_addr_resolution.tsv')
+    if os.path.exists(_hrp):
+        for _l in open(_hrp):
+            _q = _l.rstrip('\n').split('\t')
+            if not _l.startswith('#') and len(_q) >= 5: HARR[(_q[0], _q[1])] = (_q[2], _q[3], _q[4])
+    HACOPY = {}
+    _hcp = os.path.join(PI, 'typed_v_head_copy_ok.tsv')
+    if os.path.exists(_hcp):
+        for _l in open(_hcp):
+            _q = _l.rstrip('\n').split('\t')
+            if not _l.startswith('#') and len(_q) >= 3: HACOPY[(_q[0], _q[1])] = _q[2]
     RUC = {}; RUCCLS = {}
     PUB = {}   # coordinator ruling Dec 28 (dead blocks): corpus, function, block addr(s) comma list, evidence_ref (G static proof + independent H re-verification + stock-dead), note
     _pb = os.path.join(PI, 'proven_unreachable_blocks.tsv')
@@ -908,6 +929,10 @@ def main():
         if kk in FAD and st in CLOSED: f['notes'].append(FAD[kk]); st = 'FORCED-ARM-DATA-POKE'
         if kk in DDU and st in CLOSED + ('COVERED-SHORT-EXTENT',): f['notes'].append(DDU[kk]); f['ddu'] = True; st = 'DEVIATION-TESTED'
         if kk in TVDEM and st in CLOSED: f['notes'].append(TVDEM[kk]); st = 'NO-EVIDENCE'
+        if kk in HARR and st in CLOSED + ('RETURN-UNCOMPARED-NO-CONSUMER',):
+            _hk, _ha_, _he = HARR[kk]
+            if _hk == 'REALIGN-FAIL': f['notes'].append('head-address demotion (coordinator Dec 29; G head_addr_audit_dec29): %s; credit rested on runs/proofs against an older head image, no unique entry in the head of record 20782dd9, so the credit is not carried; native rerun queued after the real jobs' % _he); st = 'NO-EVIDENCE'
+            else: f['notes'].append('head address (G audit Dec 29, verdict %s): %s%s - %s' % (HAV.get(kk, '?'), _hk, (' at 0x' + _ha_) if _ha_ else '', _he))
         if f['corpus'] == 'GLEngine' and CHG:
             if st in CLOSED and not f.get('curexempt') and ((f['name'] in CHG and not f.get('g11')) or (f.get('g11') and f['name'] in CHG2)):
                 f['notes'].append('closure was on the old GLEngine head; function CHANGED on 11fe9981 and not re-established there: demoted'); st = 'NOT-ESTABLISHED'
@@ -1002,7 +1027,7 @@ def main():
         for q in read_tsv(_hp):
             if q[0].startswith('#') or len(q) < 4 or not q[3]: continue
             f = fn.get((q[0], q[1]))
-            if f is not None and f['head'] in ('-', '0x0', ''): f['head'] = q[3]; f['notes'].append('head paired by mangled name %s (G nohead_classified.tsv EXACT); static tier compared without demangling' % q[2])
+            if f is not None and f['head'] in ('-', '0x0', ''): f['head'] = q[3]; f['notes'].append(('head address from %s' % q[4][:200]) if q[4].startswith('Dec 29 head-address audit') else ('head paired by mangled name %s (G nohead_classified.tsv EXACT); static tier compared without demangling' % q[2]))
     # ---- compositional semantic tier (Tools/userspace/proof_smt_comp.py, Userspace/proof_inputs/smt_comp/results_*.tsv): a strict EQUIVALENT row is PROVEN-SEMANTIC
     # only when every internal callee is in a closed state (fixpoint, bottom-up) or is an import bound to the same symbol on both sides; the callee condition is recorded
     comp = {}
@@ -1114,9 +1139,19 @@ def main():
         _t = TVT.get((_f['corpus'], _f['name']))
         _need = RETNEED.get((_f['corpus'], _f['name']))
         if _need != '-': continue   # stock defines r3/f1: disclosed through return_unverified_list.tsv, the typed-v rule does not apply
+        if (_f['corpus'], _f['name']) in HACOPY: _f['notes'].append(HACOPY[(_f['corpus'], _f['name'])]); continue
         if _t is None: _hu.append(_f['name']); _hu_why['not in G table'] += 1
         elif _t[1] == 'NORETURN': _f['notes'].append('typed-v head-scan closure (G, md5 c9d3b122): NORETURN - no return path in either image (%s); r3/f1 at return is not observable, stays strict' % _t[2][:90])
         elif _t[1] != 'VOID-BOTH': _hu.append(_f['name']); _hu_why[_t[1]] += 1
+    _har_bad = sorted(k for k, f_ in fn.items() if f_['state'] in CLOSED + ('RETURN-UNCOMPARED-NO-CONSUMER',) and HAV.get(k, 'OK-').startswith(('NOT-ENTRY', 'MISMATCH', 'PAIR-TIER', 'UNPAIRED', 'NO-HEAD')) and k not in HARR)
+    if _har_bad:
+        for k in _har_bad[:40]: print('  HEAD-ADDRESS CHECK: strict/RUC row %s %s (G verdict %s) has no head_addr_resolution.tsv entry' % (k[0], k[1], HAV.get(k)))
+        sys.exit('proof_ledger: %d strict/RUC row(s) credited with a head address that is not a verified entry of the head of record and no resolution entry (refused)' % len(_har_bad))
+    _hn = [f_ for f_ in fn.values() if f_['state'] in CLOSED and HARR.get((f_['corpus'], f_['name']), ('',))[0] == 'NO-ADDR-DISCLOSED']
+    _dt0 = [f_ for f_ in fn.values() if f_['state'] == 'DEVIATION-TESTED' and f_['head'] in ('-', '0x0', '')]
+    print('  head address not recorded (disclosed, no demotion; run-time symbol resolution or no head symbol): strict %d (%s); DEVIATION-TESTED rows with head_addr 0x0/-: %d (%s)' % (len(_hn), ', '.join('%s %d' % kv for kv in sorted(collections.Counter(f_['corpus'] for f_ in _hn).items())), len(_dt0), ', '.join('%s %d' % kv for kv in sorted(collections.Counter(f_['corpus'] for f_ in _dt0).items()))))
+    print('  strict per corpus: %s' % ', '.join('%s %d' % kv for kv in sorted(collections.Counter(f_['corpus'] for f_ in fn.values() if f_['state'] in CLOSED).items())))
+    print('  head-address resolutions applied to strict/RUC rows: %s' % ', '.join('%s %d' % kv for kv in sorted(collections.Counter(HARR[k][0] for k, f_ in fn.items() if k in HARR and f_['state'] in CLOSED + ('RETURN-UNCOMPARED-NO-CONSUMER',)).items())))
     _nstrict2 = sum(1 for _f in fn.values() if _f['state'] in CLOSED)
     _ruset = set(_k for _k in _ru)
     _unver = {(_f['corpus'], _f['name']) for _f in fn.values() if _f['state'] in CLOSED and ((_f['corpus'], _f['name']) in _ru or _f['name'] in set(_hu))}

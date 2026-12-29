@@ -1,0 +1,51 @@
+id	name	led_state	ledger_head_addr	old_run_head_addr	size	matches_in_current_head	ledger_addr_is_a_match	current_symbol_at_match	verdict
+0	LoopHeader__getKindName	NO-EVIDENCE	0xf9760	0xf9760	52	f8fc0	False		REALIGN(match elsewhere)
+1	LoopHeader__verify	NO-EVIDENCE	0x0	0xfa880	236	fa0e0	False		REALIGN(match elsewhere)
+2	LoopFooter__ctor_eadd0	NO-EVIDENCE	0x0	0xfe800	80	fe060 fe110	False		REALIGN-AMBIG(2)
+3	LoopFooter__clone	NO-EVIDENCE	0x0	0xfe850	64	fdfb0 fe0b0 fe300 fe510 fe9a0	False	PostLoopFooter__clone,IfFooter__clone	REALIGN-AMBIG(5)
+4	LoopFooter__ctor_eae98	NO-EVIDENCE	0x0	0xfe8b0	80	fe060 fe110	False		REALIGN-AMBIG(2)
+5	LoopHeader__ctor_eaee8	NO-EVIDENCE	0x0	0xfe900	132	fe160 fe240	False		REALIGN-AMBIG(2)
+6	LoopHeader__clone	NO-EVIDENCE	0x0	0xfe980	64	fe1e0 fe400 fea80	False	IfHeader__clone,IfHeaderStatic__clone	REALIGN-AMBIG(3)
+7	LoopHeader__ctor_eafe4	NO-EVIDENCE	0x0	0xfe9e0	132	fe160 fe240	False		REALIGN-AMBIG(2)
+8	Lane__isValid	VERIFIED-DIFFERENTIAL	0x103c44	0x106190	16	105a04	False	pass_assign_slots	REALIGN(match elsewhere)
+9	laneBytes__mapTwoThreeToOne	RETURN-UNCOMPARED-NO-CONSUMER	0x106510	0x106510	72	105d90	False		REALIGN(match elsewhere)
+10	laneBytes__mergeOneAndTwo	NO-EVIDENCE	0x0	0x106590	144	105e10	False		REALIGN(match elsewhere)
+11	laneBytes__commonSelect	NO-EVIDENCE	0x0	0x1068a0	72	106120	False		REALIGN(match elsewhere)
+12	LaneBytes__buildSelectWordOfZeroLanes	VERIFIED-DIFFERENTIAL	0x0	0x107060	88		False		NO-MATCH
+13	laneBytes__clearSetLanes	VERIFIED-DIFFERENTIAL	0x0	0x1070d0	84		False		NO-MATCH
+14	laneMask__fromSelectBytes	VERIFIED-DIFFERENTIAL	0x107200	0x107200	124	106ac0	False		REALIGN(match elsewhere)
+15	laneBytes__selectWhereFirstIsOne	NO-EVIDENCE	0x0	0x1072e0	104	106ba0	False		REALIGN(match elsewhere)
+16	laneMask__fromUsedLanes	VERIFIED-DIFFERENTIAL	0x107360	0x107360	96	106c20	False		REALIGN(match elsewhere)
+17	Lane__remapValue	VERIFIED-DIFFERENTIAL	0x1225d0	0x1225d0	84	121ed0	False		REALIGN(match elsewhere)
+18	LaneInfo__ctor_10e7b8	VERIFIED-DIFFERENTIAL	0x0	0x122a70	92		False		NO-MATCH
+19	LaneInfo__ctor_10e814	VERIFIED-DIFFERENTIAL	0x0	0x122ae0	92		False		NO-MATCH
+20	LoopRegister__ctor_125fe8	NO-EVIDENCE	0x0	0x13b810	76	13b140 13b190	False		REALIGN-AMBIG(2)
+21	LoopRegister__ctor_126034	NO-EVIDENCE	0x0	0x13b860	76	13b140 13b190	False		REALIGN-AMBIG(2)
+22	LoopIndexedOutputSet__ctor_126080	NO-EVIDENCE	0x0	0x13b8b0	116	13b1e0	False		REALIGN(match elsewhere)
+23	LoopIndexedConstSet__ctor_1264c4	NO-EVIDENCE	0x0	0x13bca0	116	13b5d0 13b640	False		REALIGN-AMBIG(2)
+24	LoopIndexedConstSet__ctor_126538	NO-EVIDENCE	0x0	0x13bd10	116	13b5d0 13b640	False		REALIGN-AMBIG(2)
+25	LoopIndexedInputSet__ctor_1265ac	NO-EVIDENCE	0x0	0x13bd80	116	13b6b0 13b720	False		REALIGN-AMBIG(2)
+26	LoopIndexedInputSet__ctor_126620	NO-EVIDENCE	0x0	0x13bdf0	116	13b6b0 13b720	False		REALIGN-AMBIG(2)
+27	LoopIndexedOutputSet__ctor_126694	NO-EVIDENCE	0x0	0x13be60	116	13b790	False		REALIGN(match elsewhere)
+28	LoopIndexedSet__ctor_126de4	NO-EVIDENCE	0x0	0x13c430	92	13bd60	False		REALIGN(match elsewhere)
+29	LandingPad__resume_127fd8	NO-EVIDENCE	0x0	0x13d604	16	13cf34	False		REALIGN(match elsewhere)
+30	LoopInfo__convertToHardwareLoop	NO-EVIDENCE	0x0	0x140dac	224	1406e0	False		REALIGN(match elsewhere)
+31	LoopInfo__init	NO-EVIDENCE	0x141138	0x141138	240	140a6c	False		REALIGN(match elsewhere)
+32	LaneStack__topFitsLaneCount	VERIFIED-DIFFERENTIAL	0x14f480	0x14f480	156	14edc0	False		REALIGN(match elsewhere)
+33	LaneMatchTable__eqKeys	NO-EVIDENCE	0x0	0x18c034	116	18b998	False		REALIGN(match elsewhere)
+34	lanesToRgbMask	NO-EVIDENCE	0x1ae638	0x1acc44	56	1ac5f4 1ac8dc	False	FudoPs__ctor_191efc,FudoPs__ctor_1920e0	REALIGN-AMBIG(2)
+35	LoopFooter__getKindName	VERIFIED-DIFFERENTIAL	0x1be480	0x1be480	28	1bdec0	False		REALIGN(match elsewhere)
+36	LoopHeader__dtor	RETURN-UNCOMPARED-NO-CONSUMER	0x1be610	0x1be610	36		False		NO-MATCH
+37	LoopHeader__deleting_dtor	RETURN-UNCOMPARED-NO-CONSUMER	0x1be0e0	0x1be620	104		False		NO-MATCH
+38	LoopFooter__dtor	RETURN-UNCOMPARED-NO-CONSUMER	0x1be660	0x1be660	36		False		NO-MATCH
+39	LoopFooter__deleting_dtor	RETURN-UNCOMPARED-NO-CONSUMER	0x1be160	0x1be670	104		False		NO-MATCH
+40	LoopRegister__dtor	VERIFIED-DIFFERENTIAL	0x1c4240	0x1c4240	52	1c3f00 1c3fb0 1c4000 1c4020 1c4070 1c40c0	False	VRegInfo__dtor,TempValue__dtor_1d7a3c,TempValue__dtor_1d7ab8	REALIGN-AMBIG(16) (trimmed at first blr, 5 words)
+41	LoopRegister__deleting_dtor	RETURN-UNCOMPARED-NO-CONSUMER	0x1c4260	0x1c4260	72		False		NO-MATCH (trimmed at first blr, 13 words)
+42	LoopIndexedSet__dtor	VERIFIED-DIFFERENTIAL	0x1c4280	0x1c4280	52	1c3f00 1c3fb0 1c4000 1c4020 1c4070 1c40c0	False	VRegInfo__dtor,TempValue__dtor_1d7a3c,TempValue__dtor_1d7ab8	REALIGN-AMBIG(16) (trimmed at first blr, 5 words)
+43	LoopIndexedSet__deleting_dtor	RETURN-UNCOMPARED-NO-CONSUMER	0x1c42a0	0x1c42a0	72		False		NO-MATCH (trimmed at first blr, 13 words)
+44	LoopIndexedConstSet__dtor	VERIFIED-DIFFERENTIAL	0x1c44e0	0x1c44e0	68	1c4400	False		REALIGN(match elsewhere) (trimmed at first blr, 9 words)
+45	LoopIndexedConstSet__deleting_dtor	RETURN-UNCOMPARED-NO-CONSUMER	0x1c4510	0x1c4510	88		False		NO-MATCH (trimmed at first blr, 21 words)
+46	LoopIndexedInputSet__dtor	VERIFIED-DIFFERENTIAL	0x1c4540	0x1c4540	68	1c4470	False		REALIGN(match elsewhere) (trimmed at first blr, 9 words)
+47	LoopIndexedInputSet__deleting_dtor	RETURN-UNCOMPARED-NO-CONSUMER	0x1c4570	0x1c4570	88		False		NO-MATCH (trimmed at first blr, 21 words)
+48	LoopIndexedOutputSet__dtor	VERIFIED-DIFFERENTIAL	0x1c45a0	0x1c45a0	68	1c44e0	False		REALIGN(match elsewhere) (trimmed at first blr, 9 words)
+49	LoopIndexedOutputSet__deleting_dtor	RETURN-UNCOMPARED-NO-CONSUMER	0x1c45d0	0x1c45d0	88		False		NO-MATCH
