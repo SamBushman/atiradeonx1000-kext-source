@@ -1,0 +1,12 @@
+1475a0 lwz r3, 0(r3)
+1475a4 lwz r0, 0(r3)
+1475a8 cmpwi cr7, r0, 0
+1475ac beqlr cr7
+1475b0 mtctr r0
+1475b4 li r0, 0
+1475b8 nop 
+1475bc nop 
+1475c0 stw r0, 8(r3)
+1475c4 addi r3, r3, 4
+1475c8 bdnz 0x1475c0
+1475cc blr 
