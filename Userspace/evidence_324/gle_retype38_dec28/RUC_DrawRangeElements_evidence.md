@@ -17,3 +17,6 @@ Emulator 300 trials, ARENA_KB=256: all 4 rows cov_all 16/16, stock_normal 300, r
 # DrawElements family + DrawElementArrayAPPLE (G, Dec 28 late)
 ledger_drawelem.tsv (7 rows, order IMM,VBO,VAR,CVA,STD,ElementArrayAPPLE,Exec; pc iiiii for the DrawElements rows: stock reads r3..r7, decl lists 3-4), blocks_drawelem.tsv, drawelem_ctx.spec (same DR_* ctx types as drawrange_ctx2.spec), FNFUZZ_ARENA_KB=256.
 Emulator 300 trials: VBO, STD, ElementArrayAPPLE, Exec EMU-CREDITABLE (full blocks, 0 DT, rot both-normal 300); IMM/VAR/CVA show the same r3 junk DT (error-branch addi r3,0x7574 + tail callee) -> RUC route like DrawRangeElements.
+
+# _glTranslate_Exec (G, Dec 28 late)
+Earlier emulator DIFF (plain spec) was an artifact of ctx-less runs (ASU 388/600; the 'DT' lines were rot-mode comparisons against _glVertex3d). With translate_ctx.spec (TR_CTX: +0x4a10 short, +0x4ff4 <=0x17, +0x4fec matrix ptr, +0x50a8 ptr, +0x4a60 obj, +0x7574 latch; floats pick 1.0/0/2.0/-1.0), ledger [Translate typed d 'ifff', FlushRender partner], FNFUZZ_ARENA_KB=256, 300 trials: 8/8 blocks, informative 237, mode-0 DT 0, same_dt 0/443, rot_dt 291, rot_both_normal 286, UD 1 (rot mode only).
