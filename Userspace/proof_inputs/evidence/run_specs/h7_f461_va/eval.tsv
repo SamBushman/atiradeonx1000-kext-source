@@ -1,0 +1,9 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict	lines(trials,stock0,rotDT,rotboth)
+_glDrawRangeElements_VBO_Exec	300	0	300	0	300	300	16/16	-	PASS	300,300,300,300
+_glDrawElementArrayAPPLE_Exec	300	0	45	0	251	45	0/0	-	fail	300,45,251,45
+_glDrawRangeElements_VAR_Exec	300	0	300	0	183	183	16/16	-	PASS	300,300,183,183
+_glProgramLocalParameter4fvARB_Exec	300	0	255	0	255	255	0/0	-	fail	300,255,255,255
+_glDrawRangeElements_CVA_Exec	300	0	300	0	208	208	16/16	-	PASS	300,300,208,208
+_glConvolutionParameterfv_Exec	300	0	260	0	17	16	0/0	-	fail	600,520,34,32
+_glDrawRangeElements_Exec	300	0	300	0	183	183	16/16	-	PASS	300,300,183,183
+_glDrawElements_Exec	300	0	254	0	254	254	0/0	-	fail	300,254,254,254
