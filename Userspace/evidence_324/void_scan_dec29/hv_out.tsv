@@ -1,0 +1,19 @@
+GLEngine	_glViewport_Exec	a-CHANGES	10 paths	{'ret:CHANGES': 10}
+GLEngine	_glBlendFunc_Exec	a-CHANGES	27 paths	{'ret:CHANGES': 18, 'ret:PRESERVED': 9}
+GLEngine	_glBlendEquationSeparateEXT_Exec	a-CHANGES	27 paths	{'ret:CHANGES': 18, 'ret:PRESERVED': 9}
+GLEngine	_glMapGrid1f_Exec	a-CHANGES	5 paths	{'ret:CHANGES': 5}
+GLEngine	_glMapGrid1d_Exec	a-CHANGES	5 paths	{'ret:CHANGES': 5}
+GLEngine	_glMapGrid2f_Exec	a-CHANGES	7 paths	{'ret:CHANGES': 7}
+GLEngine	_glActiveStencilFace_Exec	a-CHANGES	5 paths	{'ret:PRESERVED': 1, 'ret:CHANGES': 4}
+GLEngine	_glDisableVertexAttribARB_Exec	a-CHANGES	8 paths	{'ret:PRESERVED': 2, 'ret:CHANGES': 6}
+GLEngine	_glGetVertexAttribPointervARB_Exec	a-CHANGES	5 paths	{'ret:PRESERVED': 1, 'ret:CHANGES': 4}
+GLDriver	WriteMask__fromUsedLanes	CHECK	8 paths	{'bound': 8}
+GLDriver	LoopRegister__dtor	a-CHANGES	1 paths	{'ret:CHANGES': 1}
+GLDriver	LoopIndexedSet__dtor	a-CHANGES	2 paths	{'ret:PRESERVED': 1, 'ret:CHANGES': 1}
+GLDriver	LoopIndexedInputSet__dtor	a-CHANGES	1 paths	{'ret:CHANGES': 1}
+libGLProgrammability	ParseSymbolTable__AddSymbol	CHECK	6 paths	{'ret:PRESERVED': 5, 'bound': 1}
+libGLProgrammability	_PPStreamChunkListInsertChunkAfterChunk	b-PRESERVED	6 paths	{'ret:PRESERVED': 6}
+libGLProgrammability	_PPStreamChunkListRemoveChunkNoFree	b-PRESERVED	4 paths	{'ret:PRESERVED': 4}
+GLDriver	laneMask__fromSelectBytes	a-CHANGES	3 paths	{'ret:CHANGES': 3}
+GLDriver	laneMask__fromUsedLanes	UNSUPPORTED	Unsupported('bctr: not a recognised jump table')
+libGLProgrammability	_PPCRuntimeCompilerBuildTransferSwizzle	CHECK	15 paths	{'ret:PRESERVED': 7, 'bound': 8}
