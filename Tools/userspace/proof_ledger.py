@@ -851,6 +851,12 @@ def main():
         if kk in FPT and st not in CLOSED + ('DEVIATION-TESTED',): f['notes'].append(FPT[kk]); st = 'FAULT-PATH-TESTED'
         if kk in CFU and st not in CLOSED + ('DEVIATION-TESTED',): f['notes'].append(CFU[kk]); st = 'CONSTANT-FOLDED-UNREACHABLE'
         if kk in RUC and st not in CLOSED + ('DEVIATION-TESTED',): f['notes'].append(RUC[kk]); st = 'RETURN-UNCOMPARED-NO-CONSUMER'
+        if kk in RUC and st == 'RETURN-UNCOMPARED-NO-CONSUMER' and RUCCLS.get(kk, '').startswith('NUMONLY') and f.get('numonly_runs'):
+            # coordinator Dec 28: cite the real evidence FIRST (notes are cut at 1400 chars): the numeric-only run(s) and the consumer audit, then the older refusal noise
+            _lead = [n_ for n_ in f['notes'] if 'NUMERIC-ONLY run recorded' in n_ and any(('run %s:' % r_) in n_ for r_ in f['numonly_runs'])] + [RUC[kk]]
+            f['notes'] = _lead + [n_ for n_ in f['notes'] if n_ not in _lead and 'NOT credited (retype and rerun)' not in n_] + ['(older typed-v refusals of other runs omitted from this note; see the generator stderr list)']
+            for r_ in sorted(f['numonly_runs']): f['evid'].append('numeric-only run ' + r_)
+            f['evid'].append(RUC[kk].rsplit('[evidence ', 1)[-1].rstrip(']'))
         if RUCCLS.get(kk, '').startswith('NUMONLY') and not f.get('numonly_runs') and not os.environ.get('PROOF_NUMONLY_GATE_OFF'): sys.exit('proof_ledger: return_uncompared_no_consumer.tsv %s %s is class NUMONLY but no typed-v numeric-only run is recorded in ruc_numeric_only.tsv' % kk)
         if kk in RLEFT and st in CLOSED: f['notes'].append(RLEFT[kk]); st = 'RETURN-UNCOMPARED-NO-CONSUMER'
         if kk in FAD and st in CLOSED: f['notes'].append(FAD[kk]); st = 'FORCED-ARM-DATA-POKE'
