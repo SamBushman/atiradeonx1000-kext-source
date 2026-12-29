@@ -10,3 +10,6 @@ d25f4..d2600  cmpw r3,0x84ec ; beq 0xd2710                          (r3 != 0x84e
 d2604 b 0xd271c                                                      <- the block
 ```
 r3 is not modified on this path (only r0 is built with li/ori). Reaching 0xd2604 needs r3 >u 0x84ea, r3 <=u 0x84ed, r3 != 0x84ed, r3 != 0x84eb, r3 != 0x84ec: empty. z3 over all 2^32 values: unsat. The whole-text scan finds exactly one branch into [0xd25e4,0xd2604] (bgt at 0xd25d4 -> 0xd25e4) and no data word into the region. Emulator search (30000 tuples) reaches 57/58 leaders; only 0xd2604 is never hit. Dead in STOCK (this is the stock block; condition 3). Row note request: '1 block proven unreachable'; blocks file for the row excludes 0xd2604.
+
+## Head counterpart (G, G5 Dec 28 23:13)
+Stock block 0xd2604 is a lone `b 0xd271c` after the 0x84eb/0x84ec compares. Head 6a22a35c (function 0xeda10) is compiled differently: `bne cr7,0xedb90` at 0xedb4c (after cmpw r3,0x84ec) goes straight to the default arm 0xedb90, so there is no separate empty-fallthrough block; the 0x84ec arm (edb50, ret 0x8049) is a real block that the 57 covered stock leaders map to. Head therefore has no counterpart to the dead block and nothing is left uncovered by excluding it. (Manual disassembly of edaf0..edb90, not a z3 proof of head.)
