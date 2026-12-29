@@ -13,3 +13,7 @@ ledger_drawrange.tsv: 4 rows (ids 46028..46031, VBO->VAR->CVA->plain->VBO cyclic
 Spec drawrange_ctx2.spec: F's type blocks (f4f58 fam_gleng_exec_00) + DR_CTX/DR_CTX0/DR_OBJ/DR_SUB (ctx+0x4a60 -> obj, obj+0x35c -> sub or 0, sub+0x30 pick; 0x7574 pick 0/0x501/0x500; 0x48dc type latch).
 NEEDS FNFUZZ_ARENA_KB=256 (graph pool exhausted at the default 128 KB -> native child _exit(9)/st=99; emulator shows st=9 for every trial without it). Plain-graph mode, no LISTCTX.
 Emulator 300 trials, ARENA_KB=256: all 4 rows cov_all 16/16, stock_normal 300, rot both-normal 151-300, same DT 0. r3 DT: error branches (end<start / invalid type) in all rows (head addi r3,0x7574, same store); in VAR/CVA the main path too, because the tail callee _gleDrawArraysOrElements_VAR/CVA_Exec leaves a different junk r3 (void API; the callee row is separate). So credit route = RETURN-UNCOMPARED-NO-CONSUMER, inclusive only.
+
+# DrawElements family + DrawElementArrayAPPLE (G, Dec 28 late)
+ledger_drawelem.tsv (7 rows, order IMM,VBO,VAR,CVA,STD,ElementArrayAPPLE,Exec; pc iiiii for the DrawElements rows: stock reads r3..r7, decl lists 3-4), blocks_drawelem.tsv, drawelem_ctx.spec (same DR_* ctx types as drawrange_ctx2.spec), FNFUZZ_ARENA_KB=256.
+Emulator 300 trials: VBO, STD, ElementArrayAPPLE, Exec EMU-CREDITABLE (full blocks, 0 DT, rot both-normal 300); IMM/VAR/CVA show the same r3 junk DT (error-branch addi r3,0x7574 + tail callee) -> RUC route like DrawRangeElements.
