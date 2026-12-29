@@ -1228,7 +1228,21 @@ def main():
         _D1 = 'PROVEN-SEMANTIC re-proved on current heads: %d/%d (87 + 194: smt_rerun_dec29 commits 48f1f100b and a07b17e38, proof_smt_comp --k 3, no mutant battery; 87 + 193 SMT EQUIVALENT = %d, plus %d libGL static-IDENT row dyld_stub_binding_helper, not run; pins: res_all87_raw.tsv a0887760, res_rest194_all.tsv a2b2805e, per-corpus a2e76eb4/90fe7fcd/ede6ac50/244d1878, README 7f03ca52); rows not re-proved: %d; by the older note-based count, up to %d PROVEN-SEMANTIC rows rest on stream identity to the current head' % (_nre, _nps, _nre - 1, 1, _nps - _nre, _psub)
     else:
         _D1 = 'PROVEN-SEMANTIC rows proved on older images, current head by stream-identity only, SMT rerun pending: %s' % (('%d (list proven_semantic_rerun_pending.tsv from G)' % _psn) if _PSP else 'list from G ABSENT (rows whose note says stream-identical, an upper bound: %d)' % _psub)
-    _D2 = 'PROVEN-STATIC conditional on callee equivalence (closure column pending): %d rows with calls of %d PROVEN-STATIC' % (_stn, _stt)
+    _cdir = os.path.join(PI, 'evidence', 'closure_dec29'); _D2 = None
+    if os.path.exists(os.path.join(_cdir, 'closure_column.tsv')):
+        import hashlib as _h4
+        for _fn_, _md in (('closure_column.tsv', '94bb926be4141e097820ab8b4ef9e2ec'), ('closure_col.py', '497df3c6f22ef74e4b7d77274169e049'), ('README.md', 'fb44c9e9eb55cc671c7b7d1dc70128f7')):
+            if _h4.md5(open(os.path.join(_cdir, _fn_), 'rb').read()).hexdigest() != _md: sys.exit('proof_ledger: closure_dec29/%s md5 differs from the pinned %s' % (_fn_, _md[:8]))
+        _cl = {}
+        for _l in open(os.path.join(_cdir, 'closure_column.tsv')):
+            _q = _l.rstrip('\n').split('\t')
+            if _q[0] != 'corpus' and len(_q) >= 11: _cl[(_q[0], _q[1])] = (_q[4], _q[10])
+        _psk = {k for k, f_ in fn.items() if f_['state'] == 'PROVEN-STATIC'}
+        if set(_cl) != _psk: sys.exit('proof_ledger: closure_column.tsv rows differ from the PROVEN-STATIC rows (%d vs %d; refused)' % (len(_cl), len(_psk)))
+        _cc = collections.Counter(v[0] for v in _cl.values()); _cpc = collections.Counter((k[0], v[0]) for k, v in _cl.items())
+        _blk = collections.Counter(v[1].split(':')[0] for v in _cl.values() if v[0] == 'OPEN')
+        _D2 = 'PROVEN-STATIC closure (G closure_dec29 ab55a9af2, column md5 94bb926b; word identity, conditionality is on callee behaviour; no demotion): %d OPEN / %d CLOSED / %d leaf of %d; per corpus: %s; OPEN blockers (weakest callee state): %s' % (_cc['OPEN'], _cc['CLOSED'], _cc['CLOSED-LEAF'], len(_cl), '; '.join('%s %d OPEN/%d CLOSED/%d leaf' % (c_, _cpc[(c_, 'OPEN')], _cpc[(c_, 'CLOSED')], _cpc[(c_, 'CLOSED-LEAF')]) for c_ in sorted({k[0] for k in _cl})), ', '.join('%s %d' % kv for kv in sorted(_blk.items(), key=lambda z: -z[1])))
+    if _D2 is None: _D2 = 'PROVEN-STATIC conditional on callee equivalence (closure column pending): %d rows with calls of %d PROVEN-STATIC' % (_stn, _stt)
     print('  ' + _D1); print('  ' + _D2)
     _SWRV = 'strict with return verified = strict - |RETURN-UNVERIFIED union typed-v head-unverified| (labelled; headline strict unchanged): %d - %d = %d (RETURN-UNVERIFIED %d, typed-v head-unverified %d, overlap %d)' % (_nstrict2, len(_unver), _nstrict2 - len(_unver), RU_N, len(_hu), RU_N + len(_hu) - len(_unver))
     print('  ' + _SWRV)
