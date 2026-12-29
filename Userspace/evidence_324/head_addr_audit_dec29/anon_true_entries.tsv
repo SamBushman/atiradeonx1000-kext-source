@@ -1,0 +1,12 @@
+name	stock_addr	stock_size	ledger_head_addr	true_head_entry	entry_ok	masked_words_compare_over_stock_size	source
+LaneBytes__buildSelectWordOfZeroLanes	0xf370c	88	0x0	0x106900	True	differs at word 0 (stock 7c0802a6 head 3c40001d)	gld_h7_sp2_lane_buildselect
+laneBytes__clearSetLanes	0xf3764	84	0x0	0x106980	True	differs at word 0 (stock 7c0802a6 head 3c40001d)	gld_h7_sp2_lane_clearset
+LaneInfo__ctor_10e7b8	0x10e7b8	92	0x0	0x122370	True	differs at word 6 (stock 90030014 head 90830000)	gld_h7_sp2_laneinfo_10e7b8
+LaneInfo__ctor_10e814	0x10e814	92	0x0	0x1223e0	True	differs at word 6 (stock 90030014 head 90830000)	gld_h7_sp2_laneinfo_10e814
+LaneStack__topFitsLaneCount	0x139190	156	0x14f480	0x14edc0	True	differs at word 1 (stock 3802ffff head 7c691b78)	gld_h7_j314lane
+Lane__isValid	0xf2d08	16	0x103c44	0x103bd4	True	IDENTICAL(masked) all 4 words	gld_h7_j314lane
+Lane__remapValue	0x10e40c	84	0x1225d0	0x121ed0	True	differs at word 0 (stock 2f830016 head 7c601b78)	gld_h7_j314lane
+LoopFooter__getKindName	0x1cdcfc	28	0x1be480	0x1bdec0	True	differs at word 0 (stock 7c0802a6 head 3c60001d)	gld_h7_j314lane
+laneBytes__mapTwoThreeToOne	0xf2e50	72	0x106510	0x105d90	True	differs at word 0 (stock 38400004 head 9081ffdc)	gld_h7_j314lane
+laneMask__fromSelectBytes	0xf388c	124	0x107200	0x106ac0	True	differs at word 0 (stock 38400000 head 2c050000)	gld_h7_j314lane
+laneMask__fromUsedLanes	0xf39d0	96	0x107360	0x106c20	True	differs at word 0 (stock 7c691b78 head 5480463e)	gld_h7_j314lane
