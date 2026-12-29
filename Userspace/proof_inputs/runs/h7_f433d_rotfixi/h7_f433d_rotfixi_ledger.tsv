@@ -1,0 +1,25 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+4	_glIndexi_Exec	5d908	67dc0	68	pn	i	-
+5	_glIndexs_Exec	5daf8	67fd0	68	pn	i	-
+7	_glLoadIdentity_ListExec	773ec	80ad0	36	i	i	-
+9	_glMultiTexCoord1i_Exec	96524	a97e0	92	pnn	i	-
+10	_glMultiTexCoord2i_Exec	9675c	a9890	112	pnnn	i	-
+11	_glMultiTexCoord3i_Exec	96a08	a9990	140	pnnnn	i	-
+12	_glMultiTexCoord4i_Exec	96d38	a9af0	156	pnnnnn	i	-
+13	_glMultiTexCoord4s_Exec	978e8	a9fc0	156	pnnnnn	i	-
+14	_glNormal3iv_Exec	784d8	87bc0	156	iiddddddddddd	i	-
+16	_glPopAttrib_ListExec	570cc	608d0	36	i	i	-
+18	_glTexCoord1i_Exec	93ffc	a6d50	80	pn	i	-
+19	_glTexCoord2i_Exec	941f4	a6f60	100	pnn	i	-
+20	_glTexCoord4i_Exec	94750	a75f0	144	pnnnn	i	-
+21	_glVertexAttrib4NubARB_Exec	ad2d0	c4600	400	iiiiiidddd	i	-
+22	_glVertexAttrib4NubvARB_Exec	afd38	c9940	432	iiidddd	i	0:4884
+23	_glVertexAttrib4NusvARB_Exec	affcc	c9b90	432	iiidddd	i	0:4884
+24	_gleBeginLineStripRenderTCL	399bc	3ffd0	60	p	i	-
+26	_gleMultMatrixd	48ae4	503d0	900	ppp	i	-
+27	_gleSelectLineStrip	f3bf0	116130	100	ipn	i	-
+28	_gleSelectLinesPtr	f3cd0	116240	108	ipn	i	-
+29	_gleSelectPoints	f3ae0	115fd0	84	ipn	i	-
+30	_gleSelectPointsPtr	f3b34	116040	88	ipn	i	-
+31	_gleSelectPolygonPtr	f3d90	116330	88	ipn	i	-
+33	_gleShortFilter3	f7968	11a7a0	148	ppnnpp	i	-

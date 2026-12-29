@@ -1,0 +1,6 @@
+image /home/sam/g5logs/g181/emu/gld/stock_gld words 521216 decoded 449265 pic_bases 2131 const_values_formed 40988 direct_branches_outside 72427
+extent 0x96b0 0x9b70 hits 4 {'B-abs': 4}
+('B-abs', '0x1ebdd8', '0x9800')
+('B-abs', '0x1eefa4', '0x9800')
+('B-abs', '0x1ef56c', '0x9800')
+('B-abs', '0x1f060c', '0x9800')
