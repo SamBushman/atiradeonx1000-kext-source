@@ -1,0 +1,3 @@
+j466 (H, Dec 28): G misc v2 run B: PLP4fARB, ConvolutionParameterfv (d), PLP4fvARB, PLP4dvARB, PLP4dARB, FlushRender. Ledger 33ac8bb7 (ret letters as j458: i/d per exact2, retchk passes), blocks 0f3a6725, spec misc_exec_ctx4 214f8fbe (fnq slots, 0x18700 ctx), image 6a22a35c, ARENA_KB=256, 300 distinct trials. Repeat h7_f466_vb byte-identical (head/same/rot). No st=99/st=31.
+All six rows: real/same DT 0, stock-normal 300; rot both-normal 4fARB 300, Conv 225, 4fv 85, 4dv 112, 4dARB 256, Flush 219; blocks 19/19, 25/25, 19/19, 19/19, 19/19, 4/4.
+NO-EVIDENCE -> VERIFIED-DIFFERENTIAL for all six (4fARB, Conv, 4fv, 4dv, 4dARB, Flush).

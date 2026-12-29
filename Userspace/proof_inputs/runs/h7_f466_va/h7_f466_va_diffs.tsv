@@ -1,0 +1,6 @@
+ROTDIFF	h7_f466_va	_glConvolutionParameterfv_Exec
+ROTDIFF	h7_f466_va	_glFlushRender_Exec
+ROTDIFF	h7_f466_va	_glProgramLocalParameter4dARB_Exec
+ROTDIFF	h7_f466_va	_glProgramLocalParameter4dvARB_Exec
+ROTDIFF	h7_f466_va	_glProgramLocalParameter4fARB_Exec
+ROTDIFF	h7_f466_va	_glProgramLocalParameter4fvARB_Exec

@@ -1,0 +1,7 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict	lines(trials,stock0,rotDT,rotboth)
+_glProgramLocalParameter4fARB_Exec	300	0	300	0	300	300	19/19	-	PASS	300,300,300,300
+_glConvolutionParameterfv_Exec	300	0	300	0	225	225	25/25	-	PASS	600,600,417,417
+_glProgramLocalParameter4fvARB_Exec	300	0	300	0	85	85	19/19	-	PASS	300,300,85,85
+_glProgramLocalParameter4dvARB_Exec	300	0	300	0	112	112	19/19	-	PASS	300,300,112,112
+_glProgramLocalParameter4dARB_Exec	300	0	300	0	256	256	19/19	-	PASS	300,300,256,256
+_glFlushRender_Exec	300	0	300	0	219	219	4/4	-	PASS	300,300,219,219
