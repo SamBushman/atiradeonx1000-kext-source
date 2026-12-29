@@ -174,3 +174,4 @@ gld_h7_f481_psnDecReadsRegMask	j481/j482 GLDriver loop script runs head (fnfuzz_
 gld_h7_f482_ConstKey__countPresentOperands	j481/j482 GLDriver loop script runs head (fnfuzz_cov), same-copy and rot (F344b) in one script with ONE exported env block; no .legs files; sup started the job, rc 0 0 0
 gld_h7_f482_DestToken__componentWordMatchesHighFields	j481/j482 GLDriver loop script runs head (fnfuzz_cov), same-copy and rot (F344b) in one script with ONE exported env block; no .legs files; sup started the job, rc 0 0 0
 gld_h7_f482_DestToken__componentWordMatchesLowFields	j481/j482 GLDriver loop script runs head (fnfuzz_cov), same-copy and rot (F344b) in one script with ONE exported env block; no .legs files; sup started the job, rc 0 0 0
+gld_h7_f483_BitSet__clearAllWords	j481/j482 GLDriver loop script runs head (fnfuzz_cov), same-copy and rot (F344b) in one script with ONE exported env block; no .legs files; sup started the job, rc 0 0 0
