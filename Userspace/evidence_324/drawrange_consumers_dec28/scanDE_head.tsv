@@ -1,0 +1,12 @@
+head	DATAWORD	IMM	0x134680	__data	
+head	DATAWORD	CVA	0x13468c	__data	
+head	DATAWORD	VAR	0x134698	__data	
+head	PICLOAD	VAR	0x55540	slot 0x134698	0x5555c stw r9, 0x10c(r2)
+head	PICLOAD	CVA	0x55630	slot 0x13468c	0x5564c stw r9, 0x10c(r2)
+head	PICLOAD	IMM	0x55714	slot 0x134680	0x55730 stw r9, 0x10c(r2)
+#COUNT	head	dataword___data	3
+#COUNT	head	picload	3
+#COUNT	head	site_bctrl	1119
+#COUNT	head	site_blrl	0
+#COUNT	head	site_mtctr	2440
+#COUNT	head	text_words	304262

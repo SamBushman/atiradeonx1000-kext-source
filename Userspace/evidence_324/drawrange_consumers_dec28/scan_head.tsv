@@ -1,0 +1,20 @@
+head	DIRECT	PLAIN	0xbf710	bl 0xbf5d0	EXTERNAL
+head	DIRECT	PLAIN	0xbf844	b 0xbf5d0	EXTERNAL
+head	DATAWORD	CVA	0x134688	__data	
+head	DATAWORD	VAR	0x134694	__data	
+head	DATAWORD	VBO	0x1346a0	__data	
+head	DATAWORD	PLAIN	0x136138	__data	
+head	PICLOAD	PLAIN	0x11418	slot 0x136138	0x11434 stw r9, 0x654(r2)
+head	PICLOAD	PLAIN	0x136a8	slot 0x136138	0x136c4 stw r11, 0x654(r2)
+head	PICLOAD	PLAIN	0x1f4f0	slot 0x136138	0x1f50c stw r9, 0x654(r2)
+head	PICLOAD	VBO	0x55498	slot 0x1346a0	0x554b4 stw r9, 0x654(r2)
+head	PICLOAD	VAR	0x5556c	slot 0x134694	0x55588 stw r2, 0x654(r9)
+head	PICLOAD	CVA	0x5565c	slot 0x134688	0x55678 stw r9, 0x654(r2)
+#COUNT	head	dataword___data	4
+#COUNT	head	direct_b	1
+#COUNT	head	direct_bl	1
+#COUNT	head	picload	6
+#COUNT	head	site_bctrl	1119
+#COUNT	head	site_blrl	0
+#COUNT	head	site_mtctr	2440
+#COUNT	head	text_words	304262

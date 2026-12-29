@@ -1,0 +1,16 @@
+head	DIRECT	TR	0x35058	b 0x37db0	EXTERNAL
+head	DIRECT	TR	0x3505c	b 0x37db0	EXTERNAL
+head	DIRECT	TR	0x413cc	b 0x37db0	EXTERNAL
+head	DIRECT	TR	0x4786c	b 0x37db0	EXTERNAL
+head	DIRECT	TR	0x482a8	bl 0x37db0	EXTERNAL
+head	DIRECT	TR	0x4cba4	b 0x37db0	EXTERNAL
+head	DATAWORD	TRF	0x1377e0	__data	
+head	PICLOAD	TRF	0x108f0	slot 0x1377e0	0x1090c stw r9, 0x4d4(r2)
+#COUNT	head	dataword___data	1
+#COUNT	head	direct_b	5
+#COUNT	head	direct_bl	1
+#COUNT	head	picload	1
+#COUNT	head	site_bctrl	1119
+#COUNT	head	site_blrl	0
+#COUNT	head	site_mtctr	2440
+#COUNT	head	text_words	304262

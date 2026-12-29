@@ -1,0 +1,8 @@
+stock	DATAWORD	IMM	0x110420	__data	
+stock	DATAWORD	CVA	0x11042c	__data	
+stock	DATAWORD	VAR	0x110438	__data	
+#COUNT	stock	dataword___data	3
+#COUNT	stock	site_bctrl	1136
+#COUNT	stock	site_blrl	0
+#COUNT	stock	site_mtctr	2250
+#COUNT	stock	text_words	267452
