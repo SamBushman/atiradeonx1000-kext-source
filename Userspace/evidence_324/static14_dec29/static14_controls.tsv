@@ -1,0 +1,7 @@
+row	base_equal	mut_bitflip_detected	mut_branch_retarget_detected	mut_extra_nop_inside_branch_span_detected
+Block__appendInst	True	True	n/a	False
+Block__prependInst	True	True	n/a	False
+Block__insertInstBefore	True	True	n/a	False
+Block__isAncestorOf	True	True	True	True
+Program__freezeVRegs	True	True	n/a	False
+IRInst__replaceExtraData	True	True	n/a	False

@@ -1,0 +1,15 @@
+name	class	stock_words	head_words	stock_nops@	head_nops@	bcl_or_pic	note
+_gldFlush	IDENT-DATAREF	7	8	[]	[7]	False	NOP-STRIPPED-EQUAL
+gld_submitRingIfNeeded	IDENT-DATAREF	7	8	[]	[7]	False	NOP-STRIPPED-EQUAL
+gldDeleteFragmentShaderObject	IDENT	2	4	[]	[2, 3]	False	NOP-STRIPPED-EQUAL
+glDeleteVertexShaderEXT_impl	IDENT	3	3	[]	[]	False	NOP-STRIPPED-EQUAL
+recordFlagsPending20	IDENT-DATAREF	14	16	[11]	[11, 14, 15]	False	NOP-STRIPPED-EQUAL
+recordFlagsPending2	IDENT-DATAREF	14	16	[11]	[11, 14, 15]	False	NOP-STRIPPED-EQUAL
+gldEmitPacket_reg880	IDENT-DATAREF	38	40	[6]	[6, 38, 39]	False	NOP-STRIPPED-EQUAL
+scDisassembleILImpl	IDENT	7	8	[]	[7]	False	NOP-STRIPPED-EQUAL
+Block__appendInst	DIFF-LEN	15	20	[]	[6, 13, 17, 18, 19]	False	NOP-STRIPPED-EQUAL
+Block__prependInst	DIFF-LEN	15	20	[]	[6, 13, 17, 18, 19]	False	NOP-STRIPPED-EQUAL
+Block__insertInstBefore	DIFF-LEN	14	16	[]	[11, 15]	False	NOP-STRIPPED-EQUAL
+Block__isAncestorOf	DIFF-LEN	11	16	[]	[2, 3, 11, 14, 15]	False	NOP-STRIPPED-EQUAL
+Program__freezeVRegs	DIFF-LEN	15	17	[]	[5, 6]	False	NOP-STRIPPED-EQUAL
+IRInst__replaceExtraData	DIFF-LEN	15	20	[]	[6, 13, 17, 18, 19]	False	NOP-STRIPPED-EQUAL
