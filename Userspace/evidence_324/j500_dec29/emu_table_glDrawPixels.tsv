@@ -1,0 +1,3 @@
+row	verdict	trials	informative	diffs	same_dt	rot_dt	rot_both_normal	blocks_hit	blocks_total	missing_blocks	first_stock_fault	note
+_glDrawPixels_ListExec	COVERAGE-GAP	300	278	0	0/291	291	278	48	100	0x636c0,0x636e0,0x636f0,0x6372c,0x6377c,0x63790,0x637e0,0x63878,0x63884,0x638e0,0x638f0,0x638fc,0x6390c,0x63918,0x63940,0x63964,0x63984,0x6399c,0x639b0,0x639bc,0x639d4,0x639dc,0x639ec,0x639f8,0x63a04,0x63a10,0x63a20,0x63a30,0x63a84,0x63aa0,0x63aa8,0x63adc	trial 1 pc_off 63864 addr 79: lbz r24, 0x79(r2)	missing leaders are behind guards on args/fields: see gld_gap_sources.tsv (F gap tool) for the compare source
+_gleTextureLevelBytes	NO-LEADERS	300	300	0	0/300	246	246	0	0	-		
