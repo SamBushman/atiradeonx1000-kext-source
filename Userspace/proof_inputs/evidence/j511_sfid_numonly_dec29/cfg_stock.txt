@@ -1,0 +1,16 @@
+== site 0x1d470 bl 0x4dd18 -> callee 0x4dd18
+   paths: 2 distinct terminal events, 17 instructions visited
+   INDIRECT-bctr                                    at 0x1d4a0
+   KILLED(mr r3, r25)                               at 0x1d4e8
+== site 0x1d4bc b 0x1d4dc -> callee 0x1d4dc
+   paths: 1 distinct terminal events, 6 instructions visited
+   KILLED(mr r3, r25)                               at 0x1d4e8
+== site 0x1d4cc b 0x1d4dc -> callee 0x1d4dc
+   paths: 1 distinct terminal events, 6 instructions visited
+   KILLED(mr r3, r25)                               at 0x1d4e8
+== site 0x1d4d4 b 0x1d4dc -> callee 0x1d4dc
+   paths: 1 distinct terminal events, 5 instructions visited
+   KILLED(mr r3, r25)                               at 0x1d4e8
+== site 0x1d4c4 b 0x1d4dc -> callee 0x1d4dc
+   paths: 1 distinct terminal events, 6 instructions visited
+   KILLED(mr r3, r25)                               at 0x1d4e8
