@@ -489,7 +489,6 @@ GLEngine	_glTexCoord4s_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd50
 GLEngine	_glTexCoord4sv_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glTexEnvf_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0
 GLEngine	_glTexEnvi_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
-GLEngine	_glTexGeni_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glTexParameterf_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0
 GLEngine	_glTexParameteri_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glTranslated_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0

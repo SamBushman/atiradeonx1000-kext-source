@@ -1,0 +1,2 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict	lines(trials,stock0,rotDT,rotboth)
+_glTexGeni_Comp	300	0	300	0	300	300	3/3	-	PASS	600,600,600,600
