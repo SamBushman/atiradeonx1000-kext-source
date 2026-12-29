@@ -1,0 +1,23 @@
+#anchor	_AddAtom	97b85cd8	db40
+43000	ParseSymbolTable__ChangeChunk	97bbe090	504b0	128	piii	i
+43008	_EndLocalAvailableCopyList	97c0755c	a90d0	132	p	i
+43011	_GetBlockFrom	97c0ab60	ad200	84	pip	i
+43012	_GetReversedAtom	97b85cac	db00	44	pi	i
+43013	_GetStringOfAtom	97b85fe0	dee0	24	pi	i
+43016	_PPCRuntimeCompilerGetBaseIndexInRegister	97bda06c	72540	16	ii	i
+43017	_PPEmulatorFramebufferFormat	97be5bcc	7e860	24	p	i
+43018	_PPEmulatorGetEmulationLevel	97be5bb4	7e840	24	p	i
+43025	_RegisterFree	97c0a094	ac560	16	p	i
+43026	_RegisterIsFixed	97c09e88	abfb0	40	p	i
+43038	__ZN22ConstantAllocationListD4Ev	97bc3724	57330	16	p	i
+43040	__ZN9__gnu_cxxeqIPcSsEEbRKNS_17__normal_iteratorIT_T0_EES7_	97c168a4	b9e40	24	pp	i
+43041	__ZNK10__cxxabiv117__class_type_info20__do_find_public_srcEiPKvPKS0_S2_	97c183e8	bba40	20	iiiii	i
+43042	__ZNKSs4_Rep12_M_is_sharedEv	97c13428	b6900	24	p	i
+43043	__ZNKSs5emptyEv	97c146e0	b7ac0	20	p	i
+43047	_fde_unencoded_compare	97c1c9c4	c0490	40	ipp	i
+43048	_lReadByte	97b8a50c	137d0	88	p	i
+43049	_op_eq	97b86be4	e270	16	ii	i
+43050	_op_logand	97b86bb0	e220	28	ii	i
+43051	_op_logor	97b86b94	e200	28	ii	i
+43052	_op_mod	97b86c84	e310	16	ii	i
+43054	_regEqualsFunction	97c0b4ac	adbf0	36	pp	i
