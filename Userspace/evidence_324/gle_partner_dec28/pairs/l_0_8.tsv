@@ -1,0 +1,3 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+90	_glAlphaFunc_ListExec	56d38	61ad0	44	ip	i
+38	_glReadBuffer_ListExec	844f4	92630	40	ip	i
