@@ -1,2 +1,3 @@
 #corpus	function	blocks(comma list of stock block addrs)	evidence_ref	note
 GLDriver	BitSet__clearAllWords	134dd0	Userspace/proof_inputs/evidence/dead_block_clearAllWords_dec28/H_README.md	G prove_dead.py z3 unsat + H re-run byte-identical + H capstone whole-image scan; stock GLDriver 5d63b5e3 block 0x134dd0 (li r2,1) has no predecessor but the bge fall-through that cmplwi cr7,r0,1 after beqlr makes never taken
+GLDriver	psnRaReleaseUse	c5b10	Userspace/proof_inputs/evidence/dead_block_psnRaReleaseUse_dec28/H_README.md	G prove_dead_ra.py z3 unsat + H re-run byte-identical + H capstone whole-text scan; stock GLDriver 5d63b5e3 block 0xc5b10 (li r0,1; mtctr r0) needs r10 >u r7-1 after the bge that requires r10 <u r7: empty
