@@ -162,3 +162,6 @@ gld_h7_f446_leaf_A	j446_gldleaf.sh runs head (fnfuzz_cov), same-copy and rot (F3
 gld_h7_f446_leaf_B1	j446_gldleaf.sh runs head (fnfuzz_cov), same-copy and rot (F344b) in one script with ONE exported env block; no .legs files; sup started j446_gldleaf, rc 0 0 0
 gld_h7_f446_leaf_B2	j446_gldleaf.sh runs head (fnfuzz_cov), same-copy and rot (F344b) in one script with ONE exported env block; no .legs files; sup started j446_gldleaf, rc 0 0 0
 gld_h7_f446_leaf_B3	j446_gldleaf.sh runs head (fnfuzz_cov), same-copy and rot (F344b) in one script with ONE exported env block; no .legs files; sup started j446_gldleaf, rc 0 0 0
+gld_h7_f448_loops_cred	j448_gldloops3.sh runs head (fnfuzz_cov), same-copy and rot (F344b) in one script with ONE exported env block; no .legs files; sup started j448_gldloops3, rc 0 0 0
+gld_h7_f448_loops_D1	j448_gldloops3.sh runs head (fnfuzz_cov), same-copy and rot (F344b) in one script with ONE exported env block; no .legs files; sup started j448_gldloops3, rc 0 0 0
+gld_h7_f448_loops_D2	j448_gldloops3.sh runs head (fnfuzz_cov), same-copy and rot (F344b) in one script with ONE exported env block; no .legs files; sup started j448_gldloops3, rc 0 0 0

@@ -1,0 +1,10 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict	lines(trials,stock0,rotDT,rotboth)
+gld_bufferEnumToIndex	300	0	300	0	292	34	30/30	-	PASS	300,300,292,34
+scStoreConstantComponent	300	0	300	0	172	172	16/16	-	PASS	300,300,172,172
+SelectWord__isSplat	300	0	300	0	230	230	9/9	-	PASS	300,300,230,230
+Mask__countSetBits4	300	0	300	0	118	118	3/3	-	PASS	300,300,118,118
+SelectWord__writtenLanesCoverRead	300	0	300	0	243	19	6/6	-	fail	300,300,243,19
+psnPackedLaneComponent	300	0	300	0	134	134	12/12	-	PASS	300,300,134,134
+psnPackedLaneSource	300	0	300	0	190	190	19/19	-	PASS	300,300,190,190
+psnPackedLaneNegate	300	0	300	0	11	11	12/12	-	fail	300,300,11,11
+gld_classifyTextureVariant	300	0	300	0	139	139	10/10	-	PASS	300,300,139,139

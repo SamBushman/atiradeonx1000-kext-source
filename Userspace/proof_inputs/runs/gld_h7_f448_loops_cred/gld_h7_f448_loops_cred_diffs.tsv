@@ -1,0 +1,5 @@
+ROTDIFF	gld_h7_f448_loops_cred	Mask__countSetBits4
+ROTDIFF	gld_h7_f448_loops_cred	SelectWord__isSplat
+ROTDIFF	gld_h7_f448_loops_cred	psnPackedLaneComponent
+ROTDIFF	gld_h7_f448_loops_cred	psnPackedLaneSource
+ROTDIFF	gld_h7_f448_loops_cred	scStoreConstantComponent

@@ -1,0 +1,6 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+43130	scStoreConstantComponent	16	16	-	-
+43131	SelectWord__isSplat	9	9	-	-
+43139	Mask__countSetBits4	3	3	-	-
+43144	psnPackedLaneComponent	12	12	-	-
+43145	psnPackedLaneSource	19	19	-	-
