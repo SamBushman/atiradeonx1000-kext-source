@@ -1,0 +1,23 @@
+type A3_0 0x40
+  randfill 0 0x40 0x40000000
+  u8 0xb 0 3
+  u16 0xc 0 3
+  u16 0xe 0 3
+  u16 0x10 0 3
+  u16 0x12 0 3
+  pick 0x14 0 1 2 3 4 8 0x10 0x1701
+type A3_1 0x400
+  randfill 0 0x400 0x40000000
+type A3_2 0x400
+  randfill 0 0x400 0x40000000
+func _checkFastPath
+  arg 0 pick 0 1 2 3 4 8 0x1700 0x1701
+  arg 1 ptr A3_0
+  arg 2 ptr A3_1
+  arg 3 ptr A3_2
+  arg 4 pick 0 1 2 3 4 8 0x1700 0x1701
+  arg 5 pick 0 1 2 3 4 8 0x1700 0x1701
+  arg 6 pick 0 1 2 3 4 8 0x1700 0x1701
+  arg 7 pick 0 1 2 3 4 8 0x1700 0x1701
+  arg 8 pick 0 1 2 3 4 8 0x1700 0x1701
+  arg 9 pick 0 1 2 3 4 8 0x1700 0x1701
