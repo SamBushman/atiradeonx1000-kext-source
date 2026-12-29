@@ -103,6 +103,11 @@ SIMTIER = {}
 SPECCL = {}
 DIRN = {}
 STALE = {}
+SUPPRUN = set()
+_sp = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'Userspace', 'proof_inputs', 'supplementary_runs.tsv')
+if os.path.exists(_sp):
+    for _l in open(_sp):
+        if not _l.startswith('#') and _l.strip(): SUPPRUN.add(_l.split('\t')[0])
 RMU = {}
 
 CURHEADS = {}
@@ -688,7 +693,7 @@ def main():
                 if not ok_count:
                     f['notes'].append('run %s: slice has %d rows but the summary says %s functions: membership not credited' % (run_id, len(names), sfun))
                     continue
-                f.setdefault('evh', set()).add(RUNHEAD.get(run_id, LEGACY.get(corpus, '?')))
+                if run_id not in SUPPRUN: f.setdefault('evh', set()).add(RUNHEAD.get(run_id, LEGACY.get(corpus, '?')))   # coordinator Dec 29: supplementary native runs (supplementary_runs.tsv) never relabel head_status of a word-identical/SMT-proved row
                 if rotd is not None and nm in sameD and nm not in diffs:
                     f['tags'].add('UNCOVERED')
                     f['notes'].append('run %s: stock differs from its own byte copy on this row (control-limited): the test cannot see a rebuilt defect here' % run_id)
@@ -1294,6 +1299,18 @@ def main():
     _hd = os.path.join(PI, 'head_rerun_disclosures.tsv')
     _HRD = [l.rstrip('\n').split('\t') for l in open(_hd) if l.strip() and not l.startswith('#')] if os.path.exists(_hd) else []
     _HRDT = 'head-rerun disclosures (credit earned on an older image; head rerun shows an unresolved issue; disclosure only, no demotion; head_rerun_disclosures.tsv): %d%s' % (len(_HRD), (' (' + '; '.join('%s %s: %s' % (r_[0], r_[1], r_[2]) for r_ in _HRD) + ')') if _HRD else '')
+    # nm guard (coordinator Dec 29; G found a stale Dec 15 GLDriver.nm disagreeing with 3935 of 3960 head addresses): the pinned head symbol tables Userspace/proof_inputs/nm/<corpus>.nm must agree with every ledger head address whose name they list; a stale/mismatching nm file is refused (libGL: 3 known duplicate-name helper symbols _restf26/_savef26/_savef28 excluded)
+    for _c in ('GLDriver', 'GLEngine', 'GA', 'VA', 'libGLProgrammability', 'libGL'):
+        _nmf = os.path.join(PI, 'nm', _c + '.nm')
+        if not os.path.exists(_nmf): continue
+        _nd = {}
+        for _l in open(_nmf):
+            _q = _l.split()
+            if len(_q) >= 3:
+                try: _nd[_q[2]] = int(_q[0], 16)
+                except ValueError: pass
+        _bad = [f_['name'] for f_ in fn.values() if f_['corpus'] == _c and str(f_.get('head', '-')).startswith('0x') and f_['name'] in _nd and _nd[f_['name']] != int(f_['head'], 16) and not (_c == 'libGL' and f_['name'] in ('_restf26', '_savef26', '_savef28'))]
+        if _bad: sys.exit('proof_ledger: nm/%s.nm disagrees with %d ledger head addresses (stale head symbol table; first: %s): refused' % (_c, len(_bad), ', '.join(_bad[:3])))
     print('  ' + _HRDT)
     _NOPT = 'PROVEN-STATIC sub-class IDENT-NOP-ELIDED (word-identical after removing nops and re-indexing internal branches; coordinator ruling Dec 29; ident_nop_elided.tsv; in strict, counted separately; not in the pinned closure column, closure pending per callee for rows with calls; all 9 rows of G list 6d79e82ad incl. IRInst__replaceExtraData after G fragment addendum bedec8719): %d (%s)' % (len(NOPEL), ', '.join('%s %d' % kv for kv in sorted(collections.Counter(k[0] for k in NOPEL).items())))
     print('  ' + _NOPT)
