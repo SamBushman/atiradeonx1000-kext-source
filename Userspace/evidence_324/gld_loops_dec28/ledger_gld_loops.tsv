@@ -28,7 +28,7 @@
 43127	ilAllocLowestFreeBit8	c7350	d2024	72	i	i
 43128	ilRecordRegisterUse	c8600	d3000	316	iipii	v
 43129	BitSet256__findNthSetBit	d9b58	e7020	84	ipi	i
-43130	scStoreConstantComponent	d9bac	e7090	228	iiiiiif	i
+43130	scStoreConstantComponent	d9bac	e7090	228	iiiipif	i
 43131	SelectWord__isSplat	f2c5c	103b58	80	i	i
 43132	SelectWord__firstWrittenComponent	f30d4	1061a0	52	i	i
 43133	SelectWord__fillUnusedWithFirstUsed	f33f8	106520	120	pi	v

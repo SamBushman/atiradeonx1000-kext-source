@@ -1,6 +1,6 @@
 #anchor	_gldAllocVertexBuffer	1b1e0	1b090
 43103	gld_bufferEnumToIndex	16fc0	dcf0	272	ii	i
-43130	scStoreConstantComponent	d9bac	e7090	228	iiiiiif	i
+43130	scStoreConstantComponent	d9bac	e7090	228	iiiipif	i
 43131	SelectWord__isSplat	f2c5c	103b58	80	i	i
 43139	Mask__countSetBits4	139008	14ebf0	44	i	i
 43140	SelectWord__writtenLanesCoverRead	146624	15b590	76	ii	i
