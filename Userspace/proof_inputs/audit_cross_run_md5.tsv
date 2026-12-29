@@ -640,7 +640,6 @@ GLEngine	_gleInsertPixel_L_Ubyte	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b
 GLEngine	_gleInsertPixel_L_Ushort	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_gleInsertPixel_R_Ubyte	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_gleInsertPixel_R_Ushort	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
-GLEngine	_gleLightExponentPow	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0
 GLEngine	_gleMoveFuncCacheElem	PROVEN-STATIC	tier2-stream-identical	ea5fcb98:0	0
 GLEngine	_glePolyClipCode	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_gleSetClipInterpFunc	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0	0

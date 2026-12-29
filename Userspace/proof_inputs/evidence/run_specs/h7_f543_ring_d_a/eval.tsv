@@ -1,0 +1,2 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict	lines(trials,stock0,rotDT,rotboth)
+_gleLightExponentPow	300	0	43	0	290	33	6/6	-	PASS	600,86,547,33
