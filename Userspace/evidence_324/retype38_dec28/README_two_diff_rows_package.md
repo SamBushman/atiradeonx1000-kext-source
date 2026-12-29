@@ -1,0 +1,9 @@
+# _glePPUpdateProgram + _gleSetupOutOfLineDrawPointers native package (G, G5 Dec 28 23:4x), coordinator ruling: the G5 decides
+Spec r2_spec.spec (gen_r2.py; base_types + ctxA body; 16 alternatives for _glePPUpdateProgram = per-slot program-record words covering all 4 jump tables, 1 spec block for _gleSetupOutOfLineDrawPointers; native cap alt[16] respected). Env `FLOATARGS PROFILE_GRAPH`, native `FNFUZZ_ARENA_KB=256`, anchor `_gliAttachDrawable 107ad8 12b470`, head GLEngine 6a22a35c, image stock 02f4a285.
+Per row, a pair of ledgers (target + a rot partner that behaves differently):
+- ledger_<row>_typed_i.tsv: ret i (as exact2: r3 defined on some path) -> shows the native r3 DT (stock vs head), with same-copy and rot legs.
+- ledger_<row>_typed_v.tsv: ret v (numeric-only variant for the RUC route).
+- blocks_<row>.tsv: true-extent stock leaders. PPUpdateProgram: 61 = 64 true-extent (incl. the 4 jump tables' targets, which the old 10-leader file missed) minus 3 proven-unreachable blocks (../dead_block_dec28/README_PPUpdateProgram.md; disclosure list proven_unreachable_blocks_PPUpdateProgram.tsv). SetupOutOfLineDrawPointers: 10.
+- Partners: PPUpdateProgram -> _gleTextureLevelBytes 40016 (rot_dt 80, both-normal 80 of 80 in a probe; 300/300 in the final run); SetupOutOfLineDrawPointers -> _glePPUpdateProgram 40010 (rot_dt 189, both-normal 138 of 300).
+Emulator, 300 trials (emu_*.tsv): typed_v: PPUpdateProgram EMU-CREDITABLE 61/61, SetupOutOfLineDrawPointers EMU-CREDITABLE 10/10, diffs 0, same-copy DT 0. typed_i: DIFF as expected (r3 only, memory digest equal): PPUpdateProgram 177/300 trials differ, SetupOutOfLineDrawPointers 300/300; block counts in the typed_i table only count non-DT trials, so full-blocks evidence is the typed_v run.
+CFG consumer audit: H's 597a91343 and G's own pass (../cfg_audit_g_dec28/g_cfg_r3.py) agree: 10 call sites, r3 killed before any read on all paths.

@@ -1,0 +1,3 @@
+row	verdict	trials	informative	diffs	same_dt	rot_dt	rot_both_normal	blocks_hit	blocks_total	missing_blocks	first_stock_fault	note
+_gleSetupOutOfLineDrawPointers	DIFF	300	0	300	0/300	189	138	0	10	0x44dc4,0x44e04,0x44e14,0x44e48,0x44e5c,0x44e6c,0x44e90,0x44f14,0x44f18,0x44f44		
+_glePPUpdateProgram	DIFF	300	123	177	0/300	0	0	0	0	-		

@@ -1,0 +1,41 @@
+--- ladder 1 (op 4, 0x25cd4..0x25d08)
+25cd4 lwz r0, -0x20(r1)
+25cd8 rlwinm r2, r0, 0x17, 0x1e, 0x1f
+25cdc clrlwi r11, r0, 0x18
+25ce0 cmpwi cr7, r2, 1
+25ce4 rlwinm r8, r0, 0x18, 0x1f, 0x1f
+25ce8 beq cr7, 0x25d20
+25cec bgt cr7, 0x25cfc
+25cf0 cmpwi cr7, r2, 0
+25cf4 beq cr7, 0x25d08
+25cf8 b 0x25f90
+25cfc cmpwi cr7, r2, 2
+25d00 beq cr7, 0x25d38
+25d04 b 0x25f90
+--- ladder 2 (0x25eec..0x25f34)
+25eec rlwinm r0, r8, 0x12, 0x1e, 0x1f
+25ef0 rlwinm r8, r8, 0x14, 0x1e, 0x1f
+25ef4 cmpwi cr7, r0, 1
+25ef8 beq cr7, 0x25f34
+25efc bgt cr7, 0x25f0c
+25f00 cmpwi cr7, r0, 0
+25f04 beq cr7, 0x25f20
+25f08 b 0x25f90
+25f0c cmpwi cr7, r0, 2
+25f10 beq cr7, 0x25f48
+25f14 cmpwi cr7, r0, 3
+25f18 beq cr7, 0x25f6c
+25f1c b 0x25f90
+25f20 slwi r2, r11, 2
+25f24 add r2, r2, r3
+25f28 add r2, r2, r8
+25f2c stb r10, 0x318(r2)
+25f30 b 0x25f90
+jump-table targets that equal a dead block: none
+branches into [0x25cf8]: []
+branches into [0x25ef0,0x25f20] (ladder 2 interior): [('0x25efc', 'bgt', '0x25f0c'), ('0x25f04', 'beq', '0x25f20')]
+branches into [0x25cd8,0x25d08] (ladder 1 interior): [('0x25cec', 'bgt', '0x25cfc'), ('0x25cf4', 'beq', '0x25d08')]
+data words pointing into the function interior (non-text sections): []
+z3 (all 2^32 x): entry condition of 0x25cf8 -> unsat
+z3: entry condition of 0x25f08 -> unsat
+z3: entry condition of 0x25f1c -> unsat
