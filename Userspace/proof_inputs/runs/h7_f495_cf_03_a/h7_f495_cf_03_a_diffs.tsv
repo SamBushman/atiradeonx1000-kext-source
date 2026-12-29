@@ -1,0 +1,13 @@
+DIFF	h7_f495_cf_03_a	_gleModifyPixelStencil
+ROTDIFF	h7_f495_cf_03_a	_gleMap1ColorfLoad
+ROTDIFF	h7_f495_cf_03_a	_gleMap1IndexfLoad
+ROTDIFF	h7_f495_cf_03_a	_gleMap1NormalfLoad
+ROTDIFF	h7_f495_cf_03_a	_gleMap1Texture1fLoad
+ROTDIFF	h7_f495_cf_03_a	_gleMap1Texture2fLoad
+ROTDIFF	h7_f495_cf_03_a	_gleMap1Texture3fLoad
+ROTDIFF	h7_f495_cf_03_a	_gleMap1Texture4fLoad
+ROTDIFF	h7_f495_cf_03_a	_gleMap1VertexAttrib1fLoad
+ROTDIFF	h7_f495_cf_03_a	_gleMap1VertexAttrib2fLoad
+ROTDIFF	h7_f495_cf_03_a	_gleMap1VertexAttrib3fLoad
+ROTDIFF	h7_f495_cf_03_a	_gleMap1VertexAttrib4fLoad
+ROTDIFF	h7_f495_cf_03_a	_gleModifyPixelR

@@ -1,0 +1,5 @@
+UNINF _gleMap1ColordLoad                       de5bc (iiiiipippddddddddddddd->d) every one of 300 trials ended in a signal in both images
+UNINF _gleMap1VertexAttrib4dLoad               deae4 (iiiiipippddddddddddddd->d) every one of 300 trials ended in a signal in both images
+UNINF _gleMap2VertexAttrib4fLoad               e0d1c (iiipiiiiiipffffdddddddd->d) every one of 300 trials ended in a signal in both images
+fnfuzz: 24 functions, 8100 trials (each: stock twice + rebuilt); 0 differ, 3 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS

@@ -1,0 +1,25 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict	lines(trials,stock0,rotDT,rotboth)
+_gleMap1ColordLoad	300	0	0	0	0	0	2/5	de608,de610,de654	fail	600,0,0,0
+_gleMap1VertexAttrib4dLoad	300	0	0	0	0	0	2/5	deb30,deb38,deb7c	fail	600,0,0,0
+_gleMap1Vertex3fLoad	300	0	117	0	85	85	5/5	-	NOT-INGESTED(typedcheck: typed v on RETURN-UNVERIFIED list)	300,117,85,85
+_gleMap1Vertex4fLoad	300	0	111	0	0	0	5/5	-	fail	300,111,0,0
+_gleMap1ColorfLoad	300	0	121	0	79	79	5/5	-	PASS	300,121,79,79
+_gleMap1IndexfLoad	300	0	282	0	238	238	5/5	-	PASS	300,282,238,238
+_gleMap1NormalfLoad	300	0	102	0	68	68	5/5	-	PASS	300,102,68,68
+_gleMap1Texture1fLoad	300	0	276	0	234	234	5/5	-	PASS	300,276,234,234
+_gleMap1Texture2fLoad	300	0	281	0	246	246	5/5	-	PASS	300,281,246,246
+_gleMap1Texture3fLoad	300	0	103	0	67	67	5/5	-	PASS	300,103,67,67
+_gleMap1Texture4fLoad	300	0	118	0	76	76	5/5	-	PASS	300,118,76,76
+_gleMap1VertexAttrib1fLoad	300	0	282	0	242	242	5/5	-	PASS	300,282,242,242
+_gleMap1VertexAttrib2fLoad	300	0	285	0	259	259	5/5	-	PASS	300,285,259,259
+_gleMap1VertexAttrib3fLoad	300	0	110	0	80	80	5/5	-	PASS	300,110,80,80
+_gleMap1VertexAttrib4fLoad	300	0	112	0	142	35	5/5	-	PASS	300,112,142,35
+_gleMap2VertexAttrib4fLoad	300	0	0	0	300	0	2/8	e0d84,e0d88,e0d90,e0da8,e0dd4,e0de8	fail	600,0,600,0
+_gleGetFrac	300	0	300	0	300	0	4/4	-	fail	300,300,300,0
+_gleModifyPixelStencil	300	300	300	0	300	300	11/15	e6490,e64a0,e64ac,e64b4	fail	300,300,300,300
+_gleModifyPixelDepth	300	0	300	0	300	272	5/6	e653c	fail	300,300,300,272
+_gleModifyPixelR	300	0	300	0	300	195	11/11	-	PASS	300,300,300,195
+_gleModifyPixelG	300	0	300	0	300	189	9/11	e66b0,e66e4	fail	300,300,300,189
+_gleModifyPixelB	300	0	300	0	300	195	10/11	e6778	fail	300,300,300,195
+_gleModifyPixelA	300	0	300	0	300	172	10/11	e6840	fail	300,300,300,172
+_gleModifyPixelRGB	300	0	300	0	300	63	23/25	e6988,e69a4	fail	300,300,300,63

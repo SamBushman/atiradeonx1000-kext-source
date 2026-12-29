@@ -1,0 +1,13 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+40160	_gleMap1ColorfLoad	5	5	-	-
+40161	_gleMap1IndexfLoad	5	5	-	-
+40162	_gleMap1NormalfLoad	5	5	-	-
+40163	_gleMap1Texture1fLoad	5	5	-	-
+40164	_gleMap1Texture2fLoad	5	5	-	-
+40165	_gleMap1Texture3fLoad	5	5	-	-
+40166	_gleMap1Texture4fLoad	5	5	-	-
+40167	_gleMap1VertexAttrib1fLoad	5	5	-	-
+40168	_gleMap1VertexAttrib2fLoad	5	5	-	-
+40169	_gleMap1VertexAttrib3fLoad	5	5	-	-
+40170	_gleMap1VertexAttrib4fLoad	5	5	-	-
+40175	_gleModifyPixelR	11	11	-	-
