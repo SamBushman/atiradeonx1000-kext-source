@@ -1,2 +1,3 @@
 #id	name	blocks_total	blocks_hit	uncovered	flags
+46101	_gleHalfFloatToFloat	11	11	-	-
 46102	_gleLightExponentPow	6	6	-	-
