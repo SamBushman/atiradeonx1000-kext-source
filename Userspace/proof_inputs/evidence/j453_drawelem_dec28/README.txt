@@ -1,0 +1,1 @@
+4 rows credited typed i, 300 distinct trials, real DT 0, same DT 0, run vs equal-tag repeat byte-identical. IMM/VAR/CVA: real DT 223/222/221 (r3, RUC route pending G consumer audit and the DrawRange numeric-only mechanism), not credited. j454 _glTranslate_Exec: see its own evidence (f1 DT, not credited).

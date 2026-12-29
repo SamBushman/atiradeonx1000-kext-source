@@ -1,0 +1,7 @@
+DIFF	h7_f453_ea	_glDrawElements_CVA_Exec
+DIFF	h7_f453_ea	_glDrawElements_IMM_Exec
+DIFF	h7_f453_ea	_glDrawElements_VAR_Exec
+ROTDIFF	h7_f453_ea	_glDrawElementArrayAPPLE_Exec
+ROTDIFF	h7_f453_ea	_glDrawElements_Exec
+ROTDIFF	h7_f453_ea	_glDrawElements_STD_Exec
+ROTDIFF	h7_f453_ea	_glDrawElements_VBO_Exec
