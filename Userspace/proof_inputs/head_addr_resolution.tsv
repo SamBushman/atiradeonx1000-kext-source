@@ -6,10 +6,10 @@ GLDriver	LaneStack__topFitsLaneCount	NATIVE-RUN-ENTRY-OK	14edc0	credit run gld_h
 GLDriver	Lane__isValid	NATIVE-RUN-ENTRY-OK	103bd4	credit run gld_h7_j314lane on 20782dd9 entered 103bd4 (entry test ok, G run_anon_rows.tsv); ledger address 0x103c44 was an nn-image (2f9b2c2f) address (G confirms 103bd4 is the 20782dd9 entry; the gld59 realign figure 105a04 is not used)
 GLDriver	Lane__remapValue	NATIVE-RUN-ENTRY-OK	121ed0	credit run gld_h7_j314lane on 20782dd9 entered 121ed0 (entry test ok, G run_anon_rows.tsv); ledger address was a gld59/bb5744bd address
 GLDriver	LoopFooter__deleting_dtor	REALIGN-FAIL		NO-MATCH in 20782dd9; only run gld_l3739_nn on nn image 2f9b2c2f
-GLDriver	LoopFooter__dtor	REALIGN-FAIL		NO-MATCH in 20782dd9 (G gld59_realign.tsv); only run gld_gld59 on bb5744bd
+GLDriver	LoopFooter__dtor	NATIVE-RUN-ENTRY-OK	1be150	native runs gld_h7_f510_dtor_s{0,1,50001000,50004f40} on 20782dd9 at G true entry 0x1be150 (dtor_true_entries.tsv md5 352a2a15, commit 4b60295e8); typed i, head DT 0, same DT 0, blocks hit==total, rot both-normal >=20; a/b repeat j513 byte-identical (H Dec 29)
 GLDriver	LoopFooter__getKindName	NATIVE-RUN-ENTRY-OK	1bdec0	credit run gld_h7_j314lane on 20782dd9 entered 1bdec0 (entry test ok, G run_anon_rows.tsv); ledger address was a gld59/bb5744bd address
 GLDriver	LoopHeader__deleting_dtor	REALIGN-FAIL		NO-MATCH in 20782dd9; only run gld_l3739_nn on nn image 2f9b2c2f
-GLDriver	LoopHeader__dtor	REALIGN-FAIL		NO-MATCH in 20782dd9 (G gld59_realign.tsv); only run gld_gld59 on bb5744bd
+GLDriver	LoopHeader__dtor	NATIVE-RUN-ENTRY-OK	1be0d0	native runs gld_h7_f510_dtor_s{0,1,50001000,50004f40} on 20782dd9 at G true entry 0x1be0d0 (dtor_true_entries.tsv md5 352a2a15, commit 4b60295e8); typed i, head DT 0, same DT 0, blocks hit==total, rot both-normal >=20; a/b repeat j513 byte-identical (H Dec 29)
 GLDriver	LoopIndexedConstSet__deleting_dtor	REALIGN-FAIL		NO-MATCH in 20782dd9; only run gld_gld59_nn on nn image 2f9b2c2f
 GLDriver	LoopIndexedConstSet__dtor	REALIGN-PASS	1c4400	unique 9-word body (to first blr) identical to bb5744bd body at ledger address; unique in 20782dd9; preceded by nop padding (H check Dec 29; G gld59_realign.tsv single match); data cells 0x1f7a74/64/6c/80 are ptrTo_*__vtable in the head nm
 GLDriver	LoopIndexedInputSet__deleting_dtor	REALIGN-FAIL		NO-MATCH in 20782dd9; only run gld_gld59_nn on nn image 2f9b2c2f

@@ -1,0 +1,11 @@
+# j510 + j513 (fork H, Dec 29): native typed-i runs of the 14 Loop* dtor / deleting-dtor rows at G's true entries
+Image GLDriver head 20782dd9 (image_md5.txt), stock stock_md5.txt (5d63b5e3), binary fnfuzz_stubfn_cov10 d8322550.., spec gld_dtor_v1.spec a5ee7661, ledger led.tsv (from led0 01663df1, retchk retyped 0), blocks.tsv 49391426 (true-extent), G true entries dtor_true_entries.tsv md5 352a2a15 (commit 4b60295e8).
+Layout: stub ea270->fd6a0 returning 0, 1, 0x50001000, 0x50004f40 (4 stubs) x head / same-copy / rot (ring partner), 100 trials each, one launch per leg (inflight pid 10152 for j510 a-run, pid 12395 for j513 b-run).
+a run = j510 (G5 02:04:04 .. 02:28:20). b run = j513 (02:33:09 .. 03:02:37). Equal-tag repeat gate: all 64 output/rc/trial/cov files of a and b are byte-identical (md5_run_a.txt vs md5_run_b.txt differ only in retchk.out, which prints its own output path).
+Per-stub eval (eval_a_stub*.tsv, eval_b_stub*.tsv): all 14 rows head DT 0, same-copy DT 0, rot DT 88-100/100, rot both-normal 45-71 (>=20), stock-normal 100 (dtors) or 57-69 (deleting dtors).
+## Credited (ingested as runs gld_h7_f510_dtor_s0 / s1 / s50001000 / s50004f40, typed i): 5 rows
+LoopHeader__dtor, LoopFooter__dtor (state change NO-EVIDENCE -> VERIFIED-DIFFERENTIAL; head entries 1be0d0 / 1be150 now NATIVE-RUN-ENTRY-OK), LoopIndexedConstSet__dtor, LoopIndexedInputSet__dtor, LoopIndexedOutputSet__dtor (already strict; new runs at the true entries added).
+## Not credited
+- LoopRegister__dtor / __deleting_dtor and LoopIndexedSet__dtor / __deleting_dtor (4 rows): "address by order only". The head bodies of Register and IndexedSet dtors are byte-identical (as are the deleting dtors), so the entry (1c40c0/1c40e0 vs 1c4110/1c4130) is fixed only by order position; gld_dtor_v1.spec cannot distinguish them (G). Their runs pass every gate (eval tables) but give no ordinary strict credit (coordinator ruling Dec 29). Listed in dtor_order_only.tsv and disclosed by the generator.
+- LoopHeader__deleting_dtor, LoopFooter__deleting_dtor: 4/5 blocks (the this==NULL block, never reached; the spec never passes NULL).
+- LoopIndexedConstSet/InputSet/OutputSet__deleting_dtor: 3/3 blocks but the beqlr-taken this==NULL edge is unexercised (gld59_edge_unexercised.tsv, G Dec 18); they stay NO-EVIDENCE until a MAPZERO NULL-this run with a same-copy control exists.

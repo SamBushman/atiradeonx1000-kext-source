@@ -1,0 +1,15 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b090
+3000	LoopHeader__dtor	1cdfb4	1be0d0	36	pi	i	-
+3001	LoopHeader__deleting_dtor	1cdfd8	1be0e0	104	pi	i	-
+3002	LoopFooter__dtor	1ce040	1be150	36	pi	i	-
+3003	LoopFooter__deleting_dtor	1ce064	1be160	104	pi	i	-
+3004	LoopRegister__dtor	1d7be4	1c40c0	52	pi	i	-
+3005	LoopRegister__deleting_dtor	1d7c18	1c40e0	72	pi	i	-
+3006	LoopIndexedSet__dtor	1d7c60	1c4110	52	pi	i	-
+3007	LoopIndexedSet__deleting_dtor	1d7c94	1c4130	72	pi	i	-
+3008	LoopIndexedConstSet__dtor	1d80f0	1c4400	68	pi	i	-
+3009	LoopIndexedConstSet__deleting_dtor	1d8134	1c4430	88	pi	i	-
+3010	LoopIndexedInputSet__dtor	1d818c	1c4470	68	pi	i	-
+3011	LoopIndexedInputSet__deleting_dtor	1d81d0	1c44a0	88	pi	i	-
+3012	LoopIndexedOutputSet__dtor	1d8228	1c44e0	68	pi	i	-
+3013	LoopIndexedOutputSet__deleting_dtor	1d826c	1c4510	88	pi	i	-

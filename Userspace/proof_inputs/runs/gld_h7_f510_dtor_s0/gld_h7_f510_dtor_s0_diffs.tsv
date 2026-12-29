@@ -1,0 +1,5 @@
+ROTDIFF	gld_h7_f510_dtor_s0	LoopFooter__dtor
+ROTDIFF	gld_h7_f510_dtor_s0	LoopHeader__dtor
+ROTDIFF	gld_h7_f510_dtor_s0	LoopIndexedConstSet__dtor
+ROTDIFF	gld_h7_f510_dtor_s0	LoopIndexedInputSet__dtor
+ROTDIFF	gld_h7_f510_dtor_s0	LoopIndexedOutputSet__dtor

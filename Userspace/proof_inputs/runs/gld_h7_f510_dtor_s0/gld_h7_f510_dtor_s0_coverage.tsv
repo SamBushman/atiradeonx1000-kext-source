@@ -1,0 +1,6 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+3000	LoopHeader__dtor	2	2	-	-
+3002	LoopFooter__dtor	2	2	-	-
+3008	LoopIndexedConstSet__dtor	2	2	-	-
+3010	LoopIndexedInputSet__dtor	2	2	-	-
+3012	LoopIndexedOutputSet__dtor	2	2	-	-
