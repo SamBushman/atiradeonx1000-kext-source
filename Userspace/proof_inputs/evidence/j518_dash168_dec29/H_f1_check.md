@@ -12,3 +12,9 @@ Rot leg (F344b), _glVertexAttrib4NubvARB_Exec: 154 mode-1 DT trials; 18 of them 
 _glVertexAttrib4NusvARB_Exec: its rot DT trials all differ in digest as well (0 f1-only trials), so the control for that row rests on the shared comparator code, not on its own trials.
 Head and same legs: 0 DT in either mode for both rows (300 mode-1 compares each, f1 within tolerance or bitwise equal).
 Caveat kept in the disclosure: tolerance 1e-5 relative.
+
+## Coordinator rulings (Dec 29, after c60c5dcb5)
+(1) Disclosure count added to the generator and scoreboard (no demotion): strict rows whose credit rests on typed-d runs: 53 (GLDriver 1, GLEngine 52); of which every typed credit run is d: 49 (GLDriver 1, GLEngine 48).
+(2) Per-trial f1 values or raw bits are NOT recorded in this run's outputs (AT/DT lines print r3 and the digest only; no FNFUZZ_TRIALLOG / RETDUMP set; grep for "f1=" in head/same/rot.out finds nothing). Whether stock and head f1 are bit-identical in the 300 mode-1 trials of the two Vertex/Attrib4N*v rows, and the maximum relative difference, therefore cannot be computed from this evidence: all that is known is that they agree within the 1e-5 relative tolerance (or are bit-equal / both NaN) in all 300 mode-1 compares of the head leg.
+(3) Nusv has no f1-only control trial of its own (see above).
+(4) Asked G whether a bitwise-f1 harness variant exists (binaries are not rebuilt by H).

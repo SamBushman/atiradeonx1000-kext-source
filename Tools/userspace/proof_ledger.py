@@ -1264,6 +1264,17 @@ def main():
                 _set = set(_ty.values())
                 _cl = 'v-only' if _set and _set <= {'v', '-'} else ('mixed-v' if _set & {'v', '-'} else ('typed-id' if _set else 'no-run-ledger'))
                 _o.write('%s\t%s\t%s\t%s\t%s\t%s\n' % (_f['corpus'], _f['name'], _f['state'], RETNEED.get((_f['corpus'], _f['name']), '?'), ','.join('%s:%s' % kv for kv in _ty.items())[:600], _cl))
+    # H Dec 29 (coordinator ruling): typed-d credit compares f1 with a 1e-5 RELATIVE tolerance (fnfuzz same(): bitwise equal OR both NaN OR |x-y| <= 1e-5*max(1,|x|,|y|)), not bit equality. Disclosure count only, no demotion.
+    _dany = {}; _donly = {}
+    for _f in fn.values():
+        if _f['state'] not in CLOSED: continue
+        _rr = RUNRET.get((_f['corpus'], _f['name']), {})
+        _ts = {_rr.get(r_[0], '?') for r_ in _f.get('runs', []) if r_[1] in ('AGREE', 'AGREE-CTL')}
+        if 'd' in _ts:
+            _dany[_f['corpus']] = _dany.get(_f['corpus'], 0) + 1
+            if _ts <= {'d'}: _donly[_f['corpus']] = _donly.get(_f['corpus'], 0) + 1
+    _DTOL = 'strict rows whose credit rests on typed-d runs (f1 compared with 1e-5 RELATIVE tolerance, not bit equality; disclosure only, no demotion; coordinator Dec 29): %d (%s); of which every typed credit run is d: %d (%s)' % (sum(_dany.values()), ', '.join('%s %d' % kv for kv in sorted(_dany.items())), sum(_donly.values()), ', '.join('%s %d' % kv for kv in sorted(_donly.items())))
+    print('  ' + _DTOL)
     _pubruc = sorted('%s, %d blocks' % (f['name'], f['pub']) for f in fn.values() if f['state'] == 'RETURN-UNCOMPARED-NO-CONSUMER' and f.get('pub'))
     print('  proven-unreachable (RUC rows; inclusive only, credit RELIES on the excluded blocks; coordinator Dec 29): %d%s' % (len(_pubruc), (' (' + '; '.join(_pubruc) + ')') if _pubruc else ''))
     print('  proven-unreachable (strict rows) -- strict rows with proven-unreachable block exclusions (coordinator Dec 28; static proof + independent re-verification + dead in stock): %d%s' % (len(_pubrows), (' (' + ', '.join(_pubrows) + ')') if _pubrows else ''))
@@ -1330,6 +1341,7 @@ def main():
     L.append('**' + _D1 + '.**\n'); L.append('**' + _D2 + '.**\n')
     L.append('**Typed-v head-unverified (strict, not strict-clean; exact2 need - but G head-scan verdict not VOID-BOTH): %d (%s).**\n' % (len(_hu), ', '.join('%s %d' % kv for kv in sorted(_hu_why.items()))))
     L.append('**' + _SWRV[0].upper() + _SWRV[1:] + '.**\n')
+    L.append('**' + _DTOL[0].upper() + _DTOL[1:] + '.**\n')
     L.append('**%d of %d functions closed (%.1f%%)** = PROVEN-STATIC + PROVEN-SEMANTIC + VERIFIED-DIFFERENTIAL + DOCUMENTED-DEVIATION + INTEGRATION-COVERED.\n' % (closed, total, 100.0 * closed / total))
     _ga = _gb = 0
     _hp = os.path.join(PI, 'head_pairing.tsv')
