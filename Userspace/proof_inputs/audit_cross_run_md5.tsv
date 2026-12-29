@@ -416,7 +416,6 @@ GLEngine	_glProgramLocalParameter4fvARB_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-
 GLEngine	_glProgramStringARB_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glPushAttrib_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glPushName_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
-GLEngine	_glRasterPos4fv_Comp	PROVEN-STATIC	tier2-stream-identical	3b8fd502:0	0
 GLEngine	_glReadBuffer_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glResetHistogram_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glResetMinmax_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
@@ -482,7 +481,6 @@ GLEngine	_glTexCoord4s_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd50
 GLEngine	_glTexCoord4sv_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glTexEnvf_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0
 GLEngine	_glTexEnvi_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
-GLEngine	_glTexGenfv_Comp	PROVEN-STATIC	tier2-stream-identical	3b8fd502:0	0
 GLEngine	_glTexGeni_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glTexParameterf_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0
 GLEngine	_glTexParameteri_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
@@ -553,10 +551,8 @@ GLEngine	_glVertexAttrib4NivARB_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identica
 GLEngine	_glVertexAttrib4NsvARB_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glVertexAttrib4NubARB_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glVertexAttrib4NubvARB_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
-GLEngine	_glVertexAttrib4NubvARB_Exec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0	0
 GLEngine	_glVertexAttrib4NuivARB_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glVertexAttrib4NusvARB_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
-GLEngine	_glVertexAttrib4NusvARB_Exec	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0	0
 GLEngine	_glVertexAttrib4bvARB_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glVertexAttrib4dvARB_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glVertexAttrib4fvARB_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0

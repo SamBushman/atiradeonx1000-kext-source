@@ -1,0 +1,6 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+41001	_glEndList_Exec	3adac	4cb60	40	p	i
+41003	_glRasterPos4fv_Comp	83270	92260	20	pp	i
+41004	_glTexGenfv_Comp	9c318	b1fa0	20	pnnp	i
+41005	_glVertexAttrib4NubvARB_Exec	afd38	c9940	432	pnp	d
+41006	_glVertexAttrib4NusvARB_Exec	affcc	c9b90	432	pnp	d

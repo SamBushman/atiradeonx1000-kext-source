@@ -1,0 +1,5 @@
+ROTDIFF	h7_f518_gleng7_i_a	_glEndList_Exec
+ROTDIFF	h7_f518_gleng7_i_a	_glRasterPos4fv_Comp
+ROTDIFF	h7_f518_gleng7_i_a	_glTexGenfv_Comp
+ROTDIFF	h7_f518_gleng7_i_a	_glVertexAttrib4NubvARB_Exec
+ROTDIFF	h7_f518_gleng7_i_a	_glVertexAttrib4NusvARB_Exec
