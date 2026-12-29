@@ -1,0 +1,5 @@
+# _gleDrawArraysSyncState (40015, stock 0x4500c, head 0x483c0, pc pp) pair, typed-i and typed-v (G, G5 Dec 28 23:5x)
+Same method as the PPUpdateProgram pair (coordinator ruling: the G5 decides). Spec das_spec.spec (gen_das.py, 16 alternatives, hand-built record-field picks + ctx with fnq slot 0x4de0 for the `bctrl` at 0x450cc). Env `FLOATARGS PROFILE_GRAPH`, native `FNFUZZ_ARENA_KB=256`, anchor `_gliAttachDrawable 107ad8 12b470`. Partner _gleTextureLevelBytes 40016 (rot_dt 300, both-normal 300 in the emulator).
+Emulator 300 trials: typed_v EMU-CREDITABLE 42/42 blocks, diffs 0, same-copy DT 0, rot both-normal 300. typed_i: DIFF (300/300 trials differ in r3 only, digest equal: stock r3 = ctx, head r3 = ctx+0x200).
+No jump tables (the only indirect is `bctrl` at 0x450cc); true-extent blocks = 42 leaders, none proven dead.
+CFG consumer audit (G, ../../cfg_audit_g_dec28/g_cfg_r3.py, output g_cfg_DrawArraysSyncState_QuickOptimizeDisplayList.txt): 3 bl sites per image (stock 44814, 45940, a6da0; head 49588, 49d64, b9b24), every path kills r3 (li r3,0x10 / li r3,8 / addi r3,r2,0x40; mr/mullw) before any read; no `b` tail calls, no function-pointer words.

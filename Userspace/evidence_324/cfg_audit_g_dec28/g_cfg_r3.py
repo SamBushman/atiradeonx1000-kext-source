@@ -115,7 +115,36 @@ def walk(start,depth,seen_fn,callee=False):
                 a+=4; continue
             a+=4
     return res
+FN=[]
+for l in open('/home/sam/g5logs/proof_ledger/wt/Userspace/proof_inputs/static/GLEngine.tsv'):
+    f=l.rstrip('\n').split('\t')
+    if len(f)>5 and not l.startswith('#'):
+        col=(2 if 'stockcopy' in sys.argv[1] else 4)
+        try: FN.append((int(f[col],16),f[1]))
+        except ValueError: pass
+FN.sort()
+def encl(a):
+    best=None
+    for ad,n in FN:
+        if ad<=a: best=(ad,n)
+    return best
+def audit(ent,depth=0,seen=None):
+    seen=seen if seen is not None else set()
+    ind='  '*depth
+    S=sites(ent); print(ind+'ENTRY %x'%ent,{k:['%x'%x for x in v] for k,v in S.items()})
+    for pc in S['bl']:
+        r=walk(pc+4,0,set())
+        rets=[x for x in r if x.startswith('RET')]
+        bad=[x for x in r if x.startswith(('READ','CALL','TAIL','LEAVE','UNRES'))]
+        print(ind+'  site bl@%x: %s | %s'%(pc,'OK all paths kill r3' if not bad and not rets else 'READ/UNRESOLVED' if bad else 'RET-FORWARD',sorted(r)))
+        if rets and not bad:
+            en=encl(pc)
+            print(ind+'    enclosing function of the site: %s'%(en,))
+            if en and en[0] not in seen and depth<3:
+                seen.add(en[0]); print(ind+'    -> r3 is forwarded to the callers of %s:'%en[1]); audit(en[0],depth+1,seen)
 for ent in [int(x,16) for x in sys.argv[2:]]:
+    audit(ent); continue
+for ent in []:
     S=sites(ent); print('ENTRY %x'%ent,{k:['%x'%x for x in v] for k,v in S.items()})
     for pc in S['bl']:
         r=walk(pc+4,0,set())

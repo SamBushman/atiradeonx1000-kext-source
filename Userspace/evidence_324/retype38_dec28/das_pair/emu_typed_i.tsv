@@ -1,0 +1,3 @@
+row	verdict	trials	informative	diffs	same_dt	rot_dt	rot_both_normal	blocks_hit	blocks_total	missing_blocks	first_stock_fault	note
+_gleDrawArraysSyncState	DIFF	300	0	300	0/300	300	300	0	42	0x4500c,0x45058,0x45074,0x45080,0x450a4,0x450a8,0x450bc,0x450d0,0x450dc,0x450e8,0x450f4,0x45110		
+_gleTextureLevelBytes	NO-LEADERS	300	300	0	0/300	157	23	0	0	-		

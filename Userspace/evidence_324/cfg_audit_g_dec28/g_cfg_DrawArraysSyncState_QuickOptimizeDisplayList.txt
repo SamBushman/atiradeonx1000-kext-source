@@ -1,0 +1,20 @@
+ENTRY 4500c {'bl': ['44814', '45940', 'a6da0'], 'b': [], 'ptr': [], 'lispair': []}
+  site bl@44814: OK all paths kill r3 | ['KILL@44820 li r3, 0x10']
+  site bl@45940: OK all paths kill r3 | ['KILL@4594c li r3, 8']
+  site bl@a6da0: OK all paths kill r3 | ['KILL@a6db8 addi r3, r2, 0x40']
+ENTRY 483c0 {'bl': ['49588', '49d64', 'b9b24'], 'b': [], 'ptr': [], 'lispair': []}
+  site bl@49588: OK all paths kill r3 | ['KILL@49594 li r3, 0x10']
+  site bl@49d64: OK all paths kill r3 | ['KILL@49d74 li r3, 8']
+  site bl@b9b24: OK all paths kill r3 | ['KILL@b9b78 mullw r3, r29, r22']
+ENTRY c9154 {'bl': ['3afe8'], 'b': [], 'ptr': [], 'lispair': []}
+  site bl@3afe8: RET-FORWARD | ['RET@3d6d0']
+    enclosing function of the site: (241556, '_gleOptimizeDisplayList')
+    -> r3 is forwarded to the callers of _gleOptimizeDisplayList:
+  ENTRY 3af94 {'bl': ['3af04'], 'b': [], 'ptr': [], 'lispair': []}
+    site bl@3af04: OK all paths kill r3 | ['KILL@3af0c lwz r3, 0x14(r29)']
+ENTRY e2690 {'bl': ['49ddc'], 'b': [], 'ptr': [], 'lispair': []}
+  site bl@49ddc: RET-FORWARD | ['RET@4c9ac']
+    enclosing function of the site: (302480, '_gleOptimizeDisplayList')
+    -> r3 is forwarded to the callers of _gleOptimizeDisplayList:
+  ENTRY 49d90 {'bl': ['4cb04'], 'b': [], 'ptr': [], 'lispair': []}
+    site bl@4cb04: OK all paths kill r3 | ['KILL@4cb14 lwz r3, 0x14(r30)']
