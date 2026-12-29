@@ -1,0 +1,4 @@
+DIFF	h7_f465_va	_glDrawRangeElements_Exec
+ROTDIFF	h7_f465_va	_glWindowPos3d_Exec
+ROTDIFF	h7_f465_va	_glWindowPos3dv_Exec
+ROTDIFF	h7_f465_va	_glWindowPos3fv_Exec

@@ -1,0 +1,12 @@
+WPs	DIRECT	_glWindowPos3d_Exec	0xb1c14	b 0xb1b04	EXTERNAL
+WPs	DIRECT	_glWindowPos3dv_Exec	0xb1cf8	b 0xb1c18	EXTERNAL
+WPs	DIRECT	_glWindowPos3fv_Exec	0xb208c	b 0xb1fc4	EXTERNAL
+WPs	DATAWORD	_glWindowPos3fv_Exec	0x1135a0	__nl_symbol_ptr	
+WPs	DATAWORD	_glWindowPos3dv_Exec	0x1135a8	__nl_symbol_ptr	
+WPs	DATAWORD	_glWindowPos3d_Exec	0x1135ac	__nl_symbol_ptr	
+#COUNT	WPs	dataword___nl_symbol_ptr	3
+#COUNT	WPs	direct_b	3
+#COUNT	WPs	site_bctrl	1136
+#COUNT	WPs	site_blrl	0
+#COUNT	WPs	site_mtctr	2250
+#COUNT	WPs	text_words	267452

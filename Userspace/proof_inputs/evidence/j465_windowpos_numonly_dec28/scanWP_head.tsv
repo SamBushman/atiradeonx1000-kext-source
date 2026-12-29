@@ -1,0 +1,16 @@
+WPh	DIRECT	_glWindowPos3d_Exec	0xc83cc	b 0xc82c0	EXTERNAL
+WPh	DIRECT	_glWindowPos3dv_Exec	0xc9e94	b 0xc83d0	EXTERNAL
+WPh	DIRECT	_glWindowPos3fv_Exec	0xca234	b 0xca160	EXTERNAL
+WPh	DATAWORD	_glWindowPos3fv_Exec	0x1375fc	__data	
+WPh	DATAWORD	_glWindowPos3dv_Exec	0x137604	__data	
+WPh	DATAWORD	_glWindowPos3d_Exec	0x137608	__data	
+WPh	PICLOAD	_glWindowPos3d_Exec	0x11d8c	slot 0x137608	0x11da8 stw r9, 0x904(r2)
+WPh	PICLOAD	_glWindowPos3dv_Exec	0x11db8	slot 0x137604	0x11dd4 stw r9, 0x908(r2)
+WPh	PICLOAD	_glWindowPos3fv_Exec	0x11e10	slot 0x1375fc	0x11e2c stw r9, 0x910(r2)
+#COUNT	WPh	dataword___data	3
+#COUNT	WPh	direct_b	3
+#COUNT	WPh	picload	3
+#COUNT	WPh	site_bctrl	1119
+#COUNT	WPh	site_blrl	0
+#COUNT	WPh	site_mtctr	2440
+#COUNT	WPh	text_words	304262

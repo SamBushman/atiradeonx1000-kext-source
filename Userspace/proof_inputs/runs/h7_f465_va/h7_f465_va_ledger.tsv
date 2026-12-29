@@ -1,0 +1,4 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+46033	_glWindowPos3d_Exec	b1b04	c82c0	52	iddd	v
+46034	_glWindowPos3dv_Exec	b1c18	c83d0	64	ip	v
+46035	_glWindowPos3fv_Exec	b1fc4	ca160	52	ip	v

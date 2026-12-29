@@ -1,0 +1,7 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict	lines(trials,stock0,rotDT,rotboth)
+_glWindowPos3d_Exec	300	139	300	0	300	300	4/4	-	fail	300,300,300,300
+_glDrawElementArrayAPPLE_Exec	300	0	45	0	215	45	0/0	-	fail	300,45,215,45
+_glWindowPos3dv_Exec	300	153	300	0	231	231	4/4	-	fail	300,300,231,231
+_glDrawElements_Exec	300	0	254	0	49	16	0/0	-	fail	300,254,49,16
+_glWindowPos3fv_Exec	300	145	300	0	300	300	4/4	-	fail	300,300,300,300
+_glDrawRangeElements_Exec	300	246	246	0	72	28	0/0	-	fail	300,246,72,28
