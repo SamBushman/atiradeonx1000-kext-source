@@ -1,0 +1,15 @@
+name	true_head_entry_20782dd9	size	method_note
+LoopHeader__dtor	0x1be0d0	16	order-bracket between named neighbours + structural match (read both bodies); lis;addi;stw r2,0(r3);b 0xfd6a0 (base dtor tail)
+LoopHeader__deleting_dtor	0x1be0e0	72	order-bracket between named neighbours + structural match (read both bodies); mflr..bl 0xfd6a0; this==NULL test; operator delete path
+LoopFooter__dtor	0x1be150	16	order-bracket between named neighbours + structural match (read both bodies); same shape as Header dtor, vtable imm -0x4ee0
+LoopFooter__deleting_dtor	0x1be160	72	order-bracket between named neighbours + structural match (read both bodies); same shape as Header deleting dtor
+LoopRegister__dtor	0x1c40c0	20	order-bracket between named neighbours + structural match (read both bodies); lis;lwz 0x7a80;addi 8;stw;blr
+LoopRegister__deleting_dtor	0x1c40e0	40	order-bracket between named neighbours + structural match (read both bodies); cmpwi r3,0;mr r4,r3;..stw;beqlr;lwz r3,-4(r3);addi r4,r4,-4;b 0x1aad60
+LoopIndexedSet__dtor	0x1c4110	20	order-bracket between named neighbours + structural match (read both bodies); identical 5-word body to Register dtor (order position 2)
+LoopIndexedSet__deleting_dtor	0x1c4130	40	order-bracket between named neighbours + structural match (read both bodies); identical to Register deleting dtor body (order position 2)
+LoopIndexedConstSet__dtor	0x1c4400	36	order-bracket between named neighbours + structural match (read both bodies); two vtable stores (imm 0x7a74 then 0x7a80); blr
+LoopIndexedConstSet__deleting_dtor	0x1c4430	56	order-bracket between named neighbours + structural match (read both bodies); as dtor + this==NULL test + b 0x1aad60
+LoopIndexedInputSet__dtor	0x1c4470	36	order-bracket between named neighbours + structural match (read both bodies); imm 0x7a64 then 0x7a80
+LoopIndexedInputSet__deleting_dtor	0x1c44a0	56	order-bracket between named neighbours + structural match (read both bodies); as InputSet dtor + delete path
+LoopIndexedOutputSet__dtor	0x1c44e0	36	order-bracket between named neighbours + structural match (read both bodies); imm 0x7a6c then 0x7a80
+LoopIndexedOutputSet__deleting_dtor	0x1c4510	56	order-bracket between named neighbours + structural match (read both bodies); as OutputSet dtor + delete path
