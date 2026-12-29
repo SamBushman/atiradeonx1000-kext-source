@@ -1,0 +1,3 @@
+row	verdict	trials	informative	diffs	same_dt	rot_dt	rot_both_normal	blocks_hit	blocks_total	missing_blocks	first_stock_fault	note
+_gleQuickOptimizeDisplayList	DIFF	100	0	7	0/100	7	0	0	78	0xc9154,0xc9194,0xc91b0,0xc91cc,0xc91d0,0xc91dc,0xc91e8,0xc91ec,0xc91f4,0xc9200,0xc9208,0xc9214	trial 1 pc_off c91c0 addr 0: lwzx r0, r2, r10	
+_gleTextureLevelBytes	NO-LEADERS	100	100	0	0/100	77	5	0	0	-		

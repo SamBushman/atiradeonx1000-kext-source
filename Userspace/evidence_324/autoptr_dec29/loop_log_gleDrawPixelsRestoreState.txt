@@ -1,0 +1,24 @@
+iter 0 trials 60 ASU 35 (58%) origin-found 35 no-origin 0 types 2
+  add ptr 0x5430 AP0 to A21_0 (+0 sibling types): trials 34, e.g. trial 58 faulting-base 0x0fa1e465 (word+0x0) fault@0xfa1e485
+  add ptr 0x1c AP1 to A21_1 (+0 sibling types): trials 1, e.g. trial 35 faulting-base 0x00001701 (word+0x0) fault@0x1721
+iter 1 trials 60 ASU 38 (63%) origin-found 38 no-origin 0 types 4
+  add ptr 0x20 AP2 to AP0 (+0 sibling types): trials 35, e.g. trial 57 faulting-base 0x23e33e3e (word+0x0) fault@0x23e33e46
+  add ptr 0x20 AP3 to AP1 (+0 sibling types): trials 3, e.g. trial 44 faulting-base 0x30d41527 (word+0x0) fault@0x30d4152f
+iter 2 trials 60 ASU 41 (68%) origin-found 41 no-origin 0 types 6
+  add ptr 0xc8 AP4 to AP1 (+0 sibling types): trials 38, e.g. trial 58 faulting-base 0x17242997 (word+0x0) fault@0x172429b7
+  add ptr 0x5420 AP5 to A21_0 (+0 sibling types): trials 3, e.g. trial 53 faulting-base 0x2c46621e (word+0x0) fault@0x2c46623e
+iter 3 trials 60 ASU 42 (70%) origin-found 42 no-origin 0 types 8
+  add ptr 0x108 AP6 to AP5 (+0 sibling types): trials 37, e.g. trial 57 faulting-base 0x05b7fb7c (word+0x0) fault@0x5b7fb9c
+  add ptr 0x108 AP7 to AP4 (+0 sibling types): trials 5, e.g. trial 59 faulting-base 0x2c221a5b (word+0x0) fault@0x2c221a7b
+iter 4 trials 60 ASU 24 (40%) origin-found 24 no-origin 0 types 10
+  add ptr 0x5424 AP8 to A21_0 (+0 sibling types): trials 24, e.g. trial 56 faulting-base 0x3901394e (word+0x0) fault@0x3901396e
+iter 5 trials 60 ASU 18 (30%) origin-found 18 no-origin 0 types 11
+  add ptr 0x24 AP9 to AP0 (+0 sibling types): trials 13, e.g. trial 56 faulting-base 0x1620412f (word+0x0) fault@0x16204133
+  add ptr 0x24 AP10 to AP1 (+0 sibling types): trials 5, e.g. trial 49 faulting-base 0x2e96b057 (word+0x0) fault@0x2e96b05b
+iter 6 trials 60 ASU 37 (62%) origin-found 37 no-origin 0 types 13
+  add ptr 0x108 AP11 to AP9 (+0 sibling types): trials 33, e.g. trial 57 faulting-base 0x05b7fb7c (word+0x0) fault@0x5b7fb9c
+  add ptr 0x4684 AP12 to A21_0 (+0 sibling types): trials 4, e.g. trial 59 faulting-base 0x045f5629 (word+0x0) fault@0x45f5751
+iter 7 trials 60 ASU 9 (15%) origin-found 7 no-origin 2 types 15
+  add ptr 0x108 AP13 to AP11 (+0 sibling types): trials 7, e.g. trial 57 faulting-base 0x19292bb0 (word+0x0) fault@0x19292bd0
+iter 8 trials 60 ASU 4 (7%) origin-found 0 no-origin 4 types 16
+STOP: no origin found for remaining faults

@@ -1,0 +1,19 @@
+--- /home/sam/g5logs/g181/emu/gspec.py.bak_g_objlog	2026-12-29 00:24:30.310159701 -0800
++++ /home/sam/g5logs/g181/emu/gspec.py	2026-12-29 00:24:30.319006956 -0800
+@@ -72,6 +72,7 @@
+             if s.unsup - {'arg unsup'} or used: raise Unsupported(','.join(sorted(s.unsup)))
+         f = alts[R.r32() % len(alts)] if len(alts) > 1 else alts[0]
+         for t in s.types.values(): t.inst = 0
++        s.objlog = []
+         st = {'next': base + 0x1000}; lo_lim = base + size - 0xa000
+         def rd(a): return w[(a - base) >> 2]
+         def wr(a, v): w[(a - base) >> 2] = v & 0xffffffff
+@@ -92,7 +93,7 @@
+         def grange(lo, hi): return lo if hi <= lo else lo + R.r32() % (hi - lo + 1)
+         def build(t, depth):
+             if t.share and t.inst: return t.inst
+-            a = alloc(t.size)
++            a = alloc(t.size); s.objlog.append((a, t.size, t.name))
+             if t.share: t.inst = a
+             if depth > 6: return a
+             for g in t.f:

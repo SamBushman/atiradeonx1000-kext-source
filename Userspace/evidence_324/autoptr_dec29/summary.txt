@@ -1,0 +1,4 @@
+_gleDrawPixelsRestoreState 9 iters; STOP: no origin found for remaining faults; COVERAGE-GAP	100	83	0	0/86	86	83	25	26
+_gleDrawArraysSyncState 1 iters; STOP: ASU<=5%; EMU-CREDITABLE	100	100	0	0/100	100	100	42	42
+_gleQuickOptimizeDisplayList 1 iters; STOP: ASU<=5%; DIFF	100	0	7	0/100	7	0	0	78
+FIN

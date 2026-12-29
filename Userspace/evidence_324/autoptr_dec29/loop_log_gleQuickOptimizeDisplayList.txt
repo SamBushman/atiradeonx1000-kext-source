@@ -1,0 +1,2 @@
+iter 0 trials 60 ASU 0 (0%) origin-found 0 no-origin 0 types 12
+STOP: ASU<=5%
