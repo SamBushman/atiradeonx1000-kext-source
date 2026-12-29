@@ -200,3 +200,4 @@ gld_h7_f490_gldTextureHasNonPowerOfTwoSize2	j481/j482 GLDriver loop script runs 
 gld_h7_f488_gldFlushDataCacheRange	j481/j482 GLDriver loop script runs head (fnfuzz_cov), same-copy and rot (F344b) in one script with ONE exported env block; no .legs files; sup started the job, rc 0 0 0
 gld_h7_f494_ConstKey__compareOrdered	j481/j482 GLDriver loop script runs head (fnfuzz_cov), same-copy and rot (F344b) in one script with ONE exported env block; no .legs files; sup started the job, rc 0 0 0
 gld_h7_f488_gldFlushDataCacheRangeSync	j481/j482 GLDriver loop script runs head (fnfuzz_cov), same-copy and rot (F344b) in one script with ONE exported env block; no .legs files; sup started the job, rc 0 0 0
+gld_h7_f488_gld_emitUnitObjectPacket	j481/j482 GLDriver loop script runs head (fnfuzz_cov), same-copy and rot (F344b) in one script with ONE exported env block; no .legs files; sup started the job, rc 0 0 0
