@@ -1,0 +1,3 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b090
+43128	ilRecordRegisterUse	c8600	d3000	316	iipii	v
+43110	gldTextureFormatCodeFromFormatType	2f7c0	2fd10	716	ip	i
