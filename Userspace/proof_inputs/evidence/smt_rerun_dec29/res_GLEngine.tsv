@@ -1,0 +1,12 @@
+#corpus	function	verdict	seconds	callees	callee_condition	detail	battery
+GLEngine	___ashldi3	EQUIVALENT	0.48			witness: 3 of 9 path pairs satisfiable and compared	-
+GLEngine	_glDisableClientState_Exec	EQUIVALENT	0.07			witness: 3 of 9 path pairs satisfiable and compared	-
+GLEngine	_glDrawRangeElementArrayAPPLE_Exec	EQUIVALENT	0.06			witness: 3 of 9 path pairs satisfiable and compared	-
+GLEngine	_glEnableClientState_Exec	EQUIVALENT	0.07			witness: 3 of 9 path pairs satisfiable and compared	-
+GLEngine	_glGetHandleARB_Exec	EQUIVALENT	0.18			witness: 6 of 36 path pairs satisfiable and compared	-
+GLEngine	_glIsVertexAttribEnabledARB_Exec	EQUIVALENT	0.25			witness: 8 of 64 path pairs satisfiable and compared	-
+GLEngine	_glMultiDrawRangeElementArrayAPPLE_Exec	EQUIVALENT	0.06			witness: 3 of 9 path pairs satisfiable and compared	-
+GLEngine	_glWindowPos3f_Exec	EQUIVALENT	0.07			witness: 3 of 9 path pairs satisfiable and compared	-
+GLEngine	_gleCheckCompressedTexSubImageRange	EQUIVALENT	0.42			witness: 11 of 121 path pairs satisfiable and compared	-
+GLEngine	_gleDrawPixelsFastPickTextureType	EQUIVALENT	0.08			witness: 6 of 36 path pairs satisfiable and compared	-
+GLEngine	_gleOffsetLimitImage	EQUIVALENT	0.01			witness: 1 of 1 path pairs satisfiable and compared	-

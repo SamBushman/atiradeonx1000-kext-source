@@ -1147,6 +1147,13 @@ def main():
     if _har_bad:
         for k in _har_bad[:40]: print('  HEAD-ADDRESS CHECK: strict/RUC row %s %s (G verdict %s) has no head_addr_resolution.tsv entry' % (k[0], k[1], HAV.get(k)))
         sys.exit('proof_ledger: %d strict/RUC row(s) credited with a head address that is not a verified entry of the head of record and no resolution entry (refused)' % len(_har_bad))
+    # run head-image md5 vs head of record (coordinator Dec 29): a strict row none of whose credit runs is on the head of record rests on stream identity; accepted only when the head address is a verified entry (G verdict OK-*) or has a resolution row of an accepted kind
+    _OLDONLY = [k for k, f_ in fn.items() if f_['state'] in CLOSED and f_.get('evh') and CURHEAD.get(f_['corpus']) and not any(h_ == CURHEAD[f_['corpus']] for h_ in f_['evh'])]
+    _OLDBAD = [k for k in _OLDONLY if not (HAV.get(k, '').startswith('OK-') or HARR.get(k, ('',))[0] in ('REALIGN-PASS', 'NATIVE-RUN-ENTRY-OK', 'STATIC-WORDS-AT-LEDGER-ADDR', 'NO-ADDR-DISCLOSED'))]
+    if _OLDBAD:
+        for k in sorted(_OLDBAD)[:40]: print('  RUN-HEAD CHECK: strict row %s %s credited only by runs on a non-current head image, head address not verified (G verdict %s)' % (k[0], k[1], HAV.get(k)))
+        sys.exit('proof_ledger: %d strict row(s) credited only by runs on an older head image without a verified true head address (refused)' % len(_OLDBAD))
+    print('  strict rows credited only by runs on an older head image (stream identity, head address verified or resolved): %d (%s)' % (len(_OLDONLY), ', '.join('%s %d' % kv for kv in sorted(collections.Counter(k[0] for k in _OLDONLY).items()))))
     _hn = [f_ for f_ in fn.values() if f_['state'] in CLOSED and HARR.get((f_['corpus'], f_['name']), ('',))[0] == 'NO-ADDR-DISCLOSED']
     _dt0 = [f_ for f_ in fn.values() if f_['state'] == 'DEVIATION-TESTED' and f_['head'] in ('-', '0x0', '')]
     print('  head address not recorded (disclosed, no demotion; run-time symbol resolution or no head symbol): strict %d (%s); DEVIATION-TESTED rows with head_addr 0x0/-: %d (%s)' % (len(_hn), ', '.join('%s %d' % kv for kv in sorted(collections.Counter(f_['corpus'] for f_ in _hn).items())), len(_dt0), ', '.join('%s %d' % kv for kv in sorted(collections.Counter(f_['corpus'] for f_ in _dt0).items()))))
@@ -1171,7 +1178,21 @@ def main():
             if not _l.startswith('#') and len(_q) > 6 and _q[6] == 'calls': _STC.add((_q[0], _q[1]))
     _stn = sum(1 for _f in fn.values() if _f['state'] == 'PROVEN-STATIC' and (_f['corpus'], _f['name']) in _STC)
     _stt = sum(1 for _f in fn.values() if _f['state'] == 'PROVEN-STATIC')
-    _D1 = 'PROVEN-SEMANTIC rows proved on older images, current head by stream-identity only, SMT rerun pending: %s' % (('%d (list proven_semantic_rerun_pending.tsv from G)' % _psn) if _PSP else 'list from G ABSENT (rows whose note says stream-identical, an upper bound: %d)' % _psub)
+    _SMR = set(); _smd = os.path.join(PI, 'evidence', 'smt_rerun_dec29'); _smr_ok = False
+    if os.path.exists(os.path.join(_smd, 'res_all87_raw.tsv')):
+        import hashlib as _h2
+        if _h2.md5(open(os.path.join(_smd, 'res_all87_raw.tsv'), 'rb').read()).hexdigest() != 'a0887760c134fffdc4fd6d3cf62d5adc': sys.exit('proof_ledger: smt_rerun_dec29/res_all87_raw.tsv md5 differs from the pinned a0887760')
+        for _fn_ in ('res_all87_raw.tsv', 'res_GLDriver_3ext.tsv'):
+            for _l in open(os.path.join(_smd, _fn_)):
+                _q = _l.rstrip('\n').split('\t')
+                if not _l.startswith('#') and len(_q) >= 3 and _q[2] == 'EQUIVALENT': _SMR.add((_q[0], _q[1]))
+        _smr_ok = True
+    if _smr_ok:
+        _nps = sum(1 for _f in fn.values() if _f['state'] == 'PROVEN-SEMANTIC')
+        _nre = sum(1 for _f in fn.values() if _f['state'] == 'PROVEN-SEMANTIC' and (_f['corpus'], _f['name']) in _SMR)
+        _D1 = 'PROVEN-SEMANTIC rows re-proved EQUIVALENT on the current heads (G smt_rerun_dec29, commit 48f1f100b, proof_smt_comp --k 3, no mutant battery; res_all87_raw.tsv md5 a0887760 + res_GLDriver_3ext.tsv for the 3 UNKNOWN first-pass rows): %d of %d PROVEN-SEMANTIC rows (87 listed); the other %d PROVEN-SEMANTIC rows are outside G\'s 88-row no-run enumeration (87 rerun + libGL dyld_stub_binding_helper, static IDENT) and are not covered by this rerun; by the older note-based count, up to %d PROVEN-SEMANTIC rows rest on stream identity to the current head' % (_nre, _nps, _nps - _nre, _psub)
+    else:
+        _D1 = 'PROVEN-SEMANTIC rows proved on older images, current head by stream-identity only, SMT rerun pending: %s' % (('%d (list proven_semantic_rerun_pending.tsv from G)' % _psn) if _PSP else 'list from G ABSENT (rows whose note says stream-identical, an upper bound: %d)' % _psub)
     _D2 = 'PROVEN-STATIC conditional on callee equivalence (closure column pending): %d rows with calls of %d PROVEN-STATIC' % (_stn, _stt)
     print('  ' + _D1); print('  ' + _D2)
     _SWRV = 'strict with return verified = strict - |RETURN-UNVERIFIED union typed-v head-unverified| (labelled; headline strict unchanged): %d - %d = %d (RETURN-UNVERIFIED %d, typed-v head-unverified %d, overlap %d)' % (_nstrict2, len(_unver), _nstrict2 - len(_unver), RU_N, len(_hu), RU_N + len(_hu) - len(_unver))

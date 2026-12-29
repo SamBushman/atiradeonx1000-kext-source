@@ -1,0 +1,4 @@
+#corpus	function	verdict	seconds	callees	callee_condition	detail	battery
+GLDriver	ArenaObject__freeBuffer	EQUIVALENT	0.05			witness: 2 of 4 path pairs satisfiable and compared	-
+GLDriver	SelectWord__hasNonzeroLaneBytes	EQUIVALENT	0.10			witness: 7 of 49 path pairs satisfiable and compared	-
+GLDriver	returnZero_172dfc	EQUIVALENT	0.01			witness: 1 of 1 path pairs satisfiable and compared	-
