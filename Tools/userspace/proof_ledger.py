@@ -404,14 +404,22 @@ def main():
             if l.startswith('#') or len(q) < 4: continue
             if not os.path.exists(os.path.join(R, q[2])): sys.exit('proof_ledger: constant_folded_unreachable.tsv %s %s: evidence file %s missing' % (q[0], q[1], q[2]))
             CFU[(q[0], q[1])] = 'CONSTANT-FOLDED-UNREACHABLE (static, read-only data; inclusive line only): %s [evidence %s]' % (q[3], q[2])
-    RUC = {}
+    RUC = {}; RUCCLS = {}
     _rc = os.path.join(PI, 'return_uncompared_no_consumer.tsv')   # coordinator Dec 27: stock exits via tail b/bctr, credit run typed v/- (r3 not compared), G consumer audit finds no reader of r3: inclusive line only, never strict. columns: corpus function evidence_file class
     if os.path.exists(_rc):
         for l in open(_rc):
             q = l.rstrip('\n').split('\t')
             if l.startswith('#') or len(q) < 4: continue
             if not os.path.exists(os.path.join(R, q[2])): sys.exit('proof_ledger: return_uncompared_no_consumer.tsv %s %s: evidence file %s missing' % (q[0], q[1], q[2]))
+            RUCCLS[(q[0], q[1])] = q[3]
             RUC[(q[0], q[1])] = 'RETURN-UNCOMPARED-NO-CONSUMER (credit run typed v/-: r3 not compared; G consumer audit class %s: no reader of r3; inclusive line only, never strict) [evidence %s]' % (q[3], q[2])
+    NUMONLY = {}   # coordinator ruling Dec 28 (DrawRange): (corpus, function, run_id) -> note. A typed-v run of a row whose exact2 need is i/d is accepted ONLY as the numeric credit that lets the row route to RETURN-UNCOMPARED-NO-CONSUMER (inclusive). It can never make a row strict: see the final-state rule and the assertion after state assignment.
+    _nf = os.environ.get('PROOF_NUMONLY_FILE') or os.path.join(PI, 'ruc_numeric_only.tsv')
+    if os.path.exists(_nf) and not os.environ.get('PROOF_NUMONLY_OFF'):
+        for l in open(_nf):
+            q = l.rstrip('\n').split('\t')
+            if l.startswith('#') or len(q) < 4: continue
+            NUMONLY[(q[0], q[1], q[2])] = q[3]
     RLEFT = {}
     _rl = os.path.join(PI, 'return_leftover_to_ruc.tsv')
     if os.path.exists(_rl):
@@ -566,7 +574,10 @@ def main():
                 if nm in sigref:
                     f['notes'].append('run %s: ledger pc does not type a declared float/double parameter of the corpus declaration (sigdecl.py gate, coordinator Dec 20): run row NOT credited (retype the pc from the declaration and rerun)' % run_id)
                     continue
-                if nm in retref and not os.environ.get('PROOF_RETCHECK_OFF'):
+                if nm in retref and (corpus, nm, run_id) in NUMONLY:
+                    f.setdefault('numonly_runs', set()).add(run_id); f['notes'].append('run %s: typed-v NUMERIC-ONLY run recorded (ruc_numeric_only.tsv: %s): NOT credited, can never make a row strict; only satisfies the NUMONLY requirement of a return_uncompared_no_consumer.tsv entry' % (run_id, NUMONLY[(corpus, nm, run_id)]))
+                    continue
+                elif nm in retref and not os.environ.get('PROOF_RETCHECK_OFF'):
                     f['notes'].append('run %s: ledger row typed v but the stock audit (ret_need.tsv) says r3/f1 is defined: run row NOT credited (retype and rerun)' % run_id)
                     continue
                 if (corpus, nm) in MISPAIR:
@@ -840,6 +851,7 @@ def main():
         if kk in FPT and st not in CLOSED + ('DEVIATION-TESTED',): f['notes'].append(FPT[kk]); st = 'FAULT-PATH-TESTED'
         if kk in CFU and st not in CLOSED + ('DEVIATION-TESTED',): f['notes'].append(CFU[kk]); st = 'CONSTANT-FOLDED-UNREACHABLE'
         if kk in RUC and st not in CLOSED + ('DEVIATION-TESTED',): f['notes'].append(RUC[kk]); st = 'RETURN-UNCOMPARED-NO-CONSUMER'
+        if RUCCLS.get(kk, '').startswith('NUMONLY') and not f.get('numonly_runs'): sys.exit('proof_ledger: return_uncompared_no_consumer.tsv %s %s is class NUMONLY but no typed-v numeric-only run is recorded in ruc_numeric_only.tsv' % kk)
         if kk in RLEFT and st in CLOSED: f['notes'].append(RLEFT[kk]); st = 'RETURN-UNCOMPARED-NO-CONSUMER'
         if kk in FAD and st in CLOSED: f['notes'].append(FAD[kk]); st = 'FORCED-ARM-DATA-POKE'
         if kk in DDU and st in CLOSED + ('COVERED-SHORT-EXTENT',): f['notes'].append(DDU[kk]); f['ddu'] = True; st = 'DEVIATION-TESTED'
