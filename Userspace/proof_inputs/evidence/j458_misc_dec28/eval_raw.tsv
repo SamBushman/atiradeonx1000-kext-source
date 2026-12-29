@@ -1,0 +1,10 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict	lines(trials,stock0,rotDT,rotboth)
+_glWindowPos3d_Exec	300	0	161	0	0	0	3/4	b1b1c	fail	300,161,0,0
+_glWindowPos3dv_Exec	300	0	147	0	0	0	3/4	b1c30	fail	300,147,0,0
+_glWindowPos3fv_Exec	300	0	155	0	0	0	3/4	b1fdc	fail	300,155,0,0
+_glFlushRender_Exec	300	0	143	0	157	0	3/4	20fd8	fail	300,143,157,0
+_glProgramLocalParameter4fvARB_Exec	300	0	180	0	0	0	16/19	26164,26184,26188	fail	300,180,0,0
+_glProgramLocalParameter4fARB_Exec	300	0	234	0	0	0	16/19	50084,500a4,500a8	fail	300,234,0,0
+_glProgramLocalParameter4dARB_Exec	300	0	227	0	50	0	16/19	7a064,7a084,7a088	fail	300,227,50,0
+_glProgramLocalParameter4dvARB_Exec	300	0	173	0	300	173	16/19	7a1bc,7a1dc,7a1e0	fail	300,173,300,173
+_glConvolutionParameterfv_Exec	300	0	300	0	155	0	25/25	-	fail	600,600,310,0

@@ -1,0 +1,10 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+46033	_glWindowPos3d_Exec	b1b04	c82c0	52	iddd	i
+46034	_glWindowPos3dv_Exec	b1c18	c83d0	64	ip	i
+46035	_glWindowPos3fv_Exec	b1fc4	ca160	52	ip	i
+46002	_glFlushRender_Exec	20fc0	24370	52	i	i
+46004	_glProgramLocalParameter4fvARB_Exec	260fc	293e0	344	iiip	i
+46008	_glProgramLocalParameter4fARB_Exec	5001c	58ba0	328	iiiffff	i
+46013	_glProgramLocalParameter4dARB_Exec	79ffc	88b10	344	iiiddddddddddddd	i
+46014	_glProgramLocalParameter4dvARB_Exec	7a154	88ca0	360	iiip	i
+46012	_glConvolutionParameterfv_Exec	69828	75960	324	iiip	d
