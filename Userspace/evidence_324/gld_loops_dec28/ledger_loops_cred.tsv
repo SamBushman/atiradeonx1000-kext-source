@@ -1,0 +1,10 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b090
+43103	gld_bufferEnumToIndex	16fc0	dcf0	272	ii	i
+43130	scStoreConstantComponent	d9bac	e7090	228	iiiiiif	i
+43131	SelectWord__isSplat	f2c5c	103b58	80	i	i
+43139	Mask__countSetBits4	139008	14ebf0	44	i	i
+43140	SelectWord__writtenLanesCoverRead	146624	15b590	76	ii	i
+43144	psnPackedLaneComponent	19e990	1b8680	108	pi	i
+43145	psnPackedLaneSource	19e9fc	1b8710	168	pi	i
+43146	psnPackedLaneNegate	19eac4	1b87f0	108	pi	i
+43104	gld_classifyTextureVariant	18090	ee80	100	ii	i
