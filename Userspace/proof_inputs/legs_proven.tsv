@@ -180,3 +180,4 @@ gld_h7_f481_BitSet__findFirstSet	j481/j482 GLDriver loop script runs head (fnfuz
 gld_h7_f482_psnDecSourceHasPartialMask	j481/j482 GLDriver loop script runs head (fnfuzz_cov), same-copy and rot (F344b) in one script with ONE exported env block; no .legs files; sup started the job, rc 0 0 0
 gld_h7_f482_recordDestFileIs0Or45	j481/j482 GLDriver loop script runs head (fnfuzz_cov), same-copy and rot (F344b) in one script with ONE exported env block; no .legs files; sup started the job, rc 0 0 0
 gld_h7_f481_PackState__reset	j481/j482 GLDriver loop script runs head (fnfuzz_cov), same-copy and rot (F344b) in one script with ONE exported env block; no .legs files; sup started the job, rc 0 0 0
+gld_h7_f484_gldTextureFormatCodeFromFormatType	j481/j482 GLDriver loop script runs head (fnfuzz_cov), same-copy and rot (F344b) in one script with ONE exported env block; no .legs files; sup started the job, rc 0 0 0
