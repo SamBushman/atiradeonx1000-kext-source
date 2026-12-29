@@ -1,0 +1,9 @@
+d9938f70f4bd9b661070c10f75555a6a  gldpar28_runi/head.out
+be38a82cb99250bf1cefba2c3b56ffee  gldpar28_runv/head.out
+be38a82cb99250bf1cefba2c3b56ffee  gldpar28_runvrep/head.out
+7a40d725ea1fba4b77bc44d396bab5ae  gldpar28_runi/same.out
+7a40d725ea1fba4b77bc44d396bab5ae  gldpar28_runvrep/same.out
+7a40d725ea1fba4b77bc44d396bab5ae  gldpar28_runv/same.out
+cdcbccdff776923a14672b7038758e04  gldpar28_runi/rot.out
+f747349523ec19dd32d5f69a08488a91  gldpar28_runvrep/rot.out
+f747349523ec19dd32d5f69a08488a91  gldpar28_runv/rot.out
