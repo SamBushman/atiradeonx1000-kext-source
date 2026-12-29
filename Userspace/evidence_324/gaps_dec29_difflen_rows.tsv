@@ -1,0 +1,1261 @@
+gld_clearSoftwareColorBuffer	LEN-DIFF-AFTER-NOPS(>8)	187	206
+glAccum_impl	LEN-DIFF-AFTER-NOPS(>8)	22	3022
+_gldSetInteger	LEN-DIFF-AFTER-NOPS(>8)	273	261
+_gldGetInteger	LEN-DIFF-AFTER-NOPS(>8)	149	161
+gld_waitBufferStamp	SAME-LEN-AFTER-NOPS(5+ diffs)	57	57
+gld_isBufferBackingIdle	LEN-DIFF-AFTER-NOPS(1-2)	42	44
+_gldFinishMemoryPluginData	LEN-DIFF-AFTER-NOPS(1-2)	53	54
+gld_setBufferAgpRefBacking	LEN-DIFF-AFTER-NOPS(3-8)	75	79
+gld_setBufferNewTextureBacking	LEN-DIFF-AFTER-NOPS(3-8)	80	83
+_gldCreateContext	LEN-DIFF-AFTER-NOPS(>8)	417	430
+_gldDestroyContext	LEN-DIFF-AFTER-NOPS(1-2)	49	48
+_gldReclaimContext	LEN-DIFF-AFTER-NOPS(3-8)	28	31
+_gldCreateFence	LEN-DIFF-AFTER-NOPS(1-2)	99	100
+_gldDestroyFence	LEN-DIFF-AFTER-NOPS(3-8)	19	22
+_gldTestObject	LEN-DIFF-AFTER-NOPS(3-8)	54	60
+_gldModifyTextureLevel	LEN-DIFF-AFTER-NOPS(3-8)	44	47
+_gldGetTextureLevelInfo	LEN-DIFF-AFTER-NOPS(1-2)	126	127
+_gldRelatePipelineProgram	LEN-DIFF-AFTER-NOPS(3-8)	20	17
+gld_resolveProgramSlots	LEN-DIFF-AFTER-NOPS(1-2)	43	42
+gld_waitQueryStamp	LEN-DIFF-AFTER-NOPS(1-2)	39	40
+_gldCreateQuery	LEN-DIFF-AFTER-NOPS(>8)	125	136
+gldPixelRowBytes	LEN-DIFF-AFTER-NOPS(1-2)	23	25
+gld_computePixelStoreLayout	LEN-DIFF-AFTER-NOPS(3-8)	67	72
+gld_resolveBoundTextures	LEN-DIFF-AFTER-NOPS(3-8)	109	115
+gld_textureMemoryBytes	LEN-DIFF-AFTER-NOPS(1-2)	58	57
+gld_ensureTextureBackingSized2	LEN-DIFF-AFTER-NOPS(3-8)	138	145
+gld_ensureTextureAgpRefBacking	LEN-DIFF-AFTER-NOPS(>8)	137	154
+_gldModifyVertexArray	LEN-DIFF-AFTER-NOPS(3-8)	58	55
+gld_setVertexArrayAgpRefBacking	LEN-DIFF-AFTER-NOPS(1-2)	62	64
+gld_setVertexArrayNewTextureBacking	LEN-DIFF-AFTER-NOPS(1-2)	65	67
+arbIrPrintDeclSizeSuffix	LEN-DIFF-AFTER-NOPS(3-8)	193	185
+arbIrPrintSourceSizeSuffix	LEN-DIFF-AFTER-NOPS(3-8)	66	62
+arbIrPrintDestinationOperand	LEN-DIFF-AFTER-NOPS(3-8)	654	657
+arbIrPrintSizeTypeSuffix	LEN-DIFF-AFTER-NOPS(3-8)	137	131
+arbIrPrintSourceOperand	LEN-DIFF-AFTER-NOPS(3-8)	886	880
+arbIrPrintTextureOperand	LEN-DIFF-AFTER-NOPS(3-8)	208	200
+gld_setContextParameter	LEN-DIFF-AFTER-NOPS(1-2)	19	21
+gld_applyPbufferToRenderFlags	LEN-DIFF-AFTER-NOPS(1-2)	53	54
+gld_updateColorFormatIndex	LEN-DIFF-AFTER-NOPS(1-2)	38	39
+gld_setIntegerEngineParam	LEN-DIFF-AFTER-NOPS(>8)	245	267
+glCopyPixels_impl	LEN-DIFF-AFTER-NOPS(>8)	1394	1584
+glDrawPixels_impl	LEN-DIFF-AFTER-NOPS(>8)	853	1027
+gld_isStampRetired	LEN-DIFF-AFTER-NOPS(3-8)	8	16
+gld_submitRing	LEN-DIFF-AFTER-NOPS(3-8)	94	87
+glFlush_impl_withSurfaceUpdate	LEN-DIFF-AFTER-NOPS(>8)	50	59
+gld_signalFence	LEN-DIFF-AFTER-NOPS(1-2)	51	49
+gld_expandPixelFormatVariants	LEN-DIFF-AFTER-NOPS(>8)	172	187
+_gldAllocVertexBuffer	LEN-DIFF-AFTER-NOPS(>8)	166	202
+gld_updateYInvertedFlag	LEN-DIFF-AFTER-NOPS(1-2)	9	11
+gld_validateFramebuffer	LEN-DIFF-AFTER-NOPS(>8)	317	373
+dxtDecompressImage	LEN-DIFF-AFTER-NOPS(>8)	191	396
+gld_startPacket	SAME-LEN-AFTER-NOPS(5+ diffs)	33	33
+_gldPageoffBuffer	LEN-DIFF-AFTER-NOPS(>8)	110	119
+gld_buildVertexStreamLayout	LEN-DIFF-AFTER-NOPS(>8)	275	295
+gld_updateScissorRect	LEN-DIFF-AFTER-NOPS(>8)	64	92
+gld_clearBuffers	LEN-DIFF-AFTER-NOPS(3-8)	43	49
+gldDisplayNotificationCallback	LEN-DIFF-AFTER-NOPS(>8)	415	467
+gld_emitCopyRectPacket	LEN-DIFF-AFTER-NOPS(>8)	152	141
+gld_emitCopyBlitPacket	LEN-DIFF-AFTER-NOPS(3-8)	383	386
+_gldInitDispatch	LEN-DIFF-AFTER-NOPS(3-8)	110	116
+gld_emitDirtyStatePackets	LEN-DIFF-AFTER-NOPS(1-2)	134	136
+gld_emitSurfaceCopyPacket	LEN-DIFF-AFTER-NOPS(3-8)	381	384
+gldEmitCurrentAttributeRegisters	LEN-DIFF-AFTER-NOPS(1-2)	87	89
+gld_releaseProgramObject	LEN-DIFF-AFTER-NOPS(>8)	94	104
+gld_deleteContextProgramObjects	LEN-DIFF-AFTER-NOPS(3-8)	57	62
+gld_bindFragmentProgramRecord	LEN-DIFF-AFTER-NOPS(3-8)	335	340
+gld_bindProgramRecord	LEN-DIFF-AFTER-NOPS(3-8)	121	117
+gld_bindProgramObject	LEN-DIFF-AFTER-NOPS(>8)	186	170
+gld_getProgramParameter	LEN-DIFF-AFTER-NOPS(>8)	126	135
+gld_drawArraysStream	LEN-DIFF-AFTER-NOPS(3-8)	134	139
+gld_buildVertexStreamCache	LEN-DIFF-AFTER-NOPS(>8)	542	609
+gld_readPixelsViaBlit	LEN-DIFF-AFTER-NOPS(>8)	930	1124
+glReadPixels_impl	LEN-DIFF-AFTER-NOPS(>8)	580	654
+gld_enterPointDrawState	LEN-DIFF-AFTER-NOPS(3-8)	86	83
+gld_drawPixelsFromClientSurface	LEN-DIFF-AFTER-NOPS(>8)	952	1072
+gld_sumQueryCounters	LEN-DIFF-AFTER-NOPS(>8)	112	134
+_gldGetQueryInfo	LEN-DIFF-AFTER-NOPS(>8)	97	106
+gld_buildHardwareStateBuffer	LEN-DIFF-AFTER-NOPS(3-8)	43	49
+gldContextFreeResources	SAME-LEN-AFTER-NOPS(5+ diffs)	47	47
+gld_setSamplerMinFilter	LEN-DIFF-AFTER-NOPS(3-8)	105	101
+gld_setSamplerMagFilter	LEN-DIFF-AFTER-NOPS(3-8)	30	34
+gld_applyAnisotropyOverride	LEN-DIFF-AFTER-NOPS(>8)	143	152
+gld_updateTextureSamplerState	LEN-DIFF-AFTER-NOPS(>8)	346	406
+gld_selectTextureHardwareFormat	LEN-DIFF-AFTER-NOPS(>8)	546	587
+gld_emitUnitClearPacket	SAME-LEN-AFTER-NOPS(5+ diffs)	33	33
+gld_emitBoundUnitObjects	LEN-DIFF-AFTER-NOPS(1-2)	43	44
+gld_bindUnitObject	LEN-DIFF-AFTER-NOPS(1-2)	32	31
+gld_createInternalTexture	LEN-DIFF-AFTER-NOPS(1-2)	171	172
+gld_getTextureFormatInfo	LEN-DIFF-AFTER-NOPS(>8)	112	125
+gldTextureFormatLookup	LEN-DIFF-AFTER-NOPS(3-8)	41	44
+gldTextureFormatEntryForLevel	LEN-DIFF-AFTER-NOPS(3-8)	63	68
+gld_uploadTextureLevel	LEN-DIFF-AFTER-NOPS(>8)	477	601
+gldTextureMakeResident	LEN-DIFF-AFTER-NOPS(>8)	2008	2861
+gld_makeTextureResidentOrDelete	LEN-DIFF-AFTER-NOPS(1-2)	21	20
+glTexSubImage_impl	LEN-DIFF-AFTER-NOPS(>8)	2451	2994
+_gldGetString	LEN-DIFF-AFTER-NOPS(1-2)	51	52
+gld_updateProgramConstantsForDirtyBits	LEN-DIFF-AFTER-NOPS(3-8)	66	69
+extvsDeclareProgramVariables	LEN-DIFF-AFTER-NOPS(>8)	173	164
+gld_uploadProgramStateConstants	LEN-DIFF-AFTER-NOPS(>8)	606	776
+gldDeleteVertexShaderObject	SAME-LEN-AFTER-NOPS(5+ diffs)	58	58
+extvsTranslateShaderObject	LEN-DIFF-AFTER-NOPS(>8)	997	1087
+gldUpdateTextureTargetDirtyMask	LEN-DIFF-AFTER-NOPS(3-8)	28	31
+gld_updateUnitKindTable	LEN-DIFF-AFTER-NOPS(3-8)	41	44
+fpilEmitScalarConstant	LEN-DIFF-AFTER-NOPS(1-2)	41	42
+fpilReserveTokens	LEN-DIFF-AFTER-NOPS(1-2)	57	55
+fpilDestroyTranslator	LEN-DIFF-AFTER-NOPS(1-2)	25	26
+fpilEmitEmptyProgram	LEN-DIFF-AFTER-NOPS(>8)	97	70
+fpilEmitInstruction	LEN-DIFF-AFTER-NOPS(>8)	95	86
+fragmentTranslateDdy	LEN-DIFF-AFTER-NOPS(3-8)	100	97
+fragmentTranslateTrig	LEN-DIFF-AFTER-NOPS(>8)	117	106
+fragmentTranslateMod	LEN-DIFF-AFTER-NOPS(3-8)	275	271
+fragmentTranslateDst	LEN-DIFF-AFTER-NOPS(>8)	239	225
+fragmentTranslateIf	LEN-DIFF-AFTER-NOPS(>8)	92	80
+fragmentTranslateRfl	LEN-DIFF-AFTER-NOPS(>8)	340	326
+fragmentTranslateWhile	LEN-DIFF-AFTER-NOPS(>8)	105	90
+arbfpRebindIfOverLimit	LEN-DIFF-AFTER-NOPS(1-2)	27	28
+gldInitProgramCacheEntry	LEN-DIFF-AFTER-NOPS(3-8)	72	76
+gldUploadProgramState	LEN-DIFF-AFTER-NOPS(3-8)	296	293
+gldClearBoundSlot	LEN-DIFF-AFTER-NOPS(>8)	37	46
+gldRemoveProgramFromList	LEN-DIFF-AFTER-NOPS(>8)	33	45
+gldReleaseProgramEntry	LEN-DIFF-AFTER-NOPS(>8)	70	79
+gldFlushProgramCache	LEN-DIFF-AFTER-NOPS(1-2)	40	42
+gldMarkAllProgramsDirty	LEN-DIFF-AFTER-NOPS(>8)	88	97
+gldGrowProgramHashTable	LEN-DIFF-AFTER-NOPS(3-8)	145	152
+gldLookupProgramVariant	LEN-DIFF-AFTER-NOPS(>8)	292	301
+gldSetCurrentProgramObject	LEN-DIFF-AFTER-NOPS(3-8)	102	109
+gldValidateHyperZ	SAME-LEN-AFTER-NOPS(5+ diffs)	157	157
+gldValidateDepthTest	LEN-DIFF-AFTER-NOPS(>8)	63	72
+gldValidateTexEnvColor	LEN-DIFF-AFTER-NOPS(1-2)	54	55
+gldSetUnitScaleConstants	LEN-DIFF-AFTER-NOPS(1-2)	38	40
+gldEmitRegisterPairPacket	LEN-DIFF-AFTER-NOPS(3-8)	56	62
+gldDepthBiasScaledInt	LEN-DIFF-AFTER-NOPS(3-8)	42	36
+gldValidateCullFace	LEN-DIFF-AFTER-NOPS(3-8)	41	46
+gldFogColorChannelByte	SAME-LEN-AFTER-NOPS(5+ diffs)	71	71
+gldValidateScissor	LEN-DIFF-AFTER-NOPS(3-8)	107	113
+gldInitStateDefaults	LEN-DIFF-AFTER-NOPS(3-8)	328	324
+extvsUpdateVertexAttributeConstants	LEN-DIFF-AFTER-NOPS(>8)	112	103
+gldValidateAlphaTest	LEN-DIFF-AFTER-NOPS(>8)	98	109
+gldSetVertexPacketLimits	LEN-DIFF-AFTER-NOPS(>8)	67	78
+gldValidateStencil	LEN-DIFF-AFTER-NOPS(>8)	245	338
+gldValidateBlend	LEN-DIFF-AFTER-NOPS(>8)	731	769
+gldEmitDirtyStatePackets	LEN-DIFF-AFTER-NOPS(3-8)	627	635
+extvsSelectHandlerTables	LEN-DIFF-AFTER-NOPS(3-8)	87	91
+extvsSetStreamAndValidate	LEN-DIFF-AFTER-NOPS(3-8)	27	32
+extvsGetSymbolStorageWord	SAME-LEN-AFTER-NOPS(5+ diffs)	31	31
+extvsGetSymbolStorageInfo	LEN-DIFF-AFTER-NOPS(1-2)	42	44
+extvsEnabledInputMask	LEN-DIFF-AFTER-NOPS(1-2)	24	22
+extvsGetOrCreateStateSymbol	LEN-DIFF-AFTER-NOPS(1-2)	69	70
+glGenSymbolsEXT_impl	LEN-DIFF-AFTER-NOPS(1-2)	84	85
+extvsCreateVectorSymbolChain	LEN-DIFF-AFTER-NOPS(1-2)	61	60
+extvsShaderOp1Explicit	LEN-DIFF-AFTER-NOPS(1-2)	32	30
+extvsShaderOp2Explicit	LEN-DIFF-AFTER-NOPS(1-2)	35	33
+extvsEndShader	LEN-DIFF-AFTER-NOPS(3-8)	58	62
+extvsFindShaderIndex	LEN-DIFF-AFTER-NOPS(1-2)	21	20
+extvsBindShader	LEN-DIFF-AFTER-NOPS(>8)	139	148
+extvsDeleteShaderObject	LEN-DIFF-AFTER-NOPS(1-2)	66	68
+glShaderOp1EXT_impl	LEN-DIFF-AFTER-NOPS(3-8)	31	27
+glShaderOp2EXT_impl	LEN-DIFF-AFTER-NOPS(3-8)	31	27
+extvsEmitSwizzleInstruction	LEN-DIFF-AFTER-NOPS(1-2)	66	65
+glWriteMaskEXT_impl	LEN-DIFF-AFTER-NOPS(>8)	47	38
+glInsertComponentEXT_impl	LEN-DIFF-AFTER-NOPS(3-8)	73	66
+glExtractComponentEXT_impl	LEN-DIFF-AFTER-NOPS(1-2)	41	39
+extvsGetConstantUploadInfo	LEN-DIFF-AFTER-NOPS(1-2)	62	63
+extvsCompactSymbolEntries	LEN-DIFF-AFTER-NOPS(>8)	58	68
+extvsMakeShaderCurrent	LEN-DIFF-AFTER-NOPS(>8)	66	76
+glSetLocalConstantEXT_impl	LEN-DIFF-AFTER-NOPS(3-8)	79	85
+extvsFreeAllShaders	LEN-DIFF-AFTER-NOPS(1-2)	63	64
+extvsInitState	LEN-DIFF-AFTER-NOPS(1-2)	56	55
+extvsAttachSharedState	LEN-DIFF-AFTER-NOPS(3-8)	97	103
+extvsAppendSymbol	LEN-DIFF-AFTER-NOPS(1-2)	90	91
+extvsResolveOperand	LEN-DIFF-AFTER-NOPS(>8)	87	109
+extvsFreeSymbolData	LEN-DIFF-AFTER-NOPS(1-2)	54	56
+extvsAppendInstruction	LEN-DIFF-AFTER-NOPS(3-8)	127	135
+extvsCreateSymbol	LEN-DIFF-AFTER-NOPS(1-2)	232	233
+extvsInitSymbolListWithMVP	LEN-DIFF-AFTER-NOPS(>8)	52	71
+extvsInitShaderObject	LEN-DIFF-AFTER-NOPS(3-8)	96	100
+extvsAllocConstantRegisters	LEN-DIFF-AFTER-NOPS(3-8)	418	426
+extvsAllocTempRegisters	LEN-DIFF-AFTER-NOPS(3-8)	404	411
+extvsOperandUsesTempSlot	LEN-DIFF-AFTER-NOPS(1-2)	18	20
+extvsFreeDeadTempSlots	LEN-DIFF-AFTER-NOPS(>8)	189	208
+extvsEncodeSourceOperand	LEN-DIFF-AFTER-NOPS(>8)	231	352
+extvsEncodeSourceSwizzle	LEN-DIFF-AFTER-NOPS(>8)	434	503
+extvsOperandsConflictInBank	SAME-LEN-AFTER-NOPS(5+ diffs)	35	35
+extvsEmitIndex	LEN-DIFF-AFTER-NOPS(>8)	380	369
+extvsEmitSingleSourceInstruction	LEN-DIFF-AFTER-NOPS(3-8)	82	79
+extvsEmitDot3	LEN-DIFF-AFTER-NOPS(1-2)	213	215
+extvsEmitDot4	SAME-LEN-AFTER-NOPS(5+ diffs)	204	204
+extvsEmitMul	SAME-LEN-AFTER-NOPS(5+ diffs)	204	204
+extvsEmitAdd	SAME-LEN-AFTER-NOPS(5+ diffs)	204	204
+extvsEmitMad	LEN-DIFF-AFTER-NOPS(1-2)	613	615
+extvsEmitMax	SAME-LEN-AFTER-NOPS(5+ diffs)	204	204
+extvsEmitMin	SAME-LEN-AFTER-NOPS(5+ diffs)	204	204
+extvsEmitSetGreaterEqual	SAME-LEN-AFTER-NOPS(5+ diffs)	204	204
+extvsEmitSetLessThan	SAME-LEN-AFTER-NOPS(5+ diffs)	204	204
+extvsEmitClamp	LEN-DIFF-AFTER-NOPS(3-8)	274	271
+extvsEmitFlr	SAME-LEN-AFTER-NOPS(5+ diffs)	127	127
+extvsEmitRnd	LEN-DIFF-AFTER-NOPS(3-8)	232	227
+extvsEmitPow	SAME-LEN-AFTER-NOPS(5+ diffs)	204	204
+extvsEmitCrs	LEN-DIFF-AFTER-NOPS(>8)	413	432
+extvsEmitMmul	LEN-DIFF-AFTER-NOPS(3-8)	383	379
+extvsEmitMov	LEN-DIFF-AFTER-NOPS(1-2)	78	77
+extvsEmitSwizzle	LEN-DIFF-AFTER-NOPS(>8)	298	310
+extvsEmitWriteMask	LEN-DIFF-AFTER-NOPS(>8)	91	104
+extvsEmitOp879c	LEN-DIFF-AFTER-NOPS(1-2)	104	103
+extvsEmitOp879d	LEN-DIFF-AFTER-NOPS(>8)	137	150
+extvsEmitLit	LEN-DIFF-AFTER-NOPS(3-8)	82	86
+extvsEmitDst	SAME-LEN-AFTER-NOPS(5+ diffs)	204	204
+extvsEmitExpp	LEN-DIFF-AFTER-NOPS(3-8)	78	82
+extvsEmitLogp	LEN-DIFF-AFTER-NOPS(3-8)	78	82
+extvsEmitFogOutput	LEN-DIFF-AFTER-NOPS(1-2)	412	414
+popFirstNonNull32	LEN-DIFF-AFTER-NOPS(1-2)	22	24
+extvsAssignVertexInputs	LEN-DIFF-AFTER-NOPS(>8)	759	939
+extvsRewriteHardwareInstructions	LEN-DIFF-AFTER-NOPS(1-2)	160	161
+vpUploadConstantsWithFog	LEN-DIFF-AFTER-NOPS(3-8)	143	136
+extvsComputeStateKey	LEN-DIFF-AFTER-NOPS(1-2)	59	58
+gldFreeListNodes	LEN-DIFF-AFTER-NOPS(3-8)	29	26
+extvsStateCacheCreate	LEN-DIFF-AFTER-NOPS(3-8)	148	156
+extvsStateCacheFreeAll	LEN-DIFF-AFTER-NOPS(1-2)	79	81
+extvsBuildStreamDescriptors	LEN-DIFF-AFTER-NOPS(>8)	1393	863
+extvsBuildStreamBlock	LEN-DIFF-AFTER-NOPS(>8)	308	297
+gldCopyRouteRegisters	LEN-DIFF-AFTER-NOPS(1-2)	69	71
+extvsApplyStreamDescriptors	LEN-DIFF-AFTER-NOPS(>8)	103	122
+extvsUploadProgramConstants	LEN-DIFF-AFTER-NOPS(>8)	319	385
+extvsFlushConstantUploads	LEN-DIFF-AFTER-NOPS(3-8)	97	104
+ffvpSelectLitProgramVariant	LEN-DIFF-AFTER-NOPS(>8)	148	184
+ffvpSelectPassThroughVariant	LEN-DIFF-AFTER-NOPS(3-8)	191	194
+arbEmitIlHeader	LEN-DIFF-AFTER-NOPS(1-2)	79	81
+arbEmitIlEnd	LEN-DIFF-AFTER-NOPS(1-2)	48	47
+arbEmitIlDp4	LEN-DIFF-AFTER-NOPS(>8)	449	551
+arbEmitIlMov	LEN-DIFF-AFTER-NOPS(>8)	304	360
+arbEmitIlMul	LEN-DIFF-AFTER-NOPS(>8)	449	551
+arbEmitIlAdd	LEN-DIFF-AFTER-NOPS(>8)	449	551
+arbEmitIlMad	LEN-DIFF-AFTER-NOPS(>8)	594	742
+arbEmitIlAddMad3Src	LEN-DIFF-AFTER-NOPS(>8)	867	877
+arbEmitIlMulMaxMin2Src	LEN-DIFF-AFTER-NOPS(3-8)	1023	1031
+arbEmitIlMin	LEN-DIFF-AFTER-NOPS(>8)	449	551
+arbEmitIlMax	LEN-DIFF-AFTER-NOPS(>8)	449	551
+arbEmitIlSetCompare5	LEN-DIFF-AFTER-NOPS(>8)	453	552
+arbEmitIlSetCompare2	LEN-DIFF-AFTER-NOPS(>8)	453	552
+arbEmitIlRnd	LEN-DIFF-AFTER-NOPS(>8)	304	360
+arbEmitIlRcp	LEN-DIFF-AFTER-NOPS(>8)	304	364
+arbEmitIlRsq	LEN-DIFF-AFTER-NOPS(>8)	304	364
+arbEmitIlExp	LEN-DIFF-AFTER-NOPS(>8)	304	364
+arbEmitIlExn	LEN-DIFF-AFTER-NOPS(>8)	304	364
+arbEmitIlPow	LEN-DIFF-AFTER-NOPS(>8)	449	562
+arbEmitIlOp4e	LEN-DIFF-AFTER-NOPS(>8)	453	565
+arbEmitIlMovMadMov	LEN-DIFF-AFTER-NOPS(>8)	1026	1123
+evsTokenBufPush	LEN-DIFF-AFTER-NOPS(1-2)	45	46
+evsAllocLocalConstantRegisters	LEN-DIFF-AFTER-NOPS(>8)	436	447
+evsAllocConstantsForOperand	LEN-DIFF-AFTER-NOPS(3-8)	59	62
+evsAllocLocalRegisters	LEN-DIFF-AFTER-NOPS(3-8)	343	348
+evsOperandUsesTempSlot	LEN-DIFF-AFTER-NOPS(1-2)	18	20
+evsAllocTempSlot	LEN-DIFF-AFTER-NOPS(3-8)	31	37
+evsEmitFogOutput	LEN-DIFF-AFTER-NOPS(>8)	854	790
+evsAssignVertexInputs	LEN-DIFF-AFTER-NOPS(>8)	1780	1884
+evsEncodeSource	LEN-DIFF-AFTER-NOPS(>8)	677	697
+evsEncodeDestination	LEN-DIFF-AFTER-NOPS(>8)	344	298
+evsAppendInstruction	LEN-DIFF-AFTER-NOPS(3-8)	48	51
+evsEmitOp879d	LEN-DIFF-AFTER-NOPS(1-2)	95	97
+evsEmitIndexOrMove	LEN-DIFF-AFTER-NOPS(3-8)	129	124
+vpStateUpdateFogConstants	LEN-DIFF-AFTER-NOPS(3-8)	77	70
+vpStateApplyParameters	LEN-DIFF-AFTER-NOPS(3-8)	94	98
+vpStateComputeKey	LEN-DIFF-AFTER-NOPS(1-2)	44	42
+vpStateCacheLookup	LEN-DIFF-AFTER-NOPS(1-2)	16	17
+vpStateSelectForDraw	LEN-DIFF-AFTER-NOPS(3-8)	110	116
+vpStateFree	LEN-DIFF-AFTER-NOPS(1-2)	86	87
+vpStateCacheCreate	LEN-DIFF-AFTER-NOPS(3-8)	140	147
+vpStateCacheFreeAll	LEN-DIFF-AFTER-NOPS(1-2)	72	74
+vpStateSetConstantVector	LEN-DIFF-AFTER-NOPS(1-2)	33	32
+depListRemove	LEN-DIFF-AFTER-NOPS(3-8)	17	20
+arrayRemoveAt	LEN-DIFF-AFTER-NOPS(1-2)	16	18
+recordIsSchedulable	LEN-DIFF-AFTER-NOPS(3-8)	186	189
+regBindingSet	LEN-DIFF-AFTER-NOPS(3-8)	32	35
+recordRegisterIsAssignable	LEN-DIFF-AFTER-NOPS(>8)	262	271
+recordOpcodeSourceMask	LEN-DIFF-AFTER-NOPS(>8)	50	79
+recordAssignDestinationRegister	LEN-DIFF-AFTER-NOPS(>8)	104	114
+recordCountSourceRegisterFiles	LEN-DIFF-AFTER-NOPS(3-8)	82	87
+recordRetargetDestination	LEN-DIFF-AFTER-NOPS(3-8)	136	144
+recordRetireBindings	LEN-DIFF-AFTER-NOPS(>8)	549	588
+recordLinkSourceToDefinition	LEN-DIFF-AFTER-NOPS(3-8)	121	129
+recordFindScheduleConflict	LEN-DIFF-AFTER-NOPS(1-2)	118	116
+chunkArenaFree	LEN-DIFF-AFTER-NOPS(1-2)	31	33
+recordRemapComponents	LEN-DIFF-AFTER-NOPS(>8)	179	191
+recordPlanDestination	LEN-DIFF-AFTER-NOPS(>8)	363	377
+recordPickNextToEmit	LEN-DIFF-AFTER-NOPS(>8)	341	385
+ctxTempListRemove	LEN-DIFF-AFTER-NOPS(1-2)	37	36
+evsFoldConstantMoves	LEN-DIFF-AFTER-NOPS(>8)	854	4795
+gldAllocAndUploadConstants	LEN-DIFF-AFTER-NOPS(>8)	192	242
+gldEmitProgramConstants	LEN-DIFF-AFTER-NOPS(>8)	184	200
+ffvpSetupVertexOutputRouting	LEN-DIFF-AFTER-NOPS(>8)	207	221
+ffvpBuildPassThroughProgram	LEN-DIFF-AFTER-NOPS(1-2)	205	206
+gldEmitVertexRoutingPackets	LEN-DIFF-AFTER-NOPS(3-8)	47	52
+gldEmitInternalDrawSetupPackets	LEN-DIFF-AFTER-NOPS(3-8)	92	97
+gldSyncClipPlaneEnables	LEN-DIFF-AFTER-NOPS(3-8)	31	34
+gldUploadClipPlanes	LEN-DIFF-AFTER-NOPS(3-8)	55	61
+gldUpdateLodBiasField	LEN-DIFF-AFTER-NOPS(1-2)	23	22
+gldEnterInternalDrawState	LEN-DIFF-AFTER-NOPS(>8)	445	527
+arbfpUpdateConstantsFp24	LEN-DIFF-AFTER-NOPS(1-2)	80	81
+arbfpUnbindWorkAreaChecked	LEN-DIFF-AFTER-NOPS(1-2)	39	41
+arbfpUnbindWorkArea	LEN-DIFF-AFTER-NOPS(1-2)	37	39
+arbfpCompileFragmentProgram	LEN-DIFF-AFTER-NOPS(1-2)	178	177
+arbfpLookupKeyword	LEN-DIFF-AFTER-NOPS(>8)	57	83
+arbLexNumber	LEN-DIFF-AFTER-NOPS(3-8)	187	182
+arbNextToken	LEN-DIFF-AFTER-NOPS(>8)	213	329
+arbParseVariableName	LEN-DIFF-AFTER-NOPS(>8)	74	83
+arbExpectToken	LEN-DIFF-AFTER-NOPS(3-8)	11	7
+arbAllocBindingEntry	LEN-DIFF-AFTER-NOPS(3-8)	37	34
+arbParseOptionalSign	LEN-DIFF-AFTER-NOPS(3-8)	16	19
+arbParseMatrixRowNumber	LEN-DIFF-AFTER-NOPS(1-2)	27	26
+arbParseFragmentAttribBinding	LEN-DIFF-AFTER-NOPS(1-2)	108	109
+arbParseExtendedSwizzleSelector	LEN-DIFF-AFTER-NOPS(3-8)	90	98
+arbParseDestRegister	LEN-DIFF-AFTER-NOPS(>8)	111	126
+arbParseSwizzleSuffix	LEN-DIFF-AFTER-NOPS(3-8)	145	150
+arbfpInternParameter	LEN-DIFF-AFTER-NOPS(1-2)	57	56
+arbfpProgramObjectInit	LEN-DIFF-AFTER-NOPS(3-8)	80	84
+arbfpProgramObjectFree	LEN-DIFF-AFTER-NOPS(3-8)	95	99
+arbfpFetchParameterValue	LEN-DIFF-AFTER-NOPS(>8)	1041	1174
+arbfpInitProgramState	LEN-DIFF-AFTER-NOPS(>8)	110	125
+arbfpLoadDefaultProgram	LEN-DIFF-AFTER-NOPS(3-8)	36	39
+gldFlushProgramStateForDraw	LEN-DIFF-AFTER-NOPS(3-8)	50	56
+ffvpComputeOutputMasks	LEN-DIFF-AFTER-NOPS(>8)	221	236
+gldEmitTclModeRegs	LEN-DIFF-AFTER-NOPS(3-8)	63	68
+gldUpdateHwTclState	LEN-DIFF-AFTER-NOPS(3-8)	188	181
+ffvpAllocTempRegister	LEN-DIFF-AFTER-NOPS(>8)	301	368
+ffvpFreeTempRegister	LEN-DIFF-AFTER-NOPS(3-8)	76	70
+ffvpResolveMaterialSource	LEN-DIFF-AFTER-NOPS(3-8)	45	50
+ffvpResolveFixedSource	LEN-DIFF-AFTER-NOPS(3-8)	56	48
+ffvpEmitEyePositionMad	LEN-DIFF-AFTER-NOPS(1-2)	123	124
+ffvpEmitEyePositionDp4	LEN-DIFF-AFTER-NOPS(1-2)	105	103
+ffvpEmitInverseW	LEN-DIFF-AFTER-NOPS(1-2)	42	40
+ffvpEmitEyeNormal	LEN-DIFF-AFTER-NOPS(1-2)	88	86
+ffvpEmitNormalizedNormal	LEN-DIFF-AFTER-NOPS(3-8)	109	112
+ffvpEmitRescaledNormal	LEN-DIFF-AFTER-NOPS(3-8)	66	72
+ffvpEmitEyeVector	LEN-DIFF-AFTER-NOPS(1-2)	71	73
+ffvpEmitReflectionVector	LEN-DIFF-AFTER-NOPS(>8)	119	146
+ffvpEmitSphereMapCoord	LEN-DIFF-AFTER-NOPS(3-8)	193	199
+ffvpEmitFogExp2	LEN-DIFF-AFTER-NOPS(>8)	185	198
+ffvpCreateBuilder	LEN-DIFF-AFTER-NOPS(1-2)	82	80
+ffvpEmitColorPassThrough	LEN-DIFF-AFTER-NOPS(1-2)	73	72
+ffvpEmitFogPassThrough	LEN-DIFF-AFTER-NOPS(3-8)	89	96
+ffvpEmitVectorLength	LEN-DIFF-AFTER-NOPS(1-2)	88	89
+ffvpEmitBlendedEyeNormal	LEN-DIFF-AFTER-NOPS(>8)	304	326
+ffvpEmitBlendedClipPosition	LEN-DIFF-AFTER-NOPS(>8)	892	928
+ffvpEmitBlendedEyePosition	LEN-DIFF-AFTER-NOPS(>8)	846	988
+ffvpPrepareFogExp2	LEN-DIFF-AFTER-NOPS(1-2)	40	42
+ffvpEmitTexCoordGen	LEN-DIFF-AFTER-NOPS(>8)	451	517
+ffvpEmitDirectionalLight	LEN-DIFF-AFTER-NOPS(>8)	1025	1172
+ffvpEmitFogDistance	LEN-DIFF-AFTER-NOPS(>8)	200	212
+ffvpFinishProgram	SAME-LEN-AFTER-NOPS(5+ diffs)	27	27
+fpVariantProgramFree	LEN-DIFF-AFTER-NOPS(1-2)	26	27
+ffvpEmitFogLinear	LEN-DIFF-AFTER-NOPS(>8)	295	313
+ffvpPrepareFogLinear	LEN-DIFF-AFTER-NOPS(1-2)	40	42
+ffvpEmitFogExp	LEN-DIFF-AFTER-NOPS(>8)	258	269
+ffvpPrepareFogExp	LEN-DIFF-AFTER-NOPS(1-2)	40	42
+ffvpEmitFogTexCoord	LEN-DIFF-AFTER-NOPS(3-8)	211	219
+mat4StoreAtIndex	LEN-DIFF-AFTER-NOPS(1-2)	55	57
+paramListCreate	LEN-DIFF-AFTER-NOPS(1-2)	22	23
+ffvpAnalyzeLightState	LEN-DIFF-AFTER-NOPS(>8)	524	492
+fpVariantCacheFlush	LEN-DIFF-AFTER-NOPS(3-8)	58	66
+fpVariantCacheInsert	LEN-DIFF-AFTER-NOPS(>8)	171	182
+fpVariantEntryRecomputeDependencies	LEN-DIFF-AFTER-NOPS(1-2)	67	68
+ffvpBuildLightKey	LEN-DIFF-AFTER-NOPS(>8)	169	249
+ffvpBuildBlendKey	LEN-DIFF-AFTER-NOPS(>8)	32	41
+ffvpRunStateHook	LEN-DIFF-AFTER-NOPS(1-2)	41	42
+fpVariantCacheGrow	LEN-DIFF-AFTER-NOPS(>8)	133	143
+fpVariantCacheLookup	LEN-DIFF-AFTER-NOPS(>8)	160	170
+arbProgramFindIndex	SAME-LEN-AFTER-NOPS(5+ diffs)	23	23
+glBindProgramARB_impl	LEN-DIFF-AFTER-NOPS(>8)	117	132
+glGetProgramivARB_impl	LEN-DIFF-AFTER-NOPS(>8)	168	347
+arbProgramTableRelease	LEN-DIFF-AFTER-NOPS(3-8)	60	63
+glDeleteProgramsARB_impl	LEN-DIFF-AFTER-NOPS(3-8)	93	98
+arbProgramTableInit	LEN-DIFF-AFTER-NOPS(1-2)	35	34
+gld_collectUsedTexCoordUnits	LEN-DIFF-AFTER-NOPS(3-8)	46	42
+glBindFragmentShaderATI_impl	LEN-DIFF-AFTER-NOPS(>8)	144	159
+glDeleteFragmentShaderATI_impl	LEN-DIFF-AFTER-NOPS(1-2)	72	70
+glEndFragmentShaderATI_impl	LEN-DIFF-AFTER-NOPS(>8)	182	194
+glPassTexCoordATI_impl	LEN-DIFF-AFTER-NOPS(>8)	72	83
+glSampleMapATI_impl	LEN-DIFF-AFTER-NOPS(>8)	72	83
+glColorFragmentOp1ATI_impl	LEN-DIFF-AFTER-NOPS(1-2)	39	38
+glColorFragmentOp2ATI_impl	LEN-DIFF-AFTER-NOPS(1-2)	42	41
+glColorFragmentOp3ATI_impl	LEN-DIFF-AFTER-NOPS(1-2)	44	43
+glAlphaFragmentOp2ATI_impl	LEN-DIFF-AFTER-NOPS(1-2)	40	39
+glSetFragmentShaderConstantATI_impl	SAME-LEN-AFTER-NOPS(5+ diffs)	44	44
+atifsResetState	SAME-LEN-AFTER-NOPS(5+ diffs)	24	24
+atifsFreeShaderTable	LEN-DIFF-AFTER-NOPS(3-8)	52	57
+atifsReleaseShaderTable	LEN-DIFF-AFTER-NOPS(1-2)	26	28
+atifsUnshareShaderTable	LEN-DIFF-AFTER-NOPS(3-8)	88	93
+atifsCreateShaderTable	LEN-DIFF-AFTER-NOPS(1-2)	70	68
+atifsPackArgument	LEN-DIFF-AFTER-NOPS(3-8)	88	84
+atifsCountPassOps	LEN-DIFF-AFTER-NOPS(>8)	60	73
+atifsInitShader	LEN-DIFF-AFTER-NOPS(3-8)	148	153
+atifsFreeShader	LEN-DIFF-AFTER-NOPS(3-8)	94	98
+atifsAddTextureOp	LEN-DIFF-AFTER-NOPS(1-2)	62	64
+atifsAddColorOp	LEN-DIFF-AFTER-NOPS(1-2)	171	173
+atifsAddAlphaOp	LEN-DIFF-AFTER-NOPS(3-8)	199	205
+atifsSetConstant	SAME-LEN-AFTER-NOPS(5+ diffs)	48	48
+gld_isPointAttenuationActive	LEN-DIFF-AFTER-NOPS(1-2)	11	10
+gld_scalePointSizeToPixels	LEN-DIFF-AFTER-NOPS(3-8)	49	52
+gld_freePointMaskCache	LEN-DIFF-AFTER-NOPS(1-2)	32	33
+gld_invalidateCachedPointMasks	SAME-LEN-AFTER-NOPS(5+ diffs)	40	40
+gld_markBoundObjectsDirty	LEN-DIFF-AFTER-NOPS(3-8)	87	92
+gld_refreshActivePointMask	LEN-DIFF-AFTER-NOPS(3-8)	34	31
+gld_emitClearColorPacket	LEN-DIFF-AFTER-NOPS(1-2)	132	130
+gld_updateSampleCoverage	LEN-DIFF-AFTER-NOPS(>8)	146	161
+gld_resetRasterStateForInternalDraw	LEN-DIFF-AFTER-NOPS(>8)	217	248
+gld_emitClearFillPacket	LEN-DIFF-AFTER-NOPS(>8)	196	219
+gldFreeEngineState	LEN-DIFF-AFTER-NOPS(1-2)	60	61
+gld_buildActiveUnitList	LEN-DIFF-AFTER-NOPS(3-8)	82	75
+gld_updateTextureUnitState	LEN-DIFF-AFTER-NOPS(>8)	235	244
+gld_dropStaleTextureShadow	SAME-LEN-AFTER-NOPS(5+ diffs)	23	23
+gld_copyTexCombinerSources	SAME-LEN-AFTER-NOPS(5+ diffs)	170	170
+gld_updatePolygonModeFlags	LEN-DIFF-AFTER-NOPS(1-2)	41	42
+gld_updateLightingFlags	LEN-DIFF-AFTER-NOPS(>8)	116	147
+gld_commitTexEnvUnits	LEN-DIFF-AFTER-NOPS(>8)	365	396
+gld_getBoundProgramId	LEN-DIFF-AFTER-NOPS(1-2)	22	23
+gld_scanOperandRegisterCount	LEN-DIFF-AFTER-NOPS(3-8)	77	74
+gld_scanProgramTokens	LEN-DIFF-AFTER-NOPS(>8)	407	533
+gld_emitUnitSelectTokens	LEN-DIFF-AFTER-NOPS(1-2)	119	117
+gld_emitInstructionTokens	LEN-DIFF-AFTER-NOPS(>8)	931	1115
+ilTokenBufPush	LEN-DIFF-AFTER-NOPS(1-2)	45	46
+atifsEmitFinalColorClamp	LEN-DIFF-AFTER-NOPS(3-8)	119	113
+atifsEmitAddSecondaryColor	LEN-DIFF-AFTER-NOPS(>8)	194	179
+atifsEmitMoveWithWriteMask	LEN-DIFF-AFTER-NOPS(>8)	183	170
+atifsEmitSourceOperand	LEN-DIFF-AFTER-NOPS(>8)	210	193
+atifsEmitDestinationOperand	LEN-DIFF-AFTER-NOPS(>8)	168	182
+atifsEmitTextureOps	LEN-DIFF-AFTER-NOPS(>8)	522	458
+atifsEmitClearTemp0	LEN-DIFF-AFTER-NOPS(>8)	157	146
+atifsEmitInputDeclarations	LEN-DIFF-AFTER-NOPS(3-8)	317	314
+atifsCompileCurrentShader	LEN-DIFF-AFTER-NOPS(>8)	773	752
+gld_compileILProgram	LEN-DIFF-AFTER-NOPS(>8)	521	542
+gld_decodeProgramInterface	LEN-DIFF-AFTER-NOPS(3-8)	138	144
+gld_emitTextureUnitScaleParams	LEN-DIFF-AFTER-NOPS(1-2)	54	56
+gld_emitSlotViewportTransforms	LEN-DIFF-AFTER-NOPS(>8)	94	116
+gld_emitSlotTransformParams	LEN-DIFF-AFTER-NOPS(3-8)	51	56
+gld_emitProgramStatePackets	LEN-DIFF-AFTER-NOPS(>8)	224	243
+gld_emitProgramConstants	LEN-DIFF-AFTER-NOPS(1-2)	59	58
+gld_destroyUnitCmdLists	SAME-LEN-AFTER-NOPS(5+ diffs)	25	25
+gld_buildUnitSetupCmdList	LEN-DIFF-AFTER-NOPS(1-2)	328	326
+extvsOptimizeProgram	LEN-DIFF-AFTER-NOPS(>8)	2790	3067
+psnRemapTempRegisters	LEN-DIFF-AFTER-NOPS(>8)	295	286
+psnEncodeHwProgram	LEN-DIFF-AFTER-NOPS(>8)	612	835
+psnDecRecomputeSourceUsage	LEN-DIFF-AFTER-NOPS(>8)	421	407
+psnDecDecodeHwInstruction	LEN-DIFF-AFTER-NOPS(>8)	320	1174
+psnDecSortAddressSlots	LEN-DIFF-AFTER-NOPS(1-2)	50	49
+psnDecEncodeHwWords	LEN-DIFF-AFTER-NOPS(>8)	422	559
+psnDecAllocateTempsAndCompact	LEN-DIFF-AFTER-NOPS(>8)	363	372
+psnDecAnySourceIsReg	LEN-DIFF-AFTER-NOPS(1-2)	34	36
+psnDecAnyPartialSourceIsReg	LEN-DIFF-AFTER-NOPS(1-2)	34	36
+psnDecRetargetSourceReg	LEN-DIFF-AFTER-NOPS(1-2)	74	72
+psnDecReplaceSourceAddress	LEN-DIFF-AFTER-NOPS(1-2)	211	213
+psnDecTryRebindAddressWithRollback	LEN-DIFF-AFTER-NOPS(3-8)	292	287
+psnConstantComponentsAreOne	LEN-DIFF-AFTER-NOPS(1-2)	55	54
+psnDecRangeHasConflict	LEN-DIFF-AFTER-NOPS(>8)	91	132
+psnAccumulateRgbSelectRead	LEN-DIFF-AFTER-NOPS(>8)	18	188
+psnAccumulateAlphaSelectRead	LEN-DIFF-AFTER-NOPS(>8)	26	120
+scCreateForContext	LEN-DIFF-AFTER-NOPS(1-2)	109	111
+ilPopFreeRegister	LEN-DIFF-AFTER-NOPS(1-2)	30	32
+ilEmitProjectiveDivide	LEN-DIFF-AFTER-NOPS(>8)	107	92
+ilEmitShadowStateTokens	LEN-DIFF-AFTER-NOPS(>8)	485	313
+ilRemapSourceOperandRegister	LEN-DIFF-AFTER-NOPS(1-2)	21	20
+ilMarkOperandRegisterUsed	LEN-DIFF-AFTER-NOPS(3-8)	70	73
+ilCopyInstructionRemapped	LEN-DIFF-AFTER-NOPS(>8)	174	187
+ilAssembleProgram	LEN-DIFF-AFTER-NOPS(>8)	1829	2146
+ilRewriteForTextureState	LEN-DIFF-AFTER-NOPS(>8)	1923	2348
+scCompile	LEN-DIFF-AFTER-NOPS(>8)	23	103
+scDumpSrcShaderImpl	LEN-DIFF-AFTER-NOPS(>8)	488	622
+scDumpShaderImpl	SAME-LEN-AFTER-NOPS(1-4 diffs)	16	16
+psnNormalizeProgram	LEN-DIFF-AFTER-NOPS(>8)	336	345
+ffpsBuildRgbSourceOperand	LEN-DIFF-AFTER-NOPS(1-2)	138	140
+ffpsBuildAlphaSourceOperand	LEN-DIFF-AFTER-NOPS(1-2)	101	103
+ffpsEmitColorOutputMovs	LEN-DIFF-AFTER-NOPS(3-8)	134	131
+ffpsEmitFogTokens	LEN-DIFF-AFTER-NOPS(>8)	204	193
+ffpsEmitDeclarations	LEN-DIFF-AFTER-NOPS(>8)	613	599
+ffpsEmitTexEnvCombine	LEN-DIFF-AFTER-NOPS(>8)	1107	1049
+ffpsEmitTexEnvLegacy	LEN-DIFF-AFTER-NOPS(>8)	929	817
+ffpsEmitTextureSamples	LEN-DIFF-AFTER-NOPS(>8)	1402	1282
+ConstBank__storeIntLane	LEN-DIFF-AFTER-NOPS(1-2)	57	55
+CompileInput__lacksFlag0x200000	LEN-DIFF-AFTER-NOPS(1-2)	15	14
+CompileInput__readFloatConst	SAME-LEN-AFTER-NOPS(5+ diffs)	18	18
+scSetCallbackTables	SAME-LEN-AFTER-NOPS(5+ diffs)	17	17
+ildisPrintFormatXyzw	LEN-DIFF-AFTER-NOPS(>8)	56	122
+ildisPrintUnsigned	LEN-DIFF-AFTER-NOPS(>8)	23	34
+ildisPrintAddressOffsetImmediate	LEN-DIFF-AFTER-NOPS(>8)	49	85
+ildisPrintDclvoutOperands	LEN-DIFF-AFTER-NOPS(>8)	71	155
+ildisPrintDclpinOperands	LEN-DIFF-AFTER-NOPS(>8)	89	191
+ildisPrintDclvOperands	LEN-DIFF-AFTER-NOPS(>8)	69	148
+ildisPrintTexldmsModifiers	LEN-DIFF-AFTER-NOPS(>8)	81	149
+ildisPrintSampleModifiers	LEN-DIFF-AFTER-NOPS(>8)	53	92
+ildisPrintLoadModifiers	LEN-DIFF-AFTER-NOPS(>8)	38	67
+ildisPrintHeader	LEN-DIFF-AFTER-NOPS(>8)	64	97
+ildisRun	LEN-DIFF-AFTER-NOPS(>8)	21	36
+ildisPrintProgram	LEN-DIFF-AFTER-NOPS(>8)	17	30
+Compiler__isOptionEnabled	LEN-DIFF-AFTER-NOPS(1-2)	21	22
+Compiler__clearOutputChunks	LEN-DIFF-AFTER-NOPS(3-8)	29	32
+Compiler__releaseOutputBuffer	SAME-LEN-AFTER-NOPS(5+ diffs)	20	20
+Compiler__setQueriedTableEntry4d4	SAME-LEN-AFTER-NOPS(1-4 diffs)	20	20
+Compiler__allocateOrFail	SAME-LEN-AFTER-NOPS(5+ diffs)	21	21
+Compiler__tryRetryAfterFailure	LEN-DIFF-AFTER-NOPS(1-2)	39	40
+Compiler__resetState	SAME-LEN-AFTER-NOPS(5+ diffs)	38	38
+Compiler__setHardwareFamily	LEN-DIFF-AFTER-NOPS(3-8)	43	51
+Compiler__releaseChipAndPools	SAME-LEN-AFTER-NOPS(5+ diffs)	40	40
+Compiler__compileStages	LEN-DIFF-AFTER-NOPS(>8)	73	286
+Compiler__compileWithRetry	LEN-DIFF-AFTER-NOPS(>8)	81	105
+Compiler__compile	LEN-DIFF-AFTER-NOPS(>8)	70	93
+Block__getOrAllocSlotId	SAME-LEN-AFTER-NOPS(5+ diffs)	16	16
+IRInst__hasSourceWithKey	SAME-LEN-AFTER-NOPS(5+ diffs)	39	39
+Block__callVtable84OnInstsExceptOpcode57	LEN-DIFF-AFTER-NOPS(1-2)	33	35
+ConstRecord__emitStores	LEN-DIFF-AFTER-NOPS(3-8)	155	162
+MachineAssembler__vslot34_declareDestinationLanesByClass	LEN-DIFF-AFTER-NOPS(>8)	90	78
+EncoderState__destroy_e3244	SAME-LEN-AFTER-NOPS(5+ diffs)	49	49
+EncoderState__destroy_e3308	SAME-LEN-AFTER-NOPS(5+ diffs)	49	49
+EncoderState__init_e33cc	SAME-LEN-AFTER-NOPS(5+ diffs)	85	85
+EncoderState__init	SAME-LEN-AFTER-NOPS(5+ diffs)	85	85
+IRInst__createMovForDest	LEN-DIFF-AFTER-NOPS(3-8)	99	102
+Block__materializePendingMovs	LEN-DIFF-AFTER-NOPS(>8)	462	519
+ILReader__lookupBoolConst	LEN-DIFF-AFTER-NOPS(1-2)	16	17
+ILReader__readFloatConst	LEN-DIFF-AFTER-NOPS(3-8)	114	121
+ILReader__lookupConstComponent	LEN-DIFF-AFTER-NOPS(1-2)	33	35
+ILReader__decodeInstruction	LEN-DIFF-AFTER-NOPS(>8)	441	475
+ILReader__ctor_e5570	LEN-DIFF-AFTER-NOPS(>8)	248	266
+ILReader__ctor_e59f0	LEN-DIFF-AFTER-NOPS(>8)	248	266
+Block__detach	LEN-DIFF-AFTER-NOPS(3-8)	12	15
+Block__appendInst	NOP-ONLY	15	15
+Block__prependInst	NOP-ONLY	15	15
+Block__insertInstBefore	NOP-ONLY	14	14
+Block__isAncestorOf	NOP-ONLY	11	11
+Block__nearestCommonAncestor	LEN-DIFF-AFTER-NOPS(1-2)	26	28
+Block__popDefinitions	LEN-DIFF-AFTER-NOPS(1-2)	30	31
+Block__lastBlockOfChain_e7b9c	LEN-DIFF-AFTER-NOPS(1-2)	63	62
+Block__resolveRedirect	SAME-LEN-AFTER-NOPS(5+ diffs)	22	22
+EntryBlock__insertInstruction	SAME-LEN-AFTER-NOPS(5+ diffs)	27	27
+Block__getLoopFooterRegister	LEN-DIFF-AFTER-NOPS(1-2)	34	36
+Block__isInVectorD4Of	LEN-DIFF-AFTER-NOPS(3-8)	43	39
+Block__findSimplePredecessor	LEN-DIFF-AFTER-NOPS(1-2)	42	41
+Block__findSimpleSuccessor	LEN-DIFF-AFTER-NOPS(1-2)	42	41
+Block__successorIndex	LEN-DIFF-AFTER-NOPS(3-8)	23	20
+Block__predecessorIndex	LEN-DIFF-AFTER-NOPS(3-8)	23	20
+Block__nextUnvisitedSuccessor	LEN-DIFF-AFTER-NOPS(3-8)	22	19
+Block__getFirstRealInst	SAME-LEN-AFTER-NOPS(1-4 diffs)	26	26
+Block__insertAtStart	SAME-LEN-AFTER-NOPS(5+ diffs)	54	54
+Block__createEntryExitInsts	LEN-DIFF-AFTER-NOPS(>8)	33	43
+Block__loopStep	LEN-DIFF-AFTER-NOPS(1-2)	26	27
+Block__loopStart	LEN-DIFF-AFTER-NOPS(1-2)	26	27
+Block__loopUnrollCount	LEN-DIFF-AFTER-NOPS(1-2)	26	27
+Block__addDominatedChild	SAME-LEN-AFTER-NOPS(5+ diffs)	30	30
+Block__appendPredecessor	SAME-LEN-AFTER-NOPS(5+ diffs)	30	30
+Block__appendSuccessor	SAME-LEN-AFTER-NOPS(5+ diffs)	30	30
+Block__replaceRegionEdges	LEN-DIFF-AFTER-NOPS(3-8)	152	156
+Block__addDominanceFrontier	SAME-LEN-AFTER-NOPS(5+ diffs)	30	30
+Block__getPredecessor	LEN-DIFF-AFTER-NOPS(1-2)	34	35
+Block__getSuccessor	LEN-DIFF-AFTER-NOPS(1-2)	34	35
+IfHeader__armsAreSimple	LEN-DIFF-AFTER-NOPS(1-2)	70	71
+Block__bypassAndDetach	SAME-LEN-AFTER-NOPS(5+ diffs)	19	19
+Block__splitOutgoingEdge	LEN-DIFF-AFTER-NOPS(1-2)	101	99
+Block__splitIncomingEdge	LEN-DIFF-AFTER-NOPS(1-2)	101	99
+Block__splitEdge	LEN-DIFF-AFTER-NOPS(1-2)	73	75
+Block__recordDefinition	LEN-DIFF-AFTER-NOPS(1-2)	50	51
+Block__loopBodyHasAllLaneFlags	LEN-DIFF-AFTER-NOPS(1-2)	40	38
+Block__ctor_e9d68	LEN-DIFF-AFTER-NOPS(3-8)	63	58
+Block__clone	LEN-DIFF-AFTER-NOPS(3-8)	16	21
+Block__ctor_e9f00	LEN-DIFF-AFTER-NOPS(3-8)	63	58
+AnyBlock__ctor_ea3c0	LEN-DIFF-AFTER-NOPS(1-2)	34	33
+AnyBlock__ctor_ea478	LEN-DIFF-AFTER-NOPS(1-2)	34	33
+IfHeader__ctor_ea6d0	LEN-DIFF-AFTER-NOPS(1-2)	67	65
+PostLoopFooter__ctor_ea828	LEN-DIFF-AFTER-NOPS(1-2)	145	144
+PostLoopFooter__clone	LEN-DIFF-AFTER-NOPS(3-8)	16	21
+IfFooter__clone	LEN-DIFF-AFTER-NOPS(3-8)	16	21
+IfHeader__ctor_eb168	LEN-DIFF-AFTER-NOPS(3-8)	26	23
+IfHeader__clone	LEN-DIFF-AFTER-NOPS(3-8)	16	21
+IfHeader__ctor_eb248	LEN-DIFF-AFTER-NOPS(3-8)	26	23
+FuncEndBlock__ctor_eb2b0	LEN-DIFF-AFTER-NOPS(3-8)	20	17
+FuncEndBlock__clone	LEN-DIFF-AFTER-NOPS(3-8)	16	21
+FuncEndBlock__ctor_eb378	LEN-DIFF-AFTER-NOPS(3-8)	20	17
+PostLoopFooter__ctor_eb3c8	LEN-DIFF-AFTER-NOPS(1-2)	145	144
+IfHeader__ctor_eb688	LEN-DIFF-AFTER-NOPS(1-2)	67	65
+IfFooterStatic__clone	LEN-DIFF-AFTER-NOPS(3-8)	16	21
+IfHeaderStatic__clone	LEN-DIFF-AFTER-NOPS(3-8)	16	21
+IfHeaderStatic__ctor_eb9e0	LEN-DIFF-AFTER-NOPS(3-8)	42	38
+IfHeaderStatic__ctor_ebac8	LEN-DIFF-AFTER-NOPS(3-8)	42	38
+BreakBlock__clone	LEN-DIFF-AFTER-NOPS(3-8)	16	21
+ContinueBlock__clone	LEN-DIFF-AFTER-NOPS(3-8)	16	21
+Program__ensureVRegType13	LEN-DIFF-AFTER-NOPS(>8)	5	26
+Program__registerFileOfIlType	SAME-LEN-AFTER-NOPS(5+ diffs)	20	20
+Program__storeDominatorOrder	SAME-LEN-AFTER-NOPS(5+ diffs)	34	34
+Program__getDominatorInfo	LEN-DIFF-AFTER-NOPS(3-8)	31	39
+Program__getBlocksArray	LEN-DIFF-AFTER-NOPS(1-2)	40	41
+Program__findBranchingBlock	LEN-DIFF-AFTER-NOPS(3-8)	30	26
+Program__splitMixedSourceKinds	LEN-DIFF-AFTER-NOPS(1-2)	111	109
+Program__freezeVRegs	NOP-ONLY	15	15
+Program__propagateBlockFlagsFromSuccessors	LEN-DIFF-AFTER-NOPS(1-2)	60	59
+IRInst__isForwardable	LEN-DIFF-AFTER-NOPS(1-2)	67	66
+Program__insertMovAfter	LEN-DIFF-AFTER-NOPS(3-8)	106	102
+Program__insertEntryInst	LEN-DIFF-AFTER-NOPS(>8)	35	46
+Program__dtor_ecfac	LEN-DIFF-AFTER-NOPS(1-2)	78	79
+Program__dtor_ed124	LEN-DIFF-AFTER-NOPS(1-2)	78	79
+IRInst__bindOperandRegisters	SAME-LEN-AFTER-NOPS(5+ diffs)	106	106
+Program__beginPass	LEN-DIFF-AFTER-NOPS(3-8)	46	43
+Program__groupLoadsIntoProjections	LEN-DIFF-AFTER-NOPS(>8)	213	301
+Program__buildBlockArrayByKey	LEN-DIFF-AFTER-NOPS(>8)	36	120
+Program__addInst	SAME-LEN-AFTER-NOPS(5+ diffs)	30	30
+Program__pinInputRegisters	LEN-DIFF-AFTER-NOPS(1-2)	139	138
+Program__expandSpecialDestinations	LEN-DIFF-AFTER-NOPS(>8)	123	234
+Program__splitExports	LEN-DIFF-AFTER-NOPS(1-2)	165	163
+Program__initAndTranslate	LEN-DIFF-AFTER-NOPS(>8)	215	281
+Program__appendToVector3c8	SAME-LEN-AFTER-NOPS(5+ diffs)	30	30
+Program__removeInst	LEN-DIFF-AFTER-NOPS(3-8)	55	59
+Program__orderBlocksByDfs	LEN-DIFF-AFTER-NOPS(>8)	41	217
+Program__trimOutputChain	LEN-DIFF-AFTER-NOPS(>8)	73	188
+IRInst__tryFoldOutputScale	LEN-DIFF-AFTER-NOPS(3-8)	181	188
+Program__forwardMovIntoConsumers	LEN-DIFF-AFTER-NOPS(>8)	116	855
+Program__foldKind6IntoKind7Inst	LEN-DIFF-AFTER-NOPS(>8)	33	527
+Program__propagateMovThroughUses	LEN-DIFF-AFTER-NOPS(>8)	752	831
+pass_assign_slots	LEN-DIFF-AFTER-NOPS(3-8)	122	128
+IRInst__computeSourceLaneMask	LEN-DIFF-AFTER-NOPS(3-8)	243	251
+IRInst__computeSourceReadMask	LEN-DIFF-AFTER-NOPS(3-8)	351	355
+IRInst__maskUnusedLanesOfOperand	SAME-LEN-AFTER-NOPS(5+ diffs)	37	37
+IRInst__mergeDestMasksIntoFirst	SAME-LEN-AFTER-NOPS(5+ diffs)	45	45
+ConstRecord__findInTable	LEN-DIFF-AFTER-NOPS(>8)	23	33
+ConstRecord__insertSwizzleVariants	LEN-DIFF-AFTER-NOPS(1-2)	128	130
+IRInst__canFoldConstantSource	LEN-DIFF-AFTER-NOPS(3-8)	128	136
+IRInst__getUniformSourceConstant	LEN-DIFF-AFTER-NOPS(>8)	103	118
+Program__dumpConstantRegisters	LEN-DIFF-AFTER-NOPS(>8)	97	110
+Program__findOrCreateConstInst	LEN-DIFF-AFTER-NOPS(>8)	147	200
+DominatorTree__ctor_f7bf4	SAME-LEN-AFTER-NOPS(5+ diffs)	57	57
+DominatorTree__ctor_f7cd8	SAME-LEN-AFTER-NOPS(5+ diffs)	57	57
+DominatorTree__computeDominanceFrontiers	SAME-LEN-AFTER-NOPS(5+ diffs)	88	88
+DominatorTree__dfsNumber	LEN-DIFF-AFTER-NOPS(>8)	59	158
+DominatorTree__compress	LEN-DIFF-AFTER-NOPS(>8)	25	123
+DominatorTree__eval	SAME-LEN-AFTER-NOPS(5+ diffs)	18	18
+Program__computeDominators	LEN-DIFF-AFTER-NOPS(>8)	26	41
+OpcodeTemplate__lookup	LEN-DIFF-AFTER-NOPS(3-8)	33	36
+IRInst__applyDescriptorSelects	LEN-DIFF-AFTER-NOPS(3-8)	142	146
+Program__createInstForIlOpcode	LEN-DIFF-AFTER-NOPS(>8)	71	108
+Program__appendInst	LEN-DIFF-AFTER-NOPS(>8)	120	103
+Program__emitInputMerge	LEN-DIFF-AFTER-NOPS(>8)	242	327
+Program__lowerDestinationToken	LEN-DIFF-AFTER-NOPS(>8)	684	941
+Template__bindOperand	LEN-DIFF-AFTER-NOPS(3-8)	283	277
+Program__createIfBlock	LEN-DIFF-AFTER-NOPS(>8)	60	114
+Program__createConstantVReg	LEN-DIFF-AFTER-NOPS(3-8)	163	170
+Program__loadDefaultConstants	LEN-DIFF-AFTER-NOPS(>8)	105	117
+Template__pushCallFrame	SAME-LEN-AFTER-NOPS(5+ diffs)	47	47
+Program__translateILStream	LEN-DIFF-AFTER-NOPS(>8)	102	6891
+IRInst__clone	LEN-DIFF-AFTER-NOPS(1-2)	33	34
+IRInst__replaceExtraData	NOP-ONLY	15	15
+IRInst__allSelectsAreHwConstants	LEN-DIFF-AFTER-NOPS(>8)	42	55
+Inst__isBeforeOrSame	LEN-DIFF-AFTER-NOPS(3-8)	23	16
+IRInst__appendSource	LEN-DIFF-AFTER-NOPS(3-8)	43	40
+IRInst__resetFields	LEN-DIFF-AFTER-NOPS(1-2)	81	79
+IRLoadConst__removeFromListEx	LEN-DIFF-AFTER-NOPS(1-2)	49	50
+IRInst__switchOpcodeVariant	SAME-LEN-AFTER-NOPS(5+ diffs)	39	39
+IRInst__opcodeIsInSet	SAME-LEN-AFTER-NOPS(5+ diffs)	23	23
+IRInst__ctor_10502c	LEN-DIFF-AFTER-NOPS(1-2)	78	80
+IRInst__ctor_1051b0	LEN-DIFF-AFTER-NOPS(1-2)	78	80
+IRInst__setOperandSourceRaw	LEN-DIFF-AFTER-NOPS(>8)	38	104
+IRInst__deleteIfUnused	LEN-DIFF-AFTER-NOPS(1-2)	146	147
+IRInst__decrementSourceUseCounts	LEN-DIFF-AFTER-NOPS(1-2)	34	33
+IRInst__removeFromSourceUserLists	LEN-DIFF-AFTER-NOPS(1-2)	69	70
+IRInst__removeFromList	LEN-DIFF-AFTER-NOPS(1-2)	56	57
+IRInst__detachWhenTracking	SAME-LEN-AFTER-NOPS(5+ diffs)	22	22
+IRInst__removeFromListEx	LEN-DIFF-AFTER-NOPS(1-2)	56	57
+IRInst__addToUseLists	LEN-DIFF-AFTER-NOPS(1-2)	64	63
+IRInst__setOperandSource	LEN-DIFF-AFTER-NOPS(1-2)	107	109
+IRInst__replaceOperandsReferencing	LEN-DIFF-AFTER-NOPS(1-2)	32	33
+IRInst__setOperandSourceIfLegal	LEN-DIFF-AFTER-NOPS(1-2)	36	35
+IRInst__getOrCreateOperandRecord	LEN-DIFF-AFTER-NOPS(>8)	39	123
+IRInst__validate	LEN-DIFF-AFTER-NOPS(3-8)	155	158
+IRPhiNode__validate	LEN-DIFF-AFTER-NOPS(1-2)	32	33
+IRInst__setExtraOperandSource	LEN-DIFF-AFTER-NOPS(>8)	121	132
+IRInst__insertSourceBeforeLast	LEN-DIFF-AFTER-NOPS(1-2)	88	87
+IRInst__setLastOperandFromRecord	SAME-LEN-AFTER-NOPS(1-4 diffs)	22	22
+IRMix__validate	LEN-DIFF-AFTER-NOPS(>8)	69	79
+IRVertexFetch__new	LEN-DIFF-AFTER-NOPS(3-8)	21	26
+IRLoadConst__vslot75	LEN-DIFF-AFTER-NOPS(3-8)	17	22
+IRTextureFetch__ctor_1074e0	LEN-DIFF-AFTER-NOPS(1-2)	58	60
+IRTextureFetch__ctor_10764c	LEN-DIFF-AFTER-NOPS(1-2)	58	60
+IRTextureFetch__new	LEN-DIFF-AFTER-NOPS(3-8)	17	22
+IRLoadConst__vslot59	LEN-DIFF-AFTER-NOPS(3-8)	17	22
+IRLoadConst__vslot71	LEN-DIFF-AFTER-NOPS(3-8)	17	22
+IRLoadConst__vslot41	LEN-DIFF-AFTER-NOPS(3-8)	17	22
+IRZeroary__new	LEN-DIFF-AFTER-NOPS(3-8)	17	22
+IRLoadConst__vslot51	LEN-DIFF-AFTER-NOPS(3-8)	17	22
+IRUnary__new_107df4	LEN-DIFF-AFTER-NOPS(3-8)	17	22
+IRLoadConst__vslot43	LEN-DIFF-AFTER-NOPS(3-8)	17	22
+IRKill2__ctor_107f38	LEN-DIFF-AFTER-NOPS(1-2)	24	25
+IRCmp2__ctor_107fd0	LEN-DIFF-AFTER-NOPS(1-2)	23	24
+IRLoadConst__vslot55	LEN-DIFF-AFTER-NOPS(3-8)	17	22
+IRCmp2__ctor_1080e0	LEN-DIFF-AFTER-NOPS(1-2)	23	24
+IRBinary__new_1081c0	LEN-DIFF-AFTER-NOPS(3-8)	17	22
+IRLoadConst__vslot47	LEN-DIFF-AFTER-NOPS(3-8)	17	22
+IRTrinary__new_108350	LEN-DIFF-AFTER-NOPS(3-8)	17	22
+IRLoadConst__vslot49	LEN-DIFF-AFTER-NOPS(3-8)	17	22
+IRMov__new_1084b8	LEN-DIFF-AFTER-NOPS(3-8)	17	22
+IRLoadConst__vslot45	LEN-DIFF-AFTER-NOPS(3-8)	17	22
+IRExport__ctor_1085b0	LEN-DIFF-AFTER-NOPS(3-8)	69	66
+IRExport__ctor_108918	LEN-DIFF-AFTER-NOPS(3-8)	69	66
+IRLoadConst__vslot77	LEN-DIFF-AFTER-NOPS(3-8)	17	22
+IRKill2__ctor_108b54	LEN-DIFF-AFTER-NOPS(1-2)	24	25
+IRLoadConst__vslot53	LEN-DIFF-AFTER-NOPS(3-8)	17	22
+IRLoadConst__vslot63	LEN-DIFF-AFTER-NOPS(3-8)	17	22
+IRLoadTemp__ctor_109348	LEN-DIFF-AFTER-NOPS(1-2)	28	26
+IRLoadTemp__ctor_1093b8	LEN-DIFF-AFTER-NOPS(1-2)	28	26
+IRLoadTemp__new_109480	LEN-DIFF-AFTER-NOPS(3-8)	17	22
+IRLoadVertex__new_109810	LEN-DIFF-AFTER-NOPS(3-8)	17	22
+IRLoadConst__ctor_109938	SAME-LEN-AFTER-NOPS(5+ diffs)	27	27
+IRLoadConst__ctor_1099dc	SAME-LEN-AFTER-NOPS(5+ diffs)	27	27
+IRImmedConstBuff__new_109b74	LEN-DIFF-AFTER-NOPS(3-8)	17	22
+IRLoadConst__vslot79	LEN-DIFF-AFTER-NOPS(3-8)	17	22
+IRLoadConst__vslot61	LEN-DIFF-AFTER-NOPS(3-8)	17	22
+IRLoadConst__vslot67	LEN-DIFF-AFTER-NOPS(3-8)	17	22
+IRLoadConst__vslot69	LEN-DIFF-AFTER-NOPS(3-8)	17	22
+IRLoadConst__vslot73	LEN-DIFF-AFTER-NOPS(3-8)	17	22
+IRPhiNode__ctor_10a2bc	LEN-DIFF-AFTER-NOPS(3-8)	46	43
+IRPhiNode__ctor_10a398	LEN-DIFF-AFTER-NOPS(3-8)	46	43
+IRLoopStart__ctor_10a474	LEN-DIFF-AFTER-NOPS(1-2)	24	25
+IRLoopStart__ctor_10a50c	LEN-DIFF-AFTER-NOPS(1-2)	24	25
+IRLoadConst__vslot65	LEN-DIFF-AFTER-NOPS(3-8)	17	22
+IRCmp1S__ctor_10a620	LEN-DIFF-AFTER-NOPS(1-2)	25	26
+IRCmp1S__ctor_10a6bc	LEN-DIFF-AFTER-NOPS(1-2)	25	26
+IRLoadConst__vslot57	LEN-DIFF-AFTER-NOPS(3-8)	17	22
+IRInst__newOpcode8c	LEN-DIFF-AFTER-NOPS(>8)	19	36
+IRInst__cloneIfPresub	LEN-DIFF-AFTER-NOPS(>8)	50	114
+IRInst__getCompareCondition	LEN-DIFF-AFTER-NOPS(>8)	28	134
+IRInst__foldCompareConstResult	LEN-DIFF-AFTER-NOPS(>8)	86	115
+IRInst__compareResultIsConstant	SAME-LEN-AFTER-NOPS(5+ diffs)	34	34
+IRInst__reduceTernaryToBinary	LEN-DIFF-AFTER-NOPS(>8)	150	220
+IRInst__removeDefaultSelectOperands	LEN-DIFF-AFTER-NOPS(1-2)	64	62
+IRInst__canFoldConstantCompare	LEN-DIFF-AFTER-NOPS(1-2)	125	127
+IRInst__foldConstantSourcesIntoClone	LEN-DIFF-AFTER-NOPS(>8)	310	344
+IRInst__foldCompareResultIntoCopy	LEN-DIFF-AFTER-NOPS(>8)	289	305
+IRInst__foldMovSourceSelect	SAME-LEN-AFTER-NOPS(5+ diffs)	100	100
+IRInst__replaceWithMovOfSource	LEN-DIFF-AFTER-NOPS(>8)	112	127
+IRInst__canonicalizeCommutativeOperands	LEN-DIFF-AFTER-NOPS(1-2)	93	91
+IRInst__convertCompareToBinaryAlu	LEN-DIFF-AFTER-NOPS(>8)	70	149
+IRInst__foldConstantFactor	LEN-DIFF-AFTER-NOPS(>8)	159	214
+ChipShaders__release	LEN-DIFF-AFTER-NOPS(>8)	85	98
+PackEntry__computeLaneMap	LEN-DIFF-AFTER-NOPS(1-2)	35	33
+Program__assignHwRegsToVertexLoads	LEN-DIFF-AFTER-NOPS(3-8)	50	53
+Program__callBackendFinish	LEN-DIFF-AFTER-NOPS(1-2)	41	40
+KhanPs__vslot87_assignInterpolatorBindings	LEN-DIFF-AFTER-NOPS(3-8)	135	132
+Program__classifyExportInsts	LEN-DIFF-AFTER-NOPS(3-8)	140	146
+Program__countUsedInterpolatorSlots	LEN-DIFF-AFTER-NOPS(3-8)	94	97
+Program__collectExportEntry	LEN-DIFF-AFTER-NOPS(>8)	51	158
+Program__packInterpolatorEntries	LEN-DIFF-AFTER-NOPS(>8)	31	2157
+Program__packPsInputs	LEN-DIFF-AFTER-NOPS(>8)	39	472
+KhanVs__vslot88_assignOutputBindings	LEN-DIFF-AFTER-NOPS(>8)	410	399
+OpcodeTraits__getRecordTail	SAME-LEN-AFTER-NOPS(1-4 diffs)	19	19
+OpcodeTraits__flagBit0	SAME-LEN-AFTER-NOPS(1-4 diffs)	19	19
+Backend__bindingSlotsSequential	LEN-DIFF-AFTER-NOPS(3-8)	43	40
+OpcodeTraits__flagBit2	SAME-LEN-AFTER-NOPS(1-4 diffs)	19	19
+OpcodeTraits__flagBit3	SAME-LEN-AFTER-NOPS(1-4 diffs)	19	19
+OpcodeTraits__flagBit6	SAME-LEN-AFTER-NOPS(1-4 diffs)	19	19
+OpcodeTraits__flagBit7	SAME-LEN-AFTER-NOPS(1-4 diffs)	19	19
+OpcodeTraits__flagBit8	SAME-LEN-AFTER-NOPS(1-4 diffs)	19	19
+OpcodeTraits__flagBit9	SAME-LEN-AFTER-NOPS(1-4 diffs)	19	19
+OpcodeTraits__flagBit10	SAME-LEN-AFTER-NOPS(1-4 diffs)	19	19
+OpcodeTraits__flagBit12	SAME-LEN-AFTER-NOPS(1-4 diffs)	19	19
+OpcodeTraits__flagBit13	SAME-LEN-AFTER-NOPS(1-4 diffs)	19	19
+OpcodeTraits__getField4	SAME-LEN-AFTER-NOPS(1-4 diffs)	19	19
+OpcodeTraits__getInstClass	SAME-LEN-AFTER-NOPS(1-4 diffs)	19	19
+OpcodeTraits__getFieldC	SAME-LEN-AFTER-NOPS(1-4 diffs)	19	19
+OpcodeTraits__getField34	SAME-LEN-AFTER-NOPS(1-4 diffs)	19	19
+OpcodeTraits__instFlagBit2	SAME-LEN-AFTER-NOPS(1-4 diffs)	20	20
+OpcodeInfo__getResultMode	LEN-DIFF-AFTER-NOPS(1-2)	38	39
+OpcodeTraits__flag1WithoutFlag7	SAME-LEN-AFTER-NOPS(5+ diffs)	31	31
+IRPhi__getUniqueSource	LEN-DIFF-AFTER-NOPS(1-2)	35	37
+IRInst__allSourcesDefined	LEN-DIFF-AFTER-NOPS(1-2)	27	28
+IRInst__sourcesAreSameValue	LEN-DIFF-AFTER-NOPS(1-2)	42	44
+Program__noSuccessorHasMultipleSuccessors	LEN-DIFF-AFTER-NOPS(1-2)	45	44
+ValueKey__loadSourceDefinitions	LEN-DIFF-AFTER-NOPS(3-8)	70	75
+Program__insertPhiNodes	LEN-DIFF-AFTER-NOPS(>8)	168	236
+ValueKey__foldMovSources	LEN-DIFF-AFTER-NOPS(3-8)	268	265
+Program__tryEliminateRedundantCopy	LEN-DIFF-AFTER-NOPS(3-8)	160	165
+Program__computeHoistWeights	LEN-DIFF-AFTER-NOPS(>8)	147	162
+Block__appendCopyForDest	LEN-DIFF-AFTER-NOPS(3-8)	189	192
+Program__foldUselessPhis	LEN-DIFF-AFTER-NOPS(>8)	236	252
+Program__sequentializeParallelCopies	LEN-DIFF-AFTER-NOPS(>8)	854	887
+Program__eliminatePhiCopies	LEN-DIFF-AFTER-NOPS(>8)	96	188
+Program__hoistInstructions	LEN-DIFF-AFTER-NOPS(>8)	290	326
+pass_ssa_build	LEN-DIFF-AFTER-NOPS(>8)	1547	1599
+Program__runSsaPipeline	LEN-DIFF-AFTER-NOPS(3-8)	42	38
+ExportValue__vslot10	LEN-DIFF-AFTER-NOPS(>8)	20	30
+IRInst__bindSourceFromValue	SAME-LEN-AFTER-NOPS(5+ diffs)	31	31
+VReg__appendUser	SAME-LEN-AFTER-NOPS(5+ diffs)	30	30
+ImmedConstBuffer__clone	LEN-DIFF-AFTER-NOPS(>8)	67	92
+VertexRegister__clone	LEN-DIFF-AFTER-NOPS(>8)	37	57
+VReg__setTopDefinition	LEN-DIFF-AFTER-NOPS(1-2)	35	36
+VReg__pushDefinition	SAME-LEN-AFTER-NOPS(5+ diffs)	45	45
+Owner__removeVectorEntry	LEN-DIFF-AFTER-NOPS(3-8)	56	60
+Owner__replaceVectorEntry	LEN-DIFF-AFTER-NOPS(3-8)	75	80
+Interpolator__vslot10	LEN-DIFF-AFTER-NOPS(>8)	74	117
+TempValue__clone	LEN-DIFF-AFTER-NOPS(>8)	45	74
+ExportSlot__clone	LEN-DIFF-AFTER-NOPS(>8)	46	66
+Resource__clone	LEN-DIFF-AFTER-NOPS(>8)	38	59
+FixedValue__clone	LEN-DIFF-AFTER-NOPS(>8)	37	58
+FixedValue__ctor_1245a8	LEN-DIFF-AFTER-NOPS(1-2)	76	74
+FixedValue__ctor_124724	LEN-DIFF-AFTER-NOPS(1-2)	76	74
+PrimitiveIndex__ctor_12499c	LEN-DIFF-AFTER-NOPS(3-8)	75	79
+StandardIndex__ctor_124b24	LEN-DIFF-AFTER-NOPS(1-2)	69	70
+StandardIndex__ctor_124c94	LEN-DIFF-AFTER-NOPS(1-2)	69	70
+ExportValue__ctor_124e68	LEN-DIFF-AFTER-NOPS(1-2)	138	139
+ExportValue__ctor_1250dc	LEN-DIFF-AFTER-NOPS(1-2)	138	139
+Interpolator__ctor_125350	LEN-DIFF-AFTER-NOPS(3-8)	247	253
+Interpolator__ctor_1257b0	LEN-DIFF-AFTER-NOPS(3-8)	247	253
+PrimitiveIndex__ctor_125db8	LEN-DIFF-AFTER-NOPS(3-8)	75	79
+ExportSlot__ctor_12622c	LEN-DIFF-AFTER-NOPS(3-8)	64	69
+ExportSlot__ctor_126378	LEN-DIFF-AFTER-NOPS(>8)	64	204
+ImmedConstBuffer__vslot23	LEN-DIFF-AFTER-NOPS(3-8)	21	26
+ImmedConstBuffer__vslot67	LEN-DIFF-AFTER-NOPS(3-8)	21	26
+ImmedConstBuffer__vslot71	LEN-DIFF-AFTER-NOPS(3-8)	21	26
+ImmedConstBuffer__vslot187	LEN-DIFF-AFTER-NOPS(3-8)	21	26
+ImmedConstBuffer__vslot79	LEN-DIFF-AFTER-NOPS(3-8)	21	26
+ImmedConstBuffer__vslot39	LEN-DIFF-AFTER-NOPS(3-8)	21	26
+Program__decodeRegisterKey	SAME-LEN-AFTER-NOPS(5+ diffs)	58	58
+VRegPool__destroyEntries	LEN-DIFF-AFTER-NOPS(1-2)	25	27
+VRegPool__dtor_127470	LEN-DIFF-AFTER-NOPS(3-8)	49	43
+VRegPool__find	LEN-DIFF-AFTER-NOPS(3-8)	27	34
+VRegPool__countEntriesWithQuery18	SAME-LEN-AFTER-NOPS(5+ diffs)	32	32
+VRegPool__dtor_1278d0	LEN-DIFF-AFTER-NOPS(3-8)	49	43
+KhanPs__createSchedModels	LEN-DIFF-AFTER-NOPS(1-2)	45	44
+KhanPs__vslot85_findOrEncodeConstantVector	LEN-DIFF-AFTER-NOPS(>8)	195	155
+KhanPs__vslot59_tryEncodeSourceConstant	LEN-DIFF-AFTER-NOPS(1-2)	125	123
+KhanPs__vslot9_createCompareInst	LEN-DIFF-AFTER-NOPS(3-8)	105	110
+KhanPs__vslot5_materializeSpecialRegister	LEN-DIFF-AFTER-NOPS(>8)	170	154
+FudoVs__createSchedModels	LEN-DIFF-AFTER-NOPS(3-8)	44	38
+KhanVs__vslot35_publishLimitsAndBindingTables	LEN-DIFF-AFTER-NOPS(>8)	126	142
+KhanVs__vslot59_tryEncodeSourceConstant	LEN-DIFF-AFTER-NOPS(3-8)	79	86
+KhanVs__vslot71_canCombineSources	LEN-DIFF-AFTER-NOPS(>8)	158	209
+KhanVs__vslot85_findOrEncodeConstantVector	LEN-DIFF-AFTER-NOPS(1-2)	86	84
+KhanVs__vslot9_createCompareInst	LEN-DIFF-AFTER-NOPS(>8)	120	140
+KhanVs__vslot89_assignLoadBindings	SAME-LEN-AFTER-NOPS(5+ diffs)	88	88
+KhanVs__createSchedModels	LEN-DIFF-AFTER-NOPS(3-8)	44	38
+KhanVs__vslot96_installHardwareTables	LEN-DIFF-AFTER-NOPS(3-8)	29	34
+FudoVs__vslot96_installHardwareTables	LEN-DIFF-AFTER-NOPS(>8)	29	62
+pass_optimize_control_flow	LEN-DIFF-AFTER-NOPS(1-2)	22	20
+Program__emitMovFromField8c	SAME-LEN-AFTER-NOPS(5+ diffs)	36	36
+Program__emitMovFromFieldA4	SAME-LEN-AFTER-NOPS(5+ diffs)	33	33
+IRInst__swapCompareOperands	SAME-LEN-AFTER-NOPS(5+ diffs)	68	68
+Program__removeUnreachableBlocks	LEN-DIFF-AFTER-NOPS(>8)	48	67
+Program__collapseIfRegion	LEN-DIFF-AFTER-NOPS(>8)	74	330
+Program__hasKillTexture	LEN-DIFF-AFTER-NOPS(1-2)	20	18
+Program__isTrivialBranchRegion	LEN-DIFF-AFTER-NOPS(1-2)	61	63
+Program__rebaseInstRegisters	LEN-DIFF-AFTER-NOPS(>8)	115	347
+pass_loop_trans	LEN-DIFF-AFTER-NOPS(1-2)	185	186
+Program__removeDeadRegion	LEN-DIFF-AFTER-NOPS(1-2)	205	206
+pass_flatten_ifs	LEN-DIFF-AFTER-NOPS(>8)	497	703
+FudoPs__flattenIfs	SAME-LEN-AFTER-NOPS(5+ diffs)	22	22
+Program__detachRegion	LEN-DIFF-AFTER-NOPS(>8)	128	138
+Program__foldConstantIfRegion	LEN-DIFF-AFTER-NOPS(>8)	304	324
+Program__getOrCreateLandingBlock	LEN-DIFF-AFTER-NOPS(3-8)	43	49
+IfFooter__ctor_12e56c	LEN-DIFF-AFTER-NOPS(3-8)	165	168
+Program__splitCriticalEdges	LEN-DIFF-AFTER-NOPS(>8)	76	118
+Program__predicatePendingIfs	LEN-DIFF-AFTER-NOPS(>8)	357	469
+Program__unrollLoop	LEN-DIFF-AFTER-NOPS(>8)	839	899
+Program__isRegionTrivial	LEN-DIFF-AFTER-NOPS(>8)	119	136
+pass_remove_empty_graphs	LEN-DIFF-AFTER-NOPS(3-8)	209	216
+RegAlloc__countUnassignedHwRegs	LEN-DIFF-AFTER-NOPS(3-8)	50	55
+RegAlloc__highestUnassignedInClass	LEN-DIFF-AFTER-NOPS(3-8)	34	28
+RegAlloc__countUnassignedInClass	LEN-DIFF-AFTER-NOPS(3-8)	29	25
+IRInst__findSameClassNode	LEN-DIFF-AFTER-NOPS(1-2)	17	16
+RegAlloc__classOfInst	LEN-DIFF-AFTER-NOPS(3-8)	36	30
+RegAlloc__cloneSourceDefAfter	LEN-DIFF-AFTER-NOPS(3-8)	50	54
+Program__appendLoadFa	LEN-DIFF-AFTER-NOPS(>8)	18	33
+Program__prependLoad79	LEN-DIFF-AFTER-NOPS(>8)	18	33
+Program__insertMemLoadFbAfter	LEN-DIFF-AFTER-NOPS(>8)	22	64
+RegAlloc__emitSpillStore	LEN-DIFF-AFTER-NOPS(>8)	57	326
+RegAlloc__initRegisterTables	LEN-DIFF-AFTER-NOPS(3-8)	80	84
+RegAlloc__insertCopyBefore	LEN-DIFF-AFTER-NOPS(3-8)	171	164
+RegAlloc__getOrCreateSpillSlot	LEN-DIFF-AFTER-NOPS(3-8)	75	79
+RegAlloc__sumSlotCounts	LEN-DIFF-AFTER-NOPS(1-2)	44	45
+RegAlloc__findFreeSpillSlot	LEN-DIFF-AFTER-NOPS(>8)	58	95
+RegAlloc__getCachedLoadFa	SAME-LEN-AFTER-NOPS(5+ diffs)	25	25
+RegAlloc__setSpillSlotValue	LEN-DIFF-AFTER-NOPS(1-2)	37	38
+RegAlloc__buildClassTables	LEN-DIFF-AFTER-NOPS(>8)	360	369
+HwLimits__buildInterferenceGraph	LEN-DIFF-AFTER-NOPS(>8)	104	902
+RegAlloc__insertSpillCode	LEN-DIFF-AFTER-NOPS(>8)	837	896
+RegAlloc__insertPendingReloads	LEN-DIFF-AFTER-NOPS(>8)	35	265
+RegAlloc__addDefinitionNodes	LEN-DIFF-AFTER-NOPS(3-8)	150	156
+RegAlloc__run	LEN-DIFF-AFTER-NOPS(>8)	153	506
+NeighbourList__locateAppendSlot	LEN-DIFF-AFTER-NOPS(3-8)	25	32
+NeighbourList__removeResolvedNode	LEN-DIFF-AFTER-NOPS(1-2)	47	46
+ColorGraph__countSameClassNeighbors	LEN-DIFF-AFTER-NOPS(1-2)	50	51
+RegAlloc__registerOfInst	LEN-DIFF-AFTER-NOPS(1-2)	66	64
+NeighbourList__reserveAppendSlot	LEN-DIFF-AFTER-NOPS(1-2)	51	53
+NeighbourList__free_135010	LEN-DIFF-AFTER-NOPS(3-8)	32	35
+NeighbourList__free_135090	LEN-DIFF-AFTER-NOPS(3-8)	32	35
+InterferenceNode__ctor_135110	LEN-DIFF-AFTER-NOPS(1-2)	37	39
+InterferenceNode__ctor_1351c4	LEN-DIFF-AFTER-NOPS(1-2)	37	39
+InterferenceState__clearNodeWord4	LEN-DIFF-AFTER-NOPS(3-8)	47	51
+InterferenceGraph__addEdge	LEN-DIFF-AFTER-NOPS(3-8)	138	145
+InterferenceGraph__addNeighbour	LEN-DIFF-AFTER-NOPS(3-8)	74	79
+InterferenceGraph__appendToNodeList	LEN-DIFF-AFTER-NOPS(3-8)	84	88
+InterferenceGraph__dtor_1357d4	LEN-DIFF-AFTER-NOPS(3-8)	75	82
+InterferenceGraph__dtor_135900	LEN-DIFF-AFTER-NOPS(3-8)	75	82
+InterferenceGraph__mergeNeighbourLists	LEN-DIFF-AFTER-NOPS(3-8)	125	133
+InterferenceGraph__mergeNodes	LEN-DIFF-AFTER-NOPS(1-2)	65	63
+ColorGraph__removeNodeUpdateDegrees	LEN-DIFF-AFTER-NOPS(>8)	163	172
+pass_color_graph	LEN-DIFF-AFTER-NOPS(>8)	129	991
+InterferenceGraph__ctor_136ec4	LEN-DIFF-AFTER-NOPS(>8)	38	178
+InterferenceGraph__ctor_13719c	LEN-DIFF-AFTER-NOPS(>8)	38	178
+RegAlloc__accumulateUseWeights	LEN-DIFF-AFTER-NOPS(>8)	355	370
+IRInst__chainContainsOperandSource	LEN-DIFF-AFTER-NOPS(1-2)	31	29
+Program__freeBlockBitsets	SAME-LEN-AFTER-NOPS(5+ diffs)	44	44
+IRInst__laneWrittenInChain	SAME-LEN-AFTER-NOPS(5+ diffs)	30	30
+HwLimits__computeBlockLiveness	LEN-DIFF-AFTER-NOPS(3-8)	584	589
+Program__finishUsevectorChain	SAME-LEN-AFTER-NOPS(5+ diffs)	21	21
+RewriteStack__topOrderFirstLane	SAME-LEN-AFTER-NOPS(5+ diffs)	26	26
+IRInst__isOpcodeInSet139344	LEN-DIFF-AFTER-NOPS(>8)	20	87
+Program__moveInterpFetchesOutOfIfs	LEN-DIFF-AFTER-NOPS(1-2)	124	126
+Rewrite__tryFoldSourceLaneMask_001396d0	LEN-DIFF-AFTER-NOPS(1-2)	90	91
+Inst__rewriteClampPattern_001398b4	LEN-DIFF-AFTER-NOPS(1-2)	241	240
+Rewrite__tryPeepholesOnInst	SAME-LEN-AFTER-NOPS(5+ diffs)	50	50
+Program__collectRewriteCandidates_00139d40	LEN-DIFF-AFTER-NOPS(>8)	131	145
+IRInst__getUsedComponentMask	LEN-DIFF-AFTER-NOPS(>8)	76	85
+Program__computeLaneInsertWords_0013a8a4	LEN-DIFF-AFTER-NOPS(>8)	593	641
+IRInst__findCommonUserBlock	LEN-DIFF-AFTER-NOPS(3-8)	130	135
+Program__hoistFetchInsts	LEN-DIFF-AFTER-NOPS(>8)	43	581
+Program__eliminateDeadInstsAndRecountUses	LEN-DIFF-AFTER-NOPS(>8)	281	301
+Program__runPeepholeRewrite	LEN-DIFF-AFTER-NOPS(>8)	241	262
+Program__scanUsevectorChains	LEN-DIFF-AFTER-NOPS(>8)	271	292
+IfHeader__convertInnerIfToCmov	LEN-DIFF-AFTER-NOPS(1-2)	411	413
+pass_rewrite	LEN-DIFF-AFTER-NOPS(>8)	94	143
+Program__cloneProducersPerBlock_0013d3b8	LEN-DIFF-AFTER-NOPS(3-8)	282	286
+Inst__swizzleThroughProducer_0013d820	LEN-DIFF-AFTER-NOPS(3-8)	135	142
+Program__rewriteAttribShaderInsts_0013da3c	LEN-DIFF-AFTER-NOPS(>8)	190	1793
+Inst__mergeIntoPartner_0013f3d4	LEN-DIFF-AFTER-NOPS(>8)	537	551
+Program__combineInstPairs_0013fc38	LEN-DIFF-AFTER-NOPS(>8)	1129	1174
+PostPack__laneSourcesMatch	LEN-DIFF-AFTER-NOPS(1-2)	55	57
+PostPack__buildLaneMap	LEN-DIFF-AFTER-NOPS(>8)	159	170
+PostPack__swapInstLanes	LEN-DIFF-AFTER-NOPS(3-8)	83	89
+PostPack__orderingAllowsPair	LEN-DIFF-AFTER-NOPS(3-8)	127	132
+PostPack__matchOperandLanes	LEN-DIFF-AFTER-NOPS(>8)	925	894
+PostPack__canMoveLane	LEN-DIFF-AFTER-NOPS(>8)	383	415
+PostPack__assignCompactLanes	LEN-DIFF-AFTER-NOPS(1-2)	418	417
+PostPack__rewriteLaneGroup	LEN-DIFF-AFTER-NOPS(>8)	1170	1207
+PostPack__runPass	LEN-DIFF-AFTER-NOPS(3-8)	23	31
+Target__acceptsSelect	LEN-DIFF-AFTER-NOPS(1-2)	33	32
+Inst__isPlainSingleUse	SAME-LEN-AFTER-NOPS(5+ diffs)	24	24
+Inst__noIfHeaderBetweenBlocks	LEN-DIFF-AFTER-NOPS(1-2)	32	33
+Inst__findDeepestChain	LEN-DIFF-AFTER-NOPS(3-8)	115	112
+Inst__sameOrEquivalentSource	LEN-DIFF-AFTER-NOPS(1-2)	14	15
+Inst__canFuseAddMul	LEN-DIFF-AFTER-NOPS(1-2)	87	86
+IRInst__isOpcodeInSet147398	LEN-DIFF-AFTER-NOPS(>8)	30	74
+Inst__deleteMergedSources	LEN-DIFF-AFTER-NOPS(1-2)	189	191
+Inst__foldOutputScaleChain	LEN-DIFF-AFTER-NOPS(3-8)	101	104
+Inst__trySwapOperandSources	LEN-DIFF-AFTER-NOPS(>8)	242	233
+Inst__foldOutputScaleIntoConstants	LEN-DIFF-AFTER-NOPS(>8)	245	325
+Inst__forwardSelectToProducer_0014846c	LEN-DIFF-AFTER-NOPS(>8)	159	170
+Inst__forwardSelectToProducer_001486e8	LEN-DIFF-AFTER-NOPS(>8)	166	178
+Inst__cloneSplatProducer_00148980	LEN-DIFF-AFTER-NOPS(3-8)	259	262
+Inst__mergeLaneProducers_00148d8c	LEN-DIFF-AFTER-NOPS(>8)	468	549
+Inst__foldChainedDest_001494dc	SAME-LEN-AFTER-NOPS(5+ diffs)	542	542
+Inst__tryComposeSelectWithProducer_00149de4	LEN-DIFF-AFTER-NOPS(>8)	685	653
+Inst__extraSelectCoversDest	SAME-LEN-AFTER-NOPS(5+ diffs)	32	32
+Inst__swizzleTextureFetchOutput	SAME-LEN-AFTER-NOPS(5+ diffs)	177	177
+Inst__collapseMulSplatByDotOnes	LEN-DIFF-AFTER-NOPS(>8)	213	287
+Inst__collapseAddIntoMadMulAddend	LEN-DIFF-AFTER-NOPS(>8)	424	503
+Inst__collapseAddOfMulToMad	LEN-DIFF-AFTER-NOPS(>8)	238	382
+Inst__collapseMulOfAddWithUnitConstant	LEN-DIFF-AFTER-NOPS(>8)	478	516
+Inst__matchOperandPairs	LEN-DIFF-AFTER-NOPS(3-8)	243	246
+Inst__collapseMadOfMulToDot2Add	LEN-DIFF-AFTER-NOPS(1-2)	247	246
+Inst__collapseMadWithDot2AddToDot3	LEN-DIFF-AFTER-NOPS(3-8)	235	232
+Inst__collapseDot3VectorTimesScaledVector	LEN-DIFF-AFTER-NOPS(>8)	328	412
+Inst__collapseThreeComponentSumToDot3	LEN-DIFF-AFTER-NOPS(>8)	560	680
+Inst__replaceDuplicateInst	LEN-DIFF-AFTER-NOPS(3-8)	258	261
+Inst__reassociate_14e6e4	LEN-DIFF-AFTER-NOPS(>8)	168	184
+Inst__swapSharedTermBetweenUses	LEN-DIFF-AFTER-NOPS(>8)	655	744
+Inst__findReassociatePair	LEN-DIFF-AFTER-NOPS(3-8)	241	248
+Inst__reassociate_150b94	LEN-DIFF-AFTER-NOPS(>8)	105	114
+Inst__collapseAddOfScaledMov	LEN-DIFF-AFTER-NOPS(3-8)	376	379
+Inst__mergeSplatSourceInsts_00151370	LEN-DIFF-AFTER-NOPS(>8)	335	451
+Inst__mergeSplatSourceInsts_00151a74	LEN-DIFF-AFTER-NOPS(>8)	474	655
+Inst__mergeSplatSourceInsts_001524b8	LEN-DIFF-AFTER-NOPS(>8)	412	670
+Inst__mergeAddWithSharedConstant_00152ea8	LEN-DIFF-AFTER-NOPS(>8)	1180	1443
+Inst__mergeMulWithSharedConstant_001541f0	LEN-DIFF-AFTER-NOPS(>8)	533	824
+Inst__mergeComponentMovsIntoCnd	LEN-DIFF-AFTER-NOPS(>8)	226	439
+Inst__threeSourcesAreRegisters_0015546c	LEN-DIFF-AFTER-NOPS(>8)	122	137
+Inst__mergeMinMaxWithSource_00155654	LEN-DIFF-AFTER-NOPS(3-8)	259	253
+Inst__collapseAlgebraic_00155a60	LEN-DIFF-AFTER-NOPS(>8)	514	1198
+Inst__destSelectsCompatible	LEN-DIFF-AFTER-NOPS(1-2)	36	35
+Inst__collapseAssociativeChain_00156d48	LEN-DIFF-AFTER-NOPS(3-8)	894	901
+Inst__distributeSplatOperand_00157b78	LEN-DIFF-AFTER-NOPS(3-8)	293	286
+Inst__canShiftTargetField	LEN-DIFF-AFTER-NOPS(3-8)	150	147
+Inst__collapseAlgebraic_00158264	LEN-DIFF-AFTER-NOPS(>8)	207	475
+Inst__shiftTargetField	LEN-DIFF-AFTER-NOPS(3-8)	124	130
+Inst__distributeResultScale	LEN-DIFF-AFTER-NOPS(3-8)	606	610
+Inst__foldCndWithConstantCondition	LEN-DIFF-AFTER-NOPS(1-2)	105	103
+Inst__normalizeCompareOpcode	LEN-DIFF-AFTER-NOPS(3-8)	241	244
+Inst__foldCompareChain_00159b58	LEN-DIFF-AFTER-NOPS(>8)	711	741
+Inst__takeOutCommonFactor	LEN-DIFF-AFTER-NOPS(>8)	902	979
+Inst__foldMovIntoProducer	LEN-DIFF-AFTER-NOPS(>8)	261	270
+Inst__matchScaledSource	LEN-DIFF-AFTER-NOPS(3-8)	243	251
+Inst__mergeAddAndMadSharedOperands	LEN-DIFF-AFTER-NOPS(3-8)	613	608
+Inst__collapseAlgebraic_0015c6d4	LEN-DIFF-AFTER-NOPS(>8)	503	513
+Inst__collapseAlgebraic_0015ceb0	LEN-DIFF-AFTER-NOPS(>8)	930	1131
+Inst__collapseMulOfExps	LEN-DIFF-AFTER-NOPS(>8)	150	237
+Inst__collapseClampToSaturate	LEN-DIFF-AFTER-NOPS(>8)	193	374
+Inst__tryMix	LEN-DIFF-AFTER-NOPS(>8)	174	642
+Inst__insertMovForExtraSource_0015f44c	LEN-DIFF-AFTER-NOPS(>8)	644	987
+Inst__foldProducerIntoConsumer	LEN-DIFF-AFTER-NOPS(>8)	740	754
+Inst__foldPowOfConstant	LEN-DIFF-AFTER-NOPS(>8)	516	565
+Inst__mergeSplatSourceInsts_00161748	LEN-DIFF-AFTER-NOPS(3-8)	672	677
+Inst__mergeSplatSourceInsts_001621c8	LEN-DIFF-AFTER-NOPS(>8)	601	697
+Inst__collapseIntoExtraSourceDispatch	SAME-LEN-AFTER-NOPS(5+ diffs)	79	79
+Inst__collapseWithChainedSource	SAME-LEN-AFTER-NOPS(5+ diffs)	383	383
+Inst__tryCollapseSimilar	LEN-DIFF-AFTER-NOPS(3-8)	32	40
+Inst__hoistScalarMulOutOfDot	LEN-DIFF-AFTER-NOPS(3-8)	327	324
+Inst__mergeMovAndMadByLanes	LEN-DIFF-AFTER-NOPS(>8)	966	993
+Scheduler__compareNodes	LEN-DIFF-AFTER-NOPS(1-2)	114	115
+Scheduler__updateFetchBatchMode	LEN-DIFF-AFTER-NOPS(1-2)	78	77
+Scheduler__getDependencyLatency	LEN-DIFF-AFTER-NOPS(1-2)	81	80
+Program__findOrInsertEquivalentInst	LEN-DIFF-AFTER-NOPS(3-8)	97	93
+Scheduler__assignFreshVirtualRegister	LEN-DIFF-AFTER-NOPS(1-2)	96	95
+Scheduler__addDataDependencyEdge	LEN-DIFF-AFTER-NOPS(>8)	112	123
+Scheduler__createNode	LEN-DIFF-AFTER-NOPS(>8)	126	151
+Scheduler__copyFetchInEdge	LEN-DIFF-AFTER-NOPS(1-2)	114	113
+Scheduler__hasOtherFlaggedProducer	LEN-DIFF-AFTER-NOPS(3-8)	103	107
+Scheduler__isNodeReady	LEN-DIFF-AFTER-NOPS(3-8)	85	88
+Scheduler__freeNodes	LEN-DIFF-AFTER-NOPS(>8)	256	276
+SchedNode__getLastConsumerCycle	LEN-DIFF-AFTER-NOPS(3-8)	61	64
+Scheduler__createCopyNode	SAME-LEN-AFTER-NOPS(5+ diffs)	54	54
+Scheduler__addOperandDependencyEdges	LEN-DIFF-AFTER-NOPS(>8)	582	623
+Scheduler__transformDotProduct	LEN-DIFF-AFTER-NOPS(>8)	667	909
+Scheduler__packDotProductCandidates	LEN-DIFF-AFTER-NOPS(>8)	170	187
+Scheduler__allocateRegisterForNode	LEN-DIFF-AFTER-NOPS(>8)	277	266
+Scheduler__releaseOperandsOfIssuedNode	LEN-DIFF-AFTER-NOPS(3-8)	379	382
+Scheduler__issueNode	LEN-DIFF-AFTER-NOPS(3-8)	98	101
+Scheduler__tryReuseAddressRegister	LEN-DIFF-AFTER-NOPS(>8)	499	536
+Scheduler__tryReuseLoopIndexLoad	LEN-DIFF-AFTER-NOPS(>8)	149	158
+Scheduler__enqueueReadyNode	LEN-DIFF-AFTER-NOPS(3-8)	134	128
+Scheduler__onNodeReady	LEN-DIFF-AFTER-NOPS(3-8)	71	74
+Scheduler__scheduleCycle	LEN-DIFF-AFTER-NOPS(3-8)	143	150
+Scheduler__updateSuccessorsAfterIssue	LEN-DIFF-AFTER-NOPS(3-8)	117	124
+Scheduler__issueDeadNode	LEN-DIFF-AFTER-NOPS(1-2)	51	52
+Scheduler__scheduleBlock	LEN-DIFF-AFTER-NOPS(>8)	544	565
+pass_sched_preprocess_and_schedule_inst	LEN-DIFF-AFTER-NOPS(>8)	102	468
+Scheduler__run	LEN-DIFF-AFTER-NOPS(3-8)	50	56
+SchedModel__countIssuedNode	SAME-LEN-AFTER-NOPS(5+ diffs)	45	45
+SchedModel__uncountNode	SAME-LEN-AFTER-NOPS(5+ diffs)	54	54
+ResourceModel__vslot25	LEN-DIFF-AFTER-NOPS(1-2)	44	46
+ResourceModel__vslot32	LEN-DIFF-AFTER-NOPS(3-8)	24	32
+ResourceModel__vslot11	LEN-DIFF-AFTER-NOPS(3-8)	44	40
+Inst__insertMovForOperand	LEN-DIFF-AFTER-NOPS(>8)	150	140
+ThreadModel__vslot4	LEN-DIFF-AFTER-NOPS(1-2)	104	106
+ValueKey__anyLaneKeysEqual	LEN-DIFF-AFTER-NOPS(1-2)	27	28
+ValueKey__maybeRefineSources	SAME-LEN-AFTER-NOPS(5+ diffs)	26	26
+KeyLaneTable__eqKeys	LEN-DIFF-AFTER-NOPS(3-8)	83	79
+ValueKey__initResultLaneValues	LEN-DIFF-AFTER-NOPS(1-2)	31	30
+ValueKey__producerIsOpcode2aFlagged	SAME-LEN-AFTER-NOPS(5+ diffs)	24	24
+ValueKey__rewriteDuplicateLanesAsMov	LEN-DIFF-AFTER-NOPS(3-8)	83	79
+ValueKey__computeSwizzleTo	LEN-DIFF-AFTER-NOPS(1-2)	49	47
+Compiler__findInPtrSet	LEN-DIFF-AFTER-NOPS(3-8)	12	5
+Compiler__exprRecordForValueNumber	LEN-DIFF-AFTER-NOPS(3-8)	16	9
+ValueKey__canonicalizeCommutativeOperands	LEN-DIFF-AFTER-NOPS(1-2)	39	41
+ValueKey__markRegisterLiveInBlock	LEN-DIFF-AFTER-NOPS(3-8)	76	79
+ValueKey__allRowsUniform	LEN-DIFF-AFTER-NOPS(1-2)	44	45
+ValueKey__eliminateTrivialInst	LEN-DIFF-AFTER-NOPS(3-8)	71	66
+ValueKey__tryMergeDestWith	LEN-DIFF-AFTER-NOPS(3-8)	70	67
+ValueKey__fillSourceLaneUsage	LEN-DIFF-AFTER-NOPS(1-2)	51	52
+ValueKey__laneFlagsAllowDest	LEN-DIFF-AFTER-NOPS(1-2)	40	39
+Program__eliminateRedundantInst	LEN-DIFF-AFTER-NOPS(>8)	81	90
+ValueKey__rewriteAsSwizzleMov	LEN-DIFF-AFTER-NOPS(1-2)	77	79
+ValueKey__fill	LEN-DIFF-AFTER-NOPS(>8)	420	434
+ValueKey__simplifyAll	LEN-DIFF-AFTER-NOPS(1-2)	54	55
+Compiler__findInScopes40c	LEN-DIFF-AFTER-NOPS(1-2)	49	50
+Compiler__findInScopes408	LEN-DIFF-AFTER-NOPS(1-2)	49	50
+ValueKey__internScopedKey	LEN-DIFF-AFTER-NOPS(1-2)	110	111
+ValueKey__markUsesBetweenBlocks	SAME-LEN-AFTER-NOPS(5+ diffs)	119	119
+Compiler__findInScopes404	LEN-DIFF-AFTER-NOPS(1-2)	89	90
+Program__valueNumberInst	LEN-DIFF-AFTER-NOPS(3-8)	302	299
+ValueKey__callTargetHook12c	LEN-DIFF-AFTER-NOPS(1-2)	8	7
+ValueKey__rowLanesAllEqual	LEN-DIFF-AFTER-NOPS(>8)	36	26
+ValueKey__setRowLiteral	SAME-LEN-AFTER-NOPS(1-4 diffs)	16	16
+ValueKey__markUnsetLanesUnknown	LEN-DIFF-AFTER-NOPS(1-2)	36	37
+ValueKey__replaceWithMovIfZero	SAME-LEN-AFTER-NOPS(5+ diffs)	28	28
+ValueKey__allRowsKnown	LEN-DIFF-AFTER-NOPS(1-2)	43	44
+ValueKey__findKnownRowRecord	LEN-DIFF-AFTER-NOPS(1-2)	32	30
+ValueKey__getRowLaneValue	SAME-LEN-AFTER-NOPS(5+ diffs)	40	40
+ValueKey__evaluateConstantInst	LEN-DIFF-AFTER-NOPS(3-8)	107	111
+ValueKey__evaluateConstantLane	LEN-DIFF-AFTER-NOPS(3-8)	75	79
+ValueKey__laneRelationHoldsOnWrittenLanes_176f44	LEN-DIFF-AFTER-NOPS(1-2)	36	37
+ValueKey__laneRelationHoldsOnWrittenLanes_176fd4	LEN-DIFF-AFTER-NOPS(1-2)	36	37
+ValueKey__createLaneRecordsKind20	LEN-DIFF-AFTER-NOPS(1-2)	56	57
+ValueKey__canonicalizeCompareCondition	LEN-DIFF-AFTER-NOPS(3-8)	102	96
+ValueKey__createLaneRecordsForScaledOutput	LEN-DIFF-AFTER-NOPS(1-2)	68	69
+ValueKey__createLaneRecordsKind28	LEN-DIFF-AFTER-NOPS(1-2)	56	57
+ValueKey__cancelNegatedSourcePair	SAME-LEN-AFTER-NOPS(5+ diffs)	31	31
+ValueKey__insertMovOfOperandLane_177b4c	LEN-DIFF-AFTER-NOPS(3-8)	97	93
+ValueKey__insertMovOfReplacementLane	LEN-DIFF-AFTER-NOPS(3-8)	81	77
+ValueKey__insertBinaryOfOperandsLane	LEN-DIFF-AFTER-NOPS(3-8)	132	128
+ValueKey__insertMovOfOperandLane	LEN-DIFF-AFTER-NOPS(3-8)	96	92
+ValueKey__evaluateConstantInstruction	LEN-DIFF-AFTER-NOPS(3-8)	101	105
+ValueKey__classifyLaneRangeClass	LEN-DIFF-AFTER-NOPS(>8)	164	194
+ValueKey__classifyLaneCompareClass	LEN-DIFF-AFTER-NOPS(>8)	177	217
+ValueKey__sourcesHaveNoModifiers	LEN-DIFF-AFTER-NOPS(3-8)	42	46
+ValueKey__sourceSignKnown	LEN-DIFF-AFTER-NOPS(1-2)	33	31
+ValueKey__singleLaneValueNumber	LEN-DIFF-AFTER-NOPS(3-8)	61	57
+ValueKey__dotOperandSplatValue	LEN-DIFF-AFTER-NOPS(3-8)	70	66
+ValueKey__refreshExprRecordForOperand	LEN-DIFF-AFTER-NOPS(3-8)	53	57
+ValueKey__insertTempCopyOfOperand	LEN-DIFF-AFTER-NOPS(>8)	60	103
+ValueKey__operandDefinitionIsFlagBit8	LEN-DIFF-AFTER-NOPS(1-2)	58	60
+ValueKey__findLaneWithSameValue	LEN-DIFF-AFTER-NOPS(>8)	140	150
+ValueKey__operandLanesEqual	LEN-DIFF-AFTER-NOPS(3-8)	114	117
+ValueKey__foldCompareSameSourcesValueNumber	LEN-DIFF-AFTER-NOPS(1-2)	46	44
+ValueKey__forwardSelectedSourceByPositive	LEN-DIFF-AFTER-NOPS(1-2)	61	62
+ValueKey__allOperandLanesEqual	LEN-DIFF-AFTER-NOPS(1-2)	34	33
+Inst__allWrittenLanesSatisfy	LEN-DIFF-AFTER-NOPS(1-2)	31	32
+ValueKey__forwardAddendIfMultiplicandZero	LEN-DIFF-AFTER-NOPS(1-2)	49	48
+ValueKey__forwardOtherSourceIfOne	LEN-DIFF-AFTER-NOPS(1-2)	63	64
+ValueKey__setLiteralVec4Operand	LEN-DIFF-AFTER-NOPS(3-8)	71	79
+ValueKey__setLiteralOperandsForOpcode	LEN-DIFF-AFTER-NOPS(3-8)	80	77
+ValueKey__foldCompareOfFloatConstants	LEN-DIFF-AFTER-NOPS(1-2)	221	220
+ValueKey__foldEqualSourcesCompareToLiteralOperands	LEN-DIFF-AFTER-NOPS(3-8)	87	84
+ValueKey__foldCompareAgainstZero	LEN-DIFF-AFTER-NOPS(3-8)	170	165
+ValueKey__foldDotPowerOfTwoIntoOutputScale	LEN-DIFF-AFTER-NOPS(3-8)	118	115
+ValueKey__insertSplatMov	LEN-DIFF-AFTER-NOPS(1-2)	65	64
+ValueKey__setOperandFromValueKey	LEN-DIFF-AFTER-NOPS(>8)	43	69
+ValueKey__commonLaneValue_17af58	LEN-DIFF-AFTER-NOPS(1-2)	50	52
+ValueKey__sourceDefinedByUniformSelect	LEN-DIFF-AFTER-NOPS(3-8)	67	64
+ValueKey__mixLiteralSources	LEN-DIFF-AFTER-NOPS(>8)	528	596
+ValueKey__rewriteUniformSwizzle	LEN-DIFF-AFTER-NOPS(1-2)	187	189
+ValueKey__rewriteAsMovOfOperandLane	LEN-DIFF-AFTER-NOPS(>8)	97	122
+ValueKey__foldDot3SingleLaneSource	LEN-DIFF-AFTER-NOPS(3-8)	98	101
+ValueKey__rewriteAsMovOfOperand	LEN-DIFF-AFTER-NOPS(>8)	89	116
+ValueKey__foldModifierDifferenceIntoSource2	LEN-DIFF-AFTER-NOPS(1-2)	79	81
+ValueKey__foldCompareAgainstZeroToSource	LEN-DIFF-AFTER-NOPS(3-8)	101	97
+ValueKey__foldMulByPlusMinusOne	LEN-DIFF-AFTER-NOPS(1-2)	69	68
+ValueKey__foldMinOfConstants	LEN-DIFF-AFTER-NOPS(3-8)	129	124
+ValueKey__foldMaxOfConstants	LEN-DIFF-AFTER-NOPS(3-8)	129	124
+ValueKey__foldAddOfZeroSource	LEN-DIFF-AFTER-NOPS(1-2)	48	46
+ValueKey__rewriteAsMovOfReplacement	LEN-DIFF-AFTER-NOPS(>8)	71	125
+ValueKey__rewriteAsMovOfValueKey	LEN-DIFF-AFTER-NOPS(>8)	92	118
+ValueKey__rewriteAsMovOfVec4Constant	LEN-DIFF-AFTER-NOPS(>8)	49	100
+ValueKey__foldCompareSameSourcesToConstant	LEN-DIFF-AFTER-NOPS(1-2)	58	56
+ValueKey__foldMulByZero	SAME-LEN-AFTER-NOPS(5+ diffs)	37	37
+ValueKey__replaceWithLaneConstants	LEN-DIFF-AFTER-NOPS(3-8)	195	199
+ValueKey__foldCompareOfConstants	LEN-DIFF-AFTER-NOPS(3-8)	137	133
+ValueKey__evaluateLaneConstants	LEN-DIFF-AFTER-NOPS(3-8)	276	273
+ValueKey__rewriteAsMovOfOperandWithScale	LEN-DIFF-AFTER-NOPS(>8)	67	111
+ValueKey__foldMulPowerOfTwoIntoOutputScale	LEN-DIFF-AFTER-NOPS(3-8)	81	86
+ValueKey__foldEqualSourcesIntoOutputScale	LEN-DIFF-AFTER-NOPS(3-8)	47	50
+ValueKey__rewriteAsBinaryOfOperands	LEN-DIFF-AFTER-NOPS(>8)	87	146
+ValueKey__foldMadZeroAddend	SAME-LEN-AFTER-NOPS(5+ diffs)	28	28
+ValueKey__splitMadIntoMulAdd	LEN-DIFF-AFTER-NOPS(>8)	151	243
+ValueKey__rewriteAsAdd	LEN-DIFF-AFTER-NOPS(>8)	127	167
+ValueKey__foldDotOfSplatsIntoAdd	LEN-DIFF-AFTER-NOPS(>8)	117	226
+ValueKey__foldMulOfConstants	LEN-DIFF-AFTER-NOPS(>8)	128	139
+ValueKey__foldMinMaxOfNegatedPair	LEN-DIFF-AFTER-NOPS(1-2)	103	102
+ValueKey__splitDestinationToTemp	LEN-DIFF-AFTER-NOPS(1-2)	122	120
+ValueKey__splitDestinationIfEligible	SAME-LEN-AFTER-NOPS(5+ diffs)	24	24
+ValueKey__simplifyInstruction	LEN-DIFF-AFTER-NOPS(3-8)	462	458
+ValueKey__createLaneRecordsByOpcode	LEN-DIFF-AFTER-NOPS(>8)	222	192
+ValueKey__canonicalizeConstantSources	LEN-DIFF-AFTER-NOPS(>8)	376	367
+ValueKey__simplifyModifiersAndAddressing	LEN-DIFF-AFTER-NOPS(>8)	618	1070
+Block__flattenAndRebuildAddMulTree	LEN-DIFF-AFTER-NOPS(>8)	55	1752
+ObjectVector__freeAllElements	LEN-DIFF-AFTER-NOPS(3-8)	53	59
+Block__rebuildAddMulTreesWhereProfitable	LEN-DIFF-AFTER-NOPS(>8)	288	300
+pass_height_reduction	LEN-DIFF-AFTER-NOPS(>8)	36	102
+pass_minreg_order	LEN-DIFF-AFTER-NOPS(1-2)	70	68
+ObjectVector__allSatisfyPredicate24	LEN-DIFF-AFTER-NOPS(1-2)	58	57
+Inst__splitAndMerge	LEN-DIFF-AFTER-NOPS(3-8)	93	98
+IRInst__foldResultScaleIntoUsers	LEN-DIFF-AFTER-NOPS(>8)	610	735
+Inst__tryDp3Add	LEN-DIFF-AFTER-NOPS(>8)	160	244
+Inst__foldProducerIntoOperand	LEN-DIFF-AFTER-NOPS(3-8)	475	470
+Inst__mergeSourceInstructions	LEN-DIFF-AFTER-NOPS(>8)	350	390
+Inst__foldSourceProducerIntoConsumer	LEN-DIFF-AFTER-NOPS(3-8)	704	699
+Inst__foldSelectIntoUsers	LEN-DIFF-AFTER-NOPS(>8)	499	509
+Inst__r300Peephole_1882a4	LEN-DIFF-AFTER-NOPS(3-8)	102	110
+KhanPs__peepholeCombine	LEN-DIFF-AFTER-NOPS(>8)	332	348
+Inst__movAndShiftUseVector	LEN-DIFF-AFTER-NOPS(3-8)	302	310
+KhanPs__vslot27_optimizeInstruction	LEN-DIFF-AFTER-NOPS(1-2)	64	65
+KhanVs__peepholeCombine	LEN-DIFF-AFTER-NOPS(>8)	320	371
+KhanVs__vslot27_optimizeInstruction	SAME-LEN-AFTER-NOPS(5+ diffs)	29	29
+SchedModel__fitsConstantLimit	LEN-DIFF-AFTER-NOPS(1-2)	91	92
+SchedModel__assignConstantSelectors	LEN-DIFF-AFTER-NOPS(3-8)	142	139
+R300SchedModel__vslot28	LEN-DIFF-AFTER-NOPS(>8)	58	556
+R300SchedModel__vslot16	LEN-DIFF-AFTER-NOPS(1-2)	301	300
+PackNode__clearSlotRangeAndReassign	LEN-DIFF-AFTER-NOPS(>8)	294	304
+R300SchedModel__vslot11	LEN-DIFF-AFTER-NOPS(>8)	222	244
+PackState__placeSourcesRecursive	LEN-DIFF-AFTER-NOPS(3-8)	333	325
+ConstantSlots__tryAddToRow	LEN-DIFF-AFTER-NOPS(1-2)	99	98
+ConstantSlots__tryAssignPair	LEN-DIFF-AFTER-NOPS(3-8)	364	367
+PackState__tryPlaceInstructionSources	LEN-DIFF-AFTER-NOPS(>8)	357	377
+R300SchedModel__tryRewriteConsumerSelects	LEN-DIFF-AFTER-NOPS(>8)	420	439
+R520SchedModel__vslot4_addInstruction	LEN-DIFF-AFTER-NOPS(1-2)	76	77
+R520SchedModel__vslot3_canAddInstruction	SAME-LEN-AFTER-NOPS(5+ diffs)	70	70
+R300VSchedModel__vslot13	SAME-LEN-AFTER-NOPS(5+ diffs)	27	27
+R300VSchedModel__vslot14	LEN-DIFF-AFTER-NOPS(3-8)	87	84
+R300VSchedModel__vslot17	LEN-DIFF-AFTER-NOPS(3-8)	243	247
+R300VSchedModel__vslot27	LEN-DIFF-AFTER-NOPS(>8)	314	580
+R300VSchedModel__vslot19	LEN-DIFF-AFTER-NOPS(1-2)	181	182
+R300VSchedModel__vslot12	LEN-DIFF-AFTER-NOPS(3-8)	103	100
+FudoPs__vslot85_findOrEncodeConstantVector	LEN-DIFF-AFTER-NOPS(1-2)	86	84
+FudoPs__vslot59_tryEncodeSourceConstant	LEN-DIFF-AFTER-NOPS(3-8)	79	86
+FudoPs__createSchedModels	LEN-DIFF-AFTER-NOPS(3-8)	49	43
+Inst__rewriteSetOpcodesWithLiterals	LEN-DIFF-AFTER-NOPS(>8)	254	378
+R520SchedModel__vslot21	LEN-DIFF-AFTER-NOPS(1-2)	28	29
+FudoPs__vslot29_convertInnerIfsToPredicates	LEN-DIFF-AFTER-NOPS(1-2)	35	33
+TypedValueArray__createWrapping	LEN-DIFF-AFTER-NOPS(>8)	19	29
+Arena__bytesInUse	LEN-DIFF-AFTER-NOPS(1-2)	19	21
+DList__count	LEN-DIFF-AFTER-NOPS(1-2)	11	10
+Vector__shellSort	LEN-DIFF-AFTER-NOPS(>8)	70	57
+Vector__removeValue	LEN-DIFF-AFTER-NOPS(3-8)	31	26
+R300MachineAssembler__rgbSelectForSrcpSwizzle	LEN-DIFF-AFTER-NOPS(3-8)	65	58
+R300MachineAssembler__rgbSelectForAlphaSource	LEN-DIFF-AFTER-NOPS(3-8)	28	25
+R300MachineAssembler__rgbSelectForSourceSwizzle	LEN-DIFF-AFTER-NOPS(3-8)	84	77
+R300MachineAssembler__writeHeaderRecord	LEN-DIFF-AFTER-NOPS(3-8)	38	45
+R300MachineAssembler__vslot5_beginProgram	LEN-DIFF-AFTER-NOPS(3-8)	59	55
+R300MachineAssembler__noteFetchTextureUnit	LEN-DIFF-AFTER-NOPS(1-2)	32	31
+R300MachineAssembler__setAluSourceSelectsAndModifiers	LEN-DIFF-AFTER-NOPS(>8)	160	151
+R300MachineAssembler__create	LEN-DIFF-AFTER-NOPS(3-8)	24	20
+R300MachineAssembler__assembleBlock	LEN-DIFF-AFTER-NOPS(3-8)	413	416
+R300MachineAssembler__classifyAluOperation	LEN-DIFF-AFTER-NOPS(>8)	168	198
+R300MachineAssembler__rgbSelectForLiteralFloat	LEN-DIFF-AFTER-NOPS(3-8)	58	55
+R300MachineAssembler__alphaSelectForLiteralFloat	LEN-DIFF-AFTER-NOPS(3-8)	58	55
+R300VMachineAssembler__nextInstruction	LEN-DIFF-AFTER-NOPS(3-8)	14	10
+vsSourceSelectForConstant	LEN-DIFF-AFTER-NOPS(>8)	48	31
+R300VMachineAssembler__vslot43_beginLoop	SAME-LEN-AFTER-NOPS(5+ diffs)	32	32
+R300VMachineAssembler__vslot45_endLoop	LEN-DIFF-AFTER-NOPS(>8)	40	49
+R300VMachineAssembler__vslot28_assembleChildOrFail	SAME-LEN-AFTER-NOPS(5+ diffs)	25	25
+R300VMachineAssembler__vslot38_appendCallEntry	SAME-LEN-AFTER-NOPS(5+ diffs)	30	30
+R300VMachineAssembler__init	SAME-LEN-AFTER-NOPS(5+ diffs)	82	82
+R300VMachineAssembler__vslot6_setLoopStack	LEN-DIFF-AFTER-NOPS(1-2)	34	33
+R300VMachineAssembler__vslot30_assembleBlockThenSlot40	SAME-LEN-AFTER-NOPS(5+ diffs)	22	22
+R300VMachineAssembler__vslot37_patchControlFlowTarget	SAME-LEN-AFTER-NOPS(5+ diffs)	63	63
+R300VMachineAssembler__findFoldableMovePair	LEN-DIFF-AFTER-NOPS(3-8)	227	233
+R300VMachineAssembler__assembleBlock	LEN-DIFF-AFTER-NOPS(3-8)	182	186
+R300VMachineAssembler__vslot39_appendBranchEntry	SAME-LEN-AFTER-NOPS(5+ diffs)	48	48
+R300VMachineAssembler__vslot29_endIfBlock	LEN-DIFF-AFTER-NOPS(1-2)	45	46
+R300VMachineAssembler__create	LEN-DIFF-AFTER-NOPS(3-8)	24	20
+R300VMachineAssembler__encodeDestinationWord	LEN-DIFF-AFTER-NOPS(>8)	399	415
+R300VMachineAssembler__encodeSourceOperand	LEN-DIFF-AFTER-NOPS(>8)	594	925
+R300VMachineAssembler__encodeDualMathOperands	LEN-DIFF-AFTER-NOPS(>8)	479	629
+R300VMachineAssembler__getOrAllocateScratchRegister	SAME-LEN-AFTER-NOPS(5+ diffs)	17	17
+R520VMachineAssembler__getOrCreateConstantZeroInst	LEN-DIFF-AFTER-NOPS(3-8)	29	34
+R520VMachineAssembler__vslot37_closeConditional	LEN-DIFF-AFTER-NOPS(3-8)	132	129
+R520VMachineAssembler__vslot30_assembleBlockThenSlot40	LEN-DIFF-AFTER-NOPS(1-2)	26	25
+R520VMachineAssembler__init	LEN-DIFF-AFTER-NOPS(1-2)	45	47
+R520VMachineAssembler__create	LEN-DIFF-AFTER-NOPS(3-8)	24	20
+R520VMachineAssembler__vslot28_assembleIfEnd	LEN-DIFF-AFTER-NOPS(1-2)	73	71
+R520VMachineAssembler__vslot31_assembleWithPredicateRestore	LEN-DIFF-AFTER-NOPS(3-8)	127	124
+R520VMachineAssembler__vslot6_setLoopStack	SAME-LEN-AFTER-NOPS(5+ diffs)	32	32
+R520VMachineAssembler__vslot24_assembleWithPredicateSet	LEN-DIFF-AFTER-NOPS(1-2)	172	173
+Compiler__selectLimitsForShaderKind	LEN-DIFF-AFTER-NOPS(1-2)	46	47
+R520MachineAssembler__vslot5_beginProgram	LEN-DIFF-AFTER-NOPS(3-8)	81	75
+R520MachineAssembler__setAlphaOpcode	LEN-DIFF-AFTER-NOPS(>8)	207	219
+R520MachineAssembler__vslot67_selectForConstantLanes	LEN-DIFF-AFTER-NOPS(1-2)	75	74
+R520MachineAssembler__vslot31_assembleChildrenAndMark	LEN-DIFF-AFTER-NOPS(1-2)	44	45
+R520MachineAssembler__vslot24_assembleWithTarget	LEN-DIFF-AFTER-NOPS(1-2)	54	56
+R520MachineAssembler__setRgbOpcode	LEN-DIFF-AFTER-NOPS(>8)	388	476
+R520MachineAssembler__vslot86_resolveSourceRegister	LEN-DIFF-AFTER-NOPS(3-8)	63	60
+R520MachineAssembler__vslot53_selectBitsForLiteralFloat	LEN-DIFF-AFTER-NOPS(3-8)	76	79
+R520MachineAssembler__vslot54_selectBitsForAlphaLiteral	LEN-DIFF-AFTER-NOPS(1-2)	56	54
+R520MachineAssembler__vslot66_selectBitsForLiteralLanes	LEN-DIFF-AFTER-NOPS(>8)	91	104
+R520MachineAssembler__vslot71_setAluSourceSelectsAndModifiers	LEN-DIFF-AFTER-NOPS(>8)	298	339
+evaluateConstantComparison	LEN-DIFF-AFTER-NOPS(3-8)	89	95
+R520MachineAssembler__vslot29_patchBranchTarget	SAME-LEN-AFTER-NOPS(5+ diffs)	36	36
+R520MachineAssembler__create	LEN-DIFF-AFTER-NOPS(3-8)	24	20
+R520MachineAssembler__vslot30_assembleThenTerminate	LEN-DIFF-AFTER-NOPS(1-2)	47	49
+R520MachineAssembler__vslot28_endLoop	LEN-DIFF-AFTER-NOPS(>8)	176	190
+R520MachineAssembler__emitConditionalBranch	LEN-DIFF-AFTER-NOPS(1-2)	62	61
+R520MachineAssembler__vslot32_assembleBranchEnd	LEN-DIFF-AFTER-NOPS(1-2)	40	42

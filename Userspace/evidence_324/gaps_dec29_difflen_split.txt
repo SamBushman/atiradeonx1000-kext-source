@@ -1,0 +1,10 @@
+GLDriver NOT-ESTABLISHED DIFF-LEN rows: 1261
+  416 LEN-DIFF-AFTER-NOPS(>8)
+  380 LEN-DIFF-AFTER-NOPS(3-8)
+  323 LEN-DIFF-AFTER-NOPS(1-2)
+  115 SAME-LEN-AFTER-NOPS(5+ diffs)
+   21 SAME-LEN-AFTER-NOPS(1-4 diffs)
+    6 NOP-ONLY
+
+Other NOT-ESTABLISHED GLDriver static classes (from proof_inputs/static/GLDriver.tsv): DIFF 175, IDENT-DATAREF 5, IDENT 3 (the 8 identical-instruction rows are NOT-ESTABLISHED for reasons outside the static tier: callee/data conditions; next: per-row look).
+Note: the DIFF-LEN class of proof_static already strips trailing nops; a "length-only" class in the sense of padding is the NOP-ONLY row above (internal nops), only 6 rows. The large classes are real instruction-count differences (compiler scheduling/block layout), so they need SMT-with-calls-as-uninterpreted (leaf/loop-free first) or native differential evidence, not a static identity shortcut.
