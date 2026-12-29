@@ -1,0 +1,6 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+41000	_gleIsIndex	2f1ac	35070	20	n	i
+41011	_gleFPDisable	d231c	ed800	64	n	i
+41002	_glFinishFenceAPPLE_Exec	659ec	706f0	48	pn	i
+41014	_glIndexs_Exec	5daf8	67fd0	68	pn	i
+41013	_glTexCoord1i_Exec	93ffc	a6d50	80	pn	i
