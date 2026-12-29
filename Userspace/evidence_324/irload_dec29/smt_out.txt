@@ -1,0 +1,3 @@
+PROVED {'ctr': True, 'r1': True, 'r3': True, 'r4': True, 'r5': True, 'r12': True, 'r13': True, 'r14': True, 'r15': True, 'r16': True, 'r17': True, 'r18': True, 'r19': True, 'r20': True, 'r21': True, 'r22': True, 'r23': True, 'r24': True, 'r25': True, 'r26': True, 'r27': True, 'r28': True, 'r29': True, 'r30': True, 'r31': True, 'loads_same_order': True, 'load0': True, 'loadw0': True, 'load1': True, 'loadw1': True, 'load2': True, 'loadw2': True, 'load3': True, 'loadw3': True}
+volatile regs equal at tail (True=equal): {0: True, 2: False, 6: True, 7: True, 8: True, 9: False, 10: True, 11: True}
+mutants 28 survived 0
