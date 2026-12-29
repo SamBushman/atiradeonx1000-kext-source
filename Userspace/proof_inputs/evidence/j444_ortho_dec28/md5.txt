@@ -1,0 +1,6 @@
+06658839600ebf51db85b35715170c2c  h7_f444_oa/head.out
+06658839600ebf51db85b35715170c2c  h7_f444_ob/head.out
+8a41d5ff6f5fe6a5f1ce2e213716a650  h7_f444_oa/same.out
+8a41d5ff6f5fe6a5f1ce2e213716a650  h7_f444_ob/same.out
+c8bec8c31fc4e755a27961d911aa90f7  h7_f444_oa/rot.out
+c8bec8c31fc4e755a27961d911aa90f7  h7_f444_ob/rot.out
