@@ -1,0 +1,6 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+3001	LoopHeader__deleting_dtor	5	5	-	-
+3003	LoopFooter__deleting_dtor	5	5	-	-
+3009	LoopIndexedConstSet__deleting_dtor	3	3	-	-
+3011	LoopIndexedInputSet__deleting_dtor	3	3	-	-
+3013	LoopIndexedOutputSet__deleting_dtor	3	3	-	-
