@@ -1,0 +1,1 @@
+_gleFogExp2 typed d: 600 distinct trials, stock-normal 600, rot both-normal 600 distinct (1200 lines = 2 modes), 1/1 blocks, real/same DT 0. _gleSetEnable_TEXTURE_RECTANGLE_EXT fails blocks (3/5; 1ca88,1ca94 unhit), rot both-normal 431: not credited.

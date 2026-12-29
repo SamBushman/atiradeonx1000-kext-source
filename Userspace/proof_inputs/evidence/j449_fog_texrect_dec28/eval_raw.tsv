@@ -1,0 +1,3 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict	lines(trials,stock0,rotDT,rotboth)
+_gleFogExp2	600	0	600	0	600	600	1/1	-	PASS	1200,1200,1053,1053
+_gleSetEnable_TEXTURE_RECTANGLE_EXT	600	0	600	0	431	431	3/5	1ca88,1ca94	fail	600,600,431,431
