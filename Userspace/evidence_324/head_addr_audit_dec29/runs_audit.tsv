@@ -1,0 +1,449 @@
+run	corpus	rows	dash	addressed	eq_current_sym	ne_sym	no_symbol	layout	anchor
+gleng_plain27a	GLEngine	2654	0	2654	3	2651	0	OLDER	_gliAttachDrawable 107ad8 12e420
+gleng_plain27b	GLEngine	2654	0	2654	3	2651	0	OLDER	_gliAttachDrawable 107ad8 12e420
+gleng_ctx30	GLEngine	561	0	561	0	561	0	OLDER	_gliAttachDrawable 107ad8 12e420
+gleng_imp3_rd_a	GLEngine	186	0	186	0	186	0	OLDER	_gliAttachDrawable 107ad8 12e420
+gleng_imp3_rd_b	GLEngine	186	0	186	0	186	0	OLDER	_gliAttachDrawable 107ad8 12e420
+gleng_imp3_rg_a	GLEngine	186	0	186	0	186	0	OLDER	_gliAttachDrawable 107ad8 12e420
+gleng_imp3_rg_b	GLEngine	186	0	186	0	186	0	OLDER	_gliAttachDrawable 107ad8 12e420
+head_ga_rz	GA	11	0	11	11	0	0	CURRENT	_ATIRadeonX1000GAFactory 22d0 2a28
+head_ga_ctx	GA	13	0	13	13	0	0	CURRENT	_ATIRadeonX1000GAFactory 22d0 2a28
+head_ga_imp	GA	22	0	22	22	0	0	CURRENT	_ATIRadeonX1000GAFactory 22d0 2a28
+head_va_rz	VA	35	0	35	25	10	0	MIXED	_AVACreateRenderer 2100 14b4
+head_va_ctx	VA	11	0	11	11	0	0	CURRENT	_AVACreateRenderer 2100 14b4
+head_va_imp	VA	35	0	35	25	10	0	MIXED	_AVACreateRenderer 2100 14b4
+head_libgl_rz	libGL	1	0	1	1	0	0	CURRENT	_glAccum 92f2ab84 3ff0
+head_libgl_ctx	libGL	1	0	1	1	0	0	CURRENT	_glAccum 92f2ab84 3ff0
+head_libgl_imp	libGL	890	0	890	890	0	0	CURRENT	_glAccum 92f2ab84 3ff0
+head_ga_hand	GA	2	0	2	2	0	0	CURRENT	_ATIRadeonX1000GAFactory 22d0 2a28
+head_va_hand	VA	4	0	4	3	1	0	MIXED	_AVACreateRenderer 2100 14b4
+head_ga_rz_cov	GA	11	0	11	11	0	0	CURRENT	_ATIRadeonX1000GAFactory 22d0 2a28
+head_ga_ctx_cov	GA	13	0	13	13	0	0	CURRENT	_ATIRadeonX1000GAFactory 22d0 2a28
+head_ga_imp_cov	GA	22	0	22	22	0	0	CURRENT	_ATIRadeonX1000GAFactory 22d0 2a28
+head_ga_hand_cov	GA	2	0	2	2	0	0	CURRENT	_ATIRadeonX1000GAFactory 22d0 2a28
+head_va_rz_cov	VA	35	0	35	25	10	0	MIXED	_AVACreateRenderer 2100 14b4
+head_va_ctx_cov	VA	11	0	11	11	0	0	CURRENT	_AVACreateRenderer 2100 14b4
+head_va_imp_cov	VA	35	0	35	25	10	0	MIXED	_AVACreateRenderer 2100 14b4
+head_va_hand_cov	VA	4	0	4	3	1	0	MIXED	_AVACreateRenderer 2100 14b4
+solo_gldptr_imp_nameid	GLDriver	94	94	0	0	0	0	NO-ADDR	
+gleng_plain27_all	GLEngine	2654	0	2654	3	2651	0	OLDER	_gliAttachDrawable 107ad8 12e420
+solo_gldptr_ctx	GLDriver	718	718	0	0	0	0	NO-ADDR	
+gleng_plain60	GLEngine	1340	0	1340	2	1338	0	OLDER	_gliAttachDrawable 107ad8 12e420
+solo_gldptr_rz	GLDriver	1077	1077	0	0	0	0	NO-ADDR	
+gleng_jt60	GLEngine	35	0	35	0	35	0	OLDER	_gliAttachDrawable 107ad8 12e420
+gleng_ctx30_60	GLEngine	561	0	561	0	561	0	OLDER	_gliAttachDrawable 107ad8 12e420
+gleng_dir300_plain	GLEngine	104	0	104	0	104	0	OLDER	_gliAttachDrawable 107ad8 12e420
+gleng_dir300_ctx	GLEngine	47	0	47	0	47	0	OLDER	_gliAttachDrawable 107ad8 12e420
+gld_dir300_rz	GLDriver	118	0	118	0	118	0	OLDER	_gldAllocVertexBuffer 1b1e0 1b810
+glprog_g1_ctx	libGLProgrammability	16	16	0	0	0	0	NO-ADDR	
+glprogb7_inproc_rz	libGLProgrammability	698	698	0	0	0	0	NO-ADDR	
+glprogb7_inproc_ctx	libGLProgrammability	439	439	0	0	0	0	NO-ADDR	
+glprogb7_inproc_imp	libGLProgrammability	454	454	0	0	0	0	NO-ADDR	
+glprog_g3_rz	libGLProgrammability	4	4	0	0	0	0	NO-ADDR	
+glprog_g2_ctx	libGLProgrammability	8	8	0	0	0	0	NO-ADDR	
+glprog_g2_imp	libGLProgrammability	10	10	0	0	0	0	NO-ADDR	
+glprog_g2_rz	libGLProgrammability	2	2	0	0	0	0	NO-ADDR	
+glprog_d230_rz	libGLProgrammability	2	2	0	0	0	0	NO-ADDR	
+glprog_g2b_ctx	libGLProgrammability	4	4	0	0	0	0	NO-ADDR	
+glprog_g2b_imp	libGLProgrammability	5	5	0	0	0	0	NO-ADDR	
+glprog_gcall	libGLProgrammability	3	3	0	0	0	0	NO-ADDR	
+glprog_lat	libGLProgrammability	1	1	0	0	0	0	NO-ADDR	
+g11_plain27	GLEngine	85	0	85	31	54	0	MIXED	_gliAttachDrawable 107ad8 12b470
+g11_ctx30	GLEngine	113	0	113	38	75	0	MIXED	_gliAttachDrawable 107ad8 12b470
+gld_gld59	GLDriver	14	14	0	0	0	0	NO-ADDR	
+gld_gld59_nn	GLDriver	5	5	0	0	0	0	NO-ADDR	
+gld_gld59_nn2	GLDriver	2	2	0	0	0	0	NO-ADDR	
+gld_operand_nn	GLDriver	6	6	0	0	0	0	NO-ADDR	
+gld_dlist_nn	GLDriver	1	1	0	0	0	0	NO-ADDR	
+gld_dlist2_nn	GLDriver	2	2	0	0	0	0	NO-ADDR	
+gld_l3739_nn	GLDriver	2	2	0	0	0	0	NO-ADDR	
+gld_ffvp_nn	GLDriver	1	1	0	0	0	0	NO-ADDR	
+gld_gld59_init3	GLDriver	1	1	0	0	0	0	NO-ADDR	
+glp354_rz	libGLProgrammability	1	1	0	0	0	0	NO-ADDR	
+glp354_ctx	libGLProgrammability	1	1	0	0	0	0	NO-ADDR	
+glp354_imp	libGLProgrammability	1	1	0	0	0	0	NO-ADDR	
+g11_all_plain27	GLEngine	1383	1383	0	0	0	0	NO-ADDR	
+g11_all_ctx30	GLEngine	36	36	0	0	0	0	NO-ADDR	
+glprog_solver_p46	libGLProgrammability	37	37	0	0	0	0	NO-ADDR	
+glprog_solver_cu354	libGLProgrammability	20	20	0	0	0	0	NO-ADDR	
+g11_imp3_cov2	GLEngine	2	2	0	0	0	0	NO-ADDR	
+g11_img_valid	GLEngine	5	5	0	0	0	0	NO-ADDR	
+glp355b_iu	libGLProgrammability	1	1	0	0	0	0	NO-ADDR	
+glp_trvc	libGLProgrammability	5	5	0	0	0	0	NO-ADDR	
+glp_validc	libGLProgrammability	1	1	0	0	0	0	NO-ADDR	
+glp_m2c	libGLProgrammability	1	1	0	0	0	0	NO-ADDR	
+glp_pctc	libGLProgrammability	1	1	0	0	0	0	NO-ADDR	
+glp_h3xxA3	libGLProgrammability	91	91	0	0	0	0	NO-ADDR	
+glp_h3xxB3	libGLProgrammability	88	88	0	0	0	0	NO-ADDR	
+glp_valid2	libGLProgrammability	2	2	0	0	0	0	NO-ADDR	
+glp_trv2	libGLProgrammability	2	2	0	0	0	0	NO-ADDR	
+glp_valid2r	libGLProgrammability	1	1	0	0	0	0	NO-ADDR	
+glp_valid3	libGLProgrammability	1	1	0	0	0	0	NO-ADDR	
+glp_m23d	libGLProgrammability	3	3	0	0	0	0	NO-ADDR	
+glp_h3xxP1	libGLProgrammability	54	54	0	0	0	0	NO-ADDR	
+glp_h4P2	libGLProgrammability	45	45	0	0	0	0	NO-ADDR	
+gleng_p1a_b12	GLEngine	122	122	0	0	0	0	NO-ADDR	
+gleng_p1c_b12	GLEngine	10	10	0	0	0	0	NO-ADDR	
+gld_fi_dec19	GLDriver	3	3	0	0	0	0	NO-ADDR	
+gleng_p1b_b12	GLEngine	121	121	0	0	0	0	NO-ADDR	
+gleng_p2_05_b12	GLEngine	120	120	0	0	0	0	NO-ADDR	
+gleng_p2_09_b12	GLEngine	120	120	0	0	0	0	NO-ADDR	
+gleng_p2_12_b12	GLEngine	13	13	0	0	0	0	NO-ADDR	
+gleng_p2_13_b12	GLEngine	1	1	0	0	0	0	NO-ADDR	
+gleng_p2_14_b12	GLEngine	6	6	0	0	0	0	NO-ADDR	
+gleng_p2_01_b12	GLEngine	120	120	0	0	0	0	NO-ADDR	
+gleng_p2_10_b12	GLEngine	54	54	0	0	0	0	NO-ADDR	
+gleng_p2_02_b12	GLEngine	120	120	0	0	0	0	NO-ADDR	
+gleng_p2_06_b12	GLEngine	120	120	0	0	0	0	NO-ADDR	
+gleng_p2_16_b12	GLEngine	13	13	0	0	0	0	NO-ADDR	
+gleng_p2_17_b12	GLEngine	6	6	0	0	0	0	NO-ADDR	
+gleng_p2_07_b12	GLEngine	120	120	0	0	0	0	NO-ADDR	
+gleng_p2_03_b12	GLEngine	120	120	0	0	0	0	NO-ADDR	
+gleng_p2_08_b12	GLEngine	120	120	0	0	0	0	NO-ADDR	
+gleng_p2_04_b12	GLEngine	120	120	0	0	0	0	NO-ADDR	
+gleng_p2_15_b12	GLEngine	2	2	0	0	0	0	NO-ADDR	
+gleng_p2_11_b12	GLEngine	34	34	0	0	0	0	NO-ADDR	
+glp_h4P2s	libGLProgrammability	4	4	0	0	0	0	NO-ADDR	
+gleng_rr_g1_b12	GLEngine	70	70	0	0	0	0	NO-ADDR	
+gleng_rr_g2_b12	GLEngine	70	70	0	0	0	0	NO-ADDR	
+gleng_rr_g3_b12	GLEngine	70	70	0	0	0	0	NO-ADDR	
+gld_init3_h6b	GLDriver	1	1	0	0	0	0	NO-ADDR	
+vaga_rt_ga_rz	GA	2	2	0	0	0	0	NO-ADDR	
+vaga_rt_ga_imp	GA	1	1	0	0	0	0	NO-ADDR	
+vaga_rt_va_ctx	VA	2	2	0	0	0	0	NO-ADDR	
+vaga_rt_va_imp	VA	3	3	0	0	0	0	NO-ADDR	
+glp_rt_a_rz	libGLProgrammability	35	35	0	0	0	0	NO-ADDR	
+glp_rt_h4r3_rz	libGLProgrammability	3	3	0	0	0	0	NO-ADDR	
+glp_rt_h4r3_imp	libGLProgrammability	4	4	0	0	0	0	NO-ADDR	
+gld_rt2_rz	GLDriver	53	53	0	0	0	0	NO-ADDR	
+gld_rt2_ctx	GLDriver	4	4	0	0	0	0	NO-ADDR	
+gld_rt2_imp	GLDriver	20	20	0	0	0	0	NO-ADDR	
+gleng_rr_g4_b12	GLEngine	5	5	0	0	0	0	NO-ADDR	
+gleng_lx_sn	GLEngine	13	13	0	0	0	0	NO-ADDR	
+vaga_rt2_ga_rz	GA	1	1	0	0	0	0	NO-ADDR	
+vaga_rt2_va_rz	VA	2	2	0	0	0	0	NO-ADDR	
+vaga_rt2_va_ctx	VA	1	1	0	0	0	0	NO-ADDR	
+vaga_rt2_va_imp	VA	1	1	0	0	0	0	NO-ADDR	
+gleng_rp1_b12	GLEngine	7	7	0	0	0	0	NO-ADDR	
+vaga_rt3_va_rz	VA	2	2	0	0	0	0	NO-ADDR	
+gleng_rp2_b12	GLEngine	32	32	0	0	0	0	NO-ADDR	
+gleng_cctl_b12	GLEngine	1	1	0	0	0	0	NO-ADDR	
+gld_ks_h6	GLDriver	1	1	0	0	0	0	NO-ADDR	
+gleng_vc_b12	GLEngine	45	45	0	0	0	0	NO-ADDR	
+gleng_rp3_b12	GLEngine	3	3	0	0	0	0	NO-ADDR	
+glp_rt_b_rz	libGLProgrammability	13	13	0	0	0	0	NO-ADDR	
+gleng_h7_gle	GLEngine	5	0	5	5	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gld_h7_rz	GLDriver	3	3	0	0	0	0	NO-ADDR	
+gld_h7_sp_gld_updatetexturetargetdirtymask	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_sp_gld_resetprogramentrydefaults	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_sp_gld_removeprogramfromlist	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_sp_extvs_getsymbolstorageinfo	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_sp_gld_transformclipplanes	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_sp_r300vma_copycontrolflowtooutput	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_sp_r520ma_settexcompareflags	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_sp_extvs_preparehardwareprogram	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_sp_extvs_preparehardwareprogram_b	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_sp_irinst_query68andword4fnotmasked	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_sp_r300vma_assembleinstruction	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gleng_ov_trueext_dec20	GLEngine	4	4	0	0	0	0	NO-ADDR	
+gld_h7_sp2_dlist_pushback	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_sp2_dlist_pushfront	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_sp2_r300_setoutputdest	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_sp2_r300_settempdest	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_sp2_r520_vslot23	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_sp2_r520_vslot72	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_sp2_r520_vslot73	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_sp2_r520_vslot74	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gleng_h7_ov2	GLEngine	4	0	4	4	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gld_h7_sp2_lane_buildselect	GLDriver	1	0	1	0	0	1	OLDER	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_sp2_lane_clearset	GLDriver	1	0	1	0	0	1	OLDER	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_sp2_laneinfo_10e7b8	GLDriver	1	0	1	0	0	1	OLDER	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_sp2_laneinfo_10e814	GLDriver	1	0	1	0	0	1	OLDER	_gldAllocVertexBuffer 1b1e0 1b090
+va_h7_sp_deint_field_quad	VA	1	0	1	1	0	0	CURRENT	_AVACreateRenderer 2100 14b4
+va_h7_sp_textured_quad	VA	1	0	1	1	0	0	CURRENT	_AVACreateRenderer 2100 14b4
+gleng_h7_c3d	GLEngine	4	0	4	4	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_c3ub	GLEngine	3	0	3	3	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+va_h7_sp_clear_list_marker	VA	1	0	1	1	0	0	CURRENT	_AVACreateRenderer 2100 14b4
+gleng_h7_fam1	GLEngine	21	0	21	21	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_bulk0	GLEngine	5	0	5	5	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_deref31	GLEngine	18	0	18	18	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_f138	GLEngine	34	0	34	34	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_deref4b	GLEngine	4	0	4	4	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_deref7a	GLEngine	6	0	6	6	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gld_h7_f135_ValueKey	GLDriver	4	0	4	4	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gleng_h7_f161_00	GLEngine	35	0	35	35	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gld_h7_f159_Program	GLDriver	3	0	3	3	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f159_Block	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gleng_h7_pre162	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gld_h7_f159_Compiler	GLDriver	2	0	2	2	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f164_IRInst	GLDriver	8	0	8	8	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gleng_h7_f172_03	GLEngine	21	0	21	21	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_f172_00	GLEngine	32	0	32	32	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_f172_04	GLEngine	36	0	36	36	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_f172_01	GLEngine	13	0	13	13	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_f172_02	GLEngine	25	0	25	25	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gld_h7_f173_IRInst68	GLDriver	4	0	4	4	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gleng_h7_f176_00	GLEngine	7	0	7	7	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_f177_04	GLEngine	6	0	6	6	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gld_h7_f123_b0	GLDriver	7	0	7	7	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f123_b1	GLDriver	44	0	44	44	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f123_b2	GLDriver	4	0	4	4	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f123_b3	GLDriver	9	0	9	9	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f123_b4	GLDriver	8	0	8	8	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f123_b5	GLDriver	9	0	9	9	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+libgl_h7_f180_dyld	libGL	2	0	2	2	0	0	CURRENT	_glAccum 92f2ab84 3ff0
+gld_h7_f183_retv	GLDriver	12	0	12	12	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gleng_h7_f184_00	GLEngine	3	0	3	3	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gld_h7_f187_retv	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gleng_h7_f186_f138	GLEngine	17	0	17	17	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_f186_fam1	GLEngine	16	0	16	16	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_f186_e00	GLEngine	5	0	5	5	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gld_h7_f198_valuekey	GLDriver	2	0	2	2	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gleng_h7_f186_e04	GLEngine	9	0	9	9	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gld_h7_f196_centroid	GLDriver	2	0	2	2	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gleng_h7_rr10	GLEngine	10	0	10	10	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_rr00	GLEngine	26	0	26	26	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_rr01	GLEngine	16	0	16	16	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+glp_h7_f230_read9	libGLProgrammability	5	5	0	0	0	0	NO-ADDR	
+gld_h7_f245_compconst	GLDriver	2	0	2	2	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f252_compvec1	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f254A_comprot300	GLDriver	4	0	4	4	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f254B_comprot300	GLDriver	3	0	3	3	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gleng_h7_rr2g00	GLEngine	11	0	11	11	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_rr2g01	GLEngine	20	0	20	20	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_rr2g02	GLEngine	22	0	22	22	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_rr2g03	GLEngine	19	0	19	19	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gld_h7_f238_rr2g01	GLDriver	8	0	8	8	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f257X1_gen4	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f257X3_gen4	GLDriver	3	0	3	3	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gleng_h7_rr02	GLEngine	15	0	15	15	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_rr03	GLEngine	15	0	15	15	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_rr2g04	GLEngine	5	0	5	5	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_rr04	GLEngine	13	0	13	13	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_rr05	GLEngine	19	0	19	19	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+ga_h7_smp	GA	3	0	3	3	0	0	CURRENT	_ATIRadeonX1000GAFactory 22d0 2a28
+va_h7_smp	VA	6	0	6	5	1	0	MIXED	_AVACreateRenderer 2100 14b4
+gleng_h7_rr06	GLEngine	20	0	20	20	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_rr07	GLEngine	18	0	18	18	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_rr08	GLEngine	22	0	22	22	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gld_h7_smp226	GLDriver	4	0	4	4	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f260Y1	GLDriver	2	0	2	2	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f260Y2	GLDriver	2	0	2	2	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f260Y4	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f260Y5	GLDriver	2	0	2	2	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+ga_h7_j223_cov	GA	2	0	2	2	0	0	CURRENT	_ATIRadeonX1000GAFactory 22d0 2a28
+gld_h7_f222_FudoPs__dtor	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f222_KhanVs__getOpcodeTraits	GLDriver	2	0	2	2	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f222_R300SchedModel__dtor	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f222_scDumpShaderToString	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f216_rz600	GLDriver	3	0	3	3	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gleng_h7_rr09	GLEngine	13	0	13	13	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_sib_g00	GLEngine	8	0	8	8	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_sib_g01	GLEngine	2	0	2	2	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_sib_g02	GLEngine	2	0	2	2	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_sib_g03	GLEngine	2	0	2	2	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_sib_g04	GLEngine	2	0	2	2	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_sib_g05	GLEngine	4	0	4	4	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_sib_g07	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_sib_g08	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_sib_g09	GLEngine	2	0	2	2	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_sib_g11	GLEngine	2	0	2	2	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_sib_g13	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_sib_g15	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_sib_g16	GLEngine	2	0	2	2	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_sib_g17	GLEngine	2	0	2	2	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_sib_g21	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_sib_g23	GLEngine	2	0	2	2	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_sib_g24	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_sib_g25	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_sib_g26	GLEngine	2	0	2	2	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+va_h7_j290sib	VA	2	0	2	2	0	0	CURRENT	_AVACreateRenderer 2100 14b4
+gld_h7_j288B	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gleng_h7_rotfix	GLEngine	25	0	25	25	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_rotfixi	GLEngine	25	0	25	25	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_sibi_g00	GLEngine	8	0	8	8	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_sibi_g01	GLEngine	2	0	2	2	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_sibi_g02	GLEngine	2	0	2	2	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_sibi_g03	GLEngine	2	0	2	2	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_sibi_g04	GLEngine	2	0	2	2	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_sibi_g05	GLEngine	4	0	4	4	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_sibi_g07	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_sibi_g08	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_sibi_g09	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_sibi_g11	GLEngine	2	0	2	2	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_sibi_g13	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_sibi_g15	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_sibi_g16	GLEngine	2	0	2	2	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_sibi_g17	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_sibi_g21	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_sibi_g23	GLEngine	2	0	2	2	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_sibi_g24	GLEngine	2	0	2	2	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_sibi_g25	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_sibi_g26	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_sibi_g29	GLEngine	2	0	2	2	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_rr3_gle00	GLEngine	26	0	26	26	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gld_h7_j296rs	GLDriver	2	0	2	2	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gleng_h7_f310	GLEngine	14	0	14	14	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gld_h7_j314lane	GLDriver	7	0	7	0	0	7	OLDER	_gldAllocVertexBuffer 1b1e0 1b090
+gleng_h7_f297	GLEngine	36	0	36	36	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_rr3_gle01	GLEngine	26	0	26	26	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_rr3_gle02	GLEngine	27	0	27	27	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_rr3_gle03	GLEngine	34	0	34	34	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_rr3_gle04	GLEngine	22	0	22	22	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_rr3_gle05	GLEngine	38	0	38	38	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_rr3_gle06	GLEngine	37	0	37	37	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_rr3_gle07	GLEngine	32	0	32	32	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_rr3_gle08	GLEngine	27	0	27	27	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_rr3_gle09	GLEngine	21	0	21	21	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+glp_h7_f312_tpc	libGLProgrammability	1	1	0	0	0	0	NO-ADDR	
+gleng_h7_f333_um2	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_f333_um3	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gld_h7_f276_rr4	GLDriver	11	0	11	11	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+glp_h7_f335_rra2	libGLProgrammability	15	15	0	0	0	0	NO-ADDR	
+glp_h7_f336_rrb2	libGLProgrammability	18	18	0	0	0	0	NO-ADDR	
+glp_h7_f338_rrd2	libGLProgrammability	8	8	0	0	0	0	NO-ADDR	
+gleng_h7_f277_00	GLEngine	33	0	33	33	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+glp_h7_f343_h8p	libGLProgrammability	1	1	0	0	0	0	NO-ADDR	
+glp_h7_f344_h8n	libGLProgrammability	4	4	0	0	0	0	NO-ADDR	
+glp_h7_f343b_h8p	libGLProgrammability	1	1	0	0	0	0	NO-ADDR	
+glp_h7_f344b_h8n	libGLProgrammability	4	4	0	0	0	0	NO-ADDR	
+glp_h7_f345_h8s	libGLProgrammability	3	3	0	0	0	0	NO-ADDR	
+glp_h7_f337_rrc2	libGLProgrammability	12	12	0	0	0	0	NO-ADDR	
+glp_h7_f346_h8r	libGLProgrammability	4	4	0	0	0	0	NO-ADDR	
+glp_h7_f350_h8t	libGLProgrammability	1	1	0	0	0	0	NO-ADDR	
+gleng_h7_f347b_csoarb	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_f277_01	GLEngine	14	0	14	14	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_f277_02	GLEngine	22	0	22	22	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gld_h7_f286_z1	GLDriver	2	0	2	2	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gleng_h7_f355_ti	GLEngine	2	0	2	2	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_f277_04	GLEngine	36	0	36	36	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_f281_00	GLEngine	19	0	19	19	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gld_h7_f362_p1	GLDriver	2	0	2	2	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f362_p2	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f362_p3	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f362_p4	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gleng_h7_f363_le6	GLEngine	4	0	4	4	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_f360_02	GLEngine	3	0	3	3	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_f361_01	GLEngine	6	0	6	6	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_f361_02	GLEngine	3	0	3	3	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_f361_03	GLEngine	3	0	3	3	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_f361_04	GLEngine	0	0	0	0	0	0	NO-ADDR	_gliAttachDrawable 107ad8 12b470
+gld_h7_f304_sib_g07	GLDriver	2	0	2	2	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gleng_h7_f354_00_64220	GLEngine	7	0	7	7	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_f354_01_64220	GLEngine	10	0	10	10	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_f354_02_64220	GLEngine	6	0	6	6	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_f369_bva	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_f370_dl	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_f370_vl	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_f371_pa	GLEngine	2	0	2	2	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gleng_h7_f371_pb	GLEngine	2	0	2	2	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gld_h7_f372_endloop200	GLDriver	2	0	2	2	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f379_program13	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gleng_h7_f387_atr	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gld_h7_fj388_edd98	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_fj389_isPreassigned	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f390_isPreassigned	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gleng_h7_f381_03	GLEngine	8	0	8	8	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gld_h7_f396_vr	GLDriver	4	0	4	4	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f399_free_pin	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gleng_h7_f398_rot	GLEngine	3	0	3	3	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f402_00_64220	GLEngine	11	0	11	11	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f403_01	GLEngine	7	0	7	7	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f403_03	GLEngine	8	0	8	8	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f408_s46	GLEngine	13	0	13	13	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f410_s24i	GLEngine	4	0	4	4	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f413_cf00	GLEngine	10	0	10	10	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f412_fix9	GLEngine	7	0	7	7	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f413_cf01	GLEngine	0	0	0	0	0	0	NO-ADDR	_gliAttachDrawable 107ad8 12b470
+h7_f415_fix9typi	GLEngine	0	0	0	0	0	0	NO-ADDR	_gliAttachDrawable 107ad8 12b470
+h7_f417_cfc01	GLEngine	15	0	15	15	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f417_cfc02	GLEngine	19	0	19	19	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f419_cf4d	GLEngine	10	0	10	10	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f419_cf3e	GLEngine	0	0	0	0	0	0	NO-ADDR	_gliAttachDrawable 107ad8 12b470
+h7_f421_cfc02i	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f425_cf3ei	GLEngine	4	0	4	4	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f424_abgr	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f428_mp08	GLEngine	2	0	2	2	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f428_mp07	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f429_mp09	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f433b_297	GLEngine	36	0	36	36	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f436_n27r1	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f436_n28r1	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f436_n37r1	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f433a_02	GLEngine	23	0	23	23	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f437_mga	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f430_d	GLEngine	37	0	37	37	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f433d_rotfixi	GLEngine	24	0	24	24	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f439_ca	GLEngine	26	0	26	26	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f442_nba	GLEngine	2	0	2	2	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f444_oa	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f433c_310	GLEngine	13	0	13	13	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f445_pa	GLEngine	5	0	5	5	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gld_h7_f447_loops_be	GLDriver	2	0	2	2	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f446_leaf_A	GLDriver	6	0	6	6	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f446_leaf_B1	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f446_leaf_B2	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f446_leaf_B3	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f448_loops_cred	GLDriver	5	0	5	5	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f448_loops_D1	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f448_loops_D2	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+h7_f449_fa	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gld_h7_f450_scs	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+h7_f451_ta	GLEngine	6	0	6	6	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f451_pa	GLEngine	4	0	4	4	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f453_ea	GLEngine	4	0	4	4	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f456_va	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f461_va	GLEngine	4	0	4	4	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f462_va	GLEngine	3	0	3	3	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f464_va	GLEngine	2	0	2	2	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f463_va	GLEngine	8	0	8	8	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f465_va	GLEngine	3	0	3	3	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f466_va	GLEngine	6	0	6	6	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+gld_h7_f481_dxt5EncodeAlphaBlock	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f481_gld_roundUpToPowerOfTwo	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f481_ilAllocLowestFreeBit8	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f481_psnDecAlphaComponentReadsReg	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f481_psnDecReadsRegMask	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f482_ConstKey__countPresentOperands	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f482_DestToken__componentWordMatchesHighFields	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f482_DestToken__componentWordMatchesLowFields	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f483_BitSet__clearAllWords	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f481_BitSet256__findNthSetBit	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f481_BitSet__findFirstSet	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f482_psnDecSourceHasPartialMask	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f482_recordDestFileIs0Or45	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f481_PackState__reset	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f484_gldTextureFormatCodeFromFormatType	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f482_recordDestFileIs3Or1	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f485_fpilMapConstantRegister	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f482_SelectWord__fillUnusedWithFirstUsed	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f486_ConstKey__compareOrdered	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f487_psnRaReleaseUse	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f485_regBindingSetFixedRegister	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f482_SelectWord__firstWrittenComponent	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f486_ConstantSlots__rowsCompatible	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f487_psnRaAssignDefinition	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f485_extvsOperandDataType	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f486_ilRecordRegisterUse	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f488_psnDecSwapAddressSlotsInSources	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f490_gldTextureHasNonPowerOfTwoSize	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f488_Array__firstIndexOfEntry	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f492_gldTextureFormatCodeMatchesType	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f490_gldTextureHasNonPowerOfTwoSize2	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f488_gldFlushDataCacheRange	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f494_ConstKey__compareOrdered	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f488_gldFlushDataCacheRangeSync	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+gld_h7_f488_gld_emitUnitObjectPacket	GLDriver	1	0	1	1	0	0	CURRENT	_gldAllocVertexBuffer 1b1e0 1b090
+h7_f493_ImagingTexFormatToInternal_a	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f499_LFSStreamChunkListRemoveChunk_a	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f493_CheckNVShaderOperation_a	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f493_CheckCompressedTexImageArgs_a	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f493_CheckInternalFormat_a	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f493_CheckTypeFormat_a	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f500_checkFastPath_a	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f502_SetEnable_a	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f503_CheckCopyTexImageArgs_a	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f501_PPUpdateProgram_v_a	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f501_SetupOutOfLineDrawPointers_v_a	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f501_DrawArraysSyncState_v_a	GLEngine	1	0	1	1	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470
+h7_f495_cf_03_a	GLEngine	11	0	11	11	0	0	CURRENT	_gliAttachDrawable 107ad8 12b470

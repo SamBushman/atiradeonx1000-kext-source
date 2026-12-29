@@ -1,0 +1,7 @@
+# Head-address audit (G, Dec 29 01:5x G5)
+Question: is PROOF_LEDGER head_addr the entry of the head function with that name in the CURRENT head image, and did every credit run use the true address?
+Images (md5-verified): GLEngine 6a22a35c, GLDriver 20782dd9, glprog 076704cf, VA 9765732e, GA 82bb0231, libGL 6b3df3d6 (nm in ../void_scan_dec29/nm/*.nm). Ledger = proof ledger worktree at 491016df4.
+1. head_addr_audit.py (md5 in MD5SUMS) -> ha_all.tsv (10480 rows: corpus name state ledger_head_addr sym_addr pair_addr tier verdict detail). Verdicts: OK-SYM, OK-PAIR-A, MISMATCH-SYM, PAIR-TIER-B (pairing tier B-STRUCT, not accepted), MISMATCH-PAIR, NOT-ENTRY (not a function entry: previous non-nop instruction is not b/blr/bctr/trap or first instruction is a conditional branch or address outside __text/0x0), UNPAIRED, NO-HEAD-ADDR. Anonymous rows are accepted only with pairing tier A/by-name AND the entry test (the tier-A laneMask pairing 0x107200/0x107360 fails the entry test).
+2. run_ledger_addr_audit.py -> runs_audit.tsv, run_rows_mismatch.tsv: every run in runs.tsv, run-ledger head address (col 4) vs current symbol by name. run_anon_rows.py -> run_anon_rows.tsv: run rows with no head symbol.
+3. gld59_realign.py -> gld59_realign.tsv: the 50 gld59 rows (run on head bb5744bd) searched by masked word sequence in 20782dd9.
+Result summary and the gld59 explanation: see the report message / SUMMARY.md.
