@@ -68,11 +68,8 @@ GLDriver	lanesToRgbMask
 GLDriver	recordMarkPairEmitted
 GLDriver	regBindingClear
 GLDriver	vec4StoreAtIndex
-GLEngine	_glAlphaFunc_ListExec
-GLEngine	_glBindProgramARB_ListExec
 GLEngine	_glBlendEquation_Exec
 GLEngine	_glBlendFuncSeparate_Exec
-GLEngine	_glClearAccum_ListExec
 GLEngine	_glClearColor_Exec
 GLEngine	_glClearDepth_Exec
 GLEngine	_glClearIndex_ListExec

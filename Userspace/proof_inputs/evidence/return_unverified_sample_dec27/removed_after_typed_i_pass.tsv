@@ -550,3 +550,6 @@ GLDriver	OpcodeSetup__mode8
 GLDriver	TempValue__ctor_124938
 GLDriver	TempValue__ctor_124e04
 GLDriver	Arena__allocZeroed
+GLEngine	_glAlphaFunc_ListExec
+GLEngine	_glBindProgramARB_ListExec
+GLEngine	_glClearAccum_ListExec

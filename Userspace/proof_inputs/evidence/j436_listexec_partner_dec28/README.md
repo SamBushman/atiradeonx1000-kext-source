@@ -1,0 +1,5 @@
+# j436: partner reruns for the 3 ListExec rot-only failures (fork H, Dec 28)
+Rows _glAlphaFunc_ListExec (id 27), _glBindProgramARB_ListExec (28), _glClearAccum_ListExec (37) failed rot both-normal with their rr3 gle00_x2 next-row partner. Partner from G (pair_table.tsv 55de5dd1c): _glSetFenceAPPLE_ListExec (id 23022, 65c04 70930 40 ip i). Each row ran as a 2-row ledger (anchor, target, partner), plain LISTCTX real legs, head 6a22a35c, 100 trials, twice with EQUAL-length tags (h7_f436_nNNr1 / r2): head/same/rot outputs byte-identical between run and repeat (md5_runs.txt), all rc 0, addrchk 3 rows 0 mismatch.
+Each target: stock-normal 100, real DT 0, same DT 0, rot both-normal 100, blocks 2/2, typed i. The partner row is NOT credited (its block entry is a dummy start address only).
+Moves (all NO-EVIDENCE -> VERIFIED-DIFFERENTIAL): _glAlphaFunc_ListExec, _glBindProgramARB_ListExec, _glClearAccum_ListExec. strict 2399 -> 2402. No typed-v credit, no carried-over coverage.
+Note: the earlier rr3 gle00_x2 failure was the partner choice (LISTCTX was already set).
