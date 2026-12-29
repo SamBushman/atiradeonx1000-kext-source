@@ -56,6 +56,11 @@ def btarget(i):
     for o in i.operands:
         if o.type==PPC_OP_IMM: return o.imm&0xffffffff
     return None
+import os
+JT={}
+for _x in os.environ.get('JT','').split(','):
+    if _x:
+        _a,_r=_x.split('='); _b,_n=_r.split(':'); JT[int(_a,16)]=(int(_b,16),int(_n))
 words=struct.unpack('>%dI'%((HI-LO)//4),bytes(I.mem[LO:HI]))
 def sites(entry):
     out={'bl':[],'b':[],'ptr':[],'lispair':[]}
@@ -105,7 +110,14 @@ def walk(start,depth,seen_fn,callee=False):
                 res.add('RET@%x'%a)
                 if m=='blr': break
                 a+=4; continue
-            if m=='bctr': res.add('TAIL-INDIRECT@%x'%a); break
+            if m=='bctr':
+                jt=JT.get(a)
+                if jt is None: res.add('TAIL-INDIRECT@%x'%a); break
+                # jump table (env JT='ADDR=BASE:N,...'): target = BASE + word[BASE+4k]; push every target as a path
+                for k in range(jt[1]):
+                    w=struct.unpack('>i',bytes(I.mem[jt[0]+4*k:jt[0]+4*k+4]))[0]
+                    work.append((jt[0]+w)&0xffffffff)
+                res.add('JUMPTABLE@%x base %x n %d'%(a,jt[0],jt[1])); break
             if wr and not rd: res.add('KILL@%x %s %s'%(a,m,i.op_str)); break
             if m in('b','ba'):
                 tg=btarget(i); a=tg; continue
