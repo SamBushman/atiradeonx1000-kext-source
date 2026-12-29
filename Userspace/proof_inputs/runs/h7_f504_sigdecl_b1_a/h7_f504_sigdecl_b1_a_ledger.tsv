@@ -1,0 +1,6 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+560	_glSecondaryColor3d_Exec	5eb54	69490	28	iddd	d
+997	_glProgramLocalParameter4dARB_Comp	7a2bc	8bd90	124	iiidddd	i
+1102	_glRasterPos4d_Comp	828f4	91630	20	idddd	i
+2234	_gleMap2VertexAttrib4fLoad	e0d1c	100390	212	iiiiiiiiiiiddddddddddddd	i
+2241	_gleGetFrac	e1eb4	101030	208	d	i

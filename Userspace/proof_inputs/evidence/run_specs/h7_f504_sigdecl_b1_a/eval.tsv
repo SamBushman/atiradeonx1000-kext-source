@@ -1,0 +1,10 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict	lines(trials,stock0,rotDT,rotboth)
+_glTexEnvf_Exec	300	300	300	0	300	300	4/181	1b798,1b7a8,1b7c4,1b810,1b828,1b838	fail	300,300,300,300
+_glColor3f_CompExec	300	300	300	0	300	300	3/4	5aa58	fail	300,300,300,300
+_glSecondaryColor3d_Exec	300	0	300	0	300	300	1/1	-	PASS	600,600,600,600
+_glMapGrid1d_CompExec	300	300	300	0	300	300	2/2	-	fail	300,300,300,300
+_glProgramLocalParameter4dARB_Comp	300	0	300	0	300	300	6/6	-	PASS	300,300,300,300
+_glPNTrianglesfATIX_CompExec	300	300	300	0	300	300	2/2	-	fail	300,300,300,300
+_glRasterPos4d_Comp	300	0	300	0	300	59	1/1	-	PASS	300,300,300,59
+_gleMap2VertexAttrib4fLoad	300	0	100	0	299	99	8/8	-	PASS	600,200,598,198
+_gleGetFrac	300	0	300	0	300	300	4/4	-	PASS	300,300,300,300

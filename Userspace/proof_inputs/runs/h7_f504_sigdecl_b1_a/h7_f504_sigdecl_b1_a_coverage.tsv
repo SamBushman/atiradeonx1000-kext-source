@@ -1,0 +1,6 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+560	_glSecondaryColor3d_Exec	1	1	-	-
+997	_glProgramLocalParameter4dARB_Comp	6	6	-	-
+1102	_glRasterPos4d_Comp	1	1	-	-
+2234	_gleMap2VertexAttrib4fLoad	8	8	-	-
+2241	_gleGetFrac	4	4	-	-
