@@ -1072,6 +1072,22 @@ def main():
             if not l.startswith('#') and len(q) >= 2: _ru.add((q[0], q[1]))
     RU_N = sum(1 for f in fn.values() if f['state'] in CLOSED and (f['corpus'], f['name']) in _ru)
     _pubrows = sorted(f['name'] for f in fn.values() if f['state'] in CLOSED and f.get('pub'))
+    # H Dec 29 (coordinator): typed-v head-scan gate, REPORT-ONLY (changes no state). A strict row whose every credit run ledger types it v/- needs a head-scan entry
+    # (typed_v_head_scan.tsv: corpus, function, verdict 'no-r3f1-write-no-calls'; table from G, md5 pinned in typed_v_head_scan.md5). Rows without an entry would be 'typed-v head-unscanned', not strict.
+    _hs = set(); _hsf = os.path.join(PI, 'typed_v_head_scan.tsv')
+    if os.path.exists(_hsf):
+        for _l in open(_hsf):
+            _q = _l.rstrip('\n').split('\t')
+            if not _l.startswith('#') and len(_q) >= 3 and _q[2].startswith('no-r3f1-write-no-calls'): _hs.add((_q[0], _q[1]))
+    _vo = []
+    for _f in fn.values():
+        if _f['state'] not in CLOSED: continue
+        _rr = RUNRET.get((_f['corpus'], _f['name']), {})
+        _ty = {_rr.get(r_[0], '?') for r_ in _f.get('runs', [])}
+        if _ty and _ty <= {'v', '-'}: _vo.append((_f['corpus'], _f['name']))
+    _un = [k for k in _vo if k not in _hs]
+    _nstrict = sum(1 for _f in fn.values() if _f['state'] in CLOSED)
+    print('  [REPORT-ONLY, no state change] typed-v head-scan gate: strict rows credited only by v/- typed run ledgers: %d; with a head-scan entry: %d; would-be typed-v head-unscanned: %d; would-be strict: %d (scan table %s)' % (len(_vo), len(_vo) - len(_un), len(_un), _nstrict - len(_un), 'present' if os.path.exists(_hsf) else 'ABSENT'))
     _dump = os.environ.get('PROOF_DUMP_STRICT_RET')
     if _dump:   # H Dec 29 (coordinator): every strict row with the ret type of each credit run ledger
         with open(_dump, 'w') as _o:
