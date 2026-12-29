@@ -1,0 +1,3 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict	lines(trials,stock0,rotDT,rotboth)
+_glCopyPixels_ListExec	300	0	207	0	300	207	59/59	-	PASS	300,207,300,207
+_gleTextureLevelBytes	300	0	300	0	300	134	0/0	-	fail	300,300,300,134
