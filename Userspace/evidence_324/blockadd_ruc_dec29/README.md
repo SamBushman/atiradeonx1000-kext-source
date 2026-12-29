@@ -1,4 +1,4 @@
-# blockadd_ruc_dec29: `_BlockAddSuccessor` RUC pair + independent consumer audit (fork G, G5 Dec 29 07:2x)
+# blockadd_ruc_dec29: `_BlockAddSuccessor` RUC pair + independent consumer audit (fork G, G5 Dec 29 07:19)
 
 Row: `_BlockAddSuccessor` stock 97c0b054 / head ad290 (076704cf) size 144, pc `pp`, NOT-ESTABLISHED DIFF-LEN. Its tail-calling thunk `_BlockAddPredecessor` (stock 97c0b0e4, head ad840) is PROVEN-STATIC and needs no change.
 Files (md5): ledger_succ_i.tsv 7db41090ed3870e3df2222f208545a36 (typed i), ledger_succ_v.tsv 2a23a9ab0dd9dc29561d806d145bdd7d (typed v, same rows otherwise), blocks_succ.tsv bb506de8b9fa4a3379204a493c4fdd9a (stock true-extent leaders: Successor 6, partners 2+1), spec_blockadd_g1.spec 97c64a1a7868aa84c7e35d8f6f5599a2. Anchor `_AddAtom 97b85cd8 db40` as j526. Rot partners (both typed i, pp): `_regEqualsFunction` (47001), `__ZN9__gnu_cxxeq...` (47002); both were stock-normal 300 and both-normal >=126 in j526 and return different values than Successor (the spec gives Successor valid zero-pointer block objects so the realloc path runs: counts at +8/+0x10 in {0,1,2,5,20}, array pointers +0xc/+0x14 NULL; 3 of 5 func blocks use both, 2 cover the null early exits).
@@ -8,7 +8,7 @@ Expected result: typed i = r3-only DT on trials that run the full body (stock r3
 Stock tail: `rlwinm r0,r0,2,0,29; add r3,r3,r0; stw r29,-4(r3)` (r3 = realloc result + 4*count, one past the stored slot). Head tail: `rlwinm r2,r2,2,0,29; add r2,r2,r3; stw r29,-4(r2)` (uses r2 as the address temp, r3 stays the realloc result). Same stores, same memory effects.
 C source (Userspace/libGLProgrammability/ppc/part_018.c:2304) declares `int _BlockAddSuccessor(fromBlock, toBlock)` and ends with a bare `return;`: no value is returned by the source, so r3 at return is compiler register residue, not a defined return value.
 
-## Independent consumer audit (G, G5 07:2x)
+## Independent consumer audit (G, G5 07:19)
 Images: stock 7f9f4e4e, head 076704cf (run image sbs 17b6fbb0 same code).
 - stock glprog direct references to Successor 97c0b054: bl 97c0afd8 and bl 97c0b02c (both in `_Blockify`) and Predecessor's tail `b` 97c0b0f0. Site 97c0afd8: next instruction `b 97c0b004` -> `or r3,r28,r28` (r3 overwritten). Site 97c0b02c: next `or r28,r29,r29`, loop (r3 not read). Head: bl ad7d8 (-> `mr r4,r28; b ad7f8; mr r3,r27`) and bl ad800 (`b ad814`...), tail `b` ad84c: same structure; neither reads the callee r3. (Head Successor is at ad290; a9470 in older images is a stale address.)
 - Predecessor 97c0b0e4: no in-image caller (no bl/b, no data pointer, no lazy pointer/stub).
