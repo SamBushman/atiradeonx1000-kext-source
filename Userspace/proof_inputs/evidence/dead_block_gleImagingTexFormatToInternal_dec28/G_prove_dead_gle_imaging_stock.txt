@@ -1,0 +1,25 @@
+d25b8 cmplwi cr7, r3, 0x84ed
+d25bc bgt cr7, 0xd2608
+d25c0 li r0, 0
+d25c4 ori r0, r0, 0x84ea
+d25c8 cmpw cr7, r3, r0
+d25cc beq cr7, 0xd2700
+d25d0 cmplwi cr7, r3, 0x84ea
+d25d4 bgt cr7, 0xd25e4
+d25d8 li r0, 0
+d25dc ori r0, r0, 0x84e9
+d25e0 b 0xd264c
+d25e4 li r0, 0
+d25e8 ori r0, r0, 0x84eb
+d25ec cmpw cr7, r3, r0
+d25f0 beq cr7, 0xd26f8
+d25f4 li r0, 0
+d25f8 ori r0, r0, 0x84ec
+d25fc cmpw cr7, r3, r0
+d2600 beq cr7, 0xd2710
+d2604 b 0xd271c
+d2608 li r0, 0
+d260c ori r0, r0, 0x8814
+branches targeting [0xd25e4,0xd2604]: [('0xd25d4', 'bgt', '0xd25e4')]
+data words pointing into the region: []
+z3 (all 2^32 r3): entry condition of 0xd2604 -> unsat
