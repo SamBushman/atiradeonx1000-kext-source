@@ -573,3 +573,4 @@ GLEngine	_glRasterPos4fv_Comp	typed-dash
 GLEngine	_glTexGenfv_Comp	typed-dash
 GLEngine	_glVertexAttrib4NubvARB_Exec	typed-dash
 GLEngine	_glVertexAttrib4NusvARB_Exec	typed-dash
+GLEngine	_glFinishFenceAPPLE_Exec	typed-dash

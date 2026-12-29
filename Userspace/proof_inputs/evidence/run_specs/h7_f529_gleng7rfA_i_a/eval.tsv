@@ -1,0 +1,6 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict	lines(trials,stock0,rotDT,rotboth)
+_gleIsIndex	300	0	300	0	300	4	1/1	-	fail	300,300,300,4
+_gleFPChanged	300	0	11	0	180	0	3/3	-	fail	300,11,180,0
+_glFinishFenceAPPLE_Exec	300	0	300	0	300	300	4/4	-	PASS	300,300,300,300
+_glIndexi_Exec	300	0	300	0	300	300	2/2	-	EXCL	300,300,300,300
+_glTexCoord1i_Exec	300	0	300	0	300	300	2/2	-	EXCL	300,300,300,300
