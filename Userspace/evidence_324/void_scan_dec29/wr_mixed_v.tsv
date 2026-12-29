@@ -1,0 +1,804 @@
+corpus	name	need	stock_addr	stock_size	head_addr	head_size	verdict	stock_W	stock_C	head_W	head_C	detail	headsrc
+GLEngine	_gleOptimizeDisplayListCreateHashTable	i	2140	248	3f10	272	BOTH-WRITE	2	2	2	2	S:216c li r3, 1;S:21a4 li r3, 0x10;H:3f30 li r3, 1;H:3f80 li r3, 0x10
+GLEngine	_gliDestroyRendererInfo	i	2bcc	52	4a90	64	BOTH-WRITE	1	1	1	1	S:2bec mr r3, r0;S:2be4 bl 0x107e58;H:4ab4 mr r3, r0;H:4aa8 bl 0x12c7c4
+GLEngine	_gleNullMemoryPointers	-	3e94	416	58d0	464	VOID-BOTH	0	0	0	0	
+GLEngine	_gleShareEnableHashTable	-	4154	32	5bc0	16	VOID-BOTH	0	0	0	0	
+GLEngine	_gleMakeIdentityMatrix	-	5180	76	6390	80	VOID-BOTH	0	0	0	0	
+GLEngine	_gleUpdateLightModel	i	7d50	72	a660	80	BOTH-WRITE	2	2	2	2	S:7d6c mr r3, r29;S:7d88 mr r3, r29;H:a684 mr r3, r31;H:a69c mr r3, r31
+GLEngine	_gleApplyViewScissorTransform	i	8674	296	af80	304	BOTH-WRITE	1	3	2	3	S:8694 addi r3, r3, 0x1c80;S:8684 bl 0x87d4;H:af8c addi r3, r3, 0x1c80;H:aff4 fmuls f1, f31, f10
+GLEngine	_gleMultMatrix	-	87ec	836	ac30	848	VOID-BOTH	0	0	0	0	
+GLEngine	_gleUpdateEvalData	-	959c	168	14900	192	VOID-BOTH	0	0	0	0	
+GLEngine	_gleSelectVertexAddMaterialFunc	-	9da8	32	a280	16	VOID-BOTH	0	0	0	0	
+GLEngine	_gleSetEnable_CULL_FACE	i	165e8	84	19220	112	BOTH-WRITE	1	2	1	2	S:16618 mr r3, r30;S:1660c bl 0x9404;H:19254 mr r3, r31;H:1924c bl 0xa090
+GLEngine	_glColor4ub_Exec	iu	1b708	80	1e3c0	96	CALLS	0	1	0	1	S:1b754 bctr;H:1e410 bctr
+GLEngine	_glTexCoord2f_Exec	-	1d1c8	28	1f6e0	32	VOID-BOTH	0	0	0	0	
+GLEngine	_glMultiTexCoord2f_Exec	-	1d1e4	40	1f700	48	VOID-BOTH	0	0	0	0	
+GLEngine	_glMultiTexCoord4fv_Exec	-	225b4	60	25810	64	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_RGBA_Ubyte	-	2f1c0	176	38cd0	160	VOID-BOTH	0	0	0	0	
+GLEngine	_gleFreePixelMap	i	2fcc4	268	35c80	272	BOTH-WRITE	10	10	10	10	S:2fcec lwz r3, 0x3248(r3);S:2fd00 lwz r3, 0x24(r30);H:35c9c lwz r3, 0x3248(r3);H:35cb4 lwz r3, 0x326c(r30)
+GLEngine	_gleFreeFunctions	i	2ffc8	116	35e90	128	BOTH-WRITE	10	10	10	10	S:2ffdc lwz r3, 0x5088(r3);S:2ffe4 lwz r3, 0x5094(r29);H:35eac lwz r3, 0x5088(r3);H:35eb4 lwz r3, 0x5094(r29)
+GLEngine	_glTexCoord2fv_Exec	-	30c08	36	36bd0	48	VOID-BOTH	0	0	0	0	
+GLEngine	_gleCopyMatrix	-	33470	68	39a00	144	VOID-BOTH	0	0	0	0	
+GLEngine	_glCullFace_Comp	i	392a0	76	3f8a0	80	STOCK-WRITES	1	1	0	1	S:392cc or. r3, r3, r3;S:392c8 bl 0x392ec;H:3f8c0 bl 0x3f750
+GLEngine	_glEnable_Comp	i	394e4	76	3f9f0	80	STOCK-WRITES	1	1	0	1	S:39510 or. r3, r3, r3;S:3950c bl 0x392ec;H:3fa10 bl 0x3f750
+GLEngine	_glLoadName_Comp	i	39568	76	3fa80	80	STOCK-WRITES	1	1	0	1	S:39594 or. r3, r3, r3;S:39590 bl 0x392ec;H:3faa0 bl 0x3f750
+GLEngine	_glDisable_Comp	i	397a0	76	3fd30	80	STOCK-WRITES	1	1	0	1	S:397cc or. r3, r3, r3;S:397c8 bl 0x392ec;H:3fd50 bl 0x3f750
+GLEngine	_glColor4f_NoColorMat_Exec	-	398ec	20	3fe20	32	VOID-BOTH	0	0	0	0	
+GLEngine	_glBegin_Comp	i	39970	76	3fef0	80	STOCK-WRITES	1	1	0	1	S:3999c or. r3, r3, r3;S:39998 bl 0x392ec;H:3ff10 bl 0x3f750
+GLEngine	_gleBeginLineStripRenderTCL	-	399bc	60	3ffd0	48	VOID-BOTH	0	0	0	0	
+GLEngine	_glEnd_Comp	i	3a0e0	32	406f0	16	CALLS	0	1	0	1	S:TAIL@3a0fc->392ec;H:TAIL@406fc->3f750
+GLEngine	_glLineWidth_Exec	-	3a2dc	112	408d0	128	VOID-BOTH	0	0	0	0	
+GLEngine	_glClear_Comp	i	3a384	76	40990	80	STOCK-WRITES	1	1	0	1	S:3a3b0 or. r3, r3, r3;S:3a3ac bl 0x392ec;H:409b0 bl 0x3f750
+GLEngine	_glStencilFunc_Comp	i	3a450	92	40aa0	96	STOCK-WRITES	1	1	0	1	S:3a484 or. r3, r3, r3;S:3a480 bl 0x392ec;H:40ad0 bl 0x3f750
+GLEngine	_glStencilOp_Comp	i	3a598	92	40c10	96	STOCK-WRITES	1	1	0	1	S:3a5cc or. r3, r3, r3;S:3a5c8 bl 0x392ec;H:40c40 bl 0x3f750
+GLEngine	_glColorMask_Comp	i	3a750	100	40dd0	96	STOCK-WRITES	1	1	0	1	S:3a788 or. r3, r3, r3;S:3a784 bl 0x392ec;H:40e00 bl 0x3f750
+GLEngine	_glDepthMask_Comp	i	3a7ec	76	40e80	80	STOCK-WRITES	1	1	0	1	S:3a818 or. r3, r3, r3;S:3a814 bl 0x392ec;H:40ea0 bl 0x3f750
+GLEngine	_glNormal3f_Exec	-	3a940	16	41050	16	VOID-BOTH	0	0	0	0	
+GLEngine	_glPushMatrix_Comp	i	3aaa4	32	411b0	16	CALLS	0	1	0	1	S:TAIL@3aac0->392ec;H:TAIL@411bc->3f750
+GLEngine	_glPopMatrix_Comp	i	3abc8	32	412c0	16	CALLS	0	1	0	1	S:TAIL@3abe4->392ec;H:TAIL@412cc->3f750
+GLEngine	_glBegin_ListExec	i	44004	76	48070	96	BOTH-WRITE	1	1	1	1	S:44040 li r3, 4;S:44038 bl 0x1cacc;H:480b4 li r3, 4;H:480a4 bl 0x1ef30
+GLEngine	_glMatrixMode_Comp	i	485d4	76	4fec0	80	STOCK-WRITES	1	1	0	1	S:48600 or. r3, r3, r3;S:485fc bl 0x392ec;H:4fee0 bl 0x3f750
+GLEngine	_gleSetEnable_FOG	i	489d8	128	50350	128	CALLS	0	1	0	1	S:48a28 bl 0x92a8;H:503a0 bl 0x9f20
+GLEngine	_gleMultMatrixd	-	48ae4	900	503d0	912	VOID-BOTH	0	0	0	0	
+GLEngine	_gleRemoveAttribElem	i	4ad00	56	52a70	64	BOTH-WRITE	1	2	1	2	S:4ad28 mr r3, r29;S:4ad1c bl 0x4ad38;H:52a98 mr r3, r29;H:52a90 bl 0x50cb0
+GLEngine	_gleGetMatrixd	-	4c8f4	132	52e60	144	VOID-BOTH	0	0	0	0	
+GLEngine	_gleLoadMatrixf	-	4f188	132	57a40	144	VOID-BOTH	0	0	0	0	
+GLEngine	_gleFreeFenceObject	i	50530	52	59270	64	BOTH-WRITE	1	2	1	2	S:50554 mr r3, r29;S:50548 bl 0x50564;H:59290 mr r3, r29;H:59288 bl 0x591d0
+GLEngine	_glePolyClipCode	i	515fc	76	59c30	112	BOTH-WRITE	4	0	4	0	S:51608 li r3, 0xff;S:51630 and r3, r3, r0;H:59c44 li r3, 0;H:59c8c or r3, r3, r0
+GLEngine	_gleLoadMatrixd	-	522a4	196	5a900	208	VOID-BOTH	0	0	0	0	
+GLEngine	_glTexCoord3f_Exec	-	55adc	36	5f1f0	48	VOID-BOTH	0	0	0	0	
+GLEngine	_gleMultMatrixf	-	5656c	836	5fda0	848	VOID-BOTH	0	0	0	0	
+GLEngine	_glActiveTexture_Comp	i	56cb4	76	60550	80	STOCK-WRITES	1	1	0	1	S:56ce0 or. r3, r3, r3;S:56cdc bl 0x392ec;H:60570 bl 0x3f750
+GLEngine	_glVertexArrayParameteriEXT_Comp	i	56e34	84	605e0	96	STOCK-WRITES	1	1	0	1	S:56e64 or. r3, r3, r3;S:56e60 bl 0x392ec;H:6060c bl 0x3f750
+GLEngine	_glPushAttrib_Comp	i	57048	76	60840	80	STOCK-WRITES	1	1	0	1	S:57074 or. r3, r3, r3;S:57070 bl 0x392ec;H:60860 bl 0x3f750
+GLEngine	_glPopAttrib_Comp	i	570f0	32	60900	16	CALLS	0	1	0	1	S:TAIL@5710c->392ec;H:TAIL@6090c->3f750
+GLEngine	_glBlendFunc_Comp	i	57e38	84	61240	96	STOCK-WRITES	1	1	0	1	S:57e68 or. r3, r3, r3;S:57e64 bl 0x392ec;H:6126c bl 0x3f750
+GLEngine	_glBlendColor_Exec	-	57f5c	228	612e0	272	VOID-BOTH	0	0	0	0	
+GLEngine	_glBlendEquation_Comp	i	580c8	76	615d0	80	STOCK-WRITES	1	1	0	1	S:580f4 or. r3, r3, r3;S:580f0 bl 0x392ec;H:615f0 bl 0x3f750
+GLEngine	_glBlendFuncSeparate_Comp	i	58204	100	61810	96	STOCK-WRITES	1	1	0	1	S:5823c or. r3, r3, r3;S:58238 bl 0x392ec;H:61840 bl 0x3f750
+GLEngine	_glBlendEquationSeparateEXT_Comp	i	583dc	84	619f0	96	STOCK-WRITES	1	1	0	1	S:5840c or. r3, r3, r3;S:58408 bl 0x392ec;H:61a1c bl 0x3f750
+GLEngine	_glClearAccum_Exec	-	59af4	280	63b70	320	VOID-BOTH	0	0	0	0	
+GLEngine	_glClearIndex_Exec	-	59e94	84	63f70	80	VOID-BOTH	0	0	0	0	
+GLEngine	_glClearStencil_Comp	i	59f50	76	64100	80	STOCK-WRITES	1	1	0	1	S:59f7c or. r3, r3, r3;S:59f78 bl 0x392ec;H:64120 bl 0x3f750
+GLEngine	_glClipPlane_Comp	i	5a03c	112	64190	144	STOCK-WRITES	1	1	0	1	S:5a06c or. r3, r3, r3;S:5a068 bl 0x392ec;H:641bc bl 0x3f750
+GLEngine	_glColor3b_Comp	i	5a39c	204	64a20	256	STOCK-WRITES	1	1	0	1	S:5a3d0 or. r3, r3, r3;S:5a3cc bl 0x392ec;H:64a50 bl 0x3f750
+GLEngine	_glColor3bv_Comp	i	5a574	220	64c40	272	STOCK-WRITES	1	1	0	1	S:5a5a0 or. r3, r3, r3;S:5a59c bl 0x392ec;H:64c60 bl 0x3f750
+GLEngine	_glColor3dv_Comp	i	5a880	108	646b0	112	STOCK-WRITES	1	1	0	1	S:5a8ac or. r3, r3, r3;S:5a8a8 bl 0x392ec;H:646d0 bl 0x3f750
+GLEngine	_glColor3dv_Exec	iu	5a8ec	72	64720	80	CALLS	0	1	0	1	S:5a930 bctr;H:64768 bctr
+GLEngine	_glColor3fv_Comp	i	5aab8	96	648f0	96	STOCK-WRITES	1	1	0	1	S:5aae4 or. r3, r3, r3;S:5aae0 bl 0x392ec;H:64910 bl 0x3f750
+GLEngine	_glColor3fv_ColorMat_Exec	iu	5ab3c	48	64980	48	CALLS	0	1	0	1	S:5ab68 bctr;H:649ac bctr
+GLEngine	_glColor3i_Comp	i	5abcc	204	64e70	256	STOCK-WRITES	1	1	0	1	S:5ac00 or. r3, r3, r3;S:5abfc bl 0x392ec;H:64ea0 bl 0x3f750
+GLEngine	_glColor3iv_Comp	i	5ada4	208	65090	240	STOCK-WRITES	1	1	0	1	S:5add0 or. r3, r3, r3;S:5adcc bl 0x392ec;H:650b0 bl 0x3f750
+GLEngine	_glColor3s_Comp	i	5af7c	204	659f0	256	STOCK-WRITES	1	1	0	1	S:5afb0 or. r3, r3, r3;S:5afac bl 0x392ec;H:65a20 bl 0x3f750
+GLEngine	_glColor3sv_Comp	i	5b154	208	65c10	256	STOCK-WRITES	1	1	0	1	S:5b180 or. r3, r3, r3;S:5b17c bl 0x392ec;H:65c30 bl 0x3f750
+GLEngine	_glColor3ubv_Exec	iu	5b4b4	88	65440	96	CALLS	0	1	0	1	S:5b508 bctr;H:65498 bctr
+GLEngine	_glColor3ui_Comp	i	5b544	184	65e30	224	STOCK-WRITES	1	1	0	1	S:5b578 or. r3, r3, r3;S:5b574 bl 0x392ec;H:65e60 bl 0x3f750
+GLEngine	_glColor3uiv_Comp	i	5b6f4	188	66010	224	STOCK-WRITES	1	1	0	1	S:5b720 or. r3, r3, r3;S:5b71c bl 0x392ec;H:66030 bl 0x3f750
+GLEngine	_glColor3us_Comp	i	5b8a4	192	674c0	192	STOCK-WRITES	1	1	0	1	S:5b8d8 or. r3, r3, r3;S:5b8d4 bl 0x392ec;H:674f0 bl 0x3f750
+GLEngine	_glColor3usv_Comp	i	5ba64	196	67670	192	STOCK-WRITES	1	1	0	1	S:5ba90 or. r3, r3, r3;S:5ba8c bl 0x392ec;H:67690 bl 0x3f750
+GLEngine	_glColor4b_Comp	i	5bc24	240	661e0	304	STOCK-WRITES	1	1	0	1	S:5bc5c or. r3, r3, r3;S:5bc58 bl 0x392ec;H:66210 bl 0x3f750
+GLEngine	_glColor4bv_Comp	i	5be3c	260	66450	336	STOCK-WRITES	1	1	0	1	S:5be68 or. r3, r3, r3;S:5be64 bl 0x392ec;H:66470 bl 0x3f750
+GLEngine	_glColor4dv_Comp	i	5c13c	120	655b0	112	STOCK-WRITES	1	1	0	1	S:5c168 or. r3, r3, r3;S:5c164 bl 0x392ec;H:655d0 bl 0x3f750
+GLEngine	_glColor4dv_Exec	iu	5c1b4	76	65620	80	CALLS	0	1	0	1	S:5c1fc bctr;H:6566c bctr
+GLEngine	_glColor4f_ColorMat_Exec	iu	5c238	32	656b0	32	CALLS	0	1	0	1	S:5c254 bctr;H:656cc bctr
+GLEngine	_glColor4fv_Comp	i	5c258	104	656d0	96	STOCK-WRITES	1	1	0	1	S:5c284 or. r3, r3, r3;S:5c280 bl 0x392ec;H:656f0 bl 0x3f750
+GLEngine	_glColor4fv_ColorMat_Exec	iu	5c2c0	48	65730	48	CALLS	0	1	0	1	S:5c2ec bctr;H:6575c bctr
+GLEngine	_glColor4i_Comp	i	5c350	240	666f0	304	STOCK-WRITES	1	1	0	1	S:5c388 or. r3, r3, r3;S:5c384 bl 0x392ec;H:66720 bl 0x3f750
+GLEngine	_glColor4iv_Comp	i	5c568	244	66960	288	STOCK-WRITES	1	1	0	1	S:5c594 or. r3, r3, r3;S:5c590 bl 0x392ec;H:66980 bl 0x3f750
+GLEngine	_glColor4s_Comp	i	5c77c	240	66bc0	304	STOCK-WRITES	1	1	0	1	S:5c7b4 or. r3, r3, r3;S:5c7b0 bl 0x392ec;H:66bf0 bl 0x3f750
+GLEngine	_glColor4sv_Comp	i	5c994	244	66e30	320	STOCK-WRITES	1	1	0	1	S:5c9c0 or. r3, r3, r3;S:5c9bc bl 0x392ec;H:66e50 bl 0x3f750
+GLEngine	_glColor4ubv_Exec	iu	5cd0c	96	65940	112	CALLS	0	1	0	1	S:5cd68 bctr;H:659a0 bctr
+GLEngine	_glColor4ui_Comp	i	5cda4	216	670b0	272	STOCK-WRITES	1	1	0	1	S:5cddc or. r3, r3, r3;S:5cdd8 bl 0x392ec;H:670e0 bl 0x3f750
+GLEngine	_glColor4uiv_Comp	i	5cf8c	220	672e0	272	STOCK-WRITES	1	1	0	1	S:5cfb8 or. r3, r3, r3;S:5cfb4 bl 0x392ec;H:67300 bl 0x3f750
+GLEngine	_glColor4us_Comp	i	5d170	228	68f30	208	STOCK-WRITES	1	1	0	1	S:5d1a8 or. r3, r3, r3;S:5d1a4 bl 0x392ec;H:68f60 bl 0x3f750
+GLEngine	_glColor4usv_Comp	i	5d370	232	69100	224	STOCK-WRITES	1	1	0	1	S:5d39c or. r3, r3, r3;S:5d398 bl 0x392ec;H:69120 bl 0x3f750
+GLEngine	_glIndexdv_Comp	i	5d64c	96	67940	96	STOCK-WRITES	1	1	0	1	S:5d678 or. r3, r3, r3;S:5d674 bl 0x392ec;H:67960 bl 0x3f750
+GLEngine	_glIndexdv_Exec	-	5d6ac	44	679a0	32	VOID-BOTH	0	0	0	0	
+GLEngine	_glIndexfv_Comp	i	5d7d4	92	67ab0	96	STOCK-WRITES	1	1	0	1	S:5d800 or. r3, r3, r3;S:5d7fc bl 0x392ec;H:67ad0 bl 0x3f750
+GLEngine	_glIndexfv_Exec	-	5d830	40	67b10	32	VOID-BOTH	0	0	0	0	
+GLEngine	_glIndexi_Comp	i	5d890	120	67d40	128	STOCK-WRITES	1	1	0	1	S:5d8bc or. r3, r3, r3;S:5d8b8 bl 0x392ec;H:67d60 bl 0x3f750
+GLEngine	_glIndexi_Exec	-	5d908	68	67dc0	80	VOID-BOTH	0	0	0	0	
+GLEngine	_glIndexiv_Comp	i	5d984	124	67e50	128	STOCK-WRITES	1	1	0	1	S:5d9b0 or. r3, r3, r3;S:5d9ac bl 0x392ec;H:67e70 bl 0x3f750
+GLEngine	_glIndexs_Comp	i	5da80	120	67f50	128	STOCK-WRITES	1	1	0	1	S:5daac or. r3, r3, r3;S:5daa8 bl 0x392ec;H:67f70 bl 0x3f750
+GLEngine	_glIndexs_Exec	-	5daf8	68	67fd0	80	VOID-BOTH	0	0	0	0	
+GLEngine	_glIndexsv_Comp	i	5db74	124	68060	128	STOCK-WRITES	1	1	0	1	S:5dba0 or. r3, r3, r3;S:5db9c bl 0x392ec;H:68080 bl 0x3f750
+GLEngine	_glIndexub_Comp	i	5dc70	120	68160	128	STOCK-WRITES	1	1	0	1	S:5dc9c or. r3, r3, r3;S:5dc98 bl 0x392ec;H:68180 bl 0x3f750
+GLEngine	_glIndexub_Exec	-	5dce8	68	681e0	80	VOID-BOTH	0	0	0	0	
+GLEngine	_glIndexubv_Comp	i	5dd64	124	68270	128	STOCK-WRITES	1	1	0	1	S:5dd90 or. r3, r3, r3;S:5dd8c bl 0x392ec;H:68290 bl 0x3f750
+GLEngine	_glIndexubv_Exec	-	5dde0	72	682f0	80	VOID-BOTH	0	0	0	0	
+GLEngine	_glColorMaterial_Comp	i	5de8c	84	67b70	96	STOCK-WRITES	1	1	0	1	S:5debc or. r3, r3, r3;S:5deb8 bl 0x392ec;H:67b9c bl 0x3f750
+GLEngine	_glSecondaryColor3b_Exec	-	5dffc	136	68380	160	VOID-BOTH	0	0	0	0	
+GLEngine	_glSecondaryColor3b_Comp	i	5e084	204	68420	256	STOCK-WRITES	1	1	0	1	S:5e0b8 or. r3, r3, r3;S:5e0b4 bl 0x392ec;H:68450 bl 0x3f750
+GLEngine	_glSecondaryColor3bv_Exec	-	5e198	160	68570	192	VOID-BOTH	0	0	0	0	
+GLEngine	_glSecondaryColor3bv_Comp	i	5e238	220	68630	272	STOCK-WRITES	1	1	0	1	S:5e264 or. r3, r3, r3;S:5e260 bl 0x392ec;H:68650 bl 0x3f750
+GLEngine	_glSecondaryColor3s_Exec	-	5e34c	136	68780	160	VOID-BOTH	0	0	0	0	
+GLEngine	_glSecondaryColor3s_Comp	i	5e3d4	204	68820	256	STOCK-WRITES	1	1	0	1	S:5e408 or. r3, r3, r3;S:5e404 bl 0x392ec;H:68850 bl 0x3f750
+GLEngine	_glSecondaryColor3sv_Exec	-	5e4e8	148	68970	176	VOID-BOTH	0	0	0	0	
+GLEngine	_glSecondaryColor3sv_Comp	i	5e57c	208	68a20	256	STOCK-WRITES	1	1	0	1	S:5e5a8 or. r3, r3, r3;S:5e5a4 bl 0x392ec;H:68a40 bl 0x3f750
+GLEngine	_glSecondaryColor3i_Exec	-	5e684	136	68b60	160	VOID-BOTH	0	0	0	0	
+GLEngine	_glSecondaryColor3i_Comp	i	5e70c	204	68c00	256	STOCK-WRITES	1	1	0	1	S:5e740 or. r3, r3, r3;S:5e73c bl 0x392ec;H:68c30 bl 0x3f750
+GLEngine	_glSecondaryColor3iv_Exec	-	5e820	148	68d50	176	VOID-BOTH	0	0	0	0	
+GLEngine	_glSecondaryColor3iv_Comp	i	5e8b4	208	68e00	240	STOCK-WRITES	1	1	0	1	S:5e8e0 or. r3, r3, r3;S:5e8dc bl 0x392ec;H:68e20 bl 0x3f750
+GLEngine	_glSecondaryColor3f_Exec	-	5e9bc	16	692f0	16	VOID-BOTH	0	0	0	0	
+GLEngine	_glSecondaryColor3fv_Exec	-	5eaa0	28	693d0	32	VOID-BOTH	0	0	0	0	
+GLEngine	_glSecondaryColor3fv_Comp	i	5eabc	96	693f0	96	STOCK-WRITES	1	1	0	1	S:5eae8 or. r3, r3, r3;S:5eae4 bl 0x392ec;H:69410 bl 0x3f750
+GLEngine	_glSecondaryColor3dv_Exec	-	5ec50	40	69580	48	VOID-BOTH	0	0	0	0	
+GLEngine	_glSecondaryColor3dv_Comp	i	5ec78	108	695b0	112	STOCK-WRITES	1	1	0	1	S:5eca4 or. r3, r3, r3;S:5eca0 bl 0x392ec;H:695d0 bl 0x3f750
+GLEngine	_glSecondaryColor3ub_Exec	-	5ed1c	120	6c620	112	VOID-BOTH	0	0	0	0	
+GLEngine	_glSecondaryColor3ub_Comp	i	5ed94	192	6c690	192	STOCK-WRITES	1	1	0	1	S:5edc8 or. r3, r3, r3;S:5edc4 bl 0x392ec;H:6c6c0 bl 0x3f750
+GLEngine	_glSecondaryColor3ubv_Exec	-	5ee9c	132	6c7a0	128	VOID-BOTH	0	0	0	0	
+GLEngine	_glSecondaryColor3ubv_Comp	i	5ef20	196	6c820	192	STOCK-WRITES	1	1	0	1	S:5ef4c or. r3, r3, r3;S:5ef48 bl 0x392ec;H:6c840 bl 0x3f750
+GLEngine	_glSecondaryColor3us_Exec	-	5f01c	120	6c920	112	VOID-BOTH	0	0	0	0	
+GLEngine	_glSecondaryColor3us_Comp	i	5f094	192	6c990	192	STOCK-WRITES	1	1	0	1	S:5f0c8 or. r3, r3, r3;S:5f0c4 bl 0x392ec;H:6c9c0 bl 0x3f750
+GLEngine	_glSecondaryColor3usv_Exec	-	5f19c	132	6caa0	128	VOID-BOTH	0	0	0	0	
+GLEngine	_glSecondaryColor3usv_Comp	i	5f220	196	6cb20	192	STOCK-WRITES	1	1	0	1	S:5f24c or. r3, r3, r3;S:5f248 bl 0x392ec;H:6cb40 bl 0x3f750
+GLEngine	_glSecondaryColor3ui_Exec	-	5f31c	116	6cc20	160	VOID-BOTH	0	0	0	0	
+GLEngine	_glSecondaryColor3ui_Comp	i	5f390	184	6ccc0	224	STOCK-WRITES	1	1	0	1	S:5f3c4 or. r3, r3, r3;S:5f3c0 bl 0x392ec;H:6ccf0 bl 0x3f750
+GLEngine	_glSecondaryColor3uiv_Exec	-	5f490	128	6cdf0	144	VOID-BOTH	0	0	0	0	
+GLEngine	_glSecondaryColor3uiv_Comp	i	5f510	188	6ce80	224	STOCK-WRITES	1	1	0	1	S:5f53c or. r3, r3, r3;S:5f538 bl 0x392ec;H:6cea0 bl 0x3f750
+GLEngine	_glCopyColorTable_ListExec	i	60700	60	6af20	80	BOTH-WRITE	1	1	1	1	S:6072c li r3, 0x14;S:60724 bl 0x607a8;H:6af54 li r3, 0x14;H:6af4c bl 0x6a9b0
+GLEngine	_glCopyColorTable_Comp	i	6073c	108	6a940	112	STOCK-WRITES	1	1	0	1	S:60778 or. r3, r3, r3;S:60774 bl 0x392ec;H:6a970 bl 0x3f750
+GLEngine	_glCopyColorSubTable_Comp	i	60d0c	108	6b000	112	STOCK-WRITES	1	1	0	1	S:60d48 or. r3, r3, r3;S:60d44 bl 0x392ec;H:6b030 bl 0x3f750
+GLEngine	_glDepthFunc_Comp	i	62544	76	6d640	80	STOCK-WRITES	1	1	0	1	S:62570 or. r3, r3, r3;S:6256c bl 0x392ec;H:6d660 bl 0x3f750
+GLEngine	_glCallList_Comp	i	629c4	76	6d7c0	80	STOCK-WRITES	1	1	0	1	S:629f0 or. r3, r3, r3;S:629ec bl 0x392ec;H:6d7e0 bl 0x3f750
+GLEngine	_glCallLists_Comp	i	62a88	164	6d850	176	BOTH-WRITE	2	3	2	3	S:62ac4 mr r3, r29;S:62ae4 mr r3, r26;H:6d880 mr r3, r29;H:6d8ac mr r3, r27
+GLEngine	_glListBase_Comp	i	62f10	76	6de10	80	STOCK-WRITES	1	1	0	1	S:62f3c or. r3, r3, r3;S:62f38 bl 0x392ec;H:6de30 bl 0x3f750
+GLEngine	_glDrawBuffer_Comp	i	62fe8	76	6e100	80	STOCK-WRITES	1	1	0	1	S:63014 or. r3, r3, r3;S:63010 bl 0x392ec;H:6e120 bl 0x3f750
+GLEngine	_glDrawBuffersARB_Comp	i	63274	152	6e510	160	BOTH-WRITE	3	1	1	1	S:632c4 or. r3, r3, r3;S:632dc addi r3, r3, 4;H:6e598 mr r3, r2;H:6e540 bl 0x3f750
+GLEngine	_glEdgeFlag_Comp	i	6469c	76	6f9a0	80	STOCK-WRITES	1	1	0	1	S:646c8 or. r3, r3, r3;S:646c4 bl 0x392ec;H:6f9c0 bl 0x3f750
+GLEngine	_glEdgeFlagv_Comp	i	64730	80	6fa30	80	STOCK-WRITES	1	1	0	1	S:6475c or. r3, r3, r3;S:64758 bl 0x392ec;H:6fa50 bl 0x3f750
+GLEngine	_glEvalCoord1dv_Comp	i	64894	80	6fba0	80	STOCK-WRITES	1	1	0	1	S:648c0 or. r3, r3, r3;S:648bc bl 0x392ec;H:6fbc0 bl 0x3f750
+GLEngine	_glEvalCoord1fv_Comp	i	649e8	80	6fd00	80	STOCK-WRITES	1	1	0	1	S:64a14 or. r3, r3, r3;S:64a10 bl 0x392ec;H:6fd20 bl 0x3f750
+GLEngine	_glEvalCoord2dv_Comp	i	64b6c	96	6ff00	96	STOCK-WRITES	1	1	0	1	S:64b98 or. r3, r3, r3;S:64b94 bl 0x392ec;H:6ff20 bl 0x3f750
+GLEngine	_glEvalCoord2fv_Comp	i	64d04	88	70360	80	STOCK-WRITES	1	1	0	1	S:64d30 or. r3, r3, r3;S:64d2c bl 0x392ec;H:70380 bl 0x3f750
+GLEngine	_glEvalMesh1_ListExec	i	64da0	52	729f0	64	BOTH-WRITE	1	1	1	1	S:64dc4 li r3, 0xc;S:64dbc bl 0x64e30;H:72a1c li r3, 0xc;H:72a14 bl 0x727e0
+GLEngine	_glEvalMesh1_Comp	i	64dd4	92	703c0	96	STOCK-WRITES	1	1	0	1	S:64e08 or. r3, r3, r3;S:64e04 bl 0x392ec;H:703f0 bl 0x3f750
+GLEngine	_glEvalMesh2_ListExec	i	64fa0	60	73260	80	BOTH-WRITE	1	1	1	1	S:64fcc li r3, 0x14;S:64fc4 bl 0x65048;H:73294 li r3, 0x14;H:7328c bl 0x72a30
+GLEngine	_glEvalMesh2_Comp	i	64fdc	108	70420	112	STOCK-WRITES	1	1	0	1	S:65018 or. r3, r3, r3;S:65014 bl 0x392ec;H:70450 bl 0x3f750
+GLEngine	_glEvalPoint1_Comp	i	655a8	76	70490	80	STOCK-WRITES	1	1	0	1	S:655d4 or. r3, r3, r3;S:655d0 bl 0x392ec;H:704b0 bl 0x3f750
+GLEngine	_glEvalPoint2_Comp	i	656dc	84	704e0	96	STOCK-WRITES	1	1	0	1	S:6570c or. r3, r3, r3;S:65708 bl 0x392ec;H:7050c bl 0x3f750
+GLEngine	_glIsFenceAPPLE_Exec	i	65a1c	76	70730	64	BOTH-WRITE	2	1	2	1	S:65a48 li r3, 0;S:65a50 addi r3, r3, 0x543c;H:7073c addi r3, r3, 0x543c;H:70764 li r3, 0
+GLEngine	_glFinishFenceAPPLE_Comp	i	65ab4	76	707c0	80	STOCK-WRITES	1	1	0	1	S:65ae0 or. r3, r3, r3;S:65adc bl 0x392ec;H:707e0 bl 0x3f750
+GLEngine	_glFinishObjectAPPLE_Comp	i	65b00	84	70810	96	STOCK-WRITES	1	1	0	1	S:65b30 or. r3, r3, r3;S:65b2c bl 0x392ec;H:7083c bl 0x3f750
+GLEngine	_glFogfv_Comp	i	6766c	112	736b0	112	STOCK-WRITES	1	1	0	1	S:6769c or. r3, r3, r3;S:67698 bl 0x392ec;H:736dc bl 0x3f750
+GLEngine	_glFogiv_Comp	i	6780c	112	73830	112	STOCK-WRITES	1	1	0	1	S:6783c or. r3, r3, r3;S:67838 bl 0x392ec;H:7385c bl 0x3f750
+GLEngine	_glFogCoordfv_Comp	i	67d68	80	73900	80	STOCK-WRITES	1	1	0	1	S:67d94 or. r3, r3, r3;S:67d90 bl 0x392ec;H:73920 bl 0x3f750
+GLEngine	_glFogCoorddv_Comp	i	67e10	84	739a0	80	STOCK-WRITES	1	1	0	1	S:67e3c or. r3, r3, r3;S:67e38 bl 0x392ec;H:739c0 bl 0x3f750
+GLEngine	_glFrontFace_Comp	i	67fac	76	73b60	80	STOCK-WRITES	1	1	0	1	S:67fd8 or. r3, r3, r3;S:67fd4 bl 0x392ec;H:73b80 bl 0x3f750
+GLEngine	_glHint_Comp	i	683d4	84	73fc0	96	STOCK-WRITES	1	1	0	1	S:68404 or. r3, r3, r3;S:68400 bl 0x392ec;H:73fec bl 0x3f750
+GLEngine	_glConvolutionParameteri_Comp	i	68f1c	40	74cf0	80	CALLS	0	1	0	1	S:68f30 bl 0x68e74;H:74d24 bl 0x74c40
+GLEngine	_glCopyConvolutionFilter1D_Comp	i	68f48	116	74d40	112	STOCK-WRITES	1	1	0	1	S:68f84 or. r3, r3, r3;S:68f80 bl 0x392ec;H:74d70 bl 0x3f750
+GLEngine	_glCopyConvolutionFilter2D_Comp	i	68fbc	116	74db0	112	STOCK-WRITES	1	1	0	1	S:68ffc or. r3, r3, r3;S:68ff8 bl 0x392ec;H:74de4 bl 0x3f750
+GLEngine	_glHistogram_Comp	i	69030	100	74e20	96	STOCK-WRITES	1	1	0	1	S:69068 or. r3, r3, r3;S:69064 bl 0x392ec;H:74e50 bl 0x3f750
+GLEngine	_glMinmax_Comp	i	69094	92	74e80	96	STOCK-WRITES	1	1	0	1	S:690c8 or. r3, r3, r3;S:690c4 bl 0x392ec;H:74eb0 bl 0x3f750
+GLEngine	_glResetHistogram_Comp	i	690f0	76	75450	80	STOCK-WRITES	1	1	0	1	S:6911c or. r3, r3, r3;S:69118 bl 0x392ec;H:75470 bl 0x3f750
+GLEngine	_glResetMinmax_Comp	i	6913c	76	754a0	80	STOCK-WRITES	1	1	0	1	S:69168 or. r3, r3, r3;S:69164 bl 0x392ec;H:754c0 bl 0x3f750
+GLEngine	_glLighti_Comp	i	6b988	92	775e0	96	STOCK-WRITES	1	1	0	1	S:6b9bc or. r3, r3, r3;S:6b9b8 bl 0x392ec;H:77610 bl 0x3f750
+GLEngine	_glLightModeli_Comp	i	6d2c0	84	7a060	96	STOCK-WRITES	1	1	0	1	S:6d2f0 or. r3, r3, r3;S:6d2ec bl 0x392ec;H:7a08c bl 0x3f750
+GLEngine	_glLogicOp_Comp	i	6d8d8	76	7a440	80	STOCK-WRITES	1	1	0	1	S:6d904 or. r3, r3, r3;S:6d900 bl 0x392ec;H:7a460 bl 0x3f750
+GLEngine	_glMap1VertexAttrib2ARB_ListExec	i	6df5c	164	7aaf0	176	BOTH-WRITE	6	1	4	1	S:6df90 add r3, r3, r0;S:6df9c addi r3, r3, 0x2ca8;H:7ab28 add r3, r3, r0;H:7ab84 subfic r3, r8, 0xa
+GLEngine	_glMap1VertexAttrib4ARB_ListExec	i	6e0ac	200	7ac60	192	BOTH-WRITE	5	1	5	1	S:6e0e4 add r3, r3, r0;S:6e0f0 addi r3, r3, 0x2ca8;H:7ac90 add r3, r3, r0;H:7acf4 addi r3, r3, 0x10
+GLEngine	_glMap2Vertex4_ListExec	i	6fa40	200	7ca90	192	BOTH-WRITE	3	1	4	1	S:6fae8 subfic r3, r0, 0x64;S:6faf0 slwi r3, r3, 4;H:7cb24 addi r3, r3, 0x10;H:7cb30 subfic r3, r7, 0x64
+GLEngine	_glIndexMask_Comp	i	75f14	76	7ff50	80	STOCK-WRITES	1	1	0	1	S:75f40 or. r3, r3, r3;S:75f3c bl 0x392ec;H:7ff70 bl 0x3f750
+GLEngine	_glStencilMask_Comp	i	76030	76	80050	80	STOCK-WRITES	1	1	0	1	S:7605c or. r3, r3, r3;S:76058 bl 0x392ec;H:80070 bl 0x3f750
+GLEngine	_glStencilMaskSeparate_Comp	i	760e0	84	801c0	96	STOCK-WRITES	1	1	0	1	S:76110 or. r3, r3, r3;S:7610c bl 0x392ec;H:801ec bl 0x3f750
+GLEngine	_glMateriali_ListExec	i	762e0	52	84ca0	64	BOTH-WRITE	1	1	1	1	S:76304 li r3, 0xc;S:762fc bl 0x76370;H:84ccc li r3, 0xc;H:84cc4 bl 0x84a50
+GLEngine	_glMateriali_Comp	i	76314	92	80390	96	STOCK-WRITES	1	1	0	1	S:76348 or. r3, r3, r3;S:76344 bl 0x392ec;H:803c0 bl 0x3f750
+GLEngine	_glMaterialiv_ListExec	i	7651c	52	85670	64	BOTH-WRITE	1	1	1	1	S:76540 li r3, 0x18;S:76538 bl 0x7666c;H:8569c li r3, 0x18;H:85694 bl 0x84ce0
+GLEngine	_glLoadIdentity_Comp	i	77410	32	80b00	16	CALLS	0	1	0	1	S:TAIL@7742c->392ec;H:TAIL@80b0c->3f750
+GLEngine	_glLoadMatrixf_Comp	i	77544	100	80c60	112	STOCK-WRITES	1	1	0	1	S:77570 or. r3, r3, r3;S:7756c bl 0x392ec;H:80c80 bl 0x3f750
+GLEngine	_glMultMatrixd_Comp	i	778bc	100	86040	128	STOCK-WRITES	1	1	0	1	S:778e8 or. r3, r3, r3;S:778e4 bl 0x392ec;H:86060 bl 0x3f750
+GLEngine	_glMultMatrixf_Comp	i	7797c	100	86130	112	STOCK-WRITES	1	1	0	1	S:779a8 or. r3, r3, r3;S:779a4 bl 0x392ec;H:86150 bl 0x3f750
+GLEngine	_glMultTransposeMatrixd_Comp	i	77a3c	100	861e0	128	STOCK-WRITES	1	1	0	1	S:77a68 or. r3, r3, r3;S:77a64 bl 0x392ec;H:86200 bl 0x3f750
+GLEngine	_glMultTransposeMatrixf_Comp	i	77b88	100	86370	112	STOCK-WRITES	1	1	0	1	S:77bb4 or. r3, r3, r3;S:77bb0 bl 0x392ec;H:86390 bl 0x3f750
+GLEngine	_glNormal3b_Comp	i	77cb0	196	874c0	256	STOCK-WRITES	1	1	0	1	S:77ce4 or. r3, r3, r3;S:77ce0 bl 0x392ec;H:874f0 bl 0x3f750
+GLEngine	_glNormal3b_Exec	-	77d74	128	875c0	160	VOID-BOTH	0	0	0	0	
+GLEngine	_glNormal3bv_Comp	i	77e3c	212	876b0	272	STOCK-WRITES	1	1	0	1	S:77e68 or. r3, r3, r3;S:77e64 bl 0x392ec;H:876d0 bl 0x3f750
+GLEngine	_glNormal3bv_Exec	-	77f10	152	877c0	176	VOID-BOTH	0	0	0	0	
+GLEngine	_glNormal3dv_Comp	i	780dc	108	865d0	112	STOCK-WRITES	1	1	0	1	S:78108 or. r3, r3, r3;S:78104 bl 0x392ec;H:865f0 bl 0x3f750
+GLEngine	_glNormal3dv_Exec	-	78148	40	86640	48	VOID-BOTH	0	0	0	0	
+GLEngine	_glNormal3fv_Comp	i	781a8	96	866b0	96	STOCK-WRITES	1	1	0	1	S:781d4 or. r3, r3, r3;S:781d0 bl 0x392ec;H:866d0 bl 0x3f750
+GLEngine	_glNormal3i_Exec	-	7832c	144	879b0	176	VOID-BOTH	0	0	0	0	
+GLEngine	_glNormal3iv_Comp	i	78404	212	87ab0	272	STOCK-WRITES	1	1	0	1	S:78430 or. r3, r3, r3;S:7842c bl 0x392ec;H:87ad0 bl 0x3f750
+GLEngine	_glNormal3s_Comp	i	785ac	196	87cd0	256	STOCK-WRITES	1	1	0	1	S:785e0 or. r3, r3, r3;S:785dc bl 0x392ec;H:87d00 bl 0x3f750
+GLEngine	_glNormal3s_Exec	-	78670	128	87dd0	160	VOID-BOTH	0	0	0	0	
+GLEngine	_glNormal3sv_Comp	i	78738	200	87ec0	256	STOCK-WRITES	1	1	0	1	S:78764 or. r3, r3, r3;S:78760 bl 0x392ec;H:87ee0 bl 0x3f750
+GLEngine	_glNormal3sv_Exec	-	78800	140	87fc0	176	VOID-BOTH	0	0	0	0	
+GLEngine	_glIsQuery_Exec	i	79008	76	87050	64	BOTH-WRITE	2	1	2	1	S:79034 li r3, 0;S:7903c addi r3, r3, 0x6440;H:8705c addi r3, r3, 0x6440;H:87084 li r3, 0
+GLEngine	_glBeginQuery_Comp	i	79054	84	87090	96	STOCK-WRITES	1	1	0	1	S:79084 or. r3, r3, r3;S:79080 bl 0x392ec;H:870bc bl 0x3f750
+GLEngine	_glEndQuery_Comp	i	790a8	76	870f0	80	STOCK-WRITES	1	1	0	1	S:790d4 or. r3, r3, r3;S:790d0 bl 0x392ec;H:87110 bl 0x3f750
+GLEngine	_glBindProgramARB_Comp	i	7973c	84	88420	96	STOCK-WRITES	1	1	0	1	S:7976c or. r3, r3, r3;S:79768 bl 0x392ec;H:8844c bl 0x3f750
+GLEngine	_glProgramEnvParameter4dvARB_Comp	i	79cec	136	8bb40	224	STOCK-WRITES	1	1	0	1	S:79d20 or. r3, r3, r3;S:79d1c bl 0x392ec;H:8bb70 bl 0x3f750
+GLEngine	_glProgramEnvParameter4fvARB_Comp	i	79de0	120	88a00	128	STOCK-WRITES	1	1	0	1	S:79e14 or. r3, r3, r3;S:79e10 bl 0x392ec;H:88a30 bl 0x3f750
+GLEngine	_glProgramLocalParameter4dvARB_Comp	i	7a338	136	8bed0	224	STOCK-WRITES	1	1	0	1	S:7a36c or. r3, r3, r3;S:7a368 bl 0x392ec;H:8bf00 bl 0x3f750
+GLEngine	_glProgramLocalParameter4fvARB_Comp	i	7a42c	120	88e40	128	STOCK-WRITES	1	1	0	1	S:7a460 or. r3, r3, r3;S:7a45c bl 0x392ec;H:88e70 bl 0x3f750
+GLEngine	_glProgramStringARB_Comp	i	7a68c	164	88fa0	192	BOTH-WRITE	1	2	2	2	S:7a6e0 addi r3, r30, 0xc;S:7a6c8 bl 0x392ec;H:88ff0 addi r3, r31, 0xc;H:89044 mr r3, r0
+GLEngine	_glPixelTransferi_Comp	i	7df54	84	8b9b0	96	STOCK-WRITES	1	1	0	1	S:7df84 or. r3, r3, r3;S:7df80 bl 0x392ec;H:8b9dc bl 0x3f750
+GLEngine	_glPixelZoom_Exec	-	7e078	156	8d530	160	VOID-BOTH	0	0	0	0	
+GLEngine	_glPNTrianglesiATIX_Comp	i	7e190	84	8d7c0	96	STOCK-WRITES	1	1	0	1	S:7e1c0 or. r3, r3, r3;S:7e1bc bl 0x392ec;H:8d7ec bl 0x3f750
+GLEngine	_glPointParameterfv_Comp	i	7e948	148	8dfa0	160	BOTH-WRITE	3	1	2	1	S:7e994 or. r3, r3, r3;S:7e9ac addi r3, r3, 4;H:8e008 addi r3, r3, 4;H:8e01c addi r3, r3, 4
+GLEngine	_glPointParameteriARB_Comp	i	7ec54	84	8e0d0	96	STOCK-WRITES	1	1	0	1	S:7ec84 or. r3, r3, r3;S:7ec80 bl 0x392ec;H:8e0fc bl 0x3f750
+GLEngine	_glPointParameterivARB_Comp	i	7efc4	148	8e130	160	BOTH-WRITE	3	1	2	1	S:7f010 or. r3, r3, r3;S:7f028 addi r3, r3, 4;H:8e198 addi r3, r3, 4;H:8e1ac addi r3, r3, 4
+GLEngine	_glPolygonMode_Comp	i	7f1d8	84	8e2c0	96	STOCK-WRITES	1	1	0	1	S:7f208 or. r3, r3, r3;S:7f204 bl 0x392ec;H:8e2ec bl 0x3f750
+GLEngine	_glPolygonOffset_Exec	-	7f2fc	60	8e360	80	VOID-BOTH	0	0	0	0	
+GLEngine	_glRasterPos3s_Comp	i	82174	132	93a20	144	BOTH-WRITE	3	1	3	1	S:821a0 lfd f1, 0x40(r1);S:821c4 fsub f1, f1, f0;H:93a68 lfd f1, -0x18(r1);H:93a74 fsub f1, f1, f0
+GLEngine	_glReadBuffer_Comp	i	8451c	76	92660	80	STOCK-WRITES	1	1	0	1	S:84548 or. r3, r3, r3;S:84544 bl 0x392ec;H:92680 bl 0x3f750
+GLEngine	_glRecti_Comp	i	8484c	132	92a70	144	BOTH-WRITE	5	6	5	6	S:84878 mr r3, r29;S:84888 mr r3, r29;H:92aa4 mr r3, r29;H:92ab4 mr r3, r29
+GLEngine	_glRects_Comp	i	849dc	132	957f0	144	BOTH-WRITE	5	6	5	6	S:84a08 mr r3, r29;S:84a18 mr r3, r29;H:95824 mr r3, r29;H:95834 mr r3, r29
+GLEngine	_glRectdv_Comp	i	84b6c	124	959d0	128	BOTH-WRITE	9	6	9	6	S:84b90 lfd f1, 0(r27);S:84b98 mr r3, r29;H:959f4 lfd f1, 0(r27);H:959fc mr r3, r28
+GLEngine	_glRectfv_Comp	i	84cdc	124	95c20	128	BOTH-WRITE	9	6	9	6	S:84d00 lfs f1, 0(r27);S:84d08 mr r3, r29;H:95c44 lfs f1, 0(r27);H:95c4c mr r3, r28
+GLEngine	_glRectiv_Comp	i	84e4c	124	95e50	128	BOTH-WRITE	5	6	5	6	S:84e78 mr r3, r29;S:84e88 mr r3, r29;H:95e7c mr r3, r28;H:95e8c mr r3, r28
+GLEngine	_glRectsv_Comp	i	84fbc	124	96000	128	BOTH-WRITE	5	6	5	6	S:84fe8 mr r3, r29;S:84ff8 mr r3, r29;H:9602c mr r3, r28;H:9603c mr r3, r28
+GLEngine	_glSamplePass_Comp	i	85ea4	76	97150	80	STOCK-WRITES	1	1	0	1	S:85ed0 or. r3, r3, r3;S:85ecc bl 0x392ec;H:97170 bl 0x3f750
+GLEngine	_glSampleCoverage_Exec	-	85ef0	32	97070	32	VOID-BOTH	0	0	0	0	
+GLEngine	_glScissor_Comp	i	860ac	100	97310	96	STOCK-WRITES	1	1	0	1	S:860e4 or. r3, r3, r3;S:860e0 bl 0x392ec;H:97340 bl 0x3f750
+GLEngine	_glInitNames_Comp	i	861e8	32	974b0	16	CALLS	0	1	0	1	S:TAIL@86204->392ec;H:TAIL@974bc->3f750
+GLEngine	_glPushName_Comp	i	862a4	76	975a0	80	STOCK-WRITES	1	1	0	1	S:862d0 or. r3, r3, r3;S:862cc bl 0x392ec;H:975c0 bl 0x3f750
+GLEngine	_glPopName_Comp	i	863b8	32	976e0	16	CALLS	0	1	0	1	S:TAIL@863d4->392ec;H:TAIL@976ec->3f750
+GLEngine	_glShadeModel_Comp	i	86498	76	97750	80	STOCK-WRITES	1	1	0	1	S:864c4 or. r3, r3, r3;S:864c0 bl 0x392ec;H:97770 bl 0x3f750
+GLEngine	_glUseProgramObjectARB_Comp	i	86d68	76	98080	80	STOCK-WRITES	1	1	0	1	S:86d94 or. r3, r3, r3;S:86d90 bl 0x392ec;H:980a0 bl 0x3f750
+GLEngine	_glUseProgramObjectARB_ListExec	i	86dec	40	98140	48	BOTH-WRITE	1	1	1	1	S:86e04 li r3, 4;S:86dfc bl 0x8683c;H:98158 li r3, 4;H:98150 bl 0x97ad0
+GLEngine	_glUniform4fvARB_Comp	i	8bfec	160	9d7e0	224	BOTH-WRITE	3	1	2	1	S:8c024 or. r3, r3, r3;S:8c03c addi r3, r3, 8;H:9d84c mr r3, r9;H:9d864 addi r3, r9, 0x10
+GLEngine	_glUniform3fvARB_Comp	i	8c08c	152	9d8c0	192	BOTH-WRITE	3	1	2	1	S:8c0c4 or. r3, r3, r3;S:8c0dc addi r3, r3, 8;H:9d920 mr r3, r9;H:9d934 addi r3, r9, 0xc
+GLEngine	_glUniform2fvARB_Comp	i	8c124	144	9d980	176	BOTH-WRITE	3	1	2	1	S:8c15c or. r3, r3, r3;S:8c174 addi r3, r3, 8;H:9da1c mr r3, r11;H:9da00 addi r3, r9, 8
+GLEngine	_glUniform1fvARB_Comp	i	8c1b4	136	9da30	128	BOTH-WRITE	3	1	2	1	S:8c1ec or. r3, r3, r3;S:8c204 addi r3, r3, 8;H:9da7c stwu r0, 8(r3) (update base r3);H:9da94 stwu r0, 4(r3) (update base r3)
+GLEngine	_glUniform4iARB_Comp	i	8c23c	108	9dab0	112	STOCK-WRITES	1	1	0	1	S:8c278 or. r3, r3, r3;S:8c274 bl 0x392ec;H:9dae0 bl 0x3f750
+GLEngine	_glUniform3iARB_Comp	i	8c2a8	100	9db20	96	STOCK-WRITES	1	1	0	1	S:8c2e0 or. r3, r3, r3;S:8c2dc bl 0x392ec;H:9db50 bl 0x3f750
+GLEngine	_glUniform2iARB_Comp	i	8c30c	92	9db80	96	STOCK-WRITES	1	1	0	1	S:8c340 or. r3, r3, r3;S:8c33c bl 0x392ec;H:9dbb0 bl 0x3f750
+GLEngine	_glUniform1iARB_Comp	i	8c368	84	9dbe0	96	STOCK-WRITES	1	1	0	1	S:8c398 or. r3, r3, r3;S:8c394 bl 0x392ec;H:9dc0c bl 0x3f750
+GLEngine	_glUniform4ivARB_Comp	i	8c3bc	160	9dc40	224	BOTH-WRITE	3	1	2	1	S:8c3f4 or. r3, r3, r3;S:8c40c addi r3, r3, 8;H:9dcac mr r3, r9;H:9dcc4 addi r3, r9, 0x10
+GLEngine	_glUniform3ivARB_Comp	i	8c45c	152	9dd20	192	BOTH-WRITE	3	1	2	1	S:8c494 or. r3, r3, r3;S:8c4ac addi r3, r3, 8;H:9dd80 mr r3, r9;H:9dd94 addi r3, r9, 0xc
+GLEngine	_glUniform2ivARB_Comp	i	8c4f4	144	9dde0	176	BOTH-WRITE	3	1	2	1	S:8c52c or. r3, r3, r3;S:8c544 addi r3, r3, 8;H:9de7c mr r3, r11;H:9de60 addi r3, r9, 8
+GLEngine	_glUniform1ivARB_Comp	i	8c584	136	9de90	128	BOTH-WRITE	3	1	2	1	S:8c5bc or. r3, r3, r3;S:8c5d4 addi r3, r3, 8;H:9dedc stwu r0, 8(r3) (update base r3);H:9def4 stwu r0, 4(r3) (update base r3)
+GLEngine	_glUniformMatrix2fvARB_Comp	i	8d954	228	9f5f0	384	BOTH-WRITE	4	1	4	1	S:8d990 or. r3, r3, r3;S:8d9a8 addi r3, r3, 8;H:9f638 addi r3, r9, 8;H:9f6d4 addi r3, r3, 0x10
+GLEngine	_glUniformMatrix3fvARB_Comp	i	8da38	308	9f770	304	BOTH-WRITE	4	1	3	1	S:8da74 or. r3, r3, r3;S:8da8c addi r3, r3, 8;H:9f7bc addi r3, r3, 8;H:9f81c addi r3, r3, 0x24
+GLEngine	_glUniformMatrix2fvARB_CompExec	i	8dd10	80	9fa80	80	BOTH-WRITE	1	2	1	2	S:8dd40 mr r3, r29;S:8dd34 bl 0x8d954;H:9faac mr r3, r29;H:9faa4 bl 0x9f5f0
+GLEngine	_glActiveStencilFace_Comp	i	9034c	80	a1740	80	STOCK-WRITES	1	1	0	1	S:90378 or. r3, r3, r3;S:90374 bl 0x392ec;H:a1760 bl 0x3f750
+GLEngine	_glStencilFuncSeparateATI_Comp	i	90458	100	a1950	96	STOCK-WRITES	1	1	0	1	S:90490 or. r3, r3, r3;S:9048c bl 0x392ec;H:a1980 bl 0x3f750
+GLEngine	_glStencilOpSeparateATI_Comp	i	905f4	100	a1bd0	96	STOCK-WRITES	1	1	0	1	S:9062c or. r3, r3, r3;S:90628 bl 0x392ec;H:a1c00 bl 0x3f750
+GLEngine	_glStencilFuncSeparate_Comp	i	90830	100	a3140	96	STOCK-WRITES	1	1	0	1	S:90868 or. r3, r3, r3;S:90864 bl 0x392ec;H:a3170 bl 0x3f750
+GLEngine	_glLineStipple_Comp	i	909e4	84	a3290	96	STOCK-WRITES	1	1	0	1	S:90a14 or. r3, r3, r3;S:90a10 bl 0x392ec;H:a32b8 bl 0x3f750
+GLEngine	_glBindTexture_Comp	i	911f0	84	a3b70	96	STOCK-WRITES	1	1	0	1	S:91220 or. r3, r3, r3;S:9121c bl 0x392ec;H:a3b9c bl 0x3f750
+GLEngine	_glPrioritizeTextures_Comp	i	912cc	144	a3c60	144	STOCK-WRITES	1	1	0	1	S:91304 or. r3, r3, r3;S:91300 bl 0x392ec;H:a3c90 bl 0x3f750
+GLEngine	_glTexCoord1dv_Exec	-	9344c	36	a6110	48	VOID-BOTH	0	0	0	0	
+GLEngine	_glTexCoord1dv_Comp	i	93470	84	a6140	80	STOCK-WRITES	1	1	0	1	S:9349c or. r3, r3, r3;S:93498 bl 0x392ec;H:a6160 bl 0x3f750
+GLEngine	_glTexCoord2dv_Exec	-	935dc	44	a62c0	48	VOID-BOTH	0	0	0	0	
+GLEngine	_glTexCoord2dv_Comp	i	93608	96	a62f0	96	STOCK-WRITES	1	1	0	1	S:93634 or. r3, r3, r3;S:93630 bl 0x392ec;H:a6310 bl 0x3f750
+GLEngine	_glTexCoord3dv_Exec	-	937b0	60	a6490	64	VOID-BOTH	0	0	0	0	
+GLEngine	_glTexCoord3dv_Comp	i	937ec	108	a64d0	112	STOCK-WRITES	1	1	0	1	S:93818 or. r3, r3, r3;S:93814 bl 0x392ec;H:a64f0 bl 0x3f750
+GLEngine	_glTexCoord4dv_Exec	-	9398c	64	a6680	64	VOID-BOTH	0	0	0	0	
+GLEngine	_glTexCoord4dv_Comp	i	939cc	120	a66c0	112	STOCK-WRITES	1	1	0	1	S:939f8 or. r3, r3, r3;S:939f4 bl 0x392ec;H:a66e0 bl 0x3f750
+GLEngine	_glTexCoord1f_Exec	-	93a7c	28	a6770	32	VOID-BOTH	0	0	0	0	
+GLEngine	_glTexCoord1fv_Exec	-	93b2c	32	a6820	32	VOID-BOTH	0	0	0	0	
+GLEngine	_glTexCoord1fv_Comp	i	93b4c	80	a6840	80	STOCK-WRITES	1	1	0	1	S:93b78 or. r3, r3, r3;S:93b74 bl 0x392ec;H:a6860 bl 0x3f750
+GLEngine	_glTexCoord2fv_Comp	i	93c24	88	a6920	80	STOCK-WRITES	1	1	0	1	S:93c50 or. r3, r3, r3;S:93c4c bl 0x392ec;H:a6940 bl 0x3f750
+GLEngine	_glTexCoord3fv_Exec	-	93d88	48	a6a80	48	VOID-BOTH	0	0	0	0	
+GLEngine	_glTexCoord3fv_Comp	i	93db8	96	a6ab0	96	STOCK-WRITES	1	1	0	1	S:93de4 or. r3, r3, r3;S:93de0 bl 0x392ec;H:a6ad0 bl 0x3f750
+GLEngine	_glTexCoord4f_Exec	-	93e50	32	a6b50	32	VOID-BOTH	0	0	0	0	
+GLEngine	_glTexCoord4fv_Exec	-	93f2c	48	a6c30	48	VOID-BOTH	0	0	0	0	
+GLEngine	_glTexCoord4fv_Comp	i	93f5c	104	a6c60	96	STOCK-WRITES	1	1	0	1	S:93f88 or. r3, r3, r3;S:93f84 bl 0x392ec;H:a6c80 bl 0x3f750
+GLEngine	_glTexCoord1i_Exec	-	93ffc	80	a6d50	80	VOID-BOTH	0	0	0	0	
+GLEngine	_glTexCoord1i_Comp	i	9404c	112	a6da0	112	STOCK-WRITES	1	1	0	1	S:94078 or. r3, r3, r3;S:94074 bl 0x392ec;H:a6dc0 bl 0x3f750
+GLEngine	_glTexCoord1iv_Exec	-	940f4	84	a6e50	80	VOID-BOTH	0	0	0	0	
+GLEngine	_glTexCoord1iv_Comp	i	94148	116	a6ea0	128	STOCK-WRITES	1	1	0	1	S:94174 or. r3, r3, r3;S:94170 bl 0x392ec;H:a6ec0 bl 0x3f750
+GLEngine	_glTexCoord2i_Exec	-	941f4	100	a6f60	112	VOID-BOTH	0	0	0	0	
+GLEngine	_glTexCoord2i_Comp	i	94258	144	a6fd0	192	STOCK-WRITES	1	1	0	1	S:94288 or. r3, r3, r3;S:94284 bl 0x392ec;H:a6ffc bl 0x3f750
+GLEngine	_glTexCoord2iv_Exec	-	94328	108	a70d0	128	VOID-BOTH	0	0	0	0	
+GLEngine	_glTexCoord2iv_Comp	i	94394	148	a7150	176	STOCK-WRITES	1	1	0	1	S:943c0 or. r3, r3, r3;S:943bc bl 0x392ec;H:a7170 bl 0x3f750
+GLEngine	_glTexCoord3i_Exec	-	94460	128	a7240	176	VOID-BOTH	0	0	0	0	
+GLEngine	_glTexCoord3i_Comp	i	944e0	176	a72f0	224	STOCK-WRITES	1	1	0	1	S:94514 or. r3, r3, r3;S:94510 bl 0x392ec;H:a7320 bl 0x3f750
+GLEngine	_glTexCoord3iv_Exec	-	945d8	140	a7420	176	VOID-BOTH	0	0	0	0	
+GLEngine	_glTexCoord3iv_Comp	i	94664	180	a74d0	224	STOCK-WRITES	1	1	0	1	S:94690 or. r3, r3, r3;S:9468c bl 0x392ec;H:a74f0 bl 0x3f750
+GLEngine	_glTexCoord4i_Exec	-	94750	144	a75f0	192	VOID-BOTH	0	0	0	0	
+GLEngine	_glTexCoord4i_Comp	i	947e0	208	a76b0	272	STOCK-WRITES	1	1	0	1	S:94818 or. r3, r3, r3;S:94814 bl 0x392ec;H:a76e0 bl 0x3f750
+GLEngine	_glTexCoord4iv_Exec	-	94900	160	a7810	208	VOID-BOTH	0	0	0	0	
+GLEngine	_glTexCoord4iv_Comp	i	949a0	212	a78e0	272	STOCK-WRITES	1	1	0	1	S:949cc or. r3, r3, r3;S:949c8 bl 0x392ec;H:a7900 bl 0x3f750
+GLEngine	_glTexCoord1s_Exec	-	94aac	80	a7a30	80	VOID-BOTH	0	0	0	0	
+GLEngine	_glTexCoord1s_Comp	i	94afc	112	a7a80	112	STOCK-WRITES	1	1	0	1	S:94b28 or. r3, r3, r3;S:94b24 bl 0x392ec;H:a7aa0 bl 0x3f750
+GLEngine	_glTexCoord1sv_Exec	-	94ba4	84	a6d00	80	VOID-BOTH	0	0	0	0	
+GLEngine	_glTexCoord1sv_Comp	i	94bf8	116	a8050	128	STOCK-WRITES	1	1	0	1	S:94c24 or. r3, r3, r3;S:94c20 bl 0x392ec;H:a8070 bl 0x3f750
+GLEngine	_glTexCoord2s_Exec	-	94ca4	100	a8110	112	VOID-BOTH	0	0	0	0	
+GLEngine	_glTexCoord2s_Comp	i	94d08	144	a8180	192	STOCK-WRITES	1	1	0	1	S:94d38 or. r3, r3, r3;S:94d34 bl 0x392ec;H:a81ac bl 0x3f750
+GLEngine	_glTexCoord2sv_Exec	-	94dd8	108	a8280	128	VOID-BOTH	0	0	0	0	
+GLEngine	_glTexCoord2sv_Comp	i	94e44	148	a8300	160	STOCK-WRITES	1	1	0	1	S:94e70 or. r3, r3, r3;S:94e6c bl 0x392ec;H:a8320 bl 0x3f750
+GLEngine	_glTexCoord3s_Exec	-	94f10	128	a83e0	176	VOID-BOTH	0	0	0	0	
+GLEngine	_glTexCoord3s_Comp	i	94f90	176	a8490	224	STOCK-WRITES	1	1	0	1	S:94fc4 or. r3, r3, r3;S:94fc0 bl 0x392ec;H:a84c0 bl 0x3f750
+GLEngine	_glTexCoord3sv_Exec	-	95088	140	a85c0	176	VOID-BOTH	0	0	0	0	
+GLEngine	_glTexCoord3sv_Comp	i	95114	180	a8670	208	STOCK-WRITES	1	1	0	1	S:95140 or. r3, r3, r3;S:9513c bl 0x392ec;H:a8690 bl 0x3f750
+GLEngine	_glTexCoord4s_Exec	-	95200	144	a8780	192	VOID-BOTH	0	0	0	0	
+GLEngine	_glTexCoord4s_Comp	i	95290	208	a8840	272	STOCK-WRITES	1	1	0	1	S:952c8 or. r3, r3, r3;S:952c4 bl 0x392ec;H:a8870 bl 0x3f750
+GLEngine	_glTexCoord4sv_Exec	-	953b0	160	a89a0	208	VOID-BOTH	0	0	0	0	
+GLEngine	_glTexCoord4sv_Comp	i	95450	212	a8a70	256	STOCK-WRITES	1	1	0	1	S:9547c or. r3, r3, r3;S:95478 bl 0x392ec;H:a8a90 bl 0x3f750
+GLEngine	_glMultiTexCoord1dv_Exec	-	95730	48	a7c80	48	VOID-BOTH	0	0	0	0	
+GLEngine	_glMultiTexCoord1dv_Comp	i	95760	96	a8c70	128	STOCK-WRITES	1	1	0	1	S:95794 or. r3, r3, r3;S:95790 bl 0x392ec;H:a8c9c bl 0x3f750
+GLEngine	_glMultiTexCoord2dv_Exec	-	95900	56	a7ce0	64	VOID-BOTH	0	0	0	0	
+GLEngine	_glMultiTexCoord2dv_Comp	i	95938	108	a8e30	160	STOCK-WRITES	1	1	0	1	S:9596c or. r3, r3, r3;S:95968 bl 0x392ec;H:a8e5c bl 0x3f750
+GLEngine	_glMultiTexCoord3dv_Exec	-	95b14	72	a7d60	80	VOID-BOTH	0	0	0	0	
+GLEngine	_glMultiTexCoord3dv_Comp	i	95b5c	120	a9040	192	STOCK-WRITES	1	1	0	1	S:95b90 or. r3, r3, r3;S:95b8c bl 0x392ec;H:a906c bl 0x3f750
+GLEngine	_glMultiTexCoord4dv_Exec	-	95d30	76	a7df0	80	VOID-BOTH	0	0	0	0	
+GLEngine	_glMultiTexCoord4dv_Comp	i	95d7c	132	a9270	224	STOCK-WRITES	1	1	0	1	S:95db0 or. r3, r3, r3;S:95dac bl 0x392ec;H:a929c bl 0x3f750
+GLEngine	_glMultiTexCoord1f_Exec	-	95e40	40	a7e40	48	VOID-BOTH	0	0	0	0	
+GLEngine	_glMultiTexCoord1fv_Exec	-	95f10	44	a7e70	48	VOID-BOTH	0	0	0	0	
+GLEngine	_glMultiTexCoord1fv_Comp	i	95f3c	92	a7ea0	96	STOCK-WRITES	1	1	0	1	S:95f70 or. r3, r3, r3;S:95f6c bl 0x392ec;H:a7ecc bl 0x3f750
+GLEngine	_glMultiTexCoord2fv_Exec	-	960a0	48	a7f40	48	VOID-BOTH	0	0	0	0	
+GLEngine	_glMultiTexCoord2fv_Comp	i	960d0	100	a7f70	112	STOCK-WRITES	1	1	0	1	S:96104 or. r3, r3, r3;S:96100 bl 0x392ec;H:a7f9c bl 0x3f750
+GLEngine	_glMultiTexCoord3f_Exec	-	96174	48	a8020	48	VOID-BOTH	0	0	0	0	
+GLEngine	_glMultiTexCoord3fv_Exec	-	9628c	60	a9540	64	VOID-BOTH	0	0	0	0	
+GLEngine	_glMultiTexCoord3fv_Comp	i	962c8	108	a9580	112	STOCK-WRITES	1	1	0	1	S:962fc or. r3, r3, r3;S:962f8 bl 0x392ec;H:a95ac bl 0x3f750
+GLEngine	_glMultiTexCoord4f_Exec	-	96374	44	a9630	48	VOID-BOTH	0	0	0	0	
+GLEngine	_glMultiTexCoord4fv_Comp	i	96470	116	a9660	128	STOCK-WRITES	1	1	0	1	S:964a4 or. r3, r3, r3;S:964a0 bl 0x392ec;H:a968c bl 0x3f750
+GLEngine	_glMultiTexCoord1i_Exec	-	96524	92	a97e0	80	VOID-BOTH	0	0	0	0	
+GLEngine	_glMultiTexCoord1i_Comp	i	96580	124	aa3b0	160	STOCK-WRITES	1	1	0	1	S:965b4 or. r3, r3, r3;S:965b0 bl 0x392ec;H:aa3dc bl 0x3f750
+GLEngine	_glMultiTexCoord1iv_Exec	-	9663c	96	a9830	96	VOID-BOTH	0	0	0	0	
+GLEngine	_glMultiTexCoord1iv_Comp	i	9669c	128	aa490	160	STOCK-WRITES	1	1	0	1	S:966d0 or. r3, r3, r3;S:966cc bl 0x392ec;H:aa4bc bl 0x3f750
+GLEngine	_glMultiTexCoord2i_Exec	-	9675c	112	a9890	128	VOID-BOTH	0	0	0	0	
+GLEngine	_glMultiTexCoord2i_Comp	i	967cc	156	aa570	208	STOCK-WRITES	1	1	0	1	S:96804 or. r3, r3, r3;S:96800 bl 0x392ec;H:aa5a0 bl 0x3f750
+GLEngine	_glMultiTexCoord2iv_Exec	-	968b0	120	a9910	128	VOID-BOTH	0	0	0	0	
+GLEngine	_glMultiTexCoord2iv_Comp	i	96928	160	aa690	224	STOCK-WRITES	1	1	0	1	S:9695c or. r3, r3, r3;S:96958 bl 0x392ec;H:aa6bc bl 0x3f750
+GLEngine	_glMultiTexCoord3i_Exec	-	96a08	140	a9990	176	VOID-BOTH	0	0	0	0	
+GLEngine	_glMultiTexCoord3i_Comp	i	96a94	188	aa7b0	256	STOCK-WRITES	1	1	0	1	S:96ad0 or. r3, r3, r3;S:96acc bl 0x392ec;H:aa7e0 bl 0x3f750
+GLEngine	_glMultiTexCoord3iv_Exec	-	96ba0	152	a9a40	176	VOID-BOTH	0	0	0	0	
+GLEngine	_glMultiTexCoord3iv_Comp	i	96c38	192	aa900	288	STOCK-WRITES	1	1	0	1	S:96c6c or. r3, r3, r3;S:96c68 bl 0x392ec;H:aa92c bl 0x3f750
+GLEngine	_glMultiTexCoord4i_Exec	-	96d38	156	a9af0	208	VOID-BOTH	0	0	0	0	
+GLEngine	_glMultiTexCoord4i_Comp	i	96dd4	220	aaa60	304	STOCK-WRITES	1	1	0	1	S:96e14 or. r3, r3, r3;S:96e10 bl 0x392ec;H:aaa90 bl 0x3f750
+GLEngine	_glMultiTexCoord4iv_Exec	-	96f08	172	a9bc0	224	VOID-BOTH	0	0	0	0	
+GLEngine	_glMultiTexCoord4iv_Comp	i	96fb4	224	aabf0	352	STOCK-WRITES	1	1	0	1	S:96fe8 or. r3, r3, r3;S:96fe4 bl 0x392ec;H:aac1c bl 0x3f750
+GLEngine	_glMultiTexCoord1s_Exec	-	970d4	92	a9ca0	80	VOID-BOTH	0	0	0	0	
+GLEngine	_glMultiTexCoord1s_Comp	i	97130	124	aad90	160	STOCK-WRITES	1	1	0	1	S:97164 or. r3, r3, r3;S:97160 bl 0x392ec;H:aadbc bl 0x3f750
+GLEngine	_glMultiTexCoord1sv_Exec	-	971ec	96	a9cf0	96	VOID-BOTH	0	0	0	0	
+GLEngine	_glMultiTexCoord1sv_Comp	i	9724c	128	aae70	160	STOCK-WRITES	1	1	0	1	S:97280 or. r3, r3, r3;S:9727c bl 0x392ec;H:aae9c bl 0x3f750
+GLEngine	_glMultiTexCoord2s_Exec	-	9730c	112	a9d50	128	VOID-BOTH	0	0	0	0	
+GLEngine	_glMultiTexCoord2s_Comp	i	9737c	156	aaf50	208	STOCK-WRITES	1	1	0	1	S:973b4 or. r3, r3, r3;S:973b0 bl 0x392ec;H:aaf80 bl 0x3f750
+GLEngine	_glMultiTexCoord2sv_Exec	-	97460	120	a9dd0	144	VOID-BOTH	0	0	0	0	
+GLEngine	_glMultiTexCoord2sv_Comp	i	974d8	160	ab070	224	STOCK-WRITES	1	1	0	1	S:9750c or. r3, r3, r3;S:97508 bl 0x392ec;H:ab09c bl 0x3f750
+GLEngine	_glMultiTexCoord3s_Exec	-	975b8	140	a9e60	176	VOID-BOTH	0	0	0	0	
+GLEngine	_glMultiTexCoord3s_Comp	i	97644	188	ab190	256	STOCK-WRITES	1	1	0	1	S:97680 or. r3, r3, r3;S:9767c bl 0x392ec;H:ab1c0 bl 0x3f750
+GLEngine	_glMultiTexCoord3sv_Exec	-	97750	152	a9f10	176	VOID-BOTH	0	0	0	0	
+GLEngine	_glMultiTexCoord3sv_Comp	i	977e8	192	ab2e0	288	STOCK-WRITES	1	1	0	1	S:9781c or. r3, r3, r3;S:97818 bl 0x392ec;H:ab30c bl 0x3f750
+GLEngine	_glMultiTexCoord4s_Exec	-	978e8	156	a9fc0	208	VOID-BOTH	0	0	0	0	
+GLEngine	_glMultiTexCoord4s_Comp	i	97984	220	ab440	304	STOCK-WRITES	1	1	0	1	S:979c4 or. r3, r3, r3;S:979c0 bl 0x392ec;H:ab470 bl 0x3f750
+GLEngine	_glMultiTexCoord4sv_Exec	-	97ab8	172	aa090	224	VOID-BOTH	0	0	0	0	
+GLEngine	_glMultiTexCoord4sv_Comp	i	97b64	224	ab5d0	352	STOCK-WRITES	1	1	0	1	S:97b98 or. r3, r3, r3;S:97b94 bl 0x392ec;H:ab5fc bl 0x3f750
+GLEngine	_glCopyTexSubImage1D_Comp	i	97cc4	116	a9770	112	STOCK-WRITES	1	1	0	1	S:97d04 or. r3, r3, r3;S:97d00 bl 0x392ec;H:a97a4 bl 0x3f750
+GLEngine	_glCopyTexSubImage2D_Comp	i	98620	132	ac1c0	128	STOCK-WRITES	1	1	0	1	S:98664 or. r3, r3, r3;S:98660 bl 0x392ec;H:ac1f8 bl 0x3f750
+GLEngine	_glCopyTexSubImage3D_ListExec	i	98fb4	84	ad460	96	BOTH-WRITE	1	1	1	1	S:98ff8 li r3, 0x24;S:98ff0 bl 0x9908c;H:ad4a4 li r3, 0x24;H:ad49c bl 0xacde0
+GLEngine	_glCopyTexSubImage3D_Comp	i	99008	132	acd60	128	STOCK-WRITES	1	1	0	1	S:99048 or. r3, r3, r3;S:99044 bl 0x392ec;H:acd94 bl 0x3f750
+GLEngine	_glTexEnvi_Comp	i	99dc4	92	add10	96	STOCK-WRITES	1	1	0	1	S:99df8 or. r3, r3, r3;S:99df4 bl 0x392ec;H:add40 bl 0x3f750
+GLEngine	_glTexGeni_Comp	i	9c388	100	b1f10	64	BOTH-WRITE	3	1	3	1	S:9c3b4 lfd f1, 0x40(r1);S:9c3c4 fsub f1, f1, f0;H:b1f40 lfd f1, -0x18(r1);H:b1f44 fsub f1, f1, f0
+GLEngine	_glCopyTexImage1D_ListExec	i	9cdec	68	afe80	80	BOTH-WRITE	1	1	1	1	S:9ce20 li r3, 0x1c;S:9ce18 bl 0x9ceac;H:afebc li r3, 0x1c;H:afeb4 bl 0xaf7a0
+GLEngine	_glCopyTexImage1D_Comp	i	9ce30	124	af720	128	STOCK-WRITES	1	1	0	1	S:9ce74 or. r3, r3, r3;S:9ce70 bl 0x392ec;H:af758 bl 0x3f750
+GLEngine	_glCopyTexImage2D_ListExec	i	9d7fc	76	b0300	80	BOTH-WRITE	1	1	1	1	S:9d838 li r3, 0x20;S:9d830 bl 0x53a48;H:b033c li r3, 0x20;H:b0334 bl 0x5c190
+GLEngine	_glCopyTexImage2D_Comp	i	9d848	132	b0350	128	STOCK-WRITES	1	1	0	1	S:9d88c or. r3, r3, r3;S:9d888 bl 0x392ec;H:b0388 bl 0x3f750
+GLEngine	_glTexParameteri_Comp	i	9e45c	40	b2b70	80	CALLS	0	1	0	1	S:9e470 bl 0x9e2d8;H:b2ba4 bl 0xb29a0
+GLEngine	_glVertex2dv_Comp	i	a1d68	96	b69f0	96	STOCK-WRITES	1	1	0	1	S:a1d94 or. r3, r3, r3;S:a1d90 bl 0x392ec;H:b6a10 bl 0x3f750
+GLEngine	_glVertex3dv_Comp	i	a1e40	108	b6b00	112	STOCK-WRITES	1	1	0	1	S:a1e6c or. r3, r3, r3;S:a1e68 bl 0x392ec;H:b6b20 bl 0x3f750
+GLEngine	_glVertex4dv_Comp	i	a2020	120	b6d30	112	STOCK-WRITES	1	1	0	1	S:a204c or. r3, r3, r3;S:a2048 bl 0x392ec;H:b6d50 bl 0x3f750
+GLEngine	_glVertex2fv_Comp	i	a21b8	88	b6f10	80	STOCK-WRITES	1	1	0	1	S:a21e4 or. r3, r3, r3;S:a21e0 bl 0x392ec;H:b6f30 bl 0x3f750
+GLEngine	_glVertex3fv_Comp	i	a227c	96	b7000	96	STOCK-WRITES	1	1	0	1	S:a22a8 or. r3, r3, r3;S:a22a4 bl 0x392ec;H:b7020 bl 0x3f750
+GLEngine	_glVertex4fv_Comp	i	a23d0	104	b7170	96	STOCK-WRITES	1	1	0	1	S:a23fc or. r3, r3, r3;S:a23f8 bl 0x392ec;H:b7190 bl 0x3f750
+GLEngine	_glVertex2i_Comp	i	a2470	144	bb8f0	192	STOCK-WRITES	1	1	0	1	S:a24a0 or. r3, r3, r3;S:a249c bl 0x392ec;H:bb91c bl 0x3f750
+GLEngine	_glVertex2iv_Comp	i	a25d8	148	bbad0	176	STOCK-WRITES	1	1	0	1	S:a2604 or. r3, r3, r3;S:a2600 bl 0x392ec;H:bbaf0 bl 0x3f750
+GLEngine	_glVertex3i_Comp	i	a2744	176	bbcc0	224	STOCK-WRITES	1	1	0	1	S:a2778 or. r3, r3, r3;S:a2774 bl 0x392ec;H:bbcf0 bl 0x3f750
+GLEngine	_glVertex3iv_Comp	i	a28e8	180	bbf00	224	STOCK-WRITES	1	1	0	1	S:a2914 or. r3, r3, r3;S:a2910 bl 0x392ec;H:bbf20 bl 0x3f750
+GLEngine	_glVertex4i_Comp	i	a2a80	208	bc140	272	STOCK-WRITES	1	1	0	1	S:a2ab8 or. r3, r3, r3;S:a2ab4 bl 0x392ec;H:bc170 bl 0x3f750
+GLEngine	_glVertex4iv_Comp	i	a2c5c	212	bc3c0	272	STOCK-WRITES	1	1	0	1	S:a2c88 or. r3, r3, r3;S:a2c84 bl 0x392ec;H:bc3e0 bl 0x3f750
+GLEngine	_glVertex2s_Comp	i	a2df8	144	bc5d0	192	STOCK-WRITES	1	1	0	1	S:a2e28 or. r3, r3, r3;S:a2e24 bl 0x392ec;H:bc5fc bl 0x3f750
+GLEngine	_glVertex2sv_Comp	i	a2f60	148	bc7b0	160	STOCK-WRITES	1	1	0	1	S:a2f8c or. r3, r3, r3;S:a2f88 bl 0x392ec;H:bc7d0 bl 0x3f750
+GLEngine	_glVertex3s_Comp	i	a30cc	176	bc990	224	STOCK-WRITES	1	1	0	1	S:a3100 or. r3, r3, r3;S:a30fc bl 0x392ec;H:bc9c0 bl 0x3f750
+GLEngine	_glVertex3sv_Comp	i	a3270	180	bcbc0	208	STOCK-WRITES	1	1	0	1	S:a329c or. r3, r3, r3;S:a3298 bl 0x392ec;H:bcbe0 bl 0x3f750
+GLEngine	_glVertex4s_Comp	i	a3408	208	bcdf0	272	STOCK-WRITES	1	1	0	1	S:a3440 or. r3, r3, r3;S:a343c bl 0x392ec;H:bce20 bl 0x3f750
+GLEngine	_glVertex4sv_Comp	i	a35e4	212	be010	256	STOCK-WRITES	1	1	0	1	S:a3610 or. r3, r3, r3;S:a360c bl 0x392ec;H:be030 bl 0x3f750
+GLEngine	_glDrawRangeElements_Comp	i	a8fd0	48	bf250	64	CALLS	0	1	0	1	S:TAIL@a8ffc->a8918;H:TAIL@bf264->be920
+GLEngine	_glWeightbvARB_Comp	i	aaf3c	216	c21f0	240	BOTH-WRITE	3	1	2	1	S:aaf90 or. r3, r3, r3;S:aafbc addi r3, r3, 4;H:c2270 mr r3, r2;H:c22c8 mr r3, r11
+GLEngine	_glWeightsvARB_Comp	i	ab114	216	c2430	240	BOTH-WRITE	3	1	2	1	S:ab168 or. r3, r3, r3;S:ab190 addi r3, r3, 4;H:c24ac mr r3, r2;H:c2508 mr r3, r11
+GLEngine	_glWeightivARB_Comp	i	ab2e8	212	c1bc0	224	BOTH-WRITE	3	1	2	1	S:ab33c or. r3, r3, r3;S:ab36c addi r3, r3, 4;H:c1c3c mr r3, r2;H:c1c88 mr r3, r11
+GLEngine	_glWeightfvARB_Comp	i	ab470	156	c1d60	176	BOTH-WRITE	3	1	1	1	S:ab4c4 or. r3, r3, r3;S:ab4dc addi r3, r3, 4;H:c1df8 mr r3, r2;H:c1d94 bl 0x3f750
+GLEngine	_glWeightdvARB_Comp	i	ab5c4	160	c1f10	176	BOTH-WRITE	3	1	1	1	S:ab618 or. r3, r3, r3;S:ab630 addi r3, r3, 4;H:c1fa8 mr r3, r2;H:c1f44 bl 0x3f750
+GLEngine	_glWeightubvARB_Comp	i	ab750	200	c4300	208	BOTH-WRITE	3	1	1	1	S:ab7a4 or. r3, r3, r3;S:ab7c0 addi r3, r3, 4;H:c43b8 mr r3, r9;H:c4334 bl 0x3f750
+GLEngine	_glWeightusvARB_Comp	i	ab908	200	c44f0	208	BOTH-WRITE	3	1	1	1	S:ab95c or. r3, r3, r3;S:ab974 addi r3, r3, 4;H:c45a8 mr r3, r9;H:c4524 bl 0x3f750
+GLEngine	_glWeightuivARB_Comp	i	abac0	200	c37a0	224	BOTH-WRITE	3	1	2	1	S:abb14 or. r3, r3, r3;S:abb3c addi r3, r3, 4;H:c3818 mr r3, r2;H:c3868 mr r3, r11
+GLEngine	_glVertexBlendARB_Comp	i	abc30	76	c2710	80	STOCK-WRITES	1	1	0	1	S:abc5c or. r3, r3, r3;S:abc58 bl 0x392ec;H:c2730 bl 0x3f750
+GLEngine	_glBindVertexArrayEXT_Comp	i	abd84	76	c2890	80	STOCK-WRITES	1	1	0	1	S:abdb0 or. r3, r3, r3;S:abdac bl 0x392ec;H:c28b0 bl 0x3f750
+GLEngine	_glVertexAttrib1sARB_Comp	i	ac1c0	84	c2c40	96	STOCK-WRITES	1	1	0	1	S:ac1f0 or. r3, r3, r3;S:ac1ec bl 0x392ec;H:c2c68 bl 0x3f750
+GLEngine	_glVertexAttrib1fARB_Exec	iu	ac254	136	c2ca0	160	CALLS	0	1	0	1	S:ac2d8 bctr;H:c2d18 bctr
+GLEngine	_glVertexAttrib2sARB_Comp	i	ac5c8	92	c2e90	112	BOTH-WRITE	1	1	1	1	S:ac5fc or. r3, r3, r3;S:ac5f8 bl 0x392ec;H:c2ee8 mr r3, r9;H:c2ebc bl 0x3f750
+GLEngine	_glVertexAttrib3sARB_Comp	i	aca48	104	c30b0	128	BOTH-WRITE	1	1	1	1	S:aca80 or. r3, r3, r3;S:aca7c bl 0x392ec;H:c3114 mr r3, r9;H:c30e0 bl 0x3f750
+GLEngine	_glVertexAttrib4sARB_Comp	i	acf50	112	c3300	144	BOTH-WRITE	1	1	1	1	S:acf8c or. r3, r3, r3;S:acf88 bl 0x392ec;H:c3370 mr r3, r9;H:c3334 bl 0x3f750
+GLEngine	_glVertexAttrib4NubARB_Exec	d	ad2d0	400	c4600	416	BOTH-WRITE	3	1	2	1	S:ad3e0 lfs f1, 0x40(r1);S:ad40c fsubs f1, f0, f1;H:c468c fsubs f1, f0, f3;H:c4698 fmuls f1, f10, f1
+GLEngine	_glVertexAttrib4NubARB_Comp	i	ad460	112	c35d0	112	BOTH-WRITE	1	1	1	1	S:ad49c or. r3, r3, r3;S:ad498 bl 0x392ec;H:c362c mr r3, r2;H:c3600 bl 0x3f750
+GLEngine	_glVertexAttrib1svARB_Comp	i	ad61c	88	c3640	96	STOCK-WRITES	1	1	0	1	S:ad64c or. r3, r3, r3;S:ad648 bl 0x392ec;H:c366c bl 0x3f750
+GLEngine	_glVertexAttrib1fvARB_Comp	i	ad774	88	c4d10	96	STOCK-WRITES	1	1	0	1	S:ad7a4 or. r3, r3, r3;S:ad7a0 bl 0x392ec;H:c4d3c bl 0x3f750
+GLEngine	_glVertexAttrib1dvARB_Comp	i	ad8d4	88	c4eb0	96	STOCK-WRITES	1	1	0	1	S:ad904 or. r3, r3, r3;S:ad900 bl 0x392ec;H:c4edc bl 0x3f750
+GLEngine	_glVertexAttrib2svARB_Comp	i	adac0	96	c4f90	112	BOTH-WRITE	1	1	1	1	S:adaf0 or. r3, r3, r3;S:adaec bl 0x392ec;H:c4fe8 mr r3, r9;H:c4fbc bl 0x3f750
+GLEngine	_glVertexAttrib2fvARB_Comp	i	adc24	96	c50a0	96	STOCK-WRITES	1	1	0	1	S:adc54 or. r3, r3, r3;S:adc50 bl 0x392ec;H:c50cc bl 0x3f750
+GLEngine	_glVertexAttrib2dvARB_Comp	i	add98	96	c5240	112	STOCK-WRITES	1	1	0	1	S:addc8 or. r3, r3, r3;S:addc4 bl 0x392ec;H:c526c bl 0x3f750
+GLEngine	_glVertexAttrib3svARB_Comp	i	adfbc	108	c5330	128	BOTH-WRITE	1	1	1	1	S:adfec or. r3, r3, r3;S:adfe8 bl 0x392ec;H:c5390 mr r3, r9;H:c535c bl 0x3f750
+GLEngine	_glVertexAttrib3fvARB_Comp	i	ae130	108	c5450	112	STOCK-WRITES	1	1	0	1	S:ae160 or. r3, r3, r3;S:ae15c bl 0x392ec;H:c547c bl 0x3f750
+GLEngine	_glVertexAttrib3dvARB_Comp	i	ae2bc	108	c5600	128	STOCK-WRITES	1	1	0	1	S:ae2ec or. r3, r3, r3;S:ae2e8 bl 0x392ec;H:c562c bl 0x3f750
+GLEngine	_glVertexAttrib4bvARB_Comp	i	ae53c	116	c5700	160	BOTH-WRITE	1	1	1	1	S:ae56c or. r3, r3, r3;S:ae568 bl 0x392ec;H:c5788 mr r3, r9;H:c572c bl 0x3f750
+GLEngine	_glVertexAttrib4svARB_Comp	i	ae7a4	116	c57a0	128	BOTH-WRITE	1	1	1	1	S:ae7d4 or. r3, r3, r3;S:ae7d0 bl 0x392ec;H:c5808 mr r3, r9;H:c57cc bl 0x3f750
+GLEngine	_glVertexAttrib4ivARB_Comp	i	aea0c	116	c5820	112	STOCK-WRITES	1	1	0	1	S:aea3c or. r3, r3, r3;S:aea38 bl 0x392ec;H:c584c bl 0x3f750
+GLEngine	_glVertexAttrib4ubvARB_Comp	i	aec70	116	c5890	160	BOTH-WRITE	1	1	1	1	S:aeca0 or. r3, r3, r3;S:aec9c bl 0x392ec;H:c5918 mr r3, r9;H:c58bc bl 0x3f750
+GLEngine	_glVertexAttrib4ubvARB_ListExec	i	aed24	48	c6bb0	64	BOTH-WRITE	1	1	1	1	S:aed44 li r3, 8;S:aed3c bl 0xaeaf0;H:c6bd8 li r3, 8;H:c6bd0 bl 0xc6a20
+GLEngine	_glVertexAttrib4usvARB_Comp	i	aeed4	116	c5930	128	BOTH-WRITE	1	1	1	1	S:aef04 or. r3, r3, r3;S:aef00 bl 0x392ec;H:c5998 mr r3, r9;H:c595c bl 0x3f750
+GLEngine	_glVertexAttrib4usvARB_ListExec	i	aef88	48	c6dd0	64	BOTH-WRITE	1	1	1	1	S:aefa8 li r3, 0xc;S:aefa0 bl 0xaed54;H:c6df8 li r3, 0xc;H:c6df0 bl 0xc6c40
+GLEngine	_glVertexAttrib4uivARB_Comp	i	af11c	116	c59b0	112	STOCK-WRITES	1	1	0	1	S:af14c or. r3, r3, r3;S:af148 bl 0x392ec;H:c59dc bl 0x3f750
+GLEngine	_glVertexAttrib4fvARB_Comp	i	af29c	116	c5ad0	112	STOCK-WRITES	1	1	0	1	S:af2cc or. r3, r3, r3;S:af2c8 bl 0x392ec;H:c5afc bl 0x3f750
+GLEngine	_glVertexAttrib4dvARB_Comp	i	af43c	116	c6fb0	144	STOCK-WRITES	1	1	0	1	S:af46c or. r3, r3, r3;S:af468 bl 0x392ec;H:c6fdc bl 0x3f750
+GLEngine	_glVertexAttrib4NbvARB_Comp	i	af704	116	c70c0	160	BOTH-WRITE	1	1	1	1	S:af734 or. r3, r3, r3;S:af730 bl 0x392ec;H:c7148 mr r3, r9;H:c70ec bl 0x3f750
+GLEngine	_glVertexAttrib4NsvARB_Comp	i	af9ac	116	c7160	128	BOTH-WRITE	1	1	1	1	S:af9dc or. r3, r3, r3;S:af9d8 bl 0x392ec;H:c71c8 mr r3, r9;H:c718c bl 0x3f750
+GLEngine	_glVertexAttrib4NivARB_Comp	i	afc54	116	c71e0	112	STOCK-WRITES	1	1	0	1	S:afc84 or. r3, r3, r3;S:afc80 bl 0x392ec;H:c720c bl 0x3f750
+GLEngine	_glVertexAttrib4NubvARB_Comp	i	afee8	116	c7250	160	BOTH-WRITE	1	1	1	1	S:aff18 or. r3, r3, r3;S:aff14 bl 0x392ec;H:c72d8 mr r3, r9;H:c727c bl 0x3f750
+GLEngine	_glVertexAttrib4NubvARB_ListExec	i	aff9c	48	c9b00	64	BOTH-WRITE	1	1	1	1	S:affbc li r3, 8;S:affb4 bl 0xafd38;H:c9b28 li r3, 8;H:c9b20 bl 0xc9940
+GLEngine	_glVertexAttrib4NusvARB_Comp	i	b017c	116	c72f0	128	BOTH-WRITE	1	1	1	1	S:b01ac or. r3, r3, r3;S:b01a8 bl 0x392ec;H:c7358 mr r3, r9;H:c731c bl 0x3f750
+GLEngine	_glVertexAttrib4NusvARB_ListExec	i	b0230	48	c9d50	64	BOTH-WRITE	1	1	1	1	S:b0250 li r3, 0xc;S:b0248 bl 0xaffcc;H:c9d78 li r3, 0xc;H:c9d70 bl 0xc9b90
+GLEngine	_glVertexAttrib4NuivARB_Comp	i	b03f4	116	c7370	112	STOCK-WRITES	1	1	0	1	S:b0424 or. r3, r3, r3;S:b0420 bl 0x392ec;H:c739c bl 0x3f750
+GLEngine	_glEnableVertexAttribARB_Comp	i	b07c0	84	c7750	96	STOCK-WRITES	1	1	0	1	S:b07f0 or. r3, r3, r3;S:b07ec bl 0x392ec;H:c777c bl 0x3f750
+GLEngine	_glDisableVertexAttribARB_Comp	i	b0940	84	c7920	96	STOCK-WRITES	1	1	0	1	S:b0970 or. r3, r3, r3;S:b096c bl 0x392ec;H:c794c bl 0x3f750
+GLEngine	_glViewport_Comp	i	b17f0	100	c7fb0	96	STOCK-WRITES	1	1	0	1	S:b1828 or. r3, r3, r3;S:b1824 bl 0x392ec;H:c7fe0 bl 0x3f750
+GLEngine	_glWindowPos2dv_Comp	i	b1a6c	96	c8220	96	STOCK-WRITES	1	1	0	1	S:b1a98 or. r3, r3, r3;S:b1a94 bl 0x392ec;H:c8240 bl 0x3f750
+GLEngine	_glWindowPos3dv_Comp	i	b1c58	108	c9df0	112	STOCK-WRITES	1	1	0	1	S:b1c84 or. r3, r3, r3;S:b1c80 bl 0x392ec;H:c9e10 bl 0x3f750
+GLEngine	_glWindowPos2fv_Comp	i	b1e38	88	c9fd0	80	STOCK-WRITES	1	1	0	1	S:b1e64 or. r3, r3, r3;S:b1e60 bl 0x392ec;H:c9ff0 bl 0x3f750
+GLEngine	_glWindowPos3fv_Comp	i	b1ff8	96	ca1a0	96	STOCK-WRITES	1	1	0	1	S:b2024 or. r3, r3, r3;S:b2020 bl 0x392ec;H:ca1c0 bl 0x3f750
+GLEngine	_glWindowPos2i_Comp	i	b2124	144	cb180	192	STOCK-WRITES	1	1	0	1	S:b2154 or. r3, r3, r3;S:b2150 bl 0x392ec;H:cb1ac bl 0x3f750
+GLEngine	_glWindowPos2iv_Comp	i	b2290	148	cb310	176	STOCK-WRITES	1	1	0	1	S:b22bc or. r3, r3, r3;S:b22b8 bl 0x392ec;H:cb330 bl 0x3f750
+GLEngine	_glWindowPos3i_Comp	i	b23fc	176	cb4b0	224	STOCK-WRITES	1	1	0	1	S:b2430 or. r3, r3, r3;S:b242c bl 0x392ec;H:cb4e0 bl 0x3f750
+GLEngine	_glWindowPos3iv_Comp	i	b25a0	180	cb6a0	224	STOCK-WRITES	1	1	0	1	S:b25cc or. r3, r3, r3;S:b25c8 bl 0x392ec;H:cb6c0 bl 0x3f750
+GLEngine	_glWindowPos2s_Comp	i	b2720	144	cb850	192	STOCK-WRITES	1	1	0	1	S:b2750 or. r3, r3, r3;S:b274c bl 0x392ec;H:cb87c bl 0x3f750
+GLEngine	_glWindowPos2sv_Comp	i	b288c	148	cb9f0	160	STOCK-WRITES	1	1	0	1	S:b28b8 or. r3, r3, r3;S:b28b4 bl 0x392ec;H:cba10 bl 0x3f750
+GLEngine	_glWindowPos3s_Comp	i	b29f8	176	cbb80	224	STOCK-WRITES	1	1	0	1	S:b2a2c or. r3, r3, r3;S:b2a28 bl 0x392ec;H:cbbb0 bl 0x3f750
+GLEngine	_glWindowPos3sv_Comp	i	b2b9c	180	cbd70	208	STOCK-WRITES	1	1	0	1	S:b2bc8 or. r3, r3, r3;S:b2bc4 bl 0x392ec;H:cbd90 bl 0x3f750
+GLEngine	_glCombinerParameteriNV_Comp	i	b40e0	84	caf80	96	STOCK-WRITES	1	1	0	1	S:b4110 or. r3, r3, r3;S:b410c bl 0x392ec;H:cafac bl 0x3f750
+GLEngine	_glCombinerInputNV_Comp	i	b4134	116	cafe0	112	STOCK-WRITES	1	1	0	1	S:b4174 or. r3, r3, r3;S:b4170 bl 0x392ec;H:cb014 bl 0x3f750
+GLEngine	_glCombinerOutputNV_Comp	i	b41a8	148	cb050	160	STOCK-WRITES	1	1	0	1	S:b41f8 or. r3, r3, r3;S:b41f4 bl 0x392ec;H:cb088 bl 0x3f750
+GLEngine	_glFinalCombinerInputNV_Comp	i	b423c	100	cc710	96	STOCK-WRITES	1	1	0	1	S:b4274 or. r3, r3, r3;S:b4270 bl 0x392ec;H:cc740 bl 0x3f750
+GLEngine	_glCombinerParameterivNV_ListExec	i	b45bc	48	cca90	64	BOTH-WRITE	1	1	1	1	S:b45dc li r3, 0x14;S:b45d4 bl 0xb30a4;H:ccab8 li r3, 0x14;H:ccab0 bl 0xcc140
+GLEngine	_gleSetEnable_TEXTURE_GEN_S	i	cb2f0	104	e5a40	112	BOTH-WRITE	1	2	1	2	S:cb328 mr r3, r30;S:cb324 bl 0x8d30;H:e5a7c mr r3, r31;H:e5a78 bl 0x99b0
+GLEngine	_gleSetEnable_TEXTURE_GEN_T	i	cb358	104	e5ab0	112	BOTH-WRITE	1	2	1	2	S:cb390 mr r3, r30;S:cb38c bl 0x8d30;H:e5aec mr r3, r31;H:e5ae8 bl 0x99b0
+GLEngine	_gleSetEnable_TEXTURE_GEN_R	-	cb3c0	96	e5b20	112	CALLS	0	1	0	1	S:cb3f4 bl 0x8d30;H:e5b58 bl 0x99b0
+GLEngine	_gleSetEnable_TEXTURE_GEN_Q	-	cb420	96	e5b90	112	CALLS	0	1	0	1	S:cb454 bl 0x8d30;H:e5bc8 bl 0x99b0
+GLEngine	_gleSetEnable_MAP1_VERTEX_4	-	cb4cc	76	e5c50	80	VOID-BOTH	0	0	0	0	
+GLEngine	_gleSetEnable_MAP1_COLOR_4	-	cb518	52	e5ca0	48	VOID-BOTH	0	0	0	0	
+GLEngine	_gleSetEnable_MAP1_NORMAL	-	cb554	60	e5cd0	64	VOID-BOTH	0	0	0	0	
+GLEngine	_gleSetEnable_MAP1_TEXTURE_COORD_1	-	cb590	100	e5d10	96	VOID-BOTH	0	0	0	0	
+GLEngine	_gleSetEnable_MAP1_TEXTURE_COORD_2	-	cb5f4	100	e5d70	96	VOID-BOTH	0	0	0	0	
+GLEngine	_gleSetEnable_MAP1_TEXTURE_COORD_3	-	cb658	100	e5dd0	96	VOID-BOTH	0	0	0	0	
+GLEngine	_gleSetEnable_MAP1_TEXTURE_COORD_4	-	cb6bc	100	e5e30	96	VOID-BOTH	0	0	0	0	
+GLEngine	_gleSetEnable_MAP2_VERTEX_3	-	cb720	76	e5e90	80	VOID-BOTH	0	0	0	0	
+GLEngine	_gleSetEnable_MAP2_VERTEX_4	-	cb76c	76	e5ee0	80	VOID-BOTH	0	0	0	0	
+GLEngine	_gleSetEnable_MAP2_COLOR_4	-	cb7b8	52	e5f30	48	VOID-BOTH	0	0	0	0	
+GLEngine	_gleSetEnable_MAP2_NORMAL	-	cb7f4	72	e5f60	64	VOID-BOTH	0	0	0	0	
+GLEngine	_gleSetEnable_MAP2_TEXTURE_COORD_1	-	cb83c	100	e5fa0	96	VOID-BOTH	0	0	0	0	
+GLEngine	_gleSetEnable_MAP2_TEXTURE_COORD_2	-	cb8a0	100	e6000	96	VOID-BOTH	0	0	0	0	
+GLEngine	_gleSetEnable_MAP2_TEXTURE_COORD_3	-	cb904	100	e6060	96	VOID-BOTH	0	0	0	0	
+GLEngine	_gleSetEnable_MAP2_TEXTURE_COORD_4	-	cb968	100	e60c0	96	VOID-BOTH	0	0	0	0	
+GLEngine	_gleSetEnable_AUTO_NORMAL	-	cba74	72	e61f0	64	VOID-BOTH	0	0	0	0	
+GLEngine	_gleSetEnable_TEXTURE_SHADER_NV	i	cbb8c	96	e6300	112	BOTH-WRITE	1	1	1	1	S:cbbc4 mr r3, r29;S:cbbcc bl 0x9190;H:e6344 mr r3, r31;H:e634c bl 0xa3a0
+GLEngine	_gleSetEnable_VERTEX_BLEND_ARB	i	cbcd4	92	e6460	112	BOTH-WRITE	1	2	1	2	S:cbcfc mr r3, r30;S:cbcf8 bl 0x7c90;H:e6490 mr r3, r31;H:e648c bl 0x9780
+GLEngine	_gleSetEnable_VERTEX_PROGRAM_TWO_SIDE_ARB	-	cbd70	72	e6510	80	CALLS	0	1	0	1	S:cbd94 bl 0x9404;H:e653c bl 0xa090
+GLEngine	_gleFeedbackBitmap	i	cc0d0	72	e68b0	64	BOTH-WRITE	2	2	2	2	S:cc0e8 lfs f1, -0x31b4(r2);S:cc104 mr r3, r29;H:e68c4 lfs f1, -0x312c(r2);H:e68d8 mr r3, r28
+GLEngine	_gleFeedbackPoints	i	cc118	112	e68f0	128	BOTH-WRITE	3	2	3	2	S:cc150 lfs f1, 0(r29);S:cc154 mr r3, r27;H:e6920 lfs f1, -0x3128(r28);H:e6924 mr r3, r29
+GLEngine	_gleFeedbackPointsPtr	i	cc188	112	e6970	128	BOTH-WRITE	3	2	3	2	S:cc1c0 lfs f1, 0(r29);S:cc1c4 mr r3, r27;H:e69a0 lfs f1, -0x3128(r28);H:e69a4 mr r3, r29
+GLEngine	_gleFeedbackLineLoop	i	cc394	344	ec1a0	416	BOTH-WRITE	16	9	21	9	S:cc410 mr r3, r28;S:cc414 lfd f1, 0x40(r1);H:ec1dc li r3, 0x702;H:ec228 mr r3, r28
+GLEngine	_gleFeedbackQuadStrip	i	cd114	552	e6fe0	576	BOTH-WRITE	36	26	36	26	S:cd16c lfs f1, 0(r27);S:cd170 mr r3, r30;H:e7030 lfs f1, -0x3124(r24);H:e7034 mr r3, r30
+GLEngine	_LFSParserFree	i	cf0a0	48	e9560	48	BOTH-WRITE	1	2	1	2	S:cf0c0 mr r3, r29;S:cf0b4 bl 0xcf094;H:e957c mr r3, r29;H:e9574 bl 0xe9550
+GLEngine	_LFSParserRewind	i	cf5ec	92	e9720	128	BOTH-WRITE	2	1	2	1	S:cf608 li r3, 0;S:cf610 mr r3, r29;H:e9730 li r3, 0;H:e9750 mr r3, r28
+GLEngine	_gleFPChanged	-	d2290	76	ed770	80	CALLS	0	1	0	1	S:d22ac bl 0x9dc8;H:ed784 bl 0xa290
+GLEngine	_gleFPDisable	i	d231c	64	ed800	64	BOTH-WRITE	1	2	1	2	S:d2334 mr r3, r29;S:d2330 bl 0xd2290;H:ed818 mr r3, r29;H:ed814 bl 0xed770
+GLEngine	_gleGetTransposeMatrixf	-	dceac	132	f9c70	144	VOID-BOTH	0	0	0	0	
+GLEngine	_gleGetTransposeMatrixd	-	dcf30	132	f9d00	144	VOID-BOTH	0	0	0	0	
+GLEngine	_gleMultTransposeMatrix	-	dd67c	836	fa470	848	VOID-BOTH	0	0	0	0	
+GLEngine	_gleMap1Texture1fLoad	-	dedac	92	fdef0	128	VOID-BOTH	0	0	0	0	
+GLEngine	_gleMap1Texture2fLoad	-	dee08	96	fdf70	144	VOID-BOTH	0	0	0	0	
+GLEngine	_gleMap1VertexAttrib1fLoad	-	def50	92	fe130	128	VOID-BOTH	0	0	0	0	
+GLEngine	_gleMap1VertexAttrib2fLoad	-	defac	96	fe1b0	144	VOID-BOTH	0	0	0	0	
+GLEngine	_gleComputeFirstPartial	-	df4bc	108	fc030	112	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_RGBA_Byte	-	e1f84	188	101130	272	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_RGBA_Short	-	e2040	172	101240	256	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_RGBA_Ushort	-	e20ec	176	1036f0	160	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_RGBA_Int	-	e219c	188	101340	272	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_RGBA_Uint	-	e2258	172	101450	208	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_RGBA_Float	-	e2304	36	100f10	48	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_RGBA_4444	-	e2328	188	101520	272	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_RGBA_5551	-	e24a0	184	101740	272	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_RGBA_1555Rev	-	e2558	184	101850	256	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_RGBA_8888	-	e2610	156	101950	272	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_RGBA_8888Rev	-	e26ac	156	101a60	272	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_RGBA_1010102	-	e2748	180	101b70	240	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_RGBA_2101010Rev	-	e27fc	180	101c60	240	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_ABGR_EXT_Byte	-	e28b0	188	101d50	272	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_ABGR_EXT_Ubyte	-	e296c	172	103790	160	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_ABGR_EXT_Short	-	e2a18	172	101e60	256	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_ABGR_EXT_Ushort	-	e2ac4	172	103830	160	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_ABGR_EXT_Int	-	e2b70	188	101f60	272	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_ABGR_EXT_Uint	-	e2c2c	172	102070	208	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_ABGR_EXT_Float	-	e2cd8	36	100f40	48	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_BGRA_EXT_Byte	-	e2cfc	188	102140	272	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_BGRA_EXT_Ubyte	-	e2db8	172	1038d0	160	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_BGRA_EXT_Short	-	e2e64	172	102250	256	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_BGRA_EXT_Ushort	-	e2f10	172	103970	160	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_BGRA_EXT_Int	-	e2fbc	188	102350	272	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_BGRA_EXT_Uint	-	e3078	172	102460	208	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_BGRA_EXT_Float	-	e3124	36	100f70	48	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_BGRA_4444	-	e3148	188	102530	272	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_BGRA_4444Rev	-	e3204	188	102640	272	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_BGRA_5551	-	e32c0	184	102750	272	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_BGRA_1555Rev	-	e3378	184	102860	256	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_BGRA_8888	-	e3430	156	102960	272	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_BGRA_8888Rev	-	e34cc	156	102a70	272	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_BGRA_1010102	-	e3568	180	102b80	240	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_BGRA_2101010Rev	-	e361c	180	102c70	240	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_BGR_EXT_Byte	-	e36d0	152	102d60	208	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_BGR_EXT_Ubyte	-	e3768	136	103a10	128	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_BGR_EXT_Short	-	e37f0	140	102e30	192	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_BGR_EXT_Ushort	-	e387c	136	103a90	128	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_BGR_EXT_Int	-	e3904	152	102ef0	208	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_BGR_EXT_Uint	-	e399c	140	102fc0	160	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_BGR_EXT_Float	-	e3a28	28	100fa0	32	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_RGB_Byte	-	e3a44	152	103060	208	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_RGB_Ubyte	-	e3adc	140	103b10	128	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_RGB_Short	-	e3b68	140	103130	192	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_RGB_Ushort	-	e3bf4	140	103b90	128	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_RGB_Int	-	e3c80	152	1031f0	208	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_RGB_Uint	-	e3d18	140	1032c0	160	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_RGB_Float	-	e3da4	28	100fc0	32	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_RGB_332	-	e3dc0	160	103360	240	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_R_Byte	-	e4040	80	100fe0	80	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_R_Ubyte	-	e4090	68	104870	64	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_R_Int	-	e4164	80	103e20	80	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_R_Uint	-	e41b4	76	103e70	64	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_G_Byte	-	e420c	80	103eb0	80	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_G_Ubyte	-	e425c	68	1048f0	64	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_G_Short	-	e42a0	76	103f00	80	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_G_Int	-	e4330	80	103f50	80	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_G_Uint	-	e4380	76	103fa0	64	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_B_Byte	-	e43d8	80	103fe0	80	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_B_Ubyte	-	e4428	68	104970	64	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_B_Int	-	e44fc	80	104080	80	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_B_Uint	-	e454c	76	1040d0	64	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_A_Byte	-	e45a4	80	104110	80	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_A_Short	-	e4638	76	104160	80	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_A_Ushort	-	e4684	68	104a30	64	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_A_Int	-	e46c8	80	1041b0	80	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_A_Uint	-	e4718	76	104200	64	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_L_Byte	-	e4770	88	104240	80	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_L_Ubyte	-	e47c8	76	104a70	64	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_L_Short	-	e4814	84	104290	80	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_L_Ushort	-	e4868	76	104ab0	64	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_L_Int	-	e48b4	88	1042e0	96	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_L_Uint	-	e490c	84	104340	80	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_L_Float	-	e4960	20	103c50	32	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_LA_Byte	-	e4974	124	104390	144	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_LA_Ubyte	-	e49f0	112	104af0	112	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_LA_Short	-	e4a60	116	104420	128	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_LA_Ushort	-	e4ad4	112	104b60	112	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_LA_Int	-	e4b44	124	1044a0	144	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_LA_Uint	-	e4bc0	116	104530	112	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_LA_Float	-	e4c34	28	103c70	32	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_Index_Float	i	e4ccc	128	103d50	112	BOTH-WRITE	1	1	1	1	S:e4d2c lfs f1, 0(r4);S:e4d30 bl 0xe1eb4;H:103da0 lfs f1, 0(r4);H:103da4 bl 0x101030
+GLEngine	_gleExtractPixel_Depth_Byte	-	e4d4c	80	1045a0	80	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_Depth_Ubyte	-	e4d9c	68	104bd0	64	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_Depth_Int	-	e4e70	80	104640	80	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_Depth_Uint	-	e4ec0	76	104690	64	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_HILO_Byte	-	e4f18	116	1046d0	144	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_HILO_Ubyte	-	e4f8c	104	104c50	96	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_HILO_Short	-	e4ff4	108	104760	128	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_HILO_Ushort	-	e5060	104	104cb0	96	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_HILO_Int	-	e50c8	116	1047e0	144	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_HILO_Uint	-	e513c	108	106fb0	112	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_HILO_Float	-	e51a8	20	104d10	32	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_DSDT_Byte	-	e51bc	116	107020	144	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_DSDT_Ubyte	-	e5230	104	1087f0	96	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_DSDT_Short	-	e5298	108	1070b0	128	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_DSDT_Ushort	-	e5304	104	108850	96	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_DSDT_Int	-	e536c	116	107130	144	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_DSDT_Uint	-	e53e0	108	1071c0	112	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_DSDT_Float	-	e544c	20	104d30	32	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_DSDT_MAG_Ubyte	-	e5500	148	1088b0	128	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_DSDT_MAG_Short	-	e5594	148	107320	208	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_DSDT_MAG_Ushort	-	e5628	148	108930	128	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_DSDT_MAG_Int	-	e56bc	160	1073f0	208	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_DSDT_MAG_Uint	-	e575c	148	1074c0	192	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_DSDT_MAG_Float	-	e57f0	36	104d50	48	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_DSDT_MAG_VIB_S8_S8_8_8	-	e5814	200	1089b0	240	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_DSDT_MAG_VIB_8_8_S8_S8_Rev	-	e58dc	196	108aa0	240	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_DSDT_MAG_VIB_Byte	-	e59a0	188	107580	272	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_DSDT_MAG_VIB_Ubyte	-	e5a5c	176	108b90	160	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_DSDT_MAG_VIB_Short	-	e5b0c	172	107690	256	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_DSDT_MAG_VIB_Ushort	-	e5bb8	176	108c30	160	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_DSDT_MAG_VIB_Int	-	e5c68	188	107790	272	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_DSDT_MAG_VIB_Uint	-	e5d24	172	1078a0	208	VOID-BOTH	0	0	0	0	
+GLEngine	_gleExtractPixel_DSDT_MAG_VIB_Float	-	e5dd0	36	104d80	48	VOID-BOTH	0	0	0	0	
+GLEngine	_gleInsertPixel_RGBA_Ubyte	-	e7f60	124	1063c0	144	VOID-BOTH	0	0	0	0	
+GLEngine	_gleInsertPixel_RGBA_Ushort	-	e8058	124	1064e0	144	VOID-BOTH	0	0	0	0	
+GLEngine	_gleInsertPixel_RGBA_Float	-	e8288	36	106750	48	VOID-BOTH	0	0	0	0	
+GLEngine	_gleInsertPixel_RGBA_1555Rev	-	e8450	140	106960	160	VOID-BOTH	0	0	0	0	
+GLEngine	_gleInsertPixel_ABGR_EXT_Ubyte	-	e88e0	124	106e90	144	VOID-BOTH	0	0	0	0	
+GLEngine	_gleInsertPixel_ABGR_EXT_Ushort	-	e89d8	124	108cd0	144	VOID-BOTH	0	0	0	0	
+GLEngine	_gleInsertPixel_ABGR_EXT_Float	-	e8c08	36	108f40	48	VOID-BOTH	0	0	0	0	
+GLEngine	_gleInsertPixel_BGRA_EXT_Ubyte	-	e8ca8	124	109000	144	VOID-BOTH	0	0	0	0	
+GLEngine	_gleInsertPixel_BGRA_EXT_Ushort	-	e8da0	124	109120	144	VOID-BOTH	0	0	0	0	
+GLEngine	_gleInsertPixel_BGRA_EXT_Float	-	e8fd0	36	109390	48	VOID-BOTH	0	0	0	0	
+GLEngine	_gleInsertPixel_BGRA_1555Rev	-	e9198	140	1095a0	160	VOID-BOTH	0	0	0	0	
+GLEngine	_gleInsertPixel_BGR_EXT_Ubyte	-	e9610	100	109ab0	112	VOID-BOTH	0	0	0	0	
+GLEngine	_gleInsertPixel_BGR_EXT_Ushort	-	e96d8	100	109b90	112	VOID-BOTH	0	0	0	0	
+GLEngine	_gleInsertPixel_BGR_EXT_Float	-	e9890	28	109d70	32	VOID-BOTH	0	0	0	0	
+GLEngine	_gleInsertPixel_RGB_Ubyte	-	e9910	100	109e00	112	VOID-BOTH	0	0	0	0	
+GLEngine	_gleInsertPixel_RGB_Ushort	-	e99d8	100	109ee0	112	VOID-BOTH	0	0	0	0	
+GLEngine	_gleInsertPixel_RGB_Float	-	e9b90	28	10a0c0	32	VOID-BOTH	0	0	0	0	
+GLEngine	_gleInsertPixel_RGB_233Rev	-	e9c1c	112	10a160	128	VOID-BOTH	0	0	0	0	
+GLEngine	_gleInsertPixel_G_Ushort	-	e9f78	52	10a4d0	48	VOID-BOTH	0	0	0	0	
+GLEngine	_gleInsertPixel_LA_Ubyte	-	ea4e8	76	10aa20	80	VOID-BOTH	0	0	0	0	
+GLEngine	_gleInsertPixel_LA_Ushort	-	ea580	76	10aac0	80	VOID-BOTH	0	0	0	0	
+GLEngine	_gleInsertPixel_LA_Float	-	ea6c0	20	10ac10	32	VOID-BOTH	0	0	0	0	
+GLEngine	_gleInsertPixel_Index_Float	-	ea71c	104	10bc40	112	VOID-BOTH	0	0	0	0	
+GLEngine	_gleClipPoints	i	ea9e4	76	10aec0	96	BOTH-WRITE	4	0	5	0	S:ea9e8 mr r3, r6;S:eaa18 addi r3, r3, 4;H:10aec4 li r3, 0;H:10aed8 mr r3, r6
+GLEngine	_gleBeginRSLNoop	-	f34d4	44	115810	32	VOID-BOTH	0	0	0	0	
+GLEngine	_gleSelectPoints	i	f3ae0	84	115fd0	112	BOTH-WRITE	2	1	2	1	S:f3b08 lfs f1, 8(r30);S:f3b0c mr r3, r28;H:116000 lfs f1, 8(r31);H:116004 mr r3, r29
+GLEngine	_gleSelectPointsPtr	i	f3b34	88	116040	112	BOTH-WRITE	2	1	2	1	S:f3b60 mr r3, r28;S:f3b68 lfs f1, 8(r2);H:116074 mr r3, r29;H:11607c lfs f1, 8(r2)
+GLEngine	_gleSelectLineStrip	i	f3bf0	100	116130	128	BOTH-WRITE	4	2	4	2	S:f3c1c lfs f1, 8(r30);S:f3c20 mr r3, r28;H:116160 lfs f1, 8(r31);H:116164 mr r3, r29
+GLEngine	_gleSelectLinesPtr	i	f3cd0	108	116240	128	BOTH-WRITE	4	2	4	2	S:f3d00 mr r3, r28;S:f3d04 lfs f1, 8(r2);H:116274 mr r3, r29;H:116278 lfs f1, 8(r2)
+GLEngine	_gleSelectPolygonPtr	i	f3d90	88	116330	112	BOTH-WRITE	2	1	2	1	S:f3dbc mr r3, r28;S:f3dc4 lfs f1, 8(r2);H:116364 mr r3, r29;H:11636c lfs f1, 8(r2)
+GLEngine	_gleSelectTriangles	i	f3de8	116	1163a0	128	BOTH-WRITE	2	1	2	1	S:f3e20 lfs f1, 8(r30);S:f3e24 mr r3, r25;H:1163d0 lfs f1, 8(r31);H:1163d4 mr r3, r28
+GLEngine	_gleSelectQuadStrip	i	f3fb8	116	1165d0	144	BOTH-WRITE	2	1	2	1	S:f3ff0 lfs f1, 8(r30);S:f3ff4 mr r3, r25;H:116610 lfs f1, 8(r31);H:116614 mr r3, r27
+GLEngine	_gleVtxTextureCoordGenReflectST	i	f65c4	168	1187d0	208	BOTH-WRITE	1	1	1	1	S:f6604 mr r3, r27;S:f6610 bctrl ;H:118818 mr r3, r26;H:118828 bctrl 
+GLEngine	_gleVtxTextureCoordGenNormalST	-	f6728	60	118970	64	VOID-BOTH	0	0	0	0	
+GLEngine	_gleVtxTextureCoordGenNormalSTR	-	f6764	80	1189b0	80	VOID-BOTH	0	0	0	0	
+GLEngine	_gleMultiVtxTextureCoordGenReflectST	i	f71e4	184	118e90	208	BOTH-WRITE	1	1	1	1	S:f7228 mr r3, r26;S:f7234 bctrl ;H:118ee8 mr r3, r24;H:118ef8 bctrl 
+GLEngine	_gleMultiVtxTextureCoordGenNormalST	-	f7370	68	119050	80	VOID-BOTH	0	0	0	0	
+GLEngine	_gleMultiVtxTextureCoordGenNormalSTR	-	f73b4	88	11a150	112	VOID-BOTH	0	0	0	0	
+GLEngine	_gleByteFilter1	-	f767c	60	11a420	64	VOID-BOTH	0	0	0	0	
+GLEngine	_gleUbyteFilter1	-	f77c8	52	11a5a0	64	VOID-BOTH	0	0	0	0	
+GLEngine	_gleUbyteFilter2	-	f77fc	80	11a5e0	96	VOID-BOTH	0	0	0	0	
+GLEngine	_gleShortFilter2	-	f7918	80	11a740	96	VOID-BOTH	0	0	0	0	
+GLEngine	_gleShortFilter3	i	f7968	148	11a7a0	176	BOTH-WRITE	1	0	2	0	S:f797c mr r3, r4;H:11a7c0 add r3, r4, r6;H:11a83c mr r3, r30
+GLEngine	_gleFloatFilter3	-	f7e70	156	11a910	144	VOID-BOTH	0	0	0	0	
+GLEngine	_gleCreateColorTableLevel	i	103454	224	125c70	304	BOTH-WRITE	5	2	5	2	S:103484 mr r3, r6;S:1034bc li r3, 1;H:125ca0 mr r3, r6;H:125d04 li r3, 1
+GLEngine	_gleVPBeginPolygonTCLRDirty	-	107400	60	12ace0	48	VOID-BOTH	0	0	0	0	
+GLDriver	_gldDestroyFramebuffer	i	7cf0	96	6ab0	96	BOTH-WRITE	2	2	2	2	S:7d30 mr r3, r30;S:7d3c li r3, 0;H:6af0 mr r3, r31;H:6afc li r3, 0
+GLDriver	_gldModifyPipelineProgram	i	94b0	48	8270	48	BOTH-WRITE	1	1	1	1	S:94d0 li r3, 0;S:94c8 bl 0x24fd0;H:8290 li r3, 0;H:8288 bl 0x248d0
+GLDriver	gldAllocQueryRecord	i	9b70	88	8b50	96	BOTH-WRITE	2	1	2	1	S:9b80 li r3, 1;S:9bb4 mr r3, r0;H:8b60 li r3, 1;H:8b94 mr r3, r0
+GLDriver	_gldDestroyQuery	i	9c80	76	8c70	96	BOTH-WRITE	2	1	2	1	S:9ca4 mr r3, r4;S:9cbc li r3, 0;H:8ca0 mr r3, r4;H:8cb8 li r3, 0
+GLDriver	arbIrPrintCcAndSaturateSuffix	i	c930	284	b190	256	BOTH-WRITE	5	0	3	0	S:c950 li r3, 0;S:c994 mr r3, r9;H:b1e4 add r3, r3, r9;H:b230 add r3, r3, r9
+GLDriver	arbIrPrintPrecisionSuffix	i	ca50	312	b290	304	BOTH-WRITE	6	2	2	0	S:ca80 li r3, 0;S:cb24 mr r3, r9;H:b3b4 add r3, r3, r9;H:b340 add r3, r3, r9
+GLDriver	gldEmitCurrentAttributeRegistersMasked	i	23870	420	20bc0	432	BOTH-WRITE	1	0	1	0	S:239d0 addi r3, r6, 0x1c;H:20d24 addi r3, r6, 0x1c
+GLDriver	gld_buildTextureStatePacket	i	30420	392	38f00	464	BOTH-WRITE	3	1	1	1	S:30480 addis r3, r31, 0x18;S:304c4 addis r3, r31, 0x18;H:38f94 addi r3, r26, 0x74;H:38f38 bl 0x1c9a98
+GLDriver	gld_texelBytes	i	30f00	88	31440	64	BOTH-WRITE	3	0	3	0	S:30f08 li r3, -2;S:30f2c li r3, 1;H:31444 li r3, -2;H:31454 li r3, 1
+GLDriver	_gldGetTextureLevel	i	31890	176	31e70	176	BOTH-WRITE	5	4	6	4	S:318e0 lhz r3, 0x10(r29);S:318f0 lwz r3, 0xc(r30);H:31e88 li r3, 0x2717;H:31ebc lhz r3, 0xb0(r29)
+GLDriver	fragmentTranslateFfw	i	43df0	352	48020	352	BOTH-WRITE	6	3	7	2	S:43e2c lwz r3, 0x24(r3);S:43e90 lwz r3, 0(r29);H:4805c lwz r3, 0x24(r3);H:4806c lwz r3, 0x30(r10)
+GLDriver	gldCopyProgramStreamState	-	4c100	336	4dd90	352	CALLS	0	1	0	0	S:LEAVE@4c250
+GLDriver	gldEmitProgramStatePacket	i	4c260	732	4fae0	720	BOTH-WRITE	6	0	4	0	S:4c3a0 addi r3, r10, 0xc;S:4c3d4 mr r3, r8;H:4fc14 addi r3, r11, 0xc;H:4fc7c addi r3, r3, 0x18
+GLDriver	gldEmitScissorRegs	i	4dd10	40	513a0	48	BOTH-WRITE	1	0	1	0	S:4dd18 addi r3, r4, 0xc;H:513a8 addi r3, r4, 0xc
+GLDriver	gldEmitViewportAndGuardBand	i	4dd40	116	513d0	128	BOTH-WRITE	1	0	1	0	S:4dd4c addi r3, r4, 0x30;H:513dc addi r3, r4, 0x30
+GLDriver	gldLoadUnitFlagBits	i	62370	104	6383c	92	BOTH-WRITE	4	0	4	0	S:6237c addi r3, r3, 0x18a0;S:623a8 addi r3, r3, 8;H:63848 addi r3, r3, 0x18a0;H:63854 lwzu r2, 8(r3) (update base r3)
+GLDriver	ffvpInitBuilderOutputSlots	i	65610	152	654f0	148	BOTH-WRITE	1	1	1	1	S:65624 mr r3, r29;S:65634 bl 0x1a3760;H:654f8 addi r3, r4, 0x68;H:65510 bl 0x1c9ad8
+GLDriver	evsFindFreeOutputRegister	i	70c70	84	75650	96	BOTH-WRITE	3	1	4	0	S:70c74 li r3, 0;S:70cb4 addi r3, r2, 1;H:75654 li r3, 0;H:75680 addi r3, r3, 1
+GLDriver	arbfpInitUnitState	i	879f0	732	8edf0	704	BOTH-WRITE	7	1	6	1	S:87a2c mr r3, r26;S:87a54 li r3, 0;H:8ee2c mr r3, r31;H:8ee50 li r3, 1
+GLDriver	ffvpInitContextState	-	9bd60	160	a5090	160	VOID-BOTH	0	0	0	0	
+GLDriver	gld_freeProgramImage	i	b5f40	100	bb6e0	112	BOTH-WRITE	4	2	4	2	S:b5f5c lwz r3, 0x14(r4);S:b5f74 mr r3, r0;H:bb6fc lwz r3, 0x14(r4);H:bb714 mr r3, r0
+GLDriver	psnDecCanFoldIntoSlot	i	c3740	120	cee88	116	BOTH-WRITE	2	0	2	0	S:c3798 li r3, 1;S:c37b0 li r3, 0;H:ceee8 li r3, 1;H:ceef4 li r3, 0
+GLDriver	vsdisPrintShaderData	i	ce88c	480	d90d0	928	BOTH-WRITE	19	19	19	19	S:ce8c4 mr r3, r28;S:ce8d8 mr r3, r28;H:d9130 mr r3, r30;H:d9158 mr r3, r30
+GLDriver	scDumpPixelProgramPsn	i	d4e08	92	e2710	96	BOTH-WRITE	2	1	2	1	S:d4e38 addi r3, r4, 0x64c;S:d4e54 li r3, 1;H:e2730 addi r3, r4, 0x64c;H:e2758 li r3, 1
+GLDriver	ConstBank__storeBoolLane	i	d9d74	228	e7290	256	BOTH-WRITE	3	0	3	0	S:d9d98 li r3, 1;S:d9e34 li r3, 0;H:e7324 li r3, 1;H:e7380 li r3, 0
+GLDriver	ildisDisassembleBody	i	e0740	80	f3060	112	BOTH-WRITE	2	2	2	2	S:e0764 addi r3, r3, 0x10;S:e0780 mr r3, r29;H:f3094 addi r3, r3, 0x10;H:f30a4 mr r3, r29
+GLDriver	Compiler__clearOptionBit	-	e07b8	36	f3100	48	VOID-BOTH	0	0	0	0	
+GLDriver	noop_e0ea0	-	e0ea0	28	f38a0	16	VOID-BOTH	0	0	0	0	
+GLDriver	Compiler__resetPerStageState	-	e13b4	152	f3dc0	160	CALLS	0	1	0	1	S:e1414 bl 0x172f0c;H:f3e20 bl 0x18ba98
+GLDriver	IRInst__lastSourceKeyEquals	i	e2f8c	76	f52c0	80	BOTH-WRITE	3	2	3	2	S:e2fb0 lwz r3, 0x6c4(r29);S:e2fbc xor r3, r3, r28;H:f52e8 lwz r3, 0x6c4(r29);H:f52f4 xor r3, r3, r28
+GLDriver	Block__insertInstAfter	i	e7738	56	f8f40	64	BOTH-WRITE	1	1	1	1	S:e7748 mr r3, r5;S:e7754 bl 0x193f74;H:f8f50 mr r3, r5;H:f8f5c bl 0x1aabf4
+GLDriver	Program__freeWorkArrays	i	ec2e8	136	ff30c	144	BOTH-WRITE	3	3	3	3	S:ec30c lwz r3, 0x374(r2);S:ec32c lwz r3, 0x374(r2);H:ff338 lwz r3, 0x374(r2);H:ff358 lwz r3, 0x374(r2)
+GLDriver	IRInst__isFoldableByOpcodeFlags	i	ecb90	140	ffb9c	144	BOTH-WRITE	6	4	5	4	S:ecba0 mr r3, r4;S:ecbc8 mr r3, r30;H:ffbb0 mr r3, r30;H:ffbd4 mr r3, r31
+GLDriver	Lane__isValid	i	0xf2d08	16	-	-	NO-IMAGE-SYMBOL						-
+GLDriver	SelectWord__clearReadComponents	-	f3258	116	1063a0	96	VOID-BOTH	0	0	0	0	
+GLDriver	SelectWord__clearReferencedLanes	-	f32cc	116	106400	96	VOID-BOTH	0	0	0	0	
+GLDriver	WriteMask__fromUsedComponents	-	f366c	76	106820	96	VOID-BOTH	0	0	0	0	
+GLDriver	laneMask__fromSelectBytes	-	0xf388c	124	-	-	NO-IMAGE-SYMBOL						-
+GLDriver	laneMask__fromUsedLanes	-	0xf39d0	96	-	-	NO-IMAGE-SYMBOL						-
+GLDriver	IRInst__storeInvertedDestMask	i	f472c	124	107a00	144	BOTH-WRITE	1	1	1	1	S:f4738 mr r3, r4;S:f4748 bl 0x1054ec;H:107a0c mr r3, r4;H:107a1c bl 0x118d90
+GLDriver	setSelectedConstantWord	-	103e84	56	117610	48	VOID-BOTH	0	0	0	0	
+GLDriver	IRInst__cloneInto	i	103ebc	92	117640	96	BOTH-WRITE	2	1	2	1	S:103ed8 mr r3, r30;S:103f04 mr r3, r30;H:117664 mr r3, r31;H:117688 mr r3, r31
+GLDriver	IRVertexFetch__initSemantics	-	104330	52	117b40	48	VOID-BOTH	0	0	0	0	
+GLDriver	IROperand__copyModifiersAndSelect	i	1047a8	88	118050	96	BOTH-WRITE	1	2	1	2	S:1047d4 mr r3, r28;S:1047cc bl 0x103d50;H:11807c mr r3, r28;H:118074 bl 0x1175c0
+GLDriver	IRInst__replaceBodyKeepLinks	i	10ae20	200	11e600	208	BOTH-WRITE	6	7	6	7	S:10ae5c mr r3, r29;S:10ae70 mr r3, r29;H:11e640 mr r3, r29;H:11e654 mr r3, r29
+GLDriver	IRInst__scaleByOutputScale	i	10aee8	80	11f280	96	BOTH-WRITE	3	1	3	1	S:10af00 lwz r3, 0x124(r4);S:10af10 mr r3, r28;H:11f29c lwz r3, 0x124(r4);H:11f2a8 mr r3, r28
+GLDriver	IRInst__clampOutputValue	-	10b118	108	11f2e0	112	VOID-BOTH	0	0	0	0	
+GLDriver	IRInst__applyNegateModifier	-	10b284	88	11f350	64	VOID-BOTH	0	0	0	0	
+GLDriver	HwLimits__vslot24_resetBindingTables	i	10da84	84	121510	96	BOTH-WRITE	2	2	2	2	S:10dab0 addi r3, r3, 0x68;S:10dac0 addi r3, r29, 0xd68;H:12153c addi r3, r3, 0x68;H:121548 addi r3, r29, 0xd68
+GLDriver	HwLimits__dtor_10db58	-	10db58	128	1215e0	112	VOID-BOTH	0	0	0	0	
+GLDriver	BitSet__clearBit	-	10dbfc	36	121680	48	VOID-BOTH	0	0	0	0	
+GLDriver	BitSet__initDefault	i	10dc20	124	1216b0	144	BOTH-WRITE	1	1	1	1	S:10dc74 mr r3, r29;S:10dc78 bl 0x10dbd8;H:121714 mr r3, r30;H:121718 bl 0x121650
+GLDriver	PackEntry__laneNeedsZero	i	10e9d0	96	1225e0	112	BOTH-WRITE	4	1	3	1	S:10e9f8 lwz r3, 0(r3);S:10ea04 add r3, r30, r3;H:122608 lwz r3, 0(r3);H:122618 add r3, r31, r3
+GLDriver	Program__isPreassignedHwReg	i	11e948	64	133a50	80	BOTH-WRITE	2	1	1	1	S:11e96c li r3, 1;S:11e974 li r3, 0;H:133a88 mr r3, r0;H:133a6c bl 0x1450fc
+GLDriver	KhanPs__vslot21_appendRegisterBinding	-	127e48	132	13cdb0	128	VOID-BOTH	0	0	0	0	
+GLDriver	KhanPs__vslot35_publishLimitsAndBindingTables	i	12804c	356	13cf8c	444	BOTH-WRITE	4	1	3	1	S:128070 addi r3, r29, 0x64c;S:128110 addi r3, r29, 0x400;H:13cfa4 addi r3, r30, 0x64c;H:13cfcc li r3, -0xf2
+GLDriver	KhanVs__vslot21_appendRegisterBinding	-	129748	156	13db58	148	VOID-BOTH	0	0	0	0	
+GLDriver	Inst__operandModifiersAndSelectMatch	i	149d54	144	1605e0	148	BOTH-WRITE	3	2	2	2	S:149db4 mr r3, r28;S:149dc0 li r3, 1;H:160640 mr r3, r31;H:160660 mr r3, r2
+GLDriver	ExprRecordTable__hashByValueNumber	i	172ab0	40	18b64c	40	BOTH-WRITE	7	0	7	0	S:172ab4 lis r3, 0x288d;S:172ab8 ori r3, r3, 0xf0cb;H:18b650 lis r3, 0x288d;H:18b654 ori r3, r3, 0xf0cb
+GLDriver	Compiler__valueNumberForExpr	i	173e10	268	18c8d0	280	BOTH-WRITE	10	7	10	7	S:173e3c lwz r3, 0x3e4(r3);S:173e58 mr r3, r29;H:18c8fc lwz r3, 0x3e4(r3);H:18c910 mr r3, r31
+GLDriver	ValueKey__rebuild	i	1745ac	68	18d0b4	68	BOTH-WRITE	3	3	3	3	S:1745c0 addi r3, r3, 0xb4;S:1745d0 mr r3, r29;H:18d0c8 addi r3, r3, 0xb4;H:18d0d8 mr r3, r29
+GLDriver	Compiler__internPointer	i	1746c8	252	18d1d8	260	BOTH-WRITE	8	5	8	5	S:1746e8 lwz r3, 0x3e8(r3);S:174704 mr r3, r29;H:18d1fc lwz r3, 0x3e8(r3);H:18d210 mr r3, r31
+GLDriver	Compiler__internLaneExpr	i	174ce0	300	18d810	304	BOTH-WRITE	10	7	10	7	S:174d0c lwz r3, 0x3ec(r3);S:174d28 mr r3, r28;H:18d83c lwz r3, 0x3ec(r3);H:18d850 mr r3, r31
+GLDriver	ValueKey__flagZeroSelectLanes	i	177548	144	18ff88	140	BOTH-WRITE	3	2	3	2	S:177564 lwz r3, 0xb0(r29);S:177570 add r3, r30, r3;H:18ffa4 lwz r3, 0(r30);H:18ffb0 add r3, r31, r3
+GLDriver	R520SchedModel__vslot2_reset	i	189604	40	1a86ec	100	BOTH-WRITE	1	1	1	0	S:189624 addi r3, r3, 0x28;S:TAIL@189628->189560;H:1a8748 addi r3, r3, 0x34
+GLDriver	TypedValueArray__init	i	193ae4	88	1aaf54	88	BOTH-WRITE	1	1	1	1	S:193b0c lwz r3, 0x370(r6);S:193b14 bl 0x193e18;H:1aaf88 lwz r3, 0x370(r6);H:1aaf90 bl 0x1aaeec
+GLDriver	R300MachineAssembler__setTempDestination	i	197fb4	208	1b110c	200	BOTH-WRITE	3	3	3	3	S:197ffc mr r3, r6;S:198014 lwz r3, 0x10(r3);H:1b1140 mr r3, r6;H:1b1160 lwz r3, 0x10(r3)
+GLDriver	R300MachineAssembler__setOutputDestination	i	198084	296	1b11d4	284	BOTH-WRITE	3	3	3	3	S:1980ec mr r3, r26;S:198118 lwz r3, 0x10(r3);H:1b1240 mr r3, r27;H:1b125c lwz r3, 0x10(r3)
+GLDriver	opcodeInfoIsVsFlagBit2	i	19a538	48	1b3904	32	BOTH-WRITE	2	0	2	0	S:19a55c lwzx r3, r2, r0;S:19a560 rlwinm r3, r3, 0x1e, 0x1f, 0x1f;H:1b3918 lwzx r3, r2, r9;H:1b391c rlwinm r3, r3, 0x1e, 0x1f, 0x1f
+GLDriver	R300VMachineAssembler__vslot44_endLoopBody	i	19a954	92	1b6ff4	100	CALLS	0	1	0	1	S:19a978 bl 0x19a568;H:1b7020 bl 0x1b6650
+GLDriver	R300VMachineAssembler__vslot46_leaveLoop	i	19aa7c	92	1b6f90	100	CALLS	0	1	0	1	S:19aaa0 bl 0x19a568;H:1b6fbc bl 0x1b6650
+GLDriver	ilSkipRelativeAddressWords	i	19ec88	108	1b8a00	128	BOTH-WRITE	3	1	3	1	S:19ece0 mr r3, r29;S:19ecb4 mr r3, r29;H:1b8a60 mr r3, r31;H:1b8a44 mr r3, r31
+GLDriver	FudoPs__vslot96_installHardwareTables	-	19ef2c	32	1b8d00	16	VOID-BOTH	0	0	0	0	
+GLDriver	R520MachineAssembler__setRsColorFields	-	19f094	56	1b8e40	64	VOID-BOTH	0	0	0	0	
+GLDriver	R520MachineAssembler__setRsTexCoordFields	-	19f0cc	68	1b8e80	80	VOID-BOTH	0	0	0	0	
+GLDriver	R520MachineAssembler__vslot72_setTempDestination	i	1a184c	208	1bbbb0	208	BOTH-WRITE	3	3	3	3	S:1a1894 mr r3, r6;S:1a18ac lwz r3, 0x10(r3);H:1bbbe4 mr r3, r6;H:1bbc04 lwz r3, 0x10(r3)
+GLDriver	R520MachineAssembler__vslot74_setPredicateSetDestination	i	1a191c	560	1bbc80	608	BOTH-WRITE	4	6	4	5	S:1a19d0 li r3, 1;S:1a1ab4 mr r3, r25;H:1bbd40 li r3, 1;H:1bbd80 mr r3, r23
+GLDriver	R520MachineAssembler__vslot73_setOutputDestination	i	1a1b64	448	1bbee0	464	BOTH-WRITE	5	3	5	3	S:1a1be4 slwi r3, r0, 1;S:1a1bec ori r3, r3, 1;H:1bbf60 slwi r3, r0, 1;H:1bbf6c clrlwi r3, r0, 0x18
+GLDriver	R520MachineAssembler__vslot23_emitTexRecord	i	1a1d24	2180	1bc0b0	2544	BOTH-WRITE	32	33	32	33	S:1a1d50 mr r3, r26;S:1a1e10 mr r3, r30;H:1bc0c8 mr r3, r24;H:1bc1a4 mr r3, r25
+GLDriver	LoopFooter__getKindName	i	0x1cdcfc	28	-	-	NO-IMAGE-SYMBOL						-
+libGLProgrammability	_PPParserMacroSetReplaceString	i	97b84ed8	64	ca50	80	BOTH-WRITE	1	1	1	1	S:97b84ef0 lwz r3, 4(r4);S:97b84efc bl 0x97c1e0a0;H:ca6c lwz r3, 4(r4);H:ca78 bl 0xcf418
+libGLProgrammability	InitProcess	i	97b85490	36	d1b0	48	BOTH-WRITE	1	1	1	1	S:97b854a4 li r3, 1;S:97b8549c bl 0x97c1df40;H:d1c4 li r3, 1;H:d1bc bl 0x277a0
+libGLProgrammability	_op_ge	i	97b86c04	20	e290	32	BOTH-WRITE	2	0	2	0	S:97b86c08 li r3, 1;S:97b86c10 li r3, 0;H:e298 mfcr r3;H:e29c rlwinm r3, r3, 0x1f, 0x1f, 0x1f
+libGLProgrammability	_op_le	i	97b86c18	20	e2b0	32	BOTH-WRITE	2	0	2	0	S:97b86c1c li r3, 1;S:97b86c24 li r3, 0;H:e2b8 mfcr r3;H:e2bc rlwinm r3, r3, 0x1f, 0x1f, 0x1f
+libGLProgrammability	_op_gt	i	97b86c2c	20	e2d0	16	BOTH-WRITE	2	0	2	0	S:97b86c30 li r3, 1;S:97b86c38 li r3, 0;H:e2d4 mfcr r3;H:e2d8 rlwinm r3, r3, 0x1d, 0x1f, 0x1f
+libGLProgrammability	_op_lt	i	97b86c40	20	e2e0	16	BOTH-WRITE	2	0	2	0	S:97b86c44 li r3, 1;S:97b86c4c li r3, 0;H:e2e4 mfcr r3;H:e2e8 rlwinm r3, r3, 0x1d, 0x1f, 0x1f
+libGLProgrammability	_FreeCPPStruct	i	97b88620	92	111c0	96	BOTH-WRITE	3	1	2	1	S:97b8864c addis r3, r31, 0xfff;S:97b88650 lwz r3, 0x29ec(r3);H:111f4 lwz r3, 0(r2);H:1120c li r3, 1
+libGLProgrammability	TBuiltIns__getNumStringArrays	i	97b8aed4	20	14290	32	BOTH-WRITE	2	0	2	0	S:97b8aedc subfe r3, r0, r4;S:97b8aee0 addi r3, r3, 5;H:14298 subfe r3, r0, r4;H:1429c addi r3, r3, 5
+libGLProgrammability	GetPreprocessorBuiltinString	i	0x97b8c818	28	-	-	NO-HEAD-FUNCTION						-
+libGLProgrammability	SetGlobalPoolAllocatorPtr	-	97b9ff74	32	27420	48	VOID-BOTH	0	0	0	0	
+libGLProgrammability	RemoveAllTreeNodes	iu	97ba0680	168	2bf40	192	CALLS	0	1	0	1	S:97ba0710 bctrl ;H:2bfe8 bctrl 
+libGLProgrammability	_SetLineNumber	-	97bae534	44	3e2d0	48	VOID-BOTH	0	0	0	0	
+libGLProgrammability	_SetStringNumber	i	97bae560	44	3e300	48	BOTH-WRITE	2	0	2	0	S:97bae574 slwi r3, r3, 0x10;S:97bae580 or r3, r3, r0;H:3e304 slwi r3, r3, 0x10;H:3e320 or r3, r3, r0
+libGLProgrammability	_DecLineNumber	-	97bae600	52	3e3b0	64	VOID-BOTH	0	0	0	0	
+libGLProgrammability	BindingTable__GetSizeActiveUserUniforms	i	97bb1a2c	8	426d0	16	BOTH-WRITE	1	0	1	0	S:97bb1a2c lwz r3, 0x24(r3);H:426d0 lwz r3, 0x24(r3)
+libGLProgrammability	BindingTable__GetMaxAttributeLength	i	97bb1a54	8	42720	16	BOTH-WRITE	1	0	1	0	S:97bb1a54 lwz r3, 0x38(r3);H:42720 lwz r3, 0x38(r3)
+libGLProgrammability	BindingTable__GetMaxUniformLength	i	97bb1a5c	8	42730	16	BOTH-WRITE	1	0	1	0	S:97bb1a5c lwz r3, 0x3c(r3);H:42730 lwz r3, 0x3c(r3)
+libGLProgrammability	TGenericLinker__getNumShaderLocalParams	i	97bb8364	40	492c0	64	BOTH-WRITE	3	0	3	0	S:97bb8370 lwz r3, 0x48(r3);S:97bb837c li r3, 0;H:492cc lwz r3, 0x48(r3);H:492e4 li r3, 0
+libGLProgrammability	TGenericLinker__getPPStreamManager	i	97bb8678	40	49870	64	BOTH-WRITE	3	0	3	0	S:97bb8684 lwz r3, 0x30(r3);S:97bb8690 li r3, 0;H:4987c lwz r3, 0x30(r3);H:49894 li r3, 0
+libGLProgrammability	AddressTempAllocator__releaseTemporary	-	97bb9e78	20	4af90	32	VOID-BOTH	0	0	0	0	
+libGLProgrammability	ParseOperand__RemoveDirectIndex	-	97bbb790	16	4d3c0	16	VOID-BOTH	0	0	0	0	
+libGLProgrammability	ParseSymbolTable__CopySymbolTable	i	97bbdfac	228	503c0	240	BOTH-WRITE	6	7	6	7	S:97bbdfc0 li r3, 0x54;S:97bbdfe4 li r3, 0x64;H:503cc li r3, 0x54;H:50400 li r3, 0x64
+libGLProgrammability	ParseSymbolTable__ClearCompilerTempData	i	97bbe110	40	50550	48	BOTH-WRITE	2	0	2	0	S:97bbe110 lwz r3, 0(r3);S:97bbe128 lwz r3, 8(r3);H:50550 lwz r3, 0(r3);H:50568 lwz r3, 8(r3)
+libGLProgrammability	store	i	97bc39d8	108	52820	128	BOTH-WRITE	1	1	1	1	S:97bc39ec li r3, 8;S:97bc39f4 bl 0x97c1e0c0;H:5282c li r3, 8;H:5283c bl 0xcf4f8
+libGLProgrammability	ParseWhileLoopStack__breakLabel	i	97bc3b74	28	57810	32	BOTH-WRITE	2	0	2	0	S:97bc3b74 lwz r3, 0(r3);S:97bc3b88 mr r3, r0;H:57810 lwz r3, 0(r3);H:57824 mr r3, r0
+libGLProgrammability	ParseFunctionStack__current	i	97bc3c5c	28	57930	32	BOTH-WRITE	2	0	2	0	S:97bc3c5c lwz r3, 0(r3);S:97bc3c70 mr r3, r0;H:57930 lwz r3, 0(r3);H:57944 mr r3, r0
+libGLProgrammability	ParseFunctionStack__getCurrentNumParams	i	97bc3c78	28	57950	32	BOTH-WRITE	2	0	2	0	S:97bc3c78 lwz r3, 0(r3);S:97bc3c8c mr r3, r0;H:57950 lwz r3, 0(r3);H:57964 mr r3, r0
+libGLProgrammability	ParseFunctionStack__setLastParamOpIndex	i	97bc3cc4	20	579b0	32	BOTH-WRITE	1	0	1	0	S:97bc3cc4 lwz r3, 0(r3);H:579b0 lwz r3, 0(r3)
+libGLProgrammability	ParseFunctionStack__getCurrentParamList	i	97bc3cd8	28	579d0	32	BOTH-WRITE	2	0	2	0	S:97bc3cd8 lwz r3, 0(r3);S:97bc3cec mr r3, r0;H:579d0 lwz r3, 0(r3);H:579e4 mr r3, r0
+libGLProgrammability	ConstructCompiler	i	97bca268	72	5fab0	80	BOTH-WRITE	2	2	2	2	S:97bca280 li r3, 0xc8;S:97bca2a0 mr r3, r27;H:5fac0 li r3, 0xc8;H:5fae4 mr r3, r28
+libGLProgrammability	FunctionTable__setReturnVal	-	97bccba4	20	62b80	32	VOID-BOTH	0	0	0	0	
+libGLProgrammability	FunctionTable__setEmpty	-	97bccbb8	20	62ba0	32	VOID-BOTH	0	0	0	0	
+libGLProgrammability	FunctionTable__setFirstOp	-	97bccbe0	20	62be0	32	VOID-BOTH	0	0	0	0	
+libGLProgrammability	FunctionTable__setLastOp	-	97bccbf4	20	62c00	32	VOID-BOTH	0	0	0	0	
+libGLProgrammability	FunctionTable__updateForRemovingChunk	-	97bccc08	168	62c20	208	VOID-BOTH	0	0	0	0	
+libGLProgrammability	_InterpreterNoiseGeneratorCalculate2D	i	97bd61b8	248	723a0	384	BOTH-WRITE	5	3	6	5	S:97bd6214 lfd f1, 0x50(r1);S:97bd6218 fsub f1, f1, f29;H:72440 fmr f1, f0;H:72444 lwz r3, 0xa0(r1)
+libGLProgrammability	_InterpreterNoiseGeneratorCalculate3D	i	97bd62b0	256	719d0	400	BOTH-WRITE	5	3	6	5	S:97bd630c lfd f1, 0x50(r1);S:97bd6310 fsub f1, f1, f29;H:71a80 fmr f1, f0;H:71a84 lwz r3, 0xa0(r1)
+libGLProgrammability	_PPCRuntimeCompilerInitialiseRegisterAllocator	i	97bd7d90	156	6c9f0	176	BOTH-WRITE	3	1	3	1	S:97bd7db4 mr r3, r29;S:97bd7e00 addi r3, r29, 0xbc4;H:6ca14 mr r3, r30;H:6ca6c addi r3, r30, 0xbc4
+libGLProgrammability	_PPCRuntimeCompilerDirtyRegistersContainingAttributes	i	97bd9c10	136	6ec90	160	BOTH-WRITE	1	1	2	1	S:97bd9c64 mr r3, r27;S:97bd9c6c bl 0x97bd9964;H:6ecc0 mr r3, r26;H:6ece8 mr r3, r26
+libGLProgrammability	_PPCRuntimeCompilerDirtyRegistersContainingTemps	i	97bd9c98	136	6ed30	160	BOTH-WRITE	1	1	2	1	S:97bd9cec mr r3, r27;S:97bd9cf4 bl 0x97bd9964;H:6ed60 mr r3, r26;H:6ed88 mr r3, r26
+libGLProgrammability	_PPCRuntimeCompilerBuildTransferSwizzle	-	97bda0d4	104	725b0	144	HEAD-WRITES	0	0	2	0	H:72628 addi r3, r3, 1;H:72634 mr r3, r11
+libGLProgrammability	_PPCNoiseGeneratorCalculate1DAVRTC	i	97be40b8	228	74ce0	256	BOTH-WRITE	7	2	4	2	S:97be410c addis r3, r31, 5;S:97be4114 addi r3, r3, 0x66d4;H:74d40 lwz r3, 0x38f0(r23);H:74d54 lwz r3, 0x39c8(r24)
+libGLProgrammability	_PPCNoiseGeneratorCalculate3DAVRTC	i	97be4280	228	74de0	256	BOTH-WRITE	7	2	4	2	S:97be42d4 addis r3, r31, 5;S:97be42dc addi r3, r3, 0x650c;H:74e40 lwz r3, 0x37f0(r23);H:74e54 lwz r3, 0x386c(r24)
+libGLProgrammability	_PPEmulatorVariableMaskFromSwizzle	-	97be5f14	68	7eca0	80	VOID-BOTH	0	0	0	0	
+libGLProgrammability	_BitSetExpandEquals	i	97c07f7c	60	a9ad0	80	BOTH-WRITE	1	1	1	1	S:97c07fa8 mr r3, r30;S:97c07f9c bl 0x97c07fb8;H:a9b00 mr r3, r30;H:a9af8 bl 0xa9a50
+libGLProgrammability	___cxa_begin_catch	i	97c19f80	108	bd520	112	BOTH-WRITE	1	1	1	1	S:97c19fdc lwz r3, 0x28(r30);S:97c19f94 bl 0x97c23a80;H:bd578 lwz r3, -8(r30);H:bd534 bl 0xbd400
+libGLProgrammability	__Z21get_globals_init_oncev	-	97c1a0a8	32	bd3d0	48	VOID-BOTH	0	0	0	0	
+libGLProgrammability	__ZN5TTypeD0Ev	-	97c312dc	36	c2fb0	32	VOID-BOTH	0	0	0	0	
+libGLProgrammability	TType__getInstanceSize	i	97c3130c	40	c2fe0	48	BOTH-WRITE	2	0	2	0	S:97c31320 mullw r3, r0, r0;S:97c3132c srawi r3, r0, 0x18;H:c2ff4 mullw r3, r0, r0;H:c3004 srawi r3, r0, 0x18
+libGLProgrammability	TType__isVector	i	97c31340	40	c3020	48	BOTH-WRITE	2	0	2	0	S:97c31344 li r3, 0;S:97c31360 li r3, 1;H:c3038 li r3, 1;H:c3040 li r3, 0
+libGLProgrammability	__ZN5TType7setTypeE10TBasicTypeibbi	-	97c31368	32	c3050	64	VOID-BOTH	0	0	0	0	
+libGLProgrammability	TType__changeQualifier	-	97c314d8	16	c3240	32	VOID-BOTH	0	0	0	0	
+libGLProgrammability	TIntermTyped__getNominalSize	i	97c31f14	16	c3ec0	16	BOTH-WRITE	3	0	3	0	S:97c31f14 lwz r3, 0x2c(r3);S:97c31f18 slwi r3, r3, 0xd;H:c3ec0 lwz r3, 0x2c(r3);H:c3ec4 rotlwi r3, r3, 0xd
+libGLProgrammability	TIntermTyped__getSize	i	97c31f24	40	c3ed0	48	BOTH-WRITE	3	0	2	0	S:97c31f38 mullw r3, r0, r0;S:97c31f40 slwi r3, r0, 0xd;H:c3ee4 mullw r3, r0, r0;H:c3ef4 srawi r3, r0, 0x18
+libGLProgrammability	TIntermTyped__isVector	i	97c31f64	40	c3f20	48	BOTH-WRITE	2	0	2	0	S:97c31f68 li r3, 0;S:97c31f84 li r3, 1;H:c3f38 li r3, 1;H:c3f40 li r3, 0
+libGLProgrammability	__ZN11TIntermNodeD0Ev	-	97c320e0	36	c3fe0	32	VOID-BOTH	0	0	0	0	
+libGLProgrammability	__ZN11TIntermLoopD0Ev	-	97c32660	36	caaf0	32	VOID-BOTH	0	0	0	0	
+libGLProgrammability	__ZN20TIntermConstantUnionD0Ev	-	97c327f0	52	cac60	48	VOID-BOTH	0	0	0	0	
+libGLProgrammability	__ZN7TSymbolD0Ev	-	97c34578	36	cca10	32	VOID-BOTH	0	0	0	0	
+libGLProgrammability	__ZN13TShHandleBaseD1Ev	-	97c34ad8	36	cd360	32	VOID-BOTH	0	0	0	0	
+GA	__Probe	i	1950	16	17ac	60	BOTH-WRITE	1	0	1	0	S:1954 li r3, 0;H:17d8 mr r3, r0
+GA	__AddRef	i	1b80	20	1b1c	80	BOTH-WRITE	2	0	1	0	S:1b84 lwz r3, 8(r3);S:1b88 addi r3, r3, 1;H:1b5c mr r3, r0
+VA	_AVACreateRendererDVDExt	i	2450	164	1b20	300	BOTH-WRITE	2	1	2	1	S:2464 li r3, 1;S:24e0 mr r3, r0;H:1b40 li r3, 1;H:1c34 mr r3, r0
+VA	_AVAGetRendererInfo	i	2500	108	1c4c	176	BOTH-WRITE	2	1	2	1	S:254c addi r3, r3, 0x18;S:2558 li r3, 0;H:1ccc mr r3, r0;H:1ce4 mr r3, r0
+VA	ava_wait_for_stamps	i	2d00	120	2ce8	240	BOTH-WRITE	2	1	2	1	S:2d1c lwz r3, 0x14(r3);S:2d68 mr r3, r0;H:2d78 mr r3, r0;H:2dc0 mr r3, r0
+VA	ava_set_macrovision	i	5280	108	81ec	228	BOTH-WRITE	2	1	2	1	S:52b4 lwz r3, 0x14(r3);S:52dc mr r3, r0;H:8258 mr r3, r9;H:82b8 mr r3, r0
+libGL	__dyld_func_lookup	iu	92f2aaec	32	e58	32	CALLS	0	1	0	1	S:92f2ab08 bctr;H:e74 bctr

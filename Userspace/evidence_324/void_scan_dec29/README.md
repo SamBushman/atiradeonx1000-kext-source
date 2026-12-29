@@ -1,0 +1,8 @@
+# Void-return (r3/f1) scan of the strict typed-v rows (G, Dec 29 01:38 G5)
+Script wr_table.py (md5 8b50a0d8efbd3a97f260368b3ef0434b): recursive descent over the stock and head function bodies (head address by symbol name, else PROOF_LEDGER head column when it is a text symbol address), every path; W = instruction writing r3 or f1 (incl. update forms with base r3, lmw), C = call (bl/bctrl/blrl) or tail branch leaving the extent, I = bctr / undecodable. Verdicts VOID-BOTH / HEAD-WRITES / STOCK-WRITES / BOTH-WRITE / CALLS / NO-IMAGE-SYMBOL / NO-HEAD-FUNCTION.
+Images (md5-verified): GLEngine stock 02f4a285 head 6a22a35c; GLDriver 5d63b5e3 / 20782dd9; glprog 7f9f4e4e / 076704cf; VA 26e2e028 / 9765732e; GA 85ade3fd / 82bb0231; libGL ac62ab01 / 6b3df3d6.
+Input: H's strict_ret_types.tsv (9de7803b97dd8fdfce4bc84ab3fbf3e1), v-only 649 and mixed-v 803 rows. Output: wr_strict_typed_v_table.tsv (md5 35b01779dfeeb6b0fbb8861707bbda4f), 1452 rows (wr_v_only.tsv, wr_mixed_v.tsv are the raw per-set outputs).
+Rows with exact2 need '-' (the only rows where a typed-v credit is valid): v-only 332 = VOID-BOTH 302, HEAD-WRITES 13, CALLS 8, BOTH-WRITE 3, NO-IMAGE-SYMBOL 5, NO-HEAD-FUNCTION 1; mixed-v 325 = VOID-BOTH 316, CALLS 6, HEAD-WRITES 1, NO-IMAGE-SYMBOL 2.
+CALLS rows are NOT called clean: stock need '-' comes from retdef (never defined even with unresolved callees assumed defining), but the head has no retdef pass; a head callee can leave r3/f1.
+NO-IMAGE-SYMBOL (5 GLDriver *__dtor, mangled/renamed head symbols) and NO-HEAD-FUNCTION rows need a head address from the pairing tables; not scanned.
+Rows with need i/d/iu are listed too but the typed-v rule does not apply to them (their typed-v runs cannot credit; their strict state comes from PROVEN-* or other runs).
