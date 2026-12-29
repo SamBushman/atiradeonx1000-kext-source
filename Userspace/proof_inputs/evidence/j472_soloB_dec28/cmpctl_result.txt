@@ -1,0 +1,8 @@
+NOISE cov17 repeat: c2r_17 vs c2r_17b lines 125/125 raw-diff 0 norm-diff 0 rc 0/0 flags 60/60 -> PASS
+NOISE cov18 repeat: c2_18 vs c2_18b lines 125/125 raw-diff 0 norm-diff 0 rc 0/0 flags 60/60 -> PASS
+C2prime: c2r_17 vs c2_18 lines 125/125 raw-diff 0 norm-diff 0 rc 0/0 flags 60/60 -> PASS
+C3prime: c3r_17 vs c3_18 lines 123/123 raw-diff 0 norm-diff 0 rc 0/0 flags 0/0 -> PASS
+C4prime: c4_17 vs c4_18 lines 125/125 raw-diff 0 norm-diff 0 rc 0/0 flags 60/60 -> PASS
+flag lines c2r_17 60 c2_18 60 c3_18 0 c4_17 60 c4_18 60
+C3 flags must be 0: True
+OVERALL True
