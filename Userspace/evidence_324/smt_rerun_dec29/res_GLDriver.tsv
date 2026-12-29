@@ -1,0 +1,43 @@
+#corpus	function	verdict	seconds	callees	callee_condition	detail	battery
+GLDriver	ArenaObject__freeBuffer	UNKNOWN	0.00			loop structure: not exactly one header on each side (0/1)	-
+GLDriver	ConstRecords__fillFloat4	EQUIVALENT	0.07			witness: 1 of 1 path pairs satisfiable and compared	-
+GLDriver	FudoPs__vslot11_isNotType2Or5	EQUIVALENT	0.03			witness: 3 of 9 path pairs satisfiable and compared	-
+GLDriver	HashTableIterator__begin	EQUIVALENT	0.03			witness: 1 of 1 path pairs satisfiable and compared	-
+GLDriver	IRInst__destIsSingleComponent	EQUIVALENT	0.02			witness: 1 of 1 path pairs satisfiable and compared	-
+GLDriver	IRInst__getOperandSourceOrDefault	EQUIVALENT	0.02			witness: 2 of 4 path pairs satisfiable and compared	-
+GLDriver	IRLoadInterp__laneIndex	EQUIVALENT	0.11			witness: 6 of 36 path pairs satisfiable and compared	-
+GLDriver	IRLoadInterp__laneIndex_104180	EQUIVALENT	0.11			witness: 6 of 36 path pairs satisfiable and compared	-
+GLDriver	IRLoadInterp__laneKind	EQUIVALENT	0.11			witness: 6 of 36 path pairs satisfiable and compared	-
+GLDriver	IRLoadInterp__laneKind_104ee4	EQUIVALENT	0.11			witness: 6 of 36 path pairs satisfiable and compared	-
+GLDriver	IRLoadInterp__laneUsed	EQUIVALENT	0.11			witness: 6 of 36 path pairs satisfiable and compared	-
+GLDriver	IROperand__init	EQUIVALENT	0.04			witness: 1 of 1 path pairs satisfiable and compared	-
+GLDriver	Index__scaleForMode	EQUIVALENT	0.03			witness: 3 of 9 path pairs satisfiable and compared	-
+GLDriver	Ptr__equalNonNull	EQUIVALENT	0.03			witness: 3 of 9 path pairs satisfiable and compared	-
+GLDriver	SelectWord__hasNonzeroLaneBytes	UNKNOWN	0.00			loop structure: not exactly one header on each side (0/3)	-
+GLDriver	SelectWord__maskUnused	EQUIVALENT	0.56			witness: 16 of 256 path pairs satisfiable and compared	-
+GLDriver	SelectWord__matches	EQUIVALENT	1.40			witness: 31 of 961 path pairs satisfiable and compared	-
+GLDriver	SelectWord__selectWhereMasked	EQUIVALENT	0.63			witness: 16 of 256 path pairs satisfiable and compared	-
+GLDriver	anyEnabledLaneSelectsW	EQUIVALENT	1.38			witness: 31 of 961 path pairs satisfiable and compared	-
+GLDriver	anyEnabledLaneSelectsXyz	EQUIVALENT	1.87			witness: 31 of 961 path pairs satisfiable and compared	-
+GLDriver	arbProgramEntryInit	EQUIVALENT	0.04			witness: 1 of 1 path pairs satisfiable and compared	-
+GLDriver	arbProgramIsValid	EQUIVALENT	0.07			witness: 4 of 16 path pairs satisfiable and compared	-
+GLDriver	compareIntsAscending	EQUIVALENT	0.03			witness: 3 of 9 path pairs satisfiable and compared	-
+GLDriver	gldCompressedImageBytes	EQUIVALENT	0.10			witness: 4 of 12 path pairs satisfiable and compared	-
+GLDriver	ildisInitContext	EQUIVALENT	0.03			witness: 1 of 1 path pairs satisfiable and compared	-
+GLDriver	isWhitespaceChar	EQUIVALENT	0.06			witness: 5 of 25 path pairs satisfiable and compared	-
+GLDriver	maxSigned	EQUIVALENT	0.02			witness: 2 of 4 path pairs satisfiable and compared	-
+GLDriver	moduloDifference	EQUIVALENT	0.02			witness: 2 of 4 path pairs satisfiable and compared	-
+GLDriver	packSourceModifier	EQUIVALENT	0.01			witness: 1 of 1 path pairs satisfiable and compared	-
+GLDriver	psnClearSinkRecord	EQUIVALENT	0.02			witness: 1 of 1 path pairs satisfiable and compared	-
+GLDriver	psnClearSinkRecord2	EQUIVALENT	0.02			witness: 1 of 1 path pairs satisfiable and compared	-
+GLDriver	psnOutputScaleCode	EQUIVALENT	0.02			witness: 2 of 4 path pairs satisfiable and compared	-
+GLDriver	psnPackedNegateMask	EQUIVALENT	0.04			witness: 2 of 4 path pairs satisfiable and compared	-
+GLDriver	psnSwizzleIsAlphaSourceForm	EQUIVALENT	0.05			witness: 4 of 16 path pairs satisfiable and compared	-
+GLDriver	remapSelect1To0	EQUIVALENT	0.02			witness: 2 of 4 path pairs satisfiable and compared	-
+GLDriver	remapSelectSmall	EQUIVALENT	0.03			witness: 3 of 9 path pairs satisfiable and compared	-
+GLDriver	returnZero_172dfc	UNKNOWN	0.00			loop structure: not exactly one header on each side (0/2)	-
+GLDriver	scCheckHandle	EQUIVALENT	0.02			witness: 2 of 4 path pairs satisfiable and compared	-
+GLDriver	scSetCallbackTablesChecked	EQUIVALENT	0.06			witness: 2 of 4 path pairs satisfiable and compared	-
+GLDriver	signToCompareCode	EQUIVALENT	0.04			witness: 3 of 16 path pairs satisfiable and compared	-
+GLDriver	vsdisClearSinkRecord	EQUIVALENT	0.03			witness: 1 of 1 path pairs satisfiable and compared	-
+GLDriver	vsdisClearSinkRecord2	EQUIVALENT	0.03			witness: 1 of 1 path pairs satisfiable and compared	-

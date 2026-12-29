@@ -1,0 +1,11 @@
+___ashldi3
+_glDisableClientState_Exec
+_glDrawRangeElementArrayAPPLE_Exec
+_glEnableClientState_Exec
+_glGetHandleARB_Exec
+_glIsVertexAttribEnabledARB_Exec
+_glMultiDrawRangeElementArrayAPPLE_Exec
+_glWindowPos3f_Exec
+_gleCheckCompressedTexSubImageRange
+_gleDrawPixelsFastPickTextureType
+_gleOffsetLimitImage

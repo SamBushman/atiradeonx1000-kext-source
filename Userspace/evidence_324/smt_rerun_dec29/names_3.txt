@@ -1,0 +1,3 @@
+ArenaObject__freeBuffer
+SelectWord__hasNonzeroLaneBytes
+returnZero_172dfc
