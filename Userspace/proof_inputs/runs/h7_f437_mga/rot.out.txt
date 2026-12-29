@@ -1,0 +1,24 @@
+DT _glMapGrid1_ListExec                     trial 0 mode 0: stock st=0 r3=00000010 dg=bc8ac6f8 | rebuilt st=0 r3=00000020 dg=bc8ac6f8 | args 50012bf8 1f5481c bfffcde0 1 1
+DT _glMapGrid1_ListExec                     trial 3 mode 0: stock st=0 r3=00000010 dg=91692139 | rebuilt st=0 r3=00000020 dg=91692139 | args 5 1000000 bfffcde0 1 1
+DT _glMapGrid1_ListExec                     trial 12 mode 0: stock st=0 r3=00000010 dg=f90ed79c | rebuilt st=0 r3=00000020 dg=f90ed79c | args 40 200000 bfffcde0 1 1
+DT _glMapGrid1_ListExec                     trial 16 mode 0: stock st=0 r3=00000010 dg=c7602326 | rebuilt st=0 r3=00000020 dg=c7602326 | args 0 7fffff bfffcde0 1 1
+DT _glMapGrid1_ListExec                     trial 23 mode 0: stock st=0 r3=00000010 dg=20617a45 | rebuilt st=0 r3=00000020 dg=20617a45 | args 15dbfa9f 50016990 bfffcde0 1 1
+DT _glMapGrid1_ListExec                     trial 26 mode 0: stock st=0 r3=00000010 dg=bade79c5 | rebuilt st=0 r3=00000020 dg=bade79c5 | args 1000 2000000 bfffcde0 1 1
+DT _glMapGrid1_ListExec                     trial 27 mode 0: stock st=0 r3=00000010 dg=c64e138a | rebuilt st=0 r3=00000020 dg=c64e138a | args 0 5001da4c bfffcde0 1 1
+DT _glMapGrid1_ListExec                     trial 30 mode 0: stock st=0 r3=00000010 dg=febb2375 | rebuilt st=0 r3=00000020 dg=febb2375 | args 0 5000d230 bfffcde0 1 1
+DT _glMapGrid1_ListExec                     trial 43 mode 0: stock st=0 r3=00000010 dg=c3358258 | rebuilt st=0 r3=00000020 dg=c3358258 | args c5671416 500133f4 bfffcde0 1 1
+DT _glMapGrid1_ListExec                     trial 45 mode 0: stock st=0 r3=00000010 dg=7862bf1e | rebuilt st=0 r3=00000020 dg=7862bf1e | args 0 7fffff bfffcde0 1 1
+DT _glMapGrid1_ListExec                     trial 65 mode 0: stock st=0 r3=00000010 dg=d514ec04 | rebuilt st=0 r3=00000020 dg=d514ec04 | args 50014614 fffff bfffcde0 1 1
+DT _glMapGrid1_ListExec                     trial 66 mode 0: stock st=0 r3=00000010 dg=cbbf2e47 | rebuilt st=0 r3=00000020 dg=cbbf2e47 | args 7 5000a284 bfffcde0 1 1
+DT _glMapGrid1_ListExec                     trial 67 mode 0: stock st=0 r3=00000010 dg=ec7d3a75 | rebuilt st=0 r3=00000020 dg=ec7d3a75 | args 50005a10 50001d50 bfffcde0 1 1
+DT _glMapGrid1_ListExec                     trial 69 mode 0: stock st=0 r3=00000010 dg=7e54fd47 | rebuilt st=0 r3=00000020 dg=7e54fd47 | args 500197ac 5001c38c bfffcde0 1 1
+DT _glMapGrid1_ListExec                     trial 70 mode 0: stock st=0 r3=00000010 dg=a644436e | rebuilt st=0 r3=00000020 dg=a644436e | args 50005a70 80000 bfffcde0 1 1
+DT _glMapGrid1_ListExec                     trial 74 mode 0: stock st=0 r3=00000010 dg=6e9a31d6 | rebuilt st=0 r3=00000020 dg=6e9a31d6 | args fffffffb 500173a8 bfffcde0 1 1
+DT _glMapGrid1_ListExec                     trial 90 mode 0: stock st=0 r3=00000010 dg=abadbb28 | rebuilt st=0 r3=00000020 dg=abadbb28 | args 6 50004b5c bfffcde0 1 1
+DT _glMapGrid1_ListExec                     trial 91 mode 0: stock st=0 r3=00000010 dg=da331680 | rebuilt st=0 r3=00000020 dg=da331680 | args 0 50014194 bfffcde0 1 1
+DT _glMapGrid1_ListExec                     trial 94 mode 0: stock st=0 r3=00000010 dg=bd44059f | rebuilt st=0 r3=00000020 dg=bd44059f | args 50016b34 8000 bfffcde0 1 1
+DT _glMapGrid1_ListExec                     trial 95 mode 0: stock st=0 r3=00000010 dg=76a9bfcd | rebuilt st=0 r3=00000020 dg=76a9bfcd | args 4 500059fc bfffcde0 1 1
+DIFF _glMapGrid1_ListExec                     75640 (iidddddddddddd->i, 100 trials: 20 differ, 80 agree) trial 0 mode 0: stock st=0 r3=00000010 f1=0000000000000000 dg=bc8ac6f8 | rebuilt st=0 r3=00000020 f1=0000000000000000 dg=bc8ac6f8 | args 50012bf8 1f5481c bfffcde0 1 1 | dargs 0000000000000000 3ff0000000000000 3f283f91e0000000 3fe0000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DIFF _glMapGrid2_ListExec                     75a10 (iiddddddddddddd->i, 100 trials: 8 differ, 92 agree) trial 4 mode 0: stock st=0 r3=00000020 f1=0000000000000000 dg=abb369ba | rebuilt st=0 r3=00000010 f1=0000000000000000 dg=abb369ba | args 50014bd0 400000 bfffcde0 1 1 | dargs 0000000000000000 3f42ad81a0000000 3f20c6f7a0000000 400c000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+fnfuzz: 2 functions, 200 trials (each: stock twice + rebuilt); 2 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
