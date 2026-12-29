@@ -567,3 +567,4 @@ GLEngine	_glMap2Vertex3_ListExec
 GLEngine	_glPushMatrix_ListExec
 GLEngine	_glTexEnviv_ListExec
 GLEngine	_glVertexAttrib4fvARB_ListExec
+GLEngine	_glPopName_ListExec

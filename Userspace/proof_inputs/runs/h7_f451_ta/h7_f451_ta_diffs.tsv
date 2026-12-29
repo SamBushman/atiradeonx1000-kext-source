@@ -1,0 +1,6 @@
+ROTDIFF	h7_f451_ta	_glLightfv_ListExec
+ROTDIFF	h7_f451_ta	_glVertexAttrib4fvARB_ListExec
+ROTDIFF	h7_f451_ta	_gleAllocFunctions
+ROTDIFF	h7_f451_ta	_gleAllocVertexArrays
+ROTDIFF	h7_f451_ta	_gleCreateBufferObject
+ROTDIFF	h7_f451_ta	_gleCreateFramebufferObject

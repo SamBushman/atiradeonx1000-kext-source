@@ -88,7 +88,6 @@ GLEngine	_glMapGrid2d_Exec
 GLEngine	_glPixelMapfv_ListExec
 GLEngine	_glPixelTransferi_ListExec
 GLEngine	_glPolygonMode_ListExec
-GLEngine	_glPopName_ListExec
 GLEngine	_glPushName_ListExec
 GLEngine	_glRasterPos2i_Comp
 GLEngine	_glRasterPos2s_Comp

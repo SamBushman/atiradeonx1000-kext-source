@@ -1,0 +1,4 @@
+ROTDIFF	h7_f451_pa	_glDepthRange_ListExec
+ROTDIFF	h7_f451_pa	_glLightfv_ListExec
+ROTDIFF	h7_f451_pa	_glPopName_ListExec
+ROTDIFF	h7_f451_pa	_glPushMatrix_ListExec

@@ -1,0 +1,7 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+20111	_glLightfv_ListExec	6b7e8	77430	52	pp	i
+20213	_glVertexAttrib4fvARB_ListExec	af350	c6ea0	48	pp	i
+3	_gleAllocFunctions	42c0	6020	452	n	i
+2	_gleAllocVertexArrays	4174	61d0	192	n	i
+9	_gleCreateBufferObject	c7208	e0a90	212	ni	i
+10	_gleCreateFramebufferObject	cd928	e7910	344	ni	i

@@ -1,0 +1,9 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict	lines(trials,stock0,rotDT,rotboth)
+_glLightfv_ListExec	300	0	300	0	300	83	2/2	-	PASS	300,300,300,83
+_glLightiv_ListExec	300	0	300	0	0	0	2/2	-	fail	300,300,0,0
+_glTexEnviv_ListExec	300	0	300	0	0	0	2/2	-	fail	300,300,0,0
+_glVertexAttrib4fvARB_ListExec	300	0	98	0	300	98	2/2	-	PASS	300,98,300,98
+_gleAllocFunctions	300	0	300	0	300	300	22/22	-	PASS	300,300,300,300
+_gleAllocVertexArrays	300	0	300	0	300	300	6/6	-	PASS	300,300,300,300
+_gleCreateBufferObject	300	0	300	0	300	300	8/8	-	PASS	300,300,300,300
+_gleCreateFramebufferObject	300	0	300	0	300	300	16/16	-	PASS	300,300,300,300

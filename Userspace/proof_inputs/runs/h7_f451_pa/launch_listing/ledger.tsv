@@ -1,0 +1,7 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+11	_LFSStreamChunkCreateFromChunk	d1350	eba60	64	i	i
+20205	_glDepthRange_ListExec	625c8	70110	44	pp	i
+20111	_glLightfv_ListExec	6b7e8	77430	52	pp	i
+20210	_glPopName_ListExec	86394	976b0	36	pp	i
+20211	_glPushMatrix_ListExec	44190	48260	36	pp	i
+7	_gleCreateFenceObject	4fe64	586c0	112	i	i
