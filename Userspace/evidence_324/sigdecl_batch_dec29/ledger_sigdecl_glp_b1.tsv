@@ -1,0 +1,4 @@
+#anchor	_AddAtom	97b85cd8	db40
+250	_InterpreterTextureSamplerSampleTexel1D	97bd3620	71f30	512	iiiiidddddddddddd	i
+251	_InterpreterTextureSamplerSampleTexel2D	97bd3820	6fd80	512	iiiiiddddddddddddd	i
+252	_InterpreterTextureSamplerSampleTexel3D	97bd3a20	70860	512	iiiiidddddddddddd	i
