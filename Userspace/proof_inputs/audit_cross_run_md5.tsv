@@ -207,7 +207,6 @@ GLDriver	scDumpPixelProgramPsn	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb57
 GLDriver	scShaderStateFlag	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	scStoreIntConstantComponent	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	vsdisPrintShaderData	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
-GLEngine	_LFSParserCreate	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0
 GLEngine	_LFSStreamCreate	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0
 GLEngine	_glAccum_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0
 GLEngine	_glActiveStencilFace_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
@@ -638,10 +637,8 @@ GLEngine	_gleExtractPixel_RGB_565	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3
 GLEngine	_gleExtractPixel_RGB_565Rev	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_gleExtractPixel_R_Short	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_gleExtractPixel_R_Ushort	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
-GLEngine	_gleGetMapData	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0
 GLEngine	_gleInitBufferState	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_gleInitDrawPixelsObject	PROVEN-SEMANTIC	tier2-stream-identical	ea5fcb98:0	0
-GLEngine	_gleInitFuncCache	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0
 GLEngine	_gleInitShaderState	PROVEN-SEMANTIC	tier2-stream-identical	ea5fcb98:0	0
 GLEngine	_gleInsertPixel_A_Ushort	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_gleInsertPixel_B_Ubyte	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0

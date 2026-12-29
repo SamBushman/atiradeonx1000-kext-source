@@ -553,3 +553,17 @@ GLDriver	Arena__allocZeroed
 GLEngine	_glAlphaFunc_ListExec
 GLEngine	_glBindProgramARB_ListExec
 GLEngine	_glClearAccum_ListExec
+GLEngine	_glCombinerParameteriNV_ListExec
+GLEngine	_glCopyColorSubTable_ListExec
+GLEngine	_glCopyTexSubImage1D_ListExec
+GLEngine	_glDepthRange_ListExec
+GLEngine	_glInitNames_ListExec
+GLEngine	_glLightfv_ListExec
+GLEngine	_glLighti_ListExec
+GLEngine	_glLightiv_ListExec
+GLEngine	_glLoadMatrixf_ListExec
+GLEngine	_glLoadTransposeMatrixd_ListExec
+GLEngine	_glMap2Vertex3_ListExec
+GLEngine	_glPushMatrix_ListExec
+GLEngine	_glTexEnviv_ListExec
+GLEngine	_glVertexAttrib4fvARB_ListExec

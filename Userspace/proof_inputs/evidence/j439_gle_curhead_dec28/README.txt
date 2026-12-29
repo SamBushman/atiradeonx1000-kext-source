@@ -1,0 +1,1 @@
+j439: runs h7_f439_ca and equal-length repeat h7_f439_cb have byte-identical head/same/rot outputs (md5s in g5md5.txt). 14 rows moved NO-EVIDENCE->VERIFIED-DIFFERENTIAL, all typed i, distinct trial gates met (lowest: _glVertexAttrib4fvARB_ListExec stock-normal 29, rot both-normal 22; _glTexEnviv_ListExec rot both-normal 36). Ledger pcs for these rows are G-inferred ('pp').
