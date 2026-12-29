@@ -26,4 +26,5 @@ func _gleUploadPluginTextureLevel
   arg 1 ptr UPL_A1
   arg 2 ptr UPL_A2
   arg 3 pick 0 1 2 3 4 8 0x1700 0x1701
-  arg 4 pick 0 1 2
+  arg 4 pick 0 1 2 3 4 8 0x1700 0x1701
+  arg 5 pick 0 1 2
