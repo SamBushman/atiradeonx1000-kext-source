@@ -1,0 +1,8 @@
+row	verdict	trials	informative	diffs	same_dt	rot_dt	rot_both_normal	blocks_hit	blocks_total	missing_blocks	first_stock_fault	note
+_gleIsIndex	EMU-CREDITABLE	300	300	0	0/300	140	231	1	1	-		
+_glEndList_Exec	EMU-CREDITABLE	300	300	0	0/300	276	300	4	4	-		
+_glFinishFenceAPPLE_Exec	ROT-WEAK	300	300	0	0/300	300	0	4	4	-		rot partner gives too few both-normal DT trials: choose another partner
+_glRasterPos4fv_Comp	ROT-WEAK-DTB	300	300	0	0/300	242	46	1	1	-		
+_glTexGenfv_Comp	EMU-CREDITABLE	300	300	0	0/300	300	265	1	1	-		
+_glVertexAttrib4NubvARB_Exec	COVERAGE-GAP	600	564	0	0/600	290	564	9	10	-		missing leaders are behind guards on args/fields: see gld_gap_sources.tsv (F gap tool) for the compare source
+_glVertexAttrib4NusvARB_Exec	COVERAGE-GAP	600	552	0	0/600	504	552	9	10	-		missing leaders are behind guards on args/fields: see gld_gap_sources.tsv (F gap tool) for the compare source
