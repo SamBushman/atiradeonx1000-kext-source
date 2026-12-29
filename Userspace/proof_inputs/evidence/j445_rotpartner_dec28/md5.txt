@@ -1,0 +1,6 @@
+56dcaed62e7251ebd827bb86a0b4b924  h7_f445_pa/head.out
+56dcaed62e7251ebd827bb86a0b4b924  h7_f445_pb/head.out
+e754fa28e6babe8cb20b890a7815c4f7  h7_f445_pa/same.out
+e754fa28e6babe8cb20b890a7815c4f7  h7_f445_pb/same.out
+936fe02f0410bdaeba8d985a2fe8a983  h7_f445_pa/rot.out
+936fe02f0410bdaeba8d985a2fe8a983  h7_f445_pb/rot.out

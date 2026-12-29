@@ -207,7 +207,6 @@ GLDriver	scDumpPixelProgramPsn	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb57
 GLDriver	scShaderStateFlag	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	scStoreIntConstantComponent	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	vsdisPrintShaderData	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
-GLEngine	_LFSStreamCreate	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0
 GLEngine	_glAccum_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0
 GLEngine	_glActiveStencilFace_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
 GLEngine	_glActiveTexture_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0

@@ -1,0 +1,9 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict	lines(trials,stock0,rotDT,rotboth)
+_LFSParserCreate	100	0	100	0	100	100	3/3	-	PASS	100,100,100,100
+_LFSStreamChunkCreateFromChunk	100	0	100	0	100	18	3/3	-	fail	100,100,100,18
+_LFSStreamCreate	100	0	100	0	100	100	8/8	-	PASS	100,100,100,100
+_glDepthRange_ListExec	100	0	100	0	100	100	2/2	-	PASS	100,100,100,100
+_glPopName_ListExec	100	0	100	0	0	0	2/2	-	fail	100,100,0,0
+_glPushMatrix_ListExec	100	0	100	0	0	0	2/2	-	fail	100,100,0,0
+_gleCreateBufferObject	100	0	100	0	29	29	8/8	-	PASS	100,100,29,29
+_gleCreateFramebufferObject	100	0	100	0	34	34	16/16	-	PASS	100,100,34,34

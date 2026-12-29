@@ -1,0 +1,5 @@
+ROTDIFF	h7_f445_pa	_LFSParserCreate
+ROTDIFF	h7_f445_pa	_LFSStreamCreate
+ROTDIFF	h7_f445_pa	_glDepthRange_ListExec
+ROTDIFF	h7_f445_pa	_gleCreateBufferObject
+ROTDIFF	h7_f445_pa	_gleCreateFramebufferObject
