@@ -169,3 +169,4 @@ gld_h7_f450_scs	j450_gldscs.sh runs head (fnfuzz_cov), same-copy and rot (F344b)
 gld_h7_f481_dxt5EncodeAlphaBlock	j481/j482 GLDriver loop script runs head (fnfuzz_cov), same-copy and rot (F344b) in one script with ONE exported env block; no .legs files; sup started the job, rc 0 0 0
 gld_h7_f481_gld_roundUpToPowerOfTwo	j481/j482 GLDriver loop script runs head (fnfuzz_cov), same-copy and rot (F344b) in one script with ONE exported env block; no .legs files; sup started the job, rc 0 0 0
 gld_h7_f481_ilAllocLowestFreeBit8	j481/j482 GLDriver loop script runs head (fnfuzz_cov), same-copy and rot (F344b) in one script with ONE exported env block; no .legs files; sup started the job, rc 0 0 0
+gld_h7_f481_psnDecAlphaComponentReadsReg	j481/j482 GLDriver loop script runs head (fnfuzz_cov), same-copy and rot (F344b) in one script with ONE exported env block; no .legs files; sup started the job, rc 0 0 0
