@@ -1,0 +1,4 @@
+function	stock_addr	stock_size	head_addr	head_size	smt_verdict	callees	battery	detail
+scDumpShaderToStringImpl	0xcdbe4	60	0xd94f0	64	EQUIVALENT	-	branch:1/1 const:3/3	witness: 6 of 36 path pairs satisfiable and compared
+R300MachineAssembler__vslot2_exceedsInstructionLimit	0x1955f8	36	0x1ae818	36	EQUIVALENT	-	const:1/1	witness: 1 of 1 path pairs satisfiable and compared
+gld_resetNotificationSettings	0x20b00	40	0x1f960	48	EQUIVALENT	-	const:2/2 store:3/3	witness: 1 of 1 path pairs satisfiable and compared
