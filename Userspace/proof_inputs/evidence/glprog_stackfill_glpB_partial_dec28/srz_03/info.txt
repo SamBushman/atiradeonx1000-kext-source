@@ -1,0 +1,1 @@
+type=rz trials=60 ledger=/Users/bushmas/rung3/gld6/glpscan_in2/v2_rz_s03.tsv
