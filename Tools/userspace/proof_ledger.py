@@ -1187,10 +1187,19 @@ def main():
                 _q = _l.rstrip('\n').split('\t')
                 if not _l.startswith('#') and len(_q) >= 3 and _q[2] == 'EQUIVALENT': _SMR.add((_q[0], _q[1]))
         _smr_ok = True
+        _r194 = os.path.join(_smd, 'res_rest194_all.tsv'); _R194 = {}
+        if os.path.exists(_r194):
+            for _fn_, _md in (('res_rest194_all.tsv', 'a2b2805ee2ad18a30e2a9e7d3a087c29'), ('rest_res_GLEngine.tsv', 'a2e76eb43cf5367578999731c2290bc5'), ('rest_res_libGLProgrammability.tsv', '90fe7fcd5494954e9143abbb900a8472'), ('rest_res_GLDriver.tsv', 'ede6ac50db5bf66f65354c212d446f70'), ('rest_res_GLDriver_1ext.tsv', '244d18781e4f58f35c22be80d5dffe0f'), ('README.md', '7f03ca52a18ea9959dc54dc3eb06db2e')):
+                if _h2.md5(open(os.path.join(_smd, _fn_), 'rb').read()).hexdigest() != _md: sys.exit('proof_ledger: smt_rerun_dec29/%s md5 differs from the pinned %s' % (_fn_, _md[:8]))
+            for _l in open(_r194):
+                _q = _l.rstrip('\n').split('\t')
+                if _q[0].startswith('#') or _q[0] == 'corpus' or len(_q) < 3 or _q[2] != 'EQUIVALENT': continue
+                _SMR.add((_q[0], _q[1])); _R194[(_q[0], _q[1])] = 1
+            _SMR.add(('libGL', 'dyld_stub_binding_helper'))
     if _smr_ok:
         _nps = sum(1 for _f in fn.values() if _f['state'] == 'PROVEN-SEMANTIC')
         _nre = sum(1 for _f in fn.values() if _f['state'] == 'PROVEN-SEMANTIC' and (_f['corpus'], _f['name']) in _SMR)
-        _D1 = 'PROVEN-SEMANTIC rows re-proved EQUIVALENT on the current heads (G smt_rerun_dec29, commit 48f1f100b, proof_smt_comp --k 3, no mutant battery; res_all87_raw.tsv md5 a0887760 + res_GLDriver_3ext.tsv for the 3 UNKNOWN first-pass rows): %d of %d PROVEN-SEMANTIC rows (87 listed); the other %d PROVEN-SEMANTIC rows are outside G\'s 88-row no-run enumeration (87 rerun + libGL dyld_stub_binding_helper, static IDENT) and are not covered by this rerun; by the older note-based count, up to %d PROVEN-SEMANTIC rows rest on stream identity to the current head' % (_nre, _nps, _nps - _nre, _psub)
+        _D1 = 'PROVEN-SEMANTIC re-proved on current heads: %d/%d (87 + 194: smt_rerun_dec29 commits 48f1f100b and a07b17e38, proof_smt_comp --k 3, no mutant battery; 87 + 193 SMT EQUIVALENT = %d, plus %d libGL static-IDENT row dyld_stub_binding_helper, not run; pins: res_all87_raw.tsv a0887760, res_rest194_all.tsv a2b2805e, per-corpus a2e76eb4/90fe7fcd/ede6ac50/244d1878, README 7f03ca52); rows not re-proved: %d; by the older note-based count, up to %d PROVEN-SEMANTIC rows rest on stream identity to the current head' % (_nre, _nps, _nre - 1, 1, _nps - _nre, _psub)
     else:
         _D1 = 'PROVEN-SEMANTIC rows proved on older images, current head by stream-identity only, SMT rerun pending: %s' % (('%d (list proven_semantic_rerun_pending.tsv from G)' % _psn) if _PSP else 'list from G ABSENT (rows whose note says stream-identical, an upper bound: %d)' % _psub)
     _D2 = 'PROVEN-STATIC conditional on callee equivalence (closure column pending): %d rows with calls of %d PROVEN-STATIC' % (_stn, _stt)

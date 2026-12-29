@@ -1,0 +1,194 @@
+corpus	function	new_verdict	prior_smt_verdict	prior_trace_image	head_status	seconds	callee_condition	detail
+GLDriver	BitSet__setBit	EQUIVALENT	EQUIVALENT	pre-head	identical	0.02		witness: 1 of 1 path pairs satisfiable and compared
+GLDriver	BitSet__setBit42c	EQUIVALENT	EQUIVALENT	pre-head	identical	0.03		witness: 1 of 1 path pairs satisfiable and compared
+GLDriver	BitSet__testRegisterLane	EQUIVALENT	EQUIVALENT	pre-head	identical	0.02		witness: 1 of 1 path pairs satisfiable and compared
+GLDriver	CompileInput__getBoolConstCount	EQUIVALENT	EQUIVALENT	pre-head	identical	0.05		witness: 2 of 4 path pairs satisfiable and compared
+GLDriver	CompileInput__getFloatConstCount	EQUIVALENT	EQUIVALENT	pre-head	identical	0.05		witness: 2 of 4 path pairs satisfiable and compared
+GLDriver	CompileInput__getIntConstCount	EQUIVALENT	EQUIVALENT	pre-head	identical	0.05		witness: 2 of 4 path pairs satisfiable and compared
+GLDriver	CompileInput__readBoolConst	EQUIVALENT	EQUIVALENT	pre-head	identical	0.04		witness: 2 of 4 path pairs satisfiable and compared
+GLDriver	CompileInput__readIntConst	EQUIVALENT	EQUIVALENT	pre-head	identical	0.06		witness: 2 of 4 path pairs satisfiable and compared
+GLDriver	Compiler__bumpStatsCounter100	EQUIVALENT	EQUIVALENT	pre-head	identical	0.05		witness: 2 of 4 path pairs satisfiable and compared
+GLDriver	Compiler__resetOutputBufferState	EQUIVALENT	EQUIVALENT	pre-head	identical	0.03		witness: 1 of 1 path pairs satisfiable and compared
+GLDriver	Compiler__selectBlockByProgramFlags	EQUIVALENT	EQUIVALENT	pre-head	identical	0.07		witness: 4 of 16 path pairs satisfiable and compared
+GLDriver	Compiler__selectEntry534ByProgramFlags	EQUIVALENT	EQUIVALENT	pre-head	identical	0.07		witness: 4 of 16 path pairs satisfiable and compared
+GLDriver	Compiler__setOptionBit	EQUIVALENT	EQUIVALENT	pre-head	identical	0.02		witness: 1 of 1 path pairs satisfiable and compared
+GLDriver	Compiler__setSamplerCaps	EQUIVALENT	EQUIVALENT	pre-head	identical	0.04		witness: 1 of 1 path pairs satisfiable and compared
+GLDriver	ConstKey__compare1	EQUIVALENT	EQUIVALENT	pre-head	identical	0.11		witness: 3 of 9 path pairs satisfiable and compared
+GLDriver	ConstKey__compare2	EQUIVALENT	EQUIVALENT	pre-head	identical	0.28		witness: 5 of 25 path pairs satisfiable and compared
+GLDriver	ConstKey__compare3	EQUIVALENT	EQUIVALENT	pre-head	identical	0.55		witness: 7 of 49 path pairs satisfiable and compared
+GLDriver	ConstKey__compare4	EQUIVALENT	EQUIVALENT	pre-head	identical	0.91		witness: 9 of 81 path pairs satisfiable and compared
+GLDriver	ConstKey__lanes4	EQUIVALENT	EQUIVALENT	pre-head	identical	0.03		witness: 1 of 1 path pairs satisfiable and compared
+GLDriver	ILReader__topScopeOpcode	EQUIVALENT	EQUIVALENT	pre-head	identical	0.89		witness: 2 of 9 path pairs satisfiable and compared
+GLDriver	IRInst__hasSingleUse	EQUIVALENT	EQUIVALENT	pre-head	identical	0.07		witness: 2 of 4 path pairs satisfiable and compared
+GLDriver	IRInst__hasTwoUses	EQUIVALENT	EQUIVALENT	pre-head	identical	0.07		witness: 2 of 4 path pairs satisfiable and compared
+GLDriver	IRInst__restoreCounters	EQUIVALENT	EQUIVALENT	pre-head	identical	0.11		witness: 4 of 16 path pairs satisfiable and compared
+GLDriver	IRInst__setCompareCondition	EQUIVALENT	EQUIVALENT	pre-head	identical	0.06		witness: 4 of 8 path pairs satisfiable and compared
+GLDriver	IRInst__useCount	EQUIVALENT	EQUIVALENT	pre-head	identical	0.07		witness: 2 of 4 path pairs satisfiable and compared
+GLDriver	IRInst__writesAllLanes	EQUIVALENT	EQUIVALENT	pre-head	identical	0.13		witness: 5 of 25 path pairs satisfiable and compared
+GLDriver	IRInst__writesTrackedRegister	EQUIVALENT	EQUIVALENT	pre-head	identical	0.19		witness: 7 of 42 path pairs satisfiable and compared
+GLDriver	IRLoadInterp__setLane	EQUIVALENT	EQUIVALENT	pre-head	identical	0.12		witness: 6 of 36 path pairs satisfiable and compared
+GLDriver	IRLoadInterp__setLaneKindAndIndex	EQUIVALENT	EQUIVALENT	pre-head	identical	0.12		witness: 6 of 36 path pairs satisfiable and compared
+GLDriver	IROperand__setModifierBits	EQUIVALENT	EQUIVALENT	pre-head	identical	0.04		witness: 2 of 4 path pairs satisfiable and compared
+GLDriver	Inst__sameSaturateAndScale	EQUIVALENT	EQUIVALENT	pre-head	identical	0.15		witness: 3 of 9 path pairs satisfiable and compared
+GLDriver	InterferenceGraph__resolveNode	EQUIVALENT	EQUIVALENT	-	identical	0.05		witness: 2 of 4 path pairs satisfiable and compared
+GLDriver	KhanVs__vslot100_appendIdentityRegisterBinding	EQUIVALENT	EQUIVALENT	pre-head	identical	0.31		witness: 1 of 1 path pairs satisfiable and compared
+GLDriver	KhanVs__vslot99_matchesRegisterMapEntry	EQUIVALENT	EQUIVALENT	pre-head	identical	0.02		witness: 1 of 1 path pairs satisfiable and compared
+GLDriver	Node__isNotAmong3	EQUIVALENT	EQUIVALENT	pre-head	identical	0.08		witness: 4 of 16 path pairs satisfiable and compared
+GLDriver	Object__setThreeWords	EQUIVALENT	EQUIVALENT	pre-head	identical	0.04		witness: 1 of 1 path pairs satisfiable and compared
+GLDriver	OpcodeSetup__mode1	EQUIVALENT	EQUIVALENT	pre-head	identical	0.04		witness: 1 of 1 path pairs satisfiable and compared
+GLDriver	OpcodeSetup__mode2	EQUIVALENT	EQUIVALENT	pre-head	identical	0.03		witness: 1 of 1 path pairs satisfiable and compared
+GLDriver	OpcodeSetup__mode3	EQUIVALENT	EQUIVALENT	pre-head	identical	0.03		witness: 1 of 1 path pairs satisfiable and compared
+GLDriver	OpcodeSetup__mode6	EQUIVALENT	EQUIVALENT	pre-head	identical	0.03		witness: 1 of 1 path pairs satisfiable and compared
+GLDriver	OpcodeSetup__mode9	EQUIVALENT	EQUIVALENT	pre-head	identical	0.03		witness: 1 of 1 path pairs satisfiable and compared
+GLDriver	PostPack__initContext	EQUIVALENT	EQUIVALENT	pre-head	identical	0.03		witness: 1 of 1 path pairs satisfiable and compared
+GLDriver	Program__isHwRegAllowed	EQUIVALENT	EQUIVALENT	pre-head	identical	0.03		witness: 2 of 2 path pairs satisfiable and compared
+GLDriver	R300MachineAssembler__alphaSelectForColorComponent	EQUIVALENT	EQUIVALENT	pre-head	identical	0.10		witness: 4 of 16 path pairs satisfiable and compared
+GLDriver	R300MachineAssembler__alphaSelectForSrcpComponent	EQUIVALENT	EQUIVALENT	pre-head	identical	0.18		witness: 6 of 30 path pairs satisfiable and compared
+GLDriver	R300MachineAssembler__closeTextureIndirectionLevel	EQUIVALENT	EQUIVALENT	pre-head	identical	0.13		witness: 3 of 9 path pairs satisfiable and compared
+GLDriver	R300MachineAssembler__initNopAluRecord	EQUIVALENT	EQUIVALENT	pre-head	identical	0.31		witness: 1 of 1 path pairs satisfiable and compared
+GLDriver	R300MachineAssembler__setAlphaTempWriteEnable	EQUIVALENT	EQUIVALENT	pre-head	identical	0.03		witness: 1 of 1 path pairs satisfiable and compared
+GLDriver	R300SchedModel__vslot15	EQUIVALENT	EQUIVALENT	pre-head	identical	0.10		witness: 5 of 20 path pairs satisfiable and compared
+GLDriver	R300VMachineAssembler__appendControlFlowEntry	EQUIVALENT	EQUIVALENT	-	identical	0.17		witness: 1 of 1 path pairs satisfiable and compared
+GLDriver	R300VMachineAssembler__clearCurrentInstruction	EQUIVALENT	EQUIVALENT	pre-head	identical	0.22		witness: 1 of 1 path pairs satisfiable and compared
+GLDriver	R300VMachineAssembler__clearInstructionByte3	EQUIVALENT	EQUIVALENT	pre-head	identical	0.02		witness: 1 of 1 path pairs satisfiable and compared
+GLDriver	R300VSchedModel__vslot2_reset	EQUIVALENT	EQUIVALENT	pre-head	identical	0.05		witness: 1 of 1 path pairs satisfiable and compared
+GLDriver	R520MachineAssembler__clearCurrentRecord	EQUIVALENT	EQUIVALENT	pre-head	identical	0.03		witness: 1 of 1 path pairs satisfiable and compared
+GLDriver	R520MachineAssembler__vslot59_selectForSrcpSwizzle	EQUIVALENT	EQUIVALENT	pre-head	identical	0.02		witness: 1 of 1 path pairs satisfiable and compared
+GLDriver	R520MachineAssembler__vslot61_selectForAlphaSource	EQUIVALENT	EQUIVALENT	pre-head	identical	0.25		witness: 8 of 64 path pairs satisfiable and compared
+GLDriver	R520MachineAssembler__vslot62_selectForSourceSwizzle	EQUIVALENT	EQUIVALENT	pre-head	identical	0.02		witness: 1 of 1 path pairs satisfiable and compared
+GLDriver	R520MachineAssembler__vslot63_selectForAlphaComponent	EQUIVALENT	EQUIVALENT	pre-head	identical	0.05		witness: 2 of 4 path pairs satisfiable and compared
+GLDriver	R520MachineAssembler__vslot80_setRecordByte9	EQUIVALENT	EQUIVALENT	pre-head	identical	0.02		witness: 1 of 1 path pairs satisfiable and compared
+GLDriver	R520MachineAssembler__vslot9_getRecordWordsUsed	EQUIVALENT	EQUIVALENT	pre-head	identical	0.02		witness: 1 of 1 path pairs satisfiable and compared
+GLDriver	R520SchedModel__vslot22	EQUIVALENT	EQUIVALENT	pre-head	identical	0.09		witness: 5 of 25 path pairs satisfiable and compared
+GLDriver	RegAlloc__testBit42c	EQUIVALENT	EQUIVALENT	pre-head	identical	0.03		witness: 2 of 2 path pairs satisfiable and compared
+GLDriver	RegisterMap__nextTempIndex	EQUIVALENT	EQUIVALENT	pre-head	identical	0.02		witness: 1 of 1 path pairs satisfiable and compared
+GLDriver	ResourceModel__vslot22	EQUIVALENT	EQUIVALENT	pre-head	identical	0.10		witness: 5 of 25 path pairs satisfiable and compared
+GLDriver	ResourceModel__vslot23	EQUIVALENT	EQUIVALENT	pre-head	identical	0.31		witness: 8 of 32 path pairs satisfiable and compared
+GLDriver	ResourceModel__vslot24	EQUIVALENT	EQUIVALENT	pre-head	identical	0.13		witness: 3 of 9 path pairs satisfiable and compared
+GLDriver	SchedModel__resetCounters	EQUIVALENT	EQUIVALENT	pre-head	identical	0.03		witness: 1 of 1 path pairs satisfiable and compared
+GLDriver	VRegKey__equals	EQUIVALENT	EQUIVALENT	pre-head	identical	0.15		witness: 3 of 9 path pairs satisfiable and compared
+GLDriver	VRegPool__canonicalizeKey	EQUIVALENT	EQUIVALENT	pre-head	identical	0.20		witness: 4 of 16 path pairs satisfiable and compared
+GLDriver	ValueKey__compareValueNumbers	EQUIVALENT	EQUIVALENT	pre-head	identical	0.15		witness: 4 of 16 path pairs satisfiable and compared
+GLDriver	ValueKey__lanesAreUnset	EQUIVALENT	EQUIVALENT	pre-head	identical	1.79		witness: 31 of 961 path pairs satisfiable and compared
+GLDriver	Vector__removeAt	EQUIVALENT	EQUIVALENT	pre-head	identical	0.05		witness: 2 of 4 path pairs satisfiable and compared
+GLDriver	_gldCreateTextureLevel	EQUIVALENT	EQUIVALENT	pre-head	identical	0.09		witness: 3 of 16 path pairs satisfiable and compared
+GLDriver	_gldGetMemoryPluginData	EQUIVALENT	EQUIVALENT	pre-head	identical	0.08		witness: 3 of 9 path pairs satisfiable and compared
+GLDriver	chunkArenaResetCursor	EQUIVALENT	EQUIVALENT	pre-head	identical	0.02		witness: 1 of 1 path pairs satisfiable and compared
+GLDriver	copyLaneWord	EQUIVALENT	EQUIVALENT	pre-head	identical	0.56		witness: 16 of 256 path pairs satisfiable and compared
+GLDriver	extvsMarkStateDirty	EQUIVALENT	EQUIVALENT	pre-head	identical	0.05		witness: 2 of 4 path pairs satisfiable and compared
+GLDriver	gld_clearStateBit28MarkDirty	EQUIVALENT	EQUIVALENT	pre-head	identical	0.03		witness: 1 of 1 path pairs satisfiable and compared
+GLDriver	gld_fillMaxPixelFormat	EQUIVALENT	EQUIVALENT	pre-head	identical	0.06		witness: 1 of 1 path pairs satisfiable and compared
+GLDriver	gld_initListHead	EQUIVALENT	EQUIVALENT	pre-head	identical	0.03		witness: 1 of 1 path pairs satisfiable and compared
+GLDriver	ilRecordInputSemantic	EQUIVALENT	EQUIVALENT	-	identical	0.06		witness: 1 of 1 path pairs satisfiable and compared
+GLDriver	ildisSetIndent	EQUIVALENT	EQUIVALENT	pre-head	identical	0.04		witness: 2 of 4 path pairs satisfiable and compared
+GLDriver	keyEqualsThreeWords	EQUIVALENT	EQUIVALENT	pre-head	identical	0.25		witness: 4 of 16 path pairs satisfiable and compared
+GLDriver	operandsHaveSameConstant	EQUIVALENT	EQUIVALENT	pre-head	identical	0.17		witness: 3 of 9 path pairs satisfiable and compared
+GLDriver	psnDecMaskCoveredByDests	EQUIVALENT	EQUIVALENT	pre-head	identical	0.11		witness: 4 of 16 path pairs satisfiable and compared
+GLDriver	psnLiteralAddressFromRegisterWord	EQUIVALENT	EQUIVALENT	pre-head	identical	0.05		witness: 2 of 4 path pairs satisfiable and compared
+GLDriver	scStoreIntConstantComponent	EQUIVALENT	EQUIVALENT	pre-head	identical	0.24		witness: 2 of 4 path pairs satisfiable and compared
+GLEngine	_glClearStencil_Exec	EQUIVALENT	EQUIVALENT	pre-head	identical	0.08		witness: 3 of 9 path pairs satisfiable and compared
+GLEngine	_glColor3fv_NoColorMat_Exec	EQUIVALENT	EQUIVALENT	-	identical	0.04		witness: 1 of 1 path pairs satisfiable and compared
+GLEngine	_glColorMask_Exec	EQUIVALENT	EQUIVALENT	-	identical	0.09		witness: 3 of 9 path pairs satisfiable and compared
+GLEngine	_glDepthFunc_Exec	EQUIVALENT	EQUIVALENT	pre-head	identical	0.16		witness: 5 of 25 path pairs satisfiable and compared
+GLEngine	_glDepthMask_Exec	EQUIVALENT	EQUIVALENT	pre-head	identical	0.08		witness: 3 of 9 path pairs satisfiable and compared
+GLEngine	_glDrawRangeElementArrayAPPLE_Comp	EQUIVALENT	EQUIVALENT	pre-head	identical	0.06		witness: 3 of 9 path pairs satisfiable and compared
+GLEngine	_glDrawRangeElements_Comp	EQUIVALENT	EQUIVALENT	pre-head	identical	0.06		witness: 3 of 9 path pairs satisfiable and compared
+GLEngine	_glEndList_Exec	EQUIVALENT	EQUIVALENT	-	identical	0.11		witness: 3 of 9 path pairs satisfiable and compared
+GLEngine	_glFinishFenceAPPLE_Exec	EQUIVALENT	EQUIVALENT	pre-head	identical	0.07		witness: 3 of 9 path pairs satisfiable and compared
+GLEngine	_glFrontFace_Exec	EQUIVALENT	EQUIVALENT	-	identical	0.15		witness: 5 of 25 path pairs satisfiable and compared
+GLEngine	_glIndexMask_Exec	EQUIVALENT	EQUIVALENT	pre-head	identical	0.08		witness: 3 of 9 path pairs satisfiable and compared
+GLEngine	_glInitNames_Exec	EQUIVALENT	EQUIVALENT	-	identical	0.11		witness: 4 of 16 path pairs satisfiable and compared
+GLEngine	_glListBase_Exec	EQUIVALENT	EQUIVALENT	pre-head	identical	0.07		witness: 3 of 9 path pairs satisfiable and compared
+GLEngine	_glLoadName_Exec	EQUIVALENT	EQUIVALENT	pre-head	identical	0.20		witness: 6 of 36 path pairs satisfiable and compared
+GLEngine	_glMultiDrawRangeElementArrayAPPLE_Comp	EQUIVALENT	EQUIVALENT	-	identical	0.05		witness: 3 of 9 path pairs satisfiable and compared
+GLEngine	_glStencilMask_Exec	EQUIVALENT	EQUIVALENT	pre-head	identical	0.09		witness: 3 of 9 path pairs satisfiable and compared
+GLEngine	_glUnlockArraysEXT_Exec	EQUIVALENT	EQUIVALENT	pre-head	identical	0.15		witness: 5 of 25 path pairs satisfiable and compared
+GLEngine	_gle1616Filter1	EQUIVALENT	EQUIVALENT	-	identical	0.03		witness: 1 of 1 path pairs satisfiable and compared
+GLEngine	_gle233RevFilter1	EQUIVALENT	EQUIVALENT	-	identical	0.02		witness: 1 of 1 path pairs satisfiable and compared
+GLEngine	_gle332Filter1	EQUIVALENT	EQUIVALENT	-	identical	0.02		witness: 1 of 1 path pairs satisfiable and compared
+GLEngine	_gle4444Filter1	EQUIVALENT	EQUIVALENT	-	identical	0.03		witness: 1 of 1 path pairs satisfiable and compared
+GLEngine	_gle565Filter1	EQUIVALENT	EQUIVALENT	-	identical	0.03		witness: 1 of 1 path pairs satisfiable and compared
+GLEngine	_gleAddHashObject	EQUIVALENT	EQUIVALENT	-	identical	0.03		witness: 1 of 1 path pairs satisfiable and compared
+GLEngine	_gleExtractPixel_Index_Int	EQUIVALENT	EQUIVALENT	-	identical	0.03		witness: 1 of 1 path pairs satisfiable and compared
+GLEngine	_gleExtractPixel_Index_Ubyte	EQUIVALENT	EQUIVALENT	-	identical	0.02		witness: 1 of 1 path pairs satisfiable and compared
+GLEngine	_gleExtractPixel_Index_Uint	EQUIVALENT	EQUIVALENT	pre-head	identical	0.03		witness: 1 of 1 path pairs satisfiable and compared
+GLEngine	_gleExtractPixel_Index_Ushort	EQUIVALENT	EQUIVALENT	pre-head	identical	0.03		witness: 1 of 1 path pairs satisfiable and compared
+GLEngine	_gleInitDrawPixelsObject	EQUIVALENT	EQUIVALENT	-	identical	0.05		witness: 1 of 1 path pairs satisfiable and compared
+GLEngine	_gleInitShaderState	EQUIVALENT	EQUIVALENT	-	identical	0.03		witness: 1 of 1 path pairs satisfiable and compared
+GLEngine	_glePipelineProgramTargetExtactor	EQUIVALENT	EQUIVALENT	pre-head	current	0.07		witness: 3 of 9 path pairs satisfiable and compared
+GLEngine	_gleSetEnable_COLOR_TABLE	EQUIVALENT	EQUIVALENT	pre-head	identical	0.10		witness: 4 of 16 path pairs satisfiable and compared
+GLEngine	_gleSetEnable_CONVOLUTION_1D	EQUIVALENT	EQUIVALENT	pre-head	identical	0.06		witness: 2 of 4 path pairs satisfiable and compared
+GLEngine	_gleSetEnable_CONVOLUTION_2D	EQUIVALENT	EQUIVALENT	-	identical	0.09		witness: 4 of 16 path pairs satisfiable and compared
+GLEngine	_gleSetEnable_HISTOGRAM	EQUIVALENT	EQUIVALENT	pre-head	identical	0.09		witness: 4 of 16 path pairs satisfiable and compared
+GLEngine	_gleSetEnable_MINMAX	EQUIVALENT	EQUIVALENT	pre-head	identical	0.09		witness: 4 of 16 path pairs satisfiable and compared
+GLEngine	_gleSetEnable_NORMALIZE	EQUIVALENT	EQUIVALENT	pre-head	identical	0.05		witness: 2 of 4 path pairs satisfiable and compared
+GLEngine	_gleSetEnable_POST_COLOR_MATRIX_COLOR_TABLE	EQUIVALENT	EQUIVALENT	pre-head	identical	0.10		witness: 4 of 16 path pairs satisfiable and compared
+GLEngine	_gleSetEnable_POST_CONVOLUTION_COLOR_TABLE	EQUIVALENT	EQUIVALENT	pre-head	identical	0.10		witness: 4 of 16 path pairs satisfiable and compared
+GLEngine	_gleSetEnable_RESCALE_NORMAL_EXT	EQUIVALENT	EQUIVALENT	pre-head	identical	0.05		witness: 2 of 4 path pairs satisfiable and compared
+GLEngine	_gleSetEnable_SEPARABLE_2D	EQUIVALENT	EQUIVALENT	pre-head	identical	0.09		witness: 4 of 16 path pairs satisfiable and compared
+GLEngine	_gleSetEnable_SHARED_TEXTURE_PALETTE_EXT	EQUIVALENT	EQUIVALENT	pre-head	identical	0.10		witness: 4 of 16 path pairs satisfiable and compared
+GLEngine	_gleSetEnable_STENCIL_TEST	EQUIVALENT	EQUIVALENT	-	identical	0.16		witness: 2 of 4 path pairs satisfiable and compared
+GLEngine	_gleUpdateMatrixMode	EQUIVALENT	EQUIVALENT	pre-head	identical	0.10		witness: 3 of 9 path pairs satisfiable and compared
+GLEngine	_gleUpdateScissorData	EQUIVALENT	EQUIVALENT	pre-head	identical	0.11		witness: 4 of 16 path pairs satisfiable and compared
+GLEngine	_gles16s16Filter1	EQUIVALENT	EQUIVALENT	-	identical	0.03		witness: 1 of 1 path pairs satisfiable and compared
+GLEngine	_gles8s8Filter1	EQUIVALENT	EQUIVALENT	-	identical	0.03		witness: 1 of 1 path pairs satisfiable and compared
+libGLProgrammability	ParseSymbolTable__ChangeChunk	EQUIVALENT	EQUIVALENT-COMPOSITIONAL	-	-	0.35	ParseSymbol__SetChunk=VERIFIED-DIFFERENTIAL	witness: loop induction, 1 base header pair(s) feasible, 4 step path pair(s) feasible; invariant at header: 31 registers, 24 cr bits, ca=True, ctr=True, non-frame memory equal; frame bytes written by the loop (0) free
+libGLProgrammability	RemoveAggregate	EQUIVALENT	EQUIVALENT-COMPOSITIONAL	-	-	0.04	indirect call target compared by value	witness: 2 of 4 path pairs satisfiable and compared
+libGLProgrammability	RemoveBinary	EQUIVALENT	EQUIVALENT-COMPOSITIONAL	-	-	0.04	indirect call target compared by value	witness: 2 of 4 path pairs satisfiable and compared
+libGLProgrammability	RemoveSelection	EQUIVALENT	EQUIVALENT-COMPOSITIONAL	-	-	0.04	indirect call target compared by value	witness: 2 of 4 path pairs satisfiable and compared
+libGLProgrammability	RemoveUnary	EQUIVALENT	EQUIVALENT-COMPOSITIONAL	-	-	0.04	indirect call target compared by value	witness: 2 of 4 path pairs satisfiable and compared
+libGLProgrammability	TIntermediate__postProcess	EQUIVALENT	EQUIVALENT-COMPOSITIONAL	pre-head	-	0.17	indirect call target compared by value	witness: 4 of 16 path pairs satisfiable and compared
+libGLProgrammability	TPPStreamCompiler__AddOperation	EQUIVALENT	EQUIVALENT-COMPOSITIONAL	-	-	2.70	import _PPStreamAddOperation: identical stub semantics	witness: 2 of 4 path pairs satisfiable and compared
+libGLProgrammability	_EndLocalAvailableCopyList	EQUIVALENT	EQUIVALENT	pre-head	identical	0.77		witness: 15 of 210 path pairs satisfiable and compared
+libGLProgrammability	_FreeCPP	EQUIVALENT	EQUIVALENT-COMPOSITIONAL	pre-head	-	0.05	import _mem_FreePool: identical stub semantics	witness: 2 of 4 path pairs satisfiable and compared
+libGLProgrammability	_GetBlock	EQUIVALENT	EQUIVALENT	pre-head	identical	0.05		witness: 2 of 4 path pairs satisfiable and compared
+libGLProgrammability	_GetBlockFrom	EQUIVALENT	EQUIVALENT	pre-head	identical	0.09		witness: 3 of 9 path pairs satisfiable and compared
+libGLProgrammability	_GetReversedAtom	EQUIVALENT	EQUIVALENT	-	identical	0.06		witness: 3 of 9 path pairs satisfiable and compared
+libGLProgrammability	_GetStringOfAtom	EQUIVALENT	EQUIVALENT	-	identical	0.03		witness: 1 of 1 path pairs satisfiable and compared
+libGLProgrammability	_GetValidArgs	EQUIVALENT	EQUIVALENT	pre-head	identical	0.05		witness: 2 of 4 path pairs satisfiable and compared
+libGLProgrammability	_HashSetIteratorSetup	EQUIVALENT	EQUIVALENT	pre-head	identical	0.02		witness: 1 of 1 path pairs satisfiable and compared
+libGLProgrammability	_InterpreterRasterOpMachineInitialise	EQUIVALENT	EQUIVALENT	-	identical	0.02		witness: 1 of 1 path pairs satisfiable and compared
+libGLProgrammability	_InterpreterTextureSamplerInitialise	EQUIVALENT	EQUIVALENT	-	identical	0.02		witness: 1 of 1 path pairs satisfiable and compared
+libGLProgrammability	_PPCRasterOpMachineInitialise	EQUIVALENT	EQUIVALENT	-	identical	0.02		witness: 1 of 1 path pairs satisfiable and compared
+libGLProgrammability	_PPCRuntimeCompilerDirtyRegister	EQUIVALENT	EQUIVALENT	pre-head	identical	0.75		witness: 2 of 4 path pairs satisfiable and compared
+libGLProgrammability	_PPCTextureSamplerInitialise	EQUIVALENT	EQUIVALENT	-	identical	0.02		witness: 1 of 1 path pairs satisfiable and compared
+libGLProgrammability	_PPParserAddScope	EQUIVALENT	EQUIVALENT	-	identical	0.18		witness: 4 of 16 path pairs satisfiable and compared
+libGLProgrammability	_PPParserInherit	EQUIVALENT	EQUIVALENT	pre-head	identical	0.05		witness: 1 of 1 path pairs satisfiable and compared
+libGLProgrammability	_PPParserMacroSetSearchString	EQUIVALENT	EQUIVALENT-COMPOSITIONAL	pre-head	-	0.20	import _free: identical stub semantics; import _malloc: identical stub semantics; import _memmove: identical stub semantics	witness: 4 of 16 path pairs satisfiable and compared
+libGLProgrammability	_PPParserRemoveScope	EQUIVALENT	EQUIVALENT	-	identical	0.12		witness: 4 of 16 path pairs satisfiable and compared
+libGLProgrammability	_PPParserScopeAddMacro	EQUIVALENT	EQUIVALENT	pre-head	identical	0.14		witness: 4 of 16 path pairs satisfiable and compared
+libGLProgrammability	_PPParserScopeRemoveIdentifier	EQUIVALENT	EQUIVALENT	-	identical	0.12		witness: 4 of 16 path pairs satisfiable and compared
+libGLProgrammability	_PPParserScopeRemoveMacro	EQUIVALENT	EQUIVALENT	-	identical	0.13		witness: 4 of 16 path pairs satisfiable and compared
+libGLProgrammability	_PPStreamChunkListAddChunk	EQUIVALENT	EQUIVALENT	-	identical	0.16		witness: 4 of 16 path pairs satisfiable and compared
+libGLProgrammability	_PPStreamChunkListInsertChunkAfterChunk	EQUIVALENT	EQUIVALENT	-	identical	0.37		witness: 6 of 36 path pairs satisfiable and compared
+libGLProgrammability	_PPStreamChunkListInsertChunkBeforeChunk	EQUIVALENT	EQUIVALENT	pre-head	identical	0.31		witness: 5 of 25 path pairs satisfiable and compared
+libGLProgrammability	_PPStreamChunkListRemoveChunkNoFree	EQUIVALENT	EQUIVALENT	-	identical	0.14		witness: 4 of 16 path pairs satisfiable and compared
+libGLProgrammability	_RegisterFree	EQUIVALENT	EQUIVALENT	pre-head	identical	0.04		witness: 2 of 4 path pairs satisfiable and compared
+libGLProgrammability	_RegisterIsFixed	EQUIVALENT	EQUIVALENT	pre-head	identical	0.07		witness: 3 of 9 path pairs satisfiable and compared
+libGLProgrammability	_RegisterIsMergeable	EQUIVALENT	EQUIVALENT	pre-head	identical	0.07		witness: 3 of 9 path pairs satisfiable and compared
+libGLProgrammability	_SetAtomValue	EQUIVALENT	EQUIVALENT	-	identical	0.03		witness: 1 of 1 path pairs satisfiable and compared
+libGLProgrammability	_ShAttributeBindingRequest	EQUIVALENT	EQUIVALENT-COMPOSITIONAL	-	-	7.45	indirect call target compared by value	witness: 3 of 9 path pairs satisfiable and compared
+libGLProgrammability	_ShGetActiveUserUniformsSize	EQUIVALENT	EQUIVALENT-COMPOSITIONAL	-	-	0.13	import BindingTable__GetSizeActiveUserUniforms: identical stub semantics; indirect call target compared by value	witness: 4 of 16 path pairs satisfiable and compared
+libGLProgrammability	_ShGetLinkerBindingTable	EQUIVALENT	EQUIVALENT-COMPOSITIONAL	-	-	0.06	import TGenericLinker__getTableString: identical stub semantics; indirect call target compared by value	witness: 3 of 9 path pairs satisfiable and compared
+libGLProgrammability	_ShGetLinkerStats	EQUIVALENT	EQUIVALENT-COMPOSITIONAL	-	-	0.06	import TGenericLinker__getStatsString: identical stub semantics; indirect call target compared by value	witness: 3 of 9 path pairs satisfiable and compared
+libGLProgrammability	_ShGetMaxAttributeLength	EQUIVALENT	EQUIVALENT-COMPOSITIONAL	-	-	0.15	import BindingTable__GetMaxAttributeLength: identical stub semantics; indirect call target compared by value	witness: 4 of 16 path pairs satisfiable and compared
+libGLProgrammability	_ShGetMaxUniformLength	EQUIVALENT	EQUIVALENT-COMPOSITIONAL	-	-	0.13	import BindingTable__GetMaxUniformLength: identical stub semantics; indirect call target compared by value	witness: 4 of 16 path pairs satisfiable and compared
+libGLProgrammability	_ShGetNumShaderLocalParams	EQUIVALENT	EQUIVALENT-COMPOSITIONAL	-	-	5.96	import TGenericLinker__getNumShaderLocalParams: identical stub semantics; indirect call target compared by value	witness: 3 of 9 path pairs satisfiable and compared
+libGLProgrammability	_ShGetPPStreamManager	EQUIVALENT	EQUIVALENT-COMPOSITIONAL	-	-	5.43	import TGenericLinker__getPPStreamManager: identical stub semantics; indirect call target compared by value	witness: 3 of 9 path pairs satisfiable and compared
+libGLProgrammability	_ShGetShaderLocalParamRemapTable	EQUIVALENT	EQUIVALENT-COMPOSITIONAL	-	-	6.34	import TGenericLinker__getShaderLocalParamRemapTable: identical stub semantics; indirect call target compared by value	witness: 3 of 9 path pairs satisfiable and compared
+libGLProgrammability	__ZN11ParseSymbolC4Ev	EQUIVALENT	EQUIVALENT	-	identical	0.15		witness: 1 of 1 path pairs satisfiable and compared
+libGLProgrammability	__ZN12ParseOperandC4Ev	EQUIVALENT	EQUIVALENT	-	identical	0.07		witness: 1 of 1 path pairs satisfiable and compared
+libGLProgrammability	__ZN13FunctionTableC4Ev	EQUIVALENT	EQUIVALENT	-	identical	0.02		witness: 1 of 1 path pairs satisfiable and compared
+libGLProgrammability	__ZN20AddressTempAllocatorC4Ev	EQUIVALENT	EQUIVALENT	-	identical	0.02		witness: 1 of 1 path pairs satisfiable and compared
+libGLProgrammability	__ZN20AddressTempAllocatorD4Ev	EQUIVALENT	EQUIVALENT	pre-head	identical	0.04		witness: 2 of 4 path pairs satisfiable and compared
+libGLProgrammability	__ZN22ConstantAllocationListC4Ev	EQUIVALENT	EQUIVALENT	-	identical	0.02		witness: 1 of 1 path pairs satisfiable and compared
+libGLProgrammability	__ZN22ConstantAllocationListD4Ev	EQUIVALENT	EQUIVALENT	pre-head	identical	0.04		witness: 2 of 4 path pairs satisfiable and compared
+libGLProgrammability	__ZN7BindingC4Ev	EQUIVALENT	EQUIVALENT	pre-head	identical	0.08		witness: 1 of 1 path pairs satisfiable and compared
+libGLProgrammability	__ZNKSs4_Rep12_M_is_sharedEv	EQUIVALENT	EQUIVALENT	pre-head	identical	0.04		witness: 2 of 4 path pairs satisfiable and compared
+libGLProgrammability	__ZNSaIcE9constructEPcRKc	EQUIVALENT	EQUIVALENT	pre-head	identical	0.03		witness: 2 of 4 path pairs satisfiable and compared
+libGLProgrammability	__ZNSaIwE9constructEPwRKw	EQUIVALENT	EQUIVALENT	pre-head	identical	0.03		witness: 2 of 4 path pairs satisfiable and compared
+libGLProgrammability	_fde_unencoded_compare	EQUIVALENT	EQUIVALENT	-	identical	0.10		witness: 3 of 9 path pairs satisfiable and compared
+libGLProgrammability	_lReadByte	EQUIVALENT	EQUIVALENT	-	identical	0.19		witness: 4 of 42 path pairs satisfiable and compared
+libGLProgrammability	_op_logand	EQUIVALENT	EQUIVALENT	pre-head	identical	0.03		witness: 3 of 9 path pairs satisfiable and compared
+libGLProgrammability	_op_logor	EQUIVALENT	EQUIVALENT	pre-head	identical	0.03		witness: 3 of 9 path pairs satisfiable and compared
+libGLProgrammability	_regEqualsFunction	EQUIVALENT	EQUIVALENT	pre-head	identical	0.07		witness: 2 of 4 path pairs satisfiable and compared
