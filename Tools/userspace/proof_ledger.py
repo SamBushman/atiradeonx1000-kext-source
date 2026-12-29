@@ -530,13 +530,13 @@ def main():
             if retref:
                 RETREFUSED.append((run_id, corpus, sorted(retref)))
             # signature ingest gate (coordinator Dec 20, fork H sigdecl.py): a ledger row whose pc does not type a corpus-declared float/double parameter as f/d cannot credit (the harness fed integer words where the function reads FP registers)
-            sigref = set()
+            sigref = set(); sigref_f = set(); sigref_d = {}   # H Dec 28 (coordinator): each gate keeps its own cause so the refusal note names the gate that fired
             if not os.environ.get('PROOF_SIGCHECK_OFF'):
                 import sigdecl
                 _dd = sigdecl.decl_sigs(R, corpus); _lv = sigdecl.livein(R, corpus)
                 for x in sl:
                     if len(x) >= 6 and sigdecl.sig_mismatch(_dd.get(x[1], ''), x[5], _lv.get(x[1]), x[1]):
-                        sigref.add(x[1])
+                        sigref.add(x[1]); sigref_f.add(x[1])
             # deref gate (coordinator Dec 20): stock dereferences an argument position >= 1 that the run ledger types i/n/d/f (not p): harness passes a random integer (n: never an arena address), so the run does not exercise the code past the deref
             if not os.environ.get('PROOF_DEREFCHECK_OFF'):
                 if not hasattr(sys.modules[__name__], '_DEREFPOS'):
@@ -551,7 +551,7 @@ def main():
                         if len(_q) >= 2 and not _l.startswith('#'): _dx.add((_q[0], _q[1]))
                 for x in sl:
                     if len(x) >= 6 and (corpus, x[1]) not in _dx and x[1] in _dp2 and any(i < len(x[5]) and x[5][i] in 'inf' + 'd' for i in _dp2[x[1]]):
-                        sigref.add(x[1])
+                        sigref.add(x[1]); sigref_d[x[1]] = [(i, x[5][i]) for i in _dp2[x[1]] if i < len(x[5]) and x[5][i] in 'inf' + 'd']
             if sigref:
                 SIGREFUSED.append((run_id, corpus, sorted(sigref)))
             diffs = set()
@@ -580,7 +580,10 @@ def main():
                 if f is None:
                     continue
                 if nm in sigref:
-                    f['notes'].append('run %s: ledger pc does not type a declared float/double parameter of the corpus declaration (sigdecl.py gate, coordinator Dec 20): run row NOT credited (retype the pc from the declaration and rerun)' % run_id)
+                    _m = []
+                    if nm in sigref_f: _m.append('ledger pc does not type a declared float/double parameter of the corpus declaration (sigdecl.py gate, coordinator Dec 20)')
+                    if nm in sigref_d: _m.append('pc types a dereferenced position as %s (deref gate, coordinator Dec 20; deref_positions_dec20.json): %s, retype to p' % ('/'.join(sorted({c for _i, c in sigref_d[nm]})), ', '.join('position %d is %s' % (_i, c) for _i, c in sigref_d[nm])))
+                    f['notes'].append('run %s: %s: run row NOT credited (retype the pc and rerun)' % (run_id, '; '.join(_m)))
                     continue
                 if nm in retref and (corpus, nm, run_id) in NUMONLY:
                     f.setdefault('numonly_runs', set()).add(run_id); f['notes'].append('run %s: typed-v NUMERIC-ONLY run recorded (ruc_numeric_only.tsv: %s): NOT credited, can never make a row strict; only satisfies the NUMONLY requirement of a return_uncompared_no_consumer.tsv entry' % (run_id, NUMONLY[(corpus, nm, run_id)]))
@@ -1165,7 +1168,7 @@ def main():
     L.append('## Evidence classes behind the not-closed states\n')
     de = collections.Counter((f['corpus'], f['diffev']) for f in fn.values())
     if SIGREFUSED:
-        sys.stderr.write('proof_ledger: signature gate REFUSED %d run row(s) in %d run(s) (declared float/double parameter not typed f/d in the ledger pc):\n' % (sum(len(x[2]) for x in SIGREFUSED), len(SIGREFUSED)))
+        sys.stderr.write('proof_ledger: signature/deref gates REFUSED %d run row(s) in %d run(s) (declared float/double parameter not typed f/d, or dereferenced position typed i/n/f/d, in the ledger pc; each row note names the gate):\n' % (sum(len(x[2]) for x in SIGREFUSED), len(SIGREFUSED)))
         for _rid, _co, _nms in SIGREFUSED: sys.stderr.write('  %s %s: %d rows (first: %s)\n' % (_rid, _co, len(_nms), ', '.join(_nms[:4])))
     if RETREFUSED:
         _nr = sum(len(x[2]) for x in RETREFUSED)
