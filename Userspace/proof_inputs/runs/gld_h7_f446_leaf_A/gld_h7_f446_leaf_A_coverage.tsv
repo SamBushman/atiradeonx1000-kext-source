@@ -1,0 +1,7 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+42048	gld_convertDestOperand	6	6	-	-
+42002	gldColorBitsToFormatMask	8	8	-	-
+42060	Compare__descendingByField140	1	1	-	-
+42036	recordSetSourceSelect	9	9	-	-
+42062	ExprRecordTable__hashByExpr	1	1	-	-
+42064	KhanPs__vslot66_callHelper189788	1	1	-	-

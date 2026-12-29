@@ -1,0 +1,3 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict	lines(trials,stock0,rotDT,rotboth)
+gldFormatAlphaBits	300	0	300	0	300	300	7/7	-	PASS	300,300,300,300
+gldDepthBitsToFormatMask	300	0	300	0	300	300	16/16	-	PASS	300,300,300,300

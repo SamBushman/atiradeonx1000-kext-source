@@ -1,0 +1,10 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict	lines(trials,stock0,rotDT,rotboth)
+gld_convertDestOperand	300	0	300	0	300	300	6/6	-	PASS	300,300,300,300
+gldColorBitsToFormatMask	300	0	300	0	300	300	8/8	-	PASS	300,300,300,300
+gldDepthBitsToFormatMask	300	0	300	0	300	0	16/16	-	fail	300,300,300,0
+Compare__descendingByField140	300	0	300	0	300	300	1/1	-	PASS	300,300,300,300
+recordSetSourceSelect	300	0	300	0	97	97	9/9	-	PASS	300,300,97,97
+ExprRecordTable__hashByExpr	300	0	300	0	300	300	1/1	-	PASS	300,300,300,300
+recordSetWriteMask	300	0	300	0	270	44	1/1	-	PASS	300,300,270,44
+KhanPs__vslot66_callHelper189788	300	0	300	0	191	191	1/1	-	PASS	300,300,191,191
+gldFormatAlphaBits	300	0	300	0	300	3	7/7	-	fail	300,300,300,3
