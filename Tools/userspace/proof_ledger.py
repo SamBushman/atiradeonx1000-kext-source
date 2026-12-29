@@ -334,6 +334,20 @@ def main():
             NOPEL[(q[0], q[1])] = q[3]
             f['tags'].add('PROVEN-STATIC'); f['static'] = 'IDENT-NOP-ELIDED'; f['evid'].append(q[2])
             f['notes'].append('static IDENT-NOP-ELIDED (coordinator ruling Dec 29; G nopelide9.py, evidence %s): stock and head words equal after removing every 0x60000000 nop and re-indexing internal branches (%s); no PC-relative arithmetic, no reference into the body interior from outside, no inline data after the body; per-row mutation controls (bit flip detected; branch retarget detected where the row has an internal branch). Sub-class of PROVEN-STATIC, separately counted' % (q[2], q[3]))
+    # ---- IDENT-HINT-COMM sub-class (coordinator ruling Dec 29; G diff175_dec29 hintcomm.py): bodies identical except branch hint bits or rA<->rB of commutative integer ops; PROVEN-STATIC sub-class, counted separately
+    HINTC = {}
+    _hc0 = os.path.join(PI, 'ident_hint_comm.tsv')
+    if os.path.exists(_hc0):
+        for l in open(_hc0):
+            q = l.rstrip('\n').split('\t')
+            if l.startswith('#') or len(q) < 4: continue
+            f = fn.get((q[0], q[1]))
+            if f is None: sys.exit('proof_ledger: ident_hint_comm.tsv %s %s: no such row' % (q[0], q[1]))
+            if f['state'] not in ('NOT-ESTABLISHED', 'NO-EVIDENCE') or f['tags']: sys.exit('proof_ledger: ident_hint_comm.tsv %s %s already %s / tags %s (double count refused)' % (q[0], q[1], f['state'], sorted(f['tags'])))
+            if not os.path.exists(os.path.join(R, q[2])): sys.exit('proof_ledger: ident_hint_comm.tsv evidence file %s missing' % q[2])
+            HINTC[(q[0], q[1])] = q[3]
+            f['tags'].add('PROVEN-STATIC'); f['static'] = 'IDENT-HINT-COMM'; f['evid'].append(q[2])
+            f['notes'].append('static IDENT-HINT-COMM (coordinator ruling Dec 29; G hintcomm.py, evidence %s): stock and head words identical except %s; allowed set: branch hint (y) bit of a conditional bc, or rA<->rB swap of a commutative add/and/or/xor/nor/mullw with identical Rc/OE; mutation controls per row. Sub-class of PROVEN-STATIC, separately counted; closure per callee where the row has calls' % (q[2], q[3]))
     # ---- semantic tier pilot (proof_smt.py): recorded as a column + scoreboard section, NOT counted as closed (not one of the agreed states)
     smt = {}
     sd = os.path.join(PI, 'smt')
@@ -942,7 +956,7 @@ def main():
         if (f['corpus'], f['name']) in EXCT and st in ('NOT-ESTABLISHED', 'NO-EVIDENCE', 'UNCOVERED'): f['notes'].append(EXCT[(f['corpus'], f['name'])]); st = 'COVERED-CONTROL-TRIAL-EXCLUDED'
         kk = (f['corpus'], f['name'])
         if kk in RMU and st in CLOSED: f['notes'].append(RMU[kk])
-        if kk in STALE and kk in NOPEL: f['notes'].append('image_stale/ret-type note applies to the run credit only, not to the static IDENT-NOP-ELIDED proof (word identity covers the return): ' + STALE[kk])
+        if kk in STALE and (kk in NOPEL or kk in HINTC): f['notes'].append('image_stale/ret-type note applies to the run credit only, not to the static IDENT-NOP-ELIDED proof (word identity covers the return): ' + STALE[kk])
         elif kk in STALE and (st in CLOSED or st == 'DEVIATION-TESTED'): f['notes'].append(STALE[kk]); st = 'NOT-ESTABLISHED'
         if kk in FAS and st in CLOSED: f['notes'].append(FAS[kk][1]); f['fas'] = FAS[kk][0]
         if kk in FPT and st not in CLOSED + ('DEVIATION-TESTED',): f['notes'].append(FPT[kk]); st = 'FAULT-PATH-TESTED'
@@ -1263,7 +1277,7 @@ def main():
         for _l in open(os.path.join(_cdir, 'closure_column.tsv')):
             _q = _l.rstrip('\n').split('\t')
             if _q[0] != 'corpus' and len(_q) >= 11: _cl[(_q[0], _q[1])] = (_q[4], _q[10])
-        _psk = {k for k, f_ in fn.items() if f_['state'] == 'PROVEN-STATIC' and k not in NOPEL}   # IDENT-NOP-ELIDED rows are outside the pinned column (G closure_dec29 predates them)
+        _psk = {k for k, f_ in fn.items() if f_['state'] == 'PROVEN-STATIC' and k not in NOPEL and k not in HINTC}   # IDENT-NOP-ELIDED rows are outside the pinned column (G closure_dec29 predates them)
         if set(_cl) != _psk: sys.exit('proof_ledger: closure_column.tsv rows differ from the PROVEN-STATIC rows (%d vs %d; refused)' % (len(_cl), len(_psk)))
         _cc = collections.Counter(v[0] for v in _cl.values()); _cpc = collections.Counter((k[0], v[0]) for k, v in _cl.items())
         _blk = collections.Counter(v[1].split(':')[0] for v in _cl.values() if v[0] == 'OPEN')
@@ -1314,6 +1328,8 @@ def main():
     print('  ' + _HRDT)
     _NOPT = 'PROVEN-STATIC sub-class IDENT-NOP-ELIDED (word-identical after removing nops and re-indexing internal branches; coordinator ruling Dec 29; ident_nop_elided.tsv; in strict, counted separately; not in the pinned closure column, closure pending per callee for rows with calls; all 9 rows of G list 6d79e82ad incl. IRInst__replaceExtraData after G fragment addendum bedec8719): %d (%s)' % (len(NOPEL), ', '.join('%s %d' % kv for kv in sorted(collections.Counter(k[0] for k in NOPEL).items())))
     print('  ' + _NOPT)
+    _HCT = 'PROVEN-STATIC sub-class IDENT-HINT-COMM (word-identical except a branch hint bit or rA<->rB of a commutative integer op; coordinator ruling Dec 29; ident_hint_comm.tsv; in strict, counted separately; not in the pinned closure column; the two StateCacheInsert rows have closure OPEN, conditional on open key callees): %d (%s)' % (len(HINTC), ', '.join(sorted(k[1] for k in HINTC)))
+    print('  ' + _HCT)
     _pubruc = sorted('%s, %d blocks' % (f['name'], f['pub']) for f in fn.values() if f['state'] == 'RETURN-UNCOMPARED-NO-CONSUMER' and f.get('pub'))
     print('  proven-unreachable (RUC rows; inclusive only, credit RELIES on the excluded blocks; coordinator Dec 29): %d%s' % (len(_pubruc), (' (' + '; '.join(_pubruc) + ')') if _pubruc else ''))
     print('  proven-unreachable (strict rows) -- strict rows with proven-unreachable block exclusions (coordinator Dec 28; static proof + independent re-verification + dead in stock): %d%s' % (len(_pubrows), (' (' + ', '.join(_pubrows) + ')') if _pubrows else ''))
@@ -1383,6 +1399,7 @@ def main():
     L.append('**' + _DTOL[0].upper() + _DTOL[1:] + '.**\n')
     L.append('**' + _HRDT[0].upper() + _HRDT[1:] + '.**\n')
     L.append('**' + _NOPT[0].upper() + _NOPT[1:] + '.**\n')
+    L.append('**' + _HCT[0].upper() + _HCT[1:] + '.**\n')
     L.append('**%d of %d functions closed (%.1f%%)** = PROVEN-STATIC + PROVEN-SEMANTIC + VERIFIED-DIFFERENTIAL + DOCUMENTED-DEVIATION + INTEGRATION-COVERED.\n' % (closed, total, 100.0 * closed / total))
     _ga = _gb = 0
     _hp = os.path.join(PI, 'head_pairing.tsv')

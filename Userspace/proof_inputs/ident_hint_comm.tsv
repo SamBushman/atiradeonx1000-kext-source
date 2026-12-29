@@ -1,0 +1,5 @@
+#corpus	function	evidence_file	note
+GLDriver	Array4__contains	Userspace/proof_inputs/evidence/ident_hint_comm_dec29/README_rulings_dec29.md	stock 0x1303f4 head 0x144d74; one item (hint-bit): stock insn bne cr7, 0x130414 @0x130408 vs head bne cr7, 0x144d94 @0x144d88
+GLDriver	BitSet__testAnyLane	Userspace/proof_inputs/evidence/ident_hint_comm_dec29/README_rulings_dec29.md	stock 0x13097c head 0x14509c; one item (hint-bit): stock insn beq 0x1309ac @0x1309a0 vs head beq 0x1450cc @0x1450c0
+GLDriver	vpStateCacheInsert	Userspace/proof_inputs/evidence/ident_hint_comm_dec29/README_rulings_dec29.md	stock 0x76b80 head 0x795b0; one item (commutative): stock insn add r3, r3, r28 @0x76bc0 vs head add r3, r28, r3 @0x795f0
+GLDriver	extvsStateCacheInsert	Userspace/proof_inputs/evidence/ident_hint_comm_dec29/README_rulings_dec29.md	stock 0x62a70 head 0x636b8; one item (commutative): stock insn add r3, r3, r28 @0x62ab0 vs head add r3, r28, r3 @0x636f8

@@ -1,8 +1,10 @@
 #corpus	function	state	kind	non_matched_run_heads:stream_status	statuses
 GA	_radeon3DCopySetup	VERIFIED-DIFFERENTIAL	INSUFFICIENT		M
+GLDriver	Array4__contains	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	BitSet__initDefault	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	BitSet__setBit	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	BitSet__setBit42c	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
+GLDriver	BitSet__testAnyLane	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	BitSet__testBit	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	BitSet__testRegisterLane	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	BitSet__testRegisterLane_130958	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
@@ -155,6 +157,7 @@ GLDriver	extvsClearConstantsDirty	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	extvsConstantsDirty	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	extvsMarkStateDirty	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	extvsReserveSymbolIds	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
+GLDriver	extvsStateCacheInsert	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	extvsSymbolListGetIndex	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	extvsSymbolListGetSymbol	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	ffvpPrepareNormalizedNormal	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
@@ -189,6 +192,7 @@ GLDriver	regBindingClear	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0
 GLDriver	scDumpPixelProgramPsn	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	scShaderStateFlag	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	scStoreIntConstantComponent	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
+GLDriver	vpStateCacheInsert	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	vsdisPrintShaderData	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLEngine	_glAccum_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	ea5fcb98:0	0
 GLEngine	_glActiveStencilFace_Comp	VERIFIED-DIFFERENTIAL	tier2-stream-identical	3b8fd502:0,3e00644a:0,ea5fcb98:0	0
