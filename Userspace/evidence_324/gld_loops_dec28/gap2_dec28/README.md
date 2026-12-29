@@ -7,3 +7,6 @@ All EMU-CREDITABLE (300 trials, 0 diffs, same-copy DT 0). run.sh = emulator driv
 
 ## Batch 2 (G5 ~22:45): ConstKey__compareOrdered, ConstantSlots__rowsCompatible, ilRecordRegisterUse
 Spec auto_gld_gap2_b2.spec (b1 spec + new picks; env `FLOATARGS PROFILE_GRAPH ARENA_KB=256`). Ledgers ledger_b2_{ck,rc,il}.tsv (target + partner 43110), blocks_b2_*.tsv. Emulator EMU-CREDITABLE: compareOrdered 21/21 rot-both-normal 300; rowsCompatible 21/21; ilRecordRegisterUse 26/26. Note ilRecordRegisterUse block 0xc8648 is reachable ONLY at signed overflow r3=0x7fffffff (r3+1 wraps negative so `blt` falls through) with r5[4]=0x7fffffff: reachable, not dead; the spec has a dedicated alternative for it (A27_1).
+
+## Batch 3: psnRaReleaseUse (with ONE proven-unreachable block, see ../../dead_block_dec28/README_psnRaReleaseUse.md), psnRaAssignDefinition
+Spec auto_gld_gap2_b3.spec (b2 spec + A24_*/A25_* table fixes). ReleaseUse 26/26 (27 minus 0xc5b10), AssignDefinition 15/15; rot both-normal 299/300; ledgers ledger_b3_*.tsv, blocks_b3_*.tsv.

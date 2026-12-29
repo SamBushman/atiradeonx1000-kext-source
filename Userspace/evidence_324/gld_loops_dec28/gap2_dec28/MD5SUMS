@@ -1,15 +1,20 @@
 f5ad67eaa1ea63c0ca4c237ae8ba70b3  auto_gld_gap2_b1.spec
 87b58eaf6bd9374104d7f1b4b93f456b  auto_gld_gap2_b2.spec
+02e6c74b6c94ea881f2f2830a5bf0ac6  auto_gld_gap2_b3.spec
 c1e8c36d053f48f24c30ae32835bdeee  base.spec
 e4ecea33d501d3e1d30974f13112b359  blocks_b2_ck.tsv
 ba5f02a3fd4c8e527cb78ec55a32bba0  blocks_b2_il.tsv
 2301689635a77db053d3c1d2613b8c3e  blocks_b2_rc.tsv
+99daa2b60b85b80d276c345c45bc7a32  blocks_b3_RaAssignDef.tsv
+4be3b63799e539d16d8f8feb77ee81cc  blocks_b3_RaReleaseUse.tsv
 6b04798483c5275300703e43a6b551f0  blocks_ext.tsv
 46fbce20f533feaf3b2bdb13d365afd8  blocks_fpil.tsv
 4334d8f3c639d4cd15f0ff13f825898e  blocks_reg.tsv
 829b137b2ad658c314c73900bf756826  ledger_b2_ck.tsv
 1135b6951e138360e45bfbe374267199  ledger_b2_il.tsv
 eae420cdb2e1c098deeb5c5dccd4ab00  ledger_b2_rc.tsv
+f8e58707ece2552636c547ae97a78877  ledger_b3_RaAssignDef.tsv
+7af5c859638552b7270c22de19ab58de  ledger_b3_RaReleaseUse.tsv
 3eb7c9669cd034d7c4ca785b77ebfa5a  ledger_ext.tsv
 bb3c2f37eac677b72589a72ff1303d11  ledger_fpil.tsv
 8dce8ad7b0ba3ccbe9141ae10843f5c5  ledger_reg.tsv
@@ -17,5 +22,5 @@ bb3c2f37eac677b72589a72ff1303d11  ledger_fpil.tsv
 ea20bd09791b09d7d6d70d19b2d8a95e  patch_ext.py
 a2490ca19efaf796b5144693ce9c068b  patch_fpil.py
 14ad11c0f40c339e5b3ee8e11093a50f  patch_reg.py
-9493823bb5d9419818bd17967756f2a0  README.md
+2f4b824480dc4258fb0af23f8518a027  README.md
 9b1fbd29d2a9b4ba3f5866ef502b35fb  run.sh

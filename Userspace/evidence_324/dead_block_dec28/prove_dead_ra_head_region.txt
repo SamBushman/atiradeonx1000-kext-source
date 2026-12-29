@@ -1,0 +1,11 @@
+d0ec8 cmplw cr7, r10, r7
+d0ecc bge cr7, 0xd0f10
+d0ed0 cmplw cr7, r10, r9
+d0ed4 slwi r9, r7, 2
+d0ed8 subf r7, r10, r7
+d0edc mtctr r7
+d0ee0 ble cr7, 0xd0ef4
+d0ee4 li r0, 1
+d0ee8 mtctr r0
+d0eec b 0xd0ef4
+d0ef0 lwz r11, 0(r5)

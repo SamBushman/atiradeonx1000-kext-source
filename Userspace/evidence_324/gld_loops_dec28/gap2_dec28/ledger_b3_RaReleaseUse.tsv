@@ -1,0 +1,3 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b090
+43125	psnRaReleaseUse	c59c0	d0d7c	580	ppp	i
+43110	gldTextureFormatCodeFromFormatType	2f7c0	2fd10	716	ip	i
