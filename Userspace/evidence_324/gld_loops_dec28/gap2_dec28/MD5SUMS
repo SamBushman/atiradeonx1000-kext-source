@@ -50,4 +50,5 @@ bb3c2f37eac677b72589a72ff1303d11  ledger_fpil.tsv
 ea20bd09791b09d7d6d70d19b2d8a95e  patch_ext.py
 a2490ca19efaf796b5144693ce9c068b  patch_fpil.py
 14ad11c0f40c339e5b3ee8e11093a50f  patch_reg.py
-ffcce8824c8304a30eeb0979b055ba44  README.md
+7082350e9659997a1546bea46ffa3411  README.md
+9b1fbd29d2a9b4ba3f5866ef502b35fb  run.sh
