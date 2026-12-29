@@ -1,0 +1,3 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict	lines(trials,stock0,rotDT,rotboth)
+scStoreConstantComponent	300	0	300	0	167	167	16/16	-	PASS	300,300,167,167
+SelectWord__isSplat	300	0	300	0	275	7	9/9	-	fail	300,300,275,7

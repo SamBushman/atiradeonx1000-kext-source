@@ -1,0 +1,6 @@
+30e4940992fbdcbabcc66d0b50f6be77  gldloops450_scs_a/head.out
+30e4940992fbdcbabcc66d0b50f6be77  gldloops450_scs_b/head.out
+590a250dce98f271210bdc6bc1ed2a95  gldloops450_scs_a/same.out
+590a250dce98f271210bdc6bc1ed2a95  gldloops450_scs_b/same.out
+242a9693ef504837bb0cfafd8fb74f9e  gldloops450_scs_a/rot.out
+242a9693ef504837bb0cfafd8fb74f9e  gldloops450_scs_b/rot.out

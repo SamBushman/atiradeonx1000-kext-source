@@ -1,0 +1,1 @@
+scStoreConstantComponent rerun with pc iiiipif (arg 4 = constBlock struct pointer, built by spec auto_gld_loops_v3): 300 distinct trials, stock-normal 300, rot both-normal 167, 16/16 blocks, real/same DT 0, typed i, repeat byte-identical. Deref gate no longer refuses. SelectWord__isSplat (partner) rot both-normal 7: not credited (already VD from j448).
