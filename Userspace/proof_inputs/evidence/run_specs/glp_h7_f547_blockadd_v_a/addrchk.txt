@@ -1,0 +1,2 @@
+addrchk /Users/bushmas/rung3/fnf_F/h7/blockadd547/ledger_succ_i.tsv: 4 rows, 0 mismatch, 0 name-absent (address-only match 0) (md5 17b6fbb0)
+v ledger rows identical to the i ledger except Successor typed v (diff in H_README); addrchk run on the i ledger (retchk refuses typed v for this row by design; numeric-only run)
