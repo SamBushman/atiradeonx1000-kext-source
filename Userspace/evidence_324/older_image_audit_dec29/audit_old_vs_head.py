@@ -10,6 +10,7 @@ from capstone import *
 md=Cs(CS_ARCH_PPC,CS_MODE_32|CS_MODE_BIG_ENDIAN)
 IMG={'ea5fcb98':('GLEngine','/home/sam/g5logs/g181/wr_imgs/gleng_ea5fcb98','static_ea5fcb98_vs_head.tsv'),
      '3b8fd502':('GLEngine','/home/sam/g5logs/g181/wr_imgs/gleng_3b8fd502','static_3b8fd502_vs_head.tsv'),
+     '3e00644a':('GLEngine','/home/sam/g5logs/g181/wr_imgs/gleng_3e00644a','static_3e00644a_vs_head.tsv'),
      '76ef8913':('VA','/home/sam/g5logs/g181/wr_imgs/va_76ef8913','static_VA76ef8913_vs_head.tsv')}
 HEAD={'GLEngine':'/home/sam/g5logs/g181/emu/j137/GLEngine_rebuilt','VA':'/home/sam/g5logs/g181/wr_imgs/head_va'}
 NUM=re.compile(r'0x[0-9a-f]{3,}|[0-9]{4,}'); SYM=re.compile(r'\b(?!r\d+\b|cr\d\b|lr\b|ctr\b|xer\b)[A-Za-z_][A-Za-z_0-9.$]*')

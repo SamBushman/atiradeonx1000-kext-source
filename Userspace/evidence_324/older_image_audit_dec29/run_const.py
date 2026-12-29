@@ -1,7 +1,7 @@
 import sys,csv,collections
 sys.path.insert(0,'.')
 import const_check as c, emurun as e
-IMG={'ea5fcb98':('GLEngine','/home/sam/g5logs/g181/wr_imgs/gleng_ea5fcb98'),'3b8fd502':('GLEngine','/home/sam/g5logs/g181/wr_imgs/gleng_3b8fd502'),'76ef8913':('VA','/home/sam/g5logs/g181/wr_imgs/va_76ef8913')}
+IMG={'ea5fcb98':('GLEngine','/home/sam/g5logs/g181/wr_imgs/gleng_ea5fcb98'),'3b8fd502':('GLEngine','/home/sam/g5logs/g181/wr_imgs/gleng_3b8fd502'),'3e00644a':('GLEngine','/home/sam/g5logs/g181/wr_imgs/gleng_3e00644a'),'76ef8913':('VA','/home/sam/g5logs/g181/wr_imgs/va_76ef8913')}
 HEAD={'GLEngine':'/home/sam/g5logs/g181/emu/j137/GLEngine_rebuilt','VA':'/home/sam/g5logs/g181/wr_imgs/head_va'}
 L={}
 def img(p):
