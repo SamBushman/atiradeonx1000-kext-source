@@ -6,3 +6,6 @@ Rows with exact2 need '-' (the only rows where a typed-v credit is valid): v-onl
 CALLS rows are NOT called clean: stock need '-' comes from retdef (never defined even with unresolved callees assumed defining), but the head has no retdef pass; a head callee can leave r3/f1.
 NO-IMAGE-SYMBOL (5 GLDriver *__dtor, mangled/renamed head symbols) and NO-HEAD-FUNCTION rows need a head address from the pairing tables; not scanned.
 Rows with need i/d/iu are listed too but the typed-v rule does not apply to them (their typed-v runs cannot credit; their strict state comes from PROVEN-* or other runs).
+
+## Callee-closure verdicts (Dec 29 01:45 G5)
+wr_closure_verdicts.tsv: for every need '-' row that is not VOID-BOTH in the first scan. Verdict uses retdef.py's exact interprocedural r3/f1 definedness (callees and tail calls resolved; 'never' = incoming value on every return path) on the stock images (retdef_dec28/retdef_all.tsv) and on the head images (retdef_head.py -> rd_head_*.tsv; retdef_addr.py for paired anonymous head pieces). VOID-BOTH = never/never both sides. NORETURN verified by import-stub names (stubname.py): yy_fatal_error = fprintf+_exit; ___cxa_pure_virtual = write+std::terminate; ___eprintf = fprintf+fflush+abort, in both images.

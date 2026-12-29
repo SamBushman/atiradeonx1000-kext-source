@@ -1,0 +1,40 @@
+corpus	name	prev_verdict	stock_r3	stock_f1	head_r3	head_f1	verdict	note
+GLEngine	_glViewport_Exec	HEAD-WRITES	never	never	always	never	HEAD-DEFINES	retdef head flags TAILCALL
+GLEngine	_glBlendFunc_Exec	HEAD-WRITES	never	never	some	never	HEAD-DEFINES	retdef head flags -
+GLEngine	_glFrontFace_Exec	CALLS	never	never	never	never	VOID-BOTH	retdef head flags TAILCALL
+GLEngine	_glBlendEquationSeparateEXT_Exec	HEAD-WRITES	never	never	some	never	HEAD-DEFINES	retdef head flags -
+GLEngine	_glMapGrid1f_Exec	HEAD-WRITES	never	never	always	never	HEAD-DEFINES	retdef head flags -
+GLEngine	_glMapGrid1d_Exec	HEAD-WRITES	never	never	always	never	HEAD-DEFINES	retdef head flags -
+GLEngine	_glMapGrid2f_Exec	HEAD-WRITES	never	never	always	never	HEAD-DEFINES	retdef head flags -
+GLEngine	_glActiveStencilFace_Exec	HEAD-WRITES	never	never	some	never	HEAD-DEFINES	retdef head flags -
+GLEngine	_glDisableVertexAttribARB_Exec	HEAD-WRITES	never	never	some	never	HEAD-DEFINES	retdef head flags -
+GLEngine	_glGetVertexAttribPointervARB_Exec	HEAD-WRITES	never	never	some	never	HEAD-DEFINES	retdef head flags -
+GLEngine	_gleSetEnable_CLIP_PLANE	CALLS	never	never	never	never	VOID-BOTH	retdef head flags -
+GLDriver	recordSetSourceSelect	CALLS	never	never	never	never	VOID-BOTH	retdef head flags -
+GLDriver	gld_convertDestOperand	CALLS	never	never	never	never	VOID-BOTH	retdef head flags -
+GLDriver	psnRaAssignDefinition	CALLS	never	never	never	never	VOID-BOTH	retdef head flags -
+GLDriver	ilRecordRegisterUse	CALLS	never	never	never	never	VOID-BOTH	retdef head flags -
+GLDriver	WriteMask__fromUsedLanes	HEAD-WRITES	never	never	always	never	HEAD-DEFINES	retdef head flags -
+GLDriver	IRInst__unlinkAndClearFlag0	CALLS	never	never	never	never	VOID-BOTH	retdef head flags -
+GLDriver	LoopRegister__dtor	NO-IMAGE-SYMBOL	never	never	always	some	HEAD-DEFINES	head by pairing-proposed address 1c4240 size 16 (retdef_addr.py)
+GLDriver	LoopIndexedSet__dtor	NO-IMAGE-SYMBOL	never	never	some	some	HEAD-DEFINES	head by pairing-proposed address 1c4280 size 32 (retdef_addr.py)
+GLDriver	LoopIndexedConstSet__dtor	NO-IMAGE-SYMBOL	never	never	never	never	VOID-BOTH	head by pairing-proposed address 1c44e0 size 112 (retdef_addr.py)
+GLDriver	LoopIndexedInputSet__dtor	NO-IMAGE-SYMBOL	never	never	always	some	HEAD-DEFINES	head by pairing-proposed address 1c4540 size 16 (retdef_addr.py)
+GLDriver	LoopIndexedOutputSet__dtor	NO-IMAGE-SYMBOL	never	never	never	never	VOID-BOTH	head by pairing-proposed address 1c45a0 size 16 (retdef_addr.py)
+libGLProgrammability	yy_fatal_error	BOTH-WRITE	none	-	-	-	NORETURN	stock fprintf+_exit(2); head fprintf+tail b _exit: no return
+libGLProgrammability	ParseSymbolTable__AddSymbol	HEAD-WRITES	never	never	always	never	HEAD-DEFINES	head by pairing-proposed address 4e390 size 160 (retdef_addr.py)
+libGLProgrammability	_PPStreamChunkListInsertChunkBeforeChunk	CALLS	never	never	never	never	VOID-BOTH	retdef head flags TAILCALL
+libGLProgrammability	_PPStreamChunkListInsertChunkAfterChunk	HEAD-WRITES	never	never	always	never	HEAD-DEFINES	retdef head flags -
+libGLProgrammability	_PPStreamChunkListRemoveChunkNoFree	HEAD-WRITES	never	never	always	never	HEAD-DEFINES	retdef head flags -
+libGLProgrammability	___cxa_pure_virtual	BOTH-WRITE	none	-	-	-	NORETURN	stock write+std::terminate(); head write+bl std::terminate (0x2898): no return
+libGLProgrammability	___eprintf	BOTH-WRITE	none	-	-	-	NORETURN	stock fprintf,fflush,abort; head fprintf,fflush,tail b abort: no return
+libGLProgrammability	std___Rb_tree_TVector_TTypeLine___std__pair_TVector_TTypeLine__const_TVector_TTypeLine____std___Select1st_std__pair_TVector_TTypeLine__const_TVector_TTypeLine_____std__less_TVector_TTypeLine____std__allocator_std__pair_TVector_TTypeLine__const_TVector_TTypeLine_______find	NO-HEAD-FUNCTION	never	never	-	-	NO-HEAD-FUNCTION	no head function paired
+GLEngine	_gleSetEnable_TEXTURE_GEN_R	CALLS	never	never	never	never	VOID-BOTH	retdef head flags -
+GLEngine	_gleSetEnable_TEXTURE_GEN_Q	CALLS	never	never	never	never	VOID-BOTH	retdef head flags -
+GLEngine	_gleSetEnable_VERTEX_PROGRAM_TWO_SIDE_ARB	CALLS	never	never	never	never	VOID-BOTH	retdef head flags -
+GLEngine	_gleFPChanged	CALLS	never	never	never	never	VOID-BOTH	retdef head flags -
+GLDriver	gldCopyProgramStreamState	CALLS	never	never	never	never	VOID-BOTH	retdef head flags -
+GLDriver	Compiler__resetPerStageState	CALLS	never	never	never	never	VOID-BOTH	retdef head flags -
+GLDriver	laneMask__fromSelectBytes	NO-IMAGE-SYMBOL	never	never	always	some	HEAD-DEFINES	head by pairing-proposed address 107200 size 224 (retdef_addr.py)
+GLDriver	laneMask__fromUsedLanes	NO-IMAGE-SYMBOL	never	never	always	some	HEAD-DEFINES	head by pairing-proposed address 107360 size 1328 (retdef_addr.py)
+libGLProgrammability	_PPCRuntimeCompilerBuildTransferSwizzle	HEAD-WRITES	never	never	always	never	HEAD-DEFINES	retdef head flags -

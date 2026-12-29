@@ -60,6 +60,10 @@ def scan(I,a,n):
                 work.append(t); p+=4; continue
             p+=4
     return W,C,X
+PAIR={}
+for _l in open('/home/sam/g5logs/proof_ledger/wt/Userspace/proof_inputs/evidence/head_identity_regen_dec28/head_pairing_proposed_all_corpora.tsv'):
+    _q=_l.rstrip('\n').split('\t')
+    if not _l.startswith('#') and len(_q)>=4 and _q[3].startswith('0x'): PAIR[(_q[0],_q[1])]=int(_q[3],16)
 need={}
 SEL=None
 if sys.argv[3].startswith('@'):
@@ -88,6 +92,7 @@ for l in open(sys.argv[1]):
         except Exception: c11=0
         if c11 and any(a==c11 for a in txt[:0]) : pass
         if c11 and c11 in set(txt): ha=[c11]; src='ledger-col11'
+        if not ha and (c,n) in PAIR: ha=[PAIR[(c,n)]]; src='pairing-proposed'
     nd=(need.get((c,n)) or ['']*7)[6]
     if not ha or sz==0: v='NO-HEAD-FUNCTION' if (x[11] in('0x0','0','-','')) else 'NO-IMAGE-SYMBOL'; out.write('\t'.join([c,n,nd,x[2],str(sz),'-','-',v,'','','','','','-'])+'\n'); cnt[v]+=1; continue
     ha=ha[0]; import bisect
