@@ -1,0 +1,10 @@
+row	stock	head	stock_nops(idx)	head_nops(idx)	C1_no_pc_rel	C2_branches_reindexed(n_internal)	C3_no_outside_ref_into_body	C4_no_inline_data_after_body	stock_words_decode	head_words_decode	bitflip	retarget
+recordFlagsPending20	78990	7cf90	[11]	[11, 14, 15]	True(S bctr/bctrl=0;H bctr/bctrl=0)	True(2)	ok	True gap=('pad(nop/zero)', 'none')	True	True	True	True
+recordFlagsPending2	789d0	7cfd0	[11]	[11, 14, 15]	True(S bctr/bctrl=0;H bctr/bctrl=0)	True(2)	ok	True gap=('pad(nop/zero)', 'none')	True	True	True	True
+gldEmitPacket_reg880	86710	8e240	[6]	[6, 38, 39]	True(S bctr/bctrl=2;H bctr/bctrl=2)	True(0)	ok	True gap=('pad(nop/zero)', 'none')	True	True	True	n/a(no internal branch)
+Block__appendInst	e7688	f8e60	[]	[6, 13, 17, 18, 19]	True(S bctr/bctrl=0;H bctr/bctrl=0)	True(0)	ok	True gap=('none', 'none')	True	True	True	n/a(no internal branch)
+Block__prependInst	e76c4	f8eb0	[]	[6, 13, 17, 18, 19]	True(S bctr/bctrl=0;H bctr/bctrl=0)	True(0)	ok	True gap=('none', 'none')	True	True	True	n/a(no internal branch)
+Block__insertInstBefore	e7700	f8f00	[]	[11, 15]	True(S bctr/bctrl=0;H bctr/bctrl=0)	True(0)	ok	True gap=('none', 'none')	True	True	True	n/a(no internal branch)
+Block__isAncestorOf	e78f8	f9130	[]	[2, 3, 11, 14, 15]	True(S bctr/bctrl=0;H bctr/bctrl=0)	True(3)	ok	True gap=('none', 'none')	True	True	True	True
+Program__freezeVRegs	ec8e4	ff8ec	[]	[5, 6]	True(S bctr/bctrl=0;H bctr/bctrl=0)	True(0)	ok	True gap=('none', 'none')	True	True	True	n/a(no internal branch)
+IRInst__replaceExtraData	1044e0	117d10	[]	[6, 13, 17, 18, 19]	True(S bctr/bctrl=0;H bctr/bctrl=0)	True(0)	ok	True gap=('next-code', 'none')	True	True	True	n/a(no internal branch)

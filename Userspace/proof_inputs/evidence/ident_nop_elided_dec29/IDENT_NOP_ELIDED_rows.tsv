@@ -1,0 +1,10 @@
+row	stock_addr	head_addr	stock_nop_word_idx	head_nop_word_idx	subclass
+recordFlagsPending20	0x78990	0x7cf90	[11]	[11, 14, 15]	IDENT-NOP-ELIDED
+recordFlagsPending2	0x789d0	0x7cfd0	[11]	[11, 14, 15]	IDENT-NOP-ELIDED
+gldEmitPacket_reg880	0x86710	0x8e240	[6]	[6, 38, 39]	IDENT-NOP-ELIDED
+Block__appendInst	0xe7688	0xf8e60	[]	[6, 13, 17, 18, 19]	IDENT-NOP-ELIDED
+Block__prependInst	0xe76c4	0xf8eb0	[]	[6, 13, 17, 18, 19]	IDENT-NOP-ELIDED
+Block__insertInstBefore	0xe7700	0xf8f00	[]	[11, 15]	IDENT-NOP-ELIDED
+Block__isAncestorOf	0xe78f8	0xf9130	[]	[2, 3, 11, 14, 15]	IDENT-NOP-ELIDED
+Program__freezeVRegs	0xec8e4	0xff8ec	[]	[5, 6]	IDENT-NOP-ELIDED
+IRInst__replaceExtraData	0x1044e0	0x117d10	[]	[6, 13, 17, 18, 19]	IDENT-NOP-ELIDED

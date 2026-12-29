@@ -1,0 +1,9 @@
+#corpus	function	evidence_file	note
+GLDriver	recordFlagsPending20	Userspace/proof_inputs/evidence/ident_nop_elided_dec29/NOP_ELIDED_NOTE.md	stock 0x78990 head 0x7cf90; nop word indexes stock [11] | head [11,14,15]
+GLDriver	recordFlagsPending2	Userspace/proof_inputs/evidence/ident_nop_elided_dec29/NOP_ELIDED_NOTE.md	stock 0x789d0 head 0x7cfd0; nop word indexes stock [11] | head [11,14,15]
+GLDriver	gldEmitPacket_reg880	Userspace/proof_inputs/evidence/ident_nop_elided_dec29/NOP_ELIDED_NOTE.md	stock 0x86710 head 0x8e240; nop word indexes stock [6] | head [6,38,39]
+GLDriver	Block__appendInst	Userspace/proof_inputs/evidence/ident_nop_elided_dec29/NOP_ELIDED_NOTE.md	stock 0xe7688 head 0xf8e60; nop word indexes stock [] | head [6,13,17,18,19]
+GLDriver	Block__prependInst	Userspace/proof_inputs/evidence/ident_nop_elided_dec29/NOP_ELIDED_NOTE.md	stock 0xe76c4 head 0xf8eb0; nop word indexes stock [] | head [6,13,17,18,19]
+GLDriver	Block__insertInstBefore	Userspace/proof_inputs/evidence/ident_nop_elided_dec29/NOP_ELIDED_NOTE.md	stock 0xe7700 head 0xf8f00; nop word indexes stock [] | head [11,15]
+GLDriver	Block__isAncestorOf	Userspace/proof_inputs/evidence/ident_nop_elided_dec29/NOP_ELIDED_NOTE.md	stock 0xe78f8 head 0xf9130; nop word indexes stock [] | head [2,3,11,14,15]
+GLDriver	Program__freezeVRegs	Userspace/proof_inputs/evidence/ident_nop_elided_dec29/NOP_ELIDED_NOTE.md	stock 0xec8e4 head 0xff8ec; nop word indexes stock [] | head [5,6]

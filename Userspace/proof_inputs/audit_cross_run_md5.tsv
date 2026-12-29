@@ -6,11 +6,15 @@ GLDriver	BitSet__setBit42c	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	BitSet__testBit	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	BitSet__testRegisterLane	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	BitSet__testRegisterLane_130958	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
+GLDriver	Block__appendInst	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	Block__hasDominatedChildren	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	Block__hasMultiplePredecessors	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	Block__hasMultipleSuccessors	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	Block__hasSuccessors	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	Block__insertInstAfter	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
+GLDriver	Block__insertInstBefore	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
+GLDriver	Block__isAncestorOf	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
+GLDriver	Block__prependInst	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	Block__setField0xb8AndChildren	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	Block__vectorD4NonEmpty	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	Block__vectorF8NonEmpty	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
@@ -89,6 +93,7 @@ GLDriver	OpcodeSetup__mode9	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	PackEntry__laneNeedsZero	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	PostPack__initContext	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	Program__appendBlock	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
+GLDriver	Program__freezeVRegs	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	Program__insertBlockAfter	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	Program__insertBlockBefore	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	Program__isHwRegAllowed	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
@@ -172,6 +177,7 @@ GLDriver	fragmentTranslateFfw	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb574
 GLDriver	gldAllocQueryRecord	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	gldClearHwTclFlag	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	gldEmitCurrentAttributeRegistersMasked	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
+GLDriver	gldEmitPacket_reg880	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	gldEmitProgramStatePacket	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	gldLoadUnitFlagBits	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	gldSaveRasterState	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
@@ -197,6 +203,7 @@ GLDriver	operandsHaveSameConstant	PROVEN-SEMANTIC	tier2-stream-identical	bb5744b
 GLDriver	psnDecCanFoldIntoSlot	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	psnDecFirstFreeAddressSlot	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	psnLiteralAddressFromRegisterWord	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
+GLDriver	recordFlagsPending2	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	regBindingClear	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	scDumpPixelProgramPsn	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	scShaderStateFlag	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
