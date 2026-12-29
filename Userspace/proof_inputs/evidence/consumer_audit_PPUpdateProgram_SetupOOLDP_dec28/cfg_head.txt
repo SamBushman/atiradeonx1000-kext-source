@@ -1,0 +1,17 @@
+== site 0x28d30 bl 0x286a0 -> callee 0x286a0
+   paths: 1 distinct terminal events, 1 instructions visited
+   KILLED(mr r3, r31)                               at 0x28d34
+== site 0x28dec bl 0x286a0 -> callee 0x286a0
+   paths: 1 distinct terminal events, 1 instructions visited
+   KILLED(mr r3, r31)                               at 0x28df0
+== site 0x2907c bl 0x286a0 -> callee 0x286a0
+   paths: 1 distinct terminal events, 6 instructions visited
+   KILLED(mr r3, r30)                               at 0x29094
+== site 0x48f1c bl 0x486a0 -> callee 0x486a0
+   paths: 14 distinct terminal events, 252 instructions visited
+   KILLED(lwz r3, 0x4688(r31))                      at 0x49148,0x493fc
+   KILLED(mr r3, r31)                               at 0x48f40,0x48f94,0x49114,0x491f4,0x49240,0x49290,0x49480,0x49534
+== site 0x496f8 bl 0x486a0 -> callee 0x486a0
+   paths: 14 distinct terminal events, 253 instructions visited
+   KILLED(lwz r3, 0x4688(r31))                      at 0x49934,0x49be0
+   KILLED(mr r3, r31)                               at 0x4971c,0x4976c,0x498f0,0x499d8,0x49a24,0x49a74,0x49c64,0x49d10

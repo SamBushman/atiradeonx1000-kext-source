@@ -1,0 +1,5 @@
+PPUpdateProgram 0x25abc direct refs: [('0x229c8', 'bl'), ('0x22c5c', 'bl'), ('0x22d18', 'bl')]
+SetupOutOfLineDrawPointers 0x44dc4 direct refs: [('0x442e8', 'bl'), ('0x45414', 'bl')]
+PPUpdateProgram aligned words equal to the start: []
+SetupOutOfLineDrawPointers aligned words equal to the start: []
+bctr/bctrl (op19 xo528) in text: 1372

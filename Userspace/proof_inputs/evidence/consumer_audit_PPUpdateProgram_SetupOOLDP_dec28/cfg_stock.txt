@@ -1,0 +1,17 @@
+== site 0x229c8 bl 0x25abc -> callee 0x25abc
+   paths: 1 distinct terminal events, 6 instructions visited
+   KILLED(mr r3, r28)                               at 0x229e0
+== site 0x22c5c bl 0x25abc -> callee 0x25abc
+   paths: 1 distinct terminal events, 1 instructions visited
+   KILLED(mr r3, r30)                               at 0x22c60
+== site 0x22d18 bl 0x25abc -> callee 0x25abc
+   paths: 1 distinct terminal events, 1 instructions visited
+   KILLED(mr r3, r30)                               at 0x22d1c
+== site 0x442e8 bl 0x44dc4 -> callee 0x44dc4
+   paths: 14 distinct terminal events, 204 instructions visited
+   KILLED(lwz r3, 0x4688(r30))                      at 0x44450,0x446a4
+   KILLED(mr r3, r30)                               at 0x44304,0x44340,0x443b4,0x443d0,0x444cc,0x444fc,0x44558,0x44594
+== site 0x45414 bl 0x44dc4 -> callee 0x44dc4
+   paths: 14 distinct terminal events, 204 instructions visited
+   KILLED(lwz r3, 0x4688(r30))                      at 0x4557c,0x457d0
+   KILLED(mr r3, r30)                               at 0x45430,0x4546c,0x454e0,0x454fc,0x455f8,0x45628,0x45684,0x456c0
