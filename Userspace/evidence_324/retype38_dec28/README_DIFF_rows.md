@@ -1,4 +1,4 @@
-# retype38 emulator DIFF rows: _glePPUpdateProgram, _gleSetupOutOfLineDrawPointers (G, G5 Dec 28 23:36)
+# retype38 emulator DIFF rows: _glePPUpdateProgram, _gleSetupOutOfLineDrawPointers (G, G5 Dec 28 23:26)
 Emulator (sd_out/r38a, 100 trials each): 100/100 DT lines, ALL differ only in r3 (digest `dg` equal in every trial => memory/store effects identical).
 - _glePPUpdateProgram: stock r3 = arg1 (ctx ptr, e.g. 50001000) vs head r3 = arg1+0x48 (50001048). Stock epilogue at 0x25b1c..0x25b40 restores regs then `b 0x25b58` into the loop (r3 = r30 = arg1, never written); head inlines the loop after `addi r3,r31,0x48` (memset args) and never reassigns r3. Both are scratch/leftover; exact2 says need i because r3 is written on some path.
 - _gleSetupOutOfLineDrawPointers: stock r3 e.g. ffff61eb/ffff0000/ffff0008 (arithmetic leftover) vs head 00008000: scratch values.
