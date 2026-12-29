@@ -471,6 +471,7 @@ def main():
         NBCL[0] += 1
         return (nc[0], nc[1] + len(cred), ','.join(keep) or '-', nc[3])
     LEDGER_LAYOUTS = collections.Counter()
+    RUNRET = {}
     def ledger_ret(x, run_id):
         """ret type of a run-ledger row, mapped by layout (self-test, coordinator Dec 28): layouts are
         A: 7 cols  id name stock head size args ret      (ret in v/i/d/-)
@@ -525,6 +526,7 @@ def main():
             for x in sl:
                 nd = RETNEED.get((corpus, x[1]))
                 _rt = ledger_ret(x, run_id)   # ret column mapped by layout (self-test)
+                RUNRET.setdefault((corpus, x[1]), {})[run_id] = _rt   # H Dec 29: per-row ret type of every run ledger (strict typed-v enumeration, coordinator)
                 if (nd in ('i', 'd') and (_rt == 'v' or (_rt == '-' and (corpus, x[1]) in _dr))) or (nd == 'd' and _rt == 'i'):   # reverse check (coordinator Dec 20): typed i where stock returns a double in f1
                     retref.add(x[1])
             if retref:
@@ -1070,6 +1072,18 @@ def main():
             if not l.startswith('#') and len(q) >= 2: _ru.add((q[0], q[1]))
     RU_N = sum(1 for f in fn.values() if f['state'] in CLOSED and (f['corpus'], f['name']) in _ru)
     _pubrows = sorted(f['name'] for f in fn.values() if f['state'] in CLOSED and f.get('pub'))
+    _dump = os.environ.get('PROOF_DUMP_STRICT_RET')
+    if _dump:   # H Dec 29 (coordinator): every strict row with the ret type of each credit run ledger
+        with open(_dump, 'w') as _o:
+            _o.write('#corpus\tfunction\tstate\texact2_need\tcredit_run_ret_types(run:ret)\tclass\n')
+            for _f in sorted(fn.values(), key=lambda z: (z['corpus'], z['name'])):
+                if _f['state'] not in CLOSED: continue
+                _rr = RUNRET.get((_f['corpus'], _f['name']), {})
+                _cr = sorted({r_[0] for r_ in _f.get('runs', [])})
+                _ty = {r_: _rr.get(r_, '?') for r_ in _cr}
+                _set = set(_ty.values())
+                _cl = 'v-only' if _set and _set <= {'v', '-'} else ('mixed-v' if _set & {'v', '-'} else ('typed-id' if _set else 'no-run-ledger'))
+                _o.write('%s\t%s\t%s\t%s\t%s\t%s\n' % (_f['corpus'], _f['name'], _f['state'], RETNEED.get((_f['corpus'], _f['name']), '?'), ','.join('%s:%s' % kv for kv in _ty.items())[:600], _cl))
     _pubruc = sorted('%s, %d blocks' % (f['name'], f['pub']) for f in fn.values() if f['state'] == 'RETURN-UNCOMPARED-NO-CONSUMER' and f.get('pub'))
     print('  proven-unreachable (RUC rows; inclusive only, credit RELIES on the excluded blocks; coordinator Dec 29): %d%s' % (len(_pubruc), (' (' + '; '.join(_pubruc) + ')') if _pubruc else ''))
     print('  proven-unreachable (strict rows) -- strict rows with proven-unreachable block exclusions (coordinator Dec 28; static proof + independent re-verification + dead in stock): %d%s' % (len(_pubrows), (' (' + ', '.join(_pubrows) + ')') if _pubrows else ''))
