@@ -1,0 +1,3 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict	lines(trials,stock0,rotDT,rotboth)
+_glTranslate_Exec	300	0	222	0	204	126	8/8	-	PASS	300,222,204,126
+_glProgramLocalParameter4fvARB_Exec	300	0	255	0	37	29	0/0	-	fail	300,255,37,29

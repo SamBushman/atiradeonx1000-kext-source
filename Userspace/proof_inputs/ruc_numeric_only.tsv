@@ -1,1 +1,2 @@
 #corpus	function	run_id	note
+GLEngine	_glTranslate_Exec	h7_f456_va	typed-v numeric-only run (coordinator ruling Dec 28): ledger_translate_v 43bb57ef, 300 distinct trials, stock-normal 222, rot both-normal 126 (partner ProgramLocalParameter4fvARB), 8/8 blocks, real/same DT 0, repeat h7_f456_vb byte-identical

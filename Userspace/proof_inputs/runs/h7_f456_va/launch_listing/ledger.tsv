@@ -1,0 +1,3 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+46005	_glTranslate_Exec	32098	37db0	448	ifff	v
+46004	_glProgramLocalParameter4fvARB_Exec	260fc	293e0	344	iiip	i

@@ -1,0 +1,14 @@
+stock	DIRECT	TR	0x32094	b 0x32098	EXTERNAL
+stock	DIRECT	TR	0x3ac44	b 0x32098	EXTERNAL
+stock	DIRECT	TR	0x437cc	b 0x32098	EXTERNAL
+stock	DIRECT	TR	0x441cc	bl 0x32098	EXTERNAL
+stock	DIRECT	TR	0x48e74	b 0x32098	EXTERNAL
+stock	DATAWORD	TRF	0x113784	__nl_symbol_ptr	
+stock	DATAWORD	TRD	0x113788	__nl_symbol_ptr	
+#COUNT	stock	dataword___nl_symbol_ptr	2
+#COUNT	stock	direct_b	4
+#COUNT	stock	direct_bl	1
+#COUNT	stock	site_bctrl	1136
+#COUNT	stock	site_blrl	0
+#COUNT	stock	site_mtctr	2250
+#COUNT	stock	text_words	267452
