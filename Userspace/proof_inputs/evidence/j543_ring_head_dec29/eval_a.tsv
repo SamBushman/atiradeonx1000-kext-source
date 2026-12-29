@@ -1,0 +1,5 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict	lines(trials,stock0,rotDT,rotboth)
+_glTexGeni_Comp	300	2	38	4	300	37	3/3	-	fail	600,76,593,67
+_gleHalfFloatToFloat	300	0	300	0	287	37	11/11	-	PASS	600,600,537,37
+_gleLightExponentPow	300	0	43	0	290	33	6/6	-	PASS	600,86,547,33
+_gleGetFrac	300	0	300	0	300	31	4/4	-	PASS	300,300,300,31

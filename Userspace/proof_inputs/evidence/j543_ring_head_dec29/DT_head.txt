@@ -1,0 +1,2 @@
+DT _glTexGeni_Comp                          trial 173 mode 0: stock st=0 r3=5003a93b dg=c4ac9f2d | rebuilt st=0 r3=5003a93b dg=8264e4f7 | args 50039420 500098d0 1fffffff 80000000 4
+DT _glTexGeni_Comp                          trial 173 mode 1: stock st=0 r3=00000000 dg=c4ac9f2d | rebuilt st=0 r3=00000000 dg=8264e4f7 | args 50039420 500098d0 1fffffff 80000000 4

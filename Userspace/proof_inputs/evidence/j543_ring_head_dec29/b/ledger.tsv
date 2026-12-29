@@ -1,0 +1,5 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+46100	_glTexGeni_Comp	9c388	b1f10	100	iiii	d
+46101	_gleHalfFloatToFloat	fc084	125da0	136	iiii	d
+46102	_gleLightExponentPow	d4538	eec40	176	iiddddddddddddd	d
+46103	_gleGetFrac	e1eb4	101030	208	iiddddddddddddd	i
