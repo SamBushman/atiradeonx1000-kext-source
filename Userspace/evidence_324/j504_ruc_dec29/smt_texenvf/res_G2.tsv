@@ -1,0 +1,2 @@
+#corpus	function	verdict	seconds	callees	callee_condition	detail	battery
+GLEngine	_glTexEnvf_Exec	UNKNOWN	330.74	_CheckNVShaderOperation,_gleUpdateTextureParams	_CheckNVShaderOperation=VERIFIED-DIFFERENTIAL; _gleUpdateTextureParams=NOT-ESTABLISHED	difference found in a function using FP (ops uninterpreted, may be a form artefact): end=('ret',)/('ret',) [r3 = 3221225608,  r31 = 3290449411,  r27 = 2684354562,  M0 = Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(K(BitVe	-

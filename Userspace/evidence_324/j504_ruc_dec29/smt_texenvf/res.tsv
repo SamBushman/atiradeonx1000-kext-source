@@ -1,0 +1,2 @@
+#corpus	function	verdict	seconds	callees	callee_condition	detail	battery
+GLEngine	_glTexEnvf_Exec	UNKNOWN	0.00	_CheckNVShaderOperation,_gleUpdateTextureParams	_CheckNVShaderOperation=VERIFIED-DIFFERENTIAL; _gleUpdateTextureParams=NOT-ESTABLISHED	loop structure: not exactly one header on each side (0/4)	-
