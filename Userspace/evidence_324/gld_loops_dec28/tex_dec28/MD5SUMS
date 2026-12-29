@@ -1,5 +1,8 @@
-1a421cd709f9b51d3f830120b91de998  alts_matches.txt
 c1e8c36d053f48f24c30ae32835bdeee  auto_gld_tex.spec
-4cbf50effc5ace67cab712a82c2f3d56  README.md
+74159c85b000b1ba9f193b3096ce6eac  blocks_FromFormatType.tsv
+cbce07db54d2a8100fdd1a98969c3dbf  blocks_MatchesType.tsv
+f2ce206c5ba273530aaea87247ab2cc2  ledger_FromFormatType.tsv
+429cec35056e1c7f8d2d7e5e21301cc3  ledger_MatchesType.tsv
+90fe282f448f8c6172ef078bac99e24c  MD5SUMS
+8fe1bb695a2073b32d80ccde5ae361c1  README.md
 fa81010352595fd51887193ae88578ef  run.sh
-c1e8c36d053f48f24c30ae32835bdeee  spec_tex_v7.spec
