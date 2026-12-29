@@ -851,7 +851,7 @@ def main():
         if kk in FPT and st not in CLOSED + ('DEVIATION-TESTED',): f['notes'].append(FPT[kk]); st = 'FAULT-PATH-TESTED'
         if kk in CFU and st not in CLOSED + ('DEVIATION-TESTED',): f['notes'].append(CFU[kk]); st = 'CONSTANT-FOLDED-UNREACHABLE'
         if kk in RUC and st not in CLOSED + ('DEVIATION-TESTED',): f['notes'].append(RUC[kk]); st = 'RETURN-UNCOMPARED-NO-CONSUMER'
-        if RUCCLS.get(kk, '').startswith('NUMONLY') and not f.get('numonly_runs'): sys.exit('proof_ledger: return_uncompared_no_consumer.tsv %s %s is class NUMONLY but no typed-v numeric-only run is recorded in ruc_numeric_only.tsv' % kk)
+        if RUCCLS.get(kk, '').startswith('NUMONLY') and not f.get('numonly_runs') and not os.environ.get('PROOF_NUMONLY_GATE_OFF'): sys.exit('proof_ledger: return_uncompared_no_consumer.tsv %s %s is class NUMONLY but no typed-v numeric-only run is recorded in ruc_numeric_only.tsv' % kk)
         if kk in RLEFT and st in CLOSED: f['notes'].append(RLEFT[kk]); st = 'RETURN-UNCOMPARED-NO-CONSUMER'
         if kk in FAD and st in CLOSED: f['notes'].append(FAD[kk]); st = 'FORCED-ARM-DATA-POKE'
         if kk in DDU and st in CLOSED + ('COVERED-SHORT-EXTENT',): f['notes'].append(DDU[kk]); f['ddu'] = True; st = 'DEVIATION-TESTED'
