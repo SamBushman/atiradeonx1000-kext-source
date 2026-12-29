@@ -1,0 +1,13 @@
+type A26_0 0x40
+  randfill 0 0x40 0x40000000
+  u16 0x10 0 3
+  u16 0x12 0 3
+  pick 0x14 0 1 2 3 4 8 0x10 0x1701
+func _gleColorTable
+  arg 0 pick 0 1 2 3 4 8 0x1700 0x1701
+  arg 1 pick 0 1 2 3 4 8 0x1700 0x1701
+  arg 2 ptr A26_0
+  arg 3 pick 0 1 2 3 4 8 0x1700 0x1701
+  arg 4 pick 0 1 2 3 4 8 0x1700 0x1701
+  arg 5 pick 0 1 2 3 4 8 0x1700 0x1701
+  arg 6 pick 0 1 2 3 4 8 0x1700 0x1701

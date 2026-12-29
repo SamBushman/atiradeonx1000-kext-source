@@ -1,0 +1,25 @@
+type A4_2 0x40
+  randfill 0 0x40 0x40000000
+  pick 0x0 0 1 2 3 4 8 0x10 0x1701
+  pick 0x4 0 1 2 3 4 8 0x10 0x1701
+  pick 0x8 0 1 2 3 4 8 0x10 0x1701
+type A4_0 0x1020
+  randfill 0 0x1020 0x40000000
+  ptr 0x1000 A4_2
+type A4_1 0x400
+  randfill 0 0x400 0x40000000
+func _gleDeleteHashNamesAndObjects
+  arg 0 pick 0 1 2 3 4 8 0x1700 0x1701
+  arg 1 ptr A4_0
+  arg 2 ptr A4_1
+  arg 3 pick 0 1 2 3 4 8 0x1700 0x1701
+type A4_0_N1 0x1020
+  randfill 0 0x1020 0x40000000
+  pick 0x1000 0
+type A4_1_N1 0x400
+  randfill 0 0x400 0x40000000
+func _gleDeleteHashNamesAndObjects
+  arg 0 pick 0 1 2 3 4 8 0x1700 0x1701
+  arg 1 ptr A4_0_N1
+  arg 2 ptr A4_1_N1
+  arg 3 pick 0 1 2 3 4 8 0x1700 0x1701

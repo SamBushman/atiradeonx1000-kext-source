@@ -1,0 +1,14 @@
+type A37_0 0x5160
+  randfill 0 0x5160 0x40000000
+  pick 0x5148 0 1 2 3 4 8 0x10 0x1701
+type A37_1 0x400
+  randfill 0 0x400 0x40000000
+  pick 0x20 0 1 2 3 4 8 0x10 0x1701
+  u8 0x90 0 3
+  u16 0xc8 0 3
+  u16 0xca 0 3
+  u16 0xcc 0 3
+  u8 0xcf 0 3
+func _gleSynchronizePluginTextureLevels
+  arg 0 ptr A37_0
+  arg 1 ptr A37_1

@@ -1,0 +1,9 @@
+type A18_0 0x5160
+  randfill 0 0x5160 0x40000000
+  pick 0x5148 0 1 2 3 4 8 0x10 0x1701
+type A18_1 0x400
+  randfill 0 0x400 0x40000000
+  pick 0x30 0 1 2 3 4 8 0x10 0x1701
+func _gleSynchronizePluginBuffer
+  arg 0 ptr A18_0
+  arg 1 ptr A18_1
