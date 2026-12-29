@@ -1,0 +1,9 @@
+NORM-DIFF srz_01 head F5 __ZN12ParseOperandC4ERKS_ 4 4 60 60
+NORM-DIFF srz_01 head Ff __ZN12ParseOperandC4ERKS_ 4 4 60 60
+NORM-DIFF srz_01 head X05 __ZN12ParseOperandC4ERKS_ 4 4 60 60
+NORM-DIFF srz_01 head X5f __ZN12ParseOperandC4ERKS_ 4 4 60 60
+NORM-DIFF srz_01 stock F5 __ZN12ParseOperandC4ERKS_ 4 4 60 60
+NORM-DIFF srz_01 stock Ff __ZN12ParseOperandC4ERKS_ 2 2 60 60
+NORM-DIFF srz_01 stock X05 __ZN12ParseOperandC4ERKS_ 3 3 60 60
+NORM-DIFF srz_01 stock X5f __ZN12ParseOperandC4ERKS_ 2 2 60 60
+{('head', 'raw'): 34, ('head', 'norm'): 4, ('stock', 'raw'): 4, ('stock', 'norm'): 4}

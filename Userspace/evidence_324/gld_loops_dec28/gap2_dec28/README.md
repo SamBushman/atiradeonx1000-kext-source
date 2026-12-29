@@ -10,3 +10,6 @@ Spec auto_gld_gap2_b2.spec (b1 spec + new picks; env `FLOATARGS PROFILE_GRAPH AR
 
 ## Batch 3: psnRaReleaseUse (with ONE proven-unreachable block, see ../../dead_block_dec28/README_psnRaReleaseUse.md), psnRaAssignDefinition
 Spec auto_gld_gap2_b3.spec (b2 spec + A24_*/A25_* table fixes). ReleaseUse 26/26 (27 minus 0xc5b10), AssignDefinition 15/15; rot both-normal 299/300; ledgers ledger_b3_*.tsv, blocks_b3_*.tsv.
+
+## Batch 4: psnDecSwapAddressSlotsInSources, Array__firstIndexOfEntry, gldFlushDataCacheRange, gldFlushDataCacheRangeSync, gld_emitUnitObjectPacket
+Spec auto_gld_gap2_b4.spec (b3 spec + new objects), env `FLOATARGS PROFILE_GRAPH ARENA_KB=256`. Ledger pc changed where the first arg was a dereferenced base: DecSwap piii, ArrayFirst pi, Flush ppi, FlushSync ppi, EmitUnitObj ppip. Partners: 43110 for DecSwap/ArrayFirst, 43142 (PackState__reset, writes memory so the rot digest differs) for the two Flush rows and EmitUnitObj. Emulator EMU-CREDITABLE: DecSwap 14/14, ArrayFirst 7/7, Flush 4/4, FlushSync 4/4, EmitUnitObj 6/6 (300 trials, 0 diffs, rot both-normal 300). Flush rows execute dcbst/dcbf/sync natively; the emulator models them as no-ops, so native credit is the real test.
