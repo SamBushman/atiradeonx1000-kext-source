@@ -10,4 +10,3 @@
 40168	_gleMap1VertexAttrib2fLoad	defac	fe1b0	96	iiiiippffddddddddddd	v
 40169	_gleMap1VertexAttrib3fLoad	df00c	fe240	112	iiipippffddddddddddd	v
 40170	_gleMap1VertexAttrib4fLoad	df07c	fe2d0	120	iiipippffddddddddddd	v
-40175	_gleModifyPixelR	e6560	107970	200	ppddddddddddd	v
