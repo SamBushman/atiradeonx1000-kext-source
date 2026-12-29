@@ -47,3 +47,4 @@ GLDriver	fpilTranslateSource	gld_fi_dec19
 GLDriver	fpilTranslateSourceWithSwizzle	gld_fi_dec19
 GLDriver	fragmentInstructionToIL	gld_fi_dec19
 GLDriver	LoopInfo__init	gld_init_v3
+GLEngine	_glTexGeni_Comp	texgeni_g1

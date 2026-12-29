@@ -1,0 +1,24 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b090
+42017	Compiler__isCurrentHandle	e0830	f31a0	32	pii	i
+42018	Compiler__nextNegativeValueNumber	172ee8	18ba7c	20	p	i
+42022	ConstKey__compare1	12766c	13c5c0	52	pp	i
+42025	ConstKey__compare4	127778	13c700	156	pp	i
+42032	ExprRecordTable__eqByValueNumber	172ad8	18b674	28	pp	i
+42048	KhanPs__vslot78_getLimit_0x20Or0x40	127ecc	13ce30	24	p	i
+42051	Node__isNotAmong3	139034	14ec30	40	piii	i
+42052	Object__sumWords4And8	1272b4	13c160	16	p	i
+42053	OpcodeRecord__getField8	f8960	10aa30	16	ii	i
+42054	OpcodeRecord__getFieldC	f8994	10aa70	16	ii	i
+42055	OpcodeRecord__getOperandCount	f8970	10aa40	16	ii	i
+42056	OpcodeRecord__getTranslationKind	f89a4	10aa80	16	ii	i
+42069	RegAlloc__testBit42c	130478	144e04	44	pi	i
+42074	VRegKey__equals	164bac	17c5b4	44	pp	i
+42082	ValueKey__valueNumbersRelated	176ec0	18e318	20	pii	i
+42084	_gldCreateTextureLevel	8e10	7b80	76	ipiii	i
+42085	_gldGetError	7830	65a0	20	p	i
+42086	_gldIsTextureResident	8d50	7ac0	16	ip	i
+42097	ilNextCounterValue	c73a0	d206c	20	p	i
+42098	keyEqualsThreeWords	127814	13c7b0	60	pp	i
+42099	operandsHaveSameConstant	103fe8	117790	52	pii	i
+42101	psnDecFirstFreeAddressSlot	c3090	ce8ac	52	p	i
+42103	psnLiteralAddressFromRegisterWord	195590	1ae7bc	48	ip	i
