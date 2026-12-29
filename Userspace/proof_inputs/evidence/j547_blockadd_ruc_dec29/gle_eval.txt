@@ -1,0 +1,20 @@
+== i_a
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict	lines(trials,stock0,rotDT,rotboth)
+_BlockAddSuccessor	300	171	300	0	300	171	6/6	-	fail	300,300,300,171
+_regEqualsFunction	300	0	300	0	300	300	2/2	-	PASS	300,300,300,300
+__ZN9__gnu_cxxeqIPcSsEEbRKNS_17__normal_iteratorIT_T0_EES7_	300	0	300	0	300	31	1/1	-	PASS	300,300,300,31
+== i_b
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict	lines(trials,stock0,rotDT,rotboth)
+_BlockAddSuccessor	300	171	300	0	300	171	6/6	-	fail	300,300,300,171
+_regEqualsFunction	300	0	300	0	300	300	2/2	-	PASS	300,300,300,300
+__ZN9__gnu_cxxeqIPcSsEEbRKNS_17__normal_iteratorIT_T0_EES7_	300	0	300	0	300	31	1/1	-	PASS	300,300,300,31
+== v_a
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict	lines(trials,stock0,rotDT,rotboth)
+_BlockAddSuccessor	300	0	300	0	300	171	6/6	-	PASS	300,300,300,171
+_regEqualsFunction	300	0	300	0	300	300	2/2	-	PASS	300,300,300,300
+__ZN9__gnu_cxxeqIPcSsEEbRKNS_17__normal_iteratorIT_T0_EES7_	300	0	300	0	300	31	1/1	-	PASS	300,300,300,31
+== v_b
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict	lines(trials,stock0,rotDT,rotboth)
+_BlockAddSuccessor	300	0	300	0	300	171	6/6	-	PASS	300,300,300,171
+_regEqualsFunction	300	0	300	0	300	300	2/2	-	PASS	300,300,300,300
+__ZN9__gnu_cxxeqIPcSsEEbRKNS_17__normal_iteratorIT_T0_EES7_	300	0	300	0	300	31	1/1	-	PASS	300,300,300,31
