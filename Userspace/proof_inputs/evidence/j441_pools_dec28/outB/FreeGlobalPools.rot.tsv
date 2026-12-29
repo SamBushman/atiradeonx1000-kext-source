@@ -1,0 +1,5 @@
+#anchor	_AddAtom	97b85cd8	db40
+143	InitializeGlobalPools	97b9fe54	277a0	144	-	i	-
+159	_ShFinalize	97ba0a6c	2c250	112	-	i	-
+160	_ShInitialize	97ba0818	2c870	360	-	i	-
+144	FreeGlobalPools	97b9fee4	277a0	112	-	i	-
