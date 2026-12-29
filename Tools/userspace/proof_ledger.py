@@ -472,6 +472,11 @@ def main():
         return (nc[0], nc[1] + len(cred), ','.join(keep) or '-', nc[3])
     LEDGER_LAYOUTS = collections.Counter()
     RUNRET = {}
+    import ret_gate
+    GRANDRUNS = set()
+    _gp = os.path.join(PI, 'ret_gate_grandfathered_runs.tsv')
+    if os.path.exists(_gp):
+        GRANDRUNS = {l.rstrip('\n') for l in open(_gp) if not l.startswith('#') and l.strip()}
     def ledger_ret(x, run_id):
         """ret type of a run-ledger row, mapped by layout (self-test, coordinator Dec 28): layouts are
         A: 7 cols  id name stock head size args ret      (ret in v/i/d/-)
@@ -527,7 +532,7 @@ def main():
                 nd = RETNEED.get((corpus, x[1]))
                 _rt = ledger_ret(x, run_id)   # ret column mapped by layout (self-test)
                 RUNRET.setdefault((corpus, x[1]), {})[run_id] = _rt   # H Dec 29: per-row ret type of every run ledger (strict typed-v enumeration, coordinator)
-                if (nd in ('i', 'd') and (_rt == 'v' or (_rt == '-' and (corpus, x[1]) in _dr))) or (nd == 'd' and _rt == 'i'):   # reverse check (coordinator Dec 20): typed i where stock returns a double in f1
+                if ret_gate.refuse(nd, _rt, run_id, GRANDRUNS, (corpus, x[1]) in _dr):   # coordinator Dec 29: NEW runs accepted typed v/'-' only when exact2 says stock does not define r3/f1 (Tools/userspace/ret_gate.py); old runs keep the old rule; reverse check (Dec 20) typed i where stock returns a double in f1
                     retref.add(x[1])
             if retref:
                 RETREFUSED.append((run_id, corpus, sorted(retref)))
@@ -1071,6 +1076,7 @@ def main():
             q = l.rstrip('\n').split('\t')
             if not l.startswith('#') and len(q) >= 2: _ru.add((q[0], q[1]))
     RU_N = sum(1 for f in fn.values() if f['state'] in CLOSED and (f['corpus'], f['name']) in _ru)
+    print('  strict with return verified = strict - RETURN-UNVERIFIED (labelled; headline strict unchanged): %d - %d = %d' % (sum(1 for _f in fn.values() if _f['state'] in CLOSED), RU_N, sum(1 for _f in fn.values() if _f['state'] in CLOSED) - RU_N))
     _pubrows = sorted(f['name'] for f in fn.values() if f['state'] in CLOSED and f.get('pub'))
     # H Dec 29 (coordinator): typed-v head-scan gate, REPORT-ONLY (changes no state). A strict row whose every credit run ledger types it v/- needs a head-scan entry
     # (typed_v_head_scan.tsv: corpus, function, verdict 'no-r3f1-write-no-calls'; table from G, md5 pinned in typed_v_head_scan.md5). Rows without an entry would be 'typed-v head-unscanned', not strict.
@@ -1083,7 +1089,7 @@ def main():
     for _f in fn.values():
         if _f['state'] not in CLOSED: continue
         _rr = RUNRET.get((_f['corpus'], _f['name']), {})
-        _ty = {_rr.get(r_[0], '?') for r_ in _f.get('runs', [])}
+        _ty = {_rr.get(r_[0], '?') for r_ in _f.get('runs', []) if r_[1] in ('AGREE', 'AGREE-CTL')}
         if _ty and _ty <= {'v', '-'}: _vo.append((_f['corpus'], _f['name']))
     _un = [k for k in _vo if k not in _hs]
     _nstrict = sum(1 for _f in fn.values() if _f['state'] in CLOSED)
@@ -1095,7 +1101,7 @@ def main():
             for _f in sorted(fn.values(), key=lambda z: (z['corpus'], z['name'])):
                 if _f['state'] not in CLOSED: continue
                 _rr = RUNRET.get((_f['corpus'], _f['name']), {})
-                _cr = sorted({r_[0] for r_ in _f.get('runs', [])})
+                _cr = sorted({r_[0] for r_ in _f.get('runs', []) if r_[1] in ('AGREE', 'AGREE-CTL')})
                 _ty = {r_: _rr.get(r_, '?') for r_ in _cr}
                 _set = set(_ty.values())
                 _cl = 'v-only' if _set and _set <= {'v', '-'} else ('mixed-v' if _set & {'v', '-'} else ('typed-id' if _set else 'no-run-ledger'))
@@ -1163,6 +1169,7 @@ def main():
     L.append('**Proven-unreachable (RUC rows; inclusive only, credit relies on the excluded blocks): %d%s.**\n' % (len(_pubruc), (' (' + '; '.join(_pubruc) + ')') if _pubruc else ''))
     L.append('**Strict rows with proven-unreachable block exclusions (static proof + independent re-verification + dead in stock; blocks excluded from hit==total): %d%s.**\n' % (len(_pubrows), (' (' + ', '.join(_pubrows) + ')') if _pubrows else ''))
     L.append('**Of the strict rows, RETURN-UNVERIFIED (credited only by v/-/NONE-typed runs; r3/f1 never compared; not in the v-exit audit): %d.**\n' % RU_N)
+    L.append('**Strict with return verified = strict - RETURN-UNVERIFIED (labelled; headline strict unchanged): %d - %d = %d.**\n' % (sum(1 for _f in fn.values() if _f['state'] in CLOSED), RU_N, sum(1 for _f in fn.values() if _f['state'] in CLOSED) - RU_N))
     L.append('**%d of %d functions closed (%.1f%%)** = PROVEN-STATIC + PROVEN-SEMANTIC + VERIFIED-DIFFERENTIAL + DOCUMENTED-DEVIATION + INTEGRATION-COVERED.\n' % (closed, total, 100.0 * closed / total))
     _ga = _gb = 0
     _hp = os.path.join(PI, 'head_pairing.tsv')
