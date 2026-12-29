@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/sam/g5logs/proof_ledger/h7/cmp460.py", line 10, in <module>
+    A,B=L(a),L(b); d=[(x,y) for x,y in zip(A,B) if x!=y]
+        ~^^^
+  File "/home/sam/g5logs/proof_ledger/h7/cmp460.py", line 5, in L
+    def L(f): return [N(l) for l in open(f+'.out',errors='replace')]
+                                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'x17_a.out'
+Run: ~/rung3/fnf_F/h7/solo443r on G5 (DONE marker, rc all 0, 8 runs: s=STACKFILL=0 only, x=STACKFILL2=5a5a5a5a; 17=fnfuzz_stubfn_cov17 c6c4a6f9, 18=cov18 d159df0b). Normalisation n1/n2 per G's solo_norm_cmp.py N(). All same-binary repeats and cov17-vs-cov18 pairs equal after N; raw diffs are only st 6<->14 / heap r3.
