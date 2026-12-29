@@ -1,0 +1,3 @@
+_glColor3f_CompExec 64820: bl [] b [] aligned-words ['0x136c10'] lis/addi-pairs []
+_glMapGrid1d_CompExec 85970: bl [] b [] aligned-words ['0x136a88'] lis/addi-pairs []
+_glPNTrianglesfATIX_CompExec 8d8d0: bl [] b [] aligned-words ['0x136650'] lis/addi-pairs []

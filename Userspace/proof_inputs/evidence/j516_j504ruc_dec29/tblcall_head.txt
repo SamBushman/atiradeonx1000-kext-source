@@ -1,0 +1,33 @@
+table-pointer loads from ctx 0x4680/0x4684: 2378
+slot loads through table pointer: 1191
+of which followed by mtctr (indirect call/branch through a slot): 0
+  ptrload 3a094  slotload 3a0a0 disp 28 BlendFunc  mtctr@-
+  ptrload 3a0bc  slotload 3a0cc disp 32 BlendFunc+4  mtctr@-
+  ptrload 3b3fc  slotload 3b40c disp 664 MapGrid1d  mtctr@-
+  ptrload 3b42c  slotload 3b438 disp 668 MapGrid1f  mtctr@-
+  ptrload 3b458  slotload 3b464 disp 672 MapGrid1f+4  mtctr@-
+  ptrload 3b484  slotload 3b490 disp 676 MapGrid2f  mtctr@-
+  ptrload 3b4b0  slotload 3b4bc disp 680 MapGrid2f+4  mtctr@-
+  ptrload 3cf28  slotload 3cf34 disp 1340 Viewport  mtctr@-
+  ptrload 3ddc4  slotload 3ddd0 disp 1836 BlendEquationSeparateEXT+4  mtctr@-
+  ptrload 3e91c  slotload 3e928 disp 2072 GetVertexAttribPointervARB+4  mtctr@-
+  ptrload 3ead4  slotload 3eae0 disp 2136 DisableVertexAttribARB  mtctr@-
+  ptrload 3ee70  slotload 3ee7c disp 1344 Viewport+4  mtctr@-
+  ptrload 3ee9c  slotload 3eea8 disp 1832 BlendEquationSeparateEXT  mtctr@-
+  ptrload 3f0ac  slotload 3f0b8 disp 2340 ActiveStencilFace  mtctr@-
+  ptrload 3f0d8  slotload 3f0e4 disp 2344 ActiveStencilFace+4  mtctr@-
+  ptrload 41d4c  slotload 41d58 disp 28 BlendFunc  mtctr@-
+  ptrload 41d74  slotload 41d84 disp 32 BlendFunc+4  mtctr@-
+  ptrload 430b4  slotload 430c4 disp 664 MapGrid1d  mtctr@-
+  ptrload 430e4  slotload 430f0 disp 668 MapGrid1f  mtctr@-
+  ptrload 43110  slotload 4311c disp 672 MapGrid1f+4  mtctr@-
+  ptrload 4313c  slotload 43148 disp 676 MapGrid2f  mtctr@-
+  ptrload 43168  slotload 43174 disp 680 MapGrid2f+4  mtctr@-
+  ptrload 44be0  slotload 44bec disp 1340 Viewport  mtctr@-
+  ptrload 45a7c  slotload 45a88 disp 1836 BlendEquationSeparateEXT+4  mtctr@-
+  ptrload 465d4  slotload 465e0 disp 2072 GetVertexAttribPointervARB+4  mtctr@-
+  ptrload 4678c  slotload 46798 disp 2136 DisableVertexAttribARB  mtctr@-
+  ptrload 46b28  slotload 46b34 disp 1344 Viewport+4  mtctr@-
+  ptrload 46b54  slotload 46b60 disp 1832 BlendEquationSeparateEXT  mtctr@-
+  ptrload 46d64  slotload 46d70 disp 2340 ActiveStencilFace  mtctr@-
+  ptrload 46d90  slotload 46d9c disp 2344 ActiveStencilFace+4  mtctr@-
