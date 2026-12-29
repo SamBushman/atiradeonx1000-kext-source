@@ -1,0 +1,25 @@
+x412b/h7_f412_fix9 vs h7_f414_fix9rep tagdelta +3 rows 18 heap-like-r3 rows 10 differing rows 10
+   heap-r3 _glFogf_CompExec trials 200 heap 1 r3diff 0 dgdiff 9
+   heap-r3 _glVertex4d_Comp trials 200 heap 6 r3diff 6 dgdiff 2
+   heap-r3 _glMaterialf_CompExec trials 200 heap 2 r3diff 0 dgdiff 2
+   heap-r3 _glIndexd_Exec trials 400 heap 1 r3diff 0 dgdiff 0
+   heap-r3 _glProgramEnvParameter4dARB_Comp trials 200 heap 4 r3diff 4 dgdiff 4
+   heap-r3 _glUniform3fARB_CompExec trials 200 heap 1 r3diff 0 dgdiff 1
+   heap-r3 _glProgramEnvParameter4fARB_Comp trials 200 heap 5 r3diff 5 dgdiff 1
+   heap-r3 _glMultiTexCoord1d_Exec trials 400 heap 1 r3diff 0 dgdiff 0
+   heap-r3 _glProgramLocalParameter4dARB_Comp trials 200 heap 6 r3diff 6 dgdiff 6
+   heap-r3 _glNormal3d_CompExec trials 200 heap 1 r3diff 0 dgdiff 5
+   diff _glTexGend_CompExec [200, 0, 0, 1]
+   diff _glPointSize_CompExec [200, 0, 0, 1]
+x413/h7_f413_cf00 vs h7_f416_cf00rep tagdelta +3 rows 24 heap-like-r3 rows 0 differing rows 0
+x417/h7_f417_cfc01 vs h7_f418_cfc01rep tagdelta +3 rows 15 heap-like-r3 rows 0 differing rows 0
+x417/h7_f417_cfc02 vs h7_f420_cfc02rep tagdelta +3 rows 19 heap-like-r3 rows 0 differing rows 0
+x419/h7_f419_cf4d vs h7_f423_cf4drep tagdelta +3 rows 11 heap-like-r3 rows 0 differing rows 0
+x424/h7_f424_abgr vs h7_f424_abgrrep tagdelta +3 rows 2 heap-like-r3 rows 0 differing rows 0
+x425/h7_f425_cf3ei vs h7_f425_cf3eirep tagdelta +3 rows 4 heap-like-r3 rows 0 differing rows 0
+x428/h7_f428_mp07 vs h7_f428_mp07rep tagdelta +3 rows 2 heap-like-r3 rows 0 differing rows 0
+x428/h7_f428_mp08 vs h7_f428_mp08rep tagdelta +3 rows 3 heap-like-r3 rows 0 differing rows 0
+x429/h7_f429_mp09 vs h7_f429_mp09rep tagdelta +3 rows 2 heap-like-r3 rows 0 differing rows 0
+x431/h7_f431_g00 vs h7_f431_g00rep tagdelta +3 rows 40 heap-like-r3 rows 1 differing rows 1
+   heap-r3 _gleOptimizeDisplayListCreateHashTable trials 100 heap 100 r3diff 100 dgdiff 0
+x431/h7_f431_g05 vs h7_f431_g05rep tagdelta +3 rows 40 heap-like-r3 rows 0 differing rows 0
