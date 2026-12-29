@@ -1,0 +1,175 @@
+_gldFinishObject	300	SAMELEN	75	67	{'dform-regs+imm': 4, 'other-op31': 4, 'branch-diff-target': 4, 'opcode': 44, 'other-op11': 1, 'dform-regs-only': 1, 'nop-vs-insn': 9}
+_gldDestroyPipelineProgram	104	SAMELEN	26	8	{'opcode': 2, 'other-op31': 4, 'branch-same-target': 2}
+gld_setQueryAgpRefBacking	248	SAMELEN	62	51	{'dform-regs+imm': 14, 'opcode': 23, 'other-op31': 6, 'branch-same-target': 1, 'branch-diff-target': 1, 'dform-regs-only': 4, 'nop-vs-insn': 1, 'dform-imm': 1}
+gld_waitTextureStamp	244	SAMELEN	61	49	{'dform-regs+imm': 4, 'other-op31': 2, 'dform-regs-only': 2, 'other-op11': 1, 'opcode': 32, 'branch-diff-target': 2, 'nop-vs-insn': 6}
+gld_isTextureBackingIdle	184	SAMELEN	46	35	{'dform-regs+imm': 4, 'other-op31': 2, 'dform-regs-only': 2, 'other-op11': 1, 'opcode': 20, 'branch-diff-target': 1, 'nop-vs-insn': 4, 'branch-same-target': 1}
+gld_setTextureAgpRefBacking	280	SAMELEN	70	61	{'dform-regs+imm': 14, 'dform-imm': 2, 'opcode': 29, 'other-op31': 6, 'branch-same-target': 1, 'branch-diff-target': 1, 'dform-regs-only': 6, 'nop-vs-insn': 2}
+gld_setTextureNewTextureBacking	296	SAMELEN	74	64	{'dform-regs+imm': 14, 'dform-imm': 2, 'opcode': 32, 'other-op31': 6, 'branch-same-target': 1, 'branch-diff-target': 1, 'dform-regs-only': 6, 'nop-vs-insn': 2}
+gld_updateCurrentVertexArray	276	SAMELEN	69	64	{'other-op31': 3, 'opcode': 37, 'nop-vs-insn': 12, 'dform-regs-only': 4, 'dform-regs+imm': 5, 'branch-diff-target': 2, 'other-op11': 1}
+gld_waitVertexArrayStamp	244	SAMELEN	61	49	{'dform-regs+imm': 4, 'other-op31': 2, 'dform-regs-only': 2, 'other-op11': 1, 'opcode': 32, 'branch-diff-target': 2, 'nop-vs-insn': 6}
+gld_isVertexArrayBackingIdle	184	SAMELEN	46	35	{'dform-regs+imm': 4, 'other-op31': 2, 'dform-regs-only': 2, 'other-op11': 1, 'opcode': 20, 'branch-diff-target': 1, 'nop-vs-insn': 4, 'branch-same-target': 1}
+_gldFinish	136	SAMELEN	34	12	{'dform-regs+imm': 3, 'other-op31': 3, 'branch-same-target': 3, 'dform-regs-only': 1, 'opcode': 1, 'nop-vs-insn': 1}
+gldComputeVertexChunking	180	SAMELEN	45	43	{'dform-regs-only': 9, 'other-op10': 1, 'other-op21': 1, 'other-op31': 1, 'branch-same-target': 1, 'opcode': 28, 'branch-diff-target': 1, 'dform-regs+imm': 1}
+gld_prepareBufferBacking	1184	SAMELEN	296	296	{'other-op31': 5, 'opcode': 238, 'other-op11': 1, 'branch-diff-target': 6, 'dform-regs+imm': 21, 'nop-vs-insn': 21, 'dform-regs-only': 2, 'other-op21': 1, 'dform-imm': 1}
+gld_resetNotificationSettings	40	SAMELEN	10	8	{'opcode': 3, 'dform-regs+imm': 5}
+gld_ensureRingSpace	88	SAMELEN	22	11	{'opcode': 2, 'dform-regs-only': 4, 'other-op31': 3, 'branch-same-target': 2}
+gld_emitVapStreamControl	180	SAMELEN	45	14	{'opcode': 5, 'dform-regs+imm': 3, 'nop-vs-insn': 2, 'dform-imm': 2, 'other-op31': 2}
+gld_emitStreamAddressRegisters	164	SAMELEN	41	37	{'opcode': 21, 'dform-regs-only': 8, 'other-op21': 2, 'other-op31': 1, 'dform-regs+imm': 3, 'nop-vs-insn': 2}
+gld_emitSingleUnitBinding	124	SAMELEN	31	17	{'dform-regs+imm': 2, 'other-op31': 7, 'dform-regs-only': 3, 'dform-imm': 2, 'branch-same-target': 2, 'other-op13': 1}
+gld_updateFragmentProgramState	120	SAMELEN	30	13	{'dform-regs+imm': 2, 'other-op31': 3, 'dform-regs-only': 5, 'branch-same-target': 2, 'other-op11': 1}
+gld_bindFragmentShaderSlot	116	SAMELEN	29	11	{'dform-regs+imm': 2, 'other-op31': 4, 'branch-same-target': 3, 'dform-regs-only': 2}
+gldResetProgramEntry	100	SAMELEN	25	20	{'dform-regs+imm': 2, 'opcode': 13, 'other-op31': 1, 'branch-same-target': 1, 'nop-vs-insn': 3}
+gldEmitConstantFlushPacket	104	SAMELEN	26	4	{'dform-imm': 4}
+extvsGetSymbolStorageKind	148	SAMELEN	37	14	{'dform-regs+imm': 3, 'opcode': 3, 'other-op31': 4, 'dform-regs-only': 2, 'branch-same-target': 2}
+glSwizzleEXT_impl	276	SAMELEN	69	61	{'dform-regs+imm': 4, 'opcode': 36, 'other-op31': 3, 'nop-vs-insn': 5, 'other-op10': 5, 'branch-same-target': 5, 'dform-imm': 2, 'branch-diff-target': 1}
+extvsBeginShader	164	SAMELEN	41	25	{'dform-regs+imm': 8, 'opcode': 5, 'nop-vs-insn': 1, 'other-op11': 1, 'dform-regs-only': 6, 'branch-same-target': 2, 'other-op31': 1, 'dform-imm': 1}
+extvsGetShaderById	84	SAMELEN	21	6	{'opcode': 2, 'dform-regs-only': 2, 'other-op31': 1, 'branch-same-target': 1}
+extvsReleaseState	120	SAMELEN	30	17	{'opcode': 7, 'nop-vs-insn': 4, 'dform-regs+imm': 3, 'branch-diff-target': 1, 'other-op31': 1, 'branch-same-target': 1}
+extvsFreeShaderObject	184	SAMELEN	46	17	{'dform-regs+imm': 4, 'other-op31': 3, 'dform-regs-only': 9, 'branch-same-target': 1}
+extvsRefreshBoundVertexPrograms	148	SAMELEN	37	24	{'dform-regs-only': 4, 'opcode': 15, 'dform-regs+imm': 1, 'nop-vs-insn': 2, 'other-op31': 1, 'branch-diff-target': 1}
+extvsAllocTempSlot	360	SAMELEN	90	87	{'opcode': 71, 'other-op31': 6, 'nop-vs-insn': 3, 'dform-regs+imm': 5, 'branch-diff-target': 1, 'dform-regs-only': 1}
+extvsEmitFrc	304	SAMELEN	76	42	{'dform-regs-only': 2, 'dform-regs+imm': 5, 'opcode': 25, 'other-op31': 4, 'nop-vs-insn': 1, 'dform-imm': 3, 'branch-same-target': 2}
+extvsEmitExp	304	SAMELEN	76	42	{'dform-regs-only': 2, 'dform-regs+imm': 5, 'opcode': 25, 'other-op31': 4, 'nop-vs-insn': 1, 'dform-imm': 3, 'branch-same-target': 2}
+extvsEmitLog	304	SAMELEN	76	42	{'dform-regs-only': 2, 'dform-regs+imm': 5, 'opcode': 25, 'other-op31': 4, 'nop-vs-insn': 1, 'dform-imm': 3, 'branch-same-target': 2}
+extvsEmitRcp	304	SAMELEN	76	42	{'dform-regs-only': 2, 'dform-regs+imm': 5, 'opcode': 25, 'other-op31': 4, 'nop-vs-insn': 1, 'dform-imm': 3, 'branch-same-target': 2}
+extvsEmitRsq	304	SAMELEN	76	42	{'dform-regs-only': 2, 'dform-regs+imm': 5, 'opcode': 25, 'other-op31': 4, 'nop-vs-insn': 1, 'dform-imm': 3, 'branch-same-target': 2}
+extvsEmitSub	928	SAMELEN	232	199	{'dform-regs+imm': 16, 'dform-regs-only': 9, 'other-op31': 23, 'dform-imm': 5, 'branch-same-target': 2, 'branch-diff-target': 2, 'opcode': 141, 'nop-vs-insn': 1}
+extvsEmitMova	304	SAMELEN	76	42	{'dform-regs-only': 2, 'dform-regs+imm': 5, 'opcode': 25, 'other-op31': 4, 'nop-vs-insn': 1, 'dform-imm': 3, 'branch-same-target': 2}
+vpUploadConstantArray	224	SAMELEN	56	37	{'dform-regs+imm': 2, 'other-op31': 4, 'dform-imm': 2, 'dform-regs-only': 9, 'other-op11': 1, 'branch-diff-target': 2, 'other-op21': 2, 'opcode': 13, 'branch-same-target': 1, 'nop-vs-insn': 1}
+extvsStateFree	272	SAMELEN	68	20	{'other-op31': 3, 'opcode': 2, 'nop-vs-insn': 1, 'dform-regs-only': 6, 'dform-regs+imm': 7, 'branch-same-target': 1}
+gldAllocListNode	116	SAMELEN	29	18	{'dform-regs+imm': 7, 'opcode': 6, 'nop-vs-insn': 1, 'dform-regs-only': 4}
+gldDestroyListObject	92	SAMELEN	23	11	{'opcode': 5, 'nop-vs-insn': 1, 'dform-regs+imm': 3, 'branch-same-target': 1, 'dform-regs-only': 1}
+extvsUploadSingleConstant	276	SAMELEN	69	13	{'dform-regs+imm': 9, 'dform-imm': 1, 'dform-regs-only': 3}
+extvsStateCacheInsert	116	SAMELEN	29	2	{'branch-same-target': 1, 'other-op31': 1}
+evsEmitMova	204	SAMELEN	51	34	{'dform-regs+imm': 7, 'dform-regs-only': 3, 'other-op31': 8, 'dform-imm': 2, 'branch-same-target': 4, 'opcode': 10}
+evsEmitLogp	188	SAMELEN	47	24	{'dform-regs+imm': 2, 'dform-regs-only': 3, 'other-op31': 10, 'dform-imm': 5, 'branch-same-target': 4}
+evsEmitExpp	156	SAMELEN	39	21	{'dform-regs+imm': 2, 'dform-regs-only': 3, 'other-op31': 10, 'dform-imm': 2, 'branch-same-target': 4}
+evsEmitDst	204	SAMELEN	51	26	{'dform-regs+imm': 2, 'dform-regs-only': 4, 'other-op31': 13, 'dform-imm': 2, 'branch-same-target': 5}
+evsEmitLit	156	SAMELEN	39	21	{'dform-regs+imm': 2, 'dform-regs-only': 3, 'other-op31': 10, 'dform-imm': 2, 'branch-same-target': 4}
+evsEmitOp879c	584	SAMELEN	146	139	{'dform-regs+imm': 21, 'other-op31': 8, 'branch-same-target': 1, 'dform-regs-only': 2, 'opcode': 91, 'branch-diff-target': 6, 'nop-vs-insn': 7, 'dform-imm': 3}
+evsEmitOp879b	156	SAMELEN	39	21	{'dform-regs+imm': 2, 'dform-regs-only': 3, 'other-op31': 10, 'dform-imm': 2, 'branch-same-target': 4}
+evsEmitOp879a	156	SAMELEN	39	21	{'dform-regs+imm': 2, 'dform-regs-only': 3, 'other-op31': 10, 'dform-imm': 2, 'branch-same-target': 4}
+evsEmitMovOp8799	156	SAMELEN	39	21	{'dform-regs+imm': 2, 'dform-regs-only': 3, 'other-op31': 10, 'dform-imm': 2, 'branch-same-target': 4}
+evsEmitMmul	204	SAMELEN	51	26	{'dform-regs+imm': 2, 'dform-regs-only': 4, 'other-op31': 13, 'dform-imm': 2, 'branch-same-target': 5}
+evsEmitCrs	204	SAMELEN	51	26	{'dform-regs+imm': 2, 'dform-regs-only': 4, 'other-op31': 13, 'dform-imm': 2, 'branch-same-target': 5}
+evsEmitSub	204	SAMELEN	51	26	{'dform-regs+imm': 2, 'dform-regs-only': 4, 'other-op31': 13, 'dform-imm': 2, 'branch-same-target': 5}
+evsEmitRsq	156	SAMELEN	39	21	{'dform-regs+imm': 2, 'dform-regs-only': 3, 'other-op31': 10, 'dform-imm': 2, 'branch-same-target': 4}
+evsEmitRcp	156	SAMELEN	39	21	{'dform-regs+imm': 2, 'dform-regs-only': 3, 'other-op31': 10, 'dform-imm': 2, 'branch-same-target': 4}
+evsEmitPow	204	SAMELEN	51	26	{'dform-regs+imm': 2, 'dform-regs-only': 4, 'other-op31': 13, 'dform-imm': 2, 'branch-same-target': 5}
+evsEmitLog	156	SAMELEN	39	21	{'dform-regs+imm': 2, 'dform-regs-only': 3, 'other-op31': 10, 'dform-imm': 2, 'branch-same-target': 4}
+evsEmitExp	156	SAMELEN	39	21	{'dform-regs+imm': 2, 'dform-regs-only': 3, 'other-op31': 10, 'dform-imm': 2, 'branch-same-target': 4}
+evsEmitRnd	156	SAMELEN	39	21	{'dform-regs+imm': 2, 'dform-regs-only': 3, 'other-op31': 10, 'dform-imm': 2, 'branch-same-target': 4}
+evsEmitFlr	156	SAMELEN	39	21	{'dform-regs+imm': 2, 'dform-regs-only': 3, 'other-op31': 10, 'dform-imm': 2, 'branch-same-target': 4}
+evsEmitClamp	236	SAMELEN	59	31	{'dform-regs+imm': 2, 'dform-regs-only': 5, 'other-op31': 16, 'dform-imm': 2, 'branch-same-target': 6}
+evsEmitSetCompare5	204	SAMELEN	51	26	{'dform-regs+imm': 2, 'dform-regs-only': 4, 'other-op31': 13, 'dform-imm': 2, 'branch-same-target': 5}
+evsEmitSetCompare2	204	SAMELEN	51	26	{'dform-regs+imm': 2, 'dform-regs-only': 4, 'other-op31': 13, 'dform-imm': 2, 'branch-same-target': 5}
+evsEmitMin	204	SAMELEN	51	26	{'dform-regs+imm': 2, 'dform-regs-only': 4, 'other-op31': 13, 'dform-imm': 2, 'branch-same-target': 5}
+evsEmitMax	204	SAMELEN	51	26	{'dform-regs+imm': 2, 'dform-regs-only': 4, 'other-op31': 13, 'dform-imm': 2, 'branch-same-target': 5}
+evsEmitFrc	156	SAMELEN	39	21	{'dform-regs+imm': 2, 'dform-regs-only': 3, 'other-op31': 10, 'dform-imm': 2, 'branch-same-target': 4}
+evsEmitMad	236	SAMELEN	59	31	{'dform-regs+imm': 2, 'dform-regs-only': 5, 'other-op31': 16, 'dform-imm': 2, 'branch-same-target': 6}
+evsEmitAdd	204	SAMELEN	51	26	{'dform-regs+imm': 2, 'dform-regs-only': 4, 'other-op31': 13, 'dform-imm': 2, 'branch-same-target': 5}
+evsEmitMul	204	SAMELEN	51	26	{'dform-regs+imm': 2, 'dform-regs-only': 4, 'other-op31': 13, 'dform-imm': 2, 'branch-same-target': 5}
+evsEmitDp4	204	SAMELEN	51	26	{'dform-regs+imm': 2, 'dform-regs-only': 4, 'other-op31': 13, 'dform-imm': 2, 'branch-same-target': 5}
+evsEmitDp3	204	SAMELEN	51	26	{'dform-regs+imm': 2, 'dform-regs-only': 4, 'other-op31': 13, 'dform-imm': 2, 'branch-same-target': 5}
+evsEmitMov	188	SAMELEN	47	21	{'dform-regs+imm': 2, 'dform-regs-only': 3, 'other-op31': 10, 'dform-imm': 2, 'branch-same-target': 4}
+vpStateCacheInsert	116	SAMELEN	29	1	{'other-op31': 1}
+ctxTempListCreate	76	SAMELEN	19	7	{'dform-regs+imm': 4, 'opcode': 2, 'nop-vs-insn': 1}
+ctxTempListFree	84	SAMELEN	21	9	{'opcode': 5, 'nop-vs-insn': 1, 'dform-regs+imm': 2, 'dform-regs-only': 1}
+recordClearBindingTables	176	SAMELEN	44	23	{'opcode': 8, 'dform-regs-only': 9, 'branch-diff-target': 1, 'other-op11': 1, 'other-op31': 1, 'dform-regs+imm': 2, 'nop-vs-insn': 1}
+recordCombinedWriteMask	120	SAMELEN	30	10	{'other-op31': 2, 'opcode': 6, 'other-op21': 1, 'branch-same-target': 1}
+recordMarkDependentsDirty	84	SAMELEN	21	7	{'other-op31': 4, 'dform-regs-only': 2, 'other-op21': 1}
+recordAddTransitiveDependencies	200	SAMELEN	50	23	{'dform-regs+imm': 2, 'other-op31': 6, 'opcode': 6, 'branch-same-target': 1, 'other-op21': 1, 'dform-regs-only': 4, 'other-op11': 2, 'nop-vs-insn': 1}
+interpolatorMapInit	416	SAMELEN	104	74	{'dform-regs+imm': 15, 'opcode': 33, 'other-op31': 2, 'dform-imm': 2, 'nop-vs-insn': 1, 'dform-regs-only': 21}
+arbParseComponentToken	136	SAMELEN	34	22	{'other-op31': 1, 'opcode': 9, 'nop-vs-insn': 7, 'branch-diff-target': 4, 'dform-regs+imm': 1}
+arbfpParseScalarSourceOperand	132	SAMELEN	33	18	{'dform-regs+imm': 6, 'other-op31': 6, 'branch-same-target': 4, 'dform-regs-only': 2}
+ffvpAssignOutputSlots	1028	SAMELEN	257	249	{'dform-regs+imm': 32, 'other-op31': 4, 'dform-imm': 3, 'opcode': 151, 'dform-regs-only': 15, 'nop-vs-insn': 38, 'branch-diff-target': 5, 'other-op21': 1}
+ffvpEmitEyeDistanceSquared	248	SAMELEN	62	40	{'dform-regs+imm': 12, 'opcode': 14, 'other-op11': 2, 'dform-regs-only': 5, 'branch-same-target': 2, 'branch-diff-target': 2, 'other-op31': 2, 'dform-imm': 1}
+ffvpEmitBlendWeights	648	SAMELEN	162	158	{'opcode': 116, 'other-op31': 9, 'nop-vs-insn': 11, 'dform-regs+imm': 16, 'dform-imm': 3, 'branch-diff-target': 2, 'dform-regs-only': 1}
+ffvpEmitInverseEyeDistance	200	SAMELEN	50	40	{'opcode': 32, 'dform-regs+imm': 5, 'branch-diff-target': 1, 'other-op31': 1, 'nop-vs-insn': 1}
+glGenProgramsARB_impl	124	SAMELEN	31	17	{'dform-regs+imm': 2, 'other-op31': 6, 'dform-regs-only': 7, 'branch-same-target': 1, 'other-op21': 1}
+arbProgramEntryFree	188	SAMELEN	47	14	{'other-op31': 1, 'opcode': 2, 'nop-vs-insn': 1, 'dform-regs-only': 6, 'branch-same-target': 1, 'dform-regs+imm': 2, 'dform-imm': 1}
+atifsInit	152	SAMELEN	38	25	{'opcode': 17, 'dform-regs+imm': 3, 'nop-vs-insn': 2, 'dform-regs-only': 1, 'other-op31': 2}
+gld_setUnitTargetBits	200	SAMELEN	50	35	{'opcode': 17, 'other-op31': 1, 'nop-vs-insn': 5, 'dform-imm': 3, 'other-op11': 1, 'branch-diff-target': 2, 'dform-regs-only': 2, 'dform-regs+imm': 4}
+glBeginFragmentShaderATI_impl	148	SAMELEN	37	19	{'dform-regs+imm': 4, 'other-op31': 2, 'opcode': 2, 'nop-vs-insn': 1, 'dform-regs-only': 8, 'branch-same-target': 2}
+glAlphaFragmentOp1ATI_impl	144	SAMELEN	36	13	{'dform-regs+imm': 5, 'other-op31': 5, 'nop-vs-insn': 1, 'dform-regs-only': 1, 'branch-same-target': 1}
+gldMarkAllStateDirty	176	SAMELEN	44	28	{'opcode': 21, 'dform-regs+imm': 5, 'dform-regs-only': 1, 'nop-vs-insn': 1}
+psnDecTrySwapAddressSlots	276	SAMELEN	69	58	{'branch-diff-target': 6, 'other-op21': 5, 'other-op31': 5, 'dform-regs+imm': 3, 'opcode': 32, 'branch-same-target': 1, 'other-op11': 1, 'dform-regs-only': 2, 'nop-vs-insn': 2, 'dform-imm': 1}
+ilMarkInstructionRegistersUsed	400	SAMELEN	100	67	{'dform-regs+imm': 3, 'other-op31': 6, 'dform-regs-only': 9, 'dform-imm': 6, 'other-op21': 2, 'other-op11': 1, 'opcode': 37, 'branch-same-target': 3}
+scDumpShaderToStringImpl	60	SAMELEN	15	4	{'branch-same-target': 3, 'other-op19': 1}
+Compiler__getOrCreateSlotObject	124	SAMELEN	31	21	{'opcode': 2, 'other-op31': 2, 'dform-regs-only': 2, 'other-op11': 1, 'branch-same-target': 2, 'dform-regs+imm': 12}
+Block__accept	36	SAMELEN	9	2	{'opcode': 2}
+IfFooterStatic__accept	96	SAMELEN	24	15	{'other-op31': 2, 'nop-vs-insn': 1, 'dform-regs+imm': 2, 'opcode': 7, 'dform-regs-only': 3}
+IRInst__redirectDestThroughNewMov	136	SAMELEN	34	13	{'opcode': 8, 'branch-same-target': 2, 'other-op31': 1, 'dform-regs+imm': 2}
+ILReader__fetchToken	520	SAMELEN	130	122	{'opcode': 91, 'dform-regs+imm': 11, 'other-op31': 5, 'other-op11': 2, 'nop-vs-insn': 6, 'branch-diff-target': 4, 'branch-same-target': 2, 'dform-imm': 1}
+Block__initVectors	376	SAMELEN	94	89	{'dform-regs+imm': 13, 'other-op31': 3, 'dform-imm': 1, 'nop-vs-insn': 2, 'opcode': 65, 'dform-regs-only': 3, 'branch-diff-target': 1, 'branch-same-target': 1}
+Block__ctor_ea020	260	SAMELEN	65	62	{'opcode': 32, 'dform-regs+imm': 21, 'dform-regs-only': 3, 'other-op31': 1, 'dform-imm': 1, 'nop-vs-insn': 4}
+Block__ctor_ea148	260	SAMELEN	65	62	{'opcode': 32, 'dform-regs+imm': 21, 'dform-regs-only': 3, 'other-op31': 1, 'dform-imm': 1, 'nop-vs-insn': 4}
+IfHeader__ctor_ea530	140	SAMELEN	35	34	{'opcode': 26, 'other-op31': 1, 'dform-regs+imm': 5, 'dform-imm': 1, 'branch-diff-target': 1}
+IfHeader__ctor_ea600	140	SAMELEN	35	34	{'opcode': 26, 'other-op31': 1, 'dform-regs+imm': 5, 'dform-imm': 1, 'branch-diff-target': 1}
+BreakOrContinueBlock__ctor_eac08	88	SAMELEN	22	17	{'opcode': 13, 'other-op31': 1, 'dform-regs+imm': 1, 'nop-vs-insn': 2}
+BreakOrContinueBlock__ctor_eac60	88	SAMELEN	22	17	{'opcode': 13, 'other-op31': 1, 'dform-regs+imm': 1, 'nop-vs-insn': 2}
+Program__countInstructions	88	SAMELEN	22	13	{'dform-regs+imm': 2, 'dform-regs-only': 4, 'nop-vs-insn': 2, 'opcode': 1, 'branch-diff-target': 1, 'branch-same-target': 1, 'other-op31': 2}
+Program__emitClampPair	264	SAMELEN	66	47	{'opcode': 24, 'other-op31': 4, 'nop-vs-insn': 2, 'branch-same-target': 10, 'dform-regs+imm': 4, 'other-op63': 2, 'dform-regs-only': 1}
+IRInst__setHardwareRegisterAndAdd	44	SAMELEN	11	9	{'dform-regs-only': 2, 'opcode': 4, 'dform-regs+imm': 1, 'other-op31': 1, 'branch-same-target': 1}
+IRInst__setOperandRef	104	SAMELEN	26	10	{'opcode': 6, 'other-op31': 3, 'dform-regs-only': 1}
+Inst__nearestCommonAncestorBlock	120	SAMELEN	30	20	{'dform-regs+imm': 3, 'other-op31': 4, 'branch-same-target': 4, 'opcode': 7, 'dform-regs-only': 2}
+IRInst__getDefiningField128	168	SAMELEN	42	37	{'opcode': 25, 'other-op31': 3, 'branch-diff-target': 3, 'dform-regs-only': 1, 'nop-vs-insn': 4, 'dform-regs+imm': 1}
+IRLoadConst__ctor_109614	112	SAMELEN	28	26	{'opcode': 19, 'other-op31': 2, 'dform-imm': 1, 'dform-regs+imm': 3, 'branch-diff-target': 1}
+IRLoadConst__ctor_1096bc	112	SAMELEN	28	26	{'opcode': 19, 'other-op31': 2, 'dform-imm': 1, 'dform-regs+imm': 3, 'branch-diff-target': 1}
+Program__emitLoadVertexAttr	140	SAMELEN	35	26	{'other-op31': 9, 'dform-regs-only': 2, 'opcode': 8, 'dform-regs+imm': 1, 'other-op21': 1, 'branch-same-target': 5}
+OpcodeSetup__mode7	80	SAMELEN	20	6	{'opcode': 5, 'branch-same-target': 1}
+VReg__addUse	184	SAMELEN	46	42	{'opcode': 23, 'dform-regs+imm': 4, 'other-op31': 5, 'dform-imm': 2, 'branch-diff-target': 5, 'dform-regs-only': 1, 'nop-vs-insn': 2}
+VRegInfo__ctor_12379c	296	SAMELEN	74	71	{'opcode': 50, 'dform-regs-only': 5, 'dform-imm': 2, 'dform-regs+imm': 10, 'branch-same-target': 2, 'other-op31': 1, 'branch-diff-target': 1}
+VRegInfo__ctor_1238e8	296	SAMELEN	74	71	{'opcode': 50, 'dform-regs-only': 5, 'dform-imm': 2, 'dform-regs+imm': 10, 'branch-same-target': 2, 'other-op31': 1, 'branch-diff-target': 1}
+Physical__ctor_125c10	104	SAMELEN	26	23	{'opcode': 16, 'other-op31': 2, 'dform-regs+imm': 3, 'nop-vs-insn': 2}
+Physical__ctor_125c8c	104	SAMELEN	26	23	{'opcode': 16, 'other-op31': 2, 'dform-regs+imm': 3, 'nop-vs-insn': 2}
+IfHeader__swapArms	128	SAMELEN	32	17	{'opcode': 7, 'nop-vs-insn': 2, 'branch-same-target': 5, 'dform-regs+imm': 1, 'other-op21': 1, 'other-op31': 1}
+Program__mergeBlockWithSuccessor	248	SAMELEN	62	37	{'dform-regs+imm': 2, 'other-op31': 16, 'dform-imm': 2, 'branch-same-target': 12, 'dform-regs-only': 5}
+Array4__contains	48	SAMELEN	12	1	{'branch-same-target': 1}
+BitSet__testAnyLane	64	SAMELEN	16	1	{'branch-same-target': 1}
+RegAlloc__emitSpillReload	276	SAMELEN	69	45	{'dform-regs+imm': 4, 'other-op31': 10, 'branch-same-target': 4, 'dform-regs-only': 15, 'opcode': 11, 'other-op21': 1}
+Scheduler__insertOperandCopy	1396	SAMELEN	349	332	{'dform-imm': 2, 'nop-vs-insn': 1, 'dform-regs+imm': 25, 'opcode': 259, 'other-op31': 34, 'branch-diff-target': 9, 'dform-regs-only': 2}
+ResourceModel__vslot29	80	SAMELEN	20	5	{'branch-same-target': 3, 'opcode': 2}
+KeyLaneTable__hashByOpcode	48	SAMELEN	12	5	{'dform-regs-only': 2, 'other-op31': 3}
+ScopedExprTable__hashKey	168	SAMELEN	42	31	{'dform-regs+imm': 4, 'other-op31': 3, 'dform-regs-only': 2, 'opcode': 21, 'branch-diff-target': 1}
+SwizzleTable__hashKey	92	SAMELEN	23	16	{'dform-regs+imm': 1, 'opcode': 4, 'other-op31': 8, 'branch-same-target': 1, 'dform-regs-only': 1, 'branch-diff-target': 1}
+ValueKey__rowKnown	124	SAMELEN	31	24	{'opcode': 20, 'dform-regs-only': 1, 'dform-regs+imm': 2, 'branch-diff-target': 1}
+ValueKey__foldCompareLiterals	160	SAMELEN	40	28	{'dform-regs+imm': 2, 'other-op21': 1, 'other-op31': 2, 'dform-imm': 2, 'dform-regs-only': 4, 'branch-same-target': 2, 'opcode': 15}
+ValueKey__compareClassForValueNumber	56	SAMELEN	14	5	{'opcode': 2, 'dform-imm': 2, 'branch-same-target': 1}
+ValueKey__rangeClassForValueNumber	56	SAMELEN	14	5	{'opcode': 2, 'dform-imm': 2, 'branch-same-target': 1}
+Inst__writtenLanesAllMatchValue	128	SAMELEN	32	20	{'opcode': 6, 'other-op31': 3, 'dform-imm': 2, 'dform-regs+imm': 3, 'branch-same-target': 2, 'dform-regs-only': 3, 'other-op11': 1}
+ValueKey__commonLaneValue	204	SAMELEN	51	44	{'dform-regs+imm': 5, 'opcode': 31, 'dform-regs-only': 1, 'branch-same-target': 1, 'other-op31': 2, 'branch-diff-target': 4}
+ValueKey__sourcesEqualOnWrittenLanes	144	SAMELEN	36	23	{'opcode': 7, 'other-op21': 1, 'dform-imm': 2, 'dform-regs-only': 6, 'dform-regs+imm': 3, 'branch-same-target': 2, 'other-op31': 1, 'other-op11': 1}
+ValueKey__foldLaneToZeroIfSourcesCancel	144	SAMELEN	36	18	{'opcode': 2, 'other-op31': 3, 'dform-regs-only': 5, 'branch-same-target': 3, 'dform-imm': 2, 'other-op21': 2, 'dform-regs+imm': 1}
+ValueKey__allDotInputsConstant	360	SAMELEN	90	83	{'other-op31': 2, 'opcode': 66, 'nop-vs-insn': 1, 'dform-regs+imm': 7, 'branch-diff-target': 4, 'dform-regs-only': 2, 'dform-imm': 1}
+ValueKey__forwardSource3LaneIfEqual	196	SAMELEN	49	19	{'other-op31': 2, 'branch-same-target': 2, 'branch-diff-target': 7, 'dform-regs-only': 2, 'dform-regs+imm': 2, 'other-op21': 2, 'dform-imm': 2}
+ValueKey__forwardSelectedSourceBySign	232	SAMELEN	58	38	{'dform-regs+imm': 4, 'other-op31': 6, 'branch-same-target': 3, 'branch-diff-target': 5, 'dform-regs-only': 5, 'dform-imm': 4, 'other-op21': 3, 'opcode': 8}
+ValueKey__foldLaneToZeroIfOppositeNegates	148	SAMELEN	37	17	{'dform-regs+imm': 2, 'other-op31': 3, 'branch-same-target': 3, 'dform-regs-only': 2, 'dform-imm': 2, 'other-op21': 3, 'opcode': 2}
+ValueKey__forwardOtherSourceIfZero	240	SAMELEN	60	48	{'other-op31': 2, 'dform-regs-only': 3, 'opcode': 38, 'other-op11': 1, 'branch-diff-target': 2, 'branch-same-target': 1, 'dform-regs+imm': 1}
+ValueKey__forwardSource1LaneIfEqual	196	SAMELEN	49	24	{'other-op31': 3, 'branch-same-target': 2, 'branch-diff-target': 7, 'dform-regs-only': 5, 'other-op21': 4, 'opcode': 1, 'dform-imm': 2}
+ValueKey__forwardOperandByCompareToZero	252	SAMELEN	63	38	{'dform-regs+imm': 2, 'other-op31': 6, 'opcode': 9, 'branch-same-target': 7, 'dform-regs-only': 10, 'other-op11': 1, 'other-op7': 1, 'other-op21': 1, 'dform-imm': 1}
+ValueKey__foldDot4UnitVectorSource	332	SAMELEN	83	73	{'dform-regs+imm': 6, 'other-op31': 7, 'nop-vs-insn': 1, 'opcode': 47, 'branch-diff-target': 7, 'dform-imm': 3, 'branch-same-target': 1, 'dform-regs-only': 1}
+ValueKey__replaceWithSource2IfSourcesEqual23	136	SAMELEN	34	14	{'opcode': 2, 'other-op31': 4, 'branch-same-target': 3, 'dform-regs-only': 1, 'dform-imm': 2, 'other-op21': 2}
+ValueKey__replaceWithSource1IfSourcesEqual	136	SAMELEN	34	15	{'opcode': 2, 'other-op31': 4, 'branch-same-target': 4, 'dform-regs-only': 1, 'dform-imm': 2, 'other-op21': 2}
+ValueKey__foldMadZeroMultiplicand	164	SAMELEN	41	28	{'dform-regs+imm': 2, 'other-op31': 7, 'opcode': 8, 'dform-regs-only': 2, 'branch-same-target': 5, 'branch-diff-target': 3, 'other-op11': 1}
+ValueKey__replaceWithZeroIfSourcesEqual	156	SAMELEN	39	21	{'opcode': 2, 'other-op31': 4, 'dform-imm': 8, 'branch-same-target': 4, 'dform-regs-only': 1, 'other-op21': 2}
+ValueKey__foldOppositeNegatesToZero	156	SAMELEN	39	21	{'opcode': 2, 'other-op31': 4, 'dform-imm': 8, 'branch-same-target': 4, 'dform-regs-only': 1, 'other-op21': 2}
+ValueKey__foldMadByPlusMinusOne	280	SAMELEN	70	52	{'other-op31': 8, 'opcode': 24, 'nop-vs-insn': 2, 'dform-regs+imm': 2, 'branch-diff-target': 2, 'other-op11': 2, 'dform-regs-only': 5, 'dform-imm': 1, 'branch-same-target': 6}
+Inst__isMulDotWithinLimits	164	SAMELEN	41	29	{'dform-regs+imm': 5, 'other-op31': 2, 'nop-vs-insn': 1, 'opcode': 19, 'dform-regs-only': 1, 'branch-same-target': 1}
+Inst__r300ReassociateAddPair	1328	SAMELEN	332	290	{'opcode': 201, 'other-op31': 42, 'branch-diff-target': 6, 'dform-regs+imm': 5, 'branch-same-target': 24, 'dform-regs-only': 6, 'other-op21': 3, 'dform-imm': 3}
+KhanVs__vslot29_swapIfArmsWhenNotFlattenable	200	SAMELEN	50	34	{'dform-regs+imm': 2, 'other-op31': 10, 'dform-imm': 2, 'nop-vs-insn': 2, 'opcode': 1, 'branch-diff-target': 1, 'dform-regs-only': 6, 'branch-same-target': 10}
+R300SchedModel__vslot14	712	SAMELEN	178	174	{'dform-regs+imm': 9, 'opcode': 128, 'other-op31': 23, 'nop-vs-insn': 1, 'branch-diff-target': 6, 'dform-regs-only': 5, 'branch-same-target': 2}
+ConstantSlots__tryAssignSourceToBothHalves	1112	SAMELEN	278	207	{'dform-regs+imm': 6, 'other-op31': 27, 'opcode': 98, 'branch-diff-target': 13, 'other-op11': 9, 'dform-regs-only': 35, 'other-op21': 2, 'branch-same-target': 17}
+ConstantSlots__tryAssignSingle	300	SAMELEN	75	69	{'dform-regs+imm': 3, 'other-op21': 1, 'other-op31': 3, 'dform-imm': 4, 'other-op11': 1, 'branch-diff-target': 2, 'opcode': 55}
+R300SchedModel__vslot12	432	SAMELEN	108	89	{'dform-regs+imm': 3, 'opcode': 64, 'other-op31': 3, 'nop-vs-insn': 1, 'other-op11': 3, 'branch-diff-target': 7, 'branch-same-target': 4, 'dform-regs-only': 2, 'dform-imm': 2}
+TypedValueArray__init_193a8c	88	SAMELEN	22	13	{'opcode': 9, 'other-op31': 1, 'branch-diff-target': 2, 'dform-regs-only': 1}
+DListNode__clear	104	SAMELEN	26	20	{'opcode': 15, 'branch-diff-target': 1, 'other-op31': 3, 'dform-regs+imm': 1}
+R300MachineAssembler__vslot2_exceedsInstructionLimit	36	SAMELEN	9	2	{'other-op31': 1, 'other-op21': 1}
+R300MachineAssembler__setAlphaOpcode	644	SAMELEN	161	145	{'dform-regs+imm': 14, 'opcode': 112, 'nop-vs-insn': 2, 'branch-diff-target': 7, 'other-op11': 3, 'other-op31': 2, 'dform-imm': 5}
+R300MachineAssembler__resolveSourceRegister	188	SAMELEN	47	31	{'dform-regs+imm': 4, 'other-op31': 8, 'branch-same-target': 2, 'branch-diff-target': 5, 'dform-regs-only': 2, 'opcode': 10}
+R300MachineAssembler__setRgbOpcode	644	SAMELEN	161	145	{'dform-regs+imm': 14, 'opcode': 112, 'nop-vs-insn': 2, 'branch-diff-target': 7, 'other-op11': 3, 'other-op31': 2, 'dform-imm': 5}
+R300MachineAssembler__emitTexRecord	692	SAMELEN	173	127	{'other-op31': 18, 'opcode': 75, 'dform-regs+imm': 14, 'branch-same-target': 5, 'dform-regs-only': 5, 'other-op21': 1, 'other-op7': 2, 'dform-imm': 5, 'branch-diff-target': 2}
+R300VMachineAssembler__vslot15_assembleUnlessConstantMove	156	SAMELEN	39	24	{'dform-regs+imm': 2, 'other-op31': 11, 'opcode': 5, 'dform-imm': 3, 'branch-same-target': 1, 'dform-regs-only': 2}
+R300VMachineAssembler__vslot24_assembleWithTarget	104	SAMELEN	26	8	{'branch-same-target': 1, 'opcode': 4, 'other-op31': 3}
+R300VMachineAssembler__vslot40_endControlFlowBlock	168	SAMELEN	42	29	{'dform-regs+imm': 2, 'other-op31': 5, 'branch-same-target': 4, 'dform-regs-only': 14, 'branch-diff-target': 1, 'other-op21': 1, 'opcode': 2}
+R520VMachineAssembler__vslot32_assembleWithPredicateClear	184	SAMELEN	46	30	{'dform-regs+imm': 2, 'opcode': 9, 'other-op31': 9, 'nop-vs-insn': 2, 'dform-regs-only': 4, 'other-op11': 1, 'branch-same-target': 3}

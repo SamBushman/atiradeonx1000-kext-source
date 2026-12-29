@@ -1,0 +1,4 @@
+#corpus	function	verdict	seconds	callees	callee_condition	detail	battery
+GLDriver	evsAppendInstruction	UNKNOWN	92.47	<indirect>,_memcpy	import _memcpy: identical stub semantics; indirect call target compared by value	row timeout 90s	-
+GLDriver	evsEncodeDestination	UNKNOWN	0.00	<indirect>,_memcpy	import _memcpy: identical stub semantics; indirect call target compared by value	loop structure: not exactly one header on each side (1/0)	-
+GLDriver	evsEncodeSource	UNKNOWN	0.00	<indirect>,_memcpy	import _memcpy: identical stub semantics; indirect call target compared by value	loop structure: not exactly one header on each side (1/0)	-
