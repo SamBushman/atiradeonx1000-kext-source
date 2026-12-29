@@ -1,0 +1,10 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict	lines(trials,stock0,rotDT,rotboth)
+_glViewport_Exec	300	293	293	0	300	293	15/15	-	fail	300,293,300,293
+_glDisableVertexAttribARB_Exec	300	272	300	0	300	300	14/14	-	fail	300,300,300,300
+_glBlendFunc_Exec	300	256	300	0	300	300	17/17	-	fail	300,300,300,300
+_glGetVertexAttribPointervARB_Exec	300	203	300	0	300	300	8/8	-	fail	300,300,300,300
+_glMapGrid1f_Exec	300	300	300	0	300	300	9/9	-	fail	300,300,300,300
+_glBlendEquationSeparateEXT_Exec	300	288	300	0	300	300	17/17	-	fail	300,300,300,300
+_glMapGrid1d_Exec	300	300	300	0	300	300	9/9	-	fail	300,300,300,300
+_glActiveStencilFace_Exec	300	277	300	0	300	300	8/8	-	fail	300,300,300,300
+_glMapGrid2f_Exec	300	300	300	0	300	290	10/10	-	fail	300,300,300,290
