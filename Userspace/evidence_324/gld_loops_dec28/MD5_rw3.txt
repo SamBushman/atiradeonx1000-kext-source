@@ -1,0 +1,3 @@
+a9a0f33114035dcf542063f513697d6d  ledger_rw3_BitSet__clearAllWords.tsv
+8f327a8f86efe6366931ea108af9803c  blocks_rw3_clearAllWords.tsv
+db587240d3584b7970ea3a4be8469a15  auto_gld_loops_v4.spec
