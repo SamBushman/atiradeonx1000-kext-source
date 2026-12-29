@@ -2,7 +2,7 @@
 """G Dec 29: for every GLEngine/VA ledger row with head_status 'identical' (credited on an older image), compare the function body in each credited non-head image
 with the body at the ledger head_addr in the current head: (1) strict word-for-word (proof_static.py IDENT / IDENT-DATAREF / DIFF, branch displacements normalised),
 (2) for DIFF: masked instruction compare (mnemonic + registers + small immediates; numbers >=3 hex digits / >=4 decimal digits and symbolic names masked, like
-image_function_diff.py) listing the first differing pair. Images: ea5fcb98, 3b8fd502 (GLEngine), 76ef8913 (VA); 3e00644a not available -> UNAVAILABLE-IMAGE."""
+image_function_diff.py) listing the first differing pair. Images: ea5fcb98, 3b8fd502 (GLEngine), 76ef8913 (VA); 3e00644a = G5 ~/rung3/gleng_b12a5097/gleng_link/GLEngine_rebuilt (commit b12a50979), wr_imgs/gleng_3e00644a."""
 import sys,re,csv
 sys.path.insert(0,'/home/sam/g5logs/g181/emu')
 import emurun as e
