@@ -1,0 +1,24 @@
+# Why the f1bits knob-off run (j532) differs from j518 in dg= and in one rot trial (G, Dec 29 04:58 G5)
+Static analysis only (source, nm, otool on the G5 binaries); no new native run.
+
+## 1. Layout: yes, the f1bits binaries have a different code/data layout from the deployed ones
+| binary | md5 | size | _gs_q0 | _main | _gs_qtab |
+|---|---|---:|---|---|---|
+| deployed fnfuzz_cov (proof_h/cov, Dec 15) | 2c4b2106 | 115144 | 0xb7c0 | 0x13b0c | 0x194dc |
+| rebuild of the UNPATCHED source (orig_cov, my gcc -std=gnu99 -O1) | 8b341b87 | 115144 | 0xb7e0 | 0x13b2c | 0x194dc |
+| fnfuzz_cov_f1bits (patched, knob off) | a4a73884 | 115164 | 0xb6e0 | 0x13a68 | 0x194dc |
+| deployed fnfuzz_F344b (fnf_F) | 1d1160c3 | 109164 | 0xbfd8 | 0x13cb4 | 0x181d4 |
+| rebuild of the unpatched F344b source (orig_F344b) | caf16bdd | 110692 | 0xaf00 | 0x12bac | 0x184d4 |
+| fnfuzz_F344b_f1bits (patched, knob off) | 9a349d5d | 110712 | 0xae20 | 0x12b08 | 0x184d4 |
+Source diff of the patch (f1bits.patch md5 8c5009de; sources fnfuzz_cov.c c627b717 -> fnfuzz_cov_f1bits.c 399ddd56, fnfuzz_F344b.c fd94627d -> fnfuzz_F344b_f1bits.c d4a1545d): one new static int (f1bits), one getenv, one `return a->f1 == b->f1` line in same(), and the AT/DT printf wrapped (an extra 64-byte local). It touches no arena size (ARENA default 0x20000, ARENA_KB unchanged), no digest code, no struct. The layout change comes from the compiler: even the unpatched source rebuilt with my flags differs from the deployed binary (F344b: 109164 vs 110692 bytes; the deployed F344b was built with different flags/toolchain than the one on the G5 now; its source in the repo is not the exact one, either, for cov17 the source was not found), and the small patch shifts every later function again.
+
+## 2. What feeds the digest (fnfuzz_cov.c lines 361-370, 97-99, 625)
+- The digest is an FNV over EVERY 32-bit word of the arena (line 364), except that a word is replaced by a constant when it is a stack address (0xbf000000..0xc0000000), when it lies in an address range of the stock or rebuilt dylib (`in_image`, ranges from `image_ranges` of the two images only), or equals the child's pid (MASKPID). Nothing normalises an address inside the harness's own text/data.
+- `fnq OFF IDX V..` (spec_gleng7_g1.spec line 17: `fnq 0x4884 0 0 1` in R_CTX, used by every row except IsIndex) writes `gs_qtab[IDX]` (line 625), i.e. the ADDRESS OF A HARNESS FUNCTION (`gs_q0`), into the arena at ctx+0x4884. That word is hashed raw. Its value is 0xb7c0 (deployed cov), 0xb6e0 (f1bits cov), 0xbfd8 (deployed F344b), 0xae20 (f1bits F344b). So every arena digest of a row whose spec sets an fnq slot changes with the harness build. IsIndex (no graph spec, plain int argument, no arena object) is the only row with the same digest: exactly what j532 shows (6 of 7 differ, IsIndex line identical). Inside one run both images see the same word, so stock-vs-head and stock-vs-rot comparisons stay valid (that is why verdicts, DT sets and head/same results are unchanged); only the absolute dg= value differs between runs from different harness builds.
+- Not in the digest: the f1 value, nor anything the patch adds.
+
+## 3. The _glRasterPos4fv_Comp rot trial 223 (stock st=0 | rebuilt st=0, dg 5c7245cc/7eb9f4ac in j518; stock st=0 | rebuilt st=11 in knob-off)
+Args are identical (50001000 5003ec7c 411 1f73679 fffffff7). It is a rot (wrong-partner) trial, a DT in both runs, so verdicts do not change. The only input that differs between the two runs for this trial is the harness build, i.e. the word at ctx+0x4884 (0xbfd8 vs 0xae20) and the unrelated stack/data placement of the harness. Rot trials run a function with another row's argument shape, so code that treats ctx+0x4884 or neighbours as data/pointers can take a different path depending on that value; the harness also records uninitialised-stack sensitivity (line 1157, RUNINIT) that depends on the stack residue left by the harness's own frames, which also changes with a different build. Both are layout effects; I cannot tell which one from the source alone, and the emulator does not model the harness's addresses. So: the st=11 flip is CONSISTENT WITH a layout effect (value of a harness-address word / stack residue) and is not caused by the patch logic (the patch only runs after the child's result is back). It is not PROVEN to be that. A decisive native control, if the coordinator wants one (one 7-row run each, small): rerun the knob-off binary (determinism: same flip again?) and run orig_cov/orig_F344b (a third layout: the trial-223 outcome should vary with the layout word, deployed 0xbfd8 / orig 0xaf00 / f1bits 0xae20).
+
+## 4. Consequences for credit
+j518 stays valid as run (deployed binaries, md5-pinned). The f1bits knob-on runs are valid inside themselves (stock and head see the same harness words) but not byte-comparable to j518. No ledger change.
