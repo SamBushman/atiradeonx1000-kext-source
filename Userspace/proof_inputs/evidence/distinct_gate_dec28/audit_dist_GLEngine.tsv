@@ -1,0 +1,4 @@
+#run	row	current_state	trials(lines/distinct)	stock0(lines/distinct)	rotboth(lines/distinct)	have_rot
+h7_f433a_02	_glOrtho_Exec	VERIFIED-DIFFERENTIAL	200/100	122/61	20/10	y
+gleng_h7_gle	_gleMap1ColordLoad	NOT-ESTABLISHED	200/100	38/19	0/0	n
+gleng_rr_g1_b12	_glePolyArea	NOT-ESTABLISHED	200/100	26/13	0/0	n

@@ -1,0 +1,2 @@
+#corpus	function	run	detail (lines/distinct; gates stock-normal>=20, rot both-normal>=20, trials>=50)
+GLEngine	_glOrtho_Exec	h7_f433a_02	trials 200/100, stock-normal 122/61, rot both-normal 20/10 (modes 0/1 identical args): rot both-normal distinct 10 < 20

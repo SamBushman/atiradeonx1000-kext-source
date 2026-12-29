@@ -235,6 +235,13 @@ def main():
             _q = _l.rstrip('\n').split('\t')
             if _l.startswith('#') or len(_q) < 4: continue
             SUPR[(_q[0], _q[1], _q[2])] = _q[3]
+    LOWD = {}   # coordinator ruling Dec 28: every gate threshold counts DISTINCT trial ids (two modes with identical args = one trial); (corpus, function, run) whose distinct counts fall below a gate: run credit refused -> COVERED-LOW-TRIALS unless another run closes the row (low_distinct_runs.tsv, made by h7/distinct_audit.py)
+    _ld = os.path.join(PI, 'low_distinct_runs.tsv')
+    if os.path.exists(_ld):
+        for _l in open(_ld):
+            _q = _l.rstrip('\n').split('\t')
+            if _l.startswith('#') or len(_q) < 4: continue
+            LOWD[(_q[0], _q[1], _q[2])] = _q[3]
     _pp = os.path.join(PI, 'gleng_per_trial_credit.tsv')
     if os.path.exists(_pp):
         for _l in open(_pp):
@@ -584,6 +591,10 @@ def main():
                     f['tags'].add('UNCOVERED')
                     f['notes'].append('run %s: stock differs from its own byte copy on this row (control-limited): the test cannot see a rebuilt defect here' % run_id)
                     f['evid'].append(ref)
+                if (corpus, nm, run_id) in LOWD:
+                    f['notes'].append('run %s: distinct-trial gate not met (%s): run credit refused, COVERED-LOW-TRIALS pending a higher-trial rerun' % (run_id, LOWD[(corpus, nm, run_id)])); f['evid'].append(ref)
+                    f['tags'].add('COVERED-LOW-TRIALS')
+                    continue
                 if (corpus, nm, run_id) in SUPR:
                     f['notes'].append('run %s superseded: %s' % (run_id, SUPR[(corpus, nm, run_id)])); f['evid'].append(ref)
                     continue
