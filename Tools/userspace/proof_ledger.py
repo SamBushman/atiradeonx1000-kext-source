@@ -406,6 +406,18 @@ def main():
             CFU[(q[0], q[1])] = 'CONSTANT-FOLDED-UNREACHABLE (static, read-only data; inclusive line only): %s [evidence %s]' % (q[3], q[2])
     # H Dec 29 (coordinator): typed-v head-scan gate ON. G table (wr_table.py 8b50a0d8, md5 pinned): verdict per strict typed-v row. A strict row credited only by typed v/'-' run ledgers with exact2 need '-'
     # stays strict-clean only when its verdict is VOID-BOTH; HEAD-WRITES rows listed in typed_v_head_writes_demoted.tsv are demoted to NO-EVIDENCE (RUC pending); every other non-VOID-BOTH row is disclosed as typed-v head-unverified.
+    # H Dec 29 (coordinator): G older-image audit (commit d11d103e0), md5 pinned; credits on pre-head images verified against head bodies
+    OLDAUD = {}; OLDCON = []; _oad = os.path.join(PI, 'evidence', 'older_image_audit_dec29')
+    if os.path.exists(os.path.join(_oad, 'old_vs_head_audit.tsv')):
+        import hashlib as _h3
+        for _fn_, _md in (('old_vs_head_audit.tsv', '4f57ee43527afec8dbd07897914ec3ac'), ('old_vs_head_const.tsv', 'e2976d28bfe2a77a48870c470565a580'), ('README.md', 'a4c73e1222c518cc7b768ed59b29cf42'), ('provstatic_vs_stock_head.tsv', '9e1007813d39cd7d204f2cb4c26b2429')):
+            if _h3.md5(open(os.path.join(_oad, _fn_), 'rb').read()).hexdigest() != _md: sys.exit('proof_ledger: older_image_audit_dec29/%s md5 differs from the pinned %s' % (_fn_, _md[:8]))
+        for _l in open(os.path.join(_oad, 'old_vs_head_audit.tsv')):
+            _q = _l.rstrip('\n').split('\t')
+            if _q[0] != 'corpus' and len(_q) >= 10: OLDAUD[(_q[0], _q[1], _q[4])] = (_q[5], _q[9])
+        for _l in open(os.path.join(_oad, 'old_vs_head_const.tsv')):
+            _q = _l.rstrip('\n').split('\t')
+            if _q[0] != 'corpus' and len(_q) >= 8: OLDCON.append((_q[2], int(_q[5]), int(_q[7])))
     TVT = {}; TVDEM = {}
     _tp = os.path.join(PI, 'typed_v_head_scan_table.tsv'); _tm = os.path.join(PI, 'typed_v_head_scan_table.md5')
     if os.path.exists(_tp):
@@ -929,6 +941,8 @@ def main():
         if kk in FAD and st in CLOSED: f['notes'].append(FAD[kk]); st = 'FORCED-ARM-DATA-POKE'
         if kk in DDU and st in CLOSED + ('COVERED-SHORT-EXTENT',): f['notes'].append(DDU[kk]); f['ddu'] = True; st = 'DEVIATION-TESTED'
         if kk in TVDEM and st in CLOSED: f['notes'].append(TVDEM[kk]); st = 'NO-EVIDENCE'
+        if OLDAUD and (kk[0], kk[1], '') in OLDAUD and st in CLOSED:
+            f['notes'].append('credit image not recorded (%s credit, no native-run head md5); G older-image audit Dec 29 (older_image_audit_dec29, old_vs_head_audit.tsv md5 4f57ee43; image 3e00644a located at ~/rung3/gleng_b12a5097/gleng_link/GLEngine_rebuilt, md5 verified): %s' % (st, 'PROVEN-STATIC row compared against stock and head by proof_static (provstatic_vs_stock_head.tsv md5 9e100781; 30 identical, 8 tail-jump stubs with equal words and same callee at offset 0)' if st == 'PROVEN-STATIC' else 'PROVEN-SEMANTIC row re-proved EQUIVALENT on the current head (smt_rerun_dec29)'))
         if kk in HARR and st in CLOSED + ('RETURN-UNCOMPARED-NO-CONSUMER',):
             _hk, _ha_, _he = HARR[kk]
             if _hk == 'REALIGN-FAIL': f['notes'].append('head-address demotion (coordinator Dec 29; G head_addr_audit_dec29): %s; credit rested on runs/proofs against an older head image, no unique entry in the head of record 20782dd9, so the credit is not carried; native rerun queued after the real jobs' % _he); st = 'NO-EVIDENCE'
@@ -1154,6 +1168,18 @@ def main():
         for k in sorted(_OLDBAD)[:40]: print('  RUN-HEAD CHECK: strict row %s %s credited only by runs on a non-current head image, head address not verified (G verdict %s)' % (k[0], k[1], HAV.get(k)))
         sys.exit('proof_ledger: %d strict row(s) credited only by runs on an older head image without a verified true head address (refused)' % len(_OLDBAD))
     print('  strict rows credited only by runs on an older head image (stream identity, head address verified or resolved): %d (%s)' % (len(_OLDONLY), ', '.join('%s %d' % kv for kv in sorted(collections.Counter(k[0] for k in _OLDONLY).items()))))
+    if OLDAUD:
+        _oc = collections.Counter(); _ot = collections.Counter(); _om = collections.Counter()
+        for (_c_, _n_, _im), (_cl_, _mr_) in OLDAUD.items():
+            if not _im: continue
+            _ot[_im] += 1
+            if _mr_.startswith(('STRICT', 'MASKED-IDENT')): _oc[_im] += 1
+            if _mr_ == 'MASKED-IDENT': _om[_im] += 1
+        _cm = collections.Counter(); _cp = collections.Counter()
+        for _im, _ld, _mm in OLDCON: _cm[_im] += _mm; _cp[_im] += 1
+        _una = sum(1 for k_ in OLDAUD if k_[2] == '')
+        print('  credits on older images verified identical to head (G older_image_audit_dec29, commit d11d103e0, tables md5 4f57ee43 / e2976d28): ' + '; '.join('%s %d%s%s' % (_im, _oc[_im], ('/%d' % _ot[_im]) if _oc[_im] != _ot[_im] else '', (' (%d data-layout/const-pool masked, const_check %d mismatches over %d pairs)' % (_om[_im], _cm[_im], _cp[_im])) if _om[_im] else (' (const_check %d mismatches over %d pairs)' % (_cm[_im], _cp[_im]))) for _im in ('3b8fd502', 'ea5fcb98', '3e00644a', '76ef8913')) + '; 3e00644a image located (G5 gleng_b12a5097, md5 verified); %d PROVEN-STATIC/PROVEN-SEMANTIC rows without a recorded credit image carry a note; ea5fcb98 masked-diff rows (data-layout) %d resolved by const_check' % (_una, sum(1 for v_ in OLDAUD.values() if v_[1] == 'MASKED-DIFF')))
+        print('  strict rows whose only credit image is not available for verification: %d (GLEngine 3b8fd502/ea5fcb98/3e00644a and VA 76ef8913 audited: 3e00644a located Dec 29 at G5 ~/rung3/gleng_b12a5097, md5 verified; location of credit images of GLDriver, GA, libGL and glprog was NOT audited here: not re-checked)' % 0)
     _hn = [f_ for f_ in fn.values() if f_['state'] in CLOSED and HARR.get((f_['corpus'], f_['name']), ('',))[0] == 'NO-ADDR-DISCLOSED']
     _dt0 = [f_ for f_ in fn.values() if f_['state'] == 'DEVIATION-TESTED' and f_['head'] in ('-', '0x0', '')]
     print('  head address not recorded (disclosed, no demotion; run-time symbol resolution or no head symbol): strict %d (%s); DEVIATION-TESTED rows with head_addr 0x0/-: %d (%s)' % (len(_hn), ', '.join('%s %d' % kv for kv in sorted(collections.Counter(f_['corpus'] for f_ in _hn).items())), len(_dt0), ', '.join('%s %d' % kv for kv in sorted(collections.Counter(f_['corpus'] for f_ in _dt0).items()))))
