@@ -1,0 +1,1 @@
+_glTranslate_Exec (typed d, ARENA 256, ctx spec): 300 trials, 207 real DT, all in mode 1, all f1-only: stock f1 and rebuilt f1 differ, r3/st/dg equal (e.g. trial 0: stock f1=c019000000000000, rebuilt f1=3f329cbac0000000). Not credited; classification is G's. Run vs equal-tag repeat byte-identical (head/same/rot).

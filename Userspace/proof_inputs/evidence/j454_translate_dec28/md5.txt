@@ -1,0 +1,6 @@
+341dda95fdf8063a56ba5e81bb1cbe32  h7_f454_ta/head.out
+341dda95fdf8063a56ba5e81bb1cbe32  h7_f454_tb/head.out
+8a41d5ff6f5fe6a5f1ce2e213716a650  h7_f454_ta/same.out
+8a41d5ff6f5fe6a5f1ce2e213716a650  h7_f454_tb/same.out
+e1f88dac2c896266ab455f6be60cd8e5  h7_f454_ta/rot.out
+e1f88dac2c896266ab455f6be60cd8e5  h7_f454_tb/rot.out
