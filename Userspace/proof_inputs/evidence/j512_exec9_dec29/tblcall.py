@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """tblcall.py (fork H, Dec 29): independent dispatch-table consumer scan. usage: tblcall.py IMG
-Pass 1: every `lwz rX,0x4680|0x4684(rB)` (table pointer loads from ctx).  Pass 2: following instructions (window 24, same straight-line block, tracking rX and copies by mr/or) that load `lwz rY,disp(rX)`; then whether rY is moved to CTR (mtctr rY) within 8 instructions = an indirect call/branch THROUGH A TABLE SLOT.  Prints every such site with disp and whether disp is one of the 9 audited slots."""
+Pass 1: every `lwz rX,0x4680|0x4684(rB)` (table pointer loads from ctx).  Pass 2: following instructions (window 40 instructions, stops only at an unconditional b / blr / bctr, tracking rX and mr copies) that load `lwz rY,disp(rX)`; then whether rY is moved to CTR (mtctr rY) within 9 instructions = an indirect call/branch THROUGH A TABLE SLOT.  Prints every such site with disp and whether disp is one of the 9 audited slots."""
 import sys,re
 sys.path.insert(0,'/home/sam/g5logs/g181/emu')
 import emurun as e
