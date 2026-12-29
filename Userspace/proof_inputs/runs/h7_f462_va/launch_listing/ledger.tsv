@@ -1,0 +1,7 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+46022	_glDrawElements_IMM_Exec	a899c	be9c0	136	iiiii	v
+46032	_glDrawElementArrayAPPLE_Exec	a9db0	bfb70	84	iiii	i
+46024	_glDrawElements_VAR_Exec	a8aac	beb40	136	iiiii	v
+46004	_glProgramLocalParameter4fvARB_Exec	260fc	293e0	344	iiip	i
+46025	_glDrawElements_CVA_Exec	a8b34	bebe0	136	iiiii	v
+46012	_glConvolutionParameterfv_Exec	69828	75960	324	iiip	d
