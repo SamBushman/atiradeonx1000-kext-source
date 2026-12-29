@@ -1275,6 +1275,11 @@ def main():
             if _ts <= {'d'}: _donly[_f['corpus']] = _donly.get(_f['corpus'], 0) + 1
     _DTOL = 'strict rows whose credit rests on typed-d runs (f1 compared with 1e-5 RELATIVE tolerance, not bit equality; disclosure only, no demotion; coordinator Dec 29; count derived by the generator from the per-run ledger ret types of each row credit runs (Tools/userspace/h7_tools/count_typed_d.py on PROOF_DUMP_STRICT_RET) and independently reproduced by G from runs.tsv + run ledgers + ledger run tags (53: GLEngine 52, GLDriver 1; G first parse gave 45 from a tag-regex bug); the 49 only-d figure was not recomputed by G): %d (%s); of which every typed credit run is d: %d (%s)' % (sum(_dany.values()), ', '.join('%s %d' % kv for kv in sorted(_dany.items())), sum(_donly.values()), ', '.join('%s %d' % kv for kv in sorted(_donly.items())))
     print('  ' + _DTOL)
+    # H Dec 29 (coordinator): per-row disclosures for rows whose credit was earned on an older image and whose head rerun shows a problem under classification (disclosure only, no demotion)
+    _hd = os.path.join(PI, 'head_rerun_disclosures.tsv')
+    _HRD = [l.rstrip('\n').split('\t') for l in open(_hd) if l.strip() and not l.startswith('#')] if os.path.exists(_hd) else []
+    _HRDT = 'head-rerun disclosures (credit earned on an older image; head rerun shows an unresolved issue; disclosure only, no demotion; head_rerun_disclosures.tsv): %d%s' % (len(_HRD), (' (' + '; '.join('%s %s: %s' % (r_[0], r_[1], r_[2]) for r_ in _HRD) + ')') if _HRD else '')
+    print('  ' + _HRDT)
     _pubruc = sorted('%s, %d blocks' % (f['name'], f['pub']) for f in fn.values() if f['state'] == 'RETURN-UNCOMPARED-NO-CONSUMER' and f.get('pub'))
     print('  proven-unreachable (RUC rows; inclusive only, credit RELIES on the excluded blocks; coordinator Dec 29): %d%s' % (len(_pubruc), (' (' + '; '.join(_pubruc) + ')') if _pubruc else ''))
     print('  proven-unreachable (strict rows) -- strict rows with proven-unreachable block exclusions (coordinator Dec 28; static proof + independent re-verification + dead in stock): %d%s' % (len(_pubrows), (' (' + ', '.join(_pubrows) + ')') if _pubrows else ''))
@@ -1342,6 +1347,7 @@ def main():
     L.append('**Typed-v head-unverified (strict, not strict-clean; exact2 need - but G head-scan verdict not VOID-BOTH): %d (%s).**\n' % (len(_hu), ', '.join('%s %d' % kv for kv in sorted(_hu_why.items()))))
     L.append('**' + _SWRV[0].upper() + _SWRV[1:] + '.**\n')
     L.append('**' + _DTOL[0].upper() + _DTOL[1:] + '.**\n')
+    L.append('**' + _HRDT[0].upper() + _HRDT[1:] + '.**\n')
     L.append('**%d of %d functions closed (%.1f%%)** = PROVEN-STATIC + PROVEN-SEMANTIC + VERIFIED-DIFFERENTIAL + DOCUMENTED-DEVIATION + INTEGRATION-COVERED.\n' % (closed, total, 100.0 * closed / total))
     _ga = _gb = 0
     _hp = os.path.join(PI, 'head_pairing.tsv')

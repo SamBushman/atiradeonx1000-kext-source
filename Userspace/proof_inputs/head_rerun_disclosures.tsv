@@ -1,0 +1,2 @@
+# corpus	function	disclosure
+GLEngine	_glTexGeni_Comp	credit on older image; head rerun j543 (h7_f543_ring_d_a/b, 6a22a35c) shows digest nondeterminism in stock itself (trial 173 stock dg c4ac9f2d vs stock-copy 72225d1a; trial 145 stock SIGALRM only), under classification by G (coordinator Dec 29)
