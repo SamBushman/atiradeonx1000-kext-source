@@ -24,3 +24,16 @@ Binaries: G f1bits builds fnfuzz_cov_f1bits a4a73884 / fnfuzz_F344b_f1bits 9a349
 Verdict-level match with j518 (h7_f518_gleng7_i_a): head 0 DT, same 0 DT, rot the same 2270 DT trials (same set of row/trial/mode). Knob-off a vs b byte-identical on head/same/rot.
 NOT byte-level: per-trial arena digests (dg=) differ from j518 for 6 of 7 rows (only _gleIsIndex identical); one rot trial differs beyond the digest (_glRasterPos4fv_Comp trial 223: rebuilt st=11 in the f1off run vs st=0 in j518; DT in both). Stock and rebuilt digests agree within each run, so a stock-vs-head bit comparison within one binary is internally valid, but the f1bits binary does not reproduce the deployed fnfuzz_cov / F344b behaviour exactly. Cause not established (G asked).
 G's explanation of the digest/layout difference: Userspace/evidence_324/f1bits_dec29/KNOBOFF_NOTE.md (G commit 7ce0b960a, md5 a06db8ba22a6cc406a4601489dd12a04): static analysis only; f1bits patch adds one static/getenv/return line and does not touch the arena or digest; layout differs because of the build (e.g. _gs_q0 at 0xb7c0 deployed cov, 0xb7e0 unpatched rebuild, 0xb6e0 f1bits cov); `fnq 0x4884 0 0 1` writes the harness address gs_q0 into ctx+0x4884 which is hashed raw (only _gleIsIndex, no spec, matches); trial 223 flip is consistent with layout but not proven. Coordinator GO Dec 29 for the decisive control: j536 (knob-off repeat h7_f536_gleng7_f1off2_i_a; third layout orig_cov 8b341b87 / orig_F344b caf16bdd, h7_f536_gleng7_orig_i_a). Table of trial-223 outcomes across layouts to be added when j536 lands.
+
+## Addendum (G5 Dec 29 06:03): j536 layout control, `_glRasterPos4fv_Comp` trial 223, rot leg (a legs)
+Rot leg = the row's ledger address replaced by the partner's head address; "rebuilt" below is the partner function at its head address, stock side is the row's stock function. Args 50001000 5003ec7c 411 1f73679 fffffff7 in every run. mode 0 line shown.
+
+| run | harness layout | stock | rebuilt/partner side |
+|---|---|---|---|
+| j518 h7_f518_gleng7_i_a | deployed binaries (fnfuzz_F344b 1d1160c3) | st=0 r3=5000a624 dg 5c7245cc | st=0 r3=5000a624 dg 7eb9f4ac (DT: digest only) |
+| j532 h7_f532_gleng7_f1off_i_a | f1bits build, knob off | st=0 dg f261c6b0 | st=11 r3=0 dg 721b0281 |
+| j532 h7_f532_gleng7_f1off_i_b | f1bits build, knob off | st=0 dg f261c6b0 | st=11 r3=0 dg 721b0281 |
+| j536 h7_f536_gleng7_f1off2_i_a | f1bits build, knob off (repeat) | st=0 dg f261c6b0 | st=11 r3=0 dg 721b0281 |
+| j536 h7_f536_gleng7_orig_i_a | unpatched rebuild (orig_F344b caf16bdd) | st=0 dg 2ffdc3bf | st=11 r3=0 dg 8e7db515 |
+
+All five runs are DT on this trial (so the rot-leg DT trial set is the same). The deployed binary gives a digest-only DT with the partner exiting normally; all three rebuilt harness layouts (f1bits knob off twice, unpatched orig) give st=11 on the partner side. The status flip is therefore a harness-binary-layout effect (the stock-side digest also differs between layouts), not the f1 knob: f1off and f1off2 are byte-identical to each other, and orig, which has no f1 code at all, shows the same st=11. Rot is a control leg; it does not enter any credit decision. Data: x536 outputs in G5 ~/rung3/gleng_pt/h7_f536_*.
