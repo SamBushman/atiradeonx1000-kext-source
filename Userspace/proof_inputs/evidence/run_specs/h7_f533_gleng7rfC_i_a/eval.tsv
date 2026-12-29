@@ -1,0 +1,3 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict	lines(trials,stock0,rotDT,rotboth)
+_gleIsIndex	300	0	300	0	300	300	1/1	-	PASS	300,300,300,300
+_gleDrawPixelsFastPickTextureType	300	0	300	0	300	300	7/8	c96a4	fail	300,300,300,300

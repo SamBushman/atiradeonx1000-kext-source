@@ -1,0 +1,46 @@
+# spec_gleng7_g1 (G, Dec 29): GLEngine dash168 batch 1 (ctx type reused from spec_j504ruc_g1). word-aligned picks, <=8 values per field pick/fnq.
+type R_OBJ 0x400
+  randfill 0 0x400 0x1000
+type R_IDX 0x400
+  randfill 0 0x400 0x1000
+type R_BUF 0x1000
+  randfill 0 0x1000 0x1000
+  set 0x10 0
+  ptr 0x14 R_IDX 100
+  set 0x18 0x100
+type R_CTX 0x8600
+  randfill 0 0x8600 0x1000
+  randfill 0x543c 0x1000 1
+  u8 0x85a4 0 0
+  pick 0x4858 0 1 0 1
+  pick 0x485c 0 1 0 1
+  fnq 0x4884 0 0 1
+  pick 0x4a10 0xffff0000 0x80000000 0xffff0000 0xffff0000 0x00010000
+  pick 0x7574 0 0 0 1 0x500
+  pick 0x5408 0 0 1 2
+  pick 0x53d4 0 1 2 3 0 1 0 1
+  pick 0x4df8 0 0x01000000 0x02000000 0 0x01000000 0 0 0x03000000
+  ptr 0x468c R_OBJ 100
+  ptr 0x4a60 R_OBJ 100
+  ptr 0x744c R_OBJ 80
+  ptr 0x4854 R_OBJ 100
+  ptr 0x53e8 R_BUF 100
+  set 0x53fc 0x800
+  pick 0x5400 0x20 0x40 0x60 0x80 0x20 0x40 0x100 0x200
+func _glEndList_Exec
+  arg 0 ptr R_CTX
+func _glFinishFenceAPPLE_Exec
+  arg 0 ptr R_CTX
+  arg 1 pick 0 1 2 0x10 0xffffffff
+func _glRasterPos4fv_Comp
+  arg 0 ptr R_CTX
+func _glTexGenfv_Comp
+  arg 0 ptr R_CTX
+  arg 1 pick 0x2000 0x2001 0x2002 0x2003 0 1
+  arg 2 pick 0x2500 0x2501 0x2502 0x8512 0x8513 0x2000 0 1
+func _glVertexAttrib4NubvARB_Exec
+  arg 0 ptr R_CTX
+  arg 1 pick 0 1 2 5 0xf 0x10 0xffffffff 0x7fffffff
+func _glVertexAttrib4NusvARB_Exec
+  arg 0 ptr R_CTX
+  arg 1 pick 0 1 2 5 0xf 0x10 0xffffffff 0x7fffffff

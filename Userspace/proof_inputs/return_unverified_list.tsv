@@ -615,7 +615,6 @@ GLDriver	psnDecMaskCoveredByDests	typed-dash
 GLDriver	psnLiteralAddressFromRegisterWord	typed-dash
 GLDriver	scShaderStateFlag	typed-dash
 GLDriver	scStoreIntConstantComponent	typed-dash
-GLEngine	_gleIsIndex	typed-dash
 libGLProgrammability	ParseSymbolTable__ChangeChunk	typed-dash
 libGLProgrammability	RemoveAggregate	typed-dash
 libGLProgrammability	RemoveBinary	typed-dash
