@@ -1,0 +1,5 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+102	_glTexEnvf_Exec	1b758	1e420	2524	piid	v
+443	_glColor3f_CompExec	5aa1c	64820	216	pddd	v
+881	_glMapGrid1d_CompExec	759b8	85970	88	pidd	v
+1041	_glPNTrianglesfATIX_CompExec	7e3e4	8d8d0	216	pid	v

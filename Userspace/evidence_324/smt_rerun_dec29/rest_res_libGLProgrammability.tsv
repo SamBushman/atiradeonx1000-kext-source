@@ -1,0 +1,61 @@
+#corpus	function	verdict	seconds	callees	callee_condition	detail	battery
+libGLProgrammability	_PPParserMacroSetSearchString	EQUIVALENT	0.20	_free,_malloc,_memmove	import _free: identical stub semantics; import _malloc: identical stub semantics; import _memmove: identical stub semantics	witness: 4 of 16 path pairs satisfiable and compared	-
+libGLProgrammability	_PPParserScopeAddMacro	EQUIVALENT	0.14			witness: 4 of 16 path pairs satisfiable and compared	-
+libGLProgrammability	_PPParserAddScope	EQUIVALENT	0.18			witness: 4 of 16 path pairs satisfiable and compared	-
+libGLProgrammability	_PPStreamChunkListAddChunk	EQUIVALENT	0.16			witness: 4 of 16 path pairs satisfiable and compared	-
+libGLProgrammability	_PPParserRemoveScope	EQUIVALENT	0.12			witness: 4 of 16 path pairs satisfiable and compared	-
+libGLProgrammability	_PPParserScopeRemoveIdentifier	EQUIVALENT	0.12			witness: 4 of 16 path pairs satisfiable and compared	-
+libGLProgrammability	_PPParserScopeRemoveMacro	EQUIVALENT	0.13			witness: 4 of 16 path pairs satisfiable and compared	-
+libGLProgrammability	_SetAtomValue	EQUIVALENT	0.03			witness: 1 of 1 path pairs satisfiable and compared	-
+libGLProgrammability	_GetReversedAtom	EQUIVALENT	0.06			witness: 3 of 9 path pairs satisfiable and compared	-
+libGLProgrammability	_GetStringOfAtom	EQUIVALENT	0.03			witness: 1 of 1 path pairs satisfiable and compared	-
+libGLProgrammability	_FreeCPP	EQUIVALENT	0.05	_mem_FreePool	import _mem_FreePool: identical stub semantics	witness: 2 of 4 path pairs satisfiable and compared	-
+libGLProgrammability	_op_logor	EQUIVALENT	0.03			witness: 3 of 9 path pairs satisfiable and compared	-
+libGLProgrammability	_op_logand	EQUIVALENT	0.03			witness: 3 of 9 path pairs satisfiable and compared	-
+libGLProgrammability	_lReadByte	EQUIVALENT	0.19			witness: 4 of 42 path pairs satisfiable and compared	-
+libGLProgrammability	TIntermediate__postProcess	EQUIVALENT	0.17	<indirect>	indirect call target compared by value	witness: 4 of 16 path pairs satisfiable and compared	-
+libGLProgrammability	RemoveBinary	EQUIVALENT	0.04	<indirect>	indirect call target compared by value	witness: 2 of 4 path pairs satisfiable and compared	-
+libGLProgrammability	RemoveUnary	EQUIVALENT	0.04	<indirect>	indirect call target compared by value	witness: 2 of 4 path pairs satisfiable and compared	-
+libGLProgrammability	RemoveAggregate	EQUIVALENT	0.04	<indirect>	indirect call target compared by value	witness: 2 of 4 path pairs satisfiable and compared	-
+libGLProgrammability	RemoveSelection	EQUIVALENT	0.04	<indirect>	indirect call target compared by value	witness: 2 of 4 path pairs satisfiable and compared	-
+libGLProgrammability	_ShGetShaderLocalParamRemapTable	EQUIVALENT	6.34	<indirect>,TGenericLinker__getShaderLocalParamRemapTable	import TGenericLinker__getShaderLocalParamRemapTable: identical stub semantics; indirect call target compared by value	witness: 3 of 9 path pairs satisfiable and compared	-
+libGLProgrammability	_ShGetNumShaderLocalParams	EQUIVALENT	5.96	<indirect>,TGenericLinker__getNumShaderLocalParams	import TGenericLinker__getNumShaderLocalParams: identical stub semantics; indirect call target compared by value	witness: 3 of 9 path pairs satisfiable and compared	-
+libGLProgrammability	_ShAttributeBindingRequest	EQUIVALENT	7.45	<indirect>	indirect call target compared by value	witness: 3 of 9 path pairs satisfiable and compared	-
+libGLProgrammability	_ShGetActiveUserUniformsSize	EQUIVALENT	0.13	<indirect>,BindingTable__GetSizeActiveUserUniforms	import BindingTable__GetSizeActiveUserUniforms: identical stub semantics; indirect call target compared by value	witness: 4 of 16 path pairs satisfiable and compared	-
+libGLProgrammability	_ShGetMaxAttributeLength	EQUIVALENT	0.15	<indirect>,BindingTable__GetMaxAttributeLength	import BindingTable__GetMaxAttributeLength: identical stub semantics; indirect call target compared by value	witness: 4 of 16 path pairs satisfiable and compared	-
+libGLProgrammability	_ShGetMaxUniformLength	EQUIVALENT	0.13	<indirect>,BindingTable__GetMaxUniformLength	import BindingTable__GetMaxUniformLength: identical stub semantics; indirect call target compared by value	witness: 4 of 16 path pairs satisfiable and compared	-
+libGLProgrammability	_ShGetPPStreamManager	EQUIVALENT	5.43	<indirect>,TGenericLinker__getPPStreamManager	import TGenericLinker__getPPStreamManager: identical stub semantics; indirect call target compared by value	witness: 3 of 9 path pairs satisfiable and compared	-
+libGLProgrammability	_ShGetLinkerStats	EQUIVALENT	0.06	<indirect>,TGenericLinker__getStatsString	import TGenericLinker__getStatsString: identical stub semantics; indirect call target compared by value	witness: 3 of 9 path pairs satisfiable and compared	-
+libGLProgrammability	_ShGetLinkerBindingTable	EQUIVALENT	0.06	<indirect>,TGenericLinker__getTableString	import TGenericLinker__getTableString: identical stub semantics; indirect call target compared by value	witness: 3 of 9 path pairs satisfiable and compared	-
+libGLProgrammability	__ZN7BindingC4Ev	EQUIVALENT	0.08			witness: 1 of 1 path pairs satisfiable and compared	-
+libGLProgrammability	__ZN20AddressTempAllocatorC4Ev	EQUIVALENT	0.02			witness: 1 of 1 path pairs satisfiable and compared	-
+libGLProgrammability	__ZN20AddressTempAllocatorD4Ev	EQUIVALENT	0.04			witness: 2 of 4 path pairs satisfiable and compared	-
+libGLProgrammability	__ZN11ParseSymbolC4Ev	EQUIVALENT	0.15			witness: 1 of 1 path pairs satisfiable and compared	-
+libGLProgrammability	__ZN12ParseOperandC4Ev	EQUIVALENT	0.07			witness: 1 of 1 path pairs satisfiable and compared	-
+libGLProgrammability	ParseSymbolTable__ChangeChunk	EQUIVALENT	0.35	ParseSymbol__SetChunk	ParseSymbol__SetChunk=VERIFIED-DIFFERENTIAL	witness: loop induction, 1 base header pair(s) feasible, 4 step path pair(s) feasible; invariant at header: 31 registers, 24 cr bits, ca=True, ctr=True, non-frame memory equal; frame bytes written by the loop (0) free	-
+libGLProgrammability	__ZN22ConstantAllocationListC4Ev	EQUIVALENT	0.02			witness: 1 of 1 path pairs satisfiable and compared	-
+libGLProgrammability	__ZN22ConstantAllocationListD4Ev	EQUIVALENT	0.04			witness: 2 of 4 path pairs satisfiable and compared	-
+libGLProgrammability	TPPStreamCompiler__AddOperation	EQUIVALENT	2.70	_PPStreamAddOperation	import _PPStreamAddOperation: identical stub semantics	witness: 2 of 4 path pairs satisfiable and compared	-
+libGLProgrammability	__ZN13FunctionTableC4Ev	EQUIVALENT	0.02			witness: 1 of 1 path pairs satisfiable and compared	-
+libGLProgrammability	_InterpreterTextureSamplerInitialise	EQUIVALENT	0.02			witness: 1 of 1 path pairs satisfiable and compared	-
+libGLProgrammability	_InterpreterRasterOpMachineInitialise	EQUIVALENT	0.02			witness: 1 of 1 path pairs satisfiable and compared	-
+libGLProgrammability	_PPCRuntimeCompilerDirtyRegister	EQUIVALENT	0.75			witness: 2 of 4 path pairs satisfiable and compared	-
+libGLProgrammability	_PPCTextureSamplerInitialise	EQUIVALENT	0.02			witness: 1 of 1 path pairs satisfiable and compared	-
+libGLProgrammability	_PPCRasterOpMachineInitialise	EQUIVALENT	0.02			witness: 1 of 1 path pairs satisfiable and compared	-
+libGLProgrammability	_PPStreamChunkListInsertChunkBeforeChunk	EQUIVALENT	0.31			witness: 5 of 25 path pairs satisfiable and compared	-
+libGLProgrammability	_PPStreamChunkListInsertChunkAfterChunk	EQUIVALENT	0.37			witness: 6 of 36 path pairs satisfiable and compared	-
+libGLProgrammability	_PPStreamChunkListRemoveChunkNoFree	EQUIVALENT	0.14			witness: 4 of 16 path pairs satisfiable and compared	-
+libGLProgrammability	_EndLocalAvailableCopyList	EQUIVALENT	0.77			witness: 15 of 210 path pairs satisfiable and compared	-
+libGLProgrammability	_HashSetIteratorSetup	EQUIVALENT	0.02			witness: 1 of 1 path pairs satisfiable and compared	-
+libGLProgrammability	_GetValidArgs	EQUIVALENT	0.05			witness: 2 of 4 path pairs satisfiable and compared	-
+libGLProgrammability	_RegisterIsMergeable	EQUIVALENT	0.07			witness: 3 of 9 path pairs satisfiable and compared	-
+libGLProgrammability	_RegisterIsFixed	EQUIVALENT	0.07			witness: 3 of 9 path pairs satisfiable and compared	-
+libGLProgrammability	_RegisterFree	EQUIVALENT	0.04			witness: 2 of 4 path pairs satisfiable and compared	-
+libGLProgrammability	_GetBlockFrom	EQUIVALENT	0.09			witness: 3 of 9 path pairs satisfiable and compared	-
+libGLProgrammability	_GetBlock	EQUIVALENT	0.05			witness: 2 of 4 path pairs satisfiable and compared	-
+libGLProgrammability	_regEqualsFunction	EQUIVALENT	0.07			witness: 2 of 4 path pairs satisfiable and compared	-
+libGLProgrammability	_PPParserInherit	EQUIVALENT	0.05			witness: 1 of 1 path pairs satisfiable and compared	-
+libGLProgrammability	__ZNKSs4_Rep12_M_is_sharedEv	EQUIVALENT	0.04			witness: 2 of 4 path pairs satisfiable and compared	-
+libGLProgrammability	__ZNSaIcE9constructEPcRKc	EQUIVALENT	0.03			witness: 2 of 4 path pairs satisfiable and compared	-
+libGLProgrammability	__ZNSaIwE9constructEPwRKw	EQUIVALENT	0.03			witness: 2 of 4 path pairs satisfiable and compared	-
+libGLProgrammability	_fde_unencoded_compare	EQUIVALENT	0.10			witness: 3 of 9 path pairs satisfiable and compared	-
