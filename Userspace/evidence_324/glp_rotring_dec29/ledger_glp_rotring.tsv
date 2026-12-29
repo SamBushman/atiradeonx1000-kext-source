@@ -1,0 +1,17 @@
+#anchor	_AddAtom	97b85cd8	db40
+50000	_GetBlock	97c0abb4	ad260	36	pi	i
+50001	_GetStringOfAtom	97b85fe0	dee0	24	pi	i
+50002	_HashSetIteratorSetup	97c089a8	aaa70	24	ip	i
+50003	_GetBlockFrom	97c0ab60	ad200	84	pip	i
+50004	_PPParserInitFromParent	97c10c08	ae850	16	ii	i
+50005	_op_eq	97b86be4	e270	16	ii	i
+50006	__ZN20AddressTempAllocatorD4Ev	97bb9d2c	4ad90	16	p	i
+50007	_EndLocalAvailableCopyList	97c0755c	a90d0	132	p	i
+50008	__ZN9__gnu_cxxeqIPKcSsEEbRKNS_17__normal_iteratorIT_T0_EES8_	97c168bc	b9e60	24	pp	i
+50009	_regEqualsFunction	97c0b4ac	adbf0	36	pp	i
+50010	__ZNKSt9exception4whatEv	97c19040	bc8a0	16	p	i
+50011	_RegisterIsFixed	97c09e88	abfb0	40	p	i
+50012	__ZNSt24__default_alloc_templateILb1ELi0EE17_S_freelist_indexEm	97c173b8	ba890	16	i	i
+50013	_PPCRuntimeCompilerGetBaseIndexInRegister	97bda06c	72540	16	ii	i
+50014	_op_ne	97b86bf4	e280	16	ii	i
+50015	_op_mod	97b86c84	e310	16	ii	i
