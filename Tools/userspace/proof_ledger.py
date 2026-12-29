@@ -1273,7 +1273,7 @@ def main():
         if 'd' in _ts:
             _dany[_f['corpus']] = _dany.get(_f['corpus'], 0) + 1
             if _ts <= {'d'}: _donly[_f['corpus']] = _donly.get(_f['corpus'], 0) + 1
-    _DTOL = 'strict rows whose credit rests on typed-d runs (f1 compared with 1e-5 RELATIVE tolerance, not bit equality; disclosure only, no demotion; coordinator Dec 29): %d (%s); of which every typed credit run is d: %d (%s)' % (sum(_dany.values()), ', '.join('%s %d' % kv for kv in sorted(_dany.items())), sum(_donly.values()), ', '.join('%s %d' % kv for kv in sorted(_donly.items())))
+    _DTOL = 'strict rows whose credit rests on typed-d runs (f1 compared with 1e-5 RELATIVE tolerance, not bit equality; disclosure only, no demotion; coordinator Dec 29; count is GENERATOR-DERIVED from the per-run ledger ret types of each row credit runs, reproducible with Tools/userspace/h7_tools/count_typed_d.py on PROOF_DUMP_STRICT_RET; G independent run-tag parse of runs.tsv gave 45 and its parser resolves fewer tags, not an independent confirmation): %d (%s); of which every typed credit run is d: %d (%s)' % (sum(_dany.values()), ', '.join('%s %d' % kv for kv in sorted(_dany.items())), sum(_donly.values()), ', '.join('%s %d' % kv for kv in sorted(_donly.items())))
     print('  ' + _DTOL)
     _pubruc = sorted('%s, %d blocks' % (f['name'], f['pub']) for f in fn.values() if f['state'] == 'RETURN-UNCOMPARED-NO-CONSUMER' and f.get('pub'))
     print('  proven-unreachable (RUC rows; inclusive only, credit RELIES on the excluded blocks; coordinator Dec 29): %d%s' % (len(_pubruc), (' (' + '; '.join(_pubruc) + ')') if _pubruc else ''))
