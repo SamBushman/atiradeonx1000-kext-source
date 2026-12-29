@@ -1,0 +1,3 @@
+j463 (H, Dec 28): G vertex ledger A (8 Vertex Exec targets, cyclic partners; ledger 48e55838), blocks 89d44e94, spec vertex_ctx 7c6760c6 (fnq slots), image 6a22a35c, ARENA_KB=256, 300 distinct trials, typed d per exact2. Repeat h7_f463_vb byte-identical (head/same/rot). No st=99, no st=31. Real/same DT 0 on all rows, stock-normal 300 on all, blocks 3/3 on all.
+Rot both-normal: 3fv 257, 3d 29, 3dv 235, 4d 25, 4dv 29, 2fv 256, 2d 25, 2dv 51. THIN (>=20 but <40): 3d 29, 4d 25, 4dv 29, 2d 25.
+Credited NO-EVIDENCE -> VERIFIED-DIFFERENTIAL: 3fv, 3dv, 4d, 4dv, 2fv, 2d, 2dv. _glVertex3d_Exec was already VERIFIED-DIFFERENTIAL (j464); this run is a second pass (rot 29 here, 38 there; thin-margin repeats with other partners are j469-j471).

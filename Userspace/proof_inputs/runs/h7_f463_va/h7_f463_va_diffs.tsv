@@ -1,0 +1,8 @@
+ROTDIFF	h7_f463_va	_glVertex2d_Exec
+ROTDIFF	h7_f463_va	_glVertex2dv_Exec
+ROTDIFF	h7_f463_va	_glVertex2fv_Exec
+ROTDIFF	h7_f463_va	_glVertex3d_Exec
+ROTDIFF	h7_f463_va	_glVertex3dv_Exec
+ROTDIFF	h7_f463_va	_glVertex3fv_Exec
+ROTDIFF	h7_f463_va	_glVertex4d_Exec
+ROTDIFF	h7_f463_va	_glVertex4dv_Exec

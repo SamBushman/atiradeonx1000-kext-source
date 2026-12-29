@@ -1,0 +1,9 @@
+#anchor	_gliAttachDrawable	107ad8	12b470
+46021	_glVertex3fv_Exec	a2248	b6fa0	52	ipiiiidddd	d
+46006	_glVertex3d_Exec	39ad8	40070	52	iiiiiidddd	d
+46017	_glVertex3dv_Exec	a1e00	b6a90	64	ipiiiidddd	d
+46018	_glVertex4d_Exec	a1ee4	b6bb0	48	iiiiiidddd	d
+46019	_glVertex4dv_Exec	a1fe0	b6cc0	64	ipiiiidddd	d
+46020	_glVertex2fv_Exec	a2184	b6eb0	52	ipiiiidddd	d
+46007	_glVertex2d_Exec	4ca78	52ef0	52	iiiiiidddd	d
+46016	_glVertex2dv_Exec	a1d2c	b6980	60	ipiiiidddd	d

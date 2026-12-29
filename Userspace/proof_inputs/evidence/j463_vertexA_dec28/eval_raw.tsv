@@ -1,0 +1,9 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict	lines(trials,stock0,rotDT,rotboth)
+_glVertex3fv_Exec	300	0	300	0	257	257	3/3	-	PASS	600,600,257,257
+_glVertex3d_Exec	300	0	300	0	282	29	3/3	-	PASS	600,600,535,29
+_glVertex3dv_Exec	300	0	300	0	235	235	3/3	-	PASS	600,600,235,235
+_glVertex4d_Exec	300	0	300	0	276	25	3/3	-	PASS	600,600,527,25
+_glVertex4dv_Exec	300	0	300	0	29	29	3/3	-	PASS	600,600,29,29
+_glVertex2fv_Exec	300	0	300	0	256	256	3/3	-	PASS	600,600,256,256
+_glVertex2d_Exec	300	0	300	0	276	25	3/3	-	PASS	600,600,527,25
+_glVertex2dv_Exec	300	0	300	0	51	51	3/3	-	PASS	600,600,51,51
