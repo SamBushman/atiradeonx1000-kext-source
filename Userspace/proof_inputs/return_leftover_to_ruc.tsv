@@ -166,7 +166,6 @@ GLEngine	_glVertexAttrib2dARB_CompExec	Userspace/proof_inputs/evidence/retclass_
 GLEngine	_glVertexAttrib2fARB_CompExec	Userspace/proof_inputs/evidence/retclass_dec28/class725.tsv	LEFTOVER
 GLEngine	_glVertexAttrib3dARB_CompExec	Userspace/proof_inputs/evidence/retclass_dec28/class725.tsv	LEFTOVER
 GLEngine	_glVertexAttrib3fARB_CompExec	Userspace/proof_inputs/evidence/retclass_dec28/class725.tsv	LEFTOVER
-GLEngine	_glVertexAttrib4NubARB_Exec	Userspace/proof_inputs/evidence/retclass_dec28/class725.tsv	LEFTOVER
 GLEngine	_glVertexAttrib4dARB_Comp	Userspace/proof_inputs/evidence/retclass_dec28/class725.tsv	LEFTOVER
 GLEngine	_glVertexAttrib4fARB_Comp	Userspace/proof_inputs/evidence/retclass_dec28/class725.tsv	LEFTOVER
 GLEngine	_glVertexBlendARB_CompExec	Userspace/proof_inputs/evidence/retclass_dec28/class725.tsv	LEFTOVER

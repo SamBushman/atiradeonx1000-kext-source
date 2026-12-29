@@ -1,0 +1,4 @@
+711dd1b751d50ce6eb13466a27758df7  h7_f442_nba/head.out
+711dd1b751d50ce6eb13466a27758df7  h7_f442_nbb/head.out
+8d59cb73687b6a06ec55c58e1aa55505  h7_f442_nba/rot.out
+8d59cb73687b6a06ec55c58e1aa55505  h7_f442_nbb/rot.out
