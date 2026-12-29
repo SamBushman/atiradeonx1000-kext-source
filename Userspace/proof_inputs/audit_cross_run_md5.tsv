@@ -57,6 +57,7 @@ GLDriver	IRInst__isOpcode8bOr8c	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	
 GLDriver	IRInst__isSourceSelectIdentity	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	IRInst__markOpcode13After12	PROVEN-STATIC	INSUFFICIENT	bb5744bd:0	0
 GLDriver	IRInst__readLastOperand	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
+GLDriver	IRInst__replaceExtraData	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	IRInst__restoreCounters	PROVEN-SEMANTIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	IRInst__saveCounters	PROVEN-STATIC	tier2-stream-identical	bb5744bd:0	0
 GLDriver	IRInst__scaleByOutputScale	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
