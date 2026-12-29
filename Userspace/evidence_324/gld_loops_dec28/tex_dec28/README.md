@@ -1,3 +1,6 @@
 # gldTextureFormatCodeMatchesType / FromFormatType (G, Dec 28 G5 date ~22:30), emulator-predicted
 Spec auto_gld_tex.spec (files ledger_*.tsv, blocks_*.tsv) (alternatives per GL format value with the type/code values that function distinguishes; 2012 gap was random picks missing correlated format/type/code). Two 2-row ledgers (target + the other as partner), blocks = H true-extent stock leaders from blocks_gld_loops.tsv.
 Emulator (300 trials, FLOATARGS PROFILE_GRAPH): MatchesType EMU-CREDITABLE 77/77, rot DT 145, rot both-normal 300; FromFormatType EMU-CREDITABLE 78/78, rot DT 222, rot both-normal 300; 0 diffs, same-copy DT 0.
+
+## v2 (G5 date Dec 28 23:25): MatchesType spec with <= 16 alternatives
+j484 native: MatchesType 68/77. Cause found: fnfuzz keeps only the first 16 `func` blocks of one name (fnfuzz source: `alt[16]`, nalt<16); my auto_gld_tex.spec had 24, so the 0x1908 group (alternatives 17-23) and the default alternative were never drawn. auto_gld_tex_v2.spec has exactly 16 alternatives, each = one format + 2 (code,type) pairs, same ledger/blocks as before. The emulator (gspec.py) now enforces the 16 cap and reproduces the native miss with the old spec (68/77, missing 2f5b0,2f5b8,2f5c0,2f5c8,2f5f0,2f610,2f618,2f758,2f768); v2: 77/77, rot both-normal 270, same result for SEEDOFF 0-5.
