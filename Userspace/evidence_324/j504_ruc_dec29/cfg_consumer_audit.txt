@@ -1,0 +1,14 @@
+== stock 1b758 head 1e420
+ENTRY 1b758 {'bl': ['999a0'], 'b': ['99bec'], 'ptr': [], 'lispair': []}
+  site bl@999a0: OK all paths kill r3 | ['KILL@999a8 li r3, 0xc']
+ENTRY 1e420 {'bl': ['b16c4'], 'b': ['b1d0c'], 'ptr': [], 'lispair': []}
+  site bl@b16c4: OK all paths kill r3 | ['KILL@b16cc li r3, 0xc']
+== stock 5aa1c head 64820
+ENTRY 5aa1c {'bl': [], 'b': [], 'ptr': [], 'lispair': []}
+ENTRY 64820 {'bl': [], 'b': [], 'ptr': [], 'lispair': []}
+== stock 759b8 head 85970
+ENTRY 759b8 {'bl': [], 'b': [], 'ptr': [], 'lispair': []}
+ENTRY 85970 {'bl': [], 'b': [], 'ptr': [], 'lispair': []}
+== stock 7e3e4 head 8d8d0
+ENTRY 7e3e4 {'bl': [], 'b': [], 'ptr': [], 'lispair': []}
+ENTRY 8d8d0 {'bl': [], 'b': [], 'ptr': [], 'lispair': []}
