@@ -1,3 +1,0 @@
-#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict	lines(trials,stock0,rotDT,rotboth)
-_CheckInternalFormat	300	0	300	0	154	154	9/9	-	PASS	300,300,154,154
-_CheckTypeFormat	300	0	300	0	237	237	0/0	-	fail	300,300,237,237
