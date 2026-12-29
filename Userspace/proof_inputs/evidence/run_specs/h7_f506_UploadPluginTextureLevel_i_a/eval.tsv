@@ -1,0 +1,3 @@
+#name	trials	realDT	stock0	sameDT	rotDT	rotboth	blocks	uncov	verdict	lines(trials,stock0,rotDT,rotboth)
+_gleUploadPluginTextureLevel	300	0	300	0	300	300	13/13	-	PASS	300,300,300,300
+_gleTextureLevelBytes	300	0	300	0	286	3	0/0	-	fail	300,300,286,3
