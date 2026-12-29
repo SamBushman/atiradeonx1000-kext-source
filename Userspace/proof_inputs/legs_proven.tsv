@@ -196,3 +196,4 @@ gld_h7_f488_psnDecSwapAddressSlotsInSources	j481/j482 GLDriver loop script runs 
 gld_h7_f490_gldTextureHasNonPowerOfTwoSize	j481/j482 GLDriver loop script runs head (fnfuzz_cov), same-copy and rot (F344b) in one script with ONE exported env block; no .legs files; sup started the job, rc 0 0 0
 gld_h7_f488_Array__firstIndexOfEntry	j481/j482 GLDriver loop script runs head (fnfuzz_cov), same-copy and rot (F344b) in one script with ONE exported env block; no .legs files; sup started the job, rc 0 0 0
 gld_h7_f492_gldTextureFormatCodeMatchesType	j481/j482 GLDriver loop script runs head (fnfuzz_cov), same-copy and rot (F344b) in one script with ONE exported env block; no .legs files; sup started the job, rc 0 0 0
+gld_h7_f490_gldTextureHasNonPowerOfTwoSize2	j481/j482 GLDriver loop script runs head (fnfuzz_cov), same-copy and rot (F344b) in one script with ONE exported env block; no .legs files; sup started the job, rc 0 0 0
