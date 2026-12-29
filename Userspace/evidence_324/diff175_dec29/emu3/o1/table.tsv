@@ -1,0 +1,4 @@
+row	verdict	trials	informative	diffs	same_dt	rot_dt	rot_both_normal	blocks_hit	blocks_total	missing_blocks	first_stock_fault	note
+gld_updateCurrentVertexArray	UNSUPPORTED	300	14	0	0/292	107	4	14	16	0xb7c0,0xb844	trial 2 pc_off b774 addr 1d0: lwz r30, 0x194(r2)	
+ValueKey__forwardSource1LaneIfEqual	COVERAGE-GAP	300	119	0	0/206	87	119	4	13	0x179ea0,0x179ebc,0x179ecc,0x179ed8,0x179ee4,0x179eec,0x179ef4,0x179f08,0x179f1c	trial 1 pc_off 179644 addr ed57e0de: lbz r24, 0x10(r3)	missing leaders are behind guards on args/fields: see gld_gap_sources.tsv (F gap tool) for the compare source
+ValueKey__forwardOtherSourceIfZero	COVERAGE-GAP	300	200	0	0/200	193	6	5	14	0x179cf8,0x179d00,0x179d0c,0x179d2c,0x179d38,0x179d4c,0x179d54,0x179d70,0x179d94	trial 0 pc_off 179cec addr 90034ae8: lwz r4, 0(r30)	missing leaders are behind guards on args/fields: see gld_gap_sources.tsv (F gap tool) for the compare source

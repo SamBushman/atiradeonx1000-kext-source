@@ -1,0 +1,25 @@
+row	unreached_leader	guard_branch	side	compare	guard_block_unreached
+ValueKey__forwardSource1LaneIfEqual	179ea0	179e9c: beq cr7,0x179f14	fall	179e98: cmpwi cr7,r3,0x0	no
+ValueKey__forwardSource1LaneIfEqual	179ebc	179eb8: bne cr7,0x179f14	fall	179eb4: cmpw cr7,r10,r0	yes
+ValueKey__forwardSource1LaneIfEqual	179ecc	179ec8: bne cr7,0x179f14	fall	179ec4: cmpw cr7,r2,r0	yes
+ValueKey__forwardSource1LaneIfEqual	179ed8	179ed4: bne cr7,0x179f1c	fall	179ed0: cmpwi cr7,r0,0x0	yes
+ValueKey__forwardSource1LaneIfEqual	179ee4	179ee0: bne cr7,0x179f1c	fall	179edc: cmpwi cr7,r0,0x0	yes
+ValueKey__forwardSource1LaneIfEqual	179eec	179ee8: bne cr7,0x179f1c	fall	179ee4: cmpwi cr7,r10,0x0	yes
+ValueKey__forwardSource1LaneIfEqual	179ef4	179ef0: bne 0x179f1c	fall	179eec: andi. r0,r11,0x2	yes
+ValueKey__forwardSource1LaneIfEqual	179f08	179f04: bl 0x173360	fall	-	yes
+ValueKey__forwardSource1LaneIfEqual	179f1c	179ed4: bne cr7,0x179f1c	taken	179ed0: cmpwi cr7,r0,0x0	yes
+ValueKey__forwardSource1LaneIfEqual	179f1c	179ee0: bne cr7,0x179f1c	taken	179edc: cmpwi cr7,r0,0x0	yes
+ValueKey__forwardSource1LaneIfEqual	179f1c	179ee8: bne cr7,0x179f1c	taken	179ee4: cmpwi cr7,r10,0x0	yes
+ValueKey__forwardSource1LaneIfEqual	179f1c	179ef0: bne 0x179f1c	taken	179eec: andi. r0,r11,0x2	yes
+ValueKey__forwardOtherSourceIfZero	179cf8	179cf4: bge cr7,0x179d7c	fall	179cf0: cmpwi cr7,r4,0x0	no
+ValueKey__forwardOtherSourceIfZero	179d00	179cfc: bl 0x173360	fall	-	yes
+ValueKey__forwardOtherSourceIfZero	179d0c	179d08: bne cr7,0x179d7c	fall	179d04: cmpwi cr7,r0,0x0	yes
+ValueKey__forwardOtherSourceIfZero	179d2c	179d28: bne cr7,0x179d94	fall	179d24: cmpwi cr7,r2,0x0	yes
+ValueKey__forwardOtherSourceIfZero	179d38	179d34: bne cr7,0x179d94	fall	179d30: cmpwi cr7,r0,0x0	yes
+ValueKey__forwardOtherSourceIfZero	179d4c	179d48: bne 0x179d94	fall	179d44: andi. r2,r0,0x1	yes
+ValueKey__forwardOtherSourceIfZero	179d54	179d50: bne 0x179d94	fall	179d4c: andi. r10,r0,0x2	yes
+ValueKey__forwardOtherSourceIfZero	179d70	179d6c: bl 0x173360	fall	-	yes
+ValueKey__forwardOtherSourceIfZero	179d94	179d28: bne cr7,0x179d94	taken	179d24: cmpwi cr7,r2,0x0	yes
+ValueKey__forwardOtherSourceIfZero	179d94	179d34: bne cr7,0x179d94	taken	179d30: cmpwi cr7,r0,0x0	yes
+ValueKey__forwardOtherSourceIfZero	179d94	179d48: bne 0x179d94	taken	179d44: andi. r2,r0,0x1	yes
+ValueKey__forwardOtherSourceIfZero	179d94	179d50: bne 0x179d94	taken	179d4c: andi. r10,r0,0x2	yes

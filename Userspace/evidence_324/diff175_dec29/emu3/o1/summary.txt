@@ -1,0 +1,5 @@
+spec /home/sam/g5logs/g181/wt_fix/Userspace/evidence_324/dash168_dec29/empty.spec md5 00bb61931000bd9b00fbb0e633993a1f
+rows 3 trials 300 elapsed 9s
+     2 COVERAGE-GAP
+     1 UNSUPPORTED
+cmd /usr/bin/python3 /home/sam/g5logs/g181/emu/emurun.py /home/sam/g5logs/g181/wt_fix/Userspace/evidence_324/diff175_dec29/emu3/o1/ledger_sel.tsv /home/sam/g5logs/g181/emu/gld/stock_gld /home/sam/g5logs/g181/emu/gld/h7_gld 300 --full --jobs 3 --leaders-s /home/sam/g5logs/g181/wt_fix/Userspace/evidence_324/diff175_dec29/emu3/o1/lead_s.tsv --leaders-h /home/sam/g5logs/g181/wt_fix/Userspace/evidence_324/diff175_dec29/emu3/o1/lead_h.tsv --env FLOATARGS NANCANON PROFILE_GRAPH ARENA_KB=160 GRAPHSPEC=/home/sam/g5logs/g181/wt_fix/Userspace/evidence_324/dash168_dec29/empty.spec FPEXACT  --out /home/sam/g5logs/g181/wt_fix/Userspace/evidence_324/diff175_dec29/emu3/o1/raw.txt

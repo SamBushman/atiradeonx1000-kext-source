@@ -1,0 +1,5 @@
+row	kind	stock_addr	stock_insn	head_addr	head_insn	reason
+Array4__contains	hint-bit	0x130408	bne cr7, 0x130414	0x144d88	bne cr7, 0x144d94	BO y-bit differs only; same BO other bits, BI, AA, LK; internal target index equal (key check); no architectural effect
+BitSet__testAnyLane	hint-bit	0x1309a0	beq 0x1309ac	0x1450c0	beq 0x1450cc	BO y-bit differs only; same BO other bits, BI, AA, LK; internal target index equal (key check); no architectural effect
+vpStateCacheInsert	commutative	0x76bc0	add r3, r3, r28	0x795f0	add r3, r28, r3	add: same rD, rA<->rB swapped, identical Rc=0 OE=0; integer result, CR0 (Rc) and XER OV/SO (OE) symmetric
+extvsStateCacheInsert	commutative	0x62ab0	add r3, r3, r28	0x636f8	add r3, r28, r3	add: same rD, rA<->rB swapped, identical Rc=0 OE=0; integer result, CR0 (Rc) and XER OV/SO (OE) symmetric

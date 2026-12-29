@@ -1,0 +1,2 @@
+gld_updateCurrentVertexArray
+IRInst__setHardwareRegisterAndAdd
