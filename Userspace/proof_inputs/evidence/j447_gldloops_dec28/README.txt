@@ -1,0 +1,1 @@
+ledger 2 rows each other's rot partner; head/same/rot byte-identical run vs equal-tag repeat; 300 distinct trials; rot both-normal 226 (bufferEnumToIndex) and 139 (classifyTextureVariant); 30/30 and 10/10 blocks; real DT 0, same DT 0; typed i per exact2 (retchk ok, addrchk 3 rows 0 mismatch).

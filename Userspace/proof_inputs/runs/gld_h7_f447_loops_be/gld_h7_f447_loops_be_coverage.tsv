@@ -1,0 +1,3 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+43103	gld_bufferEnumToIndex	30	30	-	-
+43104	gld_classifyTextureVariant	10	10	-	-
