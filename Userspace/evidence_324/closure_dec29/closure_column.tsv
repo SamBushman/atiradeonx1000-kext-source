@@ -1,0 +1,511 @@
+corpus	function	stock_addr	head_addr	closure	n_ext	n_int	n_indirect	n_unres	int_callees(state@headaddr,+off)	weakest
+GLDriver	BitSet__testBit	0x10dc9c	0x121740	CLOSED-LEAF	0	0	0	0		
+GLDriver	BitSet__testRegisterLane_130958	0x130958	0x145078	CLOSED-LEAF	0	0	0	0		
+GLDriver	Block__hasDominatedChildren	0xe7a10	0xf92b0	CLOSED-LEAF	0	0	0	0		
+GLDriver	Block__hasMultiplePredecessors	0xe79b8	0xf9230	CLOSED-LEAF	0	0	0	0		
+GLDriver	Block__hasMultipleSuccessors	0xe79a0	0xf9210	CLOSED-LEAF	0	0	0	0		
+GLDriver	Block__hasSuccessors	0xe79e8	0xf9270	CLOSED-LEAF	0	0	0	0		
+GLDriver	Block__predecessorCount	0xe79dc	0xf9260	CLOSED-LEAF	0	0	0	0		
+GLDriver	Block__setField0xb8AndChildren	0xe78c0	0xf90f0	CLOSED-LEAF	0	0	0	0		
+GLDriver	Block__successorCount	0xe79d0	0xf9250	CLOSED-LEAF	0	0	0	0		
+GLDriver	Block__vectorD4NonEmpty	0xe79fc	0xf9290	CLOSED-LEAF	0	0	0	0		
+GLDriver	Block__vectorF8NonEmpty	0xe798c	0xf91f0	CLOSED-LEAF	0	0	0	0		
+GLDriver	Compare__ascendingByWrittenComponents	0x10e4ec	0x121fe0	OPEN	0	2	0	0	IRInst__countWrittenComponents[VERIFIED-DIFFERENTIAL@0x106c80]+0	VERIFIED-DIFFERENTIAL:2
+GLDriver	Compiler__getFailureCode	0xda420	0xe79e0	CLOSED-LEAF	0	0	0	0		
+GLDriver	Compiler__getResourceModel	0x10ddcc	0x121860	CLOSED-LEAF	0	0	0	0		
+GLDriver	Compiler__getThreadModel	0x10ddd8	0x121870	CLOSED-LEAF	0	0	0	0		
+GLDriver	Compiler__isCurrentHandle	0xe0830	0xf31a0	CLOSED-LEAF	0	0	0	0		
+GLDriver	Compiler__nextNegativeValueNumber	0x172ee8	0x18ba7c	CLOSED-LEAF	0	0	0	0		
+GLDriver	Compiler__nextValueNumber	0x172ed4	0x18ba68	CLOSED-LEAF	0	0	0	0		
+GLDriver	Compiler__noteUnrollCount	0x12aae0	0x13e974	CLOSED-LEAF	0	0	0	0		
+GLDriver	Compiler__peekValueNumber	0x172efc	0x18ba90	CLOSED-LEAF	0	0	0	0		
+GLDriver	Compiler__propagateFlag5a1Bit1	0xe15b8	0xf3ff0	CLOSED-LEAF	0	0	0	0		
+GLDriver	Compiler__resetValueNumbers	0x172f0c	0x18ba98	CLOSED-LEAF	0	0	0	0		
+GLDriver	Compiler__setFlag31c	0xe13a8	0xf3db0	CLOSED-LEAF	0	0	0	0		
+GLDriver	Compiler__setTableEntry534	0xe14d4	0xf3ef0	CLOSED-LEAF	0	0	0	0		
+GLDriver	ConstKey__lanes1	0x127264	0x13c100	CLOSED-LEAF	0	0	0	0		
+GLDriver	ConstKey__lanes2	0x12726c	0x13c110	CLOSED-LEAF	0	0	0	0		
+GLDriver	ConstKey__lanes3	0x12727c	0x13c120	CLOSED-LEAF	0	0	0	0		
+GLDriver	DListNode__unlinkAndDelete	0x193f20	0x1ab1d0	CLOSED-LEAF	0	0	0	0		
+GLDriver	DList__initSentinel	0x193fa4	0x1ab1f4	CLOSED-LEAF	0	0	0	0		
+GLDriver	DList__insertAfter	0x193f74	0x1aabf4	CLOSED-LEAF	0	0	0	0		
+GLDriver	DList__insertBefore	0x193f44	0x1aabbc	CLOSED-LEAF	0	0	0	0		
+GLDriver	DList__isEmpty	0x193f08	0x1ab1b8	CLOSED-LEAF	0	0	0	0		
+GLDriver	DList__unlink	0x19401c	0x1aabdc	CLOSED-LEAF	0	0	0	0		
+GLDriver	EncoderState__emitBlock	0xe2838	0xf4e60	CLOSED-LEAF	0	0	0	0		
+GLDriver	EncoderState__sinkIsOverflowed	0xe284c	0xf4e80	CLOSED-LEAF	0	0	0	0		
+GLDriver	ExprRecordTable__eqByExpr	0x172b2c	0x18b6c8	CLOSED-LEAF	0	0	0	0		
+GLDriver	ExprRecordTable__eqByValueNumber	0x172ad8	0x18b674	CLOSED-LEAF	0	0	0	0		
+GLDriver	FudoChip__vslot2	0x191c6c	0x1aa948	CLOSED-LEAF	0	0	0	0		
+GLDriver	HwLimits__vslot77_getBindingLimitsDefault	0x10dcb8	0x121760	CLOSED-LEAF	0	0	0	0		
+GLDriver	ILReader__atFirstInst	0xe43ec	0xf6ff0	CLOSED-LEAF	0	0	0	0		
+GLDriver	ILReader__currentOpcode	0xe4408	0xf7010	CLOSED-LEAF	0	0	0	0		
+GLDriver	IREndCallRoutine__acceptCallPseudo	0xe2a70	0xf4fc0	CLOSED-LEAF	0	0	0	0		
+GLDriver	IREndMakeCall__acceptCallPseudo	0xe2aa8	0xf5000	CLOSED-LEAF	0	0	0	0		
+GLDriver	IRInst__dropCounterAndDeleteIfUnused	0x105894	0x119410	OPEN	0	1	0	0	IRInst__deleteIfUnused[NOT-ESTABLISHED@0x119190]+0	NOT-ESTABLISHED:1
+GLDriver	IRInst__initOperandRecord	0x104be8	0x118440	CLOSED	0	1	0	0	IROperand__init[PROVEN-SEMANTIC@0x118410]+0	
+GLDriver	IRInst__isCndFloatOp	0x17361c	0x18c09c	CLOSED-LEAF	0	0	0	0		
+GLDriver	IRInst__isLaneWritten	0xf313c	0x106260	CLOSED-LEAF	0	0	0	0		
+GLDriver	IRInst__isOpcode8bOr8c	0x1789d4	0x191234	CLOSED-LEAF	0	0	0	0		
+GLDriver	IRInst__isSourceSelectIdentity	0xf31e8	0x106330	CLOSED	0	1	0	0	SelectWord__isIdentity[PROVEN-STATIC@0x1062d0]+0	
+GLDriver	IRInst__markOpcode13After12	0x1396a0	0x14f370	CLOSED-LEAF	0	0	0	0		
+GLDriver	IRInst__readLastOperand	0x104d3c	0x1185b0	CLOSED-LEAF	0	0	0	0		
+GLDriver	IRInst__saveCounters	0x103f18	0x1176a0	CLOSED-LEAF	0	0	0	0		
+GLDriver	IRInst__unlinkAndClearFlag0	0x10401c	0x1177d0	CLOSED	0	1	0	0	DList__unlink[PROVEN-STATIC@0x1aabdc]+0	
+GLDriver	IRInst__vslot28_hasFlag0x4000AndClass0x24	0x10437c	0x117b90	CLOSED-LEAF	0	0	0	0		
+GLDriver	IROperand__copyRegisterAndSelect	0x176280	0x18d95c	CLOSED-LEAF	0	0	0	0		
+GLDriver	IRStartCallRoutine__acceptCallPseudo	0xe2a54	0xf4fa0	CLOSED-LEAF	0	0	0	0		
+GLDriver	IRStartMakeCall__acceptCallPseudo	0xe2a8c	0xf4fe0	CLOSED-LEAF	0	0	0	0		
+GLDriver	InterferenceGraph__storeAliasEntry	0x134cd4	0x1481d0	CLOSED	0	1	0	0	storeIndexedWord[PROVEN-STATIC@0x1ac500]+0	
+GLDriver	InterferenceNode__getSpillSlot	0x134ab0	0x146870	CLOSED-LEAF	0	0	0	0		
+GLDriver	InterferenceNode__setSpillSlot	0x134aa8	0x146880	CLOSED-LEAF	0	0	0	0		
+GLDriver	KhanChip__vslot2_setField2cTo0x100	0x127fe8	0x13cf48	CLOSED-LEAF	0	0	0	0		
+GLDriver	KhanPs__vslot16_getConstant0xb5	0x10ddec	0x121890	CLOSED-LEAF	0	0	0	0		
+GLDriver	KhanPs__vslot78_getLimit_0x20Or0x40	0x127ecc	0x13ce30	CLOSED-LEAF	0	0	0	0		
+GLDriver	KhanPs__vslot90_isProgramKind1	0x12801c	0x13cf6c	CLOSED-LEAF	0	0	0	0		
+GLDriver	KhanVs__vslot73_noOp	0x129444	0x13d804	CLOSED-LEAF	0	0	0	0		
+GLDriver	KhanVs__vslot80_getLimit_0x14	0x1293f8	0x13d7d0	CLOSED-LEAF	0	0	0	0		
+GLDriver	Object__setWord0	0x1272cc	0x13c170	CLOSED-LEAF	0	0	0	0		
+GLDriver	Object__sumWords4And8	0x1272b4	0x13c160	CLOSED-LEAF	0	0	0	0		
+GLDriver	OpcodeRecord__getField8	0xf8960	0x10aa30	CLOSED-LEAF	0	0	0	0		
+GLDriver	OpcodeRecord__getFieldC	0xf8994	0x10aa70	CLOSED-LEAF	0	0	0	0		
+GLDriver	OpcodeRecord__getOperandCount	0xf8970	0x10aa40	CLOSED-LEAF	0	0	0	0		
+GLDriver	OpcodeRecord__getTranslationKind	0xf89a4	0x10aa80	CLOSED-LEAF	0	0	0	0		
+GLDriver	Opcode__isF9	0x176564	0x18db6c	CLOSED-LEAF	0	0	0	0		
+GLDriver	PostPack__getReadMask	0x140e70	0x1555e0	CLOSED-LEAF	0	0	0	0		
+GLDriver	Program__appendBlock	0xec42c	0xff458	OPEN	0	2	0	0	DList__pushBack[VERIFIED-DIFFERENTIAL@0x1acef0]+0;Program__freeWorkArrays[VERIFIED-DIFFERENTIAL@0xff30c]+0	VERIFIED-DIFFERENTIAL:2
+GLDriver	Program__insertBlockAfter	0xec3ac	0xff3d8	OPEN	0	2	0	0	DList__insertAfter[PROVEN-STATIC@0x1aabf4]+0;Program__freeWorkArrays[VERIFIED-DIFFERENTIAL@0xff30c]+0	VERIFIED-DIFFERENTIAL:1
+GLDriver	Program__insertBlockBefore	0xec370	0xff39c	OPEN	0	2	0	0	DList__insertBefore[PROVEN-STATIC@0x1aabbc]+0;Program__freeWorkArrays[VERIFIED-DIFFERENTIAL@0xff30c]+0	VERIFIED-DIFFERENTIAL:1
+GLDriver	Program__prependBlock	0xec3e8	0xff414	OPEN	0	3	0	0	DList__pushFront[VERIFIED-DIFFERENTIAL@0x1ae614]+0;Program__freeWorkArrays[VERIFIED-DIFFERENTIAL@0xff30c]+0	VERIFIED-DIFFERENTIAL:3
+GLDriver	R300MachineAssembler__alphaSelectForAlphaSource	0x195b4c	0x1aed08	CLOSED-LEAF	0	0	0	0		
+GLDriver	R300MachineAssembler__callSlot14	0x1956e8	0x1ae8e4	CLOSED-LEAF	0	0	0	0		
+GLDriver	R300MachineAssembler__callSlot65	0x1955c0	0x1ae7ec	CLOSED-LEAF	0	0	0	0		
+GLDriver	R300MachineAssembler__declareNodeRegistersThunk	0x1955d0	0x1ae7fc	OPEN	0	1	0	0	ConstRecord__emitStores[NOT-ESTABLISHED@0xf7880]+0	NOT-ESTABLISHED:1
+GLDriver	R300MachineAssembler__trackMaxLevelAndAssemble	0x196370	0x1af55c	CLOSED-LEAF	0	0	0	0		
+GLDriver	R300MachineAssembler__vslot16_noOp	0x1956f8	0x1ae8f4	CLOSED-LEAF	0	0	0	0		
+GLDriver	R300MachineAssembler__vslot19_noOp	0x1956fc	0x1ae8f8	CLOSED-LEAF	0	0	0	0		
+GLDriver	R300MachineAssembler__vslot20_noOp	0x195700	0x1ae8fc	CLOSED-LEAF	0	0	0	0		
+GLDriver	R300MachineAssembler__vslot21_noOp	0x195704	0x1ae900	CLOSED-LEAF	0	0	0	0		
+GLDriver	R300MachineAssembler__vslot22_noOp	0x195708	0x1ae904	CLOSED-LEAF	0	0	0	0		
+GLDriver	R300MachineAssembler__vslot29_noOp	0x195638	0x1ae858	CLOSED-LEAF	0	0	0	0		
+GLDriver	R300MachineAssembler__vslot36_noOp	0x195624	0x1ae844	CLOSED-LEAF	0	0	0	0		
+GLDriver	R300MachineAssembler__vslot38_returnsFalse	0x19561c	0x1ae83c	CLOSED-LEAF	0	0	0	0		
+GLDriver	R300MachineAssembler__vslot39_noOp	0x195628	0x1ae848	CLOSED-LEAF	0	0	0	0		
+GLDriver	R300MachineAssembler__vslot3_noOp	0x195580	0x1ae7ac	CLOSED-LEAF	0	0	0	0		
+GLDriver	R300MachineAssembler__vslot40_noOp	0x19562c	0x1ae84c	CLOSED-LEAF	0	0	0	0		
+GLDriver	R300MachineAssembler__vslot41_noOp	0x195630	0x1ae850	CLOSED-LEAF	0	0	0	0		
+GLDriver	R300MachineAssembler__vslot42_noOp	0x195634	0x1ae854	CLOSED-LEAF	0	0	0	0		
+GLDriver	R300MachineAssembler__vslot43_noOp	0x19563c	0x1ae85c	CLOSED-LEAF	0	0	0	0		
+GLDriver	R300MachineAssembler__vslot44_noOp	0x195640	0x1ae860	CLOSED-LEAF	0	0	0	0		
+GLDriver	R300MachineAssembler__vslot6_noOp	0x195574	0x1ae7a0	CLOSED-LEAF	0	0	0	0		
+GLDriver	R300MachineAssembler__vslot8_returnsTrue	0x195578	0x1ae7a4	CLOSED-LEAF	0	0	0	0		
+GLDriver	R300MachineAssembler__vslot9_getRecordBufferWords	0x195584	0x1ae7b0	CLOSED-LEAF	0	0	0	0		
+GLDriver	R300VMachineAssembler__finishProgram	0x19a2f0	0x1b36f8	CLOSED-LEAF	0	0	0	0		
+GLDriver	R300VMachineAssembler__vslot16_noOp	0x19a8a8	0x1b3b6c	CLOSED-LEAF	0	0	0	0		
+GLDriver	R300VMachineAssembler__vslot18_callSlot14	0x19a8ac	0x1b3b70	CLOSED-LEAF	0	0	0	0		
+GLDriver	R300VMachineAssembler__vslot19_callSlot14	0x19a8bc	0x1b3b80	CLOSED-LEAF	0	0	0	0		
+GLDriver	R300VMachineAssembler__vslot42_noOp	0x19aca4	0x1b3cf8	CLOSED-LEAF	0	0	0	0		
+GLDriver	R300VMachineAssembler__vslot49_advanceInstruction	0x19a690	0x1b3994	CLOSED-LEAF	0	0	0	0		
+GLDriver	R300VMachineAssembler__vslot_noOp_19a508	0x19a508	0x1b38d4	CLOSED-LEAF	0	0	0	0		
+GLDriver	R300VMachineAssembler__vslot_noOp_19a50c	0x19a50c	0x1b38d8	CLOSED-LEAF	0	0	0	0		
+GLDriver	R520MachineAssembler__vslot60_selectForSrcpComponent	0x19f22c	0x1b8ff0	CLOSED-LEAF	0	0	0	0		
+GLDriver	R520MachineAssembler__vslot64_selectForColorComponent	0x19f2c4	0x1b90a0	CLOSED-LEAF	0	0	0	0		
+GLDriver	R520MachineAssembler__vslot77_setRecordByteB	0x19f778	0x1b95e0	CLOSED-LEAF	0	0	0	0		
+GLDriver	R520VMachineAssembler__vslot33_noOp	0x19d474	0x1b41e4	CLOSED-LEAF	0	0	0	0		
+GLDriver	Record__field98IsBelow2	0x130944	0x145064	CLOSED-LEAF	0	0	0	0		
+GLDriver	RegAlloc__nextTempId	0x130424	0x144da4	CLOSED-LEAF	0	0	0	0		
+GLDriver	RegAlloc__testBit24	0x1309bc	0x1450dc	CLOSED-LEAF	0	0	0	0		
+GLDriver	Scope__setBreakTarget	0xe77f4	0xf8ff0	CLOSED-LEAF	0	0	0	0		
+GLDriver	SelectWord__isIdentity	0xf3190	0x1062d0	CLOSED-LEAF	0	0	0	0		
+GLDriver	VRegKey__hash	0x164bd8	0x17c5e0	CLOSED-LEAF	0	0	0	0		
+GLDriver	VReg__popDefinition	0x122ebc	0x1384c0	CLOSED	0	1	0	0	Vector__removeAt[PROVEN-SEMANTIC@0x1ab378]+0	
+GLDriver	ValueKey__foldMaxOfNegatedPair	0x17f594	0x1974a0	OPEN	0	1	0	0	ValueKey__foldMinMaxOfNegatedPair[NOT-ESTABLISHED@0x197308]+0	NOT-ESTABLISHED:1
+GLDriver	ValueKey__foldMinOfNegatedPair	0x17f59c	0x1974a8	OPEN	0	1	0	0	ValueKey__foldMinMaxOfNegatedPair[NOT-ESTABLISHED@0x197308]+0	NOT-ESTABLISHED:1
+GLDriver	ValueKey__sourceKindIs1	0x1764fc	0x18db04	CLOSED-LEAF	0	0	0	0		
+GLDriver	ValueKey__sourceKindIs4	0x176518	0x18db20	CLOSED-LEAF	0	0	0	0		
+GLDriver	ValueKey__sourceWordIs4	0x1764e0	0x18dae8	CLOSED-LEAF	0	0	0	0		
+GLDriver	ValueKey__valueNumbersRelated	0x176ec0	0x18e318	OPEN	0	1	0	0	Compiler__valueNumbersRelatedByFields28[NO-EVIDENCE@0x18e278]+0	NO-EVIDENCE:1
+GLDriver	Value__isBelow7	0x112fd4	0x127500	CLOSED-LEAF	0	0	0	0		
+GLDriver	Value__isBelow8	0x112fc4	0x1274f0	CLOSED-LEAF	0	0	0	0		
+GLDriver	Vslot__outDefaults_0_0_4	0x104364	0x117b70	CLOSED-LEAF	0	0	0	0		
+GLDriver	Vslot__outZeroReturnZero	0x10e55c	0x122070	CLOSED-LEAF	0	0	0	0		
+GLDriver	Vslot__returnConst0x10c	0x10dde4	0x121880	CLOSED-LEAF	0	0	0	0		
+GLDriver	_gldCompleteVertexBuffer	0x1b1d0	0x1b080	CLOSED-LEAF	0	0	0	0		
+GLDriver	_gldCreatePipelineProgram	0x9460	0x8220	CLOSED	1	0	0	0		
+GLDriver	_gldDeleteTexture	0x9420	0x81e0	OPEN	1	1	0	0	_gldReclaimTexture[NO-EVIDENCE@0x8010]+0	NO-EVIDENCE:1
+GLDriver	_gldDestroyBuffer	0x6430	0x1f40	OPEN	1	1	0	0	_gldReclaimBuffer[NO-EVIDENCE@0x1e50]+0	NO-EVIDENCE:1
+GLDriver	_gldDestroyVertexArray	0xbc20	0xad90	OPEN	1	1	0	0	_gldReclaimVertexArray[NO-EVIDENCE@0xaca0]+0	NO-EVIDENCE:1
+GLDriver	_gldFreeVertexBuffer	0x1b1b0	0x1b060	CLOSED-LEAF	0	0	0	0		
+GLDriver	_gldGetError	0x7830	0x65a0	CLOSED-LEAF	0	0	0	0		
+GLDriver	_gldIsTextureResident	0x8d50	0x7ac0	CLOSED-LEAF	0	0	0	0		
+GLDriver	_gldModifyTexture	0x8e60	0x7bd0	CLOSED-LEAF	0	0	0	0		
+GLDriver	_gldReclaimFramebuffer	0x7ce0	0x6aa0	CLOSED-LEAF	0	0	0	0		
+GLDriver	_gldSetMemoryPluginData	0x6060	0x1b80	CLOSED-LEAF	0	0	0	0		
+GLDriver	arbProgramTypeCode	0xa1040	0xa7310	CLOSED-LEAF	0	0	0	0		
+GLDriver	arbfpGrowInstanceTable	0x8f6f0	0x963c0	OPEN	1	0	1	0		INDIRECT:1
+GLDriver	arbfpWorkAreaSizeA	0x87e60	0x8f240	CLOSED-LEAF	0	0	0	0		
+GLDriver	arbfpWorkAreaSizeB	0x87e70	0x8f250	CLOSED-LEAF	0	0	0	0		
+GLDriver	atifsSetShaderValid	0xa2910	0xaad70	CLOSED-LEAF	0	0	0	0		
+GLDriver	ctxTempListPush	0x7dcd0	0x82970	OPEN	0	0	1	0		INDIRECT:1
+GLDriver	extvsBindCurrentVertexParameter	0x54940	0x580dc	OPEN	0	1	0	0	extvsGetOrCreateStateSymbol[NOT-ESTABLISHED@0x55780]+0	NOT-ESTABLISHED:1
+GLDriver	extvsClearConstantsDirty	0x530a0	0x55620	CLOSED-LEAF	0	0	0	0		
+GLDriver	extvsConstantsDirty	0x53070	0x555f0	CLOSED-LEAF	0	0	0	0		
+GLDriver	extvsReserveSymbolIds	0x53dc0	0x57c58	CLOSED-LEAF	0	0	0	0		
+GLDriver	extvsSelectRegisterCode	0x53040	0x555c0	CLOSED-LEAF	0	0	0	0		
+GLDriver	extvsSymbolListGetIndex	0x54da0	0x586e8	CLOSED-LEAF	0	0	0	0		
+GLDriver	extvsSymbolListGetSymbol	0x55a30	0x580ac	CLOSED-LEAF	0	0	0	0		
+GLDriver	ffvpPrepareBlendWeights	0x955e0	0x9dd90	OPEN	0	1	0	0	ffvpEmitBlendWeights[NOT-ESTABLISHED@0x98930]+0	NOT-ESTABLISHED:1
+GLDriver	ffvpPrepareNormalizedNormal	0x93a20	0x9bca0	OPEN	0	1	0	0	ffvpEmitNormalizedNormal[NOT-ESTABLISHED@0x98610]+0	NOT-ESTABLISHED:1
+GLDriver	ffvpUploadVariantConstants	0x65c40	0x65af8	CLOSED-LEAF	0	0	0	0		
+GLDriver	ffvpValidateProgramForced	0x83c80	0x88bb0	OPEN	0	1	0	0	ffvpValidateProgram[NO-EVIDENCE@0x88740]+0	NO-EVIDENCE:1
+GLDriver	floorLog2	0x30990	0x30da0	CLOSED-LEAF	0	0	0	0		
+GLDriver	fpilClassifyDestination	0x3ed50	0x42fa0	CLOSED-LEAF	0	0	0	0		
+GLDriver	freeIfNonNull	0x3f5d0	0x43850	CLOSED	1	0	0	0		
+GLDriver	glGenSymbolsEXT_impl5	0x54460	0x57d60	OPEN	0	1	0	0	glGenSymbolsEXT_impl[NOT-ESTABLISHED@0x558c0]+0	NOT-ESTABLISHED:1
+GLDriver	glProgramStringARB_impl	0xa0300	0xa65a0	OPEN	0	1	0	0	arbfpProgramString[NO-EVIDENCE@0x95d80]+0	NO-EVIDENCE:1
+GLDriver	gldCallHook1278	0x8dc40	0x95a60	CLOSED-LEAF	0	0	0	0		
+GLDriver	gldClearHwTclFlag	0x90960	0x97360	OPEN	0	1	0	0	gldEmitTclModeRegs[NOT-ESTABLISHED@0x97240]+0	NOT-ESTABLISHED:1
+GLDriver	gldFormatBitsPerPixel	0xa0a0	0x90c0	CLOSED-LEAF	0	0	0	0		
+GLDriver	gldSaveRasterState	0x86a80	0x8e490	CLOSED-LEAF	0	0	0	0		
+GLDriver	gld_bitsFromRenderFlags	0xa0f0	0x9110	CLOSED-LEAF	0	0	0	0		
+GLDriver	gld_callocBytes	0xa6f70	0xae720	CLOSED	1	0	0	0		
+GLDriver	gld_clearPacketSlot	0xa8320	0xb2650	CLOSED-LEAF	0	0	0	0		
+GLDriver	gld_deleteTextureForStream	0x30a50	0x30e60	OPEN	0	1	0	0	_gldDeleteTexture[PROVEN-STATIC@0x81e0]+0	PROVEN-STATIC(open-static):1
+GLDriver	gld_emitProgramStateAndConstants	0xb5b60	0xbb2f0	OPEN	0	2	0	0	gld_emitProgramConstants[NOT-ESTABLISHED@0xbb200]+0;gld_emitProgramStatePackets[NOT-ESTABLISHED@0xbab10]+0	NOT-ESTABLISHED:2
+GLDriver	gld_forwardToStream	0x2be90	0x27820	OPEN	0	1	0	0	gld_setPrimitiveInputRegisters[DEVIATION-TESTED@0xacfd0]+0	DEVIATION-TESTED:1
+GLDriver	gld_getActiveSampleIndex	0xa4760	0xadcf0	CLOSED-LEAF	0	0	0	0		
+GLDriver	gld_getStreamCurrent	0x2be70	0x27800	CLOSED-LEAF	0	0	0	0		
+GLDriver	gld_latchValue178	0x7810	0x6580	CLOSED-LEAF	0	0	0	0		
+GLDriver	gld_markDirty10	0xa7e80	0xb2190	CLOSED-LEAF	0	0	0	0		
+GLDriver	gld_markFastClearFlag	0xa64d0	0xae360	CLOSED-LEAF	0	0	0	0		
+GLDriver	gld_setStreamCursor	0x2be60	0x277f0	CLOSED-LEAF	0	0	0	0		
+GLDriver	ilNextCounterValue	0xc73a0	0xd206c	CLOSED-LEAF	0	0	0	0		
+GLDriver	ildisSkipToken	0xda8d0	0xe7dd0	CLOSED-LEAF	0	0	0	0		
+GLDriver	isLessThan2	0x103e70	0x117600	CLOSED-LEAF	0	0	0	0		
+GLDriver	isRegKindBelow21	0xf4a70	0x107db0	CLOSED-LEAF	0	0	0	0		
+GLDriver	noop_172fb0	0x172fb0	0x18bb2c	CLOSED-LEAF	0	0	0	0		
+GLDriver	noop_172fb4	0x172fb4	0x18bb30	CLOSED-LEAF	0	0	0	0		
+GLDriver	noop_1762bc	0x1762bc	0x18d994	CLOSED-LEAF	0	0	0	0		
+GLDriver	noop_1b4f0	0x1b4f0	0x1b400	CLOSED-LEAF	0	0	0	0		
+GLDriver	noop_22280	0x22280	0x20800	CLOSED-LEAF	0	0	0	0		
+GLDriver	noop_24fc0	0x24fc0	0x248c0	CLOSED-LEAF	0	0	0	0		
+GLDriver	noop_24fd0	0x24fd0	0x248d0	CLOSED-LEAF	0	0	0	0		
+GLDriver	noop_2b3b0	0x2b3b0	0x26cd0	CLOSED-LEAF	0	0	0	0		
+GLDriver	noop_2be80	0x2be80	0x27810	CLOSED-LEAF	0	0	0	0		
+GLDriver	noop_4c540	0x4c540	0x4fdb0	CLOSED-LEAF	0	0	0	0		
+GLDriver	noop_53060	0x53060	0x555e0	CLOSED-LEAF	0	0	0	0		
+GLDriver	noop_62a60	0x62a60	0x63ec8	CLOSED-LEAF	0	0	0	0		
+GLDriver	noop_65c80	0x65c80	0x65b2c	CLOSED-LEAF	0	0	0	0		
+GLDriver	noop_70c50	0x70c50	0x75630	CLOSED-LEAF	0	0	0	0		
+GLDriver	noop_70c60	0x70c60	0x75640	CLOSED-LEAF	0	0	0	0		
+GLDriver	noop_76c00	0x76c00	0x7b490	CLOSED-LEAF	0	0	0	0		
+GLDriver	noop_76e60	0x76e60	0x7b6f0	CLOSED-LEAF	0	0	0	0		
+GLDriver	noop_83100	0x83100	0x87f50	CLOSED-LEAF	0	0	0	0		
+GLDriver	noop_879e0	0x879e0	0x8ede0	CLOSED-LEAF	0	0	0	0		
+GLDriver	noop_a0f80	0xa0f80	0xa7260	CLOSED-LEAF	0	0	0	0		
+GLDriver	noop_a6f80	0xa6f80	0xae730	CLOSED-LEAF	0	0	0	0		
+GLDriver	noop_a7ed0	0xa7ed0	0xb21e0	CLOSED-LEAF	0	0	0	0		
+GLDriver	noop_b43f0	0xb43f0	0xb9cc0	CLOSED-LEAF	0	0	0	0		
+GLDriver	noop_b5190	0xb5190	0xbaa10	CLOSED-LEAF	0	0	0	0		
+GLDriver	noop_b53f0	0xb53f0	0xbab00	CLOSED-LEAF	0	0	0	0		
+GLDriver	noop_cdc20	0xcdc20	0xd8750	CLOSED-LEAF	0	0	0	0		
+GLDriver	noop_e0e9c	0xe0e9c	0xf3890	CLOSED-LEAF	0	0	0	0		
+GLDriver	noop_e1388	0xe1388	0xf3d90	CLOSED-LEAF	0	0	0	0		
+GLDriver	noop_f4c44	0xf4c44	0x107fb0	CLOSED-LEAF	0	0	0	0		
+GLDriver	psnDecAlphaDestIs	0xc2e70	0xce6c0	CLOSED-LEAF	0	0	0	0		
+GLDriver	psnDecFirstFreeAddressSlot	0xc3090	0xce8ac	CLOSED-LEAF	0	0	0	0		
+GLDriver	recordDestFileIs0	0x77cf0	0x7c570	CLOSED-LEAF	0	0	0	0		
+GLDriver	recordGetWriteMask	0x77850	0x7c0f0	CLOSED-LEAF	0	0	0	0		
+GLDriver	recordSourceFileIs0	0x782e0	0x7cb70	CLOSED-LEAF	0	0	0	0		
+GLDriver	recordSourceFileIs1	0x77cd0	0x7c550	CLOSED-LEAF	0	0	0	0		
+GLDriver	recordSourceFileIs2	0x78ef0	0x7d560	CLOSED-LEAF	0	0	0	0		
+GLDriver	recordSourcesAreDistinctTemps	0x79e10	0x7e4c0	CLOSED-LEAF	0	0	0	0		
+GLDriver	returnOne_1b500	0x1b500	0x1b410	CLOSED-LEAF	0	0	0	0		
+GLDriver	returnSecondArgument	0x236f0	0x20a40	CLOSED-LEAF	0	0	0	0		
+GLDriver	returnZero_172f24	0x172f24	0x18baac	CLOSED-LEAF	0	0	0	0		
+GLDriver	returnZero_1e270	0x1e270	0x1e430	CLOSED-LEAF	0	0	0	0		
+GLDriver	returnZero_da8f4	0xda8f4	0xe7e00	CLOSED-LEAF	0	0	0	0		
+GLDriver	returnZero_da8fc	0xda8fc	0xe7e10	CLOSED-LEAF	0	0	0	0		
+GLDriver	scCallbackFread	0xc6fc0	0xd1cc8	CLOSED	1	0	0	0		
+GLDriver	scCallbackFwrite	0xc6f90	0xd1ca0	CLOSED	1	0	0	0		
+GLDriver	scCallbackGetFlagZero	0xc6e80	0xd1ba4	CLOSED-LEAF	0	0	0	0		
+GLDriver	scShaderStateFlag	0xcdc24	0xd8760	CLOSED-LEAF	0	0	0	0		
+GLDriver	setWord30	0xe4400	0xf4c60	CLOSED-LEAF	0	0	0	0		
+GLDriver	storeIndexedWord	0x195330	0x1ac500	CLOSED-LEAF	0	0	0	0		
+GLDriver	testBit24	0xe0cc8	0xf3640	CLOSED-LEAF	0	0	0	0		
+GLEngine	_LFSParserInit	0xcf088	0xe90b0	CLOSED	1	0	0	0		
+GLEngine	_LFSParserShutdown	0xcf094	0xe9550	OPEN	0	1	0	0	_LFSParserAttachString[NO-EVIDENCE@0xe9410]+0	NO-EVIDENCE:1
+GLEngine	_LFSStreamChunkCreate	0xd1344	0xeba50	CLOSED	1	0	0	0		
+GLEngine	_LFSStreamChunkListAddChunk	0xd1910	0xecc30	CLOSED-LEAF	0	0	0	0		
+GLEngine	_LFSStreamChunkListCreate	0xd1854	0xecc20	CLOSED	1	0	0	0		
+GLEngine	_glColor4fv_NoColorMat_Exec	0x4f238	0x57ba0	CLOSED-LEAF	0	0	0	0		
+GLEngine	_glEdgeFlag_Exec	0x646e8	0x6f960	CLOSED-LEAF	0	0	0	0		
+GLEngine	_glEdgeFlagv_Exec	0x64780	0x6fa80	CLOSED-LEAF	0	0	0	0		
+GLEngine	_glEvalCoord1dv_Exec	0x648e4	0x6fbf0	OPEN	0	1	0	0	_gleEvalMap1[NO-EVIDENCE@0x1004c0]+0	NO-EVIDENCE:1
+GLEngine	_glEvalCoord1fv_Exec	0x64a38	0x6fd50	OPEN	0	1	0	0	_gleEvalMap1[NO-EVIDENCE@0x1004c0]+0	NO-EVIDENCE:1
+GLEngine	_glEvalCoord2dv_Exec	0x64bcc	0x702b0	OPEN	0	1	0	0	_gleEvalMap2[NO-EVIDENCE@0xfc2a0]+0	NO-EVIDENCE:1
+GLEngine	_glEvalCoord2fv_Exec	0x64d5c	0x703b0	OPEN	0	1	0	0	_gleEvalMap2[NO-EVIDENCE@0xfc2a0]+0	NO-EVIDENCE:1
+GLEngine	_glFogCoordd_Exec	0x67e78	0x73a10	CLOSED-LEAF	0	0	0	0		
+GLEngine	_glFogCoorddv_Exec	0x67e84	0x73a20	CLOSED-LEAF	0	0	0	0		
+GLEngine	_glFogCoordf_Exec	0x67e64	0x739f0	CLOSED-LEAF	0	0	0	0		
+GLEngine	_glNormal3fv_Exec	0x78208	0x86710	CLOSED-LEAF	0	0	0	0		
+GLEngine	_glRasterPos4d_Comp	0x828f4	0x91630	OPEN	0	1	0	0	_glSetRasterPos_Comp[RETURN-UNCOMPARED-NO-CONSUMER@0x8e4f0]+0	RETURN-UNCOMPARED-NO-CONSUMER:1
+GLEngine	_glRasterPos4fv_Comp	0x83270	0x92260	OPEN	0	1	0	0	_glSetRasterPos_Comp[RETURN-UNCOMPARED-NO-CONSUMER@0x8e4f0]+0	RETURN-UNCOMPARED-NO-CONSUMER:1
+GLEngine	_glSamplePass_Exec	0x85f10	0x970d0	CLOSED-LEAF	0	0	0	0		
+GLEngine	_glSecondaryColor3d_Exec	0x5eb54	0x69490	CLOSED-LEAF	0	0	0	0		
+GLEngine	_glTexGenfv_Comp	0x9c318	0xb1fa0	OPEN	0	1	0	0	_glTexGen_Comp[NO-EVIDENCE@0xb1d10]+0	NO-EVIDENCE:1
+GLEngine	_gleAddVertexMaterialNoop	0xd425c	0xee9e0	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleDCBFree	0x2fcb8	0x35d90	CLOSED	1	0	0	0		
+GLEngine	_gleDeleteFuncCacheElem	0xc2098	0xd2b70	CLOSED	0	1	0	0	_gleDCBFree[PROVEN-STATIC@0x35d90]+0	
+GLEngine	_gleExtractPixel_Index_Byte	0xe4c50	0x103c90	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleExtractPixel_Index_Short	0xe4c7c	0x103cd0	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleFlushNoop	0xf34c8	0x1157e0	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleFreeMapData	0x3084c	0x35a10	CLOSED	1	0	0	0		
+GLEngine	_gleInitPrimitiveData	0xf34c0	0x1157c0	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleInsertPixel_Index_Byte	0xea6d4	0x10ac30	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleInsertPixel_Index_Int	0xea704	0x10ac70	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleInsertPixel_Index_Short	0xea6ec	0x10ac50	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleInsertPixel_Index_Ubyte	0xea6e0	0x10ac40	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleInsertPixel_Index_Uint	0xea710	0x10ac80	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleInsertPixel_Index_Ushort	0xea6f8	0x10ac60	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleIsIndex	0x2f1ac	0x35070	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleLightMaterialChangeNoop	0x5d56c	0x67860	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleMoveFuncCacheElem	0x205f0	0x242e0	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleNoopFilter1	0xf7670	0x11a3f0	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleNoopFilter2	0xf7674	0x11a400	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleNoopFilter3	0xf7678	0x11a410	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleOffsetLimitImage3D	0xc7e10	0xe18a0	OPEN	0	1	0	0	_OffsetLimitImage3D[NOT-ESTABLISHED@0xe1680]+0	NOT-ESTABLISHED:1
+GLEngine	_glePPEmulatorTerminate	0x30340	0x36290	CLOSED	1	0	0	0		
+GLEngine	_glePreInitNormalize	0x2030	0x3380	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleReclaimDisplayListResources	0xc9150	0xe1f20	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleRenderNoop	0xf34c4	0x1157d0	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleSelectHit	0xf3984	0x115fc0	OPEN	0	1	0	0	_gleSelectHitRecord[NO-EVIDENCE@0x115e10]+0	NO-EVIDENCE:1
+GLEngine	_gleSetEnable_ALPHA_TEST	0x16464	0x148e0	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleSetEnable_BLEND	0x16568	0x19190	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleSetEnable_COLOR_LOGIC_OP	0xcb264	0xe32f0	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleSetEnable_DEPTH_BOUNDS_TEST_EXT	0xcc008	0xe67f0	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleSetEnable_DEPTH_CLAMP_NV	0xcbc0c	0xe6390	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleSetEnable_DEPTH_TEST	0x16588	0x191b0	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleSetEnable_DITHER	0x2242c	0x25690	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleSetEnable_Error	0xcc028	0xe6810	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleSetEnable_INDEX_LOGIC_OP	0xcb244	0xe32d0	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleSetEnable_LINE_SMOOTH	0x31638	0x37860	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleSetEnable_LINE_STIPPLE	0xcb204	0xe3290	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleSetEnable_MULTISAMPLE	0xcbc54	0xe63e0	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleSetEnable_PER_STAGE_CONSTANTS_NV	0xcbb6c	0xe62e0	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleSetEnable_PN_TRIANGLES_ATI	0xcbc34	0xe63c0	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleSetEnable_POINT_SMOOTH	0xcb9cc	0xe6120	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleSetEnable_POINT_SPRITE_ARB	0xcbbec	0xe6370	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleSetEnable_POLYGON_OFFSET_FILL	0xcbb1c	0xe6290	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleSetEnable_POLYGON_OFFSET_LINE	0xcbaec	0xe6260	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleSetEnable_POLYGON_OFFSET_POINT	0xcbabc	0xe6230	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleSetEnable_POLYGON_SMOOTH	0x52e98	0x5b240	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleSetEnable_POLYGON_STIPPLE	0xcb224	0xe32b0	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleSetEnable_RASTER_POSITION_UNCLIPPED_IBM	0xcbc2c	0xe63b0	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleSetEnable_REGISTER_COMBINERS_NV	0xcbb4c	0xe62c0	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleSetEnable_SAMPLE_ALPHA_TO_COVERAGE	0xcbc74	0xe6400	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleSetEnable_SAMPLE_ALPHA_TO_ONE	0xcbc94	0xe6420	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleSetEnable_SAMPLE_COVERAGE	0xcbcb4	0xe6440	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleSetEnable_STENCIL_TEST_TWO_SIDE_EXT	0xcbfdc	0xe67c0	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleSetEnable_VERTEX_PROGRAM_POINT_SIZE_ARB	0xcbd50	0xe64f0	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleSetEnable_WEIGHT_SUM_UNITY_ARB	0xcbd30	0xe64d0	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gleVecAlloc	0x62ac	0x5bd0	CLOSED	1	0	0	0		
+GLEngine	_gliDispatchNoop	0x3208c	0x37da0	CLOSED-LEAF	0	0	0	0		
+GLEngine	_gliGetAttribute	0x1077e4	0x12b150	OPEN	0	1	0	0	_gleGetAttrib[NOT-ESTABLISHED@0x55a50]+0	NOT-ESTABLISHED:1
+GLEngine	_zeroTargetExtractor	0xd235c	0xed840	CLOSED-LEAF	0	0	0	0		
+libGL	_restf26	0x92f27b4c	0x1ff70	CLOSED-LEAF	0	0	0	0		
+libGL	_savef26	0x92f27fc0	0x1ff20	CLOSED-LEAF	0	0	0	0		
+libGL	_savef28	0x92f27fc8	0x1ff28	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	_BitSetGetSizeInBits	0x97c07db4	0xa9a40	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	_BlockAddPredecessor	0x97c0b0e4	0xad840	OPEN	0	1	0	0	_BlockAddSuccessor[NOT-ESTABLISHED@0xad290]+0	NOT-ESTABLISHED:1
+libGLProgrammability	_InterpreterRasterOpMachineAttachEmulatorContext	0x97bd6404	0x6b430	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	_InterpreterRasterOpMachineAttachRuntimeCompiler	0x97bd640c	0x6b440	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	_InterpreterTextureSamplerAttachGLDContext	0x97bd35fc	0x634c0	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	_InterpreterTextureSamplerCreate	0x97bd35dc	0x62e50	CLOSED	1	0	0	0		
+libGLProgrammability	_InterpreterTextureSamplerSetLodBiasEnabled	0x97bd360c	0x634e0	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	_InterpreterTextureSamplerSetProjectionEnabled	0x97bd3604	0x634d0	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	_PPCNoiseGeneratorCalculate4DAVRTC	0x97be4364	0x74ee0	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	_PPCRasterOpMachineAttachEmulatorContext	0x97be43bc	0x78f60	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	_PPCRasterOpMachineAttachRuntimeCompiler	0x97be43c4	0x78f70	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	_PPCRuntimeCompilerAttachEmulatorProgram	0x97bd7f6c	0x6cc70	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	_PPCRuntimeCompilerGetBaseIndexInRegister	0x97bda06c	0x72540	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	_PPCRuntimeCompilerGetCompiledResult	0x97be1be0	0x74f10	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	_PPCRuntimeCompilerOutputAllRegisters	0x97bd7f5c	0x6cc50	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	_PPCTextureSamplerAttachGLDContext	0x97be1c08	0x74ab0	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	_PPCTextureSamplerCreate	0x97be1be8	0x74f20	CLOSED	1	0	0	0		
+libGLProgrammability	_PPCTextureSamplerSampleTexel1DRTCNO	0x97be1c5c	0x76c50	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	_PPCTextureSamplerSampleTexel3DRTCNO	0x97be1e94	0x76c60	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	_PPCTextureSamplerSetLodBiasEnabled	0x97be1c18	0x74f00	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	_PPCTextureSamplerSetProjectionEnabled	0x97be1c10	0x74ef0	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	_PPEmulatorAttachProgram	0x97be5bac	0x7e830	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	_PPEmulatorFramebufferFormat	0x97be5bcc	0x7e860	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	_PPEmulatorGetEmulationLevel	0x97be5bb4	0x7e840	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	_PPEmulatorRunNoop	0x97be5ea0	0x7ec00	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	_PPParserInit	0x97b7ce80	0x4120	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	_PPParserInitFromParent	0x97c10c08	0xae850	CLOSED	1	0	0	0		
+libGLProgrammability	_PPParserMacroCreate	0x97b7bf1c	0x2e80	CLOSED	1	0	0	0		
+libGLProgrammability	_PPStreamChunkListCreate	0x97b7d000	0x4240	CLOSED	1	0	0	0		
+libGLProgrammability	_RewindTokenStream	0x97b8a778	0x13ac0	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__Unwind_GetDataRelBase	0x97c1a61c	0xbdfb0	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__Unwind_GetGR	0x97c1becc	0xbfa60	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__Unwind_GetIP	0x97c1beec	0xbfa80	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__Unwind_GetLanguageSpecificData	0x97c1a5d4	0xbd140	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__Unwind_GetRegionStart	0x97c1a5dc	0xbcb30	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__Unwind_GetTextRelBase	0x97c1a624	0xbdfc0	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__Unwind_SetGR	0x97c1bedc	0xbfa70	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__Unwind_SetIP	0x97c1bef4	0xbfa90	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZN10__cxxabiv117__class_type_infoD0Ev	0x97c18184	0xbb7c0	OPEN	0	1	0	0	__ZN10__cxxabiv117__class_type_infoD4Ev[NOT-ESTABLISHED@0xbb720]+0	NOT-ESTABLISHED:1
+libGLProgrammability	__ZN10__cxxabiv117__class_type_infoD1Ev	0x97c1817c	0xbb7b0	OPEN	0	1	0	0	__ZN10__cxxabiv117__class_type_infoD4Ev[NOT-ESTABLISHED@0xbb720]+0	NOT-ESTABLISHED:1
+libGLProgrammability	__ZN10__cxxabiv117__class_type_infoD2Ev	0x97c18174	0xbb7a0	OPEN	0	1	0	0	__ZN10__cxxabiv117__class_type_infoD4Ev[NOT-ESTABLISHED@0xbb720]+0	NOT-ESTABLISHED:1
+libGLProgrammability	__ZN10__cxxabiv120__si_class_type_infoD0Ev	0x97c18204	0xbb870	OPEN	0	1	0	0	__ZN10__cxxabiv120__si_class_type_infoD4Ev[NOT-ESTABLISHED@0xbb7d0]+0	NOT-ESTABLISHED:1
+libGLProgrammability	__ZN10__cxxabiv120__si_class_type_infoD1Ev	0x97c181fc	0xbb860	OPEN	0	1	0	0	__ZN10__cxxabiv120__si_class_type_infoD4Ev[NOT-ESTABLISHED@0xbb7d0]+0	NOT-ESTABLISHED:1
+libGLProgrammability	__ZN10__cxxabiv120__si_class_type_infoD2Ev	0x97c181f4	0xbb850	OPEN	0	1	0	0	__ZN10__cxxabiv120__si_class_type_infoD4Ev[NOT-ESTABLISHED@0xbb7d0]+0	NOT-ESTABLISHED:1
+libGLProgrammability	__ZN10__cxxabiv121__vmi_class_type_infoD0Ev	0x97c18284	0xbb920	OPEN	0	1	0	0	__ZN10__cxxabiv121__vmi_class_type_infoD4Ev[NOT-ESTABLISHED@0xbb880]+0	NOT-ESTABLISHED:1
+libGLProgrammability	__ZN10__cxxabiv121__vmi_class_type_infoD1Ev	0x97c1827c	0xbb910	OPEN	0	1	0	0	__ZN10__cxxabiv121__vmi_class_type_infoD4Ev[NOT-ESTABLISHED@0xbb880]+0	NOT-ESTABLISHED:1
+libGLProgrammability	__ZN10__cxxabiv121__vmi_class_type_infoD2Ev	0x97c18274	0xbb900	OPEN	0	1	0	0	__ZN10__cxxabiv121__vmi_class_type_infoD4Ev[NOT-ESTABLISHED@0xbb880]+0	NOT-ESTABLISHED:1
+libGLProgrammability	__ZN12BindingTableC1Ej	0x97bb05e4	0x40d10	OPEN	0	1	0	0	__ZN12BindingTableC4Ej[VERIFIED-DIFFERENTIAL@0x40bb0]+0	VERIFIED-DIFFERENTIAL:1
+libGLProgrammability	__ZN12ParseOperandC1ERKS_	0x97bbb22c	0x4d080	OPEN	0	1	0	0	__ZN12ParseOperandC4ERKS_[VERIFIED-DIFFERENTIAL@0x4cf60]+0	VERIFIED-DIFFERENTIAL:1
+libGLProgrammability	__ZN13FunctionTableC1Ev	0x97bcc940	0x62510	CLOSED	0	1	0	0	__ZN13FunctionTableC4Ev[PROVEN-SEMANTIC@0x62500]+0	
+libGLProgrammability	__ZN13TIntermediate9addBranchE9TOperatori	0x97b90350	0x174c0	OPEN	0	1	0	0	__ZN13TIntermediate9addBranchE9TOperatorP12TIntermTypedi[NOT-ESTABLISHED@0x17440]+0	NOT-ESTABLISHED:1
+libGLProgrammability	__ZN14TGenericLinkerD0Ev	0x97bb8240	0x49bb0	OPEN	0	1	0	0	__ZN14TGenericLinkerD4Ev[NO-EVIDENCE@0x49aa0]+0	NO-EVIDENCE:1
+libGLProgrammability	__ZN14TGenericLinkerD1Ev	0x97bb8238	0x49bc0	OPEN	0	1	0	0	__ZN14TGenericLinkerD4Ev[NO-EVIDENCE@0x49aa0]+0	NO-EVIDENCE:1
+libGLProgrammability	__ZN14TGenericLinkerD2Ev	0x97bb8230	0x49bd0	OPEN	0	1	0	0	__ZN14TGenericLinkerD4Ev[NO-EVIDENCE@0x49aa0]+0	NO-EVIDENCE:1
+libGLProgrammability	__ZN17TPPStreamCompilerD0Ev	0x97bc97e4	0x62970	OPEN	0	1	0	0	__ZN17TPPStreamCompilerD4Ev[NOT-ESTABLISHED@0x62750]+0	NOT-ESTABLISHED:1
+libGLProgrammability	__ZN17TPPStreamCompilerD1Ev	0x97bc97dc	0x62980	OPEN	0	1	0	0	__ZN17TPPStreamCompilerD4Ev[NOT-ESTABLISHED@0x62750]+0	NOT-ESTABLISHED:1
+libGLProgrammability	__ZN17TPPStreamCompilerD2Ev	0x97bc97d4	0x5e6b0	OPEN	0	1	0	0	__ZN17TPPStreamCompilerD4Ev[NOT-ESTABLISHED@0x62750]+0	NOT-ESTABLISHED:1
+libGLProgrammability	__ZN17TSymbolTableLevelD1Ev	0x97ba2d98	0x2eab0	OPEN	0	1	0	0	__ZN17TSymbolTableLevelD4Ev[NOT-ESTABLISHED@0x2e9c0]+0	NOT-ESTABLISHED:1
+libGLProgrammability	__ZN17TSymbolTableLevelD2Ev	0x97ba2d90	0x2eac0	OPEN	0	1	0	0	__ZN17TSymbolTableLevelD4Ev[NOT-ESTABLISHED@0x2e9c0]+0	NOT-ESTABLISHED:1
+libGLProgrammability	__ZN18ParseFunctionStackC4Ev	0x97bc3b98	0x57850	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZN18TemporaryAllocatorC1Ev	0x97bb9e90	0x4b010	OPEN	0	1	0	0	__ZN18TemporaryAllocatorC4Ev[VERIFIED-DIFFERENTIAL@0x4afe0]+0	VERIFIED-DIFFERENTIAL:1
+libGLProgrammability	__ZN19ParseWhileLoopStackC4Ev	0x97bc3ab0	0x57730	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZN20AddressTempAllocatorC1Ev	0x97bb9d08	0x4ad80	CLOSED	0	1	0	0	__ZN20AddressTempAllocatorC4Ev[PROVEN-SEMANTIC@0x4ad70]+0	
+libGLProgrammability	__ZN9TBuiltIns10initializeERK16TBuiltInResource	0x97b8b118	0x145f0	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZN9TBuiltIns10initializeEv	0x97b8b114	0x145e0	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZN9__gnu_cxxeqIPKcSsEEbRKNS_17__normal_iteratorIT_T0_EES8_	0x97c168bc	0xb9e60	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZN9__gnu_cxxeqIPcSsEEbRKNS_17__normal_iteratorIT_T0_EES7_	0x97c168a4	0xb9e40	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZNK10__cxxabiv117__class_type_info20__do_find_public_srcEiPKvPKS0_S2_	0x97c183e8	0xbba40	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZNKSaIcE7addressERKc	0x97c173a8	0xba870	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZNKSaIcE7addressERc	0x97c173a0	0xba860	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZNKSaIcE8max_sizeEv	0x97c173b0	0xba880	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZNKSaIwE7addressERKw	0x97c177cc	0xbab20	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZNKSaIwE7addressERw	0x97c177c4	0xbab10	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZNKSs12find_last_ofERKSsm	0x97c15c74	0xb94c0	OPEN	0	1	0	0	__ZNKSs12find_last_ofEPKcmm[NOT-ESTABLISHED@0xb9400]+0	NOT-ESTABLISHED:1
+libGLProgrammability	__ZNKSs12find_last_ofEcm	0x97c15d58	0xb9520	OPEN	0	1	0	0	__ZNKSs5rfindEcm[NOT-ESTABLISHED@0xb9260]+0	NOT-ESTABLISHED:1
+libGLProgrammability	__ZNKSs13find_first_ofERKSsm	0x97c15b84	0xb9390	OPEN	0	1	0	0	__ZNKSs13find_first_ofEPKcmm[NOT-ESTABLISHED@0xb92e0]+0	NOT-ESTABLISHED:1
+libGLProgrammability	__ZNKSs13find_first_ofEcm	0x97c15c70	0xb93f0	OPEN	0	1	0	0	__ZNKSs4findEcm[NOT-ESTABLISHED@0xb90b0]+0	NOT-ESTABLISHED:1
+libGLProgrammability	__ZNKSs13get_allocatorEv	0x97c1344c	0xb6930	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZNKSs16find_last_not_ofERKSsm	0x97c15e70	0xb9750	OPEN	0	1	0	0	__ZNKSs16find_last_not_ofEPKcmm[NOT-ESTABLISHED@0xb96a0]+0	NOT-ESTABLISHED:1
+libGLProgrammability	__ZNKSs17find_first_not_ofERKSsm	0x97c15d5c	0xb95d0	OPEN	0	1	0	0	__ZNKSs17find_first_not_ofEPKcmm[NOT-ESTABLISHED@0xb9530]+0	NOT-ESTABLISHED:1
+libGLProgrammability	__ZNKSs3endEv	0x97c13f04	0xb7530	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZNKSs4_Rep12_M_is_leakedEv	0x97c132a4	0xb0aa0	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZNKSs4dataEv	0x97c15904	0xb8fb0	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZNKSs4findERKSsm	0x97c1598c	0xb9050	OPEN	0	1	0	0	__ZNKSs4findEPKcmm[NOT-ESTABLISHED@0xb8fc0]+0	NOT-ESTABLISHED:1
+libGLProgrammability	__ZNKSs4sizeEv	0x97c13284	0xb0a70	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZNKSs5beginEv	0x97c13eb0	0xb74d0	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZNKSs5emptyEv	0x97c146e0	0xb7ac0	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZNKSs5rfindERKSsm	0x97c15a40	0xb9200	OPEN	0	1	0	0	__ZNKSs5rfindEPKcmm[NOT-ESTABLISHED@0xb9120]+0	NOT-ESTABLISHED:1
+libGLProgrammability	__ZNKSs6_M_repEv	0x97c1326c	0xb0a50	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZNKSs6lengthEv	0x97c14008	0xb7650	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZNKSs7_M_dataEv	0x97c13258	0xb0a30	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZNKSs7_M_iendEv	0x97c13290	0xb0a80	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZNKSs8capacityEv	0x97c13440	0xb6920	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZNKSs9_M_ibeginEv	0x97c13278	0xb0a60	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZNKSt9exception4whatEv	0x97c19040	0xbc8a0	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZNKSt9type_info10__do_catchEPKS_PPvj	0x97c18168	0xbb700	OPEN	0	1	0	0	__ZNKSt9type_infoeqERKS_[NO-EVIDENCE@0xbb690]+0	NO-EVIDENCE:1
+libGLProgrammability	__ZNKSt9type_info11__do_upcastEPKN10__cxxabiv117__class_type_infoEPPv	0x97c1816c	0xbb710	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZNKSt9type_info14__is_pointer_pEv	0x97c18158	0xbb6e0	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZNKSt9type_info15__is_function_pEv	0x97c18160	0xbb6f0	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZNSaIcE7destroyEPc	0x97c17794	0xbaa70	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZNSaIcEC4ERKS_	0x97c17388	0xba820	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZNSaIcEC4Ev	0x97c1737c	0xba7f0	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZNSaIcED4Ev	0x97c1739c	0xba830	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZNSaIwE7destroyEPw	0x97c17858	0xbabd0	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZNSaIwEC4ERKS_	0x97c177ac	0xbaad0	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZNSaIwEC4Ev	0x97c177a0	0xbaaa0	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZNSaIwED4Ev	0x97c177c0	0xbaae0	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZNSs12_Alloc_hiderC1EPcRKSaIcE	0x97c13664	0xb6b00	CLOSED	0	1	0	0	__ZNSs12_Alloc_hiderC4EPcRKSaIcE[PROVEN-STATIC@0xb6a60]+0	
+libGLProgrammability	__ZNSs12_Alloc_hiderC2EPcRKSaIcE	0x97c13660	0xb6af0	CLOSED	0	1	0	0	__ZNSs12_Alloc_hiderC4EPcRKSaIcE[PROVEN-STATIC@0xb6a60]+0	
+libGLProgrammability	__ZNSs12_Alloc_hiderC4EPcRKSaIcE	0x97c13668	0xb6a60	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZNSs4_Rep10_M_refdataEv	0x97c13450	0xb6940	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZNSs4_Rep13_M_set_leakedEv	0x97c135dc	0xb69a0	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZNSs4_Rep15_M_set_sharableEv	0x97c13478	0xb6990	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZNSs6insertEN9__gnu_cxx17__normal_iteratorIPcSsEEmc	0x97c14c90	0xb8980	OPEN	0	1	0	0	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_mc[NOT-ESTABLISHED@0xb8730]+0	NOT-ESTABLISHED:1
+libGLProgrammability	__ZNSs7_M_dataEPc	0x97c13260	0xb0a40	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZNSs7replaceEmmRKSs	0x97c152f8	0xb8510	OPEN	0	1	0	0	__ZNSs7replaceEmmPKcm[NOT-ESTABLISHED@0xb7660]+0	NOT-ESTABLISHED:1
+libGLProgrammability	__ZNSsC1EPKcmRKSaIcE	0x97c13914	0xb6e00	OPEN	0	1	0	0	__ZNSsC4EPKcmRKSaIcE[NOT-ESTABLISHED@0xb6db0]+0	NOT-ESTABLISHED:1
+libGLProgrammability	__ZNSsC1ERKSaIcE	0x97c136e4	0xb6b80	OPEN	0	1	0	0	__ZNSsC4ERKSaIcE[VERIFIED-DIFFERENTIAL@0xb6b30]+0	VERIFIED-DIFFERENTIAL:1
+libGLProgrammability	__ZNSsC1ERKSsmmRKSaIcE	0x97c13890	0xb6da0	OPEN	0	1	0	0	__ZNSsC4ERKSsmmRKSaIcE[NOT-ESTABLISHED@0xb6d10]+0	NOT-ESTABLISHED:1
+libGLProgrammability	__ZNSsC1EmcRKSaIcE	0x97c139dc	0xb6fd0	OPEN	0	1	0	0	__ZNSsC4EmcRKSaIcE[NOT-ESTABLISHED@0xb6f70]+0	NOT-ESTABLISHED:1
+libGLProgrammability	__ZNSsC1Ev	0x97c1365c	0xb6ad0	OPEN	0	1	0	0	__ZNSsC4Ev[NO-EVIDENCE@0xb6a70]+0	NO-EVIDENCE:1
+libGLProgrammability	__ZNSsC2EPKcmRKSaIcE	0x97c13910	0xb6e10	OPEN	0	1	0	0	__ZNSsC4EPKcmRKSaIcE[NOT-ESTABLISHED@0xb6db0]+0	NOT-ESTABLISHED:1
+libGLProgrammability	__ZNSsC2ERKSaIcE	0x97c136e0	0xb6b90	OPEN	0	1	0	0	__ZNSsC4ERKSaIcE[VERIFIED-DIFFERENTIAL@0xb6b30]+0	VERIFIED-DIFFERENTIAL:1
+libGLProgrammability	__ZNSsC2ERKSsmmRKSaIcE	0x97c1388c	0xb6d90	OPEN	0	1	0	0	__ZNSsC4ERKSsmmRKSaIcE[NOT-ESTABLISHED@0xb6d10]+0	NOT-ESTABLISHED:1
+libGLProgrammability	__ZNSsC2EmcRKSaIcE	0x97c139d8	0xb6fc0	OPEN	0	1	0	0	__ZNSsC4EmcRKSaIcE[NOT-ESTABLISHED@0xb6f70]+0	NOT-ESTABLISHED:1
+libGLProgrammability	__ZNSsC2Ev	0x97c13658	0xb6ae0	OPEN	0	1	0	0	__ZNSsC4Ev[NO-EVIDENCE@0xb6a70]+0	NO-EVIDENCE:1
+libGLProgrammability	__ZNSsC2IN9__gnu_cxx17__normal_iteratorIPKcSsEEEET_S5_RKSaIcE	0x97c169dc	0xba190	OPEN	0	1	0	0	__ZNSsC4IN9__gnu_cxx17__normal_iteratorIPKcSsEEEET_S5_RKSaIcE[NOT-ESTABLISHED@0xba140]+0	NOT-ESTABLISHED:1
+libGLProgrammability	__ZNSsC2IN9__gnu_cxx17__normal_iteratorIPcSsEEEET_S4_RKSaIcE	0x97c16984	0xb9f80	OPEN	0	1	0	0	__ZNSsC4IN9__gnu_cxx17__normal_iteratorIPcSsEEEET_S4_RKSaIcE[NOT-ESTABLISHED@0xb9f30]+0	NOT-ESTABLISHED:1
+libGLProgrammability	__ZNSsC2IPKcEET_S2_RKSaIcE	0x97c1692c	0xba520	OPEN	0	1	0	0	__ZNSsC4IPKcEET_S2_RKSaIcE[NOT-ESTABLISHED@0xba4d0]+0	NOT-ESTABLISHED:1
+libGLProgrammability	__ZNSsC2IPcEET_S1_RKSaIcE	0x97c168d4	0xba6a0	OPEN	0	1	0	0	__ZNSsC4IPcEET_S1_RKSaIcE[NOT-ESTABLISHED@0xba650]+0	NOT-ESTABLISHED:1
+libGLProgrammability	__ZNSspLERKSs	0x97c147f0	0xb7d90	OPEN	0	1	0	0	__ZNSs6appendERKSs[NOT-ESTABLISHED@0xb7cf0]+0	NOT-ESTABLISHED:1
+libGLProgrammability	__ZNSspLEc	0x97c14874	0xb8a70	OPEN	0	1	0	0	__ZNSs6appendEmc[NOT-ESTABLISHED@0xb89f0]+0	NOT-ESTABLISHED:1
+libGLProgrammability	__ZNSt10bad_typeidD0Ev	0x97c180ac	0xbb680	OPEN	0	1	0	0	__ZNSt10bad_typeidD4Ev[RETURN-UNCOMPARED-NO-CONSUMER@0xbb5e0]+0	RETURN-UNCOMPARED-NO-CONSUMER:1
+libGLProgrammability	__ZNSt10bad_typeidD1Ev	0x97c180a4	0xbb670	OPEN	0	1	0	0	__ZNSt10bad_typeidD4Ev[RETURN-UNCOMPARED-NO-CONSUMER@0xbb5e0]+0	RETURN-UNCOMPARED-NO-CONSUMER:1
+libGLProgrammability	__ZNSt10bad_typeidD2Ev	0x97c1809c	0xbb660	OPEN	0	1	0	0	__ZNSt10bad_typeidD4Ev[RETURN-UNCOMPARED-NO-CONSUMER@0xbb5e0]+0	RETURN-UNCOMPARED-NO-CONSUMER:1
+libGLProgrammability	__ZNSt11logic_errorD0Ev	0x97c17bdc	0xbb070	OPEN	0	1	0	0	__ZNSt11logic_errorD4Ev[NO-EVIDENCE@0xbafd0]+0	NO-EVIDENCE:1
+libGLProgrammability	__ZNSt11logic_errorD1Ev	0x97c17bd4	0xbb080	OPEN	0	1	0	0	__ZNSt11logic_errorD4Ev[NO-EVIDENCE@0xbafd0]+0	NO-EVIDENCE:1
+libGLProgrammability	__ZNSt11logic_errorD2Ev	0x97c17bcc	0xbb090	OPEN	0	1	0	0	__ZNSt11logic_errorD4Ev[NO-EVIDENCE@0xbafd0]+0	NO-EVIDENCE:1
+libGLProgrammability	__ZNSt11range_errorC1ERKSs	0x97c17f08	0xbb400	OPEN	0	1	0	0	__ZNSt11range_errorC4ERKSs[VERIFIED-DIFFERENTIAL@0xbb3b0]+0	VERIFIED-DIFFERENTIAL:1
+libGLProgrammability	__ZNSt11range_errorC2ERKSs	0x97c17f04	0xbb3f0	OPEN	0	1	0	0	__ZNSt11range_errorC4ERKSs[VERIFIED-DIFFERENTIAL@0xbb3b0]+0	VERIFIED-DIFFERENTIAL:1
+libGLProgrammability	__ZNSt12domain_errorC1ERKSs	0x97c17ca0	0xbb130	OPEN	0	1	0	0	__ZNSt12domain_errorC4ERKSs[VERIFIED-DIFFERENTIAL@0xbb0e0]+0	VERIFIED-DIFFERENTIAL:1
+libGLProgrammability	__ZNSt12domain_errorC2ERKSs	0x97c17c9c	0xbb120	OPEN	0	1	0	0	__ZNSt12domain_errorC4ERKSs[VERIFIED-DIFFERENTIAL@0xbb0e0]+0	VERIFIED-DIFFERENTIAL:1
+libGLProgrammability	__ZNSt12length_errorC1ERKSs	0x97c17d38	0xbb1f0	OPEN	0	1	0	0	__ZNSt12length_errorC4ERKSs[VERIFIED-DIFFERENTIAL@0xbb1a0]+0	VERIFIED-DIFFERENTIAL:1
+libGLProgrammability	__ZNSt12length_errorC2ERKSs	0x97c17d34	0xbb1e0	OPEN	0	1	0	0	__ZNSt12length_errorC4ERKSs[VERIFIED-DIFFERENTIAL@0xbb1a0]+0	VERIFIED-DIFFERENTIAL:1
+libGLProgrammability	__ZNSt12out_of_rangeC1ERKSs	0x97c17d84	0xbb250	OPEN	0	1	0	0	__ZNSt12out_of_rangeC4ERKSs[VERIFIED-DIFFERENTIAL@0xbb200]+0	VERIFIED-DIFFERENTIAL:1
+libGLProgrammability	__ZNSt12out_of_rangeC2ERKSs	0x97c17d80	0xbb240	OPEN	0	1	0	0	__ZNSt12out_of_rangeC4ERKSs[VERIFIED-DIFFERENTIAL@0xbb200]+0	VERIFIED-DIFFERENTIAL:1
+libGLProgrammability	__ZNSt13bad_exceptionD0Ev	0x97c18fe0	0xbc890	OPEN	0	1	0	0	__ZNSt13bad_exceptionD4Ev[RETURN-UNCOMPARED-NO-CONSUMER@0xbc7f0]+0	RETURN-UNCOMPARED-NO-CONSUMER:1
+libGLProgrammability	__ZNSt13bad_exceptionD1Ev	0x97c18fd8	0xbc880	OPEN	0	1	0	0	__ZNSt13bad_exceptionD4Ev[RETURN-UNCOMPARED-NO-CONSUMER@0xbc7f0]+0	RETURN-UNCOMPARED-NO-CONSUMER:1
+libGLProgrammability	__ZNSt13bad_exceptionD2Ev	0x97c18fd0	0xbc870	OPEN	0	1	0	0	__ZNSt13bad_exceptionD4Ev[RETURN-UNCOMPARED-NO-CONSUMER@0xbc7f0]+0	RETURN-UNCOMPARED-NO-CONSUMER:1
+libGLProgrammability	__ZNSt13runtime_errorD0Ev	0x97c17e44	0xbb340	OPEN	0	1	0	0	__ZNSt13runtime_errorD4Ev[NO-EVIDENCE@0xbb2a0]+0	NO-EVIDENCE:1
+libGLProgrammability	__ZNSt13runtime_errorD1Ev	0x97c17e3c	0xbb350	OPEN	0	1	0	0	__ZNSt13runtime_errorD4Ev[NO-EVIDENCE@0xbb2a0]+0	NO-EVIDENCE:1
+libGLProgrammability	__ZNSt13runtime_errorD2Ev	0x97c17e34	0xbb360	OPEN	0	1	0	0	__ZNSt13runtime_errorD4Ev[NO-EVIDENCE@0xbb2a0]+0	NO-EVIDENCE:1
+libGLProgrammability	__ZNSt14overflow_errorC1ERKSs	0x97c17f54	0xbb460	OPEN	0	1	0	0	__ZNSt14overflow_errorC4ERKSs[VERIFIED-DIFFERENTIAL@0xbb410]+0	VERIFIED-DIFFERENTIAL:1
+libGLProgrammability	__ZNSt14overflow_errorC2ERKSs	0x97c17f50	0xbb450	OPEN	0	1	0	0	__ZNSt14overflow_errorC4ERKSs[VERIFIED-DIFFERENTIAL@0xbb410]+0	VERIFIED-DIFFERENTIAL:1
+libGLProgrammability	__ZNSt15underflow_errorC1ERKSs	0x97c17fa0	0xbb4c0	OPEN	0	1	0	0	__ZNSt15underflow_errorC4ERKSs[VERIFIED-DIFFERENTIAL@0xbb470]+0	VERIFIED-DIFFERENTIAL:1
+libGLProgrammability	__ZNSt15underflow_errorC2ERKSs	0x97c17f9c	0xbb4b0	OPEN	0	1	0	0	__ZNSt15underflow_errorC4ERKSs[VERIFIED-DIFFERENTIAL@0xbb470]+0	VERIFIED-DIFFERENTIAL:1
+libGLProgrammability	__ZNSt16invalid_argumentC1ERKSs	0x97c17cec	0xbb190	OPEN	0	1	0	0	__ZNSt16invalid_argumentC4ERKSs[VERIFIED-DIFFERENTIAL@0xbb150]+0	VERIFIED-DIFFERENTIAL:1
+libGLProgrammability	__ZNSt16invalid_argumentC2ERKSs	0x97c17ce8	0xbb140	OPEN	0	1	0	0	__ZNSt16invalid_argumentC4ERKSs[VERIFIED-DIFFERENTIAL@0xbb150]+0	VERIFIED-DIFFERENTIAL:1
+libGLProgrammability	__ZNSt24__default_alloc_templateILb1ELi0EE11_S_round_upEm	0x97c17418	0xba920	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZNSt24__default_alloc_templateILb1ELi0EE17_S_freelist_indexEm	0x97c173b8	0xba890	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	__ZNSt24__default_alloc_templateILb1ELi0EE5_LockC1Ev	0x97c173cc	0xba8c0	OPEN	0	1	0	0	__ZNSt24__default_alloc_templateILb1ELi0EE5_LockC4Ev[NOT-ESTABLISHED@0xba8a0]+0	NOT-ESTABLISHED:1
+libGLProgrammability	__ZNSt24__default_alloc_templateILb1ELi0EE5_LockC2Ev	0x97c173c8	0xba8d0	OPEN	0	1	0	0	__ZNSt24__default_alloc_templateILb1ELi0EE5_LockC4Ev[NOT-ESTABLISHED@0xba8a0]+0	NOT-ESTABLISHED:1
+libGLProgrammability	__ZNSt8bad_castD0Ev	0x97c1803c	0xbb5d0	OPEN	0	1	0	0	__ZNSt8bad_castD4Ev[RETURN-UNCOMPARED-NO-CONSUMER@0xbb530]+0	RETURN-UNCOMPARED-NO-CONSUMER:1
+libGLProgrammability	__ZNSt8bad_castD1Ev	0x97c18034	0xbb5c0	OPEN	0	1	0	0	__ZNSt8bad_castD4Ev[RETURN-UNCOMPARED-NO-CONSUMER@0xbb530]+0	RETURN-UNCOMPARED-NO-CONSUMER:1
+libGLProgrammability	__ZNSt8bad_castD2Ev	0x97c1802c	0xbb5b0	OPEN	0	1	0	0	__ZNSt8bad_castD4Ev[RETURN-UNCOMPARED-NO-CONSUMER@0xbb530]+0	RETURN-UNCOMPARED-NO-CONSUMER:1
+libGLProgrammability	__ZNSt9bad_allocD0Ev	0x97c190d4	0xbc950	OPEN	0	1	0	0	__ZNSt9bad_allocD4Ev[RETURN-UNCOMPARED-NO-CONSUMER@0xbc8b0]+0	RETURN-UNCOMPARED-NO-CONSUMER:1
+libGLProgrammability	__ZNSt9bad_allocD1Ev	0x97c190cc	0xbc940	OPEN	0	1	0	0	__ZNSt9bad_allocD4Ev[RETURN-UNCOMPARED-NO-CONSUMER@0xbc8b0]+0	RETURN-UNCOMPARED-NO-CONSUMER:1
+libGLProgrammability	__ZNSt9bad_allocD2Ev	0x97c190c4	0xbc930	OPEN	0	1	0	0	__ZNSt9bad_allocD4Ev[RETURN-UNCOMPARED-NO-CONSUMER@0xbc8b0]+0	RETURN-UNCOMPARED-NO-CONSUMER:1
+libGLProgrammability	__ZNSt9exceptionD0Ev	0x97c18f80	0xbc7c0	OPEN	0	1	0	0	__ZNSt9exceptionD4Ev[RETURN-UNCOMPARED-NO-CONSUMER@0xbc790]+0	RETURN-UNCOMPARED-NO-CONSUMER:1
+libGLProgrammability	__ZNSt9exceptionD1Ev	0x97c18f78	0xbc7d0	OPEN	0	1	0	0	__ZNSt9exceptionD4Ev[RETURN-UNCOMPARED-NO-CONSUMER@0xbc790]+0	RETURN-UNCOMPARED-NO-CONSUMER:1
+libGLProgrammability	__ZNSt9exceptionD2Ev	0x97c18f70	0xbc7e0	OPEN	0	1	0	0	__ZNSt9exceptionD4Ev[RETURN-UNCOMPARED-NO-CONSUMER@0xbc790]+0	RETURN-UNCOMPARED-NO-CONSUMER:1
+libGLProgrammability	__ZNSt9type_infoD0Ev	0x97c17ff8	0xbb520	OPEN	0	1	0	0	__ZNSt9type_infoD4Ev[NOT-ESTABLISHED@0xbb4d0]+0	NOT-ESTABLISHED:1
+libGLProgrammability	__ZNSt9type_infoD1Ev	0x97c17ff0	0xbb510	OPEN	0	1	0	0	__ZNSt9type_infoD4Ev[NOT-ESTABLISHED@0xbb4d0]+0	NOT-ESTABLISHED:1
+libGLProgrammability	__ZNSt9type_infoD2Ev	0x97c17fe8	0xbb500	OPEN	0	1	0	0	__ZNSt9type_infoD4Ev[NOT-ESTABLISHED@0xbb4d0]+0	NOT-ESTABLISHED:1
+libGLProgrammability	___register_frame_info	0x97c1c65c	0xc0050	OPEN	0	1	0	0	___register_frame_info_bases[VERIFIED-DIFFERENTIAL@0xbfff0]+0	VERIFIED-DIFFERENTIAL:1
+libGLProgrammability	_defaultEqualsFunction	0x97c085e4	0xaa5c0	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	_defaultHashFunction	0x97c085e0	0xaa5b0	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	_eof_scan_97b87cd4	0x97b87cd4	0xf650	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	_eof_scan_97b88924	0x97b88924	0x11400	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	_glpDCBFree	0x97c10a24	0xae510	CLOSED	1	0	0	0		
+libGLProgrammability	_glpFreePPShaderLinearize	0x97c07ccc	0xa98b0	CLOSED	1	0	0	0		
+libGLProgrammability	_glpFreePPShaderToProgram	0x97c0597c	0xa7360	CLOSED	1	0	0	0		
+libGLProgrammability	_instructionIndexHashFunction	0x97c102e8	0xae4b0	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	_op_and	0x97b86bdc	0xe260	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	_op_cmpl	0x97b86ca0	0xe330	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	_op_div	0x97b86c7c	0xe300	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	_op_eq	0x97b86be4	0xe270	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	_op_mod	0x97b86c84	0xe310	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	_op_ne	0x97b86bf4	0xe280	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	_op_not	0x97b86ca8	0xe340	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	_op_or	0x97b86bcc	0xe240	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	_op_pos	0x97b86c94	0xe320	CLOSED-LEAF	0	0	0	0		
+libGLProgrammability	_op_xor	0x97b86bd4	0xe250	CLOSED-LEAF	0	0	0	0		
